@@ -1,0 +1,958 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.720
+Bom, então agora vamos fazer aqui a junção de todos esses serviços, o AKS, o SR e o SQL, o SQL Database.
+
+2
+00:00:11.120 --> 00:00:20.560
+Então, vamos começar aqui de onde a gente parou na última aula, aqui com o nosso projeto aqui de banco de dados.
+
+3
+00:00:20.560 --> 00:00:26.240
+Eu vou até fazer o seguinte, eu vou começar a refatorar aqui esse código já
+
+4
+00:00:26.240 --> 00:00:33.500
+vou alterar aqui já refatorando aqui o main eu vou deixar ele aqui e eu vou fazer o seguinte
+
+5
+00:00:33.500 --> 00:00:46.080
+aqui esse variable aqui eu vou colocar como variables aqui ponto t? Vou começar a separar corretamente esse meu
+
+6
+00:00:46.080 --> 00:00:48.240
+código. E aí, essa parte
+
+7
+00:00:48.240 --> 00:00:49.600
+aqui, o
+
+8
+00:00:49.600 --> 00:00:52.160
+resource eu vou deixar aqui mesmo, porque ele vai fazer
+
+9
+00:00:52.160 --> 00:00:54.300
+parte do todo. Essa parte
+
+10
+00:00:54.300 --> 00:00:56.420
+aqui do banco de dados,
+
+11
+00:00:56.740 --> 00:00:58.140
+eu vou botar aqui,
+
+12
+00:00:58.380 --> 00:01:00.140
+vou cortar daqui
+
+13
+00:01:00.140 --> 00:01:02.180
+e vou colocar aqui como
+
+14
+00:01:02.180 --> 00:01:03.280
+database.
+
+15
+00:01:04.160 --> 00:01:11.360
+Database ponto TF. Certo? Colocar aqui, beleza. Então, eu já tenho aqui o
+
+16
+00:01:11.360 --> 00:01:18.080
+banco de dados. Agora, eu vou criar os outros serviços e alterar aqui o que vai ser necessário.
+
+17
+00:01:18.080 --> 00:01:27.980
+Mas, para isso, vamos entender o que precisa ser feito. Eu aqui na o banco de dados e eu vou ter que colocar agora
+
+18
+00:01:27.980 --> 00:01:38.720
+todos os componentes juntos na o o aks o sr e o database para isso eu vou ter que criar aqui uma
+
+19
+00:01:38.720 --> 00:01:49.400
+verete eu vou ter que criar aqui a verete que vai ser a minha rede. E aí, aqui dentro da minha VNet, eu vou ter a subrede aqui para o Kubernetes
+
+20
+00:01:49.400 --> 00:01:54.020
+e ter a subrede também para o banco de dados, certo?
+
+21
+00:01:54.320 --> 00:01:56.760
+Então, eu vou ter que ter aqui duas VNets.
+
+22
+00:01:56.760 --> 00:02:09.600
+Então, aqui no meu projeto, eu vou colocar também a parte de network, e aí Network.tf e aí agora eu coloco toda
+
+23
+00:02:09.600 --> 00:02:36.680
+parte de Network então vamos lá vamos começar aqui com o resource do da minha da minha rede Colocar aqui, é edge, opa, edge underscore virtual network, opa, ah não, edge rm virtual network, certo?
+
+24
+00:02:36.680 --> 00:02:43.480
+E aí, aqui, eu vou chamar de dop underscore vnet, beleza?
+
+25
+00:02:42.460 --> 00:02:43.640
+dopy underscore vnet beleza?
+
+26
+00:02:44.380 --> 00:02:46.200
+agora, eu vou definir
+
+27
+00:02:46.200 --> 00:02:47.840
+aqui o name
+
+28
+00:02:47.840 --> 00:02:50.460
+e aí vai ser o name
+
+29
+00:02:50.460 --> 00:02:52.300
+eu vou colocar como
+
+30
+00:02:52.300 --> 00:02:53.680
+dopy vnet
+
+31
+00:02:53.680 --> 00:02:55.340
+o resource name
+
+32
+00:02:55.340 --> 00:02:58.220
+o resource group name e também
+
+33
+00:02:58.220 --> 00:03:00.260
+o location, eu vou colocar
+
+34
+00:03:00.260 --> 00:03:01.740
+aqui do meu
+
+35
+00:03:01.740 --> 00:03:03.840
+resource group que eu
+
+36
+00:03:03.840 --> 00:03:06.900
+tenho aqui criado, certo?
+
+37
+00:03:07.420 --> 00:03:09.320
+E deixa eu ver aqui o que está acontecendo.
+
+38
+00:03:09.740 --> 00:03:11.740
+Ah, beleza, tem coisa ainda aqui para colocar.
+
+39
+00:03:12.560 --> 00:03:16.220
+E agora eu vou botar aqui o meu address space,
+
+40
+00:03:16.340 --> 00:03:18.940
+como a gente já fez aqui nas outras aulas.
+
+41
+00:03:18.940 --> 00:03:24.000
+E aí eu vou botar aqui 10.10.0 barra 16.
+
+42
+00:03:25.620 --> 00:03:26.780
+Ok.
+
+43
+00:03:28.180 --> 00:03:30.080
+Deixa eu abrir aqui o terminal só para executar o terraform
+
+44
+00:03:30.080 --> 00:03:32.280
+fmt, para ele
+
+45
+00:03:32.280 --> 00:03:34.420
+formatar aqui. Beleza.
+
+46
+00:03:34.900 --> 00:03:36.560
+E aí, em seguida,
+
+47
+00:03:37.400 --> 00:03:38.420
+eu vou agora
+
+48
+00:03:38.420 --> 00:03:40.240
+criar a minha subnet.
+
+49
+00:03:40.920 --> 00:03:42.200
+No caso aqui,
+
+50
+00:03:42.680 --> 00:03:44.420
+resource
+
+51
+00:03:44.420 --> 00:03:55.600
+resource edge subnet é no caso aqui que são opa isso é assim e só se é rm underscore subnet certo e aí eu vou
+
+52
+00:03:55.600 --> 00:04:09.840
+colocar aqui do p&b score db subnet opa bebê subnet e aí eu vou ter aqui o nome da minha subnet o resource group name
+
+53
+00:04:09.840 --> 00:04:18.360
+vou ter aqui também é o virtual network que vai fazer parte né quem vai fazer parte é esse aqui
+
+54
+00:04:18.360 --> 00:04:26.320
+e aqui eu vou botar o address prefix na ou seja qual vai ser o IP de subrede dele.
+
+55
+00:04:26.400 --> 00:04:31.600
+No caso aqui, eu vou botar 10.124, certo?
+
+56
+00:04:32.380 --> 00:04:38.220
+Depois disso, depois de definir aqui a minha subnet do banco de dados,
+
+57
+00:04:38.220 --> 00:04:41.660
+depois de definir aqui qual o resource group dele,
+
+58
+00:04:41.780 --> 00:04:47.100
+qual vai ser a virtual network que ele vai fazer parte,
+
+59
+00:04:47.460 --> 00:04:50.280
+eu vou definir aqui também o delegation.
+
+60
+00:04:50.620 --> 00:04:51.880
+O que é o delegation?
+
+61
+00:04:52.060 --> 00:04:58.420
+Eu vou delegar aqui quais os serviços que vão ser utilizados dentro dessa VNet,
+
+62
+00:04:58.420 --> 00:05:02.680
+que o Azure vai conseguir manipular aqui dentro dessa subnet.
+
+63
+00:05:03.140 --> 00:05:05.280
+Então, eu vou colocar aqui o nome
+
+64
+00:05:05.280 --> 00:05:14.700
+desse delegation e aí eu vou chamar ele de pôr seguir sql certo e eu vou dizer
+
+65
+00:05:14.700 --> 00:05:21.660
+aqui o service delegation quais são os serviços que eu vou utilizar aqui certo
+
+66
+00:05:21.660 --> 00:05:26.520
+e no caso aqui vai ser o flex bom serve-se o flex bom serve E no caso aqui vai ser o flexible service, o flexible
+
+67
+00:05:26.520 --> 00:05:28.100
+server. E no
+
+68
+00:05:28.100 --> 00:05:29.780
+caso aqui a ação vai ser
+
+69
+00:05:29.780 --> 00:05:32.080
+de, no caso não vai ser
+
+70
+00:05:32.080 --> 00:05:34.060
+join, esse cara aqui vai mudar
+
+71
+00:05:34.060 --> 00:05:36.240
+ou melhor, não vai ser subnet actions, eu vou
+
+72
+00:05:36.240 --> 00:05:37.660
+utilizar aqui
+
+73
+00:05:37.660 --> 00:05:39.760
+o subnet join
+
+74
+00:05:39.760 --> 00:05:42.040
+na Microsoft Network
+
+75
+00:05:42.040 --> 00:05:43.740
+virtual
+
+76
+00:05:43.740 --> 00:05:52.660
+network, subnets aqui a ação eu vou botar join barra action ou seja eu
+
+77
+00:05:52.660 --> 00:06:10.980
+vou adicionar na no Flexible server aqui nesse nessa minha subnet Ok legal então definir aqui e agora eu vou fazer a mesma coisa na criar aqui uma subnet para
+
+78
+00:06:10.980 --> 00:06:34.940
+o meu a ca s rgm underscore subnet e aí aqui no caso eu vou chamar de DOP underscore bebb subnet melhor db não aks subnet certo e aí aqui eu vou montar toda a estrutura
+
+79
+00:06:34.940 --> 00:06:48.240
+igualzinho inclusive deixa eu até copiar aqui colar para não fazer nada errado aqui no caso o DB eu vou botar a caesse é o rissos e
+
+80
+00:06:48.240 --> 00:06:52.960
+grupo vai ser esse virtual Network a mesma coisa e o address aqui eu vou
+
+81
+00:06:52.960 --> 00:06:58.300
+botar dois não preciso colocar aqui o delegation porque eu já vou criar aqui
+
+82
+00:06:58.300 --> 00:07:05.240
+tudo certinho aqui dentro dele não vou precisar desse carinha. Beleza? Então, terraform, fmt.
+
+83
+00:07:06.440 --> 00:07:06.860
+Ok.
+
+84
+00:07:07.180 --> 00:07:07.480
+Opa.
+
+85
+00:07:08.800 --> 00:07:09.980
+Botei aqui errado.
+
+86
+00:07:10.200 --> 00:07:12.120
+Terraform, fmt.
+
+87
+00:07:12.600 --> 00:07:13.220
+Beleza?
+
+88
+00:07:14.060 --> 00:07:14.420
+Ok.
+
+89
+00:07:15.200 --> 00:07:20.040
+E aí, agora eu tenho toda a parte de rede aqui já criada.
+
+90
+00:07:20.040 --> 00:07:22.580
+E em seguida, o que eu vou fazer?
+
+91
+00:07:23.080 --> 00:07:26.860
+Eu vou criar o meu AKS, certo?
+
+92
+00:07:27.280 --> 00:07:35.780
+Eu já vou pegar aqui o AKS que eu tenho criado aqui inicialmente da aula anterior.
+
+93
+00:07:36.400 --> 00:07:43.740
+Então aqui para facilitar, eu já vou pegar aqui exatamente o mesmo que eu criei, certo?
+
+94
+00:07:43.800 --> 00:07:48.160
+Você pode copiar e colar daí no caso aqui eu vou botar o
+
+95
+00:07:48.160 --> 00:07:59.740
+aks.tf vou colar aqui certo tem aqui a mesma coisa que eu fiz no capítulo de aks e eu vou também
+
+96
+00:07:59.740 --> 00:08:09.000
+pegar aqui o acr e vai ter aqui a mesma coisa que a gente já fez no capítulo anterior então vou colar
+
+97
+00:08:09.000 --> 00:08:20.760
+aqui ok beleza já tem aqui os dois serviços mas eu preciso fazer uma alteração aqui no AKS porque
+
+98
+00:08:20.760 --> 00:08:26.420
+esse AKS que a gente criou antes ele não não estava vinculado a nenhuma rede, nenhuma VNet.
+
+99
+00:08:26.640 --> 00:08:32.460
+Aqui ele precisa estar, porque ele precisa ter a comunicação aqui do banco.
+
+100
+00:08:32.660 --> 00:08:43.840
+Então, aqui no caso, no Node.Pum, eu vou botar aqui o VNet, opa, VNet, subnet, ID.
+
+101
+00:08:44.280 --> 00:08:51.700
+E aí eu vou colocar aqui em qual subnet ele vai fazer parte e também aqui
+
+102
+00:08:51.700 --> 00:09:15.120
+no no de pulo mesma coisa não os dois no de pulos eles precisam estar vincul up a ver net subnet aí de E aí eu vou botar aqui na mesma coisa copiar
+
+103
+00:09:15.120 --> 00:09:30.260
+aqui beleza ok tudo certo e aí aqui eu já fiz a configuração de rede acabou aqui a minha configuração não aqui no
+
+104
+00:09:30.260 --> 00:09:49.120
+meu acr eu não preciso fazer configuração nenhuma tá vai alterar aqui em nada mas aqui ó no meu database eu vou ter que alterar que que eu vou fazer aqui eu vou adicionar aqui
+
+105
+00:09:49.120 --> 00:09:58.480
+um local file certo vou botar o melhor vou botar aqui um bloco locals e eu vou chamar aqui o subnet
+
+106
+00:09:58.480 --> 00:10:05.340
+underscore side porque eu vou pegar aqui o prefixo de rede
+
+107
+00:10:05.340 --> 00:10:09.040
+da minha subnet do AKS.
+
+108
+00:10:09.160 --> 00:10:09.440
+Para quê?
+
+109
+00:10:09.520 --> 00:10:14.980
+Para poder dar permissão aqui a esse projeto.
+
+110
+00:10:15.520 --> 00:10:19.600
+Dar permissão aqui ao AKS para o banco de dados.
+
+111
+00:10:19.600 --> 00:10:21.920
+Então, vem aqui, Azure,
+
+112
+00:10:22.740 --> 00:10:49.520
+rm, underscore, subnet, dop, aí eu boto aqui, ó, address prefix, vou botar aqui, ó, pra pegar aqui o IP inicial e aí eu vou utilizar aqui o
+
+113
+00:10:49.520 --> 00:10:58.840
+ceder host dá para pegar aqui o meu IP inicial certo E aí aqui eu vou pegar o
+
+114
+00:10:58.840 --> 00:11:08.880
+último utilizado e aí eu vou chamar aqui de last usable IP no caso aqui eu boto menos dois eu vou pegar
+
+115
+00:11:08.880 --> 00:11:16.920
+aqui o último utilizava certo aqui é só para pegar o IP inicial IP final para utilizar no range ali
+
+116
+00:11:16.920 --> 00:11:28.500
+do meu firewall E aí aqui eu vou alterar primeiro na a minha rede aqui no meu server eu vou botar aqui o
+
+117
+00:11:28.500 --> 00:11:39.740
+deleguete subnet aí de certo e aí eu vou colocar aqui o meu a minha subnet certo
+
+118
+00:11:39.740 --> 00:11:56.860
+o aí de da minha subnet vai ser o edge rm underscore subnet dop no caso aqui é o db db subnet aig certo e aqui também
+
+119
+00:11:56.860 --> 00:12:07.160
+outro ponto importante é que eu tenho que declarar aqui embaixo mais dois objetos eu tenho que declarar o
+
+120
+00:12:07.160 --> 00:12:18.620
+resource é é rm private dns zone tem que declarar que uma zona de dns para esse
+
+121
+00:12:18.620 --> 00:12:27.640
+meu banco e veite underscore dns zone dessa forma aqui, beleza?
+
+122
+00:12:28.080 --> 00:12:32.060
+E aí eu vou botar aqui esse nome, botar esse nome aqui mesmo,
+
+123
+00:12:32.060 --> 00:12:42.360
+ou melhor, vou botar private link.postgre s database.wege.com.
+
+124
+00:12:42.360 --> 00:12:43.940
+database.web.com e aí aqui eu vou botar o meu
+
+125
+00:12:42.460 --> 00:12:44.480
+E aí aqui eu vou botar o meu resource.
+
+126
+00:12:43.940 --> 00:12:45.300
+resource, e aí
+
+127
+00:12:45.300 --> 00:12:47.580
+agora eu vou botar
+
+128
+00:12:47.580 --> 00:12:50.100
+o meu private DNS zone
+
+129
+00:12:50.100 --> 00:12:51.780
+então vamos lá
+
+130
+00:12:51.780 --> 00:12:53.080
+aqui
+
+131
+00:12:53.080 --> 00:12:54.720
+resource
+
+132
+00:12:54.720 --> 00:12:57.340
+edge
+
+133
+00:12:57.340 --> 00:12:59.780
+edge rm
+
+134
+00:13:00.460 --> 00:13:01.780
+private
+
+135
+00:13:02.400 --> 00:13:10.820
+DNS zone virtual network link, certo?
+
+136
+00:13:11.420 --> 00:13:15.660
+Coloco aqui, vou botar aqui o nome, o resource group name,
+
+137
+00:13:16.000 --> 00:13:22.700
+aqui o meu private DNS e aqui o meu virtual network ID, beleza.
+
+138
+00:13:22.700 --> 00:13:30.380
+E aí aqui, junto com o delegate subnet ID eu tenho que colocar também o meu
+
+139
+00:13:30.380 --> 00:13:52.780
+private DNS Zone ID que vai ser o meu é juro rm underscore DNS Zone Opa DNS Zone do P dns ID beleza ok então definir aqui os meus componentes E aí agora eu
+
+140
+00:13:52.780 --> 00:14:13.560
+vou alterar aqui o file que que eu vou botar aqui eu vou definir o IP inicial do local first usable e IP e aqui o local. Last usable IP beleza tão simples quanto isso acabou
+
+141
+00:14:13.560 --> 00:14:26.180
+acabou eu posso pegar aqui agora na e executar aqui a a criação executar aqui, terraform apply
+
+142
+00:14:26.180 --> 00:14:28.840
+deixa eu ver aqui
+
+143
+00:14:28.840 --> 00:14:30.240
+executar ele
+
+144
+00:14:30.240 --> 00:14:32.800
+e aí ele vai recriar aqui
+
+145
+00:14:32.800 --> 00:14:34.680
+toda a estrutura
+
+146
+00:14:34.680 --> 00:14:36.680
+o que ele falou aqui
+
+147
+00:14:36.680 --> 00:14:38.860
+deixa eu ver aqui
+
+148
+00:14:38.860 --> 00:14:40.780
+tem que executar
+
+149
+00:14:40.780 --> 00:14:42.820
+o init, porque eu botei
+
+150
+00:14:42.820 --> 00:14:43.720
+o local file
+
+151
+00:14:43.720 --> 00:14:53.680
+beleza, terraform apply vamos lá o que que ele tá
+
+152
+00:14:53.680 --> 00:15:25.980
+dizendo aqui deixa eu ver aqui alguma coisa que eu fiz errado aqui vamos lá database linha 21 database linha 21 a cadeia aqui deu a perder NS deixa eu conferir o ID private DNS zone ah
+
+153
+00:15:25.980 --> 00:15:28.060
+aqui é private
+
+154
+00:15:28.060 --> 00:15:31.500
+private
+
+155
+00:15:31.500 --> 00:15:34.100
+DNS, ok
+
+156
+00:15:34.100 --> 00:15:36.420
+vamos lá de novo
+
+157
+00:15:36.420 --> 00:15:38.480
+faz certo, dá certo
+
+158
+00:15:38.480 --> 00:15:39.860
+é o perigo do autocomplete
+
+159
+00:15:39.860 --> 00:15:42.160
+de qualquer forma eu vou deixar
+
+160
+00:15:42.160 --> 00:15:44.380
+como esse projeto é maior, ele é complexo
+
+161
+00:15:44.380 --> 00:15:48.560
+eu vou deixar ele disponível para você ver.
+
+162
+00:15:49.500 --> 00:15:50.140
+Beleza.
+
+163
+00:15:50.720 --> 00:15:51.460
+Dou um yes.
+
+164
+00:15:52.600 --> 00:15:53.240
+Vamos lá.
+
+165
+00:15:54.120 --> 00:15:57.940
+E aí, como eu disse, esse processo aqui vai demorar,
+
+166
+00:15:58.120 --> 00:15:59.180
+porque são muitas coisas.
+
+167
+00:15:59.300 --> 00:16:08.440
+Estou botando database, estou colocando aqui o ACR, o cluster cluster kubernetes então eu vou deixar ele terminar
+
+168
+00:16:08.440 --> 00:16:13.980
+aqui vou deixar ele criando vou cortar e eu volto quando tiver já tudo criado aqui ó beleza ele
+
+169
+00:16:13.980 --> 00:16:28.880
+terminou de criar aqui tudo né criar o aks o sr e também o sql database e agora o que que eu vou fazer aqui vou abrir o meu vs code eu vou ter aqui o meu
+
+170
+00:16:28.880 --> 00:16:46.120
+kubiconfig e aí eu vou copiar aqui o meu kubiconfig direto para a configuração do meu kubectl barra, pelo diretório home, barra, ponto cube, config, executo aqui,
+
+171
+00:16:46.280 --> 00:16:47.700
+beleza, cubectl,
+
+172
+00:16:48.260 --> 00:16:49.540
+get nodes,
+
+173
+00:16:49.860 --> 00:16:51.340
+para ver se ele está conectando,
+
+174
+00:16:51.740 --> 00:16:53.100
+beleza, lá, conectou,
+
+175
+00:16:53.620 --> 00:16:55.580
+então, vou conferir aqui também,
+
+176
+00:16:55.860 --> 00:16:57.720
+no meu painel do Azure,
+
+177
+00:16:58.580 --> 00:16:59.800
+e aí eu vou entrar aqui,
+
+178
+00:17:00.120 --> 00:17:01.320
+no meu resource group,
+
+179
+00:17:01.440 --> 00:17:02.820
+está tudo criado,
+
+180
+00:17:03.280 --> 00:17:05.320
+o meu AKS, a minha VNet,
+
+181
+00:17:05.900 --> 00:17:08.720
+aqui o meu ACR e o banco de dados.
+
+182
+00:17:09.180 --> 00:17:12.360
+E agora, eu tenho aqui o manifesto
+
+183
+00:17:12.360 --> 00:17:14.680
+da nossa aplicação Kubinios,
+
+184
+00:17:14.680 --> 00:17:18.700
+que utiliza o banco de dados PostGri.
+
+185
+00:17:19.420 --> 00:17:23.180
+E aí, eu vou utilizar esse cara aqui como exemplo.
+
+186
+00:17:23.620 --> 00:17:28.940
+Todo o código que eu estou fazendo aqui agora vai estar disponível para você aí embaixo da plataforma.
+
+187
+00:17:29.240 --> 00:17:32.720
+Então, fica tranquilo em relação a isso.
+
+188
+00:17:33.140 --> 00:17:38.440
+Então, vou colocar aqui, deploy.yaml, certo?
+
+189
+00:17:38.620 --> 00:17:43.100
+Vou colar aqui e eu vou colocar os parâmetros aqui corretamente.
+
+190
+00:17:43.580 --> 00:17:47.040
+Eu vou definir aqui daqui a pouquinho a imagem.
+
+191
+00:17:47.260 --> 00:17:51.860
+Deixa eu já pegar aqui o nome da imagem aqui no ACR.
+
+192
+00:17:52.220 --> 00:17:53.880
+Eu vou utilizar no caso.
+
+193
+00:17:54.380 --> 00:17:56.980
+Eu vou pegar aqui o URL.
+
+194
+00:17:57.760 --> 00:17:59.400
+E aí é só trocar aqui.
+
+195
+00:17:59.660 --> 00:18:01.440
+Mas daqui a pouco a gente vai mexer na imagem.
+
+196
+00:18:01.440 --> 00:18:08.760
+Eu vou pegar aqui o nome, as credenciais do banco de dados
+
+197
+00:18:08.760 --> 00:18:32.300
+deixa eu voltar aqui pegar aqui não serve pegar aqui para irl beleza colocar aqui a url é o nome do banco que
+
+198
+00:18:32.300 --> 00:18:45.400
+vai ser esse aqui mesmo certo o username está aqui ó ps que é pescar psqadmin, certo? A senha
+
+199
+00:18:45.400 --> 00:18:47.540
+que vamos pegar lá
+
+200
+00:18:47.540 --> 00:18:49.080
+no próprio
+
+201
+00:18:49.080 --> 00:18:50.860
+tf.
+
+202
+00:18:51.500 --> 00:18:52.780
+Cadê aqui o database?
+
+203
+00:18:53.540 --> 00:18:54.840
+Vamos pegar aqui
+
+204
+00:18:54.840 --> 00:18:57.480
+essa senha aqui.
+
+205
+00:18:57.700 --> 00:18:59.380
+Opa! Cadê, cadê, cadê?
+
+206
+00:18:59.380 --> 00:19:01.160
+Cadê? Vou botar aqui no
+
+207
+00:19:01.160 --> 00:19:03.020
+manifesto.
+
+208
+00:19:03.140 --> 00:19:04.740
+Cadê o manifesto?
+
+209
+00:19:04.860 --> 00:19:26.980
+Deploy, tá aqui está aqui, está aqui, vou botar aqui, certo, o host, aqui no caso eu vou trabalhar com conexão segura, então é isso, agora, o que eu vou ter que fazer, pegar aqui a imagem que eu tenho pública lá no meu docker hub e renomear para essa imagem
+
+210
+00:19:26.980 --> 00:19:34.120
+aqui então eu vou só pegar aqui essa parte final e vou baixar a imagem limpar aqui ó
+
+211
+00:19:34.120 --> 00:19:48.760
+docker com Fabrício Veronese barra cubnews aí eu vou pegar lá a minha imagem deixei terminar aqui de fazer o download e aí
+
+212
+00:19:48.760 --> 00:19:56.320
+logo depois eu vou renomear autenticar e subir a imagem para utilizar no kubernetes então agora
+
+213
+00:19:56.320 --> 00:20:09.940
+que com você ter eu vou executar na verdade aqui o aze a cr, passando aqui o name do meu repositório.
+
+214
+00:20:11.280 --> 00:20:12.540
+Vai ser esse aqui.
+
+215
+00:20:13.640 --> 00:20:16.360
+Ok, vamos ver se ele autenticou.
+
+216
+00:20:17.940 --> 00:20:18.620
+Vamos lá.
+
+217
+00:20:18.820 --> 00:20:20.000
+Ah lá, autenticou.
+
+218
+00:20:20.000 --> 00:20:22.820
+E aí, agora, o que eu vou fazer?
+
+219
+00:20:46.180 --> 00:20:47.980
+E aí agora, o que eu vou fazer? Eu vou executar o docker tag, docker tag com a imagem atual, passando aqui para a subir lá pro repositório deixa ele terminar
+
+220
+00:20:47.980 --> 00:20:50.680
+vamos lá
+
+221
+00:20:50.680 --> 00:20:53.620
+deixa ele, é rapidinho
+
+222
+00:20:53.620 --> 00:20:56.540
+aqui o push tá demorando um pouquinho, pode ser minha internet
+
+223
+00:20:56.540 --> 00:20:57.300
+provavelmente
+
+224
+00:20:57.300 --> 00:20:59.420
+deixa eu beber uma água aqui enquanto isso
+
+225
+00:21:04.220 --> 00:21:14.680
+beleza, olha lá, ele tá terminando de subir Oi e aí ele terminando Ok eu vou executar o cubo CTR a
+
+226
+00:21:14.680 --> 00:21:31.940
+pai menos f depor aí. E aí beleza executa agora com o de CTR e all vamos ver ela ele tá aqui criando vamos ver aqui tá aqui pendente
+
+227
+00:21:31.940 --> 00:21:45.580
+o IP ele tá criando ó tá vendo aqui ele tá criando aquele já criou o IP daqui a pouco já vai aparecer a aplicação aqui funcionando. Deixa eu só ver aqui primeiro.
+
+228
+00:21:45.760 --> 00:21:47.780
+Kubectl get
+
+229
+00:21:47.780 --> 00:21:50.540
+all. Vamos lá.
+
+230
+00:21:51.440 --> 00:21:52.500
+Aqui já está rodando.
+
+231
+00:21:52.680 --> 00:21:54.260
+Então, olha lá. Já está em
+
+232
+00:21:54.260 --> 00:21:56.280
+execução. Eu posso testar aqui.
+
+233
+00:21:56.520 --> 00:21:58.320
+Teste. Botar
+
+234
+00:21:58.320 --> 00:22:00.220
+aqui a notícia. Olha lá.
+
+235
+00:22:00.520 --> 00:22:02.180
+Funcionando tudo tranquilo.
+
+236
+00:22:02.620 --> 00:22:04.020
+Utilizando todo
+
+237
+00:22:04.020 --> 00:22:06.880
+o poder aqui do Azure para rodar a aplicação,
+
+238
+00:22:07.320 --> 00:22:14.000
+utilizando o AKS, o Azure Container Hash, o ACR e também o Database.
+
+239
+00:22:14.000 --> 00:22:24.160
+Então, de novo, esse código vai estar disponível para você, é só você baixar, analisar, acompanhar a aula e reproduzir no seu ambiente.
+

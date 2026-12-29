@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.680
+Agora, eu quero falar com você sobre um outro recurso que eu tenho no gerenciamento do ciclo de vida dos meus recursos no Terraform,
+
+2
+00:00:09.680 --> 00:00:13.100
+que é o Replace Triggered By.
+
+3
+00:00:13.400 --> 00:00:17.260
+Puts, meio esquisito esse recurso, mas para que ele serve?
+
+4
+00:00:17.780 --> 00:00:23.620
+Lá atrás, eu falei com você sobre dependências indiretas no Terraform.
+
+5
+00:00:23.620 --> 00:00:23.780
+sobre dependências indiretas no Terraform.
+
+6
+00:00:28.160 --> 00:00:28.580
+Utilizei até o exemplo da máquina virtual e de um banco de dados,
+
+7
+00:00:33.220 --> 00:00:33.360
+onde eu tenho ali um droplet, aqui no caso na DigitalOcean,
+
+8
+00:00:38.140 --> 00:00:38.200
+e o banco de dados, e eles não estão vinculados diretamente no projeto Terraform.
+
+9
+00:00:40.900 --> 00:00:46.340
+Eu não tenho uma referência direta entre eles. E aí eu utilizo o DependZone para criar esse vínculo entre eles. E aí eu utilizo o dependzone para criar esse vínculo entre eles
+
+10
+00:00:46.340 --> 00:00:47.980
+dois. Então, o
+
+11
+00:00:47.980 --> 00:00:50.180
+replaceTriggeredBy, ele
+
+12
+00:00:50.180 --> 00:00:52.180
+ajuda a
+
+13
+00:00:52.180 --> 00:00:54.020
+criar essa dependência também, mas
+
+14
+00:00:54.020 --> 00:00:56.440
+no caso de recriar elementos
+
+15
+00:00:56.440 --> 00:00:58.160
+de infraestrutura. Por quê?
+
+16
+00:00:58.520 --> 00:00:59.800
+Porque eu vou criar ali
+
+17
+00:00:59.800 --> 00:01:02.000
+uma trigger, onde
+
+18
+00:01:02.000 --> 00:01:04.620
+caso tenha alguma alteração
+
+19
+00:01:04.620 --> 00:01:08.280
+em um atributo que faz parte de um outro recurso,
+
+20
+00:01:08.700 --> 00:01:16.160
+esse recurso onde eu defini esse Lifecycle Replace Triggered By, ele vai ser recriado também.
+
+21
+00:01:16.160 --> 00:01:26.680
+Então, quando você tem dependências indiretas, esse cara entra aí para ajudar bastante para tratar desse ciclo de vida.
+
+22
+00:01:26.920 --> 00:01:32.120
+Vamos dar uma olhada novamente na prática, ver como funciona para ficar muito mais claro.
+
+23
+00:01:32.400 --> 00:01:38.380
+Eu vou fazer o seguinte, eu tenho aqui esse meu projeto Terraform,
+
+24
+00:01:38.440 --> 00:01:44.620
+eu vou tirar esse carinha por enquanto, eu vou tirar esse carinha,
+
+25
+00:01:48.100 --> 00:01:54.460
+e eu vou adicionar aqui mais um resource eu vou adicionar aqui é o Jenkins tá vamos supor que eu tenho aqui
+
+26
+00:01:54.460 --> 00:01:59.560
+uma máquina que vai ser a minha aplicação web e eu tenho aqui uma que vai ser o
+
+27
+00:01:59.560 --> 00:02:09.360
+Jenkins certo o Jenkins ele no caso vai ser ali o principal responsável por manipular a máquina
+
+28
+00:02:09.360 --> 00:02:15.600
+né a minha máquina virtual então eu tenho um vínculo né meio que indireto da minha máquina
+
+29
+00:02:15.600 --> 00:02:26.300
+virtual aqui com o Jenkins vamos supor que isso seja realmente verdade né eu tenho aqui um vínculo direto poderia colocar inclusive que a minha
+
+30
+00:02:26.300 --> 00:02:31.200
+máquina que depende botar um dependzone do Jenkins eu não vou colocar mas eu
+
+31
+00:02:31.200 --> 00:02:39.320
+poderia também tá é mas vamos lá eu vou aplicar esse cara pra gente colocar eles
+
+32
+00:02:39.320 --> 00:02:48.000
+aqui pra rodar vou executar aqui a criação
+
+33
+00:02:48.000 --> 00:02:52.500
+beleza então aqui ó criou os meus dois recursos
+
+34
+00:02:52.500 --> 00:02:59.320
+vou limpar aqui deixa eu vir aqui na digital ocean e dá uma olhada aqui ó as
+
+35
+00:02:59.320 --> 00:03:07.860
+minhas duas máquinas criadas e eu vou fazer o seguinte eu vou alterar aqui ó no New York 3 no meu Jenkins
+
+36
+00:03:07.860 --> 00:03:17.400
+certo vou alterar aqui a região do New York City 1 para o New York City 3 aqui e no caso novamente
+
+37
+00:03:17.400 --> 00:03:30.320
+a minha máquina virtual web ela depende do Jenkins mas o único que vai ser recriado vai ser aqui o meu Jenkins vamos validar isso
+
+38
+00:03:30.320 --> 00:03:38.400
+vamos validar essa ideia terraform apply aqui ó ele só vai recriar o Jenkins um para destroy e
+
+39
+00:03:38.400 --> 00:03:50.500
+para adicionar aqui ó não tem mais ninguém se eu aplicar esse cara deixa eu dar um yes ele vai recriar aqui o meu elemento
+
+40
+00:03:50.500 --> 00:04:06.760
+de infraestrutura aqui já tá destruindo né e aqui ele vai começar a criar o Jenkins para mim, já começou a criar. Agora eu vou fazer o seguinte, eu vou colocar aqui no web
+
+41
+00:04:06.760 --> 00:04:28.000
+o lifecycle e eu vou botar justamente o replace triggered by. Aqui novamente ele recebe uma lista onde eu coloco aqui os elementos e aí eu posso colocar aqui
+
+42
+00:04:28.000 --> 00:04:52.800
+digitalocean droplet.jenkins name eu posso botar aqui o name do meu jenkins ou posso colocar aqui o na inter não sei vai aceitar que de boa a aceitou eu pegar que salvou a terra
+
+43
+00:04:52.800 --> 00:05:06.300
+forma terra forma a pai beleza e agora vamos fazer o seguinte. Eu vou agora alterar aqui a região de novo.
+
+44
+00:05:07.120 --> 00:05:07.420
+1.
+
+45
+00:05:08.640 --> 00:05:11.600
+E agora dou uma apply.
+
+46
+00:05:12.840 --> 00:05:14.880
+Olha aqui que interessante.
+
+47
+00:05:17.560 --> 00:05:21.540
+Aqui, o Jenkins vai ser recriado por quê?
+
+48
+00:05:21.620 --> 00:05:22.740
+Porque eu mudei a região.
+
+49
+00:05:24.080 --> 00:05:31.940
+Beleza. E aqui ele vai ser recriado por conta do replace
+
+50
+00:05:31.940 --> 00:05:39.500
+triggered by. Eu criei esse vínculo, essa dependência aqui que sempre que o Jenkins for
+
+51
+00:05:39.500 --> 00:05:45.220
+criado ele vai recriar também o meu droplet web. Então se eu der um yes aqui agora, ele vai recriar também o meu droplet web.
+
+52
+00:05:45.520 --> 00:05:50.440
+Então, se eu der um yes aqui agora, ele vai destruir os dois.
+
+53
+00:05:51.480 --> 00:05:57.660
+Eu posso vir aqui, dar um refresh, ele já destruiu o web.
+
+54
+00:05:58.020 --> 00:06:00.600
+Vamos dar uma olhada aqui, está destruindo aqui o web.
+
+55
+00:06:00.900 --> 00:06:03.160
+Está destruindo agora o Jenkins.
+
+56
+00:06:03.680 --> 00:06:08.320
+Já deletou os dois e vai começar a criar
+
+57
+00:06:08.320 --> 00:06:34.940
+aqui os dois está criando a lá criando web
+
+58
+00:06:34.940 --> 00:06:42.020
+aqui no caso eu coloquei é para ele disparar caso jenkins seja alterado mas eu posso colocar
+
+59
+00:06:42.020 --> 00:06:46.900
+aqui um atributo específico posso colocar aqui por exemplo o name
+
+60
+00:06:46.900 --> 00:06:54.580
+se eu alterar o nome da máquina ele vai recriar o web sei lá qualquer motivo que eu queira especificar
+
+61
+00:06:54.580 --> 00:07:09.760
+isso né aqui ele não vai fazer nada mas aqui ó se eu botar aqui 01 aí eu mudei né botei o atributo name coloco aqui ó apply e olha que interessante ele vai
+
+62
+00:07:09.760 --> 00:07:18.120
+alterar um vai ser o Jenkins ele vai alterar aqui o nome para 01 só que aqui ele dispara um replace
+
+63
+00:07:18.120 --> 00:07:30.440
+porque eu fiz alteração aqui no nome certo se eu botar aqui yes ele vai fazer aqui o destroy para mim mas aí vai fazer só do web
+
+64
+00:07:31.520 --> 00:07:43.640
+se eu colocar aqui ó droplet jenkins ele vai só trocar aqui para mim cadê
+
+65
+00:07:51.160 --> 00:07:52.160
+trocar aqui para mim, cadê? dou um refresh aqui, tá lá o web me matou, tá lá criando
+

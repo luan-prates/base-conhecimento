@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Vamos começar entendendo como trabalhar com o Workflow Call.
+
+2
+00:00:03.720 --> 00:00:09.600
+O Workflow Call é uma trigger do GitHub Actions, onde você vai definir ali no seu workflow.
+
+3
+00:00:10.220 --> 00:00:17.220
+E com ele você vai conseguir declarar que aquele workflow pode ser executado por um outro workflow.
+
+4
+00:00:17.220 --> 00:00:20.700
+Ou seja, vai ser um workflow chamando um workflow.
+
+5
+00:00:20.860 --> 00:00:25.580
+Muito parecido com o que nós fazemos com métodos ou funções em
+
+6
+00:00:25.580 --> 00:00:30.920
+programação então aqui basicamente eu estou pegando um workflow e ao invés de copiar e
+
+7
+00:00:30.920 --> 00:00:36.380
+colar esse workflow eu estou criando ele como se fosse uma função e eu vou poder
+
+8
+00:00:36.380 --> 00:00:41.420
+chamar ele com parâmetros e tudo mais então vamos ver aqui na prática como
+
+9
+00:00:41.420 --> 00:00:48.200
+fazer isso eu vou compartilhar aqui a tela. E eu tenho aqui uma estrutura inicial de workflow.
+
+10
+00:00:48.540 --> 00:00:54.220
+Eu vou deixar aí embaixo na plataforma para você pegar esse mesmo workflow aqui,
+
+11
+00:00:54.540 --> 00:00:58.660
+simplesmente copiar e colar aqui no nosso repositório.
+
+12
+00:00:58.900 --> 00:01:03.740
+Eu vou criar aqui uma nova action e eu vou colocar aqui esse workflow.
+
+13
+00:01:04.260 --> 00:01:04.640
+Beleza?
+
+14
+00:01:04.980 --> 00:01:09.420
+Aqui eu estou simulando uma pipeline CI e CD, botei aqui,
+
+15
+00:01:09.420 --> 00:01:14.560
+CI e CD fake, aí eu botei CI e aqui o CD e simplesmente eu
+
+16
+00:01:14.560 --> 00:01:18.320
+coloquei alguns comandos eco para ele printar aqui algumas
+
+17
+00:01:18.320 --> 00:01:22.920
+actions para mim na execução. Pô Fabrício, mas eu quero ver
+
+18
+00:01:22.920 --> 00:01:26.220
+uma parada prática e tal, Calma, eu quero que você agora
+
+19
+00:01:26.220 --> 00:01:32.580
+entenda os conceitos. Eu quero que você entenda como estruturar aqui a pipeline, como executar
+
+20
+00:01:32.580 --> 00:01:38.620
+a chamada com o workflow call. Depois a gente com certeza vai fazer isso na prática. Mas calma,
+
+21
+00:01:38.720 --> 00:01:48.340
+quero que você se prenda agora no conceito, como estruturar. Então eu vou ver aqui vou fazer um commit e é claro ele vai vir aqui e
+
+22
+00:01:48.340 --> 00:01:55.000
+vai disparar aqui a minha action ou melhor ele não vai disparar action por quê porque eu coloquei ele
+
+23
+00:01:55.000 --> 00:02:03.040
+como workflow dispatch deixa eu até abrir aqui é o fonte para ficar melhor da gente visualizar e como
+
+24
+00:02:03.040 --> 00:02:06.780
+eu não coloquei aqui o evento de push não coloquei aqui a trilha
+
+25
+00:02:06.780 --> 00:02:12.240
+de push ele não disparou mas a gente vai executar ele manualmente aqui deixa eu voltar aqui ó beleza
+
+26
+00:02:12.240 --> 00:02:19.380
+workflow dispatch então ele não executou por conta disso vamos voltar aqui para o repositório e eu
+
+27
+00:02:19.380 --> 00:02:29.160
+vou vir aqui em actions e eu vou executar aqui o ci e CD fake. Como eu disse, ele vai simplesmente executar as etapas que seriam de um CI e CD,
+
+28
+00:02:29.420 --> 00:02:33.140
+para a gente poder visualizar aqui o comportamento.
+
+29
+00:02:33.520 --> 00:02:37.140
+Aqui, basicamente, a mesma coisa que a gente já fez aqui várias vezes,
+
+30
+00:02:37.260 --> 00:02:43.100
+o CI, depois eu vou ter aqui o CD, e aqui eu tenho as etapas de execução.
+
+31
+00:02:43.780 --> 00:02:45.360
+Aqui já terminou.
+
+32
+00:02:45.660 --> 00:02:48.340
+Como se eu estivesse criando aqui uma imagem,
+
+33
+00:02:48.680 --> 00:02:50.440
+executando teste de software,
+
+34
+00:02:50.860 --> 00:02:52.740
+publicando aqui a release,
+
+35
+00:02:52.840 --> 00:02:56.560
+como se eu estivesse fazendo ali um push no repositório Docker,
+
+36
+00:02:56.560 --> 00:02:59.820
+e o CD aqui fazendo o deploy no ambiente.
+
+37
+00:03:00.120 --> 00:03:01.440
+Poderia ser um ambiente Kubernetes,
+
+38
+00:03:01.900 --> 00:03:03.200
+poderia ser um ambiente Cloud,
+
+39
+00:03:03.340 --> 00:03:05.680
+algum serviço de Cloud gerenciado, tanto faz.
+
+40
+00:03:06.020 --> 00:03:07.260
+Aqui, estou simulando.
+
+41
+00:03:07.840 --> 00:03:10.960
+Todo o meu comportamento, toda a minha pipeline aqui,
+
+42
+00:03:11.340 --> 00:03:15.160
+tanto o CI quanto o CD, eu estou com ele no mesmo workflow.
+
+43
+00:03:15.620 --> 00:03:16.980
+Agora, vamos imaginar o seguinte.
+
+44
+00:03:16.980 --> 00:03:21.720
+Puts, cara, eu quero reaproveitar aqui o processo de CD.
+
+45
+00:03:21.900 --> 00:03:24.480
+Eu quero criar ele de forma reaproveitável.
+
+46
+00:03:24.600 --> 00:03:24.960
+Por quê?
+
+47
+00:03:26.720 --> 00:03:33.320
+o processo de cd, eu quero criar ele de forma reaproveitável, porque eu posso querer fazer aqui o deploy em diversos ambientes diferentes, eu posso querer fazer o deploy da minha imagem
+
+48
+00:03:33.320 --> 00:03:40.120
+nesse momento no ambiente de homologação e depois eu quero fazer o mesmo deploy no
+
+49
+00:03:40.120 --> 00:03:51.940
+ambiente de produção, é claro que não vai ser o mesmo ambiente eu vou utilizar parâmetros diferentes mas o modo de fazer o jeitão de fazer aí o meu de ploy é o mesmo eu vou pegar no
+
+50
+00:03:51.940 --> 00:03:57.820
+manifesto vou pegar uma imagem e vou executar no cluster kubernetes então eu vou estar executando
+
+51
+00:03:57.820 --> 00:04:06.540
+as mesmas etapas aí vou pegar isso aqui copiar e colar botar cd homolog cd prod, não, não vou fazer isso
+
+52
+00:04:06.540 --> 00:04:07.800
+eu vou criar isso de forma
+
+53
+00:04:07.800 --> 00:04:10.280
+reaproveitável, depois a gente vai ver como
+
+54
+00:04:10.280 --> 00:04:12.260
+setar ambientes diferentes e tal
+
+55
+00:04:12.260 --> 00:04:14.120
+nos próximos capítulos
+
+56
+00:04:14.120 --> 00:04:16.140
+mas agora o objetivo é tornar
+
+57
+00:04:16.140 --> 00:04:17.620
+isso aqui reaproveitável
+
+58
+00:04:17.620 --> 00:04:20.020
+então o que eu vou fazer aqui, eu vou criar
+
+59
+00:04:20.020 --> 00:04:22.120
+um outro workflow só
+
+60
+00:04:22.120 --> 00:04:23.700
+para o meu processo de cd
+
+61
+00:04:23.700 --> 00:04:25.540
+então vamos ver aqui.
+
+62
+00:04:26.340 --> 00:04:28.760
+Eu vou vir aqui no meu código, certo?
+
+63
+00:04:29.160 --> 00:04:32.560
+E para fazer isso, vou criar aqui um novo arquivo YAML
+
+64
+00:04:32.560 --> 00:04:34.820
+dentro do diretório workflows.
+
+65
+00:04:35.540 --> 00:04:38.900
+De novo, é importante que todos os seus workflows
+
+66
+00:04:38.900 --> 00:04:41.900
+estejam dentro desse diretório workflows.
+
+67
+00:04:42.680 --> 00:04:47.060
+Então, eu vou criar aqui um cd.yaml.
+
+68
+00:04:47.640 --> 00:04:50.360
+Vou botar aqui yaml.
+
+69
+00:04:50.820 --> 00:04:53.740
+Poderia ser o yaml, sem problema nenhum.
+
+70
+00:04:54.000 --> 00:04:54.580
+Yaml, né?
+
+71
+00:04:55.120 --> 00:04:58.880
+E agora, eu vou só declarar aqui a parte inicial,
+
+72
+00:04:59.280 --> 00:05:02.580
+colocando aqui o name como deploy fake.
+
+73
+00:05:02.580 --> 00:05:07.860
+Vou botar aqui deploy fake, para a gente simular aqui o processo como deploy fake, vou botar aqui deploy fake, pra gente simular aqui o processo de
+
+74
+00:05:07.860 --> 00:05:10.560
+deploy, vou botar aqui a minha triga.
+
+75
+00:05:11.200 --> 00:05:18.460
+Como eu quero trabalhar de forma reaproveitável aqui com esse meu workflow de deploy, eu não
+
+76
+00:05:18.460 --> 00:05:23.780
+vou utilizar o workflow dispatch, esse cara aqui eu não posso utilizar, por quê?
+
+77
+00:05:23.780 --> 00:05:27.260
+Porque ele espera que eu execute ele manualmente, que
+
+78
+00:05:27.260 --> 00:05:30.860
+eu vá lá, faça um de um clique e passe os parâmetros e ele
+
+79
+00:05:30.860 --> 00:05:36.320
+faça ali a execução. Também não posso colocar o de push,
+
+80
+00:05:36.320 --> 00:05:40.340
+porque se eu colocar o push, assim que eu fizer o do código,
+
+81
+00:05:40.340 --> 00:05:43.220
+ele vai disparar. E aí, se eu tiver isso também na minha
+
+82
+00:05:43.220 --> 00:05:45.040
+pipeline de CI, ele vai disparar o CI se eu tiver isso também na minha pipeline de CI ele vai
+
+83
+00:05:45.040 --> 00:05:50.860
+disparar o CI e o CD ao mesmo tempo, porque ele vai disparar os dois workflows independentemente,
+
+84
+00:05:50.980 --> 00:05:54.240
+porque os dois são workflows diferentes, eu não quero isso.
+
+85
+00:05:54.240 --> 00:06:02.340
+Então para isso eu vou utilizar aqui o workflow call, para fazer a chamada aqui para o meu
+
+86
+00:06:02.340 --> 00:06:03.780
+workflow, certo?
+
+87
+00:06:03.780 --> 00:06:04.180
+chamada aqui pro meu workflow, certo?
+
+88
+00:06:07.980 --> 00:06:12.300
+E agora, depois disso, eu vou colocar aqui a minha estrutura de jobs. Pô, Fabrício, é só colocar aqui o workflow call?
+
+89
+00:06:12.560 --> 00:06:16.040
+É, tem mais alguns detalhes, a gente vai ver, mas você vai ver que
+
+90
+00:06:16.040 --> 00:06:20.260
+simplesmente colocando aqui o workflow call, ele já vai funcionar.
+
+91
+00:06:20.700 --> 00:06:24.380
+Então, vou pegar aqui a declaração de jobs e a declaração
+
+92
+00:06:24.380 --> 00:06:27.380
+do job vai ser aqui a mesma coisa
+
+93
+00:06:27.380 --> 00:06:34.760
+mesmo estrutura aqui do cd então eu vou pegar esse cara vou recortar porque eu já não vou usar mais
+
+94
+00:06:34.760 --> 00:06:49.600
+ele aqui e eu vou colar ele aqui nos meus jobs eu só vou alterar aqui de cd eu vou colocar aqui no caso deploy, deploy kubernetes, porque agora eu tô fazendo aqui o
+
+95
+00:06:49.600 --> 00:06:56.620
+deploy no kubernetes, ele não é simplesmente aqui mais a minha estrutura de CD ele só vai fazer ali
+
+96
+00:06:56.620 --> 00:07:05.340
+o deploy, então eu vou deixa eu ver aqui o que que aconteceu Deixa eu ver aqui o que tem de errado.
+
+97
+00:07:07.680 --> 00:07:09.600
+Jobs, workflow call.
+
+98
+00:07:10.980 --> 00:07:11.160
+Deixa eu ver mais o que contém.
+
+99
+00:07:11.660 --> 00:07:12.180
+Ah, tá.
+
+100
+00:07:13.480 --> 00:07:13.640
+Aqui no caso tem o needs.
+
+101
+00:07:14.940 --> 00:07:15.940
+Eu trouxe o needs também.
+
+102
+00:07:17.440 --> 00:07:20.920
+Então, eu tirei aqui o needs, porque eu já não dependo mais de outro job.
+
+103
+00:07:21.340 --> 00:07:23.540
+Porque ele estava aqui e eu tirei.
+
+104
+00:07:23.820 --> 00:07:27.980
+Não vai me depender mais do CI, então é isso,
+
+105
+00:07:27.980 --> 00:07:33.980
+tão simples quanto isso, eu vou pegar aqui agora e vou fazer aqui o meu commit no cd,
+
+106
+00:07:33.980 --> 00:07:54.000
+vou adicionar ele aqui e vou botar aqui criação do workflow de deploy, tão simples quanto isso, subo aqui meu código, beleza, já tá aqui criado
+
+107
+00:07:54.000 --> 00:08:06.660
+agora tem um ponto, eu alterei aqui o meu workflow para fazer aqui o reaproveitamento mas agora ficou um buraco aqui no meu
+
+108
+00:08:06.660 --> 00:08:08.380
+CI e CD fake, por quê?
+
+109
+00:08:08.640 --> 00:08:10.340
+porque o meu CD foi embora
+
+110
+00:08:10.340 --> 00:08:12.720
+eu não tenho mais aqui o CD
+
+111
+00:08:12.720 --> 00:08:14.800
+mas eu ainda vou manter aqui
+
+112
+00:08:14.800 --> 00:08:16.660
+o meu continuous
+
+113
+00:08:16.660 --> 00:08:18.540
+delivery, a única
+
+114
+00:08:18.540 --> 00:08:20.180
+diferença vai ser que agora
+
+115
+00:08:20.180 --> 00:08:22.460
+eu vou chamar o workflow de deploy
+
+116
+00:08:22.460 --> 00:08:24.100
+então agora
+
+117
+00:08:24.100 --> 00:08:28.280
+eu vou botar aqui mais ou menos a mesma
+
+118
+00:08:28.280 --> 00:08:38.120
+coisa que tinha antes mas repara que eu não tenho mais aqui o runs on eu não tenho aqui mais a
+
+119
+00:08:38.120 --> 00:08:47.860
+configuração do meu agente de execução porque o agente de execução do workflow tá aqui ó tá aqui no Ubuntu latest esse cara aqui
+
+120
+00:08:47.860 --> 00:08:54.100
+é que eu preciso ter a definição de ambiente porque esse cara agora ele é reaproveitável
+
+121
+00:08:54.100 --> 00:09:08.500
+e tem que ser aí totalmente independente do meu principal então aqui eu só vou botar novamente o job que ele depende do DCI para não executar em paralelo e agora eu vou chamar
+
+122
+00:09:08.500 --> 00:09:16.800
+esse meu workflow aqui de deploy. Então, para isso, eu vou utilizar aqui o use, ou seja, eu estou
+
+123
+00:09:16.800 --> 00:09:29.440
+utilizando um outro workflow. É bem parecido, inclusive, a sintaxe aqui com o da action. Eu tenho aqui o use também, caso eu quisesse colocar aqui.
+
+124
+00:09:29.680 --> 00:09:33.080
+No caso, deixa eu comentar aqui que ele vai habilitar.
+
+125
+00:09:33.320 --> 00:09:36.960
+Poderia colocar aqui o use da action, é mais ou menos ali parecido.
+
+126
+00:09:37.100 --> 00:09:38.940
+Mas é parecido, não é igual.
+
+127
+00:09:40.120 --> 00:09:45.080
+Eu não vou chamar aqui uma action diretamente, eu vou chamar um workflow.
+
+128
+00:09:50.400 --> 00:09:50.620
+E aí como é que eu faço para declarar aqui qual workflow que eu vou chamar?
+
+129
+00:09:58.600 --> 00:09:58.900
+Eu preciso colocar aqui o caminho dele, ou seja, eu preciso colocar o URL aqui do meu repositório.
+
+130
+00:10:04.620 --> 00:10:09.200
+No caso eu posso aproveitar aqui, fsvaula repo reaproveitável, certo? E colocar aqui direto o meu arquivo do workflow.
+
+131
+00:10:09.200 --> 00:10:21.200
+No caso ele está em .github, .github, barra workflows, barra, no caso vai ser o cd.yaml.
+
+132
+00:10:22.040 --> 00:10:28.500
+E aqui é um ponto muito importante, aqui eu apontei para qual o arquivo do meu workflow.
+
+133
+00:10:29.000 --> 00:10:32.300
+Agora, eu preciso colocar aqui também, em seguida,
+
+134
+00:10:32.640 --> 00:10:34.820
+qual a branch que eu vou utilizar.
+
+135
+00:10:35.280 --> 00:10:39.200
+Lembra que eu falei que eu posso criar o reaproveitamento do meu workflow
+
+136
+00:10:39.200 --> 00:10:42.840
+e também executar ele de forma versionada,
+
+137
+00:10:42.920 --> 00:10:44.960
+onde eu tenho uma pipeline mais antiga,
+
+138
+00:10:49.480 --> 00:10:49.900
+que utiliza um workflow mais antigo, e eu vou ter uma pipeline nova, utilizando uma nova versão.
+
+139
+00:11:06.020 --> 00:11:06.300
+Dessa forma aqui, quando eu defino qual versão do workflow que eu vou utilizar, eu não tenho problema nenhum aqui em relação à compatibilidade. Você pode utilizar aqui a branch, você pode utilizar uma tag, caso você tenha criado uma tag,
+
+140
+00:11:13.280 --> 00:11:13.540
+ou você pode também colocar o código hash do commit, que aí vai funcionar da mesma forma aqui.
+
+141
+00:11:13.940 --> 00:11:14.280
+Beleza?
+
+142
+00:11:16.160 --> 00:11:16.360
+Fabrício, acabou só isso?
+
+143
+00:11:17.300 --> 00:11:17.400
+É só isso, cara.
+
+144
+00:11:21.300 --> 00:11:25.760
+Olha como é que é fácil criar aqui o seu reaproveitamento. É claro que tem muito mais coisa que a gente vai ver aqui mas olha é simples
+
+145
+00:11:25.760 --> 00:11:35.660
+não tem muito mistério então agora eu vou vir aqui vou adicionando vou botar aqui alteração
+
+146
+00:11:35.660 --> 00:11:48.180
+no CI meus comentários são ótimos não façam isso em produção no ambiente de vocês. Agora eu fiz aqui o commit, se a gente reparar aqui agora na minha action,
+
+147
+00:11:48.780 --> 00:11:57.080
+olha lá, mudou, eu tenho aqui um CICD fake e eu tenho agora o meu deploy fake, que é o meu workflow de deploy.
+
+148
+00:11:57.420 --> 00:12:07.920
+Se eu olhar aqui no deploy fake, não tenho como executar ele, não tenho como chamar ele aqui porque a minha Trigger é o workflow call
+
+149
+00:12:07.920 --> 00:12:14.880
+ou seja ele espera ser chamado por um outro workflow mas se eu vir aqui se ICD eu posso
+
+150
+00:12:14.880 --> 00:12:29.180
+agora chamar aqui o meu run workflow e ele vai executar aqui da mesma forma ou deveria né deixa eu ver o que que aconteceu deixa eu ver aqui ele não achou
+
+151
+00:12:29.180 --> 00:12:35.240
+deixa eu ver aqui o que que aconteceu ele não achou e a a putz faz certo dá certo né deixa eu
+
+152
+00:12:35.240 --> 00:12:48.160
+ver aqui que eu fiz a aqui ó força do hábito eu coloquei o ar daí no caso aqui eu tinha tirado, botei o YMR vamos botar aqui, faz certo
+
+153
+00:12:48.160 --> 00:12:51.880
+que dá certo
+
+154
+00:12:51.880 --> 00:12:54.460
+erro, vamos botar dessa forma
+
+155
+00:12:54.460 --> 00:12:58.720
+mas vamos fazer aqui o commit de novo e aí vai funcionar
+
+156
+00:12:58.720 --> 00:13:01.660
+vamos ver aqui, actions, beleza
+
+157
+00:13:01.660 --> 00:13:03.720
+se ICD fake, ok
+
+158
+00:13:03.720 --> 00:13:05.260
+vamos executar, run ele. Vamos executar. Run.
+
+159
+00:13:05.640 --> 00:13:08.420
+Ele vai agora executar aqui de novo.
+
+160
+00:13:09.000 --> 00:13:09.320
+Beleza?
+
+161
+00:13:09.380 --> 00:13:10.660
+Agora vem aqui em Actions.
+
+162
+00:13:11.360 --> 00:13:11.820
+Ok.
+
+163
+00:13:13.160 --> 00:13:15.240
+CICD fake, beleza.
+
+164
+00:13:16.240 --> 00:13:18.320
+Ele está aqui executando.
+
+165
+00:13:19.820 --> 00:13:21.000
+Vamos ver aqui.
+
+166
+00:13:21.000 --> 00:13:24.820
+Ele agora está executando aqui de novo.
+
+167
+00:13:24.960 --> 00:13:28.160
+Já executou o CI. E agora ele tá executando aqui de novo já executou o CI e agora ele tá executando
+
+168
+00:13:28.160 --> 00:13:37.580
+o CID mas repara olha só que legal repara aqui o formato da execução ele criou aqui o CI né da
+
+169
+00:13:37.580 --> 00:13:45.880
+mesma forma ficou aqui mesmo estrutura mas você percebe que o CIDI agora aqui, ele criou um sub-item,
+
+170
+00:13:46.140 --> 00:13:49.140
+ele criou aqui mais um item na hierarquia.
+
+171
+00:13:49.400 --> 00:13:51.720
+E se eu vir aqui no sumário, ele me mostra aqui,
+
+172
+00:13:51.920 --> 00:13:53.940
+CIDI barra deploy Kubernetes.
+
+173
+00:13:54.080 --> 00:13:54.420
+Por quê?
+
+174
+00:13:54.620 --> 00:13:57.340
+Porque eu estou invocando aquele meu workflow.
+
+175
+00:13:57.340 --> 00:13:59.980
+E outra coisa muito importante é,
+
+176
+00:14:00.080 --> 00:14:04.740
+você percebe que eu ter executado aqui o meu CIDI fake,
+
+177
+00:14:04.940 --> 00:14:07.480
+não disparou o deploy fake.
+
+178
+00:14:08.180 --> 00:14:16.000
+Na verdade, a execução é feita na própria instância, vamos dizer assim, do CICD fake.
+
+179
+00:14:16.100 --> 00:14:18.560
+Eu não gero aqui uma nova execução.
+
+180
+00:14:18.980 --> 00:14:25.820
+Então, ele não está executando ali como se fosse um outro processo vamos dizer assim então é
+
+181
+00:14:25.820 --> 00:14:33.020
+tudo na mesma execução ali do workflow ele simplesmente pega os comandos do workflow
+
+182
+00:14:33.020 --> 00:14:40.520
+e executa no mesmo processo vamos dizer assim então aqui eu tenho a execução do
+
+183
+00:14:40.520 --> 00:14:46.620
+meu do meu workflow aqui agora de forma reaproveitável.
+
+184
+00:14:47.140 --> 00:14:50.220
+Mas tem um ponto aqui que é muito importante.
+
+185
+00:14:50.900 --> 00:14:57.220
+Dessa forma aqui, eu já comecei a reaproveitar mais a execução aqui do meu workflow.
+
+186
+00:14:58.100 --> 00:15:03.360
+Já consigo fazer diversos deploys no meu ambiente.
+
+187
+00:15:03.820 --> 00:15:09.240
+Mas a gente sabe que toda vez que eu mudo ali o meu ambiente eu posso
+
+188
+00:15:09.240 --> 00:15:15.060
+ter os comportamentos de forma parecida na que simplesmente fazer um depoimento no cobernet mas
+
+189
+00:15:15.060 --> 00:15:21.180
+os parâmetros de execução provavelmente vão ser diferentes eu vou utilizar uma imagem diferente
+
+190
+00:15:21.180 --> 00:15:29.480
+eu vou utilizar um arquivo em uma diferente ou depois em outros ambientes também eu vou ter que sempre trabalhar com parametrização e aqui eu
+
+191
+00:15:29.480 --> 00:15:36.740
+não tenho nada em relação a isso você já viu como criar input no seu workflow
+
+192
+00:15:36.740 --> 00:15:42.440
+utilizando o próprio parâmetro de input e agora a gente precisa fazer a mesma
+
+193
+00:15:42.440 --> 00:15:49.780
+coisa aqui para criar os parâmetros e gerar um reaproveitamento ainda mais eficiente e evoluir aqui esse workflow.
+
+194
+00:15:49.980 --> 00:15:51.700
+Então, vamos fazer isso no próximo vídeo.
+

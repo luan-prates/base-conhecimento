@@ -131,3 +131,9 @@ Nenhuma aula com foco neste tema.
 
 - [A estrutura ideal do projeto](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a01-a-estrutura-ideal-do-projeto.md) — Análise de dados em 10 minutos com Claude Code, 05:22, 5 menções
 - [Criando um DESIGN.md](../cursos/asimov/analista-de-dados/da05-craqueview-projeto/m01-apresentacao-do-projeto/da05-m01-a04-criando-um-design-md.md) — CraqueView (projeto), 09:30, 5 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

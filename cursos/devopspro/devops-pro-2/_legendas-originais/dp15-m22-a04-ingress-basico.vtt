@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Bom, então agora vamos começar a criar os nossos Ingress.
+
+2
+00:00:03.880 --> 00:00:06.920
+E o primeiro que eu vou te mostrar é o Ingress basicão.
+
+3
+00:00:07.040 --> 00:00:11.740
+Ele vai aceitar qualquer requisição vindo de qualquer domínio.
+
+4
+00:00:11.980 --> 00:00:19.640
+Você pode colocar meuecommerce.com, pode colocar seudominio.com, enfim, vai aceitar qualquer domínio.
+
+5
+00:00:19.980 --> 00:00:24.740
+O que vier de chamada ele vai redirecionar sempre para o mesmo service, beleza?
+
+6
+00:00:24.220 --> 00:00:24.520
+O que vier de chamada, ele vai redirecionar sempre para o mesmo service.
+
+7
+00:00:24.940 --> 00:00:25.320
+Beleza?
+
+8
+00:00:28.780 --> 00:00:28.960
+Essa aqui é a forma que não é recomendado você utilizar,
+
+9
+00:00:32.960 --> 00:00:33.420
+porque vai sempre redirecionar para um service apenas.
+
+10
+00:00:34.640 --> 00:00:42.180
+Mas é mais ou menos assim. Eu tenho os três pods, o web page azul, o web page verde e o engine next.
+
+11
+00:00:42.560 --> 00:00:44.180
+Tem o ingress control aqui na frente.
+
+12
+00:00:44.420 --> 00:00:46.900
+Qualquer requisição que eu fizer aqui,
+
+13
+00:00:46.900 --> 00:00:53.840
+não importa qual vai ser a URL, ele vai redirecionar para o service azul, certo? Por isso que eu falei
+
+14
+00:00:53.840 --> 00:01:01.180
+que não é o ideal, porque você com certeza vai ter ali outros serviços, mas vamos começar a partir
+
+15
+00:01:01.180 --> 00:01:08.200
+dele. Primeira coisa que eu vou fazer é vir aqui no meu VSCode e vou adicionar o arquivo aqui
+
+16
+00:01:08.200 --> 00:01:12.200
+ingress.eml para criar os manifestos. Eu vou colocar todos
+
+17
+00:01:12.200 --> 00:01:15.380
+os manifestos aqui no mesmo arquivo.
+
+18
+00:01:16.140 --> 00:01:20.320
+E é importante o seguinte, o ingress é um objeto
+
+19
+00:01:20.320 --> 00:01:23.960
+namespaced. Ele é separado por
+
+20
+00:01:23.960 --> 00:01:27.980
+namespaces. Então é uma boa prática você criar o
+
+21
+00:01:27.980 --> 00:01:34.880
+ingresso junto ali com a aplicação que vai utilizar essa regra de rota certo então beleza vamos
+
+22
+00:01:34.880 --> 00:01:50.320
+começar aqui criando o nosso inglês é a coisa a perna na seguindo aquela estrutura clássica, API version, kind, metadata e aqui também o spec, esses quatro.
+
+23
+00:01:50.320 --> 00:02:01.560
+Aí eu vou colocar aqui o API version, que vai ser o networking.k8s.io barra v1, beleza?
+
+24
+00:02:01.560 --> 00:02:02.300
+v1, beleza?
+
+25
+00:02:03.700 --> 00:02:04.960
+O kind vai ser ingress.
+
+26
+00:02:06.320 --> 00:02:08.140
+O metadata, eu vou
+
+27
+00:02:08.140 --> 00:02:09.580
+colocar aqui name
+
+28
+00:02:09.580 --> 00:02:11.800
+simples
+
+29
+00:02:11.800 --> 00:02:13.360
+ingress.
+
+30
+00:02:13.940 --> 00:02:15.900
+Vou colocar aqui o ingress
+
+31
+00:02:15.900 --> 00:02:17.800
+simples. E agora,
+
+32
+00:02:18.040 --> 00:02:20.240
+eu vou colocar a especificação
+
+33
+00:02:20.240 --> 00:02:22.020
+desse ingress. Primeira coisa que eu tenho
+
+34
+00:02:22.020 --> 00:02:23.740
+que colocar aqui é
+
+35
+00:02:23.740 --> 00:02:26.240
+as minhas rules. A especificação das minhas rules,ira coisa que eu tenho que colocar aqui é as minhas rules,
+
+36
+00:02:26.240 --> 00:02:35.000
+especificação das minhas rules, que são as minhas regras. As minhas regras vão ser baseadas em HTTP,
+
+37
+00:02:35.000 --> 00:02:41.120
+certo? Então no caso eu vou colocar aqui uma regra de HTTP, no caso ele recebe uma lista,
+
+38
+00:02:41.120 --> 00:02:46.940
+e eu não vou especificar host nenhum nenhum porque ele vai aceitar qualquer host, qualquer
+
+39
+00:02:46.940 --> 00:02:55.160
+domínio e eu vou colocar aqui os paths, eu vou declarar também apenas um path, certo?
+
+40
+00:02:55.160 --> 00:02:57.600
+Que no caso vai ser um path raiz.
+
+41
+00:02:58.280 --> 00:03:03.060
+Junto com a declaração do path, eu tenho que botar o path type, né?
+
+42
+00:03:03.180 --> 00:03:05.760
+E aqui no caso eu vou botar o path type, né? E aqui, no caso, eu vou botar o prefix.
+
+43
+00:03:06.140 --> 00:03:11.800
+Calma que eu vou falar sobre o path type prefix e o exec mais na frente.
+
+44
+00:03:11.900 --> 00:03:16.120
+Aqui eu quero um basicão, não vamos aprofundar ainda em detalhes.
+
+45
+00:03:16.500 --> 00:03:18.400
+Só a estrutura básica, realmente.
+
+46
+00:03:18.880 --> 00:03:23.220
+Path type prefix, aí eu vou estruturar aqui o backend,
+
+47
+00:03:23.580 --> 00:03:27.120
+que é para onde que ele vai redirecionar a chamada,
+
+48
+00:03:27.620 --> 00:03:34.060
+e no caso eu vou redirecionar para um service, onde eu vou especificar o nome do service,
+
+49
+00:03:34.580 --> 00:03:39.520
+aqui em name, que no caso vai ser o webblue, certo?
+
+50
+00:03:39.680 --> 00:03:48.160
+E a porta, que no caso vai ter o número 80, beleza? Essa aqui é a criação
+
+51
+00:03:48.160 --> 00:03:52.100
+de um ingress simples, basicão, recebendo qualquer
+
+52
+00:03:52.100 --> 00:03:55.560
+requisição e redirecionando para o mesmo lugar
+
+53
+00:03:55.560 --> 00:03:58.680
+no caso aqui para o WebBlue, então
+
+54
+00:03:58.680 --> 00:04:03.640
+essa estrutura, o API version, o kind, metadata
+
+55
+00:04:03.640 --> 00:04:08.300
+o spec, onde eu vou ter as rules, definidos
+
+56
+00:04:08.300 --> 00:04:15.100
+aqui uma lista de HTTP, no caso um só, aqui, paths, eu vou definir o spec, poderia ter
+
+57
+00:04:15.100 --> 00:04:31.380
+mais paths aqui também, calma, a gente vai ver mais sobre isso na frente, mas basicamente é isso aqui. Eu vou vir aqui e vou aplicar o kubectl apply-f ingress.
+
+58
+00:04:31.820 --> 00:04:32.460
+Certo?
+
+59
+00:04:32.780 --> 00:04:36.600
+Configurou aqui, kubectl, get ingress.
+
+60
+00:04:36.720 --> 00:04:37.240
+Vamos ver.
+
+61
+00:04:37.240 --> 00:04:43.780
+Ele me dá o ingress que eu coloquei, o host e aqui o endereço.
+
+62
+00:04:44.180 --> 00:04:47.380
+No caso aqui o endereço vai ser o endereço do
+
+63
+00:04:47.380 --> 00:04:50.400
+test que ele vai acessar. Certo?
+
+64
+00:04:51.380 --> 00:04:55.760
+Então agora eu vou executar
+
+65
+00:04:55.760 --> 00:04:57.320
+esse cara. Vamos lá.
+
+66
+00:04:58.820 --> 00:05:08.620
+Vamos ver aqui. 127.0.1.nip.io
+
+67
+00:05:08.620 --> 00:05:12.320
+Mas, mesmo assim, bateu 404.
+
+68
+00:05:12.420 --> 00:05:13.620
+O que aconteceu aqui?
+
+69
+00:05:14.620 --> 00:05:16.440
+Pô, ele não deveria estar funcionando?
+
+70
+00:05:17.060 --> 00:05:18.420
+O que eu esqueci aqui?
+
+71
+00:05:18.760 --> 00:05:23.120
+Se você olhar no terminal, aqui no get ingress,
+
+72
+00:05:23.120 --> 00:05:30.720
+o ingress class tá como none, eu não defini o ingress class.
+
+73
+00:05:31.080 --> 00:05:37.600
+Lembra que eu falei lá atrás que todo o ingress é vinculado a um ingress controller?
+
+74
+00:05:38.100 --> 00:05:47.500
+No caso aqui eu só tenho um ingress controller rodando no meu cluster kubernetes mas eu preciso vincular esse ingress essa regra de
+
+75
+00:05:47.500 --> 00:05:54.280
+rota ao ingress controller através do ingress class e como é que eu sei quais ingress class que eu
+
+76
+00:05:54.280 --> 00:06:07.140
+tenho disponíveis eu executo kubectl get ingress class ah lá aí vai me dar aqui no caso eu tenho aqui o enginex vamos lá no enginex
+
+77
+00:06:07.140 --> 00:06:14.940
+vamos lá voltar no meu ingress e aqui eu vou especificar o ingress class name o
+
+78
+00:06:14.940 --> 00:06:22.320
+nome da classe do ingress no caso enginex agora sim
+
+79
+00:06:22.320 --> 00:06:30.500
+aplico aqui configured trocou vamos lá vamos ver funcionou certo então faz certo que dá
+
+80
+00:06:30.500 --> 00:06:37.940
+certo você precisa especificar o ingress class name se você criar sua regra lá de rota com o
+
+81
+00:06:37.940 --> 00:06:45.500
+ingress não funcionar assim de cara dá uma olhada que você pode ter esquecido o ingress class name, assim como eu não coloquei aqui.
+
+82
+00:06:46.100 --> 00:06:46.400
+Certo?
+
+83
+00:06:46.520 --> 00:06:50.620
+Aqui, ó, quer ver qual é o ingress class que você tem disponível,
+
+84
+00:06:51.000 --> 00:06:54.680
+é só executar o kubectl get ingress class.
+
+85
+00:06:54.920 --> 00:06:55.180
+Ok?
+
+86
+00:06:55.720 --> 00:07:00.560
+Bom, então esse aqui é o mais básico que eu posso criar.
+
+87
+00:07:00.560 --> 00:07:05.680
+Se eu vir aqui e colocar um subdomínio desse cara
+
+88
+00:07:05.680 --> 00:07:07.640
+colocando aqui, sei lá
+
+89
+00:07:07.640 --> 00:07:12.620
+teste.127.0.1
+
+90
+00:07:12.620 --> 00:07:14.320
+ele vai lá, vai funcionar
+
+91
+00:07:14.320 --> 00:07:15.700
+também, por quê?
+
+92
+00:07:15.840 --> 00:07:17.940
+porque vai aceitar qualquer host
+
+93
+00:07:17.940 --> 00:07:20.080
+pra redirecionar, beleza?
+
+94
+00:07:20.280 --> 00:07:21.920
+então agora, vamos
+
+95
+00:07:21.920 --> 00:07:23.860
+mudar um pouquinho esse cara
+
+96
+00:07:23.860 --> 00:07:30.200
+vamos colocar algumas regrinhas a mais nesse acesso às páginas
+
+97
+00:07:30.200 --> 00:07:36.360
+e também poder utilizar as outras páginas, porque por enquanto eu não estou podendo aqui utilizar.
+
+98
+00:07:37.120 --> 00:07:37.880
+Certo? Vamos lá.
+

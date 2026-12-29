@@ -1,0 +1,1014 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.100
+Então vamos otimizar aqui o nosso deploy.
+
+2
+00:00:02.520 --> 00:00:04.660
+Mas o primeiro passo aqui é o seguinte.
+
+3
+00:00:05.100 --> 00:00:09.660
+Eu tenho que primeiro ter o ambiente para poder fazer esse deploy.
+
+4
+00:00:09.800 --> 00:00:12.680
+Já que eu vou fazer aqui o deploy no ambiente Kubernetes.
+
+5
+00:00:13.060 --> 00:00:16.140
+Primeira coisa, eu tenho que ter esse ambiente.
+
+6
+00:00:16.700 --> 00:00:19.980
+Aqui no caso, eu já tenho um cluster Kubernetes.
+
+7
+00:00:19.980 --> 00:00:24.520
+Se eu executar aqui o kubectl get nodes, eu tenho aqui um cluster Kubernetes criado.
+
+8
+00:00:24.640 --> 00:00:31.120
+Por acaso, aqui eu estou rodando no Azure, estou utilizando o AKS, certo?
+
+9
+00:00:31.360 --> 00:00:36.360
+Mas você pode utilizar o EKS, você pode utilizar a AWS,
+
+10
+00:00:36.800 --> 00:00:39.180
+a AWS e a EKS são os mesmos, mas tudo bem.
+
+11
+00:00:39.460 --> 00:00:43.380
+Você pode utilizar o AKS e você pode utilizar também a DigitalOcean,
+
+12
+00:00:43.440 --> 00:00:45.580
+como a gente fez na primeira aula,
+
+13
+00:00:45.580 --> 00:00:50.380
+pode utilizar também um Cluster Kubernetes on-premises, não tem problema nenhum. O importante
+
+14
+00:00:50.380 --> 00:00:56.920
+é que o Cluster Kubernetes seja acessível pela internet, para que o agente do GitHub Actions
+
+15
+00:00:56.920 --> 00:01:03.100
+consiga acessar, mas você pode utilizar aqui qualquer um. Só é importante você ter o arquivo
+
+16
+00:01:03.100 --> 00:01:05.340
+kubiconfig porque a gente vai usar ele aqui pra fazer a
+
+17
+00:01:05.340 --> 00:01:10.500
+configuração. Então, eu não vou entrar aqui em detalhe em relação a criação de porque a gente
+
+18
+00:01:10.500 --> 00:01:16.800
+já fez. Então, eu vou voltar aqui pro projeto e outra coisa que é muito importante fazer aqui é
+
+19
+00:01:16.800 --> 00:01:29.080
+fazer a configuração dos né? Que eu sou que eu vou utilizar aqui no meu projeto. Eu tenho aqui o Docker Hub Username, que é o usuário do meu Docker Hub.
+
+20
+00:01:29.360 --> 00:01:33.560
+Eu tenho aqui o Docker Hub Token, que é a senha que eu utilizo.
+
+21
+00:01:33.880 --> 00:01:36.320
+E eu tenho também aqui o K8s Config.
+
+22
+00:01:36.320 --> 00:01:48.340
+Então, eu vou vir aqui em repositório e vou fazer essas configurações de credenciais vamos ver aqui em séries no repositor
+
+23
+00:01:48.340 --> 00:01:57.040
+a gente já fez aqui algumas vezes vou vir aqui em secret variables actions e vou vir aqui em
+
+24
+00:01:57.040 --> 00:02:08.880
+repositório secret vou criar aqui as novas secret no caso vamos ser aqui o docker hub username eu vou colocar aqui o meu usuário
+
+25
+00:02:08.880 --> 00:02:34.820
+Fabrício Veronese certo vou colocar aqui o docker hub token certo e aí no caso aqui eu vou puxar rapidinho aqui para colocar o meu minha senha beleza ok beleza
+
+26
+00:02:34.820 --> 00:02:54.240
+vou voltar e agora eu também vou adicionar o k8s config deixa eu pegar ele aqui. Cadê? K8s config. Certo? Vou botar aqui. E agora eu vou abrir aqui
+
+27
+00:02:54.240 --> 00:03:09.900
+o universo code. Code barra kube config. Vou pegar aqui o corpo do meu kubiconfig, vou copiar aqui, vamos colocar aqui e vou dar um
+
+28
+00:03:09.900 --> 00:03:17.520
+add secrets. Beleza, então adicionei aqui tudo, tá tudo aqui adicionado, vamos lá, agora com tudo
+
+29
+00:03:17.520 --> 00:03:23.880
+isso aqui configurado eu posso testar para ver se minha pipeline está funcionando. É sempre
+
+30
+00:03:23.880 --> 00:03:26.880
+importante antes de você começar a refatorar sua pipeline você ver se minha pipeline está funcionando. É sempre importante, antes de você começar a refatorar a sua pipeline,
+
+31
+00:03:27.040 --> 00:03:31.600
+você ver se ela está realmente funcionando com todos os comportamentos ali esperados.
+
+32
+00:03:32.040 --> 00:03:35.800
+Outro ponto importante aqui também, que no meu caso aqui não vai ter problema,
+
+33
+00:03:35.800 --> 00:03:41.260
+mas no seu caso aí vai ter, é você mudar aqui as tags das imagens.
+
+34
+00:03:41.400 --> 00:03:47.280
+Você pegar aqui onde está a Fabrício Veronese, colocar aqui o seu namespace da imagem
+
+35
+00:03:47.280 --> 00:03:54.420
+e aqui no manifesto do Kubernetes também. Então, vamos fazer aqui o nosso teste, no caso aqui ele faz
+
+36
+00:03:54.420 --> 00:04:05.600
+tanto pelo push da main quanto no workflow dispatch. Eu vou vir aqui em actions. Como eu fiz um fork, ele não habilitou ainda aquela action, né?
+
+37
+00:04:05.660 --> 00:04:06.440
+Aqui em meu workflow.
+
+38
+00:04:06.860 --> 00:04:08.360
+Então, eu vou habilitar aqui.
+
+39
+00:04:09.040 --> 00:04:11.040
+Eu entendo que vai habilitar e tal.
+
+40
+00:04:11.300 --> 00:04:15.120
+Eu venho aqui em CI e CD e vou rodar esse cara manualmente.
+
+41
+00:04:15.280 --> 00:04:17.340
+Deixa ele executar.
+
+42
+00:04:18.240 --> 00:04:19.920
+Vamos ver aqui o que vai acontecer.
+
+43
+00:04:20.720 --> 00:04:21.500
+CI e CD.
+
+44
+00:04:22.220 --> 00:04:25.580
+Vamos esperar ele terminar todo o processo aqui. Tem que ficar verdinho tanto o CI quanto o CD. Vamos esperar ele terminar todo o processo aqui
+
+45
+00:04:25.580 --> 00:04:27.960
+Tem que ficar verdinho, tanto CIE quanto CD
+
+46
+00:04:27.960 --> 00:04:29.120
+Vamos esperar ele acabar
+
+47
+00:04:29.120 --> 00:04:32.740
+Aqui, ele terminou o processo de CIE e CD
+
+48
+00:04:32.740 --> 00:04:36.160
+Executou aqui o CIE, subiu aqui a imagem
+
+49
+00:04:36.160 --> 00:04:39.860
+Executou aqui também o CD
+
+50
+00:04:39.860 --> 00:04:41.640
+Fazendo aqui o deploy
+
+51
+00:04:41.640 --> 00:04:45.540
+Se eu vir aqui agora no meu repositório
+
+52
+00:04:45.540 --> 00:04:46.860
+deixa eu puxar aqui
+
+53
+00:04:46.860 --> 00:04:49.140
+vir aqui em hub.doc
+
+54
+00:04:49.140 --> 00:04:51.040
+deixa eu autenticar aqui primeiro
+
+55
+00:04:51.040 --> 00:04:52.180
+rapidinho
+
+56
+00:04:52.180 --> 00:04:55.000
+botar aqui minha senha, meu usuário
+
+57
+00:04:55.000 --> 00:04:57.440
+beleza, se eu vir aqui
+
+58
+00:04:57.440 --> 00:04:59.540
+ele acabou de fazer
+
+59
+00:04:59.540 --> 00:05:01.300
+aqui o push da imagem
+
+60
+00:05:01.300 --> 00:05:03.420
+inclusive ele tem várias imagens aqui
+
+61
+00:05:03.420 --> 00:05:08.800
+mais antigas, que eu já usei ele antes aqui nos capítulos.
+
+62
+00:05:08.940 --> 00:05:10.100
+Mas não tem problema.
+
+63
+00:05:10.620 --> 00:05:13.160
+Eu tenho aqui a minha imagem latest aqui, a V1.
+
+64
+00:05:13.260 --> 00:05:19.160
+No caso, ele voltou para a V1 aqui porque eu comecei aqui o repositório zerado de novo.
+
+65
+00:05:19.160 --> 00:05:26.180
+Mas aí, se você estiver usando um repositório que você já estava utilizando ele vai estar aqui com outros
+
+66
+00:05:26.180 --> 00:05:32.660
+valores não tem problema então o que que eu vou fazer aqui agora eu vou fazer o reaproveitamento
+
+67
+00:05:32.660 --> 00:05:53.920
+dessa pipeline aqui desse fluxo desse processo de CD certo então aqui o que que eu vou ter que fazer? Eu vou ter que criar aqui um outro arquivo, e aí eu vou chamar de deploy, vamos lá, deploy.eml, certo?
+
+68
+00:05:54.620 --> 00:05:59.800
+E aqui, essa minha etapa aqui de cd, eu vou copiar.
+
+69
+00:06:00.200 --> 00:06:10.420
+Mas antes, eu vou declarar aqui os outros elementos que eu preciso. Preciso aqui do name, e aí eu vou chamar de deploy no kubernetes, certo?
+
+70
+00:06:10.860 --> 00:06:13.220
+Vou botar aqui kubernetes, beleza.
+
+71
+00:06:13.820 --> 00:06:18.880
+Vou declarar aqui a minha trig, que no caso, para ele ser reaproveitável,
+
+72
+00:06:18.880 --> 00:06:25.880
+onde o meu workflow pode ser chamado por outros workflows workflows eu vou utilizar o workflow call
+
+73
+00:06:25.880 --> 00:06:30.680
+poderia colocar aqui o repository dispatch poderia mas eu teria que passar
+
+74
+00:06:30.680 --> 00:06:37.100
+o arquivo kubiconfig dentro do json tal não sei se eu faria dessa forma
+
+75
+00:06:37.100 --> 00:06:45.160
+não tá é esse processo de cd é acho mais eficiente colocar assim com o workflow call.
+
+76
+00:06:48.360 --> 00:06:48.880
+Então, vou deixar aqui dessa forma por enquanto.
+
+77
+00:06:51.820 --> 00:06:52.280
+E aqui eu vou declarar os meus jobs.
+
+78
+00:06:56.160 --> 00:06:56.480
+Vou declarar aqui quais são as etapas que eu vou colocar.
+
+79
+00:07:00.020 --> 00:07:00.820
+E aí sim, vou pegar aqui o main, vou copiar aqui o cd,
+
+80
+00:07:04.260 --> 00:07:08.480
+vou colar aqui no meu job. Deixa eu copiar aqui conteúdo a mais
+
+81
+00:07:08.480 --> 00:07:10.860
+Então tem aqui declarado o CD
+
+82
+00:07:10.860 --> 00:07:11.900
+Vou tirar o NIF
+
+83
+00:07:11.900 --> 00:07:16.440
+Porque eu não dependo mais desse job anterior
+
+84
+00:07:16.440 --> 00:07:19.320
+Só vou ter aqui independente
+
+85
+00:07:19.320 --> 00:07:21.600
+E aí eu vou colocar aqui o nome do meu job
+
+86
+00:07:21.600 --> 00:07:30.020
+Como deploy K8S C certo? dessa forma aqui e agora eu tenho que
+
+87
+00:07:30.020 --> 00:07:41.800
+mexer aqui nas configurações do meu deploy aqui com esse workflow porque o que acontece
+
+88
+00:07:41.800 --> 00:07:46.660
+aqui eu tenho declarado aqui o meu arquivo de
+
+89
+00:07:46.660 --> 00:07:52.120
+deployment e eu tenho também aqui a minha imagem eu tenho aqui já direto no
+
+90
+00:07:52.120 --> 00:07:58.360
+workflow e aí dessa forma acaba que eu não tenho o reaproveitamento desse
+
+91
+00:07:58.360 --> 00:08:09.180
+workflow porque porque ele não tá parametrizável então eu preciso alterar esses caras aqui além disso eu também preciso alterar aqui os
+
+92
+00:08:09.180 --> 00:08:17.520
+meus o meu secret aqui eu tenho que botar aqui o secret recebendo o kubiconfig no nosso caso
+
+93
+00:08:17.520 --> 00:08:26.620
+aqui específico eu vou deixar dessa forma aqui o k8 config, porque eu vou passar o secret por herança.
+
+94
+00:08:27.020 --> 00:08:30.660
+Então, vou deixar dessa forma, ele já está pegando aqui do repositório, até porque
+
+95
+00:08:30.660 --> 00:08:37.140
+eu estou no mesmo repositório, vou deixar assim mesmo que vai me atender tranquilamente.
+
+96
+00:08:37.780 --> 00:08:46.600
+Aqui o manifesto, eu posso deixar dessa forma também, porque como eu estou no mesmo repositório, vai ser sempre o mesmo arquivo,
+
+97
+00:08:47.040 --> 00:08:51.920
+não tem problema. Mas como eu quero deixar reaproveitável, de repente trabalhar com outros
+
+98
+00:08:51.920 --> 00:09:00.340
+ambientes e por aí vai, eu vou alterar aqui também e vou gerar um input. Então, eu vou criar aqui o
+
+99
+00:09:00.340 --> 00:09:06.840
+input para o meu manifesto e também para minhas imagem para minhas imagens que eu vou alterar então
+
+100
+00:09:06.840 --> 00:09:15.000
+aqui no workflow call eu vou botar aqui é manifesto até copiar aqui para ficar o mesmo valor
+
+101
+00:09:15.000 --> 00:09:29.300
+colocar aqui manifesto ele vai ser do tipo string não vou colocar aqui a botar aqui no caso inputs, faz certo que dá certo, aí sim, manifest, certo?
+
+102
+00:09:29.840 --> 00:09:36.720
+E aqui eu vou declarar o type como string, que eu vou receber realmente uma string,
+
+103
+00:09:37.280 --> 00:09:46.000
+não vou botar default, vou botar ele aqui como required, ele vai ser obrigatório, e aqui em description, eu vou colocar aqui
+
+104
+00:09:46.000 --> 00:09:47.880
+uma descrição que vão ser os
+
+105
+00:09:47.880 --> 00:09:50.000
+arquivos de manifesto
+
+106
+00:09:51.040 --> 00:09:51.640
+para
+
+107
+00:09:51.640 --> 00:09:52.820
+deploy
+
+108
+00:09:52.820 --> 00:09:55.480
+para deploy
+
+109
+00:09:55.480 --> 00:09:58.080
+beleza, ok, alterei
+
+110
+00:09:58.080 --> 00:09:59.960
+aqui, agora eu vou botar
+
+111
+00:09:59.960 --> 00:10:02.220
+as imagens, vou definir
+
+112
+00:10:02.220 --> 00:10:03.840
+aqui as imagens
+
+113
+00:10:03.840 --> 00:10:25.960
+que eu vou utilizar e aqui no caso vão ser iguais também, vou colocar aqui como tipo string, required verdadeiro e aqui eu vou botar imagens que serão alteradas nos manifestos.
+
+114
+00:10:26.620 --> 00:10:27.040
+Certo?
+
+115
+00:10:27.880 --> 00:10:29.840
+Dessa forma aqui.
+
+116
+00:10:30.180 --> 00:10:32.360
+Ok? E agora
+
+117
+00:10:32.360 --> 00:10:33.340
+é isso aqui.
+
+118
+00:10:33.860 --> 00:10:35.620
+Por enquanto é isso aqui.
+
+119
+00:10:35.980 --> 00:10:37.840
+Eu vou deixar aqui o repositório. Poderia
+
+120
+00:10:37.840 --> 00:10:39.440
+parametrizar o repositório também,
+
+121
+00:10:40.100 --> 00:10:41.960
+mas no caso aqui não vou, porque eu vou
+
+122
+00:10:41.960 --> 00:10:44.300
+deixar no mesmo repositório, então não precisa.
+
+123
+00:10:44.920 --> 00:10:51.780
+Vou deixar aqui só realmente parametrizado o manifesto, a imagem e o secret eu vou passar por herança.
+
+124
+00:10:51.780 --> 00:11:00.860
+E agora eu vou vir aqui e vou alterar para ele pegar aqui os inputs.manifest, beleza?
+
+125
+00:11:10.240 --> 00:11:15.460
+beleza e aqui no próximo eu vou colocar pra ele pegar aqui o das imagens beleza então dessa forma aqui eu já parametrizei que eu precisava o secret eu vou passar
+
+126
+00:11:15.460 --> 00:11:21.520
+por herança eu já consigo reaproveitar esse cara agora vou alterar aqui no meu
+
+127
+00:11:21.520 --> 00:11:27.180
+main.yml na minha pipeline pipeline que vai ser executada.
+
+128
+00:11:27.780 --> 00:11:31.080
+E aqui no caso, eu vou trocar aqui o cd.
+
+129
+00:11:31.900 --> 00:11:33.200
+Vou remover o que está aqui.
+
+130
+00:11:33.700 --> 00:11:39.380
+Vou trocar aqui, vou remover esse runzone, porque eu não preciso do agente de build,
+
+131
+00:11:39.380 --> 00:11:43.180
+ou melhor, o agente de execução aqui nesse job.
+
+132
+00:11:43.460 --> 00:11:45.600
+Não preciso ter ali o runner declarado,
+
+133
+00:11:45.680 --> 00:11:47.980
+porque eu vou chamar outro workflow.
+
+134
+00:11:48.380 --> 00:11:49.420
+O needs eu vou manter,
+
+135
+00:11:49.720 --> 00:11:52.000
+porque eu preciso que ele seja executado
+
+136
+00:11:52.000 --> 00:11:55.100
+só depois que o CI seja executado.
+
+137
+00:11:55.100 --> 00:11:57.180
+E agora, aqui no caso,
+
+138
+00:11:57.360 --> 00:12:00.580
+eu vou declarar aqui o uses,
+
+139
+00:12:01.080 --> 00:12:04.960
+para poder utilizar lá o meu workflow.
+
+140
+00:12:07.860 --> 00:12:13.680
+Que no caso, eu vou até pegar aqui a url copiei aqui tudo mas não tem problema
+
+141
+00:12:13.680 --> 00:12:19.200
+copiei a imagem que eu deveria e aí eu coloco aqui é primeira pipeline cicd
+
+142
+00:12:19.200 --> 00:12:26.900
+barra ponto github pra ficar mais fácil posso vir aqui no arquivo, clicar com o botão direito,
+
+143
+00:12:27.340 --> 00:12:34.200
+copy relative path, para ficar mais fácil, para não fazer besteirinha na hora de copiar aqui.
+
+144
+00:12:34.940 --> 00:12:41.220
+Então, github workflows deploy.yaml, porque eu estou trabalhando no mesmo repositório,
+
+145
+00:12:41.220 --> 00:12:45.600
+eu teria que colocar aqui outro repositório, caso estivesse no repositório remoto, não no mesmo repositório, eu teria que colocar aqui outro repositório caso estivesse em outro
+
+146
+00:12:45.600 --> 00:12:48.160
+no repositório remoto, não no
+
+147
+00:12:48.160 --> 00:12:49.720
+mesmo, e aqui no caso
+
+148
+00:12:49.720 --> 00:12:52.220
+eu vou botar a branch que vai ser a main
+
+149
+00:12:52.220 --> 00:12:53.860
+eu já estou trabalhando aqui na main
+
+150
+00:12:53.860 --> 00:12:55.620
+então vou colocar
+
+151
+00:12:55.620 --> 00:12:57.920
+aqui, acabou? Não
+
+152
+00:12:57.920 --> 00:12:59.460
+por quê? Porque agora
+
+153
+00:12:59.460 --> 00:13:02.280
+além da declaração aqui de uso
+
+154
+00:13:02.280 --> 00:13:03.200
+desse workflow
+
+155
+00:13:03.200 --> 00:13:07.120
+esse workflow que eu estou reaproveitando,
+
+156
+00:13:07.540 --> 00:13:10.780
+eu tenho que passar aqui também o if,
+
+157
+00:13:11.640 --> 00:13:15.560
+para passar aqui como parâmetro os elementos,
+
+158
+00:13:15.560 --> 00:13:22.560
+as variáveis que eu declarei aqui nesse meu workflow reaproveitável.
+
+159
+00:13:30.560 --> 00:13:38.060
+esse meu workflow reaproveitável. Então eu vou colocar aqui manifestes como o k8s barra deployment. Aí eu vou fazer aqui o mesmo esquema, copiar aqui o relativo ipf, dessa forma.
+
+160
+00:13:38.060 --> 00:13:44.060
+E também vou colocar a imagens, o images. Deixa eu pegar ele aqui.
+
+161
+00:13:48.280 --> 00:13:56.020
+Images, vou copiar e colar para ficar mais fácil, para eu não errar, beleza, e, ah não, putz, fiz aqui copiando aqui do mesmo,
+
+162
+00:13:56.160 --> 00:14:02.300
+copiei de um e colei aqui, deixa eu até ver se está certo, images, images, beleza, e
+
+163
+00:14:02.300 --> 00:14:06.000
+agora eu vou passar aqui a imagem que eu vou usar como depois no
+
+164
+00:14:06.000 --> 00:14:13.680
+caso vai ser essa aqui essa imagem aqui que eu vou alterar então beleza declarei
+
+165
+00:14:13.680 --> 00:14:17.440
+aqui agora também preciso passar os meus
+
+166
+00:14:17.440 --> 00:14:30.140
+secrets certo que no caso eu vou passar por herança vai ser aqui em Eritz dessa forma aqui deixa eu ver aqui que aconteceu
+
+167
+00:14:31.640 --> 00:14:50.620
+botei um S aqui e agora vamos lá executar esse cara subir aqui primeiro tudo e ver se funcionou refatorando a pipeline beleza
+
+168
+00:14:51.460 --> 00:15:00.080
+e agora eu subo aqui ok executei e agora vamos para a hora da verdade ver se vai funcionar a
+
+169
+00:15:00.080 --> 00:15:05.220
+lá como eu subi o código ele já começou aqui a executar.
+
+170
+00:15:05.400 --> 00:15:08.060
+E agora a gente vai ver se ele vai funcionar.
+
+171
+00:15:08.180 --> 00:15:14.300
+Aqui no caso eu não vou fazer corte para ver aqui se realmente vai funcionar direitinho.
+
+172
+00:15:14.300 --> 00:15:21.960
+Vai fazer aqui o build da imagem, depois ele vai fazer o push e vai depois fazer aqui o deploy.
+
+173
+00:15:22.080 --> 00:15:25.940
+Vamos ver aqui o processo na íntegra e rodando aqui sem corte
+
+174
+00:15:26.920 --> 00:15:28.180
+e esse também se der erro
+
+175
+00:15:28.180 --> 00:15:29.460
+eu vou parar aqui
+
+176
+00:15:29.460 --> 00:15:32.200
+eu vou ajustar com você vendo
+
+177
+00:15:32.200 --> 00:15:34.440
+porque eu quero que você veja isso
+
+178
+00:15:34.440 --> 00:15:35.700
+então
+
+179
+00:15:35.700 --> 00:15:37.500
+está aqui, executando o post
+
+180
+00:15:37.500 --> 00:15:39.720
+beleza, agora começou aqui
+
+181
+00:15:39.720 --> 00:15:40.640
+o deploy
+
+182
+00:15:40.640 --> 00:15:42.300
+certo
+
+183
+00:15:42.300 --> 00:15:59.000
+vamos lá, beleza olha lá beleza foi executou fez aqui o meu deploy beleza show de bola
+
+184
+00:15:59.000 --> 00:16:10.400
+se eu vir aqui no terminal vamos ver aqui já foi executou se eu vir aqui no terminal vamos ver aqui ó já foi executou se eu vir aqui no terminal kubectl get pods
+
+185
+00:16:10.400 --> 00:16:32.240
+vamos ver a lá opa não fez aqui nenhuma alter, ver o que ele fez, vamos ver o que ele fez aqui,
+
+186
+00:16:33.100 --> 00:16:46.060
+no caso aqui, ele está com primeira pipeline cicd, aí está como se eu estivesse trabalhando com o latest. Vamos dar uma olhada aqui no que aconteceu.
+
+187
+00:16:47.640 --> 00:17:33.280
+Vamos ver aqui. Vamos lá, aqui o images, ok, images aqui ok também. No caso aqui, aparentemente tudo ok e imagens o manifesto botar aqui botar aqui sim sei agora deixa eu ver aqui o run images beleza aqui no caso deploy.yml e aqui
+
+188
+00:17:33.280 --> 00:17:49.240
+cadê ele opa pegar aqui primeira pipeline cisg aqui ó meu manifesto está errado aqui ó meu depoi está errado primeiro aqui
+
+189
+00:17:49.240 --> 00:17:56.440
+importante ver isso aqui ó a lá não tava aqui funcionando não ia funcionar porque
+
+190
+00:17:56.440 --> 00:18:06.200
+ele estava usando aqui ó a imagem diferente então é por isso que é importante sempre conferir beleza ok
+
+191
+00:18:06.200 --> 00:18:08.800
+e agora
+
+192
+00:18:08.800 --> 00:18:09.920
+vamos botar aqui
+
+193
+00:18:09.920 --> 00:18:11.240
+alteração
+
+194
+00:18:11.240 --> 00:18:13.500
+faz certo
+
+195
+00:18:13.500 --> 00:18:16.120
+que dá certo
+
+196
+00:18:16.120 --> 00:18:17.520
+01
+
+197
+00:18:17.520 --> 00:18:19.980
+vai ser só o único
+
+198
+00:18:19.980 --> 00:18:21.380
+primeiro e único
+
+199
+00:18:21.380 --> 00:18:23.120
+então vamos lá
+
+200
+00:18:23.120 --> 00:18:25.680
+inclusive na primeira execução que eu fiz
+
+201
+00:18:25.680 --> 00:18:28.300
+Ele acabou funcionando porque eu tinha a imagem lá
+
+202
+00:18:28.300 --> 00:18:30.680
+E não acabou fazendo aqui o deploy
+
+203
+00:18:30.680 --> 00:18:31.840
+Como eu queria
+
+204
+00:18:31.840 --> 00:18:33.040
+Da versão aqui
+
+205
+00:18:33.040 --> 00:18:36.500
+Que eu realmente fiz o deploy
+
+206
+00:18:36.500 --> 00:18:38.200
+A pipeline executou
+
+207
+00:18:38.200 --> 00:18:39.880
+Pegando uma imagem
+
+208
+00:18:39.880 --> 00:18:41.560
+Que eu tenho lá no repositório
+
+209
+00:18:41.560 --> 00:18:42.360
+Mas não tem problema
+
+210
+00:18:42.360 --> 00:18:45.060
+O objetivo aqui é a gente fazer esse reaproveitamento.
+
+211
+00:18:45.200 --> 00:18:46.600
+Então, está tudo certo.
+
+212
+00:18:47.220 --> 00:18:48.180
+Vamos lá de novo.
+
+213
+00:18:48.480 --> 00:18:48.740
+CI.
+
+214
+00:18:49.480 --> 00:18:52.920
+Por isso que eu falo, cara, eu não corto isso aqui porque eu quero que você veja.
+
+215
+00:18:53.040 --> 00:18:53.960
+Tem que conferir.
+
+216
+00:18:54.260 --> 00:18:54.980
+Tem que conferir.
+
+217
+00:18:55.240 --> 00:18:56.700
+É bom você ver aqui eu errando,
+
+218
+00:18:56.700 --> 00:19:00.840
+para você ver que, cara, esse tipo de erro é normal.
+
+219
+00:19:01.160 --> 00:19:03.540
+Tem que ser sempre conferido.
+
+220
+00:19:05.320 --> 00:19:06.320
+Aula primeira pipeline,
+
+221
+00:19:07.900 --> 00:19:10.360
+aula primeira pipeline, então agora ele tem que funcionar.
+
+222
+00:19:11.160 --> 00:19:12.200
+Fez aqui de novo,
+
+223
+00:19:13.440 --> 00:19:14.160
+executou
+
+224
+00:19:14.160 --> 00:19:15.940
+aqui o meu
+
+225
+00:19:15.940 --> 00:19:17.380
+apply,
+
+226
+00:19:18.040 --> 00:19:19.620
+beleza, cd,
+
+227
+00:19:20.300 --> 00:19:21.580
+agora eu venho aqui,
+
+228
+00:19:22.400 --> 00:19:23.780
+certo, dou um cria,
+
+229
+00:19:24.340 --> 00:19:31.340
+kubectl, get pod, 22 segundos agora sim ele fez o meu deploy
+
+230
+00:19:31.340 --> 00:19:46.420
+corretamente, vou pegar aqui get service, pego aqui o meu external ip, agora eu abro aqui, executo, vamos ver o que vai acontecer, não funcionou?
+
+231
+00:19:46.900 --> 00:19:50.160
+Pô, não, aí não, aí não, tem que funcionar, cara.
+
+232
+00:19:51.020 --> 00:19:54.120
+Vamos conferir aqui de novo, ver os manifestos,
+
+233
+00:19:54.860 --> 00:20:00.820
+aqui está o web, web, primeira pipeline, aqui no caso, go,
+
+234
+00:20:00.820 --> 00:20:12.400
+porta 5 mil, beleza, vamos ver aqui de novo ele não funcionou deixa eu ver de novo
+
+235
+00:20:12.400 --> 00:20:30.760
+vamos ver aparentemente não tá funcionando vamos ver aqui ctr get pod tá aqui rodando, vamos ver aqui, log Ctr, logs, pego aqui, vamos ver, bom, aparentemente não está dando erro,
+
+236
+00:20:30.920 --> 00:20:46.560
+porque eu também não coloquei nenhuma mensagem, falha minha, mas 5 mil, deixa eu botar aqui, beleza, 5 mil app, bom ele está funcionando né vamos ver aqui o que aconteceu
+
+237
+00:20:46.560 --> 00:20:56.680
+a deixa eu ver aqui no caso e botou de balança e bom ele está funcionando
+
+238
+00:20:56.680 --> 00:21:12.240
+a vamos lá não está beleza que fabrício veronese aula pipeline web web select web target
+
+239
+00:21:12.240 --> 00:21:31.520
+port 5000 ok aqui tá ok beleza aqui no caso ainda está processando deixa eu ver aqui novamente
+
+240
+00:21:31.520 --> 00:22:12.400
+aparentemente tá tudo ok, kubectl get svc load balance de balanço e fazer o seguinte o bctl delete service e executar aqui de novo vamos lá deixa ele disparar beleza aqui ó terminou de fazer o deploy
+
+241
+00:22:12.400 --> 00:22:18.320
+vamos dar uma olhada agora ele não vai pegar esse mesmo ip né agora vou pegar aqui outro
+
+242
+00:22:18.320 --> 00:22:28.780
+ip kubectl getall vamos ver aqui ó ele fez aqui o deploy de novo, ele fez aqui a criação de novo do meu
+
+243
+00:22:28.780 --> 00:22:37.640
+service, vamos ver, agora deveria estar funcionando, vamos ver se vai funcionar, vamos ver, ah lá, agora sim,
+
+244
+00:22:38.240 --> 00:22:45.380
+beleza, então teve algum problema aqui no service, mas funcionou de boa. Certo? Então, agora, a gente conseguiu
+
+245
+00:22:45.380 --> 00:22:47.840
+criar aqui a nossa
+
+246
+00:22:47.840 --> 00:22:50.180
+pipeline de uma forma
+
+247
+00:22:50.180 --> 00:22:52.680
+muito mais reaproveitável.
+
+248
+00:22:53.020 --> 00:22:54.440
+Tem mais coisa para fazer aqui?
+
+249
+00:22:54.800 --> 00:22:56.160
+Tem. A gente vai fazer
+
+250
+00:22:56.160 --> 00:22:57.880
+agora gerenciamento de ambiente,
+
+251
+00:22:58.200 --> 00:23:00.020
+tem muito mais formas de a gente evoluir
+
+252
+00:23:00.020 --> 00:23:01.760
+aqui essa pipeline, mas
+
+253
+00:23:01.760 --> 00:23:04.460
+agora vamos avançar para os próximos capítulos.
+

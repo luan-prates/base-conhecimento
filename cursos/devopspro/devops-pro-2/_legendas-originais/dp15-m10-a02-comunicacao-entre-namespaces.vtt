@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.300
+No vídeo anterior, nós criamos aqui dois deployments com o Nginx fundo azul e o Nginx fundo verde.
+
+2
+00:00:07.560 --> 00:00:12.120
+E os dois em ambientes separados, utilizando namespace.
+
+3
+00:00:12.560 --> 00:00:15.820
+Agora eu vou criar um service para cada um deles.
+
+4
+00:00:16.060 --> 00:00:21.880
+Lembrando que eu vou utilizar o mesmo service, porque a estrutura deles é a mesma.
+
+5
+00:00:22.180 --> 00:00:25.040
+O que eu mudei foi só a imagem que eu
+
+6
+00:00:25.040 --> 00:00:30.800
+estou utilizando em cada um, mas o nome do é o mesmo, o é o
+
+7
+00:00:30.800 --> 00:00:35.420
+mesmo, eu só mudei o e cada um está utilizando uma imagem
+
+8
+00:00:35.420 --> 00:00:41.000
+diferente. Então, aqui eu vou criar um arquivo de service
+
+9
+00:01:33.140 --> 00:01:35.060
+opa, service.yaml e vou criar aqui um service api version apps barra v1 kind service metadata name service nginx caller selector vou colocar o mesmo valor que tá lá na label no caso aqui é o app enginex-cola
+
+10
+00:01:45.420 --> 00:01:46.220
+no outro também aqui o mesmo valor então essa especificação aqui vai servir para os dois. Ports.
+
+11
+00:01:48.100 --> 00:01:51.360
+Eu vou colocar aqui.
+
+12
+00:01:53.240 --> 00:01:54.960
+A porta 80.
+
+13
+00:01:55.620 --> 00:01:56.400
+Port.
+
+14
+00:01:59.640 --> 00:01:59.800
+Vou colocar aqui a porta 80, que o serviço vai expor.
+
+15
+00:02:03.500 --> 00:02:10.960
+E ele vai apontar o target port 80 lá do meu pod.
+
+16
+00:02:10.960 --> 00:02:21.160
+E aqui o type vai ser node port, porque eu estou utilizando multipass com microk8s.
+
+17
+00:02:23.320 --> 00:02:23.960
+Beleza.
+
+18
+00:02:24.300 --> 00:02:52.060
+Está aqui criado. Agora eu vou aplicar esse manifesto nos dois namespaces. Ah, no caso aqui não tem o EPS, vamos ver um, beleza.
+
+19
+00:02:52.060 --> 00:02:56.760
+E aqui, green.
+
+20
+00:02:59.500 --> 00:03:11.880
+Então beleza, agora eu criei nos dois, clubectl get-services all namespaces. Eu tenho aqui esse que é do Kubernetes
+
+21
+00:03:11.880 --> 00:03:20.100
+e eu tenho os dois services que eu criei aqui em namespaces diferentes e os dois estão usando aqui
+
+22
+00:03:20.100 --> 00:03:27.140
+portas diferentes para expor externamente do cluster. E agora eu vou acessar aqui,
+
+23
+00:03:27.140 --> 00:03:35.240
+vou ter o IP do meu nó, pegar aqui a porta,
+
+24
+00:03:35.240 --> 00:03:48.640
+aqui eu tenho azul, vou duplicar essa aba e só mudar a porta Para poder acessar o verde
+
+25
+00:03:48.640 --> 00:03:52.780
+Está aí, acessei o verde
+
+26
+00:03:52.780 --> 00:03:55.520
+Então, externamente, não tem problema
+
+27
+00:03:55.520 --> 00:03:57.980
+Eu vou estar em ambientes separados
+
+28
+00:03:57.980 --> 00:04:03.720
+Mas o princípio para expor com NodePort, com NodeBalancer é o mesmo
+
+29
+00:04:03.720 --> 00:04:10.340
+Mas como é que eu faço para comunicar dois pods que estão em namespaces separados?
+
+30
+00:04:10.700 --> 00:04:13.460
+Para fazer esse exemplo, eu vou abrir aqui um outro console,
+
+31
+00:04:13.860 --> 00:04:18.260
+vou entrar em modo interativo com outro pod, utilizando aquela imagem do curl.
+
+32
+00:04:18.840 --> 00:04:22.660
+Então nós vamos fazer uma comunicação do pod que está no namespace default
+
+33
+00:04:22.660 --> 00:04:26.220
+com outros pods que estão no namespace
+
+34
+00:04:26.220 --> 00:04:47.840
+blue e green. Deixa eu criar aqui um outro console, um outro terminal. Vou criar aqui da mesma forma tty image-kubedev.io
+
+35
+00:04:47.840 --> 00:04:51.940
+barra ubuntu-go
+
+36
+00:04:51.940 --> 00:04:55.360
+test
+
+37
+00:04:55.360 --> 00:05:00.120
+restart
+
+38
+00:05:00.120 --> 00:05:04.620
+never
+
+39
+00:05:04.620 --> 00:05:34.560
+rm barra bin barra bash. O primeiro teste que eu quero aqui a saída mais detalhada.
+
+40
+00:05:34.560 --> 00:05:52.360
+Eu tenho aqui o IP do blue, vou copiar aqui, vou fazer aqui um curl, curl, http://, colar aqui o ip, olha lá funcionou mesmo estando no namespace default eu chamei aqui um pod
+
+41
+00:05:52.360 --> 00:06:00.240
+que tá no namespace no caso o blue e funcionou de boa como é que eu sei disso? o background-color
+
+42
+00:06:00.240 --> 00:06:08.880
+tá aqui blue então eu tô disparando lá o blue então com ip eu já vi que funciona, deixa eu testar aqui com
+
+43
+00:06:08.880 --> 00:06:20.280
+ip do green, copiar aqui também, mesma coisa, só mudou o último valor, foi de 5 por 6 e também
+
+44
+00:06:20.280 --> 00:06:26.640
+comunicou de boa, background-color green, com o IP funciona, não tem problema nenhum.
+
+45
+00:06:27.580 --> 00:06:33.800
+Só que a gente já sabe que não é uma boa abordagem utilizar o IP.
+
+46
+00:06:34.300 --> 00:06:35.740
+Então, vamos testar aqui com o service.
+
+47
+00:06:35.840 --> 00:06:37.400
+Deixa eu ver aqui o nome do service.
+
+48
+00:06:39.420 --> 00:06:39.860
+Beleza.
+
+49
+00:06:42.600 --> 00:06:44.900
+O nome do service é o mesmo, né?
+
+50
+00:06:45.140 --> 00:06:46.140
+Então, putz
+
+51
+00:06:46.140 --> 00:06:48.920
+Vamos testar, vamos ver o que vai acontecer
+
+52
+00:06:48.920 --> 00:06:50.340
+Então
+
+53
+00:06:50.340 --> 00:06:51.960
+HTTP
+
+54
+00:06:51.960 --> 00:06:54.640
+Dois pontos, barra, barra
+
+55
+00:06:54.640 --> 00:06:57.420
+Ele não consegue resolver
+
+56
+00:06:57.420 --> 00:06:58.080
+Por quê?
+
+57
+00:06:58.460 --> 00:07:02.060
+Porque esse service está criado em outro namespace
+
+58
+00:07:02.060 --> 00:07:06.440
+Então, se eu tentar utilizar a resolução de nomes Ele não consegue resolver Porque está em outro namespace. Então, se eu tentar utilizar resolução de nomes, ele não consegue
+
+59
+00:07:06.440 --> 00:07:13.780
+resolver, porque está em outro namespace, ele não consegue resolver o nome do service. Isso porque
+
+60
+00:07:13.780 --> 00:07:27.140
+eu tenho que colocar o nome completo desse service quando ele não está no mesmo namespace e o Kubernetes tem um padrão para isso que é o nome do serviço no caso
+
+61
+00:07:27.140 --> 00:07:33.440
+service engine next color ponto o namespace que eu quero utilizar no caso aqui ó é o
+
+62
+00:07:33.440 --> 00:07:49.300
+blue ponto svc de service ponto cluster ponto local então agora com esse nome completo eu vou conseguir utilizar aquele serviço que eu
+
+63
+00:07:49.300 --> 00:07:58.480
+criei aqui ó que tá listado no namespace blue testar aqui agora funcionou de boa porque eu
+
+64
+00:07:58.480 --> 00:08:05.060
+coloquei o nome completo dele então o DNS do Kubernetes consegue resolver.
+
+65
+00:08:09.680 --> 00:08:10.180
+Eu vou lá, vejo aqui, background-color blue.
+
+66
+00:08:16.480 --> 00:08:17.540
+E para acessar o green, mesma coisa, só que eu vou mudar aqui o nome do namespace.
+
+67
+00:08:19.700 --> 00:08:22.080
+Opa, no caso green.
+
+68
+00:08:22.800 --> 00:08:23.620
+Certo?
+
+69
+00:08:25.560 --> 00:08:30.400
+Está aqui, então, funcionando de boa Então, quando eu preciso trabalhar com objetos que estão em outros namespaces
+
+70
+00:08:30.400 --> 00:08:34.040
+Eu tenho que trabalhar sempre com o DNS completo
+
+71
+00:08:34.040 --> 00:08:35.180
+Com o nome completo
+
+72
+00:08:35.180 --> 00:08:42.380
+Que é o nome do service, o nome do namespace, svc, cluster, local
+
+73
+00:08:42.380 --> 00:08:48.440
+Então, tenha isso em mente quando vocês forem se comunicar com outros namespaces.
+
+74
+00:08:48.600 --> 00:08:53.720
+O que eu posso fazer para simplificar esse meu processo de comunicação, para não tornar isso
+
+75
+00:08:53.720 --> 00:09:00.400
+difícil na hora de criar minha aplicação, na hora de gerar essa comunicação, é utilizar o
+
+76
+00:09:00.400 --> 00:09:06.760
+service do tipo external name. Então, no namespace default, eu crio doisço do tipo external name então no namespace default eu crio dois
+
+77
+00:09:06.760 --> 00:09:13.020
+serviços do tipo external names eu utilizo o sei lá service blue e service green
+
+78
+00:09:13.020 --> 00:09:17.640
+vamos fazer esse teste agora eu vou criar aqui esses dois services e nós vamos fazer o
+
+79
+00:09:17.640 --> 00:09:25.140
+co-op novamente só que aí utilizando um service que tá no namespace default. E ele vai fazer esse direcionamento para a gente.
+
+80
+00:09:26.080 --> 00:09:26.940
+Vou fazer aqui.
+
+81
+00:09:27.580 --> 00:09:29.980
+Deixa eu criar aqui.
+
+82
+00:09:32.000 --> 00:09:32.600
+Opa!
+
+83
+00:09:32.600 --> 00:09:33.320
+Vou colocar aqui.
+
+84
+00:09:33.440 --> 00:09:34.200
+Service.
+
+85
+00:09:34.960 --> 00:09:35.640
+Boo.
+
+86
+00:09:37.940 --> 00:09:39.380
+Compre emul.
+
+87
+00:09:40.440 --> 00:09:41.760
+E agora eu vou colocar aqui.
+
+88
+00:09:42.040 --> 00:09:42.480
+API.
+
+89
+00:09:43.020 --> 00:09:43.860
+Version.
+
+90
+00:09:57.000 --> 00:10:05.460
+V1. Kind. e agora vou colocar aqui api version v1 kind service metadata colocar aqui name service enginex
+
+91
+00:10:05.460 --> 00:10:47.340
+speck type e o external name vai ser service enginex color blue svc cluster local clúster local beleza, deixa eu copiar esse cara aqui
+
+92
+00:10:47.340 --> 00:10:49.760
+e criar o service green
+
+93
+00:10:49.760 --> 00:10:54.200
+service green
+
+94
+00:10:54.200 --> 00:10:56.920
+.yaml
+
+95
+00:10:56.920 --> 00:11:02.160
+beleza, vou só mudar aqui o que é blue
+
+96
+00:11:02.160 --> 00:11:08.820
+vai para green, e eu vou ter aqui os meus dois services no namespace default.
+
+97
+00:11:08.820 --> 00:11:13.320
+Se comunicando lá no namespace blue e no namespace green.
+
+98
+00:11:13.780 --> 00:11:14.880
+Executo aqui.
+
+99
+00:11:15.040 --> 00:11:16.020
+Kubectl.
+
+100
+00:11:17.040 --> 00:11:17.880
+Apply.
+
+101
+00:11:20.460 --> 00:11:22.240
+Service blue.
+
+102
+00:11:23.620 --> 00:11:31.760
+E o service-gwin. Aqui eu tive colocar nomes diferentes porque estão no mesmo namespace
+
+103
+00:11:31.760 --> 00:11:45.760
+não tem muito o que fazer. Aqui no caso tive colocar service-indnex-bool e service-indnex-gwin. fazer o teste aqui primeiro com o win
+
+104
+00:11:45.760 --> 00:11:52.640
+ctrl htp://
+
+105
+00:11:52.640 --> 00:11:56.320
+funcionou
+
+106
+00:11:56.320 --> 00:11:59.600
+color win
+
+107
+00:11:59.600 --> 00:12:02.000
+e aqui mesma coisa
+
+108
+00:12:02.000 --> 00:12:05.500
+utilizar o blue.
+
+109
+00:12:07.500 --> 00:12:11.500
+Mesma coisa aqui, background-color blue.
+
+110
+00:12:11.500 --> 00:12:16.720
+Então é assim que se trabalha a comunicação entre pods em diferentes namespaces.
+

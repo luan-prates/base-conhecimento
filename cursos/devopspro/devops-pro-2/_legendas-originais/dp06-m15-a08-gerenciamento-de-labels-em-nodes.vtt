@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.700
+Antes da gente trabalhar com o Node Selector, vamos entender como trabalhar aqui visualizando e inserindo labels nos nossos nós do Cluster Kubernetes.
+
+2
+00:00:09.700 --> 00:00:19.700
+Eu já falei com você sobre o kubectl get nodes, que é justamente o comando para listar os nós do Cluster Kubernetes.
+
+3
+00:00:20.200 --> 00:00:45.500
+Aqui, no caso, eu estou usando um Cluster Kubernetes no Azure, estou utilizando um cluster Kubernetes criado com AKS, mas você pode utilizar qualquer cluster Kubernetes em qualquer Cloud Provider e também no seu ambiente local. que você utilize ambiente de cloud, porque a gente vai falar sobre distribuição de
+
+4
+00:00:45.500 --> 00:00:51.500
+nós, a gente vai falar sobre distribuição dos pods dentro do cluster kubernetes, então
+
+5
+00:00:51.500 --> 00:00:56.080
+é interessante utilizar um ambiente de cloud, mas se você quiser fazer local também não
+
+6
+00:00:56.080 --> 00:01:01.560
+tem problema nenhum, vai ter algumas alterações, mas você vai conseguir fazer de boa, certo?
+
+7
+00:01:01.820 --> 00:01:07.860
+Então, junto com o kubectl get nodes eu posso fazer o seguinte junto aqui com
+
+8
+00:01:07.860 --> 00:01:15.420
+o get nodes eu posso colocar aqui o comando show labels e aí ele vai mostrar pra mim as labels
+
+9
+00:01:15.420 --> 00:01:21.540
+também junto com a listagem você vê que cara deixa eu diminuir aqui um pouquinho e executar de novo
+
+10
+00:01:21.540 --> 00:01:25.980
+mas você vê que cara não é legal de visualizar, né?
+
+11
+00:01:26.020 --> 00:01:30.040
+E mostra aqui as labels, e principalmente no ambiente de cloud,
+
+12
+00:01:30.300 --> 00:01:34.500
+ou o ambiente bem configurado e bem administrado,
+
+13
+00:01:34.880 --> 00:01:39.340
+Kubernetes, você vai ter diversas labels também nos seus worker nodes
+
+14
+00:01:39.340 --> 00:01:41.800
+e nos nodes que formam o control plane.
+
+15
+00:01:41.800 --> 00:01:41.960
+que formam o control plane.
+
+16
+00:01:41.940 --> 00:01:44.880
+Então, esse show labels não é muito legal.
+
+17
+00:01:44.900 --> 00:01:45.600
+Então, esse show labels não é muito legal.
+
+18
+00:01:50.820 --> 00:01:51.340
+Então, para você visualizar melhor as labels dos seus nós,
+
+19
+00:01:56.920 --> 00:01:57.640
+eu recomendo que você utilize aqui o kubectl describe nodes, certo?
+
+20
+00:01:59.940 --> 00:02:03.440
+E aí você pode colocar o nome do nó aqui para você ver ali um específico caso você queira.
+
+21
+00:02:03.440 --> 00:02:06.800
+E aí, se você subir aqui, você vai...
+
+22
+00:02:06.800 --> 00:02:09.940
+Deixa eu limpar aqui e executar de novo.
+
+23
+00:02:09.940 --> 00:02:14.120
+Cubicetr, get nodes, para a gente ver aqui o nó.
+
+24
+00:02:14.520 --> 00:02:16.960
+Vou pegar aqui o nome de um nó.
+
+25
+00:02:17.340 --> 00:02:20.940
+E eu vou executar aqui o Cubicetr describe nodes.
+
+26
+00:02:21.700 --> 00:02:27.080
+Coloco aqui o nome do nó e a gente vai ter aqui o describe agora sim ficou melhor
+
+27
+00:02:27.080 --> 00:02:34.820
+aqui ficou bem mais visível aqui bem formatado então se eu subir aqui ó a gente vai ver a descrição
+
+28
+00:02:34.820 --> 00:02:47.640
+do nosso do nosso nó do nosso worker node aqui ó eu tenho diversas labels aqui, ó, agent pool, eu tenho aqui qual a arquitetura, né, do meu, desse meu nó,
+
+29
+00:02:47.980 --> 00:02:51.860
+eu tenho aqui a instância, né, o tipo de instância, eu tenho o sistema operacional
+
+30
+00:02:51.860 --> 00:02:56.000
+que no caso é o Linux, olha só, eu tenho também a parte de região,
+
+31
+00:02:56.460 --> 00:02:59.720
+eu tenho aqui alguns referentes ao edge, tem aqui
+
+32
+00:02:59.720 --> 00:03:03.860
+embaixo um que a gente vai utilizar daqui a pouquinho, mais pra frente, ó, a topologia
+
+33
+00:03:04.500 --> 00:03:10.500
+da região aqui, dizendo qual é a região a zona de disponibilidade também que esse
+
+34
+00:03:10.500 --> 00:03:15.780
+cara tá sendo executado então você vê aqui ó que esse nó está sendo executado
+
+35
+00:03:15.780 --> 00:03:28.100
+no ist us e aqui está rodando na zona de disponibilidade Ist e o S2. Então, esse a gente vai ver daqui a pouquinho. Então, aqui você
+
+36
+00:03:28.100 --> 00:03:32.080
+consegue ver as labels do seu
+
+37
+00:03:32.080 --> 00:03:36.120
+nó aqui ou dos seus nós no cluster Kubernetes.
+
+38
+00:03:36.400 --> 00:03:40.180
+Certo? Bom, legal. Então, aqui você vai visualizar dessa forma.
+
+39
+00:03:40.280 --> 00:03:44.060
+Mas agora, como é que eu faço para adicionar uma label caso
+
+40
+00:03:44.060 --> 00:03:47.140
+eu queira? Eu quero marcar o meu nó
+
+41
+00:03:47.140 --> 00:03:53.560
+não meu worker Node ou meu control plane com uma característica utilizando a label para isso eu
+
+42
+00:03:53.560 --> 00:04:05.460
+vou utilizar o comando kubectl label certo nodes certo para especificar que eu quero trabalhar com as labels do meu nó e aí eu vou colocar o
+
+43
+00:04:05.460 --> 00:04:11.880
+nome do nó certo aí pode ser qualquer nó que você esteja ali trabalhando e aí eu
+
+44
+00:04:11.880 --> 00:04:17.440
+vou colocar aqui a label que eu quero adicionar que eu quero alterar aqui no
+
+45
+00:04:17.440 --> 00:04:23.280
+meu nó no caso eu vou botar aqui o disk type que é o que a gente vai utilizar
+
+46
+00:04:23.280 --> 00:04:25.940
+aqui como exemplo vou especificar que esse cara aqui
+
+47
+00:04:25.940 --> 00:04:36.740
+ele utiliza um ssd executo a lá ele vai adicionar essa label aqui no meu no meu node se eu vir aqui
+
+48
+00:04:36.740 --> 00:04:50.140
+em describe agora eu vou ver que esse carinha ele tá aqui ó cadê cadê cadê tá aqui cadê cadê cadê cadê cadê cadê cadê vamos procurar
+
+49
+00:04:50.140 --> 00:04:59.140
+ele tá aqui ó aqui ó disk type SSD ele bota aqui em ordem alfabética então adicionou aqui a minha
+
+50
+00:04:59.140 --> 00:05:08.160
+label eu posso alterar também caso eu queira posso adicionar aqui ó label node posso botar aqui HD executo
+
+51
+00:05:08.160 --> 00:05:15.840
+aí olha só que legal ele dá um erro que diz olha já existe na essa label com esse valor aqui SSD
+
+52
+00:05:15.840 --> 00:05:30.320
+se você quiser alterar você vai botar aqui um overwrite né eu vou sobre escrever e aí ele altera para mim eu vir aqui botar agora um describe tá lá né
+
+53
+00:05:30.320 --> 00:05:37.580
+aqui o meu cadê aqui ó disse que tá aí que agora hd mas eu vou fazer o seguinte eu vou botar aqui
+
+54
+00:05:37.580 --> 00:05:50.500
+o ssd mesmo botar aqui o overwrite certo e ele vai alterar aqui novamente eu posso também na remover uma label
+
+55
+00:05:50.500 --> 00:05:56.020
+caso eu queira não sei nem porque que eu fiz o overwrite aqui porque eu vou remover mas para
+
+56
+00:05:56.020 --> 00:06:05.820
+remover a label é diferente eu vou executar aqui o kubectl label nodesoco aqui o nome também do meu
+
+57
+00:06:05.820 --> 00:06:07.900
+nó, do meu cluster
+
+58
+00:06:07.900 --> 00:06:10.380
+e agora, pra remover
+
+59
+00:06:10.380 --> 00:06:12.240
+eu simplesmente coloco aqui
+
+60
+00:06:12.240 --> 00:06:14.220
+o nome da label
+
+61
+00:06:14.220 --> 00:06:16.000
+coloco aqui
+
+62
+00:06:16.000 --> 00:06:18.200
+o nome da label, e eu não vou
+
+63
+00:06:18.200 --> 00:06:20.100
+colocar o valor, eu logo em seguida
+
+64
+00:06:20.100 --> 00:06:22.660
+eu coloco aqui um traço, executo
+
+65
+00:06:22.660 --> 00:06:24.340
+ele vai, ó, remover
+
+66
+00:06:24.340 --> 00:06:25.480
+a label pra mim, se eu vir aqui um traço, executo, ele vai remover a label para mim.
+
+67
+00:06:25.660 --> 00:06:29.000
+Se eu vir aqui agora, cadê?
+
+68
+00:06:29.380 --> 00:06:30.720
+Describe nodes.
+
+69
+00:06:31.620 --> 00:06:37.860
+Ele está aqui, se eu vir aqui em cima, não está mais aqui a minha label no meu nó.
+
+70
+00:06:38.060 --> 00:06:45.000
+Então, beleza, é assim que a gente vai trabalhar adicionando e removendo labels nos nossos nodes. Certo?
+
+71
+00:06:45.060 --> 00:06:50.240
+Você pode colocar no seu worker node ou também no seu control plane.
+
+72
+00:06:50.520 --> 00:06:50.680
+Certo?
+
+73
+00:06:50.680 --> 00:06:56.100
+A gente vai ver até, inclusive, que no control plane tem como fazer algumas configurações
+
+74
+00:06:56.100 --> 00:06:58.900
+bem legais baseadas em labels.
+
+75
+00:06:59.040 --> 00:07:00.640
+Mas a gente vai ver isso mais para frente.
+
+76
+00:07:00.800 --> 00:07:06.960
+Mas trabalhar com labels dessa forma nos seus nós vai fazer com que você consiga
+
+77
+00:07:06.960 --> 00:07:15.420
+distribuir melhor as suas aplicações nos nós do Cluster kubernetes e também para organizar melhor
+
+78
+00:07:15.420 --> 00:07:21.720
+os seus work nodes você vai conseguir categorizar muito melhor então use e abuse do uso de labels
+
+79
+00:07:21.720 --> 00:07:26.340
+também nos seus nós do Cluster kubernetes Porque eles vão ter basicamente a mesma função
+
+80
+00:07:26.340 --> 00:07:30.140
+que você faz nos objetos também.
+

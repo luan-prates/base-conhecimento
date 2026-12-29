@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Muito bem, então agora você já sabe como trabalhar com o Node Affinity
+
+2
+00:00:04.560 --> 00:00:09.020
+para agendar a execução das suas aplicações dentro do cluster Kubernetes
+
+3
+00:00:09.020 --> 00:00:13.540
+de uma forma muito mais refinada, muito mais controlada nos worker nodes
+
+4
+00:00:13.540 --> 00:00:17.140
+e com muito mais possibilidades do que o Node Selector.
+
+5
+00:00:17.140 --> 00:00:23.400
+Mas agora eu quero falar sobre um outro recurso do Kubernetes em relação à afinidade,
+
+6
+00:00:23.820 --> 00:00:26.800
+que é o Pod Affinity e o pod-anti-affinity.
+
+7
+00:00:27.140 --> 00:00:32.360
+Esse cara faz toda a diferença na hora de você distribuir as suas aplicações no
+
+8
+00:00:32.360 --> 00:00:39.420
+cluster Kubernetes para garantir escalabilidade e resiliência da forma correta da sua aplicação
+
+9
+00:00:39.420 --> 00:00:43.480
+e também das suas outras aplicações, seus microserviços e por aí vai.
+
+10
+00:00:43.760 --> 00:00:45.220
+Deixa eu compartilhar aqui a minha tela
+
+11
+00:00:45.220 --> 00:00:52.120
+como é que funciona o Pod Affinity. Vamos imaginar um cenário como esse aqui, onde eu tenho aqui um
+
+12
+00:00:52.120 --> 00:00:59.680
+pod sendo executado dentro de um worker node. Um podzinho só, uma aplicação com uma réplica só.
+
+13
+00:00:59.680 --> 00:01:06.440
+E aí chega a hora que eu quero escalar essa aplicação, quero criar mais de uma réplica dessa aplicação.
+
+14
+00:01:06.880 --> 00:01:07.680
+O que vai acontecer?
+
+15
+00:01:07.920 --> 00:01:13.980
+Eu vou criar aqui uma cópia e ela vai ser executada em alguns desses worker nodes.
+
+16
+00:01:13.980 --> 00:01:23.660
+E pode acontecer do pod ser agendado para ser executado no mesmo worker node que eu já tenho um pod.
+
+17
+00:01:24.380 --> 00:01:29.120
+E aí você pensa, putz, beleza, eu tenho aqui resiliência da minha aplicação,
+
+18
+00:01:29.200 --> 00:01:31.880
+minha aplicação está rodando com alta disponibilidade.
+
+19
+00:01:32.400 --> 00:01:34.100
+Mas será mesmo que isso acontece?
+
+20
+00:01:34.700 --> 00:01:40.620
+O que aconteceria aqui quando eu tenho duas réplicas rodando no mesmo worker node
+
+21
+00:01:40.620 --> 00:01:48.580
+e de repente esse worker node vai para o saco, esse worker Node ele morre. Acabou sua
+
+22
+00:01:48.580 --> 00:01:56.120
+resiliência, você vai ter ali sim beleza, o pod ele vai ser executado aqui em outro worker Node
+
+23
+00:01:56.120 --> 00:02:02.500
+depois, mas você vai ter um período aqui de downtime da sua aplicação, porque as duas réplicas
+
+24
+00:02:02.500 --> 00:02:05.740
+da sua aplicação estavam sendo executadas no mesmo worker node.
+
+25
+00:02:05.900 --> 00:02:11.980
+É aí que entra o conceito de afinidade e anti-afinidade em relação ao pod.
+
+26
+00:02:12.180 --> 00:02:17.580
+Você vai criar vínculos entre os pods ao invés dos worker nodes.
+
+27
+00:02:18.000 --> 00:02:21.980
+No Node Affinity, eu criei um vínculo, uma afinidade,
+
+28
+00:02:22.400 --> 00:02:29.220
+em relação a setup de nó do cluster, em relação ao worker node. Aqui eu faço em relação ao pod.
+
+29
+00:02:29.540 --> 00:02:45.640
+E aí eu posso criar uma regra de anti-afinidade, onde dois pods da mesma aplicação precisam ser executados mesmo dentro do mesmo worker node.
+
+30
+00:02:45.640 --> 00:02:52.780
+E aí você consegue fazer uma distribuição da sua aplicação de uma forma muito mais eficiente.
+
+31
+00:02:53.060 --> 00:02:54.960
+E também posso fazer o seguinte.
+
+32
+00:02:55.140 --> 00:03:01.740
+Digamos que eu tenha uma aplicação que consome uma instância do Redis, do banco de dados.
+
+33
+00:03:02.220 --> 00:03:06.700
+E eu quero que essas instâncias estejam próximas umas das outras
+
+34
+00:03:06.700 --> 00:03:09.520
+para não ter problema de latência, por exemplo.
+
+35
+00:03:09.900 --> 00:03:12.500
+Eu posso criar uma afinidade entre pods,
+
+36
+00:03:12.600 --> 00:03:17.300
+onde o pod da minha aplicação precisa ser executado próximo do pod
+
+37
+00:03:17.300 --> 00:03:23.180
+aqui do banco de dados ou do outro serviço que eu vou me conectar
+
+38
+00:03:23.180 --> 00:03:29.180
+para ter um tempo de resposta muito menor, para demorar muito menos para obter a resposta já que eu vou estar
+
+39
+00:03:29.180 --> 00:03:35.360
+aí próximo não só isso aqui mas você pode utilizar também para distribuir seus
+
+40
+00:03:35.360 --> 00:03:41.060
+pods em diferentes zonas de disponibilidade do seu cluster kubernetes
+
+41
+00:03:41.060 --> 00:03:46.120
+então quando a gente trabalha com o node select ou quando a gente trabalha com o node select, ou quando a gente trabalha com o node affinity,
+
+42
+00:03:46.240 --> 00:03:51.740
+a gente está criando afinidade da nossa aplicação com o nó do cluster Kubernetes.
+
+43
+00:03:51.740 --> 00:03:58.740
+Quando a gente trabalha com o pod affinity e o anti affinity, a gente está criando afinidade ou anti afinidade
+
+44
+00:03:59.280 --> 00:04:09.180
+em relação a outros pods, inclusive pods da mesma aplicação, réplicas da minha mesma aplicação, certo?
+
+45
+00:04:09.180 --> 00:04:15.460
+Então agora que ficou mais claro esse conceito, cara esse conceito é importantíssimo quando a gente fala
+
+46
+00:04:15.460 --> 00:04:22.800
+em distribuição de aplicações no nosso cluster Kubernetes, certo? Então vamos ver na prática como esse cara funciona.
+

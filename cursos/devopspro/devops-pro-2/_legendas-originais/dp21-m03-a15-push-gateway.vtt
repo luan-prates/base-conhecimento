@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.620
+Bom, então agora que nós já conseguimos coletar as métricas da nossa aplicação e também do nosso PostgreSQL utilizando o exporter, tem mais um desafio que nós precisamos resolver aqui em um cenário de coleta de métricas e monitoramento de aplicações. O que acontece?
+
+2
+00:00:24.600 --> 00:00:42.200
+Até agora, nós trabalhamos com aplicações que estão sendo executadas de forma contínua. Eu tenho aqui a minha aplicação web, eu tenho aqui o banco de dados, o Postgre, utilizando aqui o exporter.
+
+3
+00:00:42.200 --> 00:00:59.820
+Deixa eu até deixar ele aqui, utilizando aqui o exporter. Mas o que acontece agora? A nossa aplicação, a aplicação web e também o Postgre, todos eles são executados aqui
+
+4
+00:00:59.820 --> 00:01:22.470
+de forma contínua. O que significa isso? Significa que a minha aplicação web e também o exporter, eles vão ficar aí executando, ele vai fornecer aqui o endpoint, o barra matrix, constantemente para eu coletar as métricas da minha aplicação, aqui da minha solução. Mas,
+
+5
+00:01:22.470 --> 00:01:38.950
+Cara, tem casos que isso não é possível, que a aplicação ou o processo que eu quero monitorar, ele é executado por um período muito pequeno de tempo, e aí não dá tempo pro Prometheus ele coletar ali as métricas.
+
+6
+00:01:38.950 --> 00:01:57.630
+são processos de curta duração, como por exemplo, rotinas que eu executo ali em batch, que eu vou por exemplo, criar um documento, que eu vou exportar um dado, que eu vou transformar ali em determinado dado, e aí esse processo ele roda de uma maneira
+
+7
+00:01:57.630 --> 00:02:18.710
+tão rápida que ele acaba que não expõe as métricas para o Prometheus coletar. Para cenários como esse eu tenho um componente da arquitetura do Prometheus que a gente já viu ali quando falamos sobre a arquitetura que é o Push
+
+8
+00:02:19.080 --> 00:02:45.590
+gateway certo o post gateway ele é um processo que vai servir ali como um cache das métricas desse tipo de aplicação e aí a aplicação em batch ela vai enviar as métricas pro post gateway e aí o Prometheus ele vai coletar as métricas desse post gateway ele vai pegar esses dados ali
+
+9
+00:02:45.590 --> 00:03:11.700
+do meu PostGateway. Então, rotinas em batch, qualquer rotina que você executa por um curto período de tempo, que não dá para você monitorar com o Prometheus, você vai utilizar um PostGateway. Mas tem um ponto muito importante aqui. O PostGateway, ele só deve ser utilizado para esse tipo de cenário, para os cenários em que você não tem como expor
+
+10
+00:03:11.700 --> 00:03:36.930
+o barra metrics para que o Prometheus faça o scrap. É muito comum a galera que está começando com Prometheus, que está começando a trabalhar com métricas utilizando Prometheus, utilizar o PostGator como um coringa, como um saco de gato para colocar as métricas de diversas aplicações e o Prometheus coletar em um ponto único.
+
+11
+00:03:36.930 --> 00:04:06.460
+Não faça isso. Você vai perder métricas, você vai perder em escala. Você deve utilizar o PostGateway só para aplicações de curta duração. Beleza? Então é dado aqui o recado para que você não utilize ele da maneira errada. Quando nós vamos trabalhar com o PostGateway, eu tenho aqui algumas etapas de utilização. O que acontece? Eu tenho aqui
+
+12
+00:04:06.680 --> 00:04:28.820
+o meu processo, que vai ser a minha aplicação, e eu tenho aqui o Push Gateway. Então, para trabalhar com ele, eu tenho primeiro que criar aqui o Push Gateway. Eu tenho que ter aqui o Push Gateway rodando na minha arquitetura, certo? Para ele ser esse ponto único de envio das métricas.
+
+13
+00:04:28.820 --> 00:04:51.780
+E eu tenho também que fazer a instrumentação da aplicação. Pô Fabrício, mas cara, você já mostrou como fazer a instrumentação da aplicação, importando as bibliotecas do Prometheus, colocando o import na minha aplicação e tudo mais. Só que o que acontece?
+
+14
+00:04:51.780 --> 00:05:08.760
+Como eu falei antes, processos em batch que vão utilizar o PostGateway, eles não vão expor o barra metrics, eles vão enviar essas métricas direto para o PostGateway. Então o modo de implementar
+
+15
+00:05:08.760 --> 00:05:26.190
+Ele também é diferente. Você não vai fazer o uso direto da biblioteca do Prometheus. Você vai utilizar ele enviando essas métricas. Então, muda um pouco a instrumentação. Aqui eu tenho a documentação.
+
+16
+00:05:26.190 --> 00:05:51.250
+do Prometheus, onde ele explica aqui o passo a passo. Aqui ó, eu tenho a configuração do Postgator, que nada mais é do que um processo a mais. A gente vai ver aqui. E eu tenho aqui ó, a implementação com as bibliotecas oficiais. A biblioteca em Java, a biblioteca em Go e a biblioteca aqui com Python e com Ruby.
+
+17
+00:05:51.250 --> 00:06:15.530
+Se você for também na biblioteca de .NET, PHP, as que não são oficiais, você vai ver que tem uma implementação para o PostGateway também. Pode relaxar em relação a isso. Aqui, eu vou mostrar para vocês como fazer utilizando a biblioteca em Python. Mas é fácil de você implementar em outras linguagens. Inclusive,
+
+18
+00:06:15.870 --> 00:06:41.880
+Fica aí o desafio para você implementar depois também em Java, em PHP e tudo mais. Beleza? Bom, então para continuar aqui, o próximo passo que a gente vai fazer aqui agora é resolver esse próximo desafio aqui da TechCommerce. O desafio de jobs efêmeros e métricas em batch. Certo? Vamos lá. Vamos ler aqui rapidinho o desafio.
+
+19
+00:06:41.880 --> 00:07:06.820
+Após implementar com sucesso as métricas da aplicação e o PostgreExporter, o que a gente fez aqui até agora, você recebe uma nova demanda crítica sobre automatização de relatórios. Ou seja, cara, a gente tinha ali a aplicação web, tem ali também o banco de dados, e agora a gente vai ter aí uma rotina, a gente vai ter uma automação de relatório.
+
+20
+00:07:06.820 --> 00:07:28.110
+E aí vamos ver aqui um pouquinho. A Sarah City Oak falou que agora que temos visibilidade em tempo real, precisamos automatizar nossos relatórios de venda. Queremos um job diário que processe esses dados e nos dê insights de negócio. Ou seja, tem um job agora que vai processar os dados e vai gerar um
+
+21
+00:07:28.110 --> 00:07:57.900
+relatório. Eu preciso de um relatório automático com faturamento, ticket médio, produtos mais vendidos e tudo mais. Então agora a gente vai ter essa rotina em batch que vai exportar os dados utilizando o pdf, vai criar ali o pdf. E aí a Maria desenvolvedora falou, o problema é que os jobs de batch são diferentes de aplicações web. Eles executam o processo e finalizam. Como coletar as métricas de algo que não fica online? É exatamente o que eu falei, utilizando
+
+22
+00:07:57.900 --> 00:08:27.090
+o PostGatory. E aí, aqui a gente tem o desafio de implementar as métricas utilizando jobs efêmeros. Ele vai gerar aqui as informações, vai gerar as métricas e nós vamos implementar aqui com o PostGatory. Deixa eu mostrar aqui. Nós temos aqui o gráfico, onde nós temos a nossa solução agora de e-commerce, onde eu vou ter aqui a nossa aplicação em Flash,
+
+23
+00:08:27.090 --> 00:08:52.830
+Certo? O PostgreExporter, coletando aqui os dados do PostgreDatabase. E nós vamos ter agora aqui o nosso job, que vai ser um contêiner efêmero que vai coletar os dados e vai criar o relatório. E aí nós vamos ter aqui o PostGateway, coletando aqui as métricas e enviando aqui para o Prometheus. Certo? Deixa eu mostrar aqui para vocês.
+
+24
+00:08:53.010 --> 00:09:13.130
+como um diagrama aqui no próprio SkyDraw. Vou botar aqui. Acho que fica melhor da gente visualizar. O documento vai ficar disponível aí para vocês também. Então aqui nós vamos ter o job, nós vamos ter aqui o postgri,
+
+25
+00:09:13.480 --> 00:09:41.000
+e nós vamos ter aqui o exporter e a aplicação em Flash, ok? E aí, vamos botar aqui o PostGateway e depois o Prometheus vai poder coletar, ok? Então a gente vai fazer isso tanto no Docker quanto também no Kubernetes. Mas antes da gente ir para a implementação no Docker e no Kubernetes, nós precisamos ver como fazer a instrumentação aqui
+
+26
+00:09:41.000 --> 00:09:46.100
+do nosso processo, do nosso job. A gente vai ver agora em seguida.
+

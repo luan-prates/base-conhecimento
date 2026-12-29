@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.320
+Bom, temos aqui a nossa aplicação, conforme ela está evoluindo, tem aqui o Startup Probe, tem aqui os resources, tudo já como estamos fazendo.
+
+2
+00:00:11.320 --> 00:00:24.760
+E chegou a hora de colocar um volume aqui no MongoDB para manter a persistência, para garantir que vai continuar com os dados, mesmo que o pod seja debretado.
+
+3
+00:00:27.440 --> 00:00:33.800
+continuar com os dados mesmo que o pod seja debretado. Então vamos primeiro fazer o deploy como está da aplicação, kubectl, ah deixa eu mostrar aqui para vocês, get nodes eu estou
+
+4
+00:00:33.800 --> 00:00:52.360
+utilizando um scaleA, certo? Vamos aqui fazer o deploy, kubectl, apply, opa,a f botar aqui na raiz é recursivo e vai lá aplicar todos esses
+
+5
+00:00:52.360 --> 00:01:08.400
+caras de boa ctr get service a gente dá uma olhada na aplicação, aqui ó, vou abrir aqui no browser
+
+6
+00:01:10.860 --> 00:01:18.120
+e aqui, ah, tem um barra swag, não sei não, barra swag
+
+7
+00:01:25.160 --> 00:01:28.600
+tá aqui minha aplicação rodando fazer um post aqui pra gente testar
+
+8
+00:01:28.600 --> 00:01:29.120
+aqui
+
+9
+00:01:29.120 --> 00:01:32.500
+Zenfone
+
+10
+00:01:32.500 --> 00:01:34.520
+tá aqui
+
+11
+00:01:34.520 --> 00:01:36.960
+999
+
+12
+00:01:36.960 --> 00:01:41.440
+celular
+
+13
+00:01:41.440 --> 00:01:43.860
+vou executar
+
+14
+00:01:43.860 --> 00:01:47.200
+aqui beleza celular vou executar
+
+15
+00:01:50.800 --> 00:01:53.440
+aqui beleza e criou vou listar
+
+16
+00:02:07.080 --> 00:02:10.300
+beleza aqui ó tá listando só que agora eu vou voltar aqui e vou deletar o pod do MongoDB Kubectl get pods Aqui, ó Kubectl
+
+17
+00:02:10.300 --> 00:02:11.900
+Elite pod
+
+18
+00:02:11.900 --> 00:02:14.900
+Deletei
+
+19
+00:02:14.900 --> 00:02:16.540
+Kubectl
+
+20
+00:02:16.540 --> 00:02:17.960
+Get pods
+
+21
+00:02:17.960 --> 00:02:22.220
+Ah, ele está criando aqui
+
+22
+00:02:22.220 --> 00:02:24.440
+Um novo pod para mim
+
+23
+00:02:24.440 --> 00:02:26.560
+Para substituir aquele que eu deletei.
+
+24
+00:02:27.280 --> 00:02:30.240
+Deixar ele estar rodando, já está rodando.
+
+25
+00:02:30.720 --> 00:02:36.880
+Se eu for rodar a aplicação novamente, mas eu perdi o dado que eu tinha lá cadastrado.
+
+26
+00:02:37.060 --> 00:02:41.040
+Por que? Porque eu não estou mapeando o volume dentro do pod.
+
+27
+00:02:41.040 --> 00:02:47.420
+Então assim que o pod é encerrado, o que está persistido dentro do pod também vai junto.
+
+28
+00:02:47.500 --> 00:02:54.420
+Vamos criar agora uma persistência com o MongoDB. Nesse exemplo aqui, eu vou utilizar o persistent volume
+
+29
+00:02:54.420 --> 00:03:02.700
+do tipo hostpath. Recapitulando, o hostpath utiliza um volume mapeado do sistema de arquivo do nó
+
+30
+00:03:02.700 --> 00:03:06.360
+do cluster Kubernetes que eu estou executando ali
+
+31
+00:03:06.360 --> 00:03:12.900
+aquele pod vamos fazer isso agora primeiro passo criar o meu persistent volume vou criar aqui
+
+32
+00:03:58.380 --> 00:04:10.080
+beleza tá criando aqui eu vou colocar a pvversion v1 kind persistente volume metadata coloquei aqui o name, host pv, labels, colocar uma label aqui, type local, spec, opa, aqui storage class name, manual, eu estou criando aqui aqui manualmente vou dar esse nome para o meu
+
+33
+00:04:10.080 --> 00:04:24.000
+storage class name capacity colocar aqui a capacidade do storage de 10 gigas
+
+34
+00:04:38.060 --> 00:04:45.240
+de 10 gigas 10 gigas o access mode vou colocar aqui como read write 11 ou seja ele só vai ser escrito e lido por um nó sem problema deixa eu inventar aqui corretamente
+
+35
+00:04:45.240 --> 00:04:50.240
+Meu persistent volume reclaim policy
+
+36
+00:04:50.240 --> 00:04:53.040
+Eu vou colocar como retain
+
+37
+00:04:53.040 --> 00:04:56.240
+Lembrando que eu poderia colocar aqui, ó
+
+38
+00:04:56.240 --> 00:04:57.520
+Como retain
+
+39
+00:04:57.520 --> 00:05:01.520
+Poderia colocar como delete ou recycle
+
+40
+00:05:01.520 --> 00:05:04.320
+O retain vai reter esse cara pra mim
+
+41
+00:05:04.320 --> 00:05:09.240
+Vai reter esse volume delete ele e excluir e
+
+42
+00:05:09.240 --> 00:05:14.340
+o recycle ele ia fazer um remount caso eu solicitasse esse persistente volume novamente
+
+43
+00:05:15.440 --> 00:05:18.480
+beleza agora vou botar aqui o host
+
+44
+00:05:21.120 --> 00:05:28.880
+host path que eu tô utilizando o host path e eu tenho que passar aqui o path que eu vou
+
+45
+00:05:28.880 --> 00:05:55.820
+utilizar vou criar aqui barra volume volumes barra mongo db sem problemas vou aplicar esse cara ver aqui, pubctl apply f mongodb mongopv
+
+46
+00:06:03.140 --> 00:06:04.000
+ctrl get pv opa
+
+47
+00:06:04.000 --> 00:06:08.040
+pv
+
+48
+00:06:08.040 --> 00:06:09.660
+ah lá
+
+49
+00:06:09.660 --> 00:06:11.220
+está criado aqui
+
+50
+00:06:11.220 --> 00:06:13.960
+o meu persistent volume
+
+51
+00:06:13.960 --> 00:06:16.200
+agora eu tenho que criar
+
+52
+00:06:16.200 --> 00:06:17.800
+o persistent volume claim
+
+53
+00:06:17.800 --> 00:06:20.460
+que é o que vai solicitar o uso
+
+54
+00:06:20.460 --> 00:06:22.300
+do meu persistent volume
+
+55
+00:06:22.300 --> 00:06:24.740
+vou pegar aqui
+
+56
+00:06:24.740 --> 00:07:10.240
+vou criar mongo db pvc spec vou colocar aqui o selector para poder selecionar a label que eu coloquei
+
+57
+00:07:10.240 --> 00:07:27.320
+match label pegar lá meu pv Type local, vou colocar aqui logo.
+
+58
+00:07:29.300 --> 00:07:30.100
+Ok, tem que bater certinho.
+
+59
+00:07:36.260 --> 00:08:06.960
+O access mode vai ser read write 11. o storage vou colocarar aqui 5 GB
+
+60
+00:08:06.960 --> 00:08:10.360
+por que eu coloquei 5 GB?
+
+61
+00:08:10.560 --> 00:08:12.800
+é o que eu vou utilizar aqui no caso
+
+62
+00:08:12.800 --> 00:08:14.540
+eu poderia colocar
+
+63
+00:08:14.540 --> 00:08:16.460
+até 10 GB
+
+64
+00:08:16.460 --> 00:08:19.120
+que é exatamente o que o persistent volume
+
+65
+00:08:19.120 --> 00:08:20.860
+aqui está declarando
+
+66
+00:08:20.860 --> 00:08:21.960
+como capacidade
+
+67
+00:08:21.960 --> 00:08:24.640
+se eu coloco aqui 15 GB
+
+68
+00:08:24.640 --> 00:08:28.080
+eu já não utilizaria ali o
+
+69
+00:08:28.080 --> 00:08:33.320
+precedente volume que eu criei porque eu declarei que ele só usa 10 então ele ia
+
+70
+00:08:33.320 --> 00:08:38.180
+ficar pendente de ter algum volume com essa característica para poder consumir
+
+71
+00:08:38.180 --> 00:09:36.080
+poderia colocar então aqui até 10 vou colocar 5 só de boa e vou aplicar pubctl apply o pa apply f mongodb pvc, aplicar aqui, no field, ah, faltou o s aqui, novamente, faltou o s aqui também no request, sempre corto o s, agora criou, kubectl get pvc
+
+72
+00:09:36.080 --> 00:09:46.780
+aqui ó, tá com status bound, porque ele tá ligado lá ao persistent volume se eu vier aqui em getPv
+
+73
+00:09:46.780 --> 00:09:55.480
+ele está com status aqui com bound então já tá aqui o meu persistent volume criado
+
+74
+00:09:55.480 --> 00:10:01.840
+e meu persistent volume claim aqui também criado bora agora no deployment que eu
+
+75
+00:10:01.840 --> 00:10:06.540
+tenho que declarar esse volume aqui na especificação do pod e fazer
+
+76
+00:10:06.540 --> 00:10:13.680
+um mount dele aqui no meu container então o primeiro passo vir aqui e declarar ele volumes
+
+77
+00:10:13.680 --> 00:10:26.640
+vou colocar aqui mongodata vou colocar o tipo que eu vou utilizar aqui é um persistente volume claim que eu tô pegando ele de um persistente volume claim
+
+78
+00:10:26.640 --> 00:10:33.960
+e vou usar aqui o host pvc.
+
+79
+00:10:35.760 --> 00:10:41.060
+Agora eu vou montar esse volume aqui dentro do meu container.
+
+80
+00:10:42.120 --> 00:10:51.400
+Volume mounts. do meu container volume mounts vou colocar aqui ele já me dá aqui o mount path e o name
+
+81
+00:10:51.400 --> 00:11:06.060
+deixa eu dar uma acertada na inventação o name eu vou utilizar aqui o host pv o mongodata o MongoData e o path
+
+82
+00:11:06.060 --> 00:11:07.760
+eu vou utilizar aqui
+
+83
+00:11:07.760 --> 00:11:10.340
+o path onde o MongoDB
+
+84
+00:11:10.340 --> 00:11:13.080
+armazena os dados de persistência
+
+85
+00:11:13.080 --> 00:11:14.260
+o DataDB
+
+86
+00:11:14.260 --> 00:11:16.840
+então com isso
+
+87
+00:11:16.840 --> 00:11:18.500
+eu tenho aqui o volume
+
+88
+00:11:18.500 --> 00:11:20.040
+mapeado
+
+89
+00:11:20.040 --> 00:11:21.700
+no meu MongoDB
+
+90
+00:11:21.700 --> 00:11:23.420
+vou aplicar esse cara
+
+91
+00:11:23.420 --> 00:11:32.840
+ctrl apply f mongodeployment vou aplicar
+
+92
+00:11:35.000 --> 00:11:40.760
+já alterou kubectl get pods
+
+93
+00:11:42.800 --> 00:11:55.000
+tá lá criando meu pod novo, você já criou aqui, já tá rodando, vamos dar uma olhada aqui no
+
+94
+00:11:55.000 --> 00:12:12.560
+detalhe, kubectl get pods, vou ver aqui em formato wide, porque eu quero ver todo o detalhamento desse pod aqui ele está mapeado no nó final 7FB7
+
+95
+00:12:12.560 --> 00:12:18.240
+ok aqui está rodando certinho o ip dele
+
+96
+00:12:18.240 --> 00:12:19.600
+vamos fazer o teste lá
+
+97
+00:12:19.600 --> 00:12:20.800
+vou vir aqui
+
+98
+00:12:20.800 --> 00:12:22.640
+eu vou dar um get aqui
+
+99
+00:12:22.640 --> 00:12:26.840
+está ok beleza sem problema agora vou fazer aqui o cadastro
+
+100
+00:12:26.840 --> 00:13:10.260
+novamente, pegar aqui, colocar aqui Zenfone 7, que saiu agora, 199, celular, cadastrei ok vou listar novamente
+
+101
+00:13:13.800 --> 00:13:27.760
+tá criado ali dá uma olhada vou executar e veio vazio porque que ele veio vazio. Por que ele veio vazio? Vamos dar uma olhada novamente lá na listagem.
+
+102
+00:13:27.940 --> 00:13:33.040
+Se você perceber, o nó que ele foi endereçado é diferente aqui.
+
+103
+00:13:34.160 --> 00:13:35.480
+Está diferente.
+
+104
+00:13:36.280 --> 00:13:41.440
+Então, dessa forma que eu estou fazendo com o host path,
+
+105
+00:13:41.740 --> 00:13:47.020
+não é eficiente no caso da persistência que eu quero fazer aqui por
+
+106
+00:13:47.020 --> 00:13:55.120
+quê Porque eu tô persistindo dado eu tô utilizando um tipo de volume que utiliza o sistema de arquivo
+
+107
+00:13:55.120 --> 00:14:01.960
+do meu nó e isso para mim não é legal eu não tenho um volume ali distribuído né entre todos os meus
+
+108
+00:14:01.960 --> 00:14:05.940
+nós do cluster kubernetes então quando eu vou trabalhar dessa forma,
+
+109
+00:14:06.000 --> 00:14:08.760
+utilizando um banco de dados que pode ser mapeado em qualquer lugar,
+
+110
+00:14:08.760 --> 00:14:13.260
+ou qualquer outro pod que utiliza um volume
+
+111
+00:14:13.260 --> 00:14:16.760
+que pode ser mapeado em qualquer nó do cluster,
+
+112
+00:14:17.540 --> 00:14:21.100
+eu preciso utilizar alguma tecnologia,
+
+113
+00:14:21.480 --> 00:14:28.560
+alguma opção de volume que me dê essa capacidade de ser acessado de forma distribuída.
+
+114
+00:14:28.560 --> 00:14:37.920
+No caso aqui, nós vamos criar utilizando o volume que o próprio Scaleway me fornece através do Storage Class dele.
+
+115
+00:14:38.340 --> 00:14:39.420
+Vamos dar uma olhada aqui.
+
+116
+00:14:42.180 --> 00:14:45.700
+kubectl get storage class
+
+117
+00:14:45.700 --> 00:14:50.740
+e me dá algumas opções.
+
+118
+00:14:51.140 --> 00:14:53.480
+É isso que eu vou utilizar no próximo vídeo.
+

@@ -230,3 +230,55 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Airflow e Arquitetura](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m01-airflow-na-pratica/da19-m01-a02-airflow-e-arquitetura.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 11:45, 2 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 61 aulas
+
+**Comece por estas:**
+
+- [Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a01-introducao.md) — Kubernetes 2.0 - Aplicações, 00:59, 6 menções
+- [Pod Affinity e Anti Affinity - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a13-pod-affinity-e-anti-affinity-introducao.md) — Kubernetes 2.0 - Aplicações, 04:22, 4 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a01-introducao.md) — Docker 2.0, 04:43, 4 menções
+- [Arquitetura do ArgoCD](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m02-introducao-argocd/dp18-m02-a03-arquitetura-do-argocd.md) — GitOps com ArgoCD, 04:34, 3 menções
+- [Arquitetura do Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a10-arquitetura-do-docker.md) — Docker 2.0, 06:42, 5 menções
+- [Arquitetura do MCP](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a03-arquitetura-do-mcp.md) — Inteligência Artificial, 09:27, 6 menções
+- [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a02-arquitetura-do-kubernetes.md) — Kubernetes, 04:01, 2 menções
+- [Arquitetura Ingestao Logs e Metricas](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m04-logs/dp23-m04-a01-arquitetura-ingestao-logs-e-metricas.md) — Observabilidade com Elastic Stack, 08:13, 4 menções
+
+**Também falam do tema:**
+
+- [Arquitetura do Docker mais a fundo](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a11-arquitetura-do-docker-mais-a-fundo.md) — Docker 2.0, 17:28, 6 menções
+- [Arquitetura Side Car](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m01-introducao/dp22-m01-a04-arquitetura-side-car.md) — Service Mesh e Istio, 03:12, 1 menções
+- [Pod Anti Affinity - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a14-pod-anti-affinity-pratica.md) — Kubernetes 2.0 - Aplicações, 18:47, 6 menções
+- [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a06-arquitetura-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 11:30, 3 menções
+- [Docker Restart - unless-stopped](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a04-docker-restart-unless-stopped.md) — Docker 2.0, 05:22, 1 menções
+- [Docker Restart - on-failure](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a03-docker-restart-on-failure.md) — Docker 2.0, 09:29, 2 menções
+- [Docker Restart - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a02-docker-restart-introducao.md) — Docker 2.0, 04:53, 1 menções
+- [StatefulSet](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m18-outros-modos-de-deploy/dp15-m18-a01-statefulset.md) — Kubernetes, 01:55, 5 menções
+- [Healthcheck - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a07-healthcheck-introducao.md) — Docker 2.0, 05:16, 1 menções
+- [Arquitetura de Tracing no Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a10-arquitetura-de-tracing-no-istio.md) — Service Mesh e Istio, 12:18, 2 menções
+- [Gerenciamento de Labels em Nodes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a08-gerenciamento-de-labels-em-nodes.md) — Kubernetes 2.0 - Aplicações, 07:30, 1 menções
+- [Horizontal Pod AutoScaler - Métricas por container](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a05-horizontal-pod-autoscaler-metricas-por-container.md) — Kubernetes 2.0 - Aplicações, 08:02, 1 menções
+- [O que é e como funciona o Kubernetes HA?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a08-o-que-e-e-como-funciona-o-kubernetes-ha.md) — Kubernetes 2.0 - Aplicações, 02:57, 7 menções
+- [Horizontal Pod AutoScaler - Scale Up e Scale Down](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a04-horizontal-pod-autoscaler-scale-up-e-scale-down.md) — Kubernetes 2.0 - Aplicações, 13:17, 1 menções
+- [Pod Affinity - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a15-pod-affinity-pratica.md) — Kubernetes 2.0 - Aplicações, 11:42, 1 menções
+- [Taint e Tolerations - Padrão do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a18-taint-e-tolerations-padrao-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 05:13, 0 menções
+- [Taint e Tolerations - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a17-taint-e-tolerations-pratica.md) — Kubernetes 2.0 - Aplicações, 11:13, 0 menções
+- [Taint e Tolerations - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a16-taint-e-tolerations-introducao.md) — Kubernetes 2.0 - Aplicações, 02:34, 0 menções
+- [Node Affinity - Prática parte 02](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a12-node-affinity-pratica-parte-02.md) — Kubernetes 2.0 - Aplicações, 06:48, 0 menções
+- [Node Affinity - Prática parte 01](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a11-node-affinity-pratica-parte-01.md) — Kubernetes 2.0 - Aplicações, 16:21, 0 menções
+- [Node Affinity - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a10-node-affinity-introducao.md) — Kubernetes 2.0 - Aplicações, 03:34, 0 menções
+- [Node Selector - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a09-node-selector-pratica.md) — Kubernetes 2.0 - Aplicações, 08:35, 0 menções
+- [Node Selector - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a07-node-selector-introducao.md) — Kubernetes 2.0 - Aplicações, 02:25, 0 menções
+- [Distribuição dos Pods no Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a06-distribuicao-dos-pods-no-kubernetes.md) — Kubernetes 2.0 - Aplicações, 04:17, 0 menções
+- [Horizontal Pod AutoScaler - Primeiro Exemplo](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a03-horizontal-pod-autoscaler-primeiro-exemplo.md) — Kubernetes 2.0 - Aplicações, 21:39, 0 menções
+- [Horizontal Pod AutoScaler - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a02-horizontal-pod-autoscaler-introducao.md) — Kubernetes 2.0 - Aplicações, 04:27, 0 menções
+- [Gerenciamento de Recurso - Como usar no Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a16-gerenciamento-de-recurso-como-usar-no-docker.md) — Docker 2.0, 03:35, 0 menções
+- [Gerenciamento de Recurso - Gerenciamento de Memória na Prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a15-gerenciamento-de-recurso-gerenciamento-de-memoria.md) — Docker 2.0, 09:17, 0 menções
+- [Gerenciamento de Recurso - Como gerenciar Memória](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a14-gerenciamento-de-recurso-como-gerenciar-memoria.md) — Docker 2.0, 03:30, 0 menções
+- [Gerenciamento de Recurso - Gerenciamento de CPU na Prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a13-gerenciamento-de-recurso-gerenciamento-de-cpu-na.md) — Docker 2.0, 14:23, 0 menções
+- [Gerenciamento de Recurso - Como gerenciar CPU](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a12-gerenciamento-de-recurso-como-gerenciar-cpu.md) — Docker 2.0, 07:22, 0 menções
+- [Gerenciamento de Recurso - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a11-gerenciamento-de-recurso-introducao.md) — Docker 2.0, 02:58, 0 menções
+
+Mais 21 aulas: use a busca.

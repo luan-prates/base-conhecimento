@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.980
+Bom, então vamos ver como funciona aqui a primeira forma de utilização do Limit Range,
+
+2
+00:00:04.980 --> 00:00:12.880
+que é definindo o valor padrão de Request e de Limit, caso o nosso pod não tenha ali definido, certo?
+
+3
+00:00:13.340 --> 00:00:20.860
+Bom, eu tenho aqui o meu Cluster Kubernetes, que não tem nada rodando, é o Cluster Kubernetes da DigitalOcean.
+
+4
+00:00:21.240 --> 00:00:26.600
+Eu vou abrir aqui o meu VS code e eu vou fazer o seguinte eu vou criar aqui
+
+5
+00:00:26.600 --> 00:00:36.760
+um deployment para minha rodar uma aplicação eu no caso vou colar aqui na aplicação bluegreen deploy
+
+6
+00:00:36.760 --> 00:00:50.680
+na nosso webcaller eu vou deixar o manifesto aí embaixo para você utilizar e se eu vir aqui e criar o deploy dessa forma da aplicação, o que
+
+7
+00:00:50.680 --> 00:00:58.240
+que vai acontecer? Dessa forma que tá aqui eu não tenho definido nem o request e nem o limit, então
+
+8
+00:00:58.240 --> 00:01:08.460
+esse cara vai estar sem nada, se eu vir aqui kubectl get pod, certo? Ele vai ter aqui criado, eu vou pegar aqui web
+
+9
+00:01:08.460 --> 00:01:28.400
+kubectl describe pod, vou colocar aqui e a gente vai ter o nosso pod rodando aqui o container sem limite e sem request nenhum agora que eu vou fazer eu vou definir o limite
+
+10
+00:01:28.400 --> 00:01:35.840
+range com a regra a regra default então eu vou criar aqui mais um arquivo e vou botar aqui é
+
+11
+00:01:35.840 --> 00:01:47.920
+limite range ponto e emon aí você deve perguntar por favor isso mas pode colocar aqui é outro limite range junto aqui com o deployment colocar tudo
+
+12
+00:01:47.920 --> 00:01:55.660
+junto bota separado é como o limite range ele não tá é junto com aplicação ele é uma configuração
+
+13
+00:01:55.660 --> 00:02:05.100
+do kubernetes eu gosto de colocar separado certo então eu aqui no caso vou colocar dois arquivos. Mas a estrutura vai ser a mesma.
+
+14
+00:02:06.100 --> 00:02:06.580
+Aqui é o API version.
+
+15
+00:02:08.600 --> 00:02:09.060
+Vou colocar aqui o v1.
+
+16
+00:02:14.000 --> 00:02:14.600
+O kind eu vou colocar como limit range.
+
+17
+00:02:15.080 --> 00:02:15.800
+Certo?
+
+18
+00:02:16.440 --> 00:02:17.180
+Metadata.
+
+19
+00:02:19.100 --> 00:02:19.220
+Aqui, mesma coisa.
+
+20
+00:02:20.920 --> 00:02:21.520
+Vou botar aqui o name.
+
+21
+00:02:24.620 --> 00:02:29.680
+E aí eu coloco o valor padrão. E aqui eu coloco o spec, a especificação do limit range.
+
+22
+00:02:29.800 --> 00:02:35.540
+Como eu disse, eu vou definir o valor default mínimo e máximo, o request e o limit.
+
+23
+00:02:35.700 --> 00:02:38.420
+Então, aqui eu vou definir o limit.
+
+24
+00:02:38.420 --> 00:02:48.880
+É importante, toda vez que eu criar uma regra no limit range, definir o a qual tipo vai ser especificado essa
+
+25
+00:02:48.880 --> 00:02:55.900
+regra e aí eu posso colocar se vai ser container ou se vai ser o pode eu posso ter colocar a regra
+
+26
+00:02:55.900 --> 00:03:07.860
+os dois no caso aqui como é valor de for eu vou colocar no caso aqui é contém, vou especificar para um container e aí eu vou botar aqui o valor
+
+27
+00:03:07.860 --> 00:03:10.460
+default, certo?
+
+28
+00:03:10.460 --> 00:03:16.800
+O default ele é referente ao resource limit, certo?
+
+29
+00:03:17.220 --> 00:03:18.920
+Então é o valor máximo.
+
+30
+00:03:19.320 --> 00:03:53.800
+E aí eu vou colocar aqui CPU, deixa eu colocar aqui 500 CPUs, memory, vou colocar aqui cpu deixa eu colocar aqui é 500 cpus é memory request ele é o resource request certo e aqui
+
+31
+00:03:53.800 --> 00:04:08.400
+mesma coisa vou botar cpu 250 e aqui o memory eu vou colocar 32 então aqui eu botei que toda vez que um pod foi criado no meu cluster
+
+32
+00:04:08.400 --> 00:04:28.240
+sem ter definido o resource request e o resource limit ele vai ter o request de 500 mili CPU e 64 megas de memória.
+
+33
+00:04:28.360 --> 00:04:38.560
+Agora eu venho aqui, do um CRI, CUBICTR, apply, menos F, limit range e aplico.
+
+34
+00:04:38.920 --> 00:04:48.620
+É importante o seguinte, como eu tenho aqui já um pod que já está criado, o limit range não vai valer aqui para esse cara.
+
+35
+00:04:48.820 --> 00:04:49.340
+Por quê?
+
+36
+00:04:49.580 --> 00:04:55.060
+Porque ele só vai entrar em ação no momento em que eu solicito a criação do objeto.
+
+37
+00:04:55.440 --> 00:05:02.440
+Ou seja, quando ele passa pela autenticação, autorização e admissão.
+
+38
+00:05:02.620 --> 00:05:04.000
+Ele tem que bater ali na admissão.
+
+39
+00:05:07.380 --> 00:05:17.980
+autorização e admissão, tem que bater ali na admissão. Então, ou eu deleto aqui o meu deploy e crio de novo, eu posso vir aqui, pegar aqui, kubectl delete pod, executo, e aí ele vai passar
+
+40
+00:05:17.980 --> 00:05:26.020
+pela admissão. Se eu vir aqui, kubectl get pod, beleza ó, ele vai começar a criar se eu vir aqui agora, ó
+
+41
+00:05:26.020 --> 00:05:27.180
+kubectl
+
+42
+00:05:27.180 --> 00:05:29.840
+describe pod
+
+43
+00:05:29.840 --> 00:05:32.160
+executo
+
+44
+00:05:32.160 --> 00:05:34.060
+e aí agora, ó, ele tem
+
+45
+00:05:34.060 --> 00:05:36.180
+o limite de CPU de memória
+
+46
+00:05:36.180 --> 00:05:38.000
+e também o request de CPU
+
+47
+00:05:38.000 --> 00:05:39.980
+e memória definido no
+
+48
+00:05:39.980 --> 00:05:42.100
+limit range, se eu vir aqui também
+
+49
+00:05:42.100 --> 00:05:43.160
+no limit range
+
+50
+00:05:43.160 --> 00:05:51.460
+cadê o kubectl get limit range eu consigo visualizar o que eu tenho aqui
+
+51
+00:05:51.460 --> 00:06:03.040
+criado eu viro aqui kubectl describe limit range coloco aqui ele mostra pra
+
+52
+00:06:03.040 --> 00:06:06.820
+mim a regra default e aqui também aqui também o de fogo e me
+
+53
+00:06:06.820 --> 00:06:11.380
+bota de fogo e quais o de fogo e me certo então essa é a primeira opção de
+
+54
+00:06:11.380 --> 00:06:12.760
+uso do limite range
+

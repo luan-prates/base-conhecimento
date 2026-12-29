@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:01.620 --> 00:00:05.380
+Fala pessoal, nas nossas últimas aulas nós instalamos o nosso
+
+2
+00:00:05.380 --> 00:00:07.180
+Elastic Agent no nosso Cluster Kubernetes,
+
+3
+00:00:07.600 --> 00:00:11.320
+bem como nossa aplicação que também está rodando no Cluster Kubernetes e já
+
+4
+00:00:11.320 --> 00:00:15.340
+tem os seus logs sendo ingeridos agora no Elasticsearch via o Elastic Agent.
+
+5
+00:00:15.660 --> 00:00:18.340
+A gente viu na aba do Discover algumas
+
+6
+00:00:18.340 --> 00:00:21.160
+entradas dos logs que estão sendo armazenadas, mas...
+
+7
+00:00:21.620 --> 00:00:24.740
+A gente ainda não entendeu por completo como todo esse fluxo aqui
+
+8
+00:00:24.740 --> 00:00:26.880
+está funcionando e como essa informação está
+
+9
+00:00:26.880 --> 00:00:28.840
+de fato armazenada aqui no Elasticsearch.
+
+10
+00:00:29.080 --> 00:00:31.360
+E é justamente isso que nós vamos explorar nesta aula.
+
+11
+00:00:31.440 --> 00:00:35.800
+Vamos explorar em mais detalhes o Data Stream onde essa informação está armazenada e
+
+12
+00:00:35.800 --> 00:00:37.760
+como nós podemos trabalhar com esse dado que
+
+13
+00:00:37.760 --> 00:00:39.520
+agora está sendo ingerido no Elasticsearch.
+
+14
+00:00:40.100 --> 00:00:42.780
+Vamos lá. A primeira coisa que a gente tem que entender é o seguinte.
+
+15
+00:00:43.400 --> 00:00:46.960
+Onde está esse dado sendo armazenado? Isso não está claro.
+
+16
+00:00:47.000 --> 00:00:48.480
+A gente não definiu o nome de um índice.
+
+17
+00:00:48.620 --> 00:00:49.800
+A gente não definiu...
+
+18
+00:00:50.020 --> 00:00:53.220
+nenhum nome específico onde essa informação deveria ser armazenada. Então,
+
+19
+00:00:53.260 --> 00:00:57.620
+como que a gente sabe onde localizar essa informação? E esse é um bom ponto.
+
+20
+00:00:57.820 --> 00:00:59.460
+A primeira coisa que a gente pode fazer é o seguinte.
+
+21
+00:00:59.700 --> 00:01:02.300
+A gente pode vir aqui na nossa aba Fleet e
+
+22
+00:01:02.970 --> 00:01:07.150
+vocês vão ver aqui que tem uma aba chamada Data Streams. Nessa aba,
+
+23
+00:01:07.190 --> 00:01:11.550
+a gente vai ver todos os Data Streams que estão sendo criados automaticamente pela
+
+24
+00:01:11.550 --> 00:01:16.030
+Logic Search e qual é a integração que está vinculada com esse Data Stream.
+
+25
+00:01:16.490 --> 00:01:18.710
+Se você for ver aqui e precisar por Kubernetes,
+
+26
+00:01:19.070 --> 00:01:24.230
+a gente vai ver que tem um único Data Stream criado e ele tem esse padrão aqui, dataset,
+
+27
+00:01:24.750 --> 00:01:28.530
+type e namespace. Mas, Guilherme, o que significa isso?
+
+28
+00:01:29.170 --> 00:01:31.150
+A gente viu na nossa aula de Data Stream que a
+
+29
+00:01:31.150 --> 00:01:33.290
+gente pode criar um Data Stream com qualquer nome,
+
+30
+00:01:33.370 --> 00:01:36.390
+um nome genérico, assim como a gente pode criar os índices da mesma forma.
+
+31
+00:01:37.050 --> 00:01:39.950
+Porém, todos os Data Streams que são criados a
+
+32
+00:01:39.950 --> 00:01:42.670
+partir de alguma integração built-in do Elasticsearch,
+
+33
+00:01:42.870 --> 00:01:45.650
+eles são criados com uma nomenclatura específica.
+
+34
+00:01:46.180 --> 00:01:49.400
+Eles seguem esse padrão de nomenclatura aqui, tá bom?
+
+35
+00:01:49.540 --> 00:01:52.080
+Então, vamos tentar explorar um pouco mais como isso aqui funciona.
+
+36
+00:01:52.540 --> 00:01:55.900
+Aqui são três camadas. A gente tem a primeira camada,
+
+37
+00:01:55.940 --> 00:01:59.100
+a segunda camada e a terceira camada de nomenclatura, tá bom?
+
+38
+00:01:59.280 --> 00:02:01.860
+A primeira dela é o tipo do Data Stream.
+
+39
+00:02:02.280 --> 00:02:06.380
+Isso é automaticamente populado pela integração que você utilizar.
+
+40
+00:02:06.940 --> 00:02:10.900
+Nós temos três principais tipos de Data Stream que podem ser criados.
+
+41
+00:02:11.280 --> 00:02:13.360
+Logs, metrics e traces.
+
+42
+00:02:14.170 --> 00:02:18.230
+Ou seja, se a minha integração, o objetivo primário dela é a coleta de logs,
+
+43
+00:02:18.450 --> 00:02:23.290
+isso significa que o meu Data Stream final, ele será criado com o nome logs.
+
+44
+00:02:23.470 --> 00:02:25.650
+Então, ele sempre vai começar com o nome logs
+
+45
+00:02:25.650 --> 00:02:28.150
+se eu estiver coletando logs via aquela integração.
+
+46
+00:02:28.330 --> 00:02:30.910
+Da mesma forma, se eu estiver coletando métricas,
+
+47
+00:02:30.910 --> 00:02:33.910
+ele vai começar com metrics e esse traço aqui,
+
+48
+00:02:34.070 --> 00:02:37.250
+perfeito? Então, ele sempre vai seguir esse padrão de nomenclatura.
+
+49
+00:02:37.610 --> 00:02:39.580
+Legal. Qual que é a segunda parte?
+
+50
+00:02:39.760 --> 00:02:42.780
+A segunda parte é justamente o dataset e o nome da integração.
+
+51
+00:02:43.240 --> 00:02:46.420
+Para a maioria das integrações que nós temos aqui no Elasticsearch,
+
+52
+00:02:46.580 --> 00:02:48.720
+tanto o dataset e o integration name,
+
+53
+00:02:48.720 --> 00:02:53.260
+tanto o dataset e a category, eles são populados automaticamente.
+
+54
+00:02:53.980 --> 00:02:56.900
+Então, aqui é um exemplo claro. A gente tem também, por exemplo,
+
+55
+00:02:57.000 --> 00:03:00.780
+uma integração do Nginx. E aqui ele vai especificar que o meu dataset...
+
+56
+00:03:00.990 --> 00:03:03.450
+É Nginx e o tipo de log,
+
+57
+00:03:03.550 --> 00:03:07.050
+a categoria de log que eu estou coletando no meu Nginx são dados de acesso.
+
+58
+00:03:07.270 --> 00:03:09.690
+Então, access log do Nginx. Então,
+
+59
+00:03:09.750 --> 00:03:12.330
+essa é uma forma também que o Elasticsearch tem de padronizar
+
+60
+00:03:12.330 --> 00:03:15.710
+aqui os data sets que estão sendo armazenados aqui nele.
+
+61
+00:03:15.910 --> 00:03:16.930
+Só que, por exemplo,
+
+62
+00:03:17.630 --> 00:03:19.770
+no Kubernetes, será que a gente definiu isso? Sim,
+
+63
+00:03:19.850 --> 00:03:22.550
+no nosso caso, a gente definiu isso manualmente.
+
+64
+00:03:23.070 --> 00:03:26.640
+Caso vocês não estejam lembrados, a gente pode vir aqui. Em Agent Policies,
+
+65
+00:03:26.640 --> 00:03:29.560
+a gente pode pesquisar aqui na nossa política do Kubernetes que foi criada.
+
+66
+00:03:29.800 --> 00:03:31.280
+E se a gente clicar na nossa integração,
+
+67
+00:03:31.460 --> 00:03:34.060
+um dos parâmetros que a gente tem aqui quando a gente
+
+68
+00:03:34.060 --> 00:03:38.220
+definiu a nossa integração foi justamente o Dataset Name.
+
+69
+00:03:38.720 --> 00:03:42.780
+E aqui ele nos deu como padrão kubernetes .containerlogs,
+
+70
+00:03:42.780 --> 00:03:47.220
+mas ele deu a possibilidade para que nós possamos modificar esse valor. Por quê?
+
+71
+00:03:47.740 --> 00:03:51.360
+Porque aqui Kubernetes Container Logs, nesse contexto da integração do Kubernetes,
+
+72
+00:03:51.720 --> 00:03:53.420
+ele é algo muito genérico.
+
+73
+00:03:53.700 --> 00:03:58.380
+Aqui no nosso caso, se a gente for ver aqui em Kubernetes Container Log Path,
+
+74
+00:03:58.660 --> 00:04:01.600
+a gente definiu aqui um asterisco, correto?
+
+75
+00:04:01.760 --> 00:04:05.800
+Isso significa que nós estamos aqui coletando todos os
+
+76
+00:04:05.800 --> 00:04:09.020
+logs de todos os nodes Kubernetes de forma automática.
+
+77
+00:04:09.200 --> 00:04:13.340
+A gente não está filtrando algum log específico que nós gostaríamos de coletar.
+
+78
+00:04:13.460 --> 00:04:15.740
+Nós temos a possibilidade de fazer isso,
+
+79
+00:04:15.800 --> 00:04:18.100
+nós vamos explorar um pouquinho nas próximas aulas
+
+80
+00:04:18.100 --> 00:04:21.100
+essa flexibilidade de coleta de logs específicos,
+
+81
+00:04:21.100 --> 00:04:24.100
+mas aqui nós estamos coletando logs gerais, então aqui faz sentido.
+
+82
+00:04:24.700 --> 00:04:27.620
+Eu estou definindo aqui, por exemplo, o meu dataset name como container logs.
+
+83
+00:04:28.380 --> 00:04:30.940
+Porém, como eu tenho essa flexibilidade,
+
+84
+00:04:30.940 --> 00:04:34.700
+eu poderia estar coletando logs de uma namespace específica,
+
+85
+00:04:34.700 --> 00:04:36.200
+de uma aplicação específica.
+
+86
+00:04:36.200 --> 00:04:37.660
+E se esse fosse o caso,
+
+87
+00:04:37.820 --> 00:04:40.700
+colocar o dataset name como algo tão genérico como
+
+88
+00:04:40.700 --> 00:04:43.080
+container logs poderia não ser o melhor approach.
+
+89
+00:04:43.610 --> 00:04:44.810
+Então, a gente poderia colocar aqui,
+
+90
+00:04:44.850 --> 00:04:48.150
+se nós estivéssemos coletando logs apenas na namespace ECK,
+
+91
+00:04:48.250 --> 00:04:50.930
+por exemplo, aqui talvez seria mais sentido a gente colocar Kubernetes,
+
+92
+00:04:51.390 --> 00:04:53.310
+porque é a nossa origem dos nossos dados,
+
+93
+00:04:53.350 --> 00:04:56.790
+é o componente primário de onde nós estamos coletando essas informações,
+
+94
+00:04:57.190 --> 00:04:59.230
+mas a gente poderia mudar aqui a categoria para,
+
+95
+00:04:59.270 --> 00:05:00.450
+por exemplo, apenas ECK,
+
+96
+00:05:00.550 --> 00:05:04.090
+para que a gente pudesse ter um data stream dedicado para
+
+97
+00:05:04.090 --> 00:05:06.950
+cada um desses tipos de logs que nós estivéssemos coletando.
+
+98
+00:05:07.050 --> 00:05:09.730
+Isso também é um approach que a gente pode utilizar durante a ingestão.
+
+99
+00:05:09.970 --> 00:05:12.190
+Então, no caso da integração do Kubernetes,
+
+100
+00:05:12.770 --> 00:05:14.270
+Ele fornece essa flexibilidade.
+
+101
+00:05:14.370 --> 00:05:16.670
+Mas tem algumas outras integrações que não fazem sentido.
+
+102
+00:05:16.890 --> 00:05:19.370
+Nginx na XSlog vai ser Nginx na XSlog,
+
+103
+00:05:19.470 --> 00:05:23.070
+seja no Kubernetes, seja rodando on-premises, seja rodando na cloud.
+
+104
+00:05:23.230 --> 00:05:26.830
+Então, isso aqui seria pré-definido pela integração. Legal?
+
+105
+00:05:27.500 --> 00:05:29.820
+Só que daí você pode se perguntar, legal, Guilherme,
+
+106
+00:05:29.840 --> 00:05:33.660
+para o contexto do NGINX, realmente, Axis Log é Axis Log,
+
+107
+00:05:33.800 --> 00:05:37.660
+só que eu tenho ambiente produtivo, eu tenho ambiente de Dev, eu tenho ambiente de Homolog,
+
+108
+00:05:37.880 --> 00:05:41.760
+e não necessariamente eu gostaria de armazenar informação de Dev, por exemplo,
+
+109
+00:05:41.760 --> 00:05:44.600
+no mesmo Data Stream que eu vou armazenar meus dados produtivos.
+
+110
+00:05:44.740 --> 00:05:46.940
+Eles vão ter, talvez, períodos de retenção diferentes,
+
+111
+00:05:47.560 --> 00:05:49.440
+eles vão ter políticas de acesso diferentes.
+
+112
+00:05:50.030 --> 00:05:52.150
+Então, como que eu poderia fazer para segregar isso?
+
+113
+00:05:52.310 --> 00:05:56.930
+E aí vem justamente a última parte aqui da nossa nomenclatura de DataStream,
+
+114
+00:05:57.030 --> 00:05:58.850
+que é justamente a questão do namespace,
+
+115
+00:05:58.870 --> 00:06:04.030
+que normalmente vai ser exatamente o environment do qual
+
+116
+00:06:04.030 --> 00:06:05.190
+a gente vai estar coletando aqueles dados.
+
+117
+00:06:05.450 --> 00:06:09.090
+Então, eu estou coletando dados de um Nginx que está rodando num cluster produtivo,
+
+118
+00:06:09.170 --> 00:06:11.170
+eu vou colocar aqui o meu namespace production.
+
+119
+00:06:12.030 --> 00:06:15.170
+Caso eu esteja armazenando de um ambiente de desenvolvimento,
+
+120
+00:06:15.230 --> 00:06:19.250
+eu vou colocar aqui o meu namespace. Isso aqui é bem flexível.
+
+121
+00:06:19.350 --> 00:06:23.810
+A questão de production, staging, dev é algo que é bem utilizado,
+
+122
+00:06:23.810 --> 00:06:25.910
+é um padrão de nomenclatura. Porém,
+
+123
+00:06:25.910 --> 00:06:28.830
+a gente poderia segregar ainda mais esse contexto aqui de namespace.
+
+124
+00:06:28.970 --> 00:06:30.630
+A gente poderia coletar, por exemplo,
+
+125
+00:06:30.810 --> 00:06:33.230
+eu tenho dados sendo coletados de um departamento,
+
+126
+00:06:33.230 --> 00:06:35.030
+eu tenho dados coletados de outro e eles têm
+
+127
+00:06:35.030 --> 00:06:37.310
+políticas de retenções e de acessos diferentes.
+
+128
+00:06:37.750 --> 00:06:40.350
+Eu poderia colocar, por exemplo, finance.
+
+129
+00:06:41.130 --> 00:06:43.970
+Eu poderia colocar a human resources. Então,
+
+130
+00:06:44.030 --> 00:06:47.190
+eu poderia segregar esse namespace de acordo com a lógica
+
+131
+00:06:47.190 --> 00:06:48.390
+que eu tenho para o meu caso de uso.
+
+132
+00:06:48.530 --> 00:06:52.430
+Então, ele fornece bastante essa flexibilidade. Mas aí vocês podem se perguntar,
+
+133
+00:06:52.450 --> 00:06:54.970
+legal, entender que ele tem toda essa flexibilidade,
+
+134
+00:06:55.010 --> 00:06:59.290
+mas onde eu conseguiria setar isso? Isso também é feito na nossa integração.
+
+135
+00:06:59.770 --> 00:07:01.310
+A gente não modificou isso,
+
+136
+00:07:01.390 --> 00:07:05.810
+mas se a gente vir aqui na nossa integração e expandir esses advanced options aqui,
+
+137
+00:07:05.990 --> 00:07:10.310
+a gente vai ver que nós temos uma opção de setar namespace. Por padrão,
+
+138
+00:07:10.850 --> 00:07:14.610
+o valor que é setado para esse campo aqui é default. Então,
+
+139
+00:07:14.690 --> 00:07:18.250
+todos os dados que forem armazenados nesse data stream,
+
+140
+00:07:18.430 --> 00:07:19.950
+eles vão conter o namespace default.
+
+141
+00:07:20.550 --> 00:07:22.590
+Porém, caso a gente estivesse aqui nesse contexto
+
+142
+00:07:22.590 --> 00:07:24.330
+que eu mencionei de um ambiente produtivo,
+
+143
+00:07:24.410 --> 00:07:26.590
+a gente poderia vir aqui e colocar aqui production.
+
+144
+00:07:26.990 --> 00:07:31.210
+Isso significa que o nosso index final, o nosso data stream final nesse caso,
+
+145
+00:07:31.370 --> 00:07:37.070
+ele seria logs, no nosso caso, Kubernetes .containerlogs-production.
+
+146
+00:07:37.810 --> 00:07:41.750
+Então, vamos tentar entender. Legal, entendi que tem esse padrão de logs,
+
+147
+00:07:42.050 --> 00:07:44.570
+o nosso dataset e o nosso namespace. Então,
+
+148
+00:07:44.630 --> 00:07:48.090
+qual que é efetivamente o nome do data stream onde
+
+149
+00:07:48.090 --> 00:07:51.590
+essas informações estão armazenadas atualmente no nosso contexto atual?
+
+150
+00:07:51.950 --> 00:07:53.150
+Então, a gente pode vir aqui.
+
+151
+00:07:53.980 --> 00:07:57.320
+Temos algumas formas de ver isso. Uma delas é vir aqui em Stack Management.
+
+152
+00:07:58.040 --> 00:08:01.020
+A gente pode sair, a gente não vai fazer nenhuma modificação na nossa integration.
+
+153
+00:08:01.360 --> 00:08:03.540
+A gente pode clicar aqui em Index Management,
+
+154
+00:08:03.800 --> 00:08:06.160
+onde a gente tem acesso a todos os índices criados.
+
+155
+00:08:06.770 --> 00:08:08.910
+Aqui nós não temos nenhum índice aparecendo,
+
+156
+00:08:08.930 --> 00:08:11.230
+isso não significa que não existam índices,
+
+157
+00:08:11.330 --> 00:08:15.590
+tá bom? O único ponto é que os índices que são criados via data stream,
+
+158
+00:08:15.770 --> 00:08:17.490
+eles são índices ocultos.
+
+159
+00:08:17.490 --> 00:08:20.970
+Índices ocultos são índices que começam com ponto em seu nome.
+
+160
+00:08:21.090 --> 00:08:22.610
+Então, se a gente marcar essa flag aqui,
+
+161
+00:08:22.670 --> 00:08:25.410
+a gente vai ter acesso a todos os índices que estão sendo criados,
+
+162
+00:08:25.510 --> 00:08:29.870
+tá bom? Mas o tema que a gente quer abordar aqui é justamente a aba de data streams.
+
+163
+00:08:30.800 --> 00:08:32.400
+Então, eu entendi que é logs,
+
+164
+00:08:32.640 --> 00:08:35.340
+kubernetes .containerlogs e a minha namespace que é default.
+
+165
+00:08:35.460 --> 00:08:38.660
+Vamos ver se existe um data stream com esse nome. Então,
+
+166
+00:08:38.680 --> 00:08:40.200
+se a gente pesquisar aqui para o container logs,
+
+167
+00:08:40.400 --> 00:08:44.040
+a gente vai ver justamente esse padrão de nomenclatura. Então,
+
+168
+00:08:44.080 --> 00:08:47.600
+a gente tem o logs, kubernetes .containerlogs, traço default.
+
+169
+00:08:47.900 --> 00:08:50.920
+É justamente aqui que nossas informações dos logs que
+
+170
+00:08:50.920 --> 00:08:54.300
+estamos coletando do cluster Kubernetes estão sendo armazenadas.
+

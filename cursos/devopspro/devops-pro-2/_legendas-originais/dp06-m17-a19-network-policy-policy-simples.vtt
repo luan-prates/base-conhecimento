@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.320
+Bom, então agora vamos começar a trabalhar aqui com o Network Podes.
+
+2
+00:00:03.420 --> 00:00:05.800
+Eu vou começar aqui com um exemplo bem simples.
+
+3
+00:00:05.800 --> 00:00:15.800
+Se eu vir aqui, CubeCTL, GetAll, eu tenho o pod aqui com o Nginx rodando e eu vou ter aqui também o service Nginx.
+
+4
+00:00:16.800 --> 00:00:26.840
+Se eu vir aqui agora e criar um pod dentro aqui do meu cluster, utilizando o CubeCTLl run, vou botar aqui o nome dele de curl,
+
+5
+00:00:27.080 --> 00:00:30.260
+vou colocar aqui no mesmo namespace, namespace default,
+
+6
+00:00:30.860 --> 00:00:32.940
+e utilizar aqui a imagem,
+
+7
+00:00:33.220 --> 00:00:39.340
+fabricio-veronês-ubuntu-curl,
+
+8
+00:00:39.340 --> 00:00:44.940
+que é aquela imagem que eu tenho o curl ali para poder executar requisições,
+
+9
+00:00:47.800 --> 00:00:55.840
+utilizando aqui o "-it", it para entrar em modo interativo botar aqui um só né muito vou botar aqui o rm também para ele remover
+
+10
+00:00:55.840 --> 00:01:07.320
+assim que eu sair do meu pode e eu vou utilizar aqui o barra bem barra best então agora eu tenho um pode que eu quero fazer uma chamada lá no enginex acessando o
+
+11
+00:01:07.320 --> 00:01:18.900
+CES tá aqui ó já criou e se eu vir aqui agora executando o curl http opa http:// enginex
+
+12
+00:01:18.900 --> 00:01:34.700
+ele funciona a gente já fez isso aqui até antes em outras aulas mas agora eu vou fazer o seguinte eu vou criar aqui um um manet work policy bloqueando é o acesso desse meu
+
+13
+00:01:34.700 --> 00:01:41.360
+pode aqui pra o que o meu enginex certo vão começar a criar algumas regras aqui
+
+14
+00:01:41.360 --> 00:01:52.180
+e acabar com essa bagunça liber liberar o acesso só pra alguns pods. Certo? Então vamos lá, vou criar aqui o meu manifesto do Network Policy, beleza?
+
+15
+00:01:52.180 --> 00:01:57.820
+Deixa eu abrir aqui o VS Code e agora pra fazer isso eu tenho que criar o objeto
+
+16
+00:01:57.820 --> 00:02:08.760
+Network Policy e aí eu vou criar aqui um outro arquivo YAML chamado network-policy.yaml
+
+17
+00:02:08.760 --> 00:02:11.640
+E agora o que eu vou fazer aqui?
+
+18
+00:02:12.100 --> 00:02:15.380
+Eu vou criar o meu objeto de network-policy
+
+19
+00:02:15.380 --> 00:02:25.180
+Vou usar aqui o API version, botando aqui networking.k8s.io
+
+20
+00:02:25.180 --> 00:02:28.640
+barra v1, que é o API group do
+
+21
+00:02:28.640 --> 00:02:32.520
+network policy. Vou criar aqui o objeto, kind
+
+22
+00:02:32.520 --> 00:02:36.980
+network policy, certo?
+
+23
+00:02:37.580 --> 00:02:40.380
+E depois eu vou botar aqui o metadata,
+
+24
+00:02:41.340 --> 00:02:43.580
+colocando aqui o name,
+
+25
+00:02:43.580 --> 00:02:51.760
+web-color-policy metadata na colocando aqui o name web traço color traço policy botar aqui o
+
+26
+00:02:51.760 --> 00:02:58.960
+namespace que no caso aqui vai ser o default certo e vou colocar aqui o
+
+27
+00:02:58.960 --> 00:03:07.920
+spec essa regra aqui de seleção né eu quero que esse network policy, ele seja aplicado lá no meu pod
+
+28
+00:03:07.920 --> 00:03:12.100
+do Nginx. Então o que eu vou fazer aqui? Eu tenho que criar um pod selector
+
+29
+00:03:12.100 --> 00:03:16.200
+que pegue lá o meu pod do Nginx. Então eu vou utilizar
+
+30
+00:03:16.200 --> 00:03:19.800
+aqui o pod selector e aí eu boto aqui o match
+
+31
+00:03:19.800 --> 00:03:23.960
+labels, selecionando aqui os pods do meu
+
+32
+00:03:23.960 --> 00:03:28.100
+Nginx, que tem lá, deixa eu pegar aqui no manifesto qual é
+
+33
+00:03:28.100 --> 00:03:36.500
+aqui a label a label dele aqui agora é app nginx então eu venho aqui beleza tranquilo bota aqui o
+
+34
+00:03:36.500 --> 00:03:47.520
+app nginx e aí eu vou colocar aqui ó o policy types né para declarar agora os tipos de policy. Como eu disse, eu tenho aqui
+
+35
+00:03:47.520 --> 00:03:54.520
+dois tipos de policy. Eu tenho o ingress e tenho o egress. O ingress são entradas, são requisições
+
+36
+00:03:54.520 --> 00:04:03.640
+feitas de entrada. Então, eu não vou deixar bater nenhuma chamada aqui no meu pod do meu clou lá
+
+37
+00:04:03.640 --> 00:04:07.740
+seguindo algumas regras que a gente vai estabelecer então aqui no
+
+38
+00:04:07.740 --> 00:04:15.300
+caso como eu tô bloqueando entrada eu vou utilizar aqui o ingress se eu quisesse bloquear requisições
+
+39
+00:04:15.300 --> 00:04:27.380
+do Nginx para fora aí seria de egress certo então vou colocar aqui o policy type como ingress e como eu estou trabalhando com ingress eu vou colocar aqui o ingress
+
+40
+00:04:27.380 --> 00:04:48.240
+e eu vou criar uma regra baseada no from, aqui vai ser a partir, requisições vindas do meu pod lá do Ubuntu Code. Então eu vou utilizar aqui o from para estruturar aqui o meu ingress e eu vou selecionar
+
+41
+00:04:48.240 --> 00:04:52.580
+aqui quais pods estão liberados
+
+42
+00:04:52.580 --> 00:04:56.020
+para poder fazer essa chamada, para poder fazer essa entrada
+
+43
+00:04:56.020 --> 00:04:59.860
+dentro do meu pod do Nginx. Então eu vou fazer
+
+44
+00:04:59.860 --> 00:05:04.200
+essa regra baseada em que? Baseado em labels. A gente sempre vai
+
+45
+00:05:04.200 --> 00:05:06.080
+trabalhar aqui com labels
+
+46
+00:05:06.080 --> 00:05:12.320
+para interagir com os objetos no Kubernetes. Então, o que eu vou fazer? Vou colocar aqui o from
+
+47
+00:05:12.320 --> 00:05:33.800
+e vou colocar aqui o podselector, certo? Vou colocar aqui, ó, pod o match labels, para a gente trabalhar baseado com as labels que eu vou ter que ter no meu pod para poder liberar o acesso.
+
+48
+00:05:33.800 --> 00:05:50.320
+E aí eu vou botar aqui o app.co, certo? Ou seja, só vai poder fazer requisição aqui no meu Nginx, no meu pod com o NG nex quem tiver aqui com o app Coul certo E aí na
+
+49
+00:05:50.320 --> 00:05:58.840
+beleza eu vou fechar aqui no meu pode selector no meu front né e vou colocar aqui ó eu vou definir
+
+50
+00:05:58.840 --> 00:06:08.100
+quais as portas vão estar liberadas e também o protocolo então bota aqui o protocolo tcp e coloca aqui também o porte eu
+
+51
+00:06:08.100 --> 00:06:13.680
+posso colocar tanto a porta como posso colocar também ó um range de porta eu posso colocar aqui
+
+52
+00:06:13.680 --> 00:06:28.920
+a porta inicial e a porta final poderia por exemplo liberar da porta 80 até a porta sei lá, 90, 80, 81, 82, 83, por aí vai, estariam aqui liberadas, certo?
+
+53
+00:06:29.880 --> 00:06:35.100
+Então, assim, eu vou matar esse cara aqui, vou deixar dessa forma,
+
+54
+00:06:35.100 --> 00:06:45.460
+e agora, se eu executar aqui o comando kubectl apply-f network policy.
+
+55
+00:06:46.000 --> 00:06:49.300
+Aqui eu estou criando a política de rede.
+
+56
+00:06:49.620 --> 00:06:53.680
+Onde esse meu pod aqui, ele vai estar bloqueado.
+
+57
+00:06:53.800 --> 00:06:56.540
+Se eu vir aqui agora, ele não vai achar.
+
+58
+00:06:56.640 --> 00:06:57.040
+Por quê?
+
+59
+00:06:57.040 --> 00:07:01.820
+Se a gente olhar aqui, cubicl get pod.
+
+60
+00:07:02.520 --> 00:07:04.600
+Vou pegar aqui, eu tenho o meu call.
+
+61
+00:07:04.880 --> 00:07:06.700
+Se eu vir aqui, kubectl
+
+62
+00:07:06.700 --> 00:07:08.560
+describe pod
+
+63
+00:07:08.560 --> 00:07:10.260
+opa, pod
+
+64
+00:07:10.260 --> 00:07:11.500
+code
+
+65
+00:07:11.500 --> 00:07:14.480
+se eu vir aqui, o meu pod
+
+66
+00:07:14.480 --> 00:07:16.100
+ele não tem o que?
+
+67
+00:07:16.280 --> 00:07:17.360
+aquela label
+
+68
+00:07:17.360 --> 00:07:20.040
+que é o app code
+
+69
+00:07:20.040 --> 00:07:22.580
+que é justamente a que libera
+
+70
+00:07:22.580 --> 00:07:24.620
+o acesso ao Nginx
+
+71
+00:07:24.620 --> 00:07:28.220
+então, dessa forma esse cara não vai funcionar
+
+72
+00:07:28.220 --> 00:07:31.280
+Então para ele funcionar eu teria que fazer o que?
+
+73
+00:07:31.620 --> 00:07:37.220
+Sair aqui, executar o mesmo comando de criação aqui
+
+74
+00:07:37.220 --> 00:07:39.900
+Só que adicionando aqui a label
+
+75
+00:07:39.900 --> 00:07:42.720
+App igual a code
+
+76
+00:07:42.720 --> 00:07:46.280
+Executo, ele vai criar aqui de novo
+
+77
+00:07:46.280 --> 00:07:48.620
+se eu vir aqui no describe
+
+78
+00:07:48.620 --> 00:07:49.560
+novamente
+
+79
+00:07:49.560 --> 00:07:52.400
+agora eu vou ter a label
+
+80
+00:07:52.400 --> 00:07:53.520
+aqui, ap
+
+81
+00:07:53.520 --> 00:07:55.940
+igual a curl
+
+82
+00:07:55.940 --> 00:07:58.040
+então agora se eu vir aqui
+
+83
+00:07:58.040 --> 00:07:59.700
+curl http
+
+84
+00:07:59.700 --> 00:08:02.260
+dois pontos barra barra
+
+85
+00:08:02.260 --> 00:08:04.660
+se eu colocar aqui o end next
+
+86
+00:08:04.660 --> 00:08:07.000
+agora ele tem acesso.
+
+87
+00:08:07.340 --> 00:08:12.060
+Por quê? Porque ele está seguindo aqui a regra do network policy.
+
+88
+00:08:12.260 --> 00:08:16.400
+Eu posso trabalhar com seleção aqui de pods, como eu fiz aqui,
+
+89
+00:08:16.940 --> 00:08:20.960
+e eu posso também trabalhar aqui com blocos de IP.
+
+90
+00:08:21.440 --> 00:08:26.080
+Você vê que eu tenho aqui blocos de IP, eu tenho que eu tenho aqui, ó, blocos de IP. Eu tenho aqui, é...
+
+91
+00:08:26.780 --> 00:08:27.960
+Deixa eu pegar aqui, ó.
+
+92
+00:08:28.040 --> 00:08:29.800
+Eu tenho aqui também, é...
+
+93
+00:08:29.800 --> 00:08:31.980
+Namespace Selector, que a gente vai ver
+
+94
+00:08:31.980 --> 00:08:34.100
+também. Então, eu posso, por exemplo,
+
+95
+00:08:34.100 --> 00:08:36.060
+colocar aqui também, um
+
+96
+00:08:36.060 --> 00:08:38.340
+CiderBlock. Posso botar aqui informações
+
+97
+00:08:38.340 --> 00:08:40.260
+referentes ao
+
+98
+00:08:40.260 --> 00:08:42.140
+IP que eu quero trabalhar. Eu quero botar
+
+99
+00:08:42.140 --> 00:09:05.340
+aqui o 10, é...0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0. poderia colocar aqui muito mais informações, certo? Então, deixa eu
+
+100
+00:09:05.340 --> 00:09:09.220
+colocar aqui assim, beleza? Tava inventado errado. Então, eu
+
+101
+00:09:09.220 --> 00:09:13.200
+posso colocar aqui dessa forma, através de range de IP ou pelo
+
+102
+00:09:13.200 --> 00:09:17.200
+pod selector. Cê vai trabalhar com blocos de IP, com range de
+
+103
+00:09:17.200 --> 00:09:21.500
+IP, quando você vai acessar, vai receber requisições externas,
+
+104
+00:09:21.560 --> 00:09:27.740
+né? Não é comum você utilizar IP fez quando a gente fala internamente no cluster
+
+105
+00:09:27.740 --> 00:09:33.800
+mas se você tiver que se você quiser bloquear acessos externos você pode aqui sem problema
+
+106
+00:09:33.800 --> 00:09:42.620
+nenhum beleza então legal então agora vamos fazer o seguinte eu vou criar aqui uma outra regra só
+
+107
+00:09:42.620 --> 00:09:47.500
+que agora baseada também na combinação de namespace vamos trabalhar com um
+
+108
+00:09:47.500 --> 00:09:53.320
+cenário aqui mais complexo certo mas vamos fazer isso no próximo vídeo para esse vídeo aqui não
+
+109
+00:09:53.320 --> 00:10:00.700
+ficar muito grande a ideia aqui era mostrar esse modo básico se eu por exemplo mudar aqui o cão
+
+110
+00:10:00.700 --> 00:10:07.080
+para ser a cão dois você vai ver que ele não vai funcionar certo deixa eu pegar aqui ó
+
+111
+00:10:07.080 --> 00:10:13.720
+dar um apply esse cara aqui ó ele vai começar a não funcionar certo então essa
+
+112
+00:10:13.720 --> 00:10:20.160
+aqui é a idéia básica do network policy eu vou manter esse cara aqui mas vamos
+
+113
+00:10:20.160 --> 00:10:24.120
+ver configurações mais avançadas no próximo vídeo
+

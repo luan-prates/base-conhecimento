@@ -1,0 +1,354 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.780
+Você já sabe agora como é que funciona o SignTerm e o SignKill no seu sistema operacional.
+
+2
+00:00:05.900 --> 00:00:12.480
+Mas como é que a gente faz para controlar isso a nível de Kubernetes, na execução dos meus pods?
+
+3
+00:00:12.820 --> 00:00:16.320
+Porque nem todas as aplicações têm o mesmo comportamento.
+
+4
+00:00:16.720 --> 00:00:20.060
+Algumas aplicações demoram mais que outras para serem encerradas.
+
+5
+00:00:20.060 --> 00:00:26.360
+Tem mais processo, conexão com banco de dados, serviços externos ou algum workload que esteja
+
+6
+00:00:26.360 --> 00:00:32.360
+executando ali naquele momento. Então é importante controlar isso. Primeiro passo é você entender a
+
+7
+00:00:32.360 --> 00:00:37.400
+sua aplicação. Quanto tempo mais ou menos a sua aplicação leva para ser encerrada? É importante
+
+8
+00:00:37.400 --> 00:01:09.720
+você entender isso e ter também a tratativa do sign-in term caso você precise. Então, cada linguagem de programação tem ali a forma de tratar isso, é só você procurar na documentação da sua linguagem e da plataforma que você está desenvolvendo, certo? do kubernetes eu tenho para isso uma especificação no pod que é o termination grace period seconds
+
+9
+00:01:09.720 --> 00:01:16.560
+é difícil de falar mas o que que é esse cara eu termination grace period seconds é o intervalo de
+
+10
+00:01:16.560 --> 00:01:26.320
+segundos que tem entre o signterm e o signkill por padrão 30 segundos, mas você pode especificar isso no manifesto.
+
+11
+00:01:26.420 --> 00:01:28.220
+A gente vai ver como fazer isso aqui agora.
+
+12
+00:01:28.400 --> 00:01:30.020
+Eu tenho aqui um
+
+13
+00:01:30.020 --> 00:01:31.960
+Cluster Kubernetes criado.
+
+14
+00:01:31.960 --> 00:01:33.980
+Estou utilizando aqui o K3D, mas funciona
+
+15
+00:01:33.980 --> 00:01:35.280
+em qualquer Cluster Kubernetes.
+
+16
+00:01:36.020 --> 00:01:38.060
+E aqui eu tenho um manifesto com
+
+17
+00:01:38.060 --> 00:01:39.760
+o simulador do caos aqui
+
+18
+00:01:39.760 --> 00:01:42.280
+sendo executado. E eu defini
+
+19
+00:01:42.280 --> 00:01:52.080
+aqui o SignTerm Seconds de 30 segundos, ou seja, ele vai levar mais ou menos uns 30 segundos para encerrar a aplicação, certo?
+
+20
+00:01:52.580 --> 00:02:00.440
+E agora vamos fazer o seguinte, vamos testar ele aqui sozinho sem definir o terminationGracePeriodSeconds.
+
+21
+00:02:00.440 --> 00:02:07.880
+Eu vou executar aqui, kubectl, get pod e aqui eu tenho o meu pod em execução
+
+22
+00:02:07.880 --> 00:02:14.780
+e eu vou fazer o seguinte, eu vou vir aqui, vou executar aqui um watch kubectl get pod
+
+23
+00:02:14.780 --> 00:02:20.480
+vai ter aqui a execução do meu pod e agora eu vou abrir aqui um outro terminal
+
+24
+00:02:20.480 --> 00:02:29.860
+certo, dessa forma aqui, cadê, deixei ele abrir aqui, tá aqui, deixa eu abrir aqui, beleza, e eu vou executar aqui um delete
+
+25
+00:02:29.860 --> 00:02:38.620
+para esse pod, vou executar, kubectl delete pod, colocar aqui, e ele vai fazer aqui o
+
+26
+00:02:38.620 --> 00:02:43.760
+processo de encerramento, e ele vai levar aqui em torno de 30 segundos para minha aplicação
+
+27
+00:02:43.760 --> 00:02:45.500
+ser executada, que eu coloquei lá.
+
+28
+00:02:46.020 --> 00:02:49.160
+E você vai ver aqui que ele está em processo de terminating.
+
+29
+00:02:49.600 --> 00:02:55.340
+Ele está, além disso, claro, encerrando o pod e outros processos de encerramento do pod.
+
+30
+00:02:55.600 --> 00:03:00.220
+Mas o sign-term, ele está ali envolvido também, né?
+
+31
+00:03:00.220 --> 00:03:02.080
+Esse período até o encerramento.
+
+32
+00:03:02.280 --> 00:03:04.000
+Então, ele vai ficar aqui terminando.
+
+33
+00:03:04.780 --> 00:03:06.300
+Vamos ver aqui mais ou menos o tempo
+
+34
+00:03:06.300 --> 00:03:07.980
+já está aqui
+
+35
+00:03:07.980 --> 00:03:09.940
+a termination e aí ele
+
+36
+00:03:09.940 --> 00:03:12.340
+terminou, agora vamos fazer o seguinte
+
+37
+00:03:12.340 --> 00:03:13.760
+eu vou colocar aqui
+
+38
+00:03:13.760 --> 00:03:16.500
+a definição do
+
+39
+00:03:16.500 --> 00:03:18.420
+termination
+
+40
+00:03:18.420 --> 00:03:20.280
+grace period seconds
+
+41
+00:03:20.280 --> 00:03:21.600
+então vou colocar aqui
+
+42
+00:03:21.600 --> 00:03:23.880
+deixa eu botar aqui
+
+43
+00:03:23.880 --> 00:03:28.540
+vai, vou botar 10 segundos, vai, vou colocar aqui, deixa eu botar aqui, vai vou botar 10 segundos, vai colocar aqui 10 segundos
+
+44
+00:03:28.540 --> 00:03:35.940
+então agora o período entre o sign term e o sign kill vai ser aqui de 10 segundos
+
+45
+00:03:35.940 --> 00:03:42.800
+ou seja, a minha aplicação não vai ter sido encerrada antes de passar aqui esse período
+
+46
+00:03:42.800 --> 00:03:48.460
+e ele vai disparar o sign kill, ou seja, ele vai forçar o encerramento da minha aplicação.
+
+47
+00:03:49.200 --> 00:03:57.400
+Então eu vou vir aqui, vou executar aqui um apply, cadê? Deixa eu pegar ele aqui, o meu terminal, certo?
+
+48
+00:03:57.940 --> 00:04:05.060
+Deixa eu executar aqui um apply, ctr apply,os f deployment Aqui ele está
+
+49
+00:04:05.060 --> 00:04:07.720
+Configurando, é claro
+
+50
+00:04:07.720 --> 00:04:10.380
+Ele vai estar aqui recriando
+
+51
+00:04:10.380 --> 00:04:12.520
+Já até acabou de recriar
+
+52
+00:04:12.520 --> 00:04:14.360
+E agora eu vou fazer o seguinte
+
+53
+00:04:14.360 --> 00:04:15.980
+Vou vir aqui
+
+54
+00:04:15.980 --> 00:04:17.880
+E vou executar aqui também
+
+55
+00:04:17.880 --> 00:04:20.400
+Ctl delete pod
+
+56
+00:04:20.400 --> 00:04:21.540
+Colocando aqui
+
+57
+00:04:21.540 --> 00:04:24.360
+Ele vai fazer o processo de encerramento
+
+58
+00:04:24.360 --> 00:04:25.760
+Terminating Você vai ver que o processo de encerramento terminate você
+
+59
+00:04:25.760 --> 00:04:30.500
+vai ver que o processo vai ser muito mais rápido ele vai encerrar com uma
+
+60
+00:04:30.500 --> 00:04:35.300
+velocidade muito maior porque eu diminuir o tempo já foi encerrado em seu hotel
+
+61
+00:04:35.300 --> 00:04:45.140
+antes do anterior e aí você pode estar pensando assim por favor eu quero ver o log, eu quero ver lá o log dele sendo encerrado.
+
+62
+00:04:45.440 --> 00:04:54.040
+Aqui, com o kubectl logs, ele acaba não mostrando o porquê, porque a aplicação é encerrada antes.
+
+63
+00:04:54.540 --> 00:04:59.400
+Então, para você visualizar aquela flag que eu coloquei lá no código,
+
+64
+00:04:59.880 --> 00:05:03.900
+você vai precisar de um centralizador de logs para visualizar essa informação.
+
+65
+00:05:04.080 --> 00:05:07.020
+Um grafana lock, um elastic stack e por aí vai.
+
+66
+00:05:07.340 --> 00:05:14.080
+Aqui, infelizmente, a gente só vai ter essa percepção mesmo aqui no tempo de encerramento.
+
+67
+00:05:14.180 --> 00:05:16.500
+Mas você vê que foi muito mais rápido.
+
+68
+00:05:16.500 --> 00:05:48.600
+E eu posso não só colocar aqui no meu pod, onde ele vai pegar o escopo do meu pod inteiro, todos os containers, mas eu posso também definir aqui, quando eu coloco o live nesse probe, eu posso por exemplo termination grace period seconds até com um tempo menor.
+
+69
+00:05:48.780 --> 00:05:55.000
+Posso botar aqui 5 segundos e ele vai fazer aqui essa tratativa também naquele container,
+
+70
+00:05:56.060 --> 00:05:58.700
+levando em consideração o escopo do liveness probe.
+
+71
+00:05:58.820 --> 00:06:08.220
+Ou seja, se o meu container falhar ali no liveness probe, ele vai ter um termination grace period
+
+72
+00:06:08.220 --> 00:06:12.060
+seconds menor. Para a gente ver isso aqui na prática configurada, eu vou fazer o seguinte
+
+73
+00:06:12.060 --> 00:06:16.220
+eu vou executar aqui, kubectl apply-f
+
+74
+00:06:16.220 --> 00:06:19.540
+deployment, ele vai alterar aqui
+
+75
+00:06:19.540 --> 00:06:23.580
+e aí eu vou fazer o seguinte, kubectl get pod
+
+76
+00:06:23.580 --> 00:06:26.100
+já está até aqui em execução e eu vou fazer o seguinte, kubectl get pod, aqui ó, já tá até aqui em execução,
+
+77
+00:06:26.500 --> 00:06:33.220
+e eu vou fazer o seguinte, eu vou vir aqui, kubectl get pod, pegar aqui o nome do meu pod,
+
+78
+00:06:33.220 --> 00:06:39.280
+menos o e emol, pra gente pegar aqui o formato dele, o retorno dele em formato de manifesto.
+
+79
+00:06:39.360 --> 00:06:44.900
+E aí eu consigo ver aqui ó, a definição do termination grace period seconds pro pod,
+
+80
+00:06:43.600 --> 00:06:49.900
+eu consigo ver aqui ó a definição do terminação deles pode a nível do pode e eu vejo aqui também ó o terminação no
+
+81
+00:06:49.900 --> 00:06:54.100
+então você pode configurar tanto em um quanto no outro a
+
+82
+00:06:54.100 --> 00:06:57.520
+dica que eu dou aqui de novo é cara entenda a sua aplicação
+
+83
+00:06:57.520 --> 00:07:01.120
+entende quanto tempo ela precisa pra ser encerrada faz
+
+84
+00:07:01.120 --> 00:07:04.300
+a tratativa correta de encerramento da sua aplicação
+
+85
+00:07:04.300 --> 00:07:05.400
+e define aqui o melhor valorcerramento da sua aplicação e define
+
+86
+00:07:05.400 --> 00:07:09.660
+aqui o melhor valor para que a sua aplicação não seja impactada quando
+
+87
+00:07:09.660 --> 00:07:14.340
+estiver sendo encerrada e também o usuário está utilizando a sua aplicação
+
+88
+00:07:14.340 --> 00:07:17.720
+também não seja
+

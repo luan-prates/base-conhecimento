@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.990
+Bom, então vamos lá fazer aqui a nossa refatoração do projeto, mas eu vou explicar aqui melhor porque talvez você seja da área, você veio da área de infraestrutura e não está tão familiarizado com esse termo refatorar. É um termo que quem utiliza mais é quem vem da área de desenvolvimento, certo? Refatorar nada mais é do que melhorar o nosso código.
+
+2
+00:00:21.990 --> 00:00:46.910
+Certo? Então, aqui no caso, o nosso projeto Terraform, ele tá funcionando, provisionando tudo direitinho, mas o que acontece? Eu não consigo reaproveitar muito ele, né? Putz, se eu quiser mudar aqui o tipo de instância, se eu quiser mudar aqui o tipo de AMI, se eu quiser mudar aqui o arquivo .sh, quiser mudar a chave,
+
+3
+00:00:46.910 --> 00:01:03.720
+que vai ser criada, cadê aqui na parte de VPC, quiser mudar aqui a chave SSH que eu vou utilizar, eu não consigo mudar isso. Ou melhor, eu consigo mudar, mas eu teria que mudar aqui direto no código. Nem achei aqui a chave SSH...
+
+4
+00:01:03.720 --> 00:01:30.130
+Ah, tá aqui. Putz, aqui em cima. Se fosse uma cobra, eu me mordia. Mas, enfim. Aqui eu não consigo mudar a chave pública que vai ser criada por Keter. Melhor, consigo, mas eu tenho que ficar o tempo inteiro mudando aqui no código. Eu não quero. Eu quero tornar esse meu projeto reaproveitável o máximo possível para que eu consiga distribuir com as pessoas da minha equipe. Então, aqui eu vou fazer esse processo de
+
+5
+00:01:30.130 --> 00:01:56.670
+refatoração. Eu vou melhorar esse código, melhorar a legibilidade dele, melhorar o reaproveitamento dele, mas é importante uma coisa. Quando eu vou refatorar um código, eu não posso mudar nenhuma característica do projeto. Eu não posso fazer com que o comportamento do projeto mude. Eu só estou melhorando, mantendo as mesmas características. No caso de um projeto de software,
+
+6
+00:01:56.670 --> 00:02:19.250
+Tem que ter as mesmas regras de negócio. Não pode ter alteração no fluxo do projeto. E aqui, no caso, na criação da infraestrutura. Então, a primeira dica que eu vou te dar aqui, e eu vou fazer com você passo a passo, é primeiro executar aqui o Terraform Plan. Quando você está refatorando um projeto, isso é importante. Executar aqui um Terraform Plan.
+
+7
+00:02:19.250 --> 00:02:36.940
+E aí, não pode ter alteração na infraestrutura. No caso aqui, não tem alteração na minha infraestrutura. Então, isso tem que se manter conforme eu vou desenvolvendo a refatoração, conforme eu vou aprimorando meu projeto. Então, vamos começar aqui a refatorar realmente.
+
+8
+00:02:36.940 --> 00:03:06.920
+O que eu vou mexer aqui mais é a parte de reaproveitamento, porque está tudo muito hard code, como eu falei. Então, a gente sabe como fazer com que os projetos sejam mais reaproveitáveis nesse sentido, criando variables. Se você não assistiu a aula ou o módulo de Terraform, assiste lá onde eu falo sobre variables para você reaproveitar os seus projetos, poder mudar os parâmetros e isso melhora muito a distribuição desse projeto em três equipes.
+
+9
+00:03:06.920 --> 00:03:30.920
+Então, basicamente, a gente vai fazer isso aqui, certo? Então, pra isso, eu preciso primeiro, antes de tudo, criar aqui um variables.tf, certo? Pra colocar aqui todas as variables que eu vou utilizar aqui nesse projeto. Poderia colocar tudo aqui no arquivo VPC, no EC2, no main, security, funcionaria?
+
+10
+00:03:30.920 --> 00:03:49.650
+funcionaria mas a gente está falando em melhorar o projeto em arrumar o código e colocar tudo nas variables aqui separados e no variable.tf é uma boa prática quando a gente trabalha com terraform então vamos seguir essa boa prática beleza
+
+11
+00:03:49.650 --> 00:04:06.460
+Vamos fazer aqui o reaproveitamento utilizando aqui o mesmo passo a passo que a gente fez, a mesma ordem que a gente fez antes. Vamos no main, depois no VPC, depois no EC2 e depois no security, certo? Então primeiro aqui no main, o que eu posso mudar que já vai me dar um ganho.
+
+12
+00:04:06.460 --> 00:04:32.020
+é aqui parametrizar a região. Não necessariamente eu vou querer utilizar o SIST1 em todo momento. Eu posso, por exemplo, querer utilizar aqui a região de São Paulo, né? Por conta de rodar em produção, enfim. Então, se eu quiser reaproveitar aqui esse projeto para rodar em ambiente ou produção, homologue, enfim. Isso aqui vai me ajudar bastante a utilizar o SIST1.
+
+13
+00:04:32.020 --> 00:04:48.240
+Então, primeira coisa, eu vou criar essa variable aqui que vai ser o sstd1. Então, eu vou vir aqui em variables e vou colocar aqui, ó, variable, certo? Vou colocar aqui o nome. Eu vou botar aqui como project
+
+14
+00:04:48.240 --> 00:05:15.320
+region, certo? Para deixar aqui especificado qual vai ser a região. E aí eu vou definir aqui o type, que no caso vai ser uma string. Eu vou trabalhar com string aqui no caso. Vou colocar aqui um valor default. Eu vou colocar aqui sempre o valor default, porque eu já estou trabalhando com os dados aqui, com as informações do projeto, para também verificar se não vai ter nenhuma alteração.
+
+15
+00:05:15.320 --> 00:05:36.220
+Mas, cara, se você não quiser trabalhar com o valor default, quiser sempre que seja especificado, você pode tirar aqui o default e aí criar um terraform.tfvars para colocar esses valores. Aqui eu vou simplificar um pouquinho. E se você não está entendendo essa parte de variables, de terraform.tfvars,
+
+16
+00:05:36.220 --> 00:05:56.940
+vai lá no módulo de Terraform e assiste as aulas que você vai entender melhor e vai conseguir implementar aqui com muito mais segurança, certo? Então, beleza. Vamos lá. Eu vou colocar aqui região. Vou colocar aqui a descrição. Eu vou botar aqui uma description. Aqui no caso valley, eu tenho que colocar o valor, né?
+
+17
+00:05:56.940 --> 00:06:20.360
+aqui que já está, que estava hardcode e aqui no caso eu vou colocar description região utilizada no projeto. Certo? Vou colocar aqui uma descrição simples, tá? Mas você pode colocar o que você achar melhor, descrever da melhor forma pra você. Beleza? E aqui eu vou colocar var
+
+18
+00:06:20.360 --> 00:06:48.470
+.projectregion, certo? Beleza. Então, agora, primeiro teste. Vamos ver se está tudo certo. Vamos lá. Terraform plan. Vamos ver se alterou aqui alguma coisa. Isso aí vai pedir para alterar a infraestrutura. Isso aí vai detectar alguma alteração. Vamos lá. Beleza. Não. No change. Então, beleza. Refatoração aqui, por enquanto, está indo de boa. Mas também foi muito simples, né?
+
+19
+00:06:48.470 --> 00:07:13.010
+Mas vamos lá. Agora eu vou aqui no VPC. Vou aqui na minha VPC aqui e vou começar a fazer a mesma coisa aqui. Vou criar essas variables para a gente conseguir aqui criar esse reaproveitamento. Então aqui, primeira coisa, vou botar aqui o nome e o cider block da minha VPC. Então vou criar aqui variable.
+
+20
+00:07:13.180 --> 00:07:39.350
+avg underscore vpc underscore name. Aqui eu estou colocando o nome da variável, mas você pode colocar o nome que você quiser também, o nome que você achar melhor. Vou botar aqui o type, vou especificar aqui como string, vou botar aqui o default value como, deixa eu pegar lá também o nome, avg vpc
+
+21
+00:07:40.030 --> 00:07:49.090
+Certo? Dessa forma aqui. Vou colocar a description como nome da VPC.
+
+22
+00:07:49.970 --> 00:08:19.060
+Certo? E agora eu vou pegar esse nome e vou especificar aqui também. Então vou botar aqui o var. Beleza. Pegar aqui setando a variável. Agora eu vou fazer a mesma coisa com o CiderBlock, mas eu vou aproveitar aqui essa estrutura e vou só mudar aqui o nome e aqui os valores. Beleza? Eu vou até aproveitar aqui e vou botar aqui ó, CiderBlock pra ficar mais fácil, né? Deixar bem claro
+
+23
+00:08:19.060 --> 00:08:41.010
+qual é qual, o que eu vou utilizar aqui. Vou pegar aqui, botar aqui em variables, ou melhor, botar aqui no default, certo? Botar aqui também, é, CIDR, bloc da VPC, dessa forma.
+
+24
+00:08:41.820 --> 00:08:56.080
+E aí aqui eu vou botar a mesma coisa, var.avgciderblock. Aí aqui a mesma coisa da subnet, certo? Vou colocar aqui.
+
+25
+00:08:56.390 --> 00:09:15.130
+Vou alterar aqui o nome. Eu tenho aqui já os blocos de variáveis já especificados. Vou botar aqui todas as variáveis dessa minha subnet pública.
+
+26
+00:09:15.130 --> 00:09:39.180
+Esse arquivo, esse projeto, essa parte de refatoração, eu vou colocar disponível num arquivo zip aí embaixo pra você conferir, tá? Só pra simplificar aqui o projeto, não digitar tudo aqui porque seria algo muito grande, o vídeo ficaria gigante, mas eu vou colocar esse projeto aqui refatorado, zipado aí pra você na plataforma, vai tá aí junto
+
+27
+00:09:39.180 --> 00:10:08.860
+com o vídeo, só para você ver como é que eu estou estruturando aqui. Então, eu vou botar aqui variables, certo? Aqui o nome e aqui eu vou colocar var o nome aqui do caso da subnet pública e da privada. Eu vou colocar aqui já tudo e aí a gente vai navegando aqui pelo projeto, certo? Eu vou colocar aqui as variables, deixa eu colocar aqui.
+
+28
+00:10:08.860 --> 00:10:30.680
+Certo? Mesma coisa que eu fiz, a nome da VPC, botar aqui o CiderBlock da VPC, a subnet pública, a subnet privada, aqui o nome da minha subnet privada, tá? Todos os elementos aqui no caso, ó, o Internet Gateway, aqui o nome do meu
+
+29
+00:10:30.680 --> 00:10:51.930
+Elastic IP, o IP que vai estar no meu NAT Gateway, aqui embaixo. Todas as configurações. E agora eu vou botar aqui também as configurações de VPC, que é o que eu alterei aqui em VPC, para você dar uma olhada. Deixa eu pegar aqui.
+
+30
+00:10:52.440 --> 00:11:10.730
+VPC certo colocar aqui dessa forma beleza e aí aqui ó tá tudo chamando as variáveis tá aqui chamando aqui ó vá todas as variáveis que eu criei eu vou colocar tudo isso pra você aqui certo que
+
+31
+00:11:10.730 --> 00:11:27.960
+que basicamente é colocar nome e alguns parâmetros de CiderBlock aqui. Beleza? Então vai estar aí junto o projeto inteiro, certo? Então o VPC eu já consegui fazer aqui a alteração.
+
+32
+00:11:27.960 --> 00:11:54.520
+Eu já consegui fazer ele ser reaproveitado. Então, agora, o que eu vou... Reaproveitável, né? Eu vou botar aqui o comando terraform plan pra gente ver o plano de execução e ver se alterou alguma coisa. Opa! Teve aqui a alteração... Ah, rapaz, eu não botei aqui o... O project region, eu acabei sobrescrevendo, né? Não botei aqui. Deixa eu...
+
+33
+00:11:54.870 --> 00:12:23.830
+botar aqui certinho, acabei passando aqui. Beleza, project region. E aí eu vou colocar aqui o type como string. Vou colocar aqui o default como o s-ist1. E aqui o description como região do projeto.
+
+34
+00:12:23.930 --> 00:12:31.690
+dessa forma aqui, e aí eu consigo verificar aqui novamente, vamos ver o que vai rolar.
+
+35
+00:12:32.470 --> 00:13:02.460
+Vamos ver se foi. Beleza, ó. Foi. No chance. E aí, agora, eu posso ir aqui pra EC2. Já a EC2, eu vou fazer a mesma coisa. Vou pegar aqui o nosso gabarito, aqui um gabarito que eu tenho, e vou colocar aqui pra você ver o que eu alterei, pra não ficar ali copiando tudo. Mas aqui eu vou fazer uma alteração um pouquinho diferente. E aí eu quero mostrar pra você. Certo? A primeira coisa
+
+36
+00:13:02.590 --> 00:13:29.020
+O que eu vou mudar aqui é o seguinte. Eu tenho aqui o uso do AMI, que é a imagem do Ubuntu que eu estou utilizando tanto na EC2 da aplicação web quanto do banco de dados. Só que tem um detalhe. Putz, eu estou utilizando ele aqui nesses dois lugares. A AMI, nesses dois carinhas. Eu posso criar uma variável para...
+
+37
+00:13:29.020 --> 00:13:59.010
+definir essa imagem eu vou criar inclusive já vou colocar aqui deixa eu pegar aqui variables pra ficar legal também eu vou fazer um outro esquema aqui ó eu vou comentar aqui certo e eu vou colocar aqui num bloco ó variáveis na VPC certo aí posso botar aqui a mesma coisa para organizar melhor botar aqui ó variáveis botar aqui
+
+38
+00:13:59.850 --> 00:14:22.040
+do projeto, vou botar aqui do projeto para melhorar aqui ainda mais a organização e aí aqui embaixo eu coloco, deixa eu botar aqui variáveis de da
+
+39
+00:14:23.000 --> 00:14:48.640
+da EC2, ou das EC2, enfim, vou botar aqui das EC2. Então já vou criar aqui a variável que vai ser da EC2, onde eu vou colocar os elementos, né, aqui da EC2, começando pelo AMI, beleza? Então já vou colocar aqui, né, cadê aqui o AMI, já vou copiar esse carinha,
+
+40
+00:14:48.640 --> 00:15:18.340
+E aí eu vou colocar aqui variable, botar aqui s2 underscore ami, e aí eu já tenho aqui o default, vou botar aqui o default, opa, default como sendo esse cara aqui, vou definir o type como string, fazer,
+
+41
+00:15:18.980 --> 00:15:35.310
+Aí eu vou botar aqui o description, onde eu vou colocar aqui é nome da minha, não, peraí, id da minha imagem, id da minha imagem Amazon.
+
+42
+00:15:36.440 --> 00:15:53.740
+ou melhor, da imagem Amazon, certo? Beleza, e aqui eu já coloco default, type e description, ok. Para colocar aqui, para definir essas imagens, né, eu teria que colocar aqui o var ponto
+
+43
+00:15:53.740 --> 00:16:19.810
+EC2 AMI, dessa forma aqui. Mas, putz, cara. Pô, digamos que, sei lá, eu queira centralizar isso melhor, né? Colocar aqui, não ter que replicar aqui o EC2 AMI duas vezes, né? Eu tô colocando aqui o VAR duas vezes. Pô, pra ficar melhor isso, pra ficar melhor definido, né? Um ponto único de alteração,
+
+44
+00:16:19.810 --> 00:16:44.030
+eu posso criar o que a gente chama de Locals, que são variáveis locais. Então, para isso, eu crio aqui um bloco chamado Locals aqui no meu projeto e coloco aqui, ó, S2 underscore AMI. Posso colocar o mesmo nome, tá? E aí eu coloco aqui dessa forma. Assim,
+
+45
+00:16:44.030 --> 00:17:02.910
+Toda alteração de AMI aqui no local, no meu projeto, vai estar vinculado em um local só, essa variável local. O Locals, ele cria um bloco de variáveis locais aqui para o meu projeto. Então, se eu quiser mudar aqui o AMI, eu posso mudar aqui direto.
+
+46
+00:17:02.910 --> 00:17:26.990
+Eu não preciso mudar lá na variável. Então, aqui eu altero e coloco local. Cuidado aqui, porque aqui é locals e aqui é local. Tem o plural e o singular. Então, aqui no caso eu coloco dessa forma, ok? E aí fica muito melhor a organização com essa variável. Tem um ponto único aqui de alteração.
+
+47
+00:17:26.990 --> 00:17:49.400
+Se eu alterar aqui, altera aqui nos dois, não fica vinculado só a variável. E se eu executar aqui o terraform plan, você vai ver que ele não vai ter alteração. Aqui ele não teve alteração nenhuma, certo? Então esse ponto aqui é importante, queria te mostrar
+
+48
+00:17:49.400 --> 00:18:02.880
+aqui especificamente esse conceito do locals e a alteração que eu fiz. Eu vou agora pegar todas as variables que eu coloquei aqui, certo? Vou botar aqui.
+
+49
+00:18:03.150 --> 00:18:29.330
+Beleza, pra gente já começar a dar os próximos passos. Aqui, no caso, aí tá como description, mas eu vou alterar aqui depois e subo aí pra você junto o arquivo zipado com essa alteração aqui, refatoração, mas você pode colocar da forma que você achar melhor, descrição que você achar melhor. Aí eu parametrizei tudo aqui ó, SSH,
+
+50
+00:18:29.390 --> 00:18:41.490
+o arquivo, aqui o AMI, o nome, o tipo de instância, aqui o nome. Eu poderia colocar aqui a instância como um local?
+
+51
+00:18:41.680 --> 00:19:07.480
+aqui no caso, poderia, tá? Mas, aqui eu não vou fazer isso, por quê? Porque pode ser que eu, em algum momento, eu queira colocar o banco de dados com mais poder computacional do que o servidor web, e aí, putz, não ficaria legal essa alteração aqui, eu teria que refatorar novamente. A imagem, aqui no caso, faz sentido porque eu quero trabalhar só com um sistema operacional, uma versão do sistema operacional. Então, aqui,
+
+52
+00:19:07.480 --> 00:19:17.860
+faz bem mais sentido então aqui eu vou manter dessa forma ok agora eu vou pegar aqui o meu arquivo do EC2 refatorado
+
+53
+00:19:18.180 --> 00:19:47.760
+Certo? Vou colocar aqui e vou fazer aqui essa alteração. Beleza? E aqui eu só especifiquei aqui os arquivos de variáveis. Aqui, no caso, estou utilizando o .sh, o instalação docker.sh, aqui a mesma coisa. Aqui, no caso, como o instalação docker.sh faz parte do projeto, eu mantive assim em hardcode, mas você pode parametrizar também, não tem problema. Ok? E aí, beleza.
+
+54
+00:19:47.950 --> 00:20:03.840
+Coloquei aqui, utilizando local, AMI, aqui no caso, utilizando a subnet, beleza. Projeto, aqui eu coloquei as variáveis. Agora eu dou um terraforme plan, vamos ver o que vai acontecer. Certo.
+
+55
+00:20:07.470 --> 00:20:28.820
+Beleza, ó, criei aqui. Executei o plan e ele não fez nada. Então não tem alteração. Isso aqui significa que eu fiz a refatoração corretamente. E agora eu vou para a parte de segurança. Vou vir aqui para o security. O security vai ter aqui
+
+56
+00:20:28.820 --> 00:20:50.230
+um número maior de alterações porque aqui eu utilizo vários Ingress, vários Egress e aí já não faz tanto sentido fazer isso. Eu tenho um recurso no Terraform chamado Dynamic Block que me ajuda na hora de construir esses blocos repetitivos.
+
+57
+00:20:50.230 --> 00:21:15.580
+Certo? Então, aqui eu vou fazer bastante alteração. Então, vamos criar aqui o dynamic block. Certo? Como variável aqui para o dynamic block, para criar aqui essa estrutura, eu não vou trabalhar com um tipo simples de string. Eu vou trabalhar com um tipo complexo. Eu vou trabalhar com um array. Então, vamos pegar aqui. Deixa eu pegar aqui.
+
+58
+00:21:15.580 --> 00:21:40.030
+o nosso bloco de variável, eu já vou colocar aqui a nossa variável do security, o arquivo de security eu já vou colocar aqui nas alterações de security, certo? Deixa eu pegar aqui, beleza, deixa eu botar aqui em variables, e aqui eu vou fazer a mesma coisa, eu vou criar aqui o meu
+
+59
+00:21:40.720 --> 00:22:07.470
+Meu bloco, cadê, cadê, cadê? Aqui no caso está as variáveis das EC2. Eu vou descer aqui para as variáveis do Security Group. Deixa eu vir aqui. Cadê aqui? No caso só tem o name, beleza. Começa onde? Começa aqui, beleza. Vamos botar aqui. Variáveis de segurança. Beleza, show de bola.
+
+60
+00:22:07.870 --> 00:22:25.480
+Então, aqui o que eu fiz? Adicionei o nome, adicionei aqui o default, mesma coisa que eu fiz antes, mas agora eu vou criar duas variáveis aqui para o meu security group web. Voltando aqui para o web.
+
+61
+00:22:25.480 --> 00:22:42.420
+Cadê o meu Security Group? Tá aqui. Aqui pro meu Security Group Web eu vou criar duas variáveis. Onde eu vou especificar aqui os Ingress, as entradas e também os Egress. E você percebe que aqui eu mudei. Eu tô trabalhando com uma lista
+
+62
+00:22:42.420 --> 00:23:00.850
+Certo? Na verdade aqui é um set, porque eu não tenho repetição. E eu criei aqui um... Dentro desse meu set, eu coloquei um tipo complexo, eu coloquei objetos. Que nada mais é do que cada campo que eu preciso especificar aqui no meu Security Group,
+
+63
+00:23:00.850 --> 00:23:28.540
+em cada Ingress, com o mesmo campo, os mesmos valores especificado aqui como variável. Só que aqui eu tenho uma coleção, certo? Porque eu vou colocar várias regras de Ingress, eu vou colocar várias regras de Egress. Então, aqui fica muito mais fácil eu fazer essas alterações, que eu altero aqui direto na variável. Eu não preciso vir aqui e criar cada bloco aqui de Ingress no meu Security Group.
+
+64
+00:23:28.540 --> 00:23:52.310
+A mesma coisa vai acontecer no Security Group de banco de dados e também nos Networks a séries. Eu vou fazer aqui a mesma coisa praticamente. Fazer essa simplificação no meu processo de criação desses blocos. Primeiro especificando aqui as variáveis. Coloquei aqui a lista com os Ingress e aqui embaixo com os Egress, certo?
+
+65
+00:23:52.310 --> 00:24:06.760
+como é que eu faço para replicar isso aqui no meu Ingress, no meu Egress aqui do Security Group. Eu vou utilizar o recurso que é o Dynamic Block. Então, eu vou vir aqui.
+
+66
+00:24:07.110 --> 00:24:32.970
+Vou tirar aqui tanto o ingress quanto o egress, vou limar esses caras, porque agora a gente vai trabalhar com um bloco repetitivo, com um bloco que vai fazer ali a inserção como se fosse um for it, na verdade. Então a gente vai utilizar esse recurso dynamic block. E para utilizar esse recurso eu tenho aqui o dynamic. E aí eu vou especificar qual bloco
+
+67
+00:24:32.970 --> 00:24:53.300
+que eu quero que seja criado dinamicamente. Então eu vou criar aqui um dynamic pro Ingress e também pro Egress. Então aqui no caso eu quero fazer uma estrutura de repetição, eu quero criar dinamicamente os blocos de Ingress. Então eu vou colocar aqui dynamic Ingress, certo?
+
+68
+00:24:53.300 --> 00:25:18.160
+E aqui eu tenho que colocar como eu vou obter esses valores. Como é que eu vou obter os valores que eu vou fazer essa estrutura de repetição, essa estrutura dinâmica para criar os blocos de Ingress. No caso aqui, eu vou utilizar o for it para isso e aí eu vou pegar justamente o nome da variável que eu criei. No caso aqui vai ser o...
+
+69
+00:25:18.160 --> 00:25:27.070
+Cadê? Tá aqui. AVG SG WEB INGRESS. Certo? Vou colocar aqui, dessa forma.
+
+70
+00:25:27.370 --> 00:25:52.900
+E, em seguida, eu tenho que especificar o content, que é o conteúdo que vai ser utilizado aqui nesse bloco de Ingress e também no bloco de Egress. Então, aqui, depois de especificar o for-it, eu vou colocar o conteúdo. E aí, eu vou pegar todos os campos, que é basicamente aqui os mesmos campos, eu coloquei aqui o mesmo nome,
+
+71
+00:25:52.900 --> 00:26:15.840
+Vou copiar e vou colar aqui, tá? Eu, de propósito, coloquei aqui igual pra não gerar confusão. E aqui deixa eu apagar aqui. Poderia ter até utilizado um daqueles blocos, né? Mas tudo bem. E aqui, agora, eu tenho que determinar qual vai ser o valor de cada campo, que eu vou inserir aqui em cada campo. Onde é que vão estar esses valores?
+
+72
+00:26:15.840 --> 00:26:40.100
+na estrutura de repetição que eu coloquei aqui do for it. Em cada item que eu vou varrer nessa repetição aqui. No caso vão ser esses valores que eu, para facilitar, coloquei aqui o mesmo campo. Já que eu vou trabalhar com um objeto, que é um objeto complexo, eu vou pegar aqui o item e buscar campo a campo. Mas como é que eu vou
+
+73
+00:26:40.100 --> 00:27:05.850
+pegar aqui essa variável se eu não especifiquei aqui em lugar nenhum. Eu tenho aqui o for it, mas eu não tenho ali o item que eu tô pegando naquele momento varrendo aqui a estrutura de repetição. Para isso eu vou utilizar como nome de variável o próprio nome aqui do caso que eu coloquei no bloco. No caso aqui eu coloquei ingress, eu vou utilizar aqui o ingress. Eu tô pegando aquela
+
+74
+00:27:05.850 --> 00:27:30.760
+aquele único item que vai ser varrido no for it, em cada interação. Aqui no caso, quando eu estiver aqui pegando, utilizando aqui o ingress, eu estou pegando esse item, aí quando ele for para o próximo item, eu vou pegar esse valor e por aí vai, certo? Eu vou pegar um item que ele vai estar interando no for it, beleza? Então eu vou botar aqui ingress e aqui no caso eu vou buscar um value
+
+75
+00:27:30.760 --> 00:27:56.090
+porque já que ele é um tipo complexo, eu vou pegar o value do ingress e vou buscar aqui o campo, que no caso aqui é o mesmo nome. Eu estou trabalhando com a mesma estrutura de campos aqui, a mesma nomenclatura para facilitar a vida. Então, aqui no caso eu posso fazer essa cópia aqui e ir simplesmente fazendo isso aqui, toPort,
+
+76
+00:27:56.090 --> 00:28:13.830
+Beleza. Protocol. Beleza. SliderBlock. Beleza. E aqui pvcs aqui dessa forma também. Certo? Então, ok. Aqui eu já montei a estrutura do Ingress. Vou fazer a mesma coisa aqui com o Egress.
+
+77
+00:28:13.830 --> 00:28:32.320
+O egress eu já tenho aqui estruturado. Eu vou só copiar e colar aqui. Você já sabe como fazer. Aqui não mudou nada. Só peguei aqui o nome da variável. Aqui é a mesma variável. Só que aqui no caso tem um egress. Eu tenho todas as regras de egress. E agora
+
+78
+00:28:32.320 --> 00:28:52.770
+Se eu quiser adicionar ou remover uma regra de Ingress ou de Egress, eu não vou alterar aqui no projeto, eu venho aqui em Variables. Então, isso me ajuda muito, cara. Se eu quiser pegar aqui e adicionar uma regra de Ingress ou de Egress, porque, sei lá, vou colocar mais elementos na infraestrutura,
+
+79
+00:28:52.770 --> 00:29:20.950
+fica muito mais fácil, né? E eu consigo fazer aqui um reaproveitamento muito melhor utilizando esse bloco dinâmico do Terraform. Cara, isso aqui é uma mão na roda, tava aqui na aba errada. Beleza, então vamos fazer o seguinte? Vamos ver se funcionou. Vou executar aqui um Terraform. Primeiro um FMT, né? Pra ele formatar bonitinho. E aí eu vou dar aqui um Terraform pleno. Certo?
+
+80
+00:29:23.810 --> 00:29:34.910
+Beleza. Executou aqui, beleza. Não teve alteração, no chance. E agora, eu posso vir aqui.
+
+81
+00:29:35.990 --> 00:29:58.450
+e alterar já colocando todos os elementos. Já coloquei aqui todas as variáveis. Novamente, o arquivo vai estar aí embaixo para você acompanhar, certo? E aqui, no caso, eu vou colocar só a estrutura de security. Deixa eu copiar aqui. Beleza. Security.
+
+82
+00:29:58.970 --> 00:30:15.830
+Beleza, peraí, cadê? Tá aqui, vou alterar. E aqui ó, se você perceber, não mudei nada, já tá a mesma coisa, ó. Aqui o ingress e o egress, que eu mostrei pra você. E aqui descendo, eu coloquei aqui também ó, ingress,
+
+83
+00:30:15.830 --> 00:30:36.670
+egress, no caso do Network ACL, da minha rede subnet pública. Aqui, no caso, o MongoDB, a instância que vai rodar o MongoDB, o Security Group, e aqui o Network ACL também. Então, dessa forma eu tenho um reaproveitamento
+
+84
+00:30:36.670 --> 00:30:56.860
+muito melhor do meu projeto, você consegue alterar os valores de uma forma muito mais eficiente. Ah, vamos voltar aqui, porque acabou que eu não executei o Terraform plan para a gente ver se está tudo certo. Vamos ver. Terraform plan.
+
+85
+00:30:57.380 --> 00:31:25.750
+Ah lá, no chance. Mas, agora, se eu adicionar aqui, né, um terraform.tfvars, sei lá, terraform.tfvars, dessa forma. E agora, eu pegar aqui, cadê? Vou pegar aqui uma variável, vou pegar essa variável aqui de lista. Vamos pegar aqui a network, a série de egress.
+
+86
+00:31:26.100 --> 00:31:30.500
+Vou pegar aqui, cadê o meu terraform e tfvars, aqui.
+
+87
+00:31:30.720 --> 00:31:59.330
+Se eu quiser colocar aqui, inclusive ele já me mostra um autocomplete. Cara, essa ferramenta aqui é fantástica, esse plugin aqui é fantástico. Mas vamos deixar dessa forma. Vou deixar até dessa forma para ver aqui a alteração. Se eu agora executar um plano, ele vai, opa, detectar uma alteração e vai aplicar ali, vai querer aplicar o plano de execução lá. Inclusive ele me falou, está errado essa parada, meu amigo. O que está errado aqui?
+
+88
+00:31:59.330 --> 00:32:28.200
+Ah, putz, aqui né. Na verdade eu tenho que botar, se não me engano, o string. O autocomplete ajuda muito, mas ele também não vai fazer tudo padrão, você tem que acertar. Mas só de já dar essa estrutura aqui é ótimo. Deixa eu pegar aqui. Deixa eu pegar esse aqui, esse bloquinho aqui e colocar só ele. Já ajuda bastante. Faz certo de dar certo, não tem caô.
+
+89
+00:32:28.200 --> 00:32:57.760
+Deixa eu ver aqui. Ah, tem uma chave a mais. Por isso estava dando erro. Dessa forma aqui. Vamos lá. Terraform fmt terraform pan. Dessa forma aqui. Vai ficar bonitão. Vamos lá. Ele vai verificar agora. E agora ele tem que mostrar. Olha, tem alteração. Por quê? Porque, cara, olha a quantidade de regras de Egress que ele não vai ter mais.
+
+90
+00:32:57.900 --> 00:33:25.270
+Certo? Então, aqui eu fiz a alteração. Fica muito mais fácil reaproveitar o projeto. Beleza? Então, agora eu vou disponibilizar esse código para você, dar uma olhada na refatoração que eu fiz, acompanha no projeto que você também está criando e faz a refatoração também. Você pode fazer da maneira que você achar melhor. O projeto é seu. Então, cria ali as variáveis, ajusta ele da maneira que for melhor para você.
+

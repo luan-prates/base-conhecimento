@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Show de bola! Então agora voltando aqui no projeto Kubinil, eu vou até fazer o seguinte,
+
+2
+00:00:04.760 --> 00:00:12.220
+eu vou matar aqui com o docker-compose-f host-compose-down,
+
+3
+00:00:12.520 --> 00:00:17.060
+para matar aqui os containers do host-compose.
+
+4
+00:00:17.260 --> 00:00:19.900
+Vou remover aqui também ele, certo?
+
+5
+00:00:20.460 --> 00:00:25.960
+E vamos fazer agora o seguinte, eu quero falar com você sobre um ponto muito importante,
+
+6
+00:00:26.180 --> 00:00:30.060
+que é a ordem de execução dos containers aqui com o Compose.
+
+7
+00:00:30.140 --> 00:00:30.720
+O que acontece?
+
+8
+00:00:31.280 --> 00:00:36.560
+Se eu executar aqui docker compose up-d,
+
+9
+00:00:37.520 --> 00:00:42.280
+ele vai criar aqui, ó, numa ordem aleatória os meus containers.
+
+10
+00:00:42.460 --> 00:00:46.900
+Ele criou aqui o aula com o Kubernetes News primeiro,
+
+11
+00:00:46.900 --> 00:00:55.660
+o Kubernetes News primeiro na minha aplicação web e depois o Postgre. Só que muitas vezes eu tenho
+
+12
+00:00:55.660 --> 00:01:07.560
+dependência entre os containers. Fabrício, como assim? Você concorda comigo que o Kubnews ele precisa do postgri para ser inicializado?
+
+13
+00:01:07.560 --> 00:01:13.140
+Eu preciso ter o banco de dados criado, eu preciso ter o banco de dados para
+
+14
+00:01:13.140 --> 00:01:18.720
+conectar a minha aplicação, para minha aplicação conectar o banco e armazenar,
+
+15
+00:01:18.720 --> 00:01:31.400
+consultar as informações. Então faz sentido eu colocar o postgri para ser criado primeiro para ser criado
+
+16
+00:01:31.400 --> 00:01:40.840
+antes do kubnews então eu preciso especificar as dependências entre containers aqui no docker
+
+17
+00:01:40.840 --> 00:01:47.940
+compose que aí dessa forma eu consigo ter um controle maior na ordem de execução dos containers. Se eu deixar
+
+18
+00:01:47.940 --> 00:01:52.220
+desse jeito, eu estou trabalhando de uma forma declarativa, o docker
+
+19
+00:01:52.220 --> 00:01:55.660
+é que vai cuidar ali da criação dos elementos
+
+20
+00:01:55.660 --> 00:02:00.320
+aqui do meu compose. Se eu colocar essa dependência,
+
+21
+00:02:00.560 --> 00:02:04.100
+eu deixo claro para o docker qual a ordem que eu quero que seja
+
+22
+00:02:04.100 --> 00:02:07.140
+criada alguns elementos eu
+
+23
+00:02:07.140 --> 00:02:13.800
+não controlo todos certo mas o mais importante é que eu consigo gerenciar essas dependências
+
+24
+00:02:13.800 --> 00:02:26.820
+entre containers então para fazer isso eu venho no container que depende do outro, que tem a dependência, no caso aqui o kubnews que depende do
+
+25
+00:02:26.820 --> 00:02:36.320
+postgree e eu vou utilizar aqui a instrução depends on, certo? Então dessa
+
+26
+00:02:36.320 --> 00:02:50.620
+forma eu vou especificar que esse container kubnews ele depende do container aqui do serviço postgree e aí ele vai fazer aqui a
+
+27
+00:02:50.620 --> 00:02:58.720
+execução na ordem necessária para que para eu ter o postgree criado no momento em que eu crio
+
+28
+00:02:58.720 --> 00:03:05.900
+o cubenews e aí a ordem de execução aqui vai mudar. Se eu vir aqui, docker compose down,
+
+29
+00:03:06.740 --> 00:03:08.120
+certo? Ele vai matar
+
+30
+00:03:08.120 --> 00:03:09.940
+aqui, os meus
+
+31
+00:03:09.940 --> 00:03:11.020
+dois containers.
+
+32
+00:03:11.880 --> 00:03:12.900
+Cadê? Vai lá.
+
+33
+00:03:13.800 --> 00:03:15.320
+Vou terminar de matar aqui.
+
+34
+00:03:18.200 --> 00:03:19.680
+Beleza, terminou.
+
+35
+00:03:19.940 --> 00:03:21.780
+E agora, se eu executar
+
+36
+00:03:21.780 --> 00:03:23.060
+o up novamente,
+
+37
+00:03:23.320 --> 00:03:25.380
+mudou a ordem.
+
+38
+00:03:29.600 --> 00:03:29.880
+O aula post-gri foi criado primeiro, antes do kubenews.
+
+39
+00:03:32.120 --> 00:03:32.280
+Então, eu posso ter várias dependências.
+
+40
+00:03:35.280 --> 00:03:35.400
+Aqui, se você olhar, eu tenho o depend-zone como uma lista.
+
+41
+00:03:39.620 --> 00:03:45.240
+Então, eu posso colocar que um container depende de vários outros containers. E também posso colocar dependências aqui entre outros containers, caso eu tenha.
+
+42
+00:03:45.460 --> 00:03:50.240
+Por exemplo, deixa eu colocar aqui, por exemplo, um Nginx da vida.
+
+43
+00:03:51.200 --> 00:03:53.900
+Vou botar aqui para rodar.
+
+44
+00:03:53.900 --> 00:04:01.900
+E eu posso falar que esse Nginx depende do kubenews.
+
+45
+00:04:02.720 --> 00:04:09.600
+Ele vai depender aqui do kubnews para ser criado e aí se eu executar aqui
+
+46
+00:04:09.600 --> 00:04:17.700
+no caso eu já tenho aqui todos eles criados só não tinha o nginx mas ele remove aqui deixa eu remover
+
+47
+00:04:17.700 --> 00:04:27.840
+deixa ele terminar aqui tá parando ali para gente poder continuar beleza e agora se eu subir a ele vai criar o posto de
+
+48
+00:04:27.840 --> 00:04:36.240
+limpa depois criar o cubinil e depois criar o endnex eu posso colocar também aqui que sei lá
+
+49
+00:04:36.240 --> 00:04:47.140
+o posto de mim aqui não faz muito sentido isso mas eu posso colocar que o postgree ele depende do nginx
+
+50
+00:04:47.140 --> 00:04:52.660
+sei lá por qualquer motivo deixa eu colocar aqui eu tenho que tirar aqui e
+
+51
+00:04:52.660 --> 00:05:01.960
+aqui eu vou colocar dessa forma opa vou matar aqui vou dar um down
+
+52
+00:05:01.960 --> 00:05:06.440
+beleza ele vai remover.
+
+53
+00:05:07.540 --> 00:05:10.040
+E terminar.
+
+54
+00:05:10.420 --> 00:05:11.060
+Ok.
+
+55
+00:05:14.360 --> 00:05:20.440
+E aí eu rodo, ele vai criar primeiro o Nginx. O que eu não posso fazer é, por exemplo, criar uma dependência circular.
+
+56
+00:05:21.020 --> 00:05:22.360
+Como assim, Fabrício?
+
+57
+00:05:22.620 --> 00:05:23.680
+Como estava antes.
+
+58
+00:05:27.320 --> 00:05:35.000
+circular né como assim Fabrício como tava antes eu não posso colocar aqui ó que o o nginx ele depende do kubnews e o kubnews depende do postgree e o postgree
+
+59
+00:05:35.000 --> 00:05:44.180
+depende do nginx cara eu tô fazendo aqui né um círculo né uma dependência circular
+
+60
+00:05:44.180 --> 00:05:48.100
+então não faça isso né senão vai dar problema você tem que
+
+61
+00:05:48.100 --> 00:05:53.980
+tomar cuidado com isso também se eu executar aqui agora vai dar erro
+
+62
+00:05:53.980 --> 00:06:00.040
+eu fiz uma dependência circular não rola não posso fazer isso senão ele não
+
+63
+00:06:00.040 --> 00:06:11.640
+consegue resolver por afinal de contas quemas quem o primeiro não posso então aqui no caso eu tenho que tirar esse cara aqui do posto livre e aí eu consigo rodar
+
+64
+00:06:11.640 --> 00:06:17.240
+novamente vai lá e cria tudo corretamente certo então esse recurso
+
+65
+00:06:17.240 --> 00:06:22.740
+aqui ajuda muito na hora de você refinar a criação dos seus contêineres fazendo
+
+66
+00:06:22.740 --> 00:06:27.700
+com que aquele serviço que a sua aplicação depende para ser executada,
+
+67
+00:06:28.020 --> 00:06:33.700
+ela já esteja criada na hora que foi iniciada a criação do container da sua aplicação.
+
+68
+00:06:33.880 --> 00:06:35.100
+Isso aqui ajuda muito.
+
+69
+00:06:35.280 --> 00:06:42.780
+Então, refina o seu processo de criação de containers com Docker Compose utilizando o DependZone.
+
+70
+00:06:43.060 --> 00:06:49.240
+Isso ajuda bastante a garantir que não tenha erro na hora da inicialização do seu serviço.
+

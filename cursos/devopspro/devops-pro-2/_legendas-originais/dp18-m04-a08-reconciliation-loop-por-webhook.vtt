@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.780
+Legal, você viu aqui como diminuir ou aumentar o tempo de sincronização, o reconciliation loop.
+
+2
+00:00:07.780 --> 00:00:17.180
+Mas eu não quero fazer dessa forma, eu não quero fazer essa reconciliação periódica.
+
+3
+00:00:17.300 --> 00:00:28.660
+Eu quero que seja em tempo real, onde eu altero o meu código no repositório e já seja aplicado no Argo CD.
+
+4
+00:00:29.140 --> 00:00:30.680
+Dá para fazer isso? Dá.
+
+5
+00:00:30.920 --> 00:00:37.640
+Você consegue isso utilizando a reconciliação, o reconciliation loop por webhook.
+
+6
+00:00:37.640 --> 00:00:46.380
+Ou seja, sempre que for alterado o seu código na base, vai ser disparado o webhook para o endereço do Argo CD
+
+7
+00:00:46.380 --> 00:00:47.860
+o Argo CD vai receber
+
+8
+00:00:47.860 --> 00:00:50.020
+e vai fazer a alteração
+
+9
+00:00:50.020 --> 00:00:51.960
+automaticamente em
+
+10
+00:00:51.960 --> 00:00:54.060
+tempo real, então eu vou mostrar como
+
+11
+00:00:54.060 --> 00:00:56.120
+fazer isso aqui no
+
+12
+00:00:56.120 --> 00:00:58.240
+GitHub, mas você pode
+
+13
+00:00:58.240 --> 00:00:59.720
+fazer isso no GitHub
+
+14
+00:00:59.720 --> 00:01:02.400
+no GitLab, no Bitbucket
+
+15
+00:01:02.400 --> 00:01:04.280
+no Azure DevOps e também
+
+16
+00:01:04.280 --> 00:01:05.320
+no GOGS, então essasbucket, no Azure DevOps e também no GOGS.
+
+17
+00:01:05.740 --> 00:01:08.660
+Então essas são as ferramentas que têm suporte.
+
+18
+00:01:09.100 --> 00:01:16.900
+Eu vou deixar a documentação aí embaixo sobre o Webhook de reconciliação também para as outras plataformas,
+
+19
+00:01:17.000 --> 00:01:20.140
+mas a gente vai fazer isso aqui no GitHub.
+
+20
+00:01:20.780 --> 00:01:26.840
+E para isso, a primeira coisa que eu vou ter que fazer é configurar o Secret na configurar aqui
+
+21
+00:01:26.840 --> 00:01:37.820
+um Secret no no argo-cd para adicionar aqui a credencial que eu vou utilizar no GitHub eu vou
+
+22
+00:01:37.820 --> 00:01:51.860
+adicionar aqui um tolkien onde eu vou utilizar esse tolkien para autenticar o meu webhook. E eu também posso colocar um tamanho máximo do payload, do corpo do meu webhook.
+
+23
+00:01:52.560 --> 00:01:56.440
+Mas aqui eu não vou fazer isso, eu só vou realmente trabalhar com o token.
+
+24
+00:01:56.780 --> 00:02:01.840
+E aí para isso, a primeira coisa que eu vou ter que fazer é criar esse token com essa senha.
+
+25
+00:02:02.320 --> 00:02:06.380
+Então, como eu vou trabalhar com o secret aqui no Argo CD,
+
+26
+00:02:07.220 --> 00:02:07.780
+eu preciso
+
+27
+00:02:07.780 --> 00:02:10.200
+criar essa senha, adicionar
+
+28
+00:02:10.200 --> 00:02:12.400
+no meu secret, com base
+
+29
+00:02:12.400 --> 00:02:14.320
+64. Então, a primeira coisa
+
+30
+00:02:14.320 --> 00:02:16.140
+que eu vou fazer é pegar esse
+
+31
+00:02:16.140 --> 00:02:18.360
+conteúdo. Então, eu vou executar
+
+32
+00:02:18.360 --> 00:02:19.780
+aqui o comando echo,
+
+33
+00:02:20.600 --> 00:02:22.180
+passando aqui a senha que eu
+
+34
+00:02:22.180 --> 00:02:24.220
+quero, e aí no caso eu vou botar
+
+35
+00:02:24.220 --> 00:02:25.740
+aqui, vai, vou colocar aqui passando aqui a senha que eu quero e aí no caso eu vou botar aqui vai
+
+36
+00:02:25.740 --> 00:02:28.740
+vou colocar aqui senha
+
+37
+00:02:28.740 --> 00:02:30.120
+arroba
+
+38
+00:02:30.120 --> 00:02:32.600
+vou botar aqui senha 1234
+
+39
+00:02:32.600 --> 00:02:34.500
+tão simples quanto isso
+
+40
+00:02:34.500 --> 00:02:36.240
+e aí vou botar aqui
+
+41
+00:02:36.240 --> 00:02:37.680
+base64
+
+42
+00:02:37.680 --> 00:02:40.640
+vou pegar aqui esse código
+
+43
+00:02:40.640 --> 00:02:43.200
+e vou adicionar aqui no notepad
+
+44
+00:02:43.200 --> 00:02:44.660
+vou botar aqui no notepad
+
+45
+00:02:44.660 --> 00:02:45.780
+só para a gente poder ter
+
+46
+00:02:45.780 --> 00:02:47.920
+aqui esse valor
+
+47
+00:02:47.920 --> 00:02:50.520
+e aí eu vou agora alterar
+
+48
+00:02:50.520 --> 00:02:51.940
+lá a minha secret
+
+49
+00:02:51.940 --> 00:02:53.700
+e aí pra isso
+
+50
+00:02:53.700 --> 00:02:56.040
+eu vou executar o kubectl
+
+51
+00:02:56.040 --> 00:02:57.020
+get
+
+52
+00:02:57.020 --> 00:02:59.200
+secret
+
+53
+00:02:59.200 --> 00:03:01.780
+certo, menos n
+
+54
+00:03:01.780 --> 00:03:04.000
+argo cd pra gente
+
+55
+00:03:04.000 --> 00:03:06.240
+ver qual secret que eu vou ter que alterar.
+
+56
+00:03:06.660 --> 00:03:07.720
+E aí eu tenho aqui, ó,
+
+57
+00:03:08.080 --> 00:03:10.100
+o Argo CD Initial
+
+58
+00:03:10.100 --> 00:03:12.100
+Admin Secret, que é pra pegar lá
+
+59
+00:03:12.100 --> 00:03:13.780
+a senha inicial.
+
+60
+00:03:14.160 --> 00:03:16.020
+Eu tenho do Redis, tem de notificação
+
+61
+00:03:16.020 --> 00:03:18.100
+e eu tenho aqui, ó, o Argo CD Secret.
+
+62
+00:03:18.300 --> 00:03:20.460
+É esse aqui que eu vou alterar.
+
+63
+00:03:20.980 --> 00:03:22.140
+Então, eu venho
+
+64
+00:03:22.140 --> 00:03:24.180
+aqui, Kubectl
+
+65
+00:03:24.180 --> 00:03:33.860
+Edit Edit eu vou alterar então eu venho aqui cubctl edit edit secret vou pegar aqui o nome da minha secret
+
+66
+00:03:33.860 --> 00:03:51.040
+que vai ser o argocd secret passando aqui menos n argocd e aí ele vai abrir aqui para mim a edição. Eu vou adicionar aqui no data o campo que vai ser a minha secret do GitHub.
+
+67
+00:03:51.040 --> 00:03:54.120
+Então, boto aqui data.
+
+68
+00:03:54.440 --> 00:03:56.120
+Não, data aqui já foi.
+
+69
+00:03:56.300 --> 00:04:05.040
+No caso, webhook.github.secret
+
+70
+00:04:05.040 --> 00:04:14.500
+E aí, cada serviço, cada ferramenta de repositório vai ter aqui um campo diferente.
+
+71
+00:04:14.660 --> 00:04:18.460
+No Azure DevOps é um, no GitLab é um, e por aí vai.
+
+72
+00:04:18.560 --> 00:04:22.140
+Por isso que eu vou deixar a documentação aí para você dar uma olhada.
+
+73
+00:04:22.140 --> 00:04:25.700
+E aí, eu vou pegar aqui esse valor, certo?
+
+74
+00:04:25.920 --> 00:04:27.860
+E vou colocar ele aqui.
+
+75
+00:04:28.560 --> 00:04:31.320
+Salvo esse arquivo, ele vai alterar aqui.
+
+76
+00:04:31.320 --> 00:04:37.580
+Se eu executar aqui o get de novo, ele agora vai ter mais um campo.
+
+77
+00:04:37.780 --> 00:04:39.700
+Tinha cinco, agora tem seis.
+
+78
+00:04:40.180 --> 00:04:49.420
+E aí agora as configurações que eu preciso fazer vão ser no meu repositório lá no GitHub, certo?
+
+79
+00:04:49.420 --> 00:04:55.780
+Então eu vou vir aqui agora no meu repositório, aqui, beleza?
+
+80
+00:04:55.900 --> 00:05:05.900
+Eu vou acessar o meu repositório e agora eu vou vir aqui em settings e vou adicionar aqui o
+
+81
+00:05:05.900 --> 00:05:07.280
+webhook, certo?
+
+82
+00:05:07.820 --> 00:05:10.000
+E é importante, pra saber
+
+83
+00:05:10.000 --> 00:05:11.120
+o endereço exatamente,
+
+84
+00:05:11.540 --> 00:05:13.880
+vou ter que pegar aqui a minha autenticação,
+
+85
+00:05:14.240 --> 00:05:16.240
+só um instantinho, vou cortar aqui rapidinho,
+
+86
+00:05:16.460 --> 00:05:17.640
+pronto, voltou aqui.
+
+87
+00:05:18.140 --> 00:05:19.900
+Então, é importante pra
+
+88
+00:05:19.900 --> 00:05:21.860
+conseguir aqui criar o
+
+89
+00:05:21.860 --> 00:05:24.420
+webhook, pra ele disparar corretamente,
+
+90
+00:05:24.420 --> 00:05:25.800
+eu tenho que ter aqui
+
+91
+00:05:25.800 --> 00:05:27.700
+o endereço do meu
+
+92
+00:05:27.700 --> 00:05:30.140
+endpoint, aqui do
+
+93
+00:05:30.140 --> 00:05:32.120
+argocd, que no caso
+
+94
+00:05:32.120 --> 00:05:33.820
+aqui é o IP
+
+95
+00:05:33.820 --> 00:05:35.920
+que eu estou utilizando
+
+96
+00:05:35.920 --> 00:05:37.700
+aqui para acessar
+
+97
+00:05:37.700 --> 00:05:39.220
+ah Fabrício, mas
+
+98
+00:05:39.220 --> 00:05:41.880
+se eu estiver utilizando o meu
+
+99
+00:05:41.880 --> 00:05:44.100
+ambiente, como é que eu faço? Você pode utilizar
+
+100
+00:05:44.100 --> 00:05:46.600
+o IP aqui com o Service Load Balancer também,
+
+101
+00:05:46.980 --> 00:05:50.460
+você pode utilizar o Ingress também, sem problema nenhum.
+
+102
+00:05:50.960 --> 00:05:53.520
+Se você estiver trabalhando com o ambiente local,
+
+103
+00:05:53.520 --> 00:05:58.420
+você não vai conseguir porque o GitHub vai executar a requisição
+
+104
+00:05:58.420 --> 00:06:02.000
+para um endereço que tem que estar acessível pela internet.
+
+105
+00:06:02.180 --> 00:06:08.260
+Então, aqui, o Recurric reconciliation loop com o webhook, você tem que estar com acesso,
+
+106
+00:06:08.540 --> 00:06:16.560
+ele tem que estar acessível aqui pela internet. Então no caso aqui eu vou pegar esse endereço, certo?
+
+107
+00:06:16.660 --> 00:06:27.440
+Aqui, vou botar aqui o payload URL e definir aqui API barra webhook, que é o endereço.
+
+108
+00:06:27.920 --> 00:06:31.660
+O content type eu vou colocar como JSON.
+
+109
+00:06:31.660 --> 00:06:40.720
+E aqui, no caso, a secret, eu vou colocar a senha que eu coloquei, que eu defini aqui.
+
+110
+00:06:41.180 --> 00:06:52.420
+Que vai ser o senha 1234. três quatro dessa forma aqui beleza e aí eu vou deixar
+
+111
+00:06:52.420 --> 00:06:59.320
+aqui desabilitado certo eu vou deixar aqui desabilitado porque eu não tô utilizando o
+
+112
+00:06:59.320 --> 00:07:09.060
+certificado corretamente certo vou botar aqui para qualquer evento de push e vou adicionar esse web Hulk
+
+113
+00:07:09.060 --> 00:07:30.080
+beleza E aí beleza eu vou ter aqui já definido então agora se eu vir aqui na minha aplicação, vou botar aqui o webcolor, se eu vir aqui e alterar
+
+114
+00:07:30.080 --> 00:07:38.280
+algo aqui no meu código, ele vai ter que fazer o reconciliation loop exatamente no
+
+115
+00:07:38.280 --> 00:07:39.520
+mesmo momento.
+
+116
+00:07:39.520 --> 00:07:45.800
+Então vamos testar aqui, deixa eu alterar aqui, botar para editar, deixa eu alterar aqui botar pra editar
+
+117
+00:07:45.800 --> 00:07:48.240
+deixa eu maximizar
+
+118
+00:07:48.240 --> 00:07:48.600
+aqui
+
+119
+00:07:48.600 --> 00:07:52.100
+deixa eu fazer a alteração aqui direto
+
+120
+00:07:52.100 --> 00:07:53.840
+botar por aqui mesmo
+
+121
+00:07:53.840 --> 00:07:56.080
+e aí eu vou
+
+122
+00:07:56.080 --> 00:07:57.980
+vir aqui e vou botar
+
+123
+00:07:57.980 --> 00:07:59.000
+o blue
+
+124
+00:07:59.000 --> 00:08:02.240
+vou botar aqui o blue e vou aumentar o número
+
+125
+00:08:02.240 --> 00:08:03.880
+de réplicas
+
+126
+00:08:03.880 --> 00:08:09.480
+réplicas vou botar aqui o Blue e vou aumentar o número de réplicas réplicas vou botar aqui como 10 certo E
+
+127
+00:08:09.480 --> 00:08:21.840
+aí vamos botar aqui teste teste web Hulk E aí vamos ver vou adicionar aqui beleza comite E aí
+
+128
+00:08:21.840 --> 00:08:27.620
+vamos lá lá exatamente no mesmo momento ele foi lá e fez a atualização.
+
+129
+00:08:27.800 --> 00:08:31.940
+Então, se você precisa fazer a atualização em tempo real,
+
+130
+00:08:32.100 --> 00:08:34.480
+no mesmo momento em que você altera o código,
+
+131
+00:08:34.920 --> 00:08:37.960
+utiliza o Reconciliation Loop, certo?
+
+132
+00:08:38.240 --> 00:08:41.740
+Então, eu vou deixar aí embaixo o link com a documentação
+
+133
+00:08:41.740 --> 00:08:43.460
+para as outras ferramentas também,
+
+134
+00:08:43.660 --> 00:08:46.620
+mas no GitHub Actions, ou melhor, no GitHub,
+
+135
+00:08:47.060 --> 00:08:48.440
+você vai fazer dessa forma.
+

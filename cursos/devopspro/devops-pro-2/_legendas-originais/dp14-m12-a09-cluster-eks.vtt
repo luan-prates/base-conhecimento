@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.900
+Então agora que eu tenho as minhas roles criadas, vamos criar aqui o cluster Kubernetes, o meu cluster EKS.
+
+2
+00:00:07.480 --> 00:00:12.760
+Para saber qual resource que eu devo utilizar aqui para criar o meu EKS,
+
+3
+00:00:13.360 --> 00:00:18.920
+eu vou voltar lá na documentação do meu provider e vou procurar aqui,
+
+4
+00:00:19.140 --> 00:00:22.520
+documentation e vou colocar aqui EKS.
+
+5
+00:00:23.420 --> 00:00:26.120
+Opa, vou ter errado aqui, faz certo que dá certo.
+
+6
+00:00:26.700 --> 00:00:32.900
+EKS vai aparecer aqui para mim o recurso para eu poder criar.
+
+7
+00:00:33.100 --> 00:00:38.740
+Deixa eu procurar aqui, eu acho que Kubernetes tem aqui, EKS Cluster.
+
+8
+00:00:39.400 --> 00:00:45.920
+Lembrando, isso aqui cria o meu cluster Kubernetes, o meu serviço do EKS.
+
+9
+00:00:46.200 --> 00:00:50.260
+Eu não estou criando aqui os worker nodes ainda, não estou criando nada disso.
+
+10
+00:00:50.420 --> 00:00:53.160
+Aqui é só o cluster Kubernetes.
+
+11
+00:00:53.700 --> 00:00:59.400
+E aqui eu tenho uma estrutura inicial que eu posso utilizar.
+
+12
+00:00:59.600 --> 00:01:05.940
+Eu vou pegar esse cara aqui como base e vou colocar aqui no meu VS Code. Então,
+
+13
+00:01:06.060 --> 00:01:07.880
+deixa eu abrir aqui o VS Code. Eu vou
+
+14
+00:01:07.880 --> 00:01:09.540
+criar aqui mais um arquivo
+
+15
+00:01:09.540 --> 00:01:11.340
+que eu vou chamar de
+
+16
+00:01:11.340 --> 00:01:13.840
+eks.tf
+
+17
+00:01:15.300 --> 00:01:16.020
+Poderia ser
+
+18
+00:01:16.020 --> 00:01:17.800
+Kubernetes, enfim, não tem problema
+
+19
+00:01:17.800 --> 00:01:19.840
+nenhum. Eu vou colar esse
+
+20
+00:01:19.840 --> 00:01:21.640
+cara, mas aqui eu vou ter algumas
+
+21
+00:01:21.640 --> 00:01:23.860
+alterações. Primeira coisa, eu vou
+
+22
+00:01:23.860 --> 00:01:26.720
+definir aqui na o nome desse
+
+23
+00:01:26.720 --> 00:01:35.360
+cara na minha estrutura vou colocar aqui e caes cluster né o nome dele como variável aqui no meu
+
+24
+00:01:35.360 --> 00:01:40.700
+projeto o nome do meu recurso aqui no projeto vou colocar aqui o nome do curso a kubernetes
+
+25
+00:01:40.700 --> 00:01:52.240
+que tá aqui no velho e bols né Lembrando eu tenho que utilizar aqui o mesmo nome que eu defini aqui nas tags de network,
+
+26
+00:01:52.360 --> 00:01:59.080
+eu tenho que colocar aqui o mesmo nome, então é uma boa prática você utilizar variables, colocar locals, enfim,
+
+27
+00:01:59.460 --> 00:02:05.160
+para você garantir que caso você altere em um lugar, vai ser replicado ali em tudo.
+
+28
+00:02:05.860 --> 00:02:10.420
+Então aqui no caso, vou botar aqui var eks name, certo?
+
+29
+00:02:11.200 --> 00:02:18.120
+E aí aqui eu preciso definir qual vai ser a role que eu vou utilizar aqui nesse cluster.
+
+30
+00:02:18.480 --> 00:02:25.120
+Então no caso, eu vou pegar aqui o nome da role que eu criei,
+
+31
+00:02:25.240 --> 00:02:28.300
+e a M, que no caso aqui é o master role,
+
+32
+00:02:28.660 --> 00:02:33.140
+é aqui a role referente ao meu control plane,
+
+33
+00:02:33.220 --> 00:02:35.980
+ao meu master no Kubernetes.
+
+34
+00:02:36.420 --> 00:02:41.320
+No caso aqui, vou botar EKS master role ARN, certo?
+
+35
+00:02:41.660 --> 00:02:51.020
+Aqui no caso eu estou pegando o ARN, certo? Aqui no caso eu estou pegando o ARN, o nome do resource dessa minha role para definir aqui.
+
+36
+00:02:51.380 --> 00:03:06.400
+Beleza, então agora eu defini o nome, defini a role, eu preciso agora fazer as configurações de VPC, então aqui eu preciso adicionar as minhas redes públicas
+
+37
+00:03:06.400 --> 00:03:08.540
+e privadas, eu preciso colocar aqui
+
+38
+00:03:08.540 --> 00:03:10.080
+todas as subnets
+
+39
+00:03:10.080 --> 00:03:12.560
+eu botei rede, mas na verdade é subrede
+
+40
+00:03:12.560 --> 00:03:14.440
+eu preciso colocar aqui todas as
+
+41
+00:03:14.440 --> 00:03:15.820
+subnets que vão
+
+42
+00:03:15.820 --> 00:03:18.140
+fazer parte desse cluster
+
+43
+00:03:18.140 --> 00:03:20.180
+que o Kubernetes vai poder
+
+44
+00:03:20.180 --> 00:03:22.560
+gerenciar, tanto pública quanto privada
+
+45
+00:03:22.560 --> 00:03:24.160
+então aqui
+
+46
+00:03:24.160 --> 00:03:29.480
+como eu vou unir duas coleções não vou unir
+
+47
+00:03:29.480 --> 00:03:37.820
+dois conjuntos de subnet que são as privadas e as públicas que eu tenho aqui no meu módulo de
+
+48
+00:03:37.820 --> 00:03:46.900
+Network eu preciso pegar todas essas redes eu vou fazer o seguinte eu vou utilizar aqui uma função do terraform chamada com o cat
+
+49
+00:03:46.900 --> 00:03:56.320
+para ele concatenar as minhas listas e ele me dá aqui ó é as subnets públicas e privadas do meu
+
+50
+00:03:56.320 --> 00:04:07.920
+módulo VPC então aqui eu tô acessando todas as subnets do módulo que eu tô utilizando para criar minha VPC aí eu vou pegar a pública e a privada e
+
+51
+00:04:07.920 --> 00:04:18.300
+vou colocar aqui os subnets aí diz certo beleza coloquei aqui e agora eu vou fazer o seguinte
+
+52
+00:04:18.300 --> 00:04:35.400
+deixa eu ver aqui ela tá certo então agora o que que eu vou aqui? Eu vou adicionar aqui também o endpoint, o tipo de acesso que eu vou fazer aqui no meu endpoint do Kubernetes.
+
+53
+00:04:35.860 --> 00:04:47.740
+Como é que eu vou acessar o API Server, o endpoint onde eu consigo executar o kubectl. Eu posso colocar aqui o acesso público, privado ou os dois.
+
+54
+00:04:48.140 --> 00:04:53.100
+Se eu coloco aqui o acesso privado, o que vai acontecer?
+
+55
+00:04:53.220 --> 00:04:55.680
+Eu não vou conseguir acessar publicamente esse cara.
+
+56
+00:04:55.760 --> 00:04:58.860
+Eu não vou conseguir acessar diretamente da minha máquina.
+
+57
+00:04:58.860 --> 00:05:02.360
+Eu vou ter que utilizar um bastion host aqui,
+
+58
+00:05:02.640 --> 00:05:04.560
+vou ter que fazer um jump server,
+
+59
+00:05:04.640 --> 00:05:08.280
+vou ter que entrar aqui na minha rede da AWS
+
+60
+00:05:08.280 --> 00:05:13.120
+para poder executar os comandos e fazer as operações.
+
+61
+00:05:13.400 --> 00:05:17.180
+Se eu colocar publicamente apenas, o que vai acontecer?
+
+62
+00:05:17.320 --> 00:05:21.480
+Eu só vou conseguir acessar esse cara pela internet.
+
+63
+00:05:22.140 --> 00:05:25.260
+E fazendo dessa forma não é uma boa prática. Por quê?
+
+64
+00:05:25.400 --> 00:05:31.340
+Porque o acesso interno vai estar fechado. E aí os meus worker nodes vão se comunicar
+
+65
+00:05:31.340 --> 00:05:38.200
+com o cluster Kubernetes só pelo endpoint externo. Eu vou ter que sair da minha rede da AWS
+
+66
+00:05:38.200 --> 00:05:44.600
+e acessar o meu cluster pela internet. Cara, de cara não parece algo interessante.
+
+67
+00:05:41.960 --> 00:05:42.360
+pela internet. Cara,
+
+68
+00:05:44.120 --> 00:05:46.100
+de cara não parece algo interessante. Então o que eu vou
+
+69
+00:05:46.100 --> 00:05:48.160
+fazer aqui? Eu vou definir
+
+70
+00:05:48.160 --> 00:05:50.600
+o acesso como privado,
+
+71
+00:05:50.760 --> 00:05:51.540
+porque eu quero que
+
+72
+00:05:51.540 --> 00:05:54.580
+os meus worker nodes acessem
+
+73
+00:05:54.580 --> 00:05:56.420
+o cluster internamente
+
+74
+00:05:56.420 --> 00:05:58.120
+na rede, e eu vou botar
+
+75
+00:05:58.120 --> 00:06:00.320
+aqui o público também como verdadeiro,
+
+76
+00:06:00.400 --> 00:06:01.900
+porque eu quero acessar esse cara
+
+77
+00:06:01.900 --> 00:06:03.860
+publicamente através
+
+78
+00:06:03.860 --> 00:06:06.360
+da minha máquina e aqui
+
+79
+00:06:06.360 --> 00:06:12.960
+eu posso colocar também o public access cider block ou seja qual é o bloco de rede qual é o
+
+80
+00:06:12.960 --> 00:06:21.120
+range de rede que eu aceito que acesse aqui é publicamente a minha o meu endpoint eu poderia
+
+81
+00:06:21.120 --> 00:06:25.380
+por exemplo colocar aqui o meu IP poderia colocar aqui o meu IP, poderia colocar aqui o CiderBlock da minha rede,
+
+82
+00:06:25.920 --> 00:06:30.000
+ou o meu próprio IP para poder liberar o acesso só para a minha rede.
+
+83
+00:06:30.280 --> 00:06:35.760
+Mas aqui no caso eu não vou fazer isso, eu vou colocar aqui qualquer um pode acessar.
+
+84
+00:06:36.200 --> 00:06:41.500
+Mas é uma boa prática você colocar aqui o acesso o mais limitado possível,
+
+85
+00:06:41.600 --> 00:06:48.100
+botar o mínimo de acesso aqui pra o seu endpoint, mas
+
+86
+00:06:48.100 --> 00:06:50.400
+aqui é um exemplo, é aula, não tem problema
+
+87
+00:06:50.400 --> 00:06:52.100
+agora, o que que eu
+
+88
+00:06:52.100 --> 00:06:54.420
+vou fazer aqui, como o
+
+89
+00:06:54.420 --> 00:06:55.940
+meu cluster
+
+90
+00:06:55.940 --> 00:06:58.400
+kubernetes, ele depende
+
+91
+00:06:58.400 --> 00:07:00.380
+aqui da criação
+
+92
+00:07:00.380 --> 00:07:02.140
+da minha role e da minha
+
+93
+00:07:02.140 --> 00:07:04.060
+policy aqui, o que que eu vou
+
+94
+00:07:04.060 --> 00:07:07.660
+fazer, eu vou criar aqui uma dependência
+
+95
+00:07:07.660 --> 00:07:12.060
+em cima dessa policy que eu criei aqui
+
+96
+00:07:12.060 --> 00:07:13.360
+para a minha role,
+
+97
+00:07:14.020 --> 00:07:15.620
+que vai trabalhar com o Kubernetes.
+
+98
+00:07:15.820 --> 00:07:19.160
+Assim, eu garanto a ordem de execução.
+
+99
+00:07:19.160 --> 00:07:23.180
+Eu garanto que esse cluster Kubernetes
+
+100
+00:07:23.180 --> 00:07:29.100
+só vai ser criado depois que a policy for criada e vinculada ali à minha role.
+
+101
+00:07:29.560 --> 00:07:32.460
+Então, no caso, eu vou pegar aqui o IAM
+
+102
+00:07:32.460 --> 00:07:38.700
+e vou colocar aqui esse carinha, certo?
+
+103
+00:07:39.240 --> 00:07:39.600
+Aqui.
+
+104
+00:07:40.600 --> 00:07:44.360
+Deixa eu pegar aqui, policy attachment, beleza?
+
+105
+00:07:44.860 --> 00:07:47.920
+Colocar esse carinha aqui, beleza?
+
+106
+00:07:48.380 --> 00:07:52.640
+Dessa forma eu garanto essa dependência, ok?
+
+107
+00:07:53.420 --> 00:08:05.400
+Beleza, então é só isso aqui, é simplesmente isso, eu tenho a criação aqui do cluster Kubernetes. Agora eu vou vir aqui, deixa eu pegar aqui o meu
+
+108
+00:08:05.400 --> 00:08:08.240
+arquivo, meu projeto
+
+109
+00:08:08.240 --> 00:08:09.900
+e eu vou executar aqui o
+
+110
+00:08:09.900 --> 00:08:11.880
+terraform, apply
+
+111
+00:08:11.880 --> 00:08:14.040
+e aí ele vai mostrar o meu
+
+112
+00:08:14.040 --> 00:08:15.940
+plano de execução
+
+113
+00:08:15.940 --> 00:08:18.100
+deixa ele
+
+114
+00:08:18.100 --> 00:08:20.160
+terminar aqui. Ah, que beleza
+
+115
+00:08:20.160 --> 00:08:22.140
+ele terminou, mostrou
+
+116
+00:08:22.140 --> 00:08:23.640
+aqui o meu plano de execução
+
+117
+00:08:23.640 --> 00:08:26.660
+e aí ele no caso só só vai criar o cluster Kubernetes,
+
+118
+00:08:26.840 --> 00:08:30.040
+que eu já criei ali as minhas roles e tudo mais.
+
+119
+00:08:30.460 --> 00:08:34.520
+Então, eu venho aqui, dou um yes, e ele vai criar aqui o cluster Kubernetes.
+
+120
+00:08:35.200 --> 00:08:38.220
+Esse processo, ele demora bastante.
+
+121
+00:08:38.820 --> 00:08:45.980
+Leva em torno aí uns 12 minutos para ele criar esse cluster. Então, cara, dá tempo para você tomar um café
+
+122
+00:08:45.980 --> 00:08:48.480
+e lá dar uma respirada
+
+123
+00:08:48.480 --> 00:08:49.800
+para poder
+
+124
+00:08:49.800 --> 00:08:52.180
+esperar aqui a criação.
+
+125
+00:08:52.560 --> 00:08:53.800
+E é por isso que é importante
+
+126
+00:08:53.800 --> 00:08:55.940
+você utilizar o Terraform, porque
+
+127
+00:08:55.940 --> 00:08:58.320
+com simplesmente um comando
+
+128
+00:08:58.320 --> 00:08:59.820
+você cria aí
+
+129
+00:08:59.820 --> 00:09:01.460
+tudo o que é necessário.
+
+130
+00:09:01.540 --> 00:09:02.780
+VPC, IAM,
+
+131
+00:09:03.820 --> 00:09:06.540
+ou melhor, as roles, o cluster Kubernetes,
+
+132
+00:09:06.640 --> 00:09:08.720
+os worker nodes que a gente vai fazer depois.
+
+133
+00:09:09.260 --> 00:09:11.860
+Então, vamos esperar esse cara aqui terminar.
+
+134
+00:09:12.200 --> 00:09:14.520
+Como eu disse, ele leva mais ou menos uns 12 minutos.
+
+135
+00:09:14.940 --> 00:09:16.440
+E aí, a gente continua.
+
+136
+00:09:16.820 --> 00:09:19.480
+Aqui, ele terminou de fazer a criação.
+
+137
+00:09:19.480 --> 00:09:23.960
+Você vê que levou por volta de 10 minutos, 11 minutos para criar.
+
+138
+00:09:24.100 --> 00:09:25.400
+Então, é um processo que demora.
+
+139
+00:09:25.800 --> 00:09:29.340
+Mas vamos lá conferir agora se eu tenho o cluster Kubernetes criado.
+
+140
+00:09:29.860 --> 00:09:33.860
+Para isso, eu vou entrar aqui no meu painel da AWS.
+
+141
+00:09:34.200 --> 00:09:37.440
+E eu vou procurar aqui o EKS.
+
+142
+00:09:37.580 --> 00:09:39.220
+Deixa eu botar aqui EKS.
+
+143
+00:09:40.040 --> 00:09:42.980
+E aí, eu tenho aqui o cluster, o serviço do cluster.
+
+144
+00:09:42.980 --> 00:09:47.100
+E aqui eu vou ter o meu cluster Kubernetes.
+
+145
+00:09:47.620 --> 00:09:56.620
+Então se eu entrar aqui, ele vai mostrar aqui as informações do meu cluster Kubernetes, qual é a versão, no caso eu estou na norte da Virgínia.
+
+146
+00:09:56.620 --> 00:10:01.320
+Se eu vir aqui em Compute, eu consigo ver os Node Groups, certo?
+
+147
+00:10:01.400 --> 00:10:05.920
+E aí eu tenho aqui Fargate ou EC2, e você vê que eu não tenho nada, eu não tenho aqui nenhum Node Group ainda, certo? E aí eu tenho aqui, ó, Fargate ou EC2 e você vê que eu não tenho
+
+148
+00:10:05.920 --> 00:10:07.920
+nada, eu não tenho aqui nenhum Node
+
+149
+00:10:07.920 --> 00:10:10.000
+Group ainda criado, então eu não tenho nenhum
+
+150
+00:10:10.000 --> 00:10:11.420
+worker node criado,
+
+151
+00:10:11.980 --> 00:10:13.880
+mas eu já tenho o cluster Kubernetes.
+
+152
+00:10:14.280 --> 00:10:15.620
+Se eu pegar aqui agora
+
+153
+00:10:15.620 --> 00:10:18.000
+e entrar aqui no meu
+
+154
+00:10:18.000 --> 00:10:19.940
+terminal e executar
+
+155
+00:10:19.940 --> 00:10:21.980
+o comando pra fazer
+
+156
+00:10:21.980 --> 00:10:24.120
+a configuração do meu kubectl,
+
+157
+00:10:24.420 --> 00:10:33.960
+que é o aws-eks-update-kub-config,
+
+158
+00:10:34.340 --> 00:10:45.980
+passando aqui o nome do meu cluster, deixa eu ver qual é mesmo, que eu coloquei aula EKS, se eu colocar aqui
+
+159
+00:10:45.980 --> 00:10:47.960
+e executar, ele
+
+160
+00:10:47.960 --> 00:10:49.980
+vai configurar aqui
+
+161
+00:10:49.980 --> 00:10:51.960
+e se eu executar aqui agora,
+
+162
+00:10:52.140 --> 00:10:53.640
+kubectl get
+
+163
+00:10:53.640 --> 00:10:55.820
+nodes, eu tenho o
+
+164
+00:10:55.820 --> 00:10:57.860
+cluster kubernetes criado, eu já tenho
+
+165
+00:10:57.860 --> 00:10:59.800
+acesso a um cluster kubernetes, tanto que ele está se
+
+166
+00:10:59.800 --> 00:11:02.100
+comunicando, mas quando eu executo kubectl
+
+167
+00:11:02.100 --> 00:11:03.820
+get nodes, eu não tenho
+
+168
+00:11:03.820 --> 00:11:07.380
+nada, eu não tenho nenhum nó ainda criado.
+
+169
+00:11:07.820 --> 00:11:13.180
+Então, agora, no próximo vídeo, a gente vai criar o node group.
+

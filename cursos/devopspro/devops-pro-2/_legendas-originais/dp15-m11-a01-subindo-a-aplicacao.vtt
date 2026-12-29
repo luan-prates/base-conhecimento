@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.340
+Agora que você aprendeu todos os elementos para fazer um deploy de forma correta no Kubernetes,
+
+2
+00:00:05.760 --> 00:00:09.480
+vamos pegar uma aplicação que eu coloquei lá no GitHub do Kubedev
+
+3
+00:00:09.480 --> 00:00:12.880
+e colocar ela para funcionar no nosso cluster Kubernetes.
+
+4
+00:00:13.360 --> 00:00:16.580
+Vamos começar desde o clone desse repositório,
+
+5
+00:00:16.960 --> 00:00:20.820
+criar a imagem e criar os manifestos de deploy no Kubernetes.
+
+6
+00:00:21.200 --> 00:00:26.360
+A primeira coisa é pegar o projeto que está no github vai ser usado
+
+7
+00:00:26.360 --> 00:00:33.200
+como exemplo, aqui ó, kubedev, patch logo, catálogo, lá no github
+
+8
+00:00:33.200 --> 00:00:48.400
+aqui eu tenho a aplicação eu vou fazer aqui o VSCode aqui eu vou fazer aqui ó git clone
+
+9
+00:00:53.740 --> 00:01:00.760
+então aqui eu tenho a aplicação é uma API de cadastro de produto ela tá em .NET Core
+
+10
+00:01:00.760 --> 00:01:06.000
+antes poderia ser qualquer outra linguagem, posso trabalhar com qualquer plataforma,
+
+11
+00:01:06.000 --> 00:01:14.640
+porque na verdade eu estou executando containers. Vamos lá, aqui eu tenho um código, tenho um Swagger,
+
+12
+00:01:14.640 --> 00:01:28.340
+vocês podem dar uma olhada depois com calma, sem problema nenhum. E o primeiro passo é criar um Dockerfile. Eu vou criar aqui junto com o projeto, criar aqui, ó, Dockerfile.
+
+13
+00:01:31.300 --> 00:01:37.820
+Beleza. E vou criar aqui utilizando o multistage build, porque como essa aplicação é em .NET,
+
+14
+00:01:37.920 --> 00:02:11.880
+ela passa por um processo de compilação. Então, a primeira coisa é criar a imagem de build vou criar aqui from vou utilizar o sdk 31 opa 3.1
+
+15
+00:02:11.880 --> 00:02:28.040
+você é colocar aqui é as build para nomear essa imagem como build e vou criar aqui o meu passo a passo, o workdir, vou criar aqui o workdir,
+
+16
+00:02:28.040 --> 00:02:37.220
+botar aqui src, agora eu vou pegar o arquivo csproj e vou copiar para dentro do container,
+
+17
+00:02:37.220 --> 00:02:47.760
+fazer um restore, vou poder baixar todos os componentes que eu preciso nessa aplicação e depois copio tudo para fazer o processo de build.
+
+18
+00:02:48.120 --> 00:02:48.900
+Por que isso?
+
+19
+00:02:49.320 --> 00:02:50.680
+Aproveitamento de camada.
+
+20
+00:02:50.920 --> 00:02:52.940
+Se eu colocar para copiar tudo agora,
+
+21
+00:02:53.340 --> 00:02:58.880
+sempre que eu alterar qualquer arquivo de desenvolvimento como .cs,
+
+22
+00:02:58.880 --> 00:03:03.940
+ou um HTML, ou qualquer arquivo que eu esteja editando no meu código,
+
+23
+00:03:04.340 --> 00:03:07.060
+ele vai executar o processo de restore novamente.
+
+24
+00:03:07.300 --> 00:03:09.960
+Eu não quero isso. Eu quero otimizar as camadas.
+
+25
+00:03:10.440 --> 00:03:16.260
+Então, primeiro eu pego o csproj, restauro e depois eu copio o resto para poder fazer o build.
+
+26
+00:03:16.260 --> 00:03:24.540
+Que assim, eu só vou fazer o restore, baixar os componentes de novo do Nuget, do repositório de pacotes do .NET,
+
+27
+00:03:28.440 --> 00:03:37.020
+caso eu realmente inclua ou atualize algum pacote. No caso de só mexer em código, ele vai utilizar o cache dessa camada de boa e vai fazer o build diretamente.
+
+28
+00:03:37.280 --> 00:03:39.440
+Então vamos lá, copy.
+
+29
+00:04:08.000 --> 00:04:10.000
+aqui é frc.pedlogo.catallogo.api.cs.proj Beleza!
+
+30
+00:04:10.000 --> 00:04:14.000
+Agora eu vou copiar ele para
+
+31
+00:04:14.000 --> 00:04:16.000
+src
+
+32
+00:04:16.000 --> 00:04:18.000
+opa, vou colocar aqui em trás
+
+33
+00:04:18.000 --> 00:04:20.000
+src
+
+34
+00:04:20.000 --> 00:04:24.000
+pede logo
+
+35
+00:04:24.000 --> 00:04:30.000
+.catáogo.api
+
+36
+00:04:30.000 --> 00:04:39.000
+estou copiando aqui o csproj e jogando ele para a pasta src pede logo catálogo api
+
+37
+00:04:39.000 --> 00:04:46.000
+dentro daquela pasta que eu criei dentro do container. Sem problema.
+
+38
+00:04:46.000 --> 00:04:49.000
+Agora eu vou dar um run .NET restore.
+
+39
+00:04:49.000 --> 00:04:55.000
+Aqui no .NET restore.
+
+40
+00:04:59.000 --> 00:05:02.000
+Vou passar aqui o arquivo csproj.
+
+41
+00:05:02.000 --> 00:05:47.000
+Está em src, pede logo, opa, pede logo, ponto catálogo, ponto api, barra, pede logo, opa, catálogo, ap css ok agora eu executei o restore vou fazer o copy do resto e vou agora para o outro workdir vou copiar aqui para ficar mais fácil
+
+42
+00:05:47.000 --> 00:05:52.000
+vou entrar dentro da pasta da API
+
+43
+00:05:52.000 --> 00:05:58.000
+src src
+
+44
+00:05:58.000 --> 00:06:02.000
+pdlog
+
+45
+00:06:02.000 --> 00:06:06.000
+.catalogo.api
+
+46
+00:06:06.000 --> 00:06:11.000
+Vou colocar em gráficos aqui.
+
+47
+00:06:17.000 --> 00:06:21.000
+lan.net
+
+48
+00:06:21.620 --> 00:06:26.000
+build .NET build
+
+49
+00:06:26.000 --> 00:06:36.000
+.catalog.api.cf
+
+50
+00:06:36.000 --> 00:06:38.000
+.
+
+51
+00:06:38.000 --> 00:06:40.000
+.
+
+52
+00:06:40.000 --> 00:06:42.000
+.
+
+53
+00:06:42.000 --> 00:06:44.000
+.
+
+54
+00:06:44.000 --> 00:06:55.080
+. . Bom, criei a primeira imagem aqui de build, nomeei ela como build
+
+55
+00:06:55.080 --> 00:06:58.080
+Coloquei aqui o workdir crc
+
+56
+00:06:58.080 --> 00:07:00.820
+Copiei aqui o meu arquivo proj
+
+57
+00:07:00.820 --> 00:07:09.180
+Efetuei o restore para baixar todos os pacotes lá do repositório no get, copiei o resto
+
+58
+00:07:09.180 --> 00:07:16.080
+dos arquivos para poder compilar minha aplicação, entrei aqui no workdir para entrar dentro da
+
+59
+00:07:16.080 --> 00:07:27.320
+pasta onde está o csproj e aqui eu tô compilando a aplicação baseada no arquivo csproj deixa eu até alterar aqui que eu coloquei maiúsculo
+
+60
+00:07:28.640 --> 00:07:40.100
+e criei aqui meu release meu build release para pasta app build beleza feito isso agora eu vou
+
+61
+00:07:40.100 --> 00:07:45.760
+gerar o meu Publish então eu vou criar uma outra imagem que vai ser de Publish para
+
+62
+00:07:45.760 --> 00:07:51.760
+criar o arquivo de publicação vou utilizar a minha imagem de Build
+
+63
+00:07:54.700 --> 00:07:55.600
+aqui ó
+
+64
+00:07:57.600 --> 00:08:39.500
+então da minha imagem de Build baseado nessa imagem aqui eu vou criar a imagem de Publish. catalogo.api.csproj.sign.app.tools
+
+65
+00:08:39.500 --> 00:08:43.560
+Então aqui eu gerei os meus arquivos de publicação.
+
+66
+00:08:43.560 --> 00:08:48.640
+Então agora eu vou pegar o que foi gerado por essa imagem e vou criar uma imagem de execução,
+
+67
+00:08:48.800 --> 00:09:32.360
+que vai simplesmente executar a minha aplicação. .microsoft.com.br .net coraspnet 3.1 cluster slim ffinal. Então aqui eu estou criando uma imagem final baseada nessa imagem aqui que é o runtime
+
+68
+00:09:32.360 --> 00:09:48.580
+do meu ASP.NET Core. Vou criar um workd barra app, vou expor a porta 80 porque eu preciso da porta 80 que é onde vai estar minha API
+
+69
+00:09:48.580 --> 00:10:12.660
+vou expor também aqui a 443 que vai ser no caso do HTTPS e aqui eu vou copiar o arquivo de publicação ele está na imagem de publish então vou fazer um copy from publish e está lá na pasta
+
+70
+00:10:12.660 --> 00:10:26.840
+barra app barra publish vou copiar tudo que está lá dentro da minha pasta barra app eu vou criar aqui o entry point que vai ser a execução de
+
+71
+00:10:26.840 --> 00:10:32.320
+inicialização do meu container .NET
+
+72
+00:10:34.120 --> 00:10:42.780
+.catalogo.api.dll
+
+73
+00:10:42.780 --> 00:10:49.240
+então aqui quando ele for utilizar essa imagem para criar um container, ele vai executar
+
+74
+00:10:49.240 --> 00:10:55.120
+esse entry point na inicialização do container que vai inicializar minha aplicação. Agora eu vou
+
+75
+00:10:55.120 --> 00:11:10.680
+criar minha imagem, docker build, aqui para botar minha tag, vou botar aqui Fabrício Veranês barra padlogcatálogo, você vai colocar
+
+76
+00:11:10.680 --> 00:11:17.100
+lá no seu docker hub, então você vai mudar aqui, vai colocar o seu namespace e pode manter o
+
+77
+00:11:17.100 --> 00:11:31.660
+padlogcatálogo como repositório, mas também pode colocar o que for melhor para você. V1.0.0, vou escolher aqui o arquivo dockerfile, que vai ser
+
+78
+00:11:31.660 --> 00:11:50.380
+aqui, padlogo, catálogo, src, padlogo, api, dockerfile. E o meu path vai ser aqui no caso o pdlogcatalog, então eu vou mandar tudo que está
+
+79
+00:11:50.380 --> 00:11:57.740
+dentro dessa pasta pdlogcatalog lá para o docker engine para ele poder fazer lá a construção da
+
+80
+00:11:57.740 --> 00:12:06.720
+imagem. Se eu fizer mandando o meu atual, no contexto aqui atual, ele não vai conseguir fazer a cópia dos arquivos.
+
+81
+00:12:06.820 --> 00:12:10.980
+Por quê? Porque eu estou copiando a partir do SRC.
+
+82
+00:12:11.500 --> 00:12:19.040
+Então, eu tenho que passar aqui onde tem a pasta SRC, que no caso aqui é a pasta Padlog.
+
+83
+00:12:19.040 --> 00:12:22.320
+Então, vou colocar aqui.
+
+84
+00:12:34.000 --> 00:12:47.780
+então vou colocar aqui, opa, não tinha espaço ali, agora sim, executo Beleza, aqui a imagem foi criada.
+
+85
+00:12:47.780 --> 00:12:49.780
+Deixa eu vir aqui e conferir.
+
+86
+00:12:49.840 --> 00:12:52.900
+Docker image ls.
+
+87
+00:12:53.280 --> 00:12:54.460
+Ok, beleza.
+
+88
+00:12:55.280 --> 00:12:56.700
+214 MB.
+
+89
+00:12:57.040 --> 00:13:00.140
+Agora eu preciso autenticar com o meu Docker Hub.
+
+90
+00:13:00.780 --> 00:13:01.780
+Docker Hub.
+
+91
+00:13:03.920 --> 00:13:12.740
+Fabrício Veroneseis, minha senha, beleza, já autenticou.
+
+92
+00:13:12.900 --> 00:13:14.780
+Agora eu vou fazer o push da imagem.
+
+93
+00:15:14.000 --> 00:15:16.640
+pede logo catálogo v1.0.0 Thank you. Subiu lá no meu repositório Vamos só dar uma conferida lá no meu docker hub, pegar aqui, hub
+
+94
+00:15:28.520 --> 00:15:36.800
+tá aqui ó, questão 1.0.0, agora é criar os manifestos para subir lá para o kubernetes agora vou criar aqui os manifestos eu estou utilizando aqui o micro k8s com multipass então eu tenho aqui um kubernetes
+
+95
+00:15:36.800 --> 00:15:47.380
+aqui rodando local utilizando a máquina master mas pode utilizar qualquer kubernetes que você tiver aí a sua mão
+
+96
+00:15:47.380 --> 00:17:35.960
+vou criar aqui uma pasta k8s, colocaryaml e criar aqui o manifesto api-version-apps-v1 kind deployment sem autocomplete nessa data name mongodb deployment vou colocar aqui o tempo e data tem que bater aqui mesmo o valor, meu pod, spec, vou especificar aqui os containers
+
+97
+00:17:35.960 --> 00:17:47.860
+do meu pod, no caso só tem um, vai ser com mongo db, e a imagem aqui Eu vou colocar
+
+98
+00:17:47.860 --> 00:17:49.440
+Mongo
+
+99
+00:17:49.440 --> 00:17:54.660
+4.2.8
+
+100
+00:17:54.660 --> 00:17:57.700
+Vou especificar aqui
+
+101
+00:17:57.700 --> 00:17:59.460
+As portas que eu vou utilizar
+
+102
+00:17:59.460 --> 00:18:00.900
+No caso aqui só vai ser uma
+
+103
+00:18:00.900 --> 00:18:03.380
+Que é a 27017
+
+104
+00:18:03.380 --> 00:18:09.000
+E para utilizar a imagem do Mongo Eu preciso preciso setar algumas variáveis de ambiente.
+
+105
+00:18:09.420 --> 00:18:16.540
+A gente ainda não fez isso com os pods, com os containers que nós utilizamos aqui nas nossas aulas.
+
+106
+00:18:16.540 --> 00:18:22.000
+Só que nesse aqui especificamente eu vou precisar, e a partir daqui, vários outros,
+
+107
+00:18:22.120 --> 00:18:25.700
+eu vou ter que utilizar variáveis de ambiente para configurar
+
+108
+00:18:25.700 --> 00:18:34.460
+o meu container. Se eu for olhar aqui ó no site do Docker Hub eu tenho aqui o Mongo que é uma imagem
+
+109
+00:18:34.460 --> 00:18:49.180
+do Mongo e eu tenho aqui quais variáveis de ambiente eu tenho que utilizar, ó. Eu tenho que botar o root name e o password. Eu tenho que setar qual é o usuário e a senha
+
+110
+00:18:49.180 --> 00:18:55.660
+que eu vou utilizar como root no meu MongoDB. Aqui nesse exemplo, eu não vou me preocupar com essa parte de
+
+111
+00:18:55.660 --> 00:19:07.680
+segurança, de não colocar o usuário root para acessar a aplicação. No caso de uma aplicação em produção homologação o ideal é que se faça isso como aqui
+
+112
+00:19:07.680 --> 00:19:14.460
+o princípio é a aula eu vou colocar usando o username e o password do root também na aplicação
+
+113
+00:19:14.460 --> 00:19:28.540
+é sem problema mas o ideal é que no seu ambiente você cria o usuário então eu vou colocar aqui as variáveis de ambiente. Para isso eu tenho aqui o campo end.
+
+114
+00:19:29.660 --> 00:19:35.160
+E no campo end eu sempre coloco o name, que é o nome da variável de ambiente.
+
+115
+00:19:35.860 --> 00:19:37.880
+No caso, deixa eu até pegar de lá.
+
+116
+00:19:39.360 --> 00:19:46.560
+Mongo init db. InintDB E aqui embaixo eu coloco
+
+117
+00:19:46.560 --> 00:19:48.980
+O value
+
+118
+00:19:48.980 --> 00:19:50.700
+Que no caso eu vou colocar
+
+119
+00:19:50.700 --> 00:19:52.800
+Mongo User
+
+120
+00:19:52.800 --> 00:19:56.800
+Como eu também preciso de mais um
+
+121
+00:19:56.800 --> 00:19:58.900
+Que é o password, eu vou colocar aqui
+
+122
+00:19:58.900 --> 00:19:59.980
+Name
+
+123
+00:19:59.980 --> 00:20:02.640
+Pego lá também
+
+124
+00:20:02.640 --> 00:20:06.520
+Beleza E vou colocar aqui pego lá também beleza
+
+125
+00:20:06.520 --> 00:20:07.920
+e vou colocar aqui
+
+126
+00:20:07.920 --> 00:20:08.980
+o meu
+
+127
+00:20:08.980 --> 00:20:12.900
+opa, meu velho
+
+128
+00:20:12.900 --> 00:20:18.160
+o valor vai ser
+
+129
+00:20:18.160 --> 00:20:19.020
+mongo
+
+130
+00:20:19.020 --> 00:20:21.820
+pwd
+
+131
+00:20:21.820 --> 00:20:24.400
+beleza, esse cara aqui já está criado
+
+132
+00:20:24.400 --> 00:20:30.800
+então, eu vou executar kubectl apply
+
+133
+00:20:30.800 --> 00:20:45.760
+snap no caso aqui eu vou ter que colocar k8f mongodb deployment de deployment vou aplicar criou aqui, kubectl
+
+134
+00:20:45.760 --> 00:20:46.980
+get pod
+
+135
+00:20:46.980 --> 00:20:48.900
+está lá criando
+
+136
+00:20:48.900 --> 00:20:52.100
+o meu pod lá, criando agora o container
+
+137
+00:20:52.100 --> 00:20:53.940
+dentro do meu pod, para poder
+
+138
+00:20:53.940 --> 00:20:55.640
+utilizar o mongodb
+
+139
+00:20:55.640 --> 00:20:58.120
+mas, eu tenho que tornar ele
+
+140
+00:20:58.120 --> 00:20:59.880
+acessível para o meu pod
+
+141
+00:20:59.880 --> 00:21:01.760
+para a minha API, e para isso
+
+142
+00:21:01.760 --> 00:21:03.120
+eu tenho que criar um service
+
+143
+00:21:03.120 --> 00:21:06.760
+como eu só vou usar esse MongoDB
+
+144
+00:21:06.760 --> 00:21:13.980
+internamente, eu não vou expor ele externamente, eu vou utilizar um service do tipo cluster IP.
+
+145
+00:21:13.980 --> 00:21:35.000
+Então eu vou criar aqui outro arquivo de manifesto, no caso vou nomear ele como que api-version v1-kind-service
+
+146
+00:21:35.000 --> 00:21:47.000
+não quero algum nome, metadata o nome vai ser mongo-serve
+
+147
+00:21:47.000 --> 00:21:52.000
+spec
+
+148
+00:21:52.000 --> 00:21:58.000
+vai ser o meu selector aqui, o app
+
+149
+00:21:58.000 --> 00:22:01.000
+tem que pegar lá igualzinho
+
+150
+00:22:01.000 --> 00:22:04.000
+deixa eu copiar e colar esse cara
+
+151
+00:22:04.000 --> 00:22:16.100
+beleza igualzinho, deixa eu copiar e colar esse cara, beleza, portas, vou colocar a 27017,
+
+152
+00:22:16.100 --> 00:22:27.000
+e o target port, que é a porta que eu vou estar apontando lá no meu container, lá no meu pod
+
+153
+00:22:29.000 --> 00:22:33.000
+eu vou utilizar 27017
+
+154
+00:22:35.000 --> 00:22:42.000
+vou colocar aqui também o type, mas por padrão ele já usa o cluster ip
+
+155
+00:22:46.000 --> 00:22:50.000
+vou botar aqui em inventação beleza
+
+156
+00:22:50.000 --> 00:22:52.000
+vou criar aqui
+
+157
+00:22:52.000 --> 00:22:54.000
+kubectl
+
+158
+00:22:54.000 --> 00:22:56.000
+apply
+
+159
+00:22:56.000 --> 00:22:58.000
+deixa eu utilizar aqui o
+
+160
+00:22:58.000 --> 00:23:00.000
+mínimo comando
+
+161
+00:23:00.000 --> 00:23:02.000
+eu mudo aqui pro cert
+
+162
+00:23:02.000 --> 00:23:04.000
+beleza, cert criado
+
+163
+00:23:04.000 --> 00:23:09.900
+kubectl, getall, vamos ver o que está aqui ó
+
+164
+00:23:09.900 --> 00:23:16.240
+meu pod já está rodando, aqui tá meu serviço criado
+
+165
+00:23:16.240 --> 00:23:22.500
+e aqui é o meu deployment, que no caso também é um replica 7 que o deployment criou
+
+166
+00:23:22.500 --> 00:23:25.000
+vamos dar uma olhada nos endpoints?
+
+167
+00:23:25.000 --> 00:23:38.000
+bctl get endpoints, tá aí ó, vem aqui ó, o endpoint do mongo service apontando para um ip só, no caso uma porta
+
+168
+00:23:38.000 --> 00:23:45.060
+que é a porta 27017, porque eu só tenho aqui um pod vinculado a esse server.
+
+169
+00:23:45.340 --> 00:23:46.560
+Então, está tudo certo.
+
+170
+00:23:46.740 --> 00:23:49.920
+Agora, eu vou fazer aqui da minha API.
+
+171
+00:23:51.460 --> 00:23:54.100
+Vou criar uma pasta aqui dentro do K8S também,
+
+172
+00:23:54.340 --> 00:23:55.960
+só que agora API.
+
+173
+00:23:56.500 --> 00:23:58.840
+E a mesma coisa, vou criar aqui o deployment,
+
+174
+00:23:58.840 --> 00:24:01.040
+e emul,
+
+175
+00:24:02.180 --> 00:24:27.000
+e bem parecido com o MongoDB API version é metadata
+
+176
+00:24:27.000 --> 00:24:36.000
+name api deployment
+
+177
+00:24:36.000 --> 00:24:40.000
+spec
+
+178
+00:24:40.000 --> 00:24:47.000
+selector e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail,
+
+179
+00:24:47.000 --> 00:25:45.500
+e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail, e-mail data em spec eu tenho a especificação aqui do container no caso API e aqui a imagem que é Fabrício Veronese 1.0.0 Fortes
+
+180
+00:25:45.500 --> 00:25:48.000
+Fortes
+
+181
+00:25:48.000 --> 00:25:52.080
+Vou utilizar aqui
+
+182
+00:25:52.080 --> 00:25:54.360
+Container
+
+183
+00:25:54.360 --> 00:25:55.280
+Fortes
+
+184
+00:25:55.280 --> 00:25:57.760
+80, não vou utilizar
+
+185
+00:25:57.760 --> 00:26:00.000
+HTTP, então não vou nem colocar aqui
+
+186
+00:26:00.580 --> 00:26:04.040
+Mas poderia, posso colocar aqui
+
+187
+00:26:04.040 --> 00:26:20.160
+Name HTTP HTTP mais poderia, posso colocar aqui name http e colocar aqui container port 443, name https,
+
+188
+00:26:20.160 --> 00:26:25.080
+opa, então possoertar aqui várias portas
+
+189
+00:26:25.080 --> 00:26:30.080
+Vou deixar do jeito que está aqui, o macho não usou a TPS nesse momento, mas deixei aí
+
+190
+00:26:30.080 --> 00:26:34.640
+Eu vou colocar aqui também o ImagePoolPolicy
+
+191
+00:26:34.640 --> 00:26:40.940
+O ImagePoolPolicy é como eu vou fazer quando tiver que baixar a imagem
+
+192
+00:26:40.940 --> 00:26:42.880
+Qual é a regra que eu vou utilizar?
+
+193
+00:26:42.880 --> 00:26:46.540
+Eu posso colocar como always ou seja ele
+
+194
+00:26:46.540 --> 00:26:53.860
+sempre vai fazer o pull da imagem não importa se ela já está na máquina então ele sempre vai fazer
+
+195
+00:26:53.860 --> 00:27:06.620
+o pull eu posso colocar if not present se ele não tiver presente aqui ele vai fazer o pull da imagem e eu posso colocar never para ele não fazer o pull da imagem.
+
+196
+00:27:06.820 --> 00:27:11.280
+Então, é só utilizar a imagem que já tem aqui no nó do Kubernetes.
+
+197
+00:27:12.120 --> 00:27:19.460
+Eu vou colocar aqui always e vou colocar as minhas variáveis de ambiente.
+
+198
+00:27:19.460 --> 00:27:21.500
+Vou colocar aqui o env.
+
+199
+00:27:21.920 --> 00:27:24.880
+No caso, eu vou ter aqui algumas variáveis de ambiente.
+
+200
+00:27:31.380 --> 00:27:32.420
+colocar aqui o env, no caso vou ter aqui algumas variáveis de ambiente, aqui o name, mongo host,
+
+201
+00:27:46.560 --> 00:27:52.760
+que é o host onde está localizado esse meu mongo db, no caso aqui eu tenho que utilizar o nome do serviço, vou colocar aqui mongo service e vou sentar aqui value do serviço que eu estou utilizando, o nome do serviço que eu estou utilizando
+
+202
+00:27:52.760 --> 00:28:10.300
+eu tenho aqui também name mongo user O MongoUser é o mesmo que eu estou utilizando lá no MongoDB.
+
+203
+00:28:10.300 --> 00:28:13.000
+Vou copiar aqui também para ficar mais fácil.
+
+204
+00:28:17.960 --> 00:28:32.000
+Eu tenho aqui também o Mongo Password. o mongo password
+
+205
+00:28:34.000 --> 00:29:19.000
+vou pegar aqui também 27017 e o nome aqui mongodatabase
+
+206
+00:30:05.000 --> 00:30:08.000
+o valor vai ser aqui o admin, vou utilizar aqui, ctrl e add colocar o nome errado aqui
+
+207
+00:30:08.000 --> 00:30:12.000
+vamos ver aqui novamente
+
+208
+00:30:12.000 --> 00:30:15.000
+está rodando, então agora eu vou criar meu service
+
+209
+00:30:15.000 --> 00:30:20.000
+vem aqui, service.yaml
+
+210
+00:30:20.000 --> 00:31:34.760
+e agora eu vou ter aqui, api-version colocar o meu selector port 80 e aqui vai estar no targetar aqui também 443 443 e utilizar aqui o httpf sem problema nenhum
+
+211
+00:31:36.840 --> 00:31:45.880
+e eu vou colocar agora o tipo que vai ser no caso Node de porte colocar que o de balança não adianta eu estou
+
+212
+00:31:45.880 --> 00:32:08.100
+utilizando muito perto de colocar oito é então utilizar aqui o tipo no de porte fk8s api-saf
+
+213
+00:32:08.100 --> 00:32:28.740
+vou ter tudo aqui, tudo seteg getall, ok, tá tudo rodando aqui, minha API, meu mço do Mongo, meu serviço aqui da API, tudo rodando de boa.
+
+214
+00:32:29.560 --> 00:32:34.980
+O que eu vou fazer agora? Vou testar esse cara, ver se ele está funcionando. Como eu estou utilizando
+
+215
+00:32:34.980 --> 00:32:48.240
+o tipo NodePort, eu vou pegar o IP da minha máquina virtual que eu estou rodando o micro K8s e vou utilizar para acessar no browser com essa porta aqui 30255
+
+216
+00:32:50.880 --> 00:32:59.680
+não vai achar porque não tem nada na rede mas eu tenho que botar aqui ó swag aí tá aí ó funcionando
+
+217
+00:32:59.680 --> 00:33:08.640
+de boa minha API já tá com swag bonitinho Se eu tentar listar aqui, beleza, agora funcionou.
+
+218
+00:33:08.640 --> 00:33:47.000
+Eu posso pegar aqui também cadastrar. aqui eu lá e o pt o 2 1999 categoria aparelhos eletrônicos
+
+219
+00:33:52.000 --> 00:33:56.000
+cadastrei
+
+220
+00:33:56.000 --> 00:34:00.000
+cadastro com sucesso
+
+221
+00:34:00.000 --> 00:34:02.000
+se eu instalar novamente
+
+222
+00:34:02.000 --> 00:34:04.000
+aqui ó
+
+223
+00:34:04.000 --> 00:34:13.340
+eu tentei botar o acento aqui mas não tem problema não está novamente aqui ó, está aqui funcionando a nossa API rodando lá no Kubernetes.
+

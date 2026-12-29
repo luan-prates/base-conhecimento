@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.860
+Você agora já sabe criar o StatefulSet de forma que ele consiga criar dinamicamente os volumes,
+
+2
+00:00:07.080 --> 00:00:14.780
+consegue criar o ciclo de vida de cada volume, caso o seu StatefulSet escague ou seja deletado.
+
+3
+00:00:15.460 --> 00:00:21.960
+Mas, faltou um ponto muito importante, que é a comunicação com essas minhas réplicas.
+
+4
+00:00:21.960 --> 00:00:25.740
+Porque muitas vezes, quando a gente vai trabalhar com o Stateful Set,
+
+5
+00:00:25.820 --> 00:00:30.500
+nós precisamos também de definição de endereço de acesso aos pods.
+
+6
+00:00:30.700 --> 00:00:34.220
+Principalmente quando a gente fala em escala de banco de dados.
+
+7
+00:00:34.220 --> 00:00:37.700
+O banco de dados, as réplicas do banco de dados,
+
+8
+00:00:38.120 --> 00:00:42.920
+precisa ter uma comunicação direta sem passar por um balanceador de carga,
+
+9
+00:00:43.060 --> 00:00:47.200
+que é justamente o que o service faz quando ele
+
+10
+00:00:47.200 --> 00:00:52.960
+é criado. Ele cria o ponto de comunicação com todos os pods, mas ele também balanceia a carga
+
+11
+00:00:52.960 --> 00:00:58.120
+entre eles. Eu não posso ter isso principalmente quando a gente fala em aplicações de bancos de
+
+12
+00:00:58.120 --> 00:01:09.360
+dados ou até aplicações que precisam ter uma comunicação de ponta a ponta, sem balanceamento. É aí que entra o Headless Service, porque com o Headless Service,
+
+13
+00:01:09.480 --> 00:01:13.400
+você vai ter um endereço de domínio definido para cada pod.
+
+14
+00:01:13.700 --> 00:01:16.240
+Você não vai acessar via IP.
+
+15
+00:01:16.600 --> 00:01:19.300
+Lembrando, de novo, já falei isso aqui antes,
+
+16
+00:01:19.660 --> 00:01:22.680
+utilizar IP em containers não é uma boa prática,
+
+17
+00:01:22.680 --> 00:01:29.680
+porque os containers são efêmeros, os pods são efêmeros, eles vão ser criados e destruídos a qualquer momento.
+
+18
+00:01:29.800 --> 00:01:35.760
+Você precisa de um endereço fixo, você precisa de um DNS, você precisa de um domínio para cada um desses pods.
+
+19
+00:01:35.860 --> 00:01:39.440
+É justamente o que o Headless Service vai fazer para você.
+
+20
+00:01:39.440 --> 00:01:45.960
+Então sempre que você estiver trabalhando com o StatefulSet, provavelmente você vai precisar também de um Headless Service.
+
+21
+00:01:46.340 --> 00:01:48.280
+Ah, Fabrício, mas eu quero criar um service
+
+22
+00:01:48.280 --> 00:01:51.140
+onde eu tenha balanceamento de carga entre as réplicas e tal.
+
+23
+00:01:51.480 --> 00:01:52.240
+Sem problemas.
+
+24
+00:01:52.440 --> 00:01:55.240
+Você vai criar ali um service tradicional,
+
+25
+00:01:55.640 --> 00:01:57.120
+como a gente já fez aqui.
+
+26
+00:01:57.220 --> 00:01:59.520
+Inclusive, você pode ter os dois sem problema nenhum.
+
+27
+00:01:59.520 --> 00:02:02.680
+Você pode ter um Headless Service para a comunicação
+
+28
+00:02:02.680 --> 00:02:06.800
+entre as instâncias do seu banco de dados, por exemplo,
+
+29
+00:02:06.900 --> 00:02:12.320
+e você pode ter também um Service para fazer esse balanceamento sem problema nenhum.
+
+30
+00:02:12.560 --> 00:02:12.920
+Beleza?
+
+31
+00:02:13.340 --> 00:02:19.220
+Bom, então vamos ver aqui como criar o Headless Service.
+
+32
+00:02:19.860 --> 00:02:25.660
+Então, eu vou utilizar aqui como base esse serviço aqui, né? Esse meu próprio service.
+
+33
+00:02:26.240 --> 00:02:29.940
+E o que eu vou alterar aqui é simplesmente, né?
+
+34
+00:02:30.140 --> 00:02:34.260
+Aqui, deixa eu mudar aqui o type de load balance.
+
+35
+00:02:34.380 --> 00:02:35.660
+Eu vou tirar esse carinha.
+
+36
+00:02:35.660 --> 00:02:37.500
+E eu vou fazer aqui o seguinte.
+
+37
+00:02:37.780 --> 00:02:43.940
+Eu vou botar ele aqui como cluster IP known, certo?
+
+38
+00:02:44.200 --> 00:02:52.000
+Dessa forma aqui. Opa,a é maiúsculo certo e aí a gente vai deixa eu ver o que aconteceu
+
+39
+00:02:52.000 --> 00:03:09.760
+aqui um velho de velho e bom deixa eu ver aqui cluster ip beleza dessa forma aqui não tem problema vamos criar aqui e alterar aqui o nosso o nosso
+
+40
+00:03:09.760 --> 00:03:23.460
+serviço eu vou vir aqui clube CTR apply-f enginex certo aqui vamos alterar deixa eu ver aqui deixa
+
+41
+00:03:23.460 --> 00:03:28.160
+eu ver o que que aconteceu aqui que ele tá como que acontece como esse cara
+
+42
+00:03:28.160 --> 00:03:55.100
+já existe deixa eu fazer o seguinte vou ter que deletar pegar aqui o bctr get ctr delete service, beleza, vamos lá, agora sim, é porque o service já existia, faz certo que dá certo, né?
+
+43
+00:03:55.620 --> 00:04:06.900
+kubectl get pod, vamos ver aqui o que acontece, vamos ver aqui, ó, menos o wide", se você reparar aqui, eu tenho aqui ó, o IP de cada pod,
+
+44
+00:04:06.900 --> 00:04:15.460
+mas se eu vir aqui agora, kubectl get service, opa, get service, você vai ver que eu tenho aqui ó,
+
+45
+00:04:15.800 --> 00:04:22.400
+o meu service, ele está como cluster IP, mas se você reparar ó, ele não tem aqui, né, o nome,
+
+46
+00:04:22.660 --> 00:04:27.440
+ou melhor, o IP aqui do cluster IP. Por quê? Porque eu defini ele como
+
+47
+00:04:27.440 --> 00:04:33.680
+known. Mas agora, se eu tentar acessar cada um dos meus pods, e aí eu vou fazer aqui,
+
+48
+00:04:33.680 --> 00:04:49.240
+utilizando o curl, eu vou fazer o seguinte, eu vou criar aqui um pod interno no meu cluster com o kubectl run vou utilizar aqui run botar aqui um call
+
+49
+00:04:49.240 --> 00:04:59.920
+ubuntu call certo e eu vou definir aqui a imagem
+
+50
+00:04:59.920 --> 00:05:06.420
+vou botar aqui a minha imagem que tem o Ubuntu CURL instalado. Certo?
+
+51
+00:05:08.380 --> 00:05:13.600
+E agora... Ah, faltou aqui o "-it", para entrar em modo interativo.
+
+52
+00:05:14.320 --> 00:05:16.640
+Barra bin, barra bash.
+
+53
+00:05:17.640 --> 00:05:18.620
+Executo aqui.
+
+54
+00:05:18.620 --> 00:05:23.920
+Ele vai fazer aqui a criação do pod, para poder acessar cada um desses pods.
+
+55
+00:05:24.500 --> 00:05:26.900
+Olha lá, beleza? eu vou fazer aqui a criação do pod para poder acessar cada um desses pods. Se eu vir aqui agora
+
+56
+00:05:26.900 --> 00:05:35.300
+e colocar um call e colocar o endereço de cada pod que esse service criou para mim eu vou conseguir
+
+57
+00:05:35.300 --> 00:05:46.200
+acessar aqui o http:// e aí como é que funciona aqui o padrão, o endereço criado pelo Headless Service?
+
+58
+00:05:46.400 --> 00:05:55.180
+Eu vou colocar o nome do pod, e aí eu coloco aqui nginx 0, porque eu tenho a previsibilidade de nome.
+
+59
+00:05:55.380 --> 00:05:58.660
+Então, vem aqui, cubctl get pod.
+
+60
+00:05:58.940 --> 00:06:05.700
+Eu tenho aqui a previsibilidade do pod, aqui no caso é o zero, e aí eu vou colocar aqui o nome do
+
+61
+00:06:05.700 --> 00:06:13.920
+service, que no caso é o nginx, ponto o namespace que é default, ponto svc, ponto
+
+62
+00:06:13.920 --> 00:06:20.060
+cluster, ponto local. A gente já viu isso lá nas aulas de namespace, na aula de
+
+63
+00:06:20.060 --> 00:06:28.520
+de service. Se eu executar aqui agora, olha lá, ele retorna para mim o html se eu colocar aqui né
+
+64
+00:06:28.520 --> 00:06:51.760
+aqui no caso um ele vai funcionar também agora se vai deixar de funcionar kubectl delete service
+
+65
+00:06:51.760 --> 00:07:08.540
+e aqui ó beleza vamos estar aqui novamente a lá get service ok e a lá ele não consegue resolver, eu preciso ter o headerless service aqui criado, certo?
+
+66
+00:07:09.000 --> 00:07:14.860
+Então isso é muito importante, principalmente quando a gente está trabalhando com escala de banco de dados.
+
+67
+00:07:15.180 --> 00:07:26.340
+Criei aqui novamente, vamos lá, eu volto a ter aqui o domínio definido. Então, você precisa criar o header excesso
+
+68
+00:07:26.340 --> 00:07:30.600
+sempre que você quiser ter uma comunicação fixa com cada pod.
+

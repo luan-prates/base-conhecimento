@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.960
+Legal, então a gente conseguiu aqui já evoluir bastante na construção aqui da nossa imagem,
+
+2
+00:00:06.280 --> 00:00:13.280
+utilizando boas práticas, mas falta um detalhe aqui muito importante que vai fazer toda a diferença.
+
+3
+00:00:13.280 --> 00:00:23.380
+Eu já falei aqui com você sobre o uso das camadas de construção e do cache que é utilizado aqui no ambiente Docker, certo?
+
+4
+00:00:23.980 --> 00:00:29.180
+Mas vamos dar uma analisada aqui eu tô utilizando como base
+
+5
+00:00:29.180 --> 00:00:35.180
+a imagem do node tô criando um diretório de trabalho e tô copiando todo o arquivo de todos
+
+6
+00:00:35.180 --> 00:00:42.260
+os arquivos para começar a fazer o processo de instalação dos pacotes e dependências para
+
+7
+00:00:42.260 --> 00:00:45.780
+executar a aplicação certo o que acontece com esse cenário?
+
+8
+00:00:46.460 --> 00:00:50.000
+O npm install, que é o comando que baixa as dependências,
+
+9
+00:00:50.420 --> 00:00:54.060
+esse comando é um processo que demora um tempo, né?
+
+10
+00:00:54.060 --> 00:01:02.240
+São todos os pacotes, todas as dependências do projeto aqui da aplicação, certo?
+
+11
+00:01:03.060 --> 00:01:07.840
+E aí, o que rola nessa estrutura que eu estou utilizando?
+
+12
+00:01:08.260 --> 00:01:14.800
+Toda vez que eu faço uma alteração aqui em qualquer arquivo desse projeto,
+
+13
+00:01:15.200 --> 00:01:22.000
+ele vai executar aqui o copy e vai executar o npm install toda vez que tiver essa alteração.
+
+14
+00:01:22.140 --> 00:01:27.540
+Então, por exemplo, se eu vir aqui e só alterar na base de código aqui um comentáriozinho.
+
+15
+00:01:28.560 --> 00:01:30.860
+Comentário qualquer, certo?
+
+16
+00:01:30.980 --> 00:01:31.940
+Dessa forma aqui.
+
+17
+00:01:32.800 --> 00:01:35.640
+Se eu executar aqui o processo de build,
+
+18
+00:01:36.020 --> 00:01:37.840
+eu vou colocar aqui o v3 mesmo,
+
+19
+00:01:37.840 --> 00:01:38.800
+mas...
+
+20
+00:01:38.800 --> 00:01:39.960
+Ah, não, aqui...
+
+21
+00:01:39.960 --> 00:01:42.560
+Ih, botei o comando de container.
+
+22
+00:01:43.060 --> 00:01:46.720
+Mas se eu colocar aqui para construir que que vai acontecer
+
+23
+00:01:46.720 --> 00:01:53.980
+ele vai pegar aqui o cop vai executar o npm install aqui no caso foi rápido porque é uma
+
+24
+00:01:53.980 --> 00:02:07.940
+aplicação simples mas imagina uma aplicação mais complexa ele vai fazer todo o processo e vai levar um tempo. Se eu adicionar aqui mais uma linha aqui de código, né? E botar aqui pra atualizar,
+
+25
+00:02:08.960 --> 00:02:17.140
+ele também vai executar aqui o npm install da mesma forma, certo? E isso pode ser otimizado,
+
+26
+00:02:17.140 --> 00:02:26.600
+porque o objetivo aqui, né? Aqui, ó, no run npm install, é fazer o download das dependências.
+
+27
+00:02:26.840 --> 00:02:32.460
+E onde é que eu tenho a definição de todas as dependências do projeto?
+
+28
+00:02:32.600 --> 00:02:34.440
+Eu tenho aqui no package.json.
+
+29
+00:02:34.440 --> 00:02:41.740
+Então, concorda comigo que para fazer o processo de npm install,
+
+30
+00:02:41.840 --> 00:02:48.940
+de baixar essas dependências, eu só preciso desse cara aqui, do package.json, eu não preciso do resto
+
+31
+00:02:48.940 --> 00:02:53.040
+aqui do código do projeto, então eu posso fazer o seguinte
+
+32
+00:02:53.040 --> 00:02:57.100
+eu posso fazer uma cópia inteligente, uma instalação inteligente
+
+33
+00:02:57.100 --> 00:03:00.020
+eu posso vir aqui, pegar aqui o copy
+
+34
+00:03:00.020 --> 00:03:04.840
+utilizar aqui o package.json
+
+35
+00:03:04.840 --> 00:03:08.500
+e aqui eu já posso fazer até uma outra otimização.
+
+36
+00:03:08.660 --> 00:03:12.520
+Posso botar aqui um asterisco e pegar tanto o package quanto o package lock.
+
+37
+00:03:12.940 --> 00:03:15.340
+E aí eu copio aqui para o diretório.
+
+38
+00:03:15.500 --> 00:03:21.080
+E aí eu faço o npm install, baixo todas as dependências
+
+39
+00:03:21.080 --> 00:03:27.140
+e depois eu baixo aqui o resto do código e aí o que que vai acontecer
+
+40
+00:03:27.140 --> 00:03:33.440
+toda vez que eu alterar o código que é o que eu vou fazer com muito mais frequência não desenvolvedor
+
+41
+00:03:33.440 --> 00:03:39.020
+desenvolvedora vai mudar o código com muito mais frequência do que muda que as dependências do
+
+42
+00:03:39.020 --> 00:03:47.320
+projeto eu vou conseguir ter uma otimização aqui na construção da imagem então agora se eu executar
+
+43
+00:03:47.320 --> 00:03:53.140
+o que que vai acontecer eu vou dar um build ele vai fazer o o npm install copiou aqui o package
+
+44
+00:03:53.140 --> 00:04:01.060
+vai fazer o install fez aqui o copy e aí o que que vai acontecer se eu mudar aqui e botar novamente
+
+45
+00:04:01.060 --> 00:04:06.240
+o comentário deixa eu colocar aqui ó coment qualquer, e eu executar esse cara,
+
+46
+00:04:06.640 --> 00:04:13.460
+aqui ó, build, ele, olha só que interessante, ele vai utilizar o cache no momento da instalação dos
+
+47
+00:04:13.460 --> 00:04:20.240
+pacotes e vai simplesmente copiar os arquivos que eu alterei, que no caso aqui, né, foi meu arquivo
+
+48
+00:04:20.240 --> 00:04:28.280
+fonte. Ele só vai executar o npm install se eu mudar algo aqui em relação ao pacote e aí faz
+
+49
+00:04:28.280 --> 00:04:33.320
+todo sentido mudei aqui as dependências eu tenho que executar o npm install novamente aqui ó vou
+
+50
+00:04:33.320 --> 00:04:42.200
+mudar aqui né um desses caras vou botar aqui dessa forma vou executar aqui aí ó ele vai fazer o copy
+
+51
+00:04:42.200 --> 00:04:45.100
+do package.json e vai fazer o processo do npm install.
+
+52
+00:04:45.460 --> 00:04:49.780
+Então, aqui eu estou utilizando o uso de camadas,
+
+53
+00:04:49.860 --> 00:04:53.640
+eu estou otimizando as camadas de construção de uma forma eficiente.
+
+54
+00:04:54.120 --> 00:04:58.360
+E essa estratégia aqui que eu utilizei no projeto com o Node,
+
+55
+00:04:58.700 --> 00:05:10.020
+funciona em diversas outras tecnologias, como por exemplo, .NET. No .NET, você vai pegar o seu arquivo de projeto, o CS-PROJ,
+
+56
+00:05:10.260 --> 00:05:14.480
+onde tem todas as dependências do projeto e vai fazer a mesma coisa.
+
+57
+00:05:14.560 --> 00:05:17.940
+Vai chamar aqui o Nuget para baixar as dependências.
+
+58
+00:05:17.940 --> 00:05:24.660
+No Java, mesma coisa. No PHP, no Python, tudo você consegue fazer dessa forma.
+
+59
+00:05:28.680 --> 00:05:41.180
+no php no python tudo você consegue fazer dessa forma e aí você consegue ter otimização no processo aqui de construção das dependências do seu projeto certo então cara utilize as técnicas de uso e reuso
+
+60
+00:05:41.180 --> 00:05:46.420
+de camada com sabedoria porque essa escrita que essa forma de construção
+
+61
+00:05:46.420 --> 00:05:52.360
+parece que eu tô fazendo aqui algo que está errado porque eu tô copiando um
+
+62
+00:05:52.360 --> 00:05:57.340
+arquivo depois que eu copiando resto mas na verdade eu estou fazendo aqui o uso
+
+63
+00:05:57.340 --> 00:06:02.260
+das camadas eu estou usando a minha inteligência aqui e a tecnologia do
+
+64
+00:06:02.260 --> 00:06:03.840
+docker a meu favor
+

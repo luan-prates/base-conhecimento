@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Um outro recurso que eu posso utilizar quando eu configuro o Resource Request Limit é o HPA,
+
+2
+00:00:08.000 --> 00:00:17.500
+que é o Horizontal Pod Auto Scale, que nada mais é do que o recurso de colocar a escalabilidade elástica do Kubernetes,
+
+3
+00:00:17.600 --> 00:00:23.940
+fazer com que ele escale automaticamente, baseado nos valores que você parametrizou.
+
+4
+00:00:24.260 --> 00:00:27.560
+No caso aqui, eu vou utilizar cpu
+
+5
+00:00:27.560 --> 00:00:35.840
+eu tenho inclusive como criar customização de métricas para poder colocar com parâmetro por
+
+6
+00:00:35.840 --> 00:00:42.680
+hpa mas é que eu não vou abordar isso aqui eu só vou utilizar realmente a cpu então para criar o
+
+7
+00:00:42.680 --> 00:00:46.960
+hpa eu posso fazer de duas formas diferentes com arquivo yaml
+
+8
+00:00:46.960 --> 00:00:56.680
+e com linha de comando eu vou fazer aqui com arquivo yaml vamos lá colocar aqui HPA.yaml
+
+9
+00:00:56.680 --> 00:01:08.400
+e eu vou criar aqui o manifesto do HPA do horizontal pod autoscaling colocar aqui api version
+
+10
+00:01:09.360 --> 00:01:15.940
+autoscaling v1
+
+11
+00:01:15.940 --> 00:01:32.000
+vou colocar aqui o kind vai ser horizontal pod autoscaler
+
+12
+00:01:34.000 --> 00:01:40.000
+metadata, vou colocar aqui name
+
+13
+00:01:40.000 --> 00:01:47.680
+hpa, vou colocar aqui hpa deploy
+
+14
+00:01:47.680 --> 00:02:08.040
+e aqui o spec eu vou colocar aqui scale target ref eu vou colocar qual o tipo que eu vou utilizar para escalar no caso aqui vai ser
+
+15
+00:02:08.040 --> 00:02:27.760
+um deployment certo deixa eu colocar aqui também o api version vai ser aqui no caso resource-container
+
+16
+00:02:27.760 --> 00:02:32.000
+aqui beleza
+
+17
+00:02:35.600 --> 00:02:46.840
+tranquilo colocar aqui min-replicas aí aqui é o número mínimo de réplicas no caso aqui eu vou colocar um e vou colocar aqui o
+
+18
+00:02:46.840 --> 00:02:58.000
+máximo de réplicas igual a 20 e aqui vai ser o meu target CPU utilization percentage no caso que eu
+
+19
+00:02:58.000 --> 00:03:09.980
+vou utilizar botar 50% ou seja quando ele chegar a 50% de utilização da CPU do request, a base é sempre o request.
+
+20
+00:03:10.440 --> 00:03:18.440
+Ou seja, aqui está 100, vamos bater 50, aí ele vai começar a escalar a quantidade de répteis.
+
+21
+00:03:18.760 --> 00:03:25.120
+Até que a quantidade de CPU consumida seja menor que 50.
+
+22
+00:03:26.200 --> 00:03:26.700
+Mas quando ele diminuir,
+
+23
+00:03:28.700 --> 00:03:30.480
+ele vai começar a diminuir o número de réplicas
+
+24
+00:03:30.480 --> 00:03:32.440
+até o mínimo. Então agora
+
+25
+00:03:32.440 --> 00:03:34.020
+eu vou aplicar esse cara.
+
+26
+00:03:34.840 --> 00:03:35.920
+Kubectl
+
+27
+00:03:35.920 --> 00:03:37.740
+apply
+
+28
+00:03:37.740 --> 00:03:39.520
+f
+
+29
+00:03:39.520 --> 00:03:42.720
+hpa. Apliquei.
+
+30
+00:03:43.280 --> 00:03:56.020
+Beleza. Kubectl get hpa. hpa apliquei beleza cubctl get hpa retornou para mim target ainda não tem aqui a métrica
+
+31
+00:03:56.020 --> 00:04:06.460
+que está sendo executado que também acabei de fazer o deploy e ele coloca aqui a quantidade de répteis, o tempo e a referência.
+
+32
+00:04:06.460 --> 00:04:15.500
+No caso agora eu vou fazer novamente o cull para poder consumir aqui um valor alto de
+
+33
+00:04:15.500 --> 00:04:35.180
+cpu para podera aqui no caso cpu a cpu modal de 130 eu vou aumentar aqui um pouquinho vou colocar
+
+34
+00:04:35.180 --> 00:04:50.200
+120 segundos vou fazer aqui a bucha novamente um get aqui e aí tem número de réplicas meu target quanto tá consumindo
+
+35
+00:04:50.200 --> 00:04:56.500
+dá um tempinho aqui para ver se ele aumenta já aumentou para 81 então aqui
+
+36
+00:04:56.500 --> 00:05:08.240
+vamos fazer aqui um top pegar aqui get hpa daqui a pouquinho vai começar a escalar. Olha lá, já aumentou aqui o número de réplicas.
+
+37
+00:05:08.240 --> 00:05:19.500
+Se eu fizer aqui, pubctl get pods, olha lá, eu já tenho duas réplicas rodando desse meu pod.
+
+38
+00:05:19.500 --> 00:05:27.920
+Eu não fiz nada, não aumentei réplicas, não fiz nada, deixei o HPA rodando e ele está fazendo isso para mim automaticamente.
+
+39
+00:05:29.540 --> 00:05:34.100
+Olha lá, vou pegar aqui de novo, GetHPA,
+
+40
+00:05:35.940 --> 00:05:38.680
+diminui um pouquinho ali o valor,
+
+41
+00:05:41.400 --> 00:05:48.160
+e conforme eu for aumentando o valor de consumo de CPU, ele vai aumentando também o número de
+
+42
+00:05:48.160 --> 00:05:54.340
+réplicas, porque ele quer balancear isso para mim. Vou pegar aqui o getPos, olha lá. Aqui,
+
+43
+00:05:54.340 --> 00:06:05.760
+eu já estou com 3, porque eu estou com consumo acima de 50% ainda. Deixa eu fazer um top lá para ver cadê
+
+44
+00:06:08.180 --> 00:06:16.260
+o cara tá com 131 ainda então enquanto esse aqui ainda tiver com consumo alto ele vai continuar
+
+45
+00:06:16.260 --> 00:06:26.900
+replicar e vai replicar uma porrada até chegar a hora que vai começar a diminuir e aí ele vai diminuir também o número de réplicas
+
+46
+00:06:34.520 --> 00:06:41.600
+pegar aqui vamos ver aqui ó cubicpr get top pods
+
+47
+00:06:48.880 --> 00:07:13.680
+top pods e a diminuiu baixou aqui para zero de novo dá uma olhada no gethpa ela já está com zero daqui a pouco ele já vai começar a diminuir Pronto, aqui ó
+
+48
+00:07:13.680 --> 00:07:17.500
+Agora ele tá com apenas uma réplica
+
+49
+00:07:17.500 --> 00:07:18.740
+Eu tive que demorar
+
+50
+00:07:18.740 --> 00:07:20.520
+Aqui ó, ele demora um tempo
+
+51
+00:07:20.520 --> 00:07:22.820
+Se não me engano o default dele é 5 minutos
+
+52
+00:07:22.820 --> 00:07:23.700
+Alguma coisa assim
+
+53
+00:07:23.700 --> 00:07:30.240
+E ele vai lá E diminui a quantidade de réplicas automaticamente
+
+54
+00:07:30.240 --> 00:07:35.980
+então além de proteger a aplicação com resource request e o nosso cluster com resource limit
+
+55
+00:07:35.980 --> 00:07:40.700
+eu consigo habilitar o horizontal pod autoscaler
+
+56
+00:07:40.700 --> 00:07:45.980
+para poder fazer essa escalabilidade elástica, dinâmica
+
+57
+00:07:45.980 --> 00:07:49.020
+sem eu ter que ficar ali intervindo o tempo inteiro
+

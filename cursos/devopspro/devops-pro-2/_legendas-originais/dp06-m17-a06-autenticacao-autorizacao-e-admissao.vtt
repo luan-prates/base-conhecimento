@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.080
+Bom, então agora que você entendeu sobre Security Context, vamos falar um pouquinho mais sobre o CFC Account
+
+2
+00:00:07.080 --> 00:00:11.760
+e também como funciona a criação de usuário no Cubernet e o permissionamento.
+
+3
+00:00:11.760 --> 00:00:19.120
+Mas antes da gente ir para esses tópicos, eu quero te explicar melhor como é que funciona o processo de autenticação,
+
+4
+00:00:19.500 --> 00:00:24.120
+autorização e admissão dos objetos no Cubernet.
+
+5
+00:00:24.280 --> 00:00:24.920
+O que acontece?
+
+6
+00:00:28.580 --> 00:00:35.000
+a configuração e admissão dos objetos no kubernetes. O que acontece? Toda vez que eu vou aplicar algo no kubernetes, quando eu vou criar um objeto, criar um pod, um deployment, um repasset dentro do
+
+7
+00:00:35.000 --> 00:00:40.820
+cluster kubernetes, eu tenho algumas etapas que acontecem lá dentro do nosso cluster kubernetes.
+
+8
+00:00:40.820 --> 00:00:47.320
+A primeira coisa é que eu vou, claro, interagir com o API Server, mas quando bate uma
+
+9
+00:00:47.320 --> 00:00:56.320
+requisição lá no API Server, seja com o KubCTL ou via API do Kubernetes, eu passo por três etapas. O
+
+10
+00:00:56.320 --> 00:01:09.440
+processo de autenticação, onde o Cluster Kubernetes vai verificar se o usuário que está solicitando essa criação de objeto, alteração ou listagem,
+
+11
+00:01:09.620 --> 00:01:15.200
+a operação que vai ser feita ali no Cluster Kubernetes, se esse usuário existe.
+
+12
+00:01:15.320 --> 00:01:17.000
+Vai autenticar esse usuário.
+
+13
+00:01:17.860 --> 00:01:26.140
+E o usuário aqui, eu estou dizendo usuário, mas ele pode ser usuário, eu mesmo, um usuário, uma pessoa executando um comando,
+
+14
+00:01:26.320 --> 00:01:30.640
+ou pode ser também um processo que a gente vai ver mais na frente.
+
+15
+00:01:30.760 --> 00:01:35.720
+Mas, de qualquer forma, eu vou autenticar no Cluster Kubernetes, verificar se esse usuário
+
+16
+00:01:35.720 --> 00:01:36.400
+existe.
+
+17
+00:01:36.400 --> 00:01:51.040
+E logo em seguida, eu vou passar pelo processo de autorização, ou seja, esse usuário que está tentando executar esse processo, ele tem
+
+18
+00:01:51.040 --> 00:01:58.900
+permissão, ele é autorizado a executar essa operação no Cluster Kubernetes, a criar um pod,
+
+19
+00:01:58.900 --> 00:02:06.480
+criar um deployment, criar um replica set ou listar os elementos ali do meu cluster kubernetes tem acesso a esses
+
+20
+00:02:06.480 --> 00:02:15.760
+elementos isso é verificado na autorização e logo em seguida eu tenho o processo de admissão o
+
+21
+00:02:15.760 --> 00:02:25.180
+processo de admissão ele vai verificar se esse objeto né que tá sendo cri, que vai ser executado no Cacheco.Barnet,
+
+22
+00:02:25.540 --> 00:02:27.740
+ele tem ali um formato válido.
+
+23
+00:02:28.000 --> 00:02:32.240
+Ou seja, quando eu vou criar um pod, essa estrutura de pod é válida?
+
+24
+00:02:32.340 --> 00:02:35.040
+Precisa ter alguma automatização?
+
+25
+00:02:35.540 --> 00:02:40.160
+Ou melhor, precisa ter alguma alteração nessa estrutura?
+
+26
+00:02:40.500 --> 00:02:49.900
+Então, aqui na admissão, eu tenho a verificação se o objeto é válido ou se eu preciso fazer uma mutação nesse objeto.
+
+27
+00:02:50.060 --> 00:02:57.960
+E aqui entram diversos controladores de admissão, como por exemplo, que a gente já viu, que é o Limit Range.
+
+28
+00:02:58.380 --> 00:03:08.800
+O Limit Range é uma ferramenta de admissão, onde eu consigo limitar quanto que os meus pods podem ter de resource limit,
+
+29
+00:03:09.020 --> 00:03:18.540
+de resource request, e aí caso esses parâmetros não estejam obedecendo o que o Limit Range especifica,
+
+30
+00:03:18.540 --> 00:03:24.120
+ele vai retornar um erro, porque no processo de admissão eu vi que esse objeto não está válido.
+
+31
+00:03:24.100 --> 00:03:24.320
+porque no processo de admissão eu vi que esse objeto não está válido.
+
+32
+00:03:31.180 --> 00:03:31.280
+Mas eu tenho também outras formas de trabalhar com o controlador de admissão,
+
+33
+00:03:33.540 --> 00:03:33.700
+onde eu consigo fazer mutações no objeto.
+
+34
+00:03:37.980 --> 00:03:38.440
+E aí entra aqui algumas ferramentas, como por exemplo, o Kiverno,
+
+35
+00:03:42.920 --> 00:03:43.240
+que faz com que eu consiga verificar, por exemplo,
+
+36
+00:03:48.920 --> 00:03:49.020
+se os meus pods estão com, por exemplo, imagens válidas,
+
+37
+00:03:53.860 --> 00:03:54.940
+se eu estou utilizando um repositório específico, se a minha imagem que eu estou utilizando é assinada.
+
+38
+00:03:55.260 --> 00:04:01.280
+Eu posso verificar se o pod tem uma estrutura e injetar configuração nele também, caso
+
+39
+00:04:01.280 --> 00:04:09.180
+eu queira, utilizando ferramentas como o queverno ou até implementando controle de admissão através
+
+40
+00:04:09.180 --> 00:04:13.800
+de web hook, certo? Eu consigo fazer isso também, criar web
+
+41
+00:04:13.800 --> 00:04:18.720
+hooks que vão fazer essa manipulação e autenticação do
+
+42
+00:04:18.720 --> 00:04:21.900
+meu objeto. Então, eu tenho aqui três etapas, eu tenho
+
+43
+00:04:21.900 --> 00:04:26.240
+autenticação, autorização ea admissão
+
+44
+00:04:26.240 --> 00:04:31.520
+certo e por que eu estou falando isso aqui com você porque a partir de agora a
+
+45
+00:04:31.520 --> 00:04:37.280
+gente vai falar bastante sobre essas etapas de autenticação autorização e mais
+
+46
+00:04:37.280 --> 00:04:49.360
+de autenticação e autorização do que admissão e é importante você saber que esse processo aqui, ele acontece tanto para usuários, como eu disse,
+
+47
+00:04:49.700 --> 00:04:57.440
+usuários, que sou eu ali executando o comando, ou também processos em execução no cluster Kubernetes.
+
+48
+00:04:57.840 --> 00:04:59.280
+Certo? Aqui, processos.
+
+49
+00:04:59.540 --> 00:05:02.800
+E aí, quando eu estou utilizando usuário, eu vou utilizar um user account,
+
+50
+00:05:03.160 --> 00:05:12.720
+e quando eu estou utilizando processos, eu vou utilizar um user account e quando eu estou utilizando processos eu vou utilizar um service account então essa é a diferença entre os dois mas o processo vai
+
+51
+00:05:12.720 --> 00:05:19.380
+acontecer da mesma forma então vamos entender agora o que é o user account e o que é o service
+
+52
+00:05:19.380 --> 00:05:25.640
+account como eu faço pra controlar essas autorizações aqui utilizando o que?
+
+53
+00:05:25.880 --> 00:05:29.780
+O RBAC, que é o Hold Based Access Control.
+
+54
+00:05:29.940 --> 00:05:32.340
+Então, eu queria mostrar esse processo para você,
+
+55
+00:05:32.400 --> 00:05:35.780
+para você entender os conceitos que a gente vai aprender a partir de agora.
+
+56
+00:05:35.920 --> 00:05:36.640
+Então, vamos lá.
+

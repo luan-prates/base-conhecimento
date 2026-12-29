@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.460
+Eu tenho aqui a nossa API com o MongoDB, no caso aqui, o ConfigMap, o Deployment, o Service.
+
+2
+00:00:08.800 --> 00:00:11.380
+Eu só não tenho aqui com o volume no Mongo.
+
+3
+00:00:11.540 --> 00:00:17.320
+Eu ignorei aqui o volume porque eu não quero ter essa complicação aqui nesse momento.
+
+4
+00:00:17.560 --> 00:00:19.720
+Não quero ter que criar volume, não quero nada disso.
+
+5
+00:00:20.000 --> 00:00:22.740
+Quero focar na inicialização do container.
+
+6
+00:00:22.740 --> 00:00:26.300
+Então aqui no meu deployment da API, eu vou adicion inicialização do container. Então aqui no meu deployment da API.
+
+7
+00:00:26.800 --> 00:00:29.760
+Eu vou adicionar o init container.
+
+8
+00:00:30.280 --> 00:00:30.880
+Novamente.
+
+9
+00:00:31.100 --> 00:00:31.840
+O que ele vai fazer?
+
+10
+00:00:32.140 --> 00:00:33.920
+Ele vai ficar procurando ali.
+
+11
+00:00:34.320 --> 00:00:36.360
+Vendo se o MongoDB está no ar.
+
+12
+00:00:36.580 --> 00:00:38.340
+Eu vou dar um ns lookup.
+
+13
+00:00:38.340 --> 00:00:39.340
+Um comando.
+
+14
+00:00:40.520 --> 00:00:41.940
+E até ele achar.
+
+15
+00:00:42.120 --> 00:00:44.280
+Ele vai ficar ali procurando.
+
+16
+00:00:44.840 --> 00:00:49.300
+Direto. Para poder inicializar o container caso não ache
+
+17
+00:00:49.300 --> 00:00:58.360
+vai ficar ali direto sem inicialização vamos ver aqui ó name vou criar aqui ó init pod
+
+18
+00:01:10.760 --> 00:01:17.920
+vou criar a imagem a imagem que eu vou utilizar uma busybox que ela vai receber o comando que eu quero executar no caso aqui o nslookup eu vou na verdade até
+
+19
+00:01:17.920 --> 00:01:55.120
+colocar um shell que eu vou botar um loop, vou colocar aqui command, dois pontos e meu serviço no caso vai ser o mongo service
+
+20
+00:01:55.120 --> 00:02:09.960
+deixa eu até copiar aqui certinho mongo service vou colocar ele completo aqui default.svc.cluster.local
+
+21
+00:02:09.960 --> 00:02:22.740
+beleza bota aqui do eco aguardando o banco de dados
+
+22
+00:02:28.340 --> 00:02:31.340
+banco de dados aqui bota sleep 2
+
+23
+00:02:49.100 --> 00:02:53.620
+ok agora eu vou criar aqui o meu pod opa e aqui ó kubectl apply vou aplicar só api f api
+
+24
+00:02:58.360 --> 00:03:03.760
+beleza aqui ó kubectl get pods
+
+25
+00:03:04.000 --> 00:03:07.800
+aqui ó kubectl get pods
+
+26
+00:03:10.500 --> 00:03:12.240
+tá lá ó, tá sendo executado
+
+27
+00:03:14.240 --> 00:03:16.000
+colocar aqui novamente
+
+28
+00:03:18.000 --> 00:03:22.000
+ainda tá executando ali e eu vou dar uma olhada no log desse cara
+
+29
+00:03:22.000 --> 00:03:54.700
+kubectl logs api, ele vai pedir o que? Bad request, olhada aqui, passar aqui o container, ele me mostra o do container,
+
+30
+00:03:54.700 --> 00:04:01.860
+no caso lá, sem o container, ele me exibiu o do container principal, não está rodando
+
+31
+00:04:01.860 --> 00:04:08.280
+porque está esperando o pod init se alive, mas quando eu coloco o nome do container
+
+32
+00:04:08.280 --> 00:04:15.760
+que é o init container init pod no caso o nome né vem aqui ele me mostra o que que tá acontecendo
+
+33
+00:04:15.760 --> 00:04:26.360
+não tá achando não tá achando esse cara beleza então agora eu vou executar também a criação do
+
+34
+00:04:26.360 --> 00:04:30.560
+MongoDB pra poder ele vamos só dar uma conferida aqui no
+
+35
+00:04:30.560 --> 00:04:37.340
+tá lá ó, tá direto, tá rodando direto ali e nada. Vamos
+
+36
+00:04:37.340 --> 00:04:41.000
+aplicar agora esse cara
+
+37
+00:05:06.400 --> 00:05:13.200
+beleza, num get pods, tá subindo, o mongo tá subindo, quando ele subir eu já vou conseguir enxergar lá no meu pod no meu init container criando rodando beleza
+
+38
+00:05:17.880 --> 00:05:29.360
+rodando porque ele achou lá o meu mongodb agora vou deixar aqui esse init container para garantir
+
+39
+00:05:29.360 --> 00:05:35.440
+que ele só vai ser estartado quando encontrar o meu mongodb quando o meu mongodb estiver
+

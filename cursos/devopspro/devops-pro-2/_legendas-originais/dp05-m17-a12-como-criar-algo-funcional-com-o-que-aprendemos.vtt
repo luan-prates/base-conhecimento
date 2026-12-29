@@ -1,0 +1,1166 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.460
+Legal, o teu conhecimento agora em containers evoluiu muito.
+
+2
+00:00:03.640 --> 00:00:09.480
+Você é capaz agora de trabalhar com dados persistidos em containers
+
+3
+00:00:09.480 --> 00:00:11.280
+sem perder essas informações.
+
+4
+00:00:11.540 --> 00:00:15.780
+Você agora consegue criar um storage, mapear o diretório
+
+5
+00:00:15.780 --> 00:00:20.100
+e fazer com que você trabalhe com banco de dados, com servidor de arquivo,
+
+6
+00:00:20.100 --> 00:00:24.340
+com diversas formas diferentes de armazenamento de informações
+
+7
+00:00:24.340 --> 00:00:26.800
+em containers sem perder nada.
+
+8
+00:00:26.880 --> 00:00:31.740
+Mas vamos agora ver algo prático, algo que você vai utilizar no dia a dia.
+
+9
+00:00:32.220 --> 00:00:38.280
+Eu vou mostrar para você agora como utilizar containers para montar um banco de dados
+
+10
+00:00:38.280 --> 00:00:42.820
+e a gente simular aqui um ambiente de desenvolvimento de uma aplicação.
+
+11
+00:00:43.120 --> 00:00:45.340
+Se você é de infraestrutura e está olhando,
+
+12
+00:00:45.460 --> 00:00:47.180
+ah, mas aí vai mexer com código,
+
+13
+00:00:47.360 --> 00:00:50.960
+cara, você pode ajudar a sua equipe de desenvolvimento,
+
+14
+00:00:51.040 --> 00:00:55.060
+a equipe de desenvolvimento a ser muito mais produtiva dessa forma,
+
+15
+00:00:55.180 --> 00:00:58.680
+sendo independente na hora de criar o ambiente
+
+16
+00:00:58.680 --> 00:01:01.200
+para começar a codificar.
+
+17
+00:01:01.200 --> 00:01:04.500
+E você como DevOps, como profissional de cloud,
+
+18
+00:01:04.680 --> 00:01:07.200
+também é seu papel então
+
+19
+00:01:07.200 --> 00:01:13.500
+se você não vai desenvolver aprende aqui comigo para você replicar isso onde você trabalha para
+
+20
+00:01:13.500 --> 00:01:18.660
+que você se diferencie e se você é de desenvolvimento brother cara isso daqui vai te
+
+21
+00:01:18.660 --> 00:01:25.000
+dar super poderes então vamos lá eu vou mostrar aqui como exemplo a aplicação Kubinios.
+
+22
+00:01:25.700 --> 00:01:35.320
+A aplicação Kubinios é uma aplicação escrita em Node.js e ela utiliza aqui o PostgreSQL para persistir as informações.
+
+23
+00:01:35.880 --> 00:01:46.160
+Eu tenho aqui as variáveis de ambientes definidos nela aqui como DB Database, como o nome do banco de dados que vai ser usado, eu tenho o username como usuário do banco,
+
+24
+00:01:46.340 --> 00:01:50.900
+o password como a senha do usuário do banco e o dbhost que é o endereço do banco de dados.
+
+25
+00:01:51.380 --> 00:02:00.280
+Se você fosse desenvolver localmente na sua máquina, você provavelmente teria o PostGrid instalado na sua máquina
+
+26
+00:02:00.280 --> 00:02:10.620
+para poder rodar esse ambiente, mas a gente vai utilizar containers com o conhecimento que a gente tem até agora, beleza? Então, primeiro passo, eu vou pegar aqui o código, certo? E vou
+
+27
+00:02:10.620 --> 00:02:17.060
+clonar esse repositório. É importante o seguinte, eu vou colocar o link do repositório aí embaixo,
+
+28
+00:02:17.560 --> 00:02:28.020
+mas não faça o clone direto aqui no projeto. Faz um fork desse projeto, coloca para sua conta pessoal, porque a gente ainda vai mexer nesse projeto, a gente vai
+
+29
+00:02:28.020 --> 00:02:32.080
+evoluir aqui esse ambiente utilizando o projeto
+
+30
+00:02:32.080 --> 00:02:35.720
+Kubinil como base e vai ser importante para você poder
+
+31
+00:02:35.720 --> 00:02:39.580
+manipular com muito mais liberdade, colocar arquivos aqui
+
+32
+00:02:39.580 --> 00:02:43.620
+já que você não vai ter permissão para subir
+
+33
+00:02:43.620 --> 00:02:46.060
+nenhum código nesse repositório. Como eu estou utilizando aqui, você não vai ter permissão para subir nenhum código nesse repositório.
+
+34
+00:02:46.140 --> 00:02:48.300
+Como eu estou utilizando aqui, não tem problema.
+
+35
+00:02:48.480 --> 00:02:51.680
+Eu vou utilizar esse repositório aqui mesmo.
+
+36
+00:02:52.020 --> 00:02:55.460
+Então, eu vou primeiro fazer aqui o Git clone.
+
+37
+00:02:55.840 --> 00:02:58.500
+Vou baixar aqui o repositório.
+
+38
+00:02:58.940 --> 00:03:00.980
+Colocar aqui a minha senha.
+
+39
+00:03:01.320 --> 00:03:02.880
+Beleza, baixou aqui.
+
+40
+00:03:02.880 --> 00:03:06.720
+Dom AIS, está aqui a pasta do meu projeto,
+
+41
+00:03:07.180 --> 00:03:14.940
+cubenews, entro aqui e dou um code para abrir o VS Code, beleza, abri aqui o VS Code, certo?
+
+42
+00:03:15.400 --> 00:03:22.940
+E aqui eu tenho todos os arquivos do meu projeto, eu tenho aqui o server.js, eu tenho aqui um
+
+43
+00:03:22.940 --> 00:03:25.020
+popular dados, que é um arquivo HTTP,
+
+44
+00:03:29.980 --> 00:03:30.880
+que a gente vai utilizar mais para frente, para popular aqui as informações.
+
+45
+00:03:36.680 --> 00:03:39.480
+Eu tenho aqui tudo necessário para rodar o meu projeto em relação a código. Eu tenho aqui também o readmin, que está lá no repositório.
+
+46
+00:03:39.700 --> 00:03:40.160
+Beleza.
+
+47
+00:03:40.580 --> 00:03:52.040
+Bom, aqui, para executar a aplicação localmente, eu ainda não vou rodar esse cara em containers, é importante que você tenha o Node.js instalado.
+
+48
+00:03:52.040 --> 00:03:57.760
+Se você já tem instalado, porque você rodou localmente também com versão temperatura, beleza.
+
+49
+00:03:58.260 --> 00:04:12.300
+Eu aqui no caso já tenho, vou pegar aqui, Node.Version version eu tenho aqui a versão 20.5.0 certo Fabrício putz
+
+50
+00:04:12.300 --> 00:04:17.340
+eu não quero instalar aí o Node tal beleza só acompanha depois a gente vai rodar esse cara
+
+51
+00:04:17.340 --> 00:04:28.320
+em container relaxa mas se você quiser acompanhar tudo passo a passo É legal você ter o Node.js instalado aí na sua máquina pra acompanhar aqui também, certo?
+
+52
+00:04:28.640 --> 00:04:32.320
+Bom, legal. Como eu falei, essa aplicação é em Node.js
+
+53
+00:04:32.320 --> 00:04:35.940
+assim como a conversão de temperatura, que a gente já utilizou antes.
+
+54
+00:04:36.420 --> 00:04:39.660
+Então, o processo pra executar essa aplicação
+
+55
+00:04:39.660 --> 00:04:43.960
+é basicamente aqui o mesmo. Eu vou entrar aqui na pasta
+
+56
+00:04:43.960 --> 00:04:46.120
+src, onde eu tenho a base de código.
+
+57
+00:04:46.520 --> 00:04:50.280
+Vou utilizar o npm install para baixar as dependências do projeto.
+
+58
+00:04:50.280 --> 00:05:00.640
+E eu vou executar aqui, utilizando o node, o server.js, que é o mesmo arquivo, o mesmo nome de arquivo do conversão temperatura.
+
+59
+00:05:01.040 --> 00:05:06.520
+O requisito aqui do projeto é que eu tenha o PostgreSQL. Então, se eu executar
+
+60
+00:05:06.520 --> 00:05:08.200
+simplesmente assim, vir aqui
+
+61
+00:05:08.200 --> 00:05:10.320
+npm install
+
+62
+00:05:10.320 --> 00:05:12.300
+executar aqui baixando os
+
+63
+00:05:12.300 --> 00:05:14.100
+pacotes e rodar aqui
+
+64
+00:05:14.100 --> 00:05:16.480
+o Node Server JS
+
+65
+00:05:16.480 --> 00:05:18.120
+ele vai dar erro
+
+66
+00:05:18.120 --> 00:05:20.340
+porque ele não consegue conectar o banco
+
+67
+00:05:20.340 --> 00:05:22.440
+de dados. Ele não está conectando
+
+68
+00:05:22.440 --> 00:05:24.480
+ali a um banco de dados para rodar a aplicação.
+
+69
+00:05:27.020 --> 00:05:35.240
+Então, eu primeiro tem que instalar o postgri SQL aqui no meu ambiente ou rodar utilizando containers então
+
+70
+00:05:35.240 --> 00:05:46.360
+vamos fazer isso aqui eu vou criar aqui da mesma forma que eu fiz antes utilizando docker container run docker container run
+
+71
+00:05:46.360 --> 00:05:49.200
+certo? Utilizando aqui o
+
+72
+00:05:49.200 --> 00:05:52.120
+menos d, menos p, porque eu vou
+
+73
+00:05:52.120 --> 00:05:55.080
+utilizar a 5, 4, 3, 2, né?
+
+74
+00:05:55.120 --> 00:05:57.920
+Que é a porta padrão do postgri
+
+75
+00:05:57.920 --> 00:06:00.800
+aqui 5, 4, 3, 2, e aí
+
+76
+00:06:00.800 --> 00:06:03.900
+eu vou conseguir montar o ambiente
+
+77
+00:06:03.900 --> 00:06:08.540
+onde eu tenho aqui a minha máquina local, né?
+
+78
+00:06:08.620 --> 00:06:09.860
+Minha máquina local.
+
+79
+00:06:10.220 --> 00:06:14.060
+Eu vou ter aqui o container, né?
+
+80
+00:06:14.340 --> 00:06:16.500
+Vou ter aqui o meu container.
+
+81
+00:06:16.980 --> 00:06:20.380
+Rodando aqui o Postgre, né?
+
+82
+00:06:20.540 --> 00:06:22.500
+Rodando aqui o PostgreSQL.
+
+83
+00:06:23.240 --> 00:06:24.640
+Deixa eu botar até aqui, ó.
+
+84
+00:06:30.160 --> 00:06:31.000
+Botar aqui entre parênteses, postgre, certo?
+
+85
+00:06:50.080 --> 00:07:06.620
+Dessa forma aqui, vou botar aqui mais para baixo, o container com o meu projeto aqui o Kub News ele vai estar rodando aqui na minha, que aí eu vou ter a percepção
+
+86
+00:07:06.620 --> 00:07:08.560
+de que eu estou desenvolvendo
+
+87
+00:07:08.560 --> 00:07:10.140
+o processo
+
+88
+00:07:10.140 --> 00:07:12.140
+do PostGri localmente,
+
+89
+00:07:12.220 --> 00:07:13.980
+como eu fiz antes, acessando lá com o
+
+90
+00:07:13.980 --> 00:07:15.920
+DeBiver. Então, beleza.
+
+91
+00:07:16.060 --> 00:07:17.280
+5, 4, 3, 2.
+
+92
+00:07:18.100 --> 00:07:20.160
+Agora, eu vou especificar aqui
+
+93
+00:07:20.160 --> 00:07:21.940
+as variáveis de ambiente, de
+
+94
+00:07:21.940 --> 00:07:23.680
+configuração do PostGri.
+
+95
+00:07:23.680 --> 00:07:28.200
+E aí, eu posso entrar aqui no
+
+96
+00:07:28.200 --> 00:07:39.660
+hub.docker.com acessar aqui postgri s certo aqui ó vir aqui em postgri s pegar as variáveis
+
+97
+00:07:39.660 --> 00:07:45.480
+de ambiente que no caso aqui eu vou botar o password, certo?
+
+98
+00:07:45.520 --> 00:07:50.000
+Vou definir aqui o password, e aí eu vou colocar pg123,
+
+99
+00:07:51.100 --> 00:07:56.920
+vou passar aqui o "-e", definindo aqui o user, certo?
+
+100
+00:07:57.640 --> 00:08:05.840
+Definindo aqui o user, e aí eu boto aqui, vou botar aqui como kubenews, beleza?
+
+101
+00:08:06.400 --> 00:08:10.640
+Vou passar aqui outro parâmetro que vai ser o database.
+
+102
+00:08:11.520 --> 00:08:14.560
+Cadê? Está aqui, postgri db.
+
+103
+00:08:15.500 --> 00:08:20.100
+E aí eu venho para cá, vou botar também kubenews.
+
+104
+00:08:20.940 --> 00:08:29.980
+Vou botar aqui também em Kubenews. E agora, para não perder as informações, para eu poder montar o meu ambiente de desenvolvimento local
+
+105
+00:08:29.980 --> 00:08:38.920
+e não ter que ficar ali sempre trabalhando com dados novos, conseguir ali sempre executar do ponto que eu parei ali o desenvolvimento ou o teste,
+
+106
+00:08:39.100 --> 00:08:41.080
+eu vou utilizar volume.
+
+107
+00:08:41.080 --> 00:08:47.200
+Eu posso utilizar o volume gerenciado pelo docker ou posso utilizar o
+
+108
+00:08:47.200 --> 00:08:54.580
+bind aqui eu vou utilizar gerenciado pelo docker tá mas poderia fazer o bind também lembrando que
+
+109
+00:08:54.580 --> 00:09:00.820
+se você tá usando máquina com o docker desktop instalado e tá trabalhando no diretório windows
+
+110
+00:09:00.820 --> 00:09:06.720
+você vai ter uma lentidão caso você utilize o bind por tudo aquilo que eu já falei antes então
+
+111
+00:09:06.720 --> 00:09:13.500
+cuidado com que você vai escolher eu aqui no caso vou utilizar gerenciado pelo docker então vou
+
+112
+00:09:13.500 --> 00:09:21.300
+colocar aqui kubemusevol lembrando que quando eu uso o "-v", coloca aqui o nome do volume caso não
+
+113
+00:09:21.300 --> 00:09:25.460
+tenha criado ainda ele cria pra mim, não vou me preocupar com isso.
+
+114
+00:09:25.880 --> 00:09:31.500
+Coloco aqui, vou colocar o diretório padrão do Linux,
+
+115
+00:09:31.880 --> 00:09:35.900
+ou melhor, do PostGri, onde eu tenho ali a persistência dos dados.
+
+116
+00:09:39.360 --> 00:09:42.240
+PostGriSQL barra data, ok.
+
+117
+00:09:42.480 --> 00:09:46.780
+Vou ter aqui os dados persistidos. E agora, eu boto aqui PostGriS, ok? Vou ter aqui os dados persistidos e agora eu boto aqui
+
+118
+00:09:46.780 --> 00:09:49.520
+postgri s, certo?
+
+119
+00:09:50.060 --> 00:09:52.280
+Lembrando aqui, vamos colocar, né?
+
+120
+00:09:52.300 --> 00:09:54.480
+Estou montando o ambiente de desenvolvimento.
+
+121
+00:09:54.800 --> 00:09:57.000
+Eu tenho como requisito já
+
+122
+00:09:57.000 --> 00:09:59.940
+qual a versão do postgri que vai rodar em produção.
+
+123
+00:09:59.940 --> 00:10:02.840
+Eu quero o meu ambiente de desenvolvimento
+
+124
+00:10:02.840 --> 00:10:06.080
+o mais similar possível com o de produção,
+
+125
+00:10:06.400 --> 00:10:10.100
+então eu vou definir aqui uma versão do Postgre,
+
+126
+00:10:10.360 --> 00:10:14.480
+deixa eu pegar aqui, vamos botar, deixa eu pegar aqui qual a última versão,
+
+127
+00:10:15.400 --> 00:10:22.560
+vamos ver aqui, pá, beleza, deixa eu ver, deixa eu ver aqui,
+
+128
+00:10:22.720 --> 00:10:27.020
+vamos botar 14.15, não vou botar a última versão não, mas vamos botar aqui
+
+129
+00:10:27.020 --> 00:10:28.720
+14.15
+
+130
+00:10:28.720 --> 00:10:31.300
+ou melhor, 14.10
+
+131
+00:10:31.300 --> 00:10:33.500
+e aí, beleza, executo
+
+132
+00:10:34.540 --> 00:10:35.380
+ele vai
+
+133
+00:10:35.380 --> 00:10:36.980
+criar aqui o banco
+
+134
+00:10:36.980 --> 00:10:39.440
+ele vai criar aqui o meu container
+
+135
+00:10:39.440 --> 00:10:41.620
+no caso ele vai baixar aqui a imagem
+
+136
+00:10:41.620 --> 00:10:43.440
+do post e vai
+
+137
+00:10:43.440 --> 00:10:46.260
+criar ali o meu container em execução.
+
+138
+00:10:47.300 --> 00:10:47.700
+Ok?
+
+139
+00:10:48.080 --> 00:10:48.720
+Está lá, ó.
+
+140
+00:10:49.280 --> 00:10:49.840
+Rodou.
+
+141
+00:10:49.840 --> 00:10:56.440
+Se eu vir aqui, docker volume rs, está lá, ó, meu volume criado.
+
+142
+00:10:56.860 --> 00:10:58.100
+Agora eu venho aqui.
+
+143
+00:10:58.620 --> 00:11:03.400
+Vamos agora, né, primeiro verificar aí com o debiver.
+
+144
+00:11:03.420 --> 00:11:04.300
+Primeiro, verificar com o debiver.
+
+145
+00:11:09.980 --> 00:11:10.080
+Deixa eu abrir aqui o debiver para ver se eu tenho tudo rodando mesmo,
+
+146
+00:11:12.980 --> 00:11:17.100
+ver se eu conecto aqui com o banco de dados. Deixa eu deletar esses dois bancos que eu tenho aqui.
+
+147
+00:11:17.780 --> 00:11:18.340
+Certo?
+
+148
+00:11:18.640 --> 00:11:19.360
+Deletei.
+
+149
+00:11:20.100 --> 00:11:20.860
+Deletei.
+
+150
+00:11:21.180 --> 00:11:22.980
+Agora eu vou criar aqui a conexão.
+
+151
+00:11:23.940 --> 00:11:24.840
+Vai ser com o post.
+
+152
+00:11:24.980 --> 00:11:27.480
+Vou trabalhar aqui localhost, beleza,
+
+153
+00:11:28.240 --> 00:11:32.820
+vou colocar aqui o banco que vai ser kubenews, certo?
+
+154
+00:11:33.360 --> 00:11:39.720
+Aqui o usuário vai ser kubenews também, e a senha vai ser pg123.
+
+155
+00:11:39.720 --> 00:11:46.540
+Foi pg123 que eu coloquei? Se não me engano, não foi. Deixa eu ver aqui no comando.
+
+156
+00:11:47.140 --> 00:11:47.580
+Cadê?
+
+157
+00:11:49.300 --> 00:11:50.820
+PG123, é isso mesmo.
+
+158
+00:11:51.400 --> 00:11:51.880
+Certo?
+
+159
+00:11:52.340 --> 00:11:52.980
+Então, vamos lá.
+
+160
+00:11:53.140 --> 00:11:56.160
+Vou botar aqui PG123.
+
+161
+00:11:56.580 --> 00:11:57.760
+Testa a conexão.
+
+162
+00:11:58.260 --> 00:11:58.600
+Foi.
+
+163
+00:11:58.840 --> 00:11:59.920
+Se eu concluir...
+
+164
+00:11:59.920 --> 00:12:00.400
+Beleza.
+
+165
+00:12:00.400 --> 00:12:03.540
+Tem conectividade aqui com o banco de dados,
+
+166
+00:12:03.640 --> 00:12:06.800
+como se estivesse rodando um banco de dados local na minha máquina.
+
+167
+00:12:07.220 --> 00:12:12.860
+Agora, eu posso rodar aqui a minha aplicação.
+
+168
+00:12:13.280 --> 00:12:14.740
+Vamos testar, ver se funciona.
+
+169
+00:12:15.240 --> 00:12:21.420
+Se eu rodar aqui, Node Server JS, ele ainda está com erro.
+
+170
+00:12:21.900 --> 00:12:23.600
+Ele ainda está com erro de conexão.
+
+171
+00:12:23.940 --> 00:12:24.780
+Por que isso?
+
+172
+00:12:24.780 --> 00:12:25.040
+Porque se eu abrir aqui o código fonte, ele ainda está com erro. Ele ainda está com erro de conexão. Por que isso?
+
+173
+00:12:27.260 --> 00:12:27.580
+Porque se eu abrir aqui o código fonte,
+
+174
+00:12:30.260 --> 00:12:30.580
+você não precisa ser programador ou programadora para isso.
+
+175
+00:12:32.500 --> 00:12:33.700
+Mas se eu abrir aqui o código fonte,
+
+176
+00:12:36.720 --> 00:12:36.820
+se eu vir aqui em Models Post,
+
+177
+00:12:38.700 --> 00:12:39.060
+que é onde eu boto a configuração do banco,
+
+178
+00:12:42.720 --> 00:12:45.120
+eu tenho aqui as configurações default do banco de dados. Ele está utilizando o Kubedev News,
+
+179
+00:12:45.200 --> 00:12:46.160
+Kubedev News,
+
+180
+00:12:46.580 --> 00:12:48.680
+mas ele está utilizando esses valores
+
+181
+00:12:48.680 --> 00:12:51.140
+que não batem com a configuração
+
+182
+00:12:51.140 --> 00:12:52.160
+que eu fiz do Postgres.
+
+183
+00:12:52.460 --> 00:12:54.080
+Ah, Fabrício, eu vou seguir sempre
+
+184
+00:12:54.080 --> 00:12:55.800
+essa configuração que está no código?
+
+185
+00:12:55.960 --> 00:12:57.800
+Não, não, não preciso disso.
+
+186
+00:12:58.140 --> 00:13:00.600
+Eu vou seguir as boas práticas
+
+187
+00:13:00.600 --> 00:13:01.780
+de desenvolvimento,
+
+188
+00:13:01.780 --> 00:13:03.480
+que é especificar aqui,
+
+189
+00:13:03.720 --> 00:13:07.580
+em variáveis de ambiente os valores que eu preciso
+
+190
+00:13:07.580 --> 00:13:11.840
+para poder funcionar a minha aplicação. Lembrando que
+
+191
+00:13:11.840 --> 00:13:15.260
+essas variáveis estão aqui na documentação do projeto.
+
+192
+00:13:15.400 --> 00:13:19.500
+DB Database, Username, Password, Host.
+
+193
+00:13:19.680 --> 00:13:23.460
+Então, eu só vou especificar isso aqui. E aí, eu posso
+
+194
+00:13:23.460 --> 00:13:27.480
+colocar com um export as variáveis de ambiente,
+
+195
+00:13:27.540 --> 00:13:30.740
+aqui no ambiente Linux, ou eu posso simplesmente fazer isso aqui.
+
+196
+00:13:31.120 --> 00:13:35.340
+Eu posso pegar aqui cada um desses caras, ou aqui do Git.
+
+197
+00:13:35.700 --> 00:13:37.100
+Deixa eu pegar aqui do GitHub.
+
+198
+00:13:37.420 --> 00:13:40.120
+Vou pegar aqui o dbDatabase, coloco aqui.
+
+199
+00:13:40.640 --> 00:13:48.880
+E aí, eu coloco aqui igual aí o DB database que é o nome do banco de dados eu vou colocar
+
+200
+00:13:48.880 --> 00:14:05.000
+clube News que é o nome do banco de dados eu vou colocar também o username copiar aqui também vou Vem aqui, beleza? Vai ser também kubenews
+
+201
+00:14:06.500 --> 00:14:08.000
+Vai ser aqui o kubenews
+
+202
+00:14:08.640 --> 00:14:11.000
+Vai ser aqui depois o password
+
+203
+00:14:11.940 --> 00:14:13.000
+Certo?
+
+204
+00:14:14.120 --> 00:14:17.000
+Coloco aqui pg123
+
+205
+00:14:17.940 --> 00:14:21.460
+Vou colocar aqui também o dbhost
+
+206
+00:14:21.460 --> 00:14:22.800
+Certo?
+
+207
+00:14:23.460 --> 00:14:24.920
+Aqui dessa forma
+
+208
+00:14:24.920 --> 00:14:28.000
+E aí o dbhost, certo? Aqui dessa forma, e aí o dbhost, eu poderia
+
+209
+00:14:28.000 --> 00:14:32.120
+até não colocar, porque o padrão aqui, o default
+
+210
+00:14:32.120 --> 00:14:36.480
+é localhost, e como eu estou trabalhando localhost
+
+211
+00:14:36.480 --> 00:14:39.940
+porque eu estou utilizando o port bind, eu nem preciso colocar esse cara
+
+212
+00:14:39.940 --> 00:14:44.280
+então esse cara aqui eu vou limar, e agora
+
+213
+00:14:44.280 --> 00:14:48.340
+sim eu posso executar Node Server JS.
+
+214
+00:14:48.900 --> 00:14:49.500
+Executo.
+
+215
+00:14:49.680 --> 00:14:50.040
+Ah lá, ó.
+
+216
+00:14:50.340 --> 00:14:53.060
+Ele está rodando na porta 8080.
+
+217
+00:14:53.240 --> 00:14:56.340
+Aqui ele executou a criação do banco de dados.
+
+218
+00:14:56.340 --> 00:15:02.620
+Se eu vir aqui no Debeaver e ver esse cara aqui funcionando.
+
+219
+00:15:03.040 --> 00:15:03.460
+Olha lá.
+
+220
+00:15:03.660 --> 00:15:08.000
+Eu já tenho aqui a minha tabela criada, aqui, ó, eu tenho
+
+221
+00:15:08.000 --> 00:15:11.940
+o meu, minha tabela aqui com as colunas, né
+
+222
+00:15:11.940 --> 00:15:15.720
+e agora, vamos ver aqui, se eu vir, local roxo
+
+223
+00:15:15.720 --> 00:15:20.100
+8080, tá lá, ó, eu tenho a minha aplicação rodando, eu posso
+
+224
+00:15:20.100 --> 00:15:24.080
+é um mini portal de notícia, um mini blog, né, então eu posso
+
+225
+00:15:24.080 --> 00:15:29.000
+colocar aqui, uma notícia teste, resumo teste, notícia que teste.
+
+226
+00:15:29.060 --> 00:15:30.340
+Só para a gente popular mesmo.
+
+227
+00:15:30.800 --> 00:15:31.480
+Salvar aqui.
+
+228
+00:15:31.680 --> 00:15:32.000
+Está lá.
+
+229
+00:15:32.000 --> 00:15:36.920
+Eu tenho aqui minha aplicação rodando com a informação aqui, a notícia.
+
+230
+00:15:37.480 --> 00:15:42.900
+E o dado está sendo persistido aqui no banco.
+
+231
+00:15:43.820 --> 00:15:47.820
+Está rodando aqui de boa. Agora, pô,
+
+232
+00:15:48.220 --> 00:15:51.520
+beleza, terminei de codificar aqui, terminei de programar.
+
+233
+00:15:51.520 --> 00:15:57.600
+E agora, eu posso vir aqui, ó, docker-container-rm
+
+234
+00:15:57.600 --> 00:15:59.300
+pegar aqui o id,
+
+235
+00:15:59.900 --> 00:16:03.680
+deletar, opa, vir aqui, ó,
+
+236
+00:16:03.720 --> 00:16:05.340
+docker-container-rm, certo? deletar, opa, vir aqui, ó, doc, container,
+
+237
+00:16:05.560 --> 00:16:07.680
+rm, certo?
+
+238
+00:16:08.240 --> 00:16:09.180
+Menos f,
+
+239
+00:16:09.620 --> 00:16:11.940
+executo aqui, tá lá, ó, removi
+
+240
+00:16:11.940 --> 00:16:12.700
+esse cara,
+
+241
+00:16:13.920 --> 00:16:15.840
+né? E agora,
+
+242
+00:16:15.980 --> 00:16:18.200
+se eu tentar rodar a aplicação de novo,
+
+243
+00:16:18.200 --> 00:16:19.100
+vai dar ruim.
+
+244
+00:16:20.180 --> 00:16:22.140
+Executar aqui, ó, deu ruim. Por quê?
+
+245
+00:16:22.300 --> 00:16:24.020
+Porque o meu banco tá parado, ou melhor,
+
+246
+00:16:24.120 --> 00:16:47.980
+nem tem o banco rodando, não tem rodando aqui no container, mas agora, já que eu tô utilizando volume, mapeei, tá tudo persistido lá no docker volume, aqui ó, se eu vir em docker volume ls, tem aqui o meu volume, então, se eu vir aqui e rodar de novo, né, aqui o meu container com o banco de dados,
+
+247
+00:16:48.420 --> 00:16:52.580
+deixa eu pegar ele aqui, ó, aqui, ó, mapeando o volume de novo,
+
+248
+00:16:52.740 --> 00:16:55.780
+o kubenews vol e tal, ó, rodar esse carinha aqui,
+
+249
+00:16:56.920 --> 00:16:58.700
+ah, beleza, tá rodando.
+
+250
+00:16:58.700 --> 00:17:09.840
+Se eu pegar aqui o debiver agora e rodar aqui pra visualizar os dados, tá lá ó, o dado tá aparecendo. E aqui se eu
+
+251
+00:17:09.840 --> 00:17:19.860
+rodar aqui novamente o meu código aqui com o Node Server, passando aqui as variáveis, se eu rodar
+
+252
+00:17:19.860 --> 00:17:26.000
+aqui ó, beleza, tá funcionando. Se eu rodar aqui novamente a aplicação, está lá.
+
+253
+00:17:26.180 --> 00:17:27.940
+Eu consigo continuar
+
+254
+00:17:27.940 --> 00:17:29.660
+a desenvolver utilizando a base
+
+255
+00:17:29.660 --> 00:17:31.760
+da mesma forma que eu deixei antes.
+
+256
+00:17:31.900 --> 00:17:34.020
+Então, olha aqui
+
+257
+00:17:34.020 --> 00:17:35.960
+a produtividade que
+
+258
+00:17:35.960 --> 00:17:37.860
+você consegue ter num ambiente
+
+259
+00:17:37.860 --> 00:17:40.300
+de desenvolvimento, no desenvolvimento
+
+260
+00:17:40.300 --> 00:17:41.680
+de uma prova de conceito,
+
+261
+00:17:42.020 --> 00:17:43.940
+na forma de você estudar
+
+262
+00:17:43.940 --> 00:17:46.060
+uma nova tecnologia se você tá
+
+263
+00:17:46.060 --> 00:17:52.420
+trabalhando com monitoramento você quer aprender eu acho que sorte para poder montar em uma stack
+
+264
+00:17:52.420 --> 00:17:59.320
+de observabilidade por se quer subir ali eu acho que stack no seu ambiente local e não perder os
+
+265
+00:17:59.320 --> 00:18:08.260
+dados você já consegue fazer aqui porque você tá trabalhando com volume. Então, esse cenário te dá alta produtividade.
+
+266
+00:18:08.580 --> 00:18:12.880
+E olha que você ainda não aprendeu todos os conceitos do Docker.
+
+267
+00:18:13.000 --> 00:18:14.540
+Tem muita coisa ainda para aprender.
+
+268
+00:18:15.100 --> 00:18:18.640
+E o que acontece aqui com o que a gente fez até agora?
+
+269
+00:18:18.640 --> 00:18:27.800
+Dessa forma que a gente fez até agora, eu consigo montar um cenário semi-containerizado,
+
+270
+00:18:27.960 --> 00:18:32.280
+porque eu tenho o banco de dados rodando aqui, eu tenho
+
+271
+00:18:32.280 --> 00:18:36.140
+aqui o Kubinios acessando esse banco de dados rodando
+
+272
+00:18:36.140 --> 00:18:40.020
+em container, mas a minha aplicação, o
+
+273
+00:18:40.020 --> 00:18:43.860
+Kubinios, ele não está rodando em container, que nem aconteceu
+
+274
+00:18:43.860 --> 00:18:45.900
+com conversão temperatura. Por quê?
+
+275
+00:18:46.280 --> 00:18:47.360
+Porque se eu colocar
+
+276
+00:18:47.360 --> 00:18:49.740
+o Kub News aqui também
+
+277
+00:18:49.740 --> 00:18:51.940
+em container, dessa forma
+
+278
+00:18:51.940 --> 00:18:53.940
+aqui, eu não
+
+279
+00:18:53.940 --> 00:18:55.900
+tenho como me comunicar
+
+280
+00:18:55.900 --> 00:18:57.760
+com o PostGrid.
+
+281
+00:18:58.040 --> 00:19:00.160
+Porque container, por si só,
+
+282
+00:19:00.300 --> 00:19:01.720
+por definição padrão,
+
+283
+00:19:02.140 --> 00:19:03.920
+eles não se comunicam entre si.
+
+284
+00:19:04.060 --> 00:19:05.200
+A não ser que eu queira.
+
+285
+00:19:05.340 --> 00:19:08.260
+Eles estão rodando em ambientes isolados.
+
+286
+00:19:08.760 --> 00:19:11.660
+É como se eles estivessem rodando em máquinas diferentes.
+
+287
+00:19:12.180 --> 00:19:16.800
+Então, se eu fizer isso agora, eu não vou conseguir rodar a aplicação,
+
+288
+00:19:16.960 --> 00:19:19.380
+porque não vai ter conectividade com o banco de dados.
+
+289
+00:19:19.380 --> 00:19:25.800
+Então, agora, a gente vai para o próximo capítulo, onde eu vou ensinar você como fazer isso.
+
+290
+00:19:25.900 --> 00:19:32.380
+Como criar dois containers separados e fazer eles se comunicarem entre si utilizando o recurso de Network.
+
+291
+00:19:32.620 --> 00:19:36.460
+Então bora para o próximo capítulo aprender sobre Network.
+

@@ -1,0 +1,586 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.300
+Agora a gente vai ver como trabalhar com a estratégia Rampage Deployment,
+
+2
+00:00:04.420 --> 00:00:07.120
+onde eu faço essa troca gradativamente.
+
+3
+00:00:07.240 --> 00:00:09.520
+Eu tiro um antigo, coloco um novo.
+
+4
+00:00:09.640 --> 00:00:13.000
+Ou então eu coloco um novo, está tudo funcionando, tiro um antigo.
+
+5
+00:00:13.000 --> 00:00:18.180
+A gente vai ver como brincar com essa troca utilizando o Rampage Deploy,
+
+6
+00:00:18.360 --> 00:00:23.660
+utilizando o Strategy Holding Update que eu tenho no Kubernetes.
+
+7
+00:00:30.980 --> 00:00:38.060
+de holding update que eu tenho no kubernetes aqui eu tenho o mesmo exemplo a mesma base que utilizei lá no recreate utilizando aqui ó as anotations para prometer os coletais métricas dessa aplicação
+
+8
+00:00:38.060 --> 00:00:47.660
+desses pods que vão estar sendo executados e tem aqui como falei o resource vazio que eu tô colocando aqui como demonstração
+
+9
+00:00:47.660 --> 00:00:55.580
+não tem problema e agora a gente vai fazer a atualização alteração aqui necessário
+
+10
+00:00:55.580 --> 00:01:10.220
+para trabalhar com o rampage eu vou colocar aqui o strategy como fiz lá no recreate e vou botar o tipo dele o type para rolling update
+
+11
+00:01:10.220 --> 00:01:29.980
+rolling update assim eu tô trabalhando com essa troca gradativa de pods quando eu estou trabalhando com o Rowing Update, eu tenho que colocar aqui as configurações mais refinadas dessa estratégia.
+
+12
+00:01:29.980 --> 00:01:33.180
+Opa, coloquei aqui, faz certo que dá certo.
+
+13
+00:01:34.040 --> 00:01:45.900
+Coloco aqui alguns campos a mais, que é o Rowing Update, para acertar como é que vai ser o comportamento dessa estratégia RU e UPDATE
+
+14
+00:01:45.900 --> 00:01:49.220
+e eu tenho aqui o MAX SURGE
+
+15
+00:01:49.220 --> 00:01:52.420
+que eu vou colocar aqui a princípio 1
+
+16
+00:01:52.420 --> 00:01:55.380
+e o MAX UNAVAILABLE
+
+17
+00:01:55.380 --> 00:01:57.740
+que eu vou colocar aqui como 0
+
+18
+00:01:57.740 --> 00:02:01.020
+o que é cada um desses caras?
+
+19
+00:02:01.020 --> 00:02:04.720
+o MAX SURGE vai me falar o seguinte
+
+20
+00:02:04.720 --> 00:02:14.520
+quantos pods eu posso criar a mais do que o que eu tenho aqui no meu Kubernetes atualmente.
+
+21
+00:02:14.640 --> 00:02:29.120
+Lembrando que quando eu estou trabalhando com deployment, eu coloco aqui o número desejado de réplicas desse meu deployment quantas réplicas eu quero de pods baseado nesse deployment
+
+22
+00:02:29.120 --> 00:02:35.720
+aqui no caso eu tô trabalhando com 10 quando eu configuro o max surg 1 eu tô falando assim
+
+23
+00:02:35.720 --> 00:02:48.020
+olha nesse processo de atualização você pode ter um pod a mais em relação aos que eu declarei como desejado, para poder fazer essa troca de atualização.
+
+24
+00:02:48.260 --> 00:02:55.080
+Ou seja, ele vai deixar que eu crie aqui um número de réplicas total de 11.
+
+25
+00:02:55.400 --> 00:02:58.120
+Então, ao invés de ter 10 réplicas, eu vou ter 11.
+
+26
+00:02:58.500 --> 00:03:04.040
+Onde esse 1 a mais vai ser sempre uma versão nova, vai ser com a versão 2.
+
+27
+00:03:04.040 --> 00:03:08.320
+Para quê? Para ele criar um pod novo, uma nova versão,
+
+28
+00:03:08.820 --> 00:03:14.460
+e aí sim, quando esse cara estiver rodando 100%, ele vai lá e mata o antigo.
+
+29
+00:03:15.140 --> 00:03:21.940
+Então você vê que utilizar o Max Surge faz com que eu consuma mais recursos do meu cluster.
+
+30
+00:03:21.940 --> 00:03:24.520
+Então eu tenho que utilizar com moderação.
+
+31
+00:03:24.660 --> 00:03:25.920
+Eu posso colocar
+
+32
+00:03:25.920 --> 00:03:27.660
+eu posso colocar por exemplo aqui
+
+33
+00:03:27.660 --> 00:03:29.840
+10, ele vai criar
+
+34
+00:03:29.840 --> 00:03:32.200
+10 réplicas novas e depois vai
+
+35
+00:03:32.200 --> 00:03:34.300
+fazer a sua troca, o que vai acontecer?
+
+36
+00:03:34.480 --> 00:03:36.000
+eu vou ter que ter o dobro
+
+37
+00:03:36.000 --> 00:03:38.400
+de recurso que eu utilizo hoje
+
+38
+00:03:38.400 --> 00:03:39.740
+para esse deployment
+
+39
+00:03:39.740 --> 00:03:42.000
+ou então eu posso colocar também aqui
+
+40
+00:03:42.000 --> 00:03:43.600
+ele também funciona assim
+
+41
+00:03:43.600 --> 00:03:46.800
+colocar com 25%.
+
+42
+00:03:46.800 --> 00:03:52.580
+Ou seja, se eu tenho aqui 10, ele vai trabalhar aí por volta de 2, né?
+
+43
+00:03:52.580 --> 00:03:55.380
+Porque dividindo por 4 vai dar 2,5.
+
+44
+00:03:55.700 --> 00:03:59.100
+Ele vai arredondar, eu não lembro agora se ele arredonda para baixo ou para cima.
+
+45
+00:03:59.240 --> 00:04:00.320
+Eu acho que é para baixo.
+
+46
+00:04:01.120 --> 00:04:03.140
+Mas ele vai trabalhar com 2.
+
+47
+00:04:03.140 --> 00:04:08.760
+Se eu coloco aqui 50%, ele vai trabalhar com dois eu coloco aqui cinquenta por cento ele vai trabalhar
+
+48
+00:04:08.760 --> 00:04:16.140
+com cinco então a troca vai ser mais rápida só que em compensação vou consumir mais recurso o
+
+49
+00:04:16.140 --> 00:04:29.720
+Max ana verbo ele já me diz o seguinte quantos podes eu posso matar eu posso ter a menos do que o meu número desejado aqui, para poder fazer a troca.
+
+50
+00:04:29.900 --> 00:04:47.140
+Então, se eu coloco aqui,vas da versão 2, da versão seguinte,
+
+51
+00:04:47.560 --> 00:04:55.720
+para poder depois fazer a criação de mais, para poder depois, na verdade, matar mais dois e ir criando.
+
+52
+00:04:56.180 --> 00:05:00.720
+Então, quando eu boto o Max Unavailable e aqui, por exemplo, 0,
+
+53
+00:05:00.720 --> 00:05:07.980
+eu estou trabalhando só com a eliminação dos meus pods antigos, pode ser que
+
+54
+00:05:07.980 --> 00:05:09.800
+ele não funcione
+
+55
+00:05:09.800 --> 00:05:11.520
+de boa, inclusive aqui
+
+56
+00:05:11.520 --> 00:05:14.100
+se não me engano, não pode ser
+
+57
+00:05:14.100 --> 00:05:15.560
+0
+
+58
+00:05:15.560 --> 00:05:17.920
+se eu colocar o
+
+59
+00:05:17.920 --> 00:05:19.600
+max.ana.variable 0, porque
+
+60
+00:05:19.600 --> 00:05:21.540
+se eu coloco os dois 0
+
+61
+00:05:21.540 --> 00:05:23.640
+eu não consigo fazer essa troca
+
+62
+00:05:23.640 --> 00:05:28.460
+porque eu tenho que ter ali ou eu crio um a mais e vou matando o antigo.
+
+63
+00:05:28.640 --> 00:05:31.240
+Ou eu posso matar o antigo e coloco um novo.
+
+64
+00:05:31.740 --> 00:05:34.440
+Zero, zero assim, não funciona.
+
+65
+00:05:34.620 --> 00:05:35.840
+Ele já até diz aqui, ó.
+
+66
+00:05:35.880 --> 00:05:38.800
+Eu até coloquei aqui o mouse em cima e ele falou, ó.
+
+67
+00:05:39.440 --> 00:05:40.160
+Não pode.
+
+68
+00:05:40.160 --> 00:05:43.300
+E aqui embaixo, se eu bobear, deve ter a mesma coisa, ó.
+
+69
+00:05:47.080 --> 00:05:47.400
+This cannot be zero if MaxSurg is zero.
+
+70
+00:05:50.000 --> 00:05:50.540
+Aqui, default é 25%.
+
+71
+00:05:53.160 --> 00:05:53.560
+Então, sempre que eu não coloco aqui nada,
+
+72
+00:05:57.040 --> 00:05:57.420
+se eu colocar aqui como estava antes, sem nada,
+
+73
+00:06:01.300 --> 00:06:02.460
+ele já interpreta que é um rolling update com 25%. Certo?
+
+74
+00:06:03.040 --> 00:06:11.280
+Então, lembrando, MaxSurg, eu estou tô dando direito de criar novas instâncias réplicas a mais
+
+75
+00:06:11.280 --> 00:06:19.240
+em relação aqui o que eu desejo e quando boto max unavailable eu coloco para matar a quantidade aqui
+
+76
+00:06:19.240 --> 00:06:25.740
+em relação ao que eu desejo tá então use com sabed, você tem que analisar o que funciona
+
+77
+00:06:25.740 --> 00:06:28.180
+melhor para você no seu cenário,
+
+78
+00:06:28.300 --> 00:06:29.920
+se vale mais a pena você
+
+79
+00:06:29.920 --> 00:06:32.000
+criar réplicas a mais ou você
+
+80
+00:06:32.000 --> 00:06:34.060
+eliminar réplicas já existentes.
+
+81
+00:06:34.340 --> 00:06:35.980
+Porque se você deletar
+
+82
+00:06:35.980 --> 00:06:38.380
+aqui réplicas existentes
+
+83
+00:06:38.380 --> 00:06:39.840
+e você tiver com uma
+
+84
+00:06:39.840 --> 00:06:41.420
+carga alta de requisição,
+
+85
+00:06:41.780 --> 00:06:43.600
+você vai onerar mais
+
+86
+00:06:43.600 --> 00:06:48.880
+as réplicas que ainda não foram trocadas porque você
+
+87
+00:06:48.880 --> 00:06:56.380
+tem réplicas a menos e recebendo aí uma carga forte de requisição então nesse caso faz mais
+
+88
+00:06:56.380 --> 00:07:05.980
+sentido você colocar mais Max surge porque você precisa dar conta das requisições que ainda estão sendo disparadas ou se você
+
+89
+00:07:05.980 --> 00:07:12.100
+não tem recurso putz, teu cluster kubernetes está no máximo de recurso faz mais
+
+90
+00:07:12.100 --> 00:07:20.320
+sentido você colocar aqui zero e botar o max unavailable com algum valor para você
+
+91
+00:07:20.320 --> 00:07:27.680
+fazer essa troca lembrando cada escolha uma perda ok então beleza eu tenho aqui o meu
+
+92
+00:07:27.680 --> 00:07:36.000
+cronômetro vamos subir esse cara o bctr get all opa que eu não tenho nada só tenho o meu
+
+93
+00:07:36.000 --> 00:07:42.920
+serviço do kubernetes eu vou colocar aqui o 1 para a gente ver melhor essa troca aqui ver mais
+
+94
+00:07:42.920 --> 00:07:45.860
+mais mais lentamente essa troca.
+
+95
+00:07:46.000 --> 00:07:50.200
+Se eu colocar um valor muito alto, ele vai trocar muito rápido, a gente não vai ver aqui.
+
+96
+00:07:50.200 --> 00:07:55.120
+Depois eu troco esse cara, eu faço a troca, eu volto para a versão 1 aumentando,
+
+97
+00:07:55.640 --> 00:07:57.980
+e a gente vê como é que funciona.
+
+98
+00:07:58.140 --> 00:08:03.300
+Mas só para conseguir visualizar melhor aqui de primeira.
+
+99
+00:08:13.980 --> 00:08:19.880
+visualizar melhor aqui de primeira vou pegar aqui o ctrl apply f bota aqui a criação ó criou o meu deployment o meu ingress o service aqui eu não vou mudar em nada o ingress continua a mesma coisa o
+
+100
+00:08:19.880 --> 00:08:28.280
+service também não tem nada de diferente vamos dar uma olhada aqui ó o bctl get pods tá lá ó todos os
+
+101
+00:08:28.280 --> 00:08:36.200
+meus pods rodando o meu grafana ele não tem nada que eu ainda não estou ainda não disparei nenhuma
+
+102
+00:08:36.200 --> 00:08:51.160
+requisição para ele mas eu vou fazer aqui o mesmo loop que eu fiz no recreate, deixa eu até utilizar aqui o mesmo, while true do curl
+
+103
+00:08:51.160 --> 00:08:59.680
+connection timeout our cubedev IOSleep meio segundo done, mesmo script, não mudei nada
+
+104
+00:09:01.180 --> 00:09:08.240
+beleza, tá lá rodando, tá retornando um de boa daqui a pouquinho ele vai começar atualizar aqui
+
+105
+00:09:08.240 --> 00:09:15.900
+a lá já começou a popular vamos deixar ele popular aqui um pouquinho para ver essa troca acontecendo
+
+106
+00:09:15.900 --> 00:09:25.380
+deixa ele coletar aqui os dados daqui a pouquinho eu vou fazer essa troca tá aqui ó, já tem uma mostragem aqui bacana
+
+107
+00:09:25.380 --> 00:09:29.140
+só botei aqui um minuto de novo pra ficar mais linear
+
+108
+00:09:29.140 --> 00:09:34.140
+se eu quiser aqui mais precisão coloco o 5 de novo
+
+109
+00:09:34.140 --> 00:09:37.560
+só que ele dá uma oscilada forte né
+
+110
+00:09:37.560 --> 00:09:40.280
+porque a média é menor
+
+111
+00:09:40.280 --> 00:09:49.360
+mas sem problema, deixa eu colocar aqui um minuto novamente beleza eu vou agora fazer a
+
+112
+00:09:49.360 --> 00:10:14.340
+troca vem aqui deixa eu fechar diminuir aqui um pouquinho não cria e eu vou colocar aqui novamente só um dois assim como eu fiz no recreate, pubctl apply f deployment, executo, pubctl,
+
+113
+00:10:14.340 --> 00:10:21.820
+get pods, olha lá, ele vai fazendo a troca progressivamente, olha lá, ele vai terminando
+
+114
+00:10:21.820 --> 00:10:27.300
+alguns, vai rodando, aqui no caso ele já até fez a troca toda
+
+115
+00:10:27.300 --> 00:10:28.800
+ele vai lá, cria
+
+116
+00:10:28.800 --> 00:10:29.860
+e termina
+
+117
+00:10:29.860 --> 00:10:32.420
+um já está rodando, ele vai lá e termina
+
+118
+00:10:32.420 --> 00:10:34.300
+já até fez aqui
+
+119
+00:10:34.300 --> 00:10:35.780
+a troca toda
+
+120
+00:10:35.780 --> 00:10:37.480
+vamos dar uma olhada
+
+121
+00:10:37.480 --> 00:10:40.200
+aqui, você vê que
+
+122
+00:10:40.200 --> 00:10:43.200
+ele vai fazendo a troca progressiva
+
+123
+00:10:43.200 --> 00:10:44.180
+aqui, um
+
+124
+00:10:44.180 --> 00:10:46.180
+aí aqui diminui que diminuiu
+
+125
+00:10:46.180 --> 00:10:54.220
+diminuiu a versão 1 e aumentou a 2 e aqui ó aumentou aqui a 2 e foi
+
+126
+00:10:54.220 --> 00:11:02.680
+diminuindo a 1 e por aí vai ele vai fazendo isso progressivamente
+
+127
+00:11:02.680 --> 00:11:05.780
+você vê que com o range de 1 minuto eu tenho aqui
+
+128
+00:11:05.780 --> 00:11:08.260
+linear aqui, tranquilo
+
+129
+00:11:08.260 --> 00:11:10.920
+mostrando como é a troca
+
+130
+00:11:10.920 --> 00:11:12.220
+se eu colocar aqui 2
+
+131
+00:11:12.220 --> 00:11:14.580
+ele faz isso, ele mostra
+
+132
+00:11:14.580 --> 00:11:16.060
+ainda assim mais suave
+
+133
+00:11:16.060 --> 00:11:18.880
+ele vai pegando a média de 2 minutos
+
+134
+00:11:18.880 --> 00:11:20.480
+ele vai mostrando aqui
+
+135
+00:11:20.480 --> 00:11:22.280
+mais suave aqui
+
+136
+00:11:22.280 --> 00:11:24.180
+essa troca, se eu coloco aqui
+
+137
+00:11:24.180 --> 00:11:33.620
+o 5 a ele já mostra é de uma hora para outra porque
+
+138
+00:11:33.620 --> 00:11:46.920
+como a troca foi muito rápida já tinha imagem na máquina e aqui mostra diminuir aqui a amostragem de tempo, ele mostra aqui uma troca meio abrupta, né?
+
+139
+00:11:47.580 --> 00:11:56.280
+Mas aqui, ele bota praticamente como se fosse imediato, mas colocando aqui progressivamente,
+
+140
+00:11:57.120 --> 00:12:05.420
+a gente vê que não foi bem assim, ele foi lá e trocou de forma linear. Beleza?
+
+141
+00:12:07.100 --> 00:12:08.960
+Deixa eu colocar aqui novamente.
+
+142
+00:12:10.620 --> 00:12:12.720
+Aqui, 5 segundos.
+
+143
+00:12:16.380 --> 00:12:18.220
+Opa, botão errado.
+
+144
+00:12:19.020 --> 00:12:23.120
+Olha lá, ele mostra a troca acontecendo.
+
+145
+00:12:23.120 --> 00:12:29.420
+Em momento nenhum, eu tive time aqui da minha aplicação aqui ó
+
+146
+00:12:29.420 --> 00:12:40.140
+tá rodando direto, estão vendo? então é assim que funciona a troca com o rampage
+

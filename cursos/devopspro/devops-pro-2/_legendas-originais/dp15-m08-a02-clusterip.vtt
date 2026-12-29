@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+O service do tipo Cluster IP serve para gerar conexão entre pods dentro do Cluster Kubernetes.
+
+2
+00:00:07.460 --> 00:00:11.860
+Nada externo, não crio conexão externa, só dentro do Cluster Kubernetes.
+
+3
+00:00:12.320 --> 00:00:15.200
+Assim como esse exemplo aqui que eu estou mostrando para você.
+
+4
+00:00:15.840 --> 00:00:20.280
+Ele, no caso, tem o pod A e várias réplicas do pod B.
+
+5
+00:00:20.860 --> 00:00:27.620
+Para me comunicar com eles, eu tenho que utilizar o service do tipo Cluster IP, porque com
+
+6
+00:00:27.620 --> 00:00:33.320
+ele eu vou conseguir me comunicar diretamente com o service e o service vai gerar essa comunicação
+
+7
+00:00:33.320 --> 00:00:40.160
+com os pods e é claro fazer o balanceamento. Vamos dar uma olhada como é que funciona isso na prática.
+
+8
+00:00:40.160 --> 00:00:45.440
+Primeira coisa que tem que rolar aqui é um pod que eu tenha que me comunicar com ele.
+
+9
+00:00:45.800 --> 00:00:51.020
+Então eu vou criar aqui um deployment onde eu vou utilizar aquela API conversão
+
+10
+00:00:51.020 --> 00:00:58.420
+que a gente utilizou aí nos vídeos atrás, que converte de Celsius para Fahrenheit e de Fahrenheit para Celsius,
+
+11
+00:00:58.800 --> 00:00:59.700
+que é escrito em Node.
+
+12
+00:01:00.420 --> 00:01:02.800
+Eu vou criar aqui um deployment utilizando ele.
+
+13
+00:01:03.220 --> 00:01:09.440
+Eu só fiz uma pequena alteração que junto com o valor, ele vem também o nome da máquina.
+
+14
+00:01:09.700 --> 00:01:12.000
+Que no caso aqui vai ser o nome do pod.
+
+15
+00:01:12.380 --> 00:01:18.740
+Pra gente ver essa troca, esse balanceamento, a máquina que está respondendo aquela requisição que eu fiz.
+
+16
+00:01:19.840 --> 00:01:30.560
+Então vamos lá vou criar aqui o arquivo deployment.yaml
+
+17
+00:01:30.560 --> 00:01:36.500
+api-version tudo que eu mostrei no vídeo anterior
+
+18
+00:01:36.500 --> 00:01:44.760
+apps-p1-kind deployment
+
+19
+00:01:44.760 --> 00:01:54.040
+uma dica aqui que eu dou essa aqui ó começar a digitar e apertar o tab ele vai
+
+20
+00:01:54.040 --> 00:02:16.680
+autocompletar aqui um plugin do vs code é só tirar aqui ó limpar de boa aí agora eu só troco aqui ó api no caso aqui ó api também api o nome aqui também vou
+
+21
+00:02:16.680 --> 00:02:39.200
+botar api esses caras aqui eu vou tirar por enquanto e aqui eu vou colocar a imagem que é o kubedev.io api-conversão v1 machine-name
+
+22
+00:02:39.200 --> 00:02:47.140
+aí aqui eu tenho a imagem que retorna também o nome da máquina deixa eu conferir aqui
+
+23
+00:02:47.140 --> 00:03:10.980
+deployment beleza que template também tá certo é isso aí agora vou executar kubectl apply f beleza tá criado o ctr, get pod, tá lá pode ser criado
+
+24
+00:03:10.980 --> 00:03:16.020
+beleza esperar aí ficar pronto
+
+25
+00:03:16.020 --> 00:03:26.600
+ainda tá criando
+
+26
+00:03:29.840 --> 00:03:38.900
+e tá rodando mas agora eu quero saber o IP dessa desse pó mas agora
+
+27
+00:03:52.400 --> 00:03:58.960
+mas agora eu quero saber o IP desse cara, o id tá aqui ó eu tenho o IP desse pod no cluster, agora eu vou fazer um outro teste aqui, deixa eu abrir aqui um terminal, agora eu vou fazer a
+
+28
+00:03:58.960 --> 00:04:05.640
+mesma coisa que eu fiz lá na odd docker, eu criei um container e entrei em modo interativo fazer aqui a mesma coisa vou
+
+29
+00:04:05.640 --> 00:04:12.420
+criar um pode vou entrar em modo interativo dentro do container que eu tô criando aqui no meu pode
+
+30
+00:04:12.420 --> 00:04:29.720
+eu vou fazer aqui com tudo ctr e branco e e pty e image aqui eu vou utilizar aquela imagem ubuntu curl eu vou executar um curl para acessar
+
+31
+00:04:29.720 --> 00:05:07.640
+lá o pod que a gente acabou de criar então vamos lá substr iu substr não rubdev iu ubuntu curl o Ubuntu que eu... tem aqui o nome de ping test restart neverrm barra bim
+
+32
+00:05:07.640 --> 00:05:09.000
+barra bash
+
+33
+00:05:09.000 --> 00:05:11.720
+já entrei aqui em modo
+
+34
+00:05:11.720 --> 00:05:12.560
+interativo
+
+35
+00:05:12.560 --> 00:05:15.240
+e eu vou fazer agora
+
+36
+00:05:15.240 --> 00:05:16.120
+o curl
+
+37
+00:05:16.120 --> 00:05:19.440
+http
+
+38
+00:05:19.440 --> 00:05:20.880
+2.0
+
+39
+00:05:20.880 --> 00:05:22.940
+vou botar aqui ip
+
+40
+00:05:22.940 --> 00:05:24.980
+barra
+
+41
+00:05:24.980 --> 00:05:26.420
+temperatura barra temperatura
+
+42
+00:05:26.420 --> 00:05:29.880
+barra
+
+43
+00:05:29.880 --> 00:05:33.320
+Fahrenheit
+
+44
+00:05:33.320 --> 00:05:38.700
+para Celsius
+
+45
+00:05:38.700 --> 00:05:55.660
+para Celsius, vou converter 100 de Fahrenheit para Celsius, executo,
+
+46
+00:06:08.540 --> 00:06:18.440
+eu estou usando também a porta 8080 beleza aqui ó peguei aqui o valor e aqui a máquina se eu for olhar lá na minha lista aqui ó
+
+47
+00:06:18.440 --> 00:06:29.900
+diminuir a cadeia tá aqui ó o nome é equivalente só que agora eu vou criar um serviço do tipo cluster IP para
+
+48
+00:06:29.900 --> 00:06:49.900
+eu poder acessar esse pod diretamente sem utilizar o ip porque se eu fizer isso aqui ó por exemplo já não vai ser mais aquele IP, tá vendo? Já mudou. Aqui é o outro pod que tá em modo
+
+49
+00:06:49.900 --> 00:06:58.000
+interativo lá no terminal e aqui é o novo com IP diferente. Então ficar sempre mudando o IP
+
+50
+00:06:58.000 --> 00:07:07.740
+conforme for morrendo os pods e vindo outros, eu não vou conseguir acessar porque eu vou ter que cara não vou conseguir guardar os IPs pra poder acessar. Então
+
+51
+00:07:07.740 --> 00:07:51.880
+vou utilizar agora vez não, name api service lembra que eu falei que tudo gira em torno de labels e selectors no kubernetes
+
+52
+00:07:51.880 --> 00:08:11.240
+para selecionar os objetos aqui é a mesma coisa, vem aqui ó selector app API ele vai pegar todos
+
+53
+00:08:11.240 --> 00:08:48.020
+os pods que tem app igual API como label, então vem aqui ports, eu vou fazer agora o bind da porta. Opa, protocolo, vou botar aqui pegar a porta 8080 do meu pod
+
+54
+00:08:48.020 --> 00:08:51.380
+e vou apontar a porta 80 do meu service.
+
+55
+00:08:51.940 --> 00:08:54.220
+Agora, eu vou executar.
+
+56
+00:08:54.500 --> 00:08:59.860
+kubectl apply f service.
+
+57
+00:09:00.480 --> 00:09:02.100
+Criou o meu serviço.
+
+58
+00:09:02.300 --> 00:09:11.660
+Eu não coloquei aqui o tipo do serviço, do service, porque por default, quando eu não coloco, o type é cluster IP,
+
+59
+00:09:11.660 --> 00:09:27.100
+mas eu poderia colocar aqui type cluster IP, tranquilo, sem problema nenhum, vou executar aqui novamente, ele trocou, atualizou, mas não faria diferença.
+
+60
+00:09:27.480 --> 00:09:31.160
+Vou ver aqui, Kubectl, Get Services.
+
+61
+00:09:32.200 --> 00:09:33.920
+Aqui, o meu serviço.
+
+62
+00:09:34.560 --> 00:09:36.000
+Ele diz, Cluster IP.
+
+63
+00:09:36.960 --> 00:09:38.680
+Ele me dá o IP.
+
+64
+00:09:40.120 --> 00:09:42.360
+Aqui, o external IP, a gente vai ver lá na frente.
+
+65
+00:09:42.360 --> 00:09:47.020
+E a porta que eu estou utilizando se eu tirar isso aqui
+
+66
+00:09:48.880 --> 00:09:58.000
+e aplicar novamente vai ver que não faz diferença nenhuma mesma coisa não fez nada diferente
+
+67
+00:09:59.080 --> 00:10:12.660
+agora eu vou executar o ctrl lá no terminal utilizando o nome do meu service, eu vou utilizar aqui ó, o API service. Dou um curl aqui, curl, só que agora eu
+
+68
+00:10:12.660 --> 00:10:27.000
+utilizo o nome do service. service barra temperatura
+
+69
+00:10:29.300 --> 00:10:37.440
+paring height para Celsius
+
+70
+00:10:37.440 --> 00:10:53.520
+caso aqui, vou botar um outro valor 200 api service temperatura opa botei aqui errado agora foi tinha colocado aqui errado
+
+71
+00:10:53.520 --> 00:11:10.860
+mas aqui ó já pegou o service certinho tá aqui celsius e a máquina é exatamente a que está lá rodando, kubectl get pods, é o mesmo nome
+
+72
+00:11:10.860 --> 00:12:10.200
+agora vou fazer um teste aqui, eu vou replicar 30 escalou vou levantar aqui mais um pouquinho cat pods, está lá criando os meus pods, deixa eu terminar aqui, já criou, agora eu vou fazer aqui a mesma coisa, fazer o cão novamente, já foi uma máquina diferente, vou maximizar aqui,
+
+73
+00:12:12.400 --> 00:12:25.980
+ele vai trocando, porque o service vai fazendo o balanceamento entre os pods.
+
+74
+00:12:26.360 --> 00:12:33.860
+Então além dele expor todos os pods para mim, ele vai balanceando as cargas em cada pod.
+
+75
+00:12:34.080 --> 00:12:37.920
+Então é assim que funciona o service do tipo Cluster IP.
+

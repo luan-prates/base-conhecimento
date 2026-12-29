@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:02.770 --> 00:00:05.110
+Fala pessoal, bem-vindos a mais uma aula,
+
+2
+00:00:05.210 --> 00:00:07.690
+e nessa aula vamos falar sobre Ingest Pipeline.
+
+3
+00:00:08.390 --> 00:00:11.810
+Muitos de vocês devem estar se perguntando, mas Guilherme, cadê o Logstash?
+
+4
+00:00:12.050 --> 00:00:14.310
+Cadê o Logstash? Você não vai falar dele? Então,
+
+5
+00:00:14.430 --> 00:00:16.470
+o Logstash é um produto ainda da Elastic,
+
+6
+00:00:16.590 --> 00:00:21.250
+que vem ainda assim sendo amplamente utilizado em muitos ambientes produtivos,
+
+7
+00:00:21.350 --> 00:00:25.830
+porém, no decorrer dos anos ele vem sendo desestimulado.
+
+8
+00:00:26.290 --> 00:00:29.370
+Por que, Guilherme? Porque, de certa forma, ele é complexo,
+
+9
+00:00:29.370 --> 00:00:34.370
+ele é uma aplicação desenvolvida em Ruby, ele roda na JVM, mas tem uma linguagem,
+
+10
+00:00:34.370 --> 00:00:35.870
+uma sintaxe bem complexa,
+
+11
+00:00:35.870 --> 00:00:42.450
+e existem meios mais simples de se fazer o parsing dos dados previamente,
+
+12
+00:00:42.450 --> 00:00:44.270
+antes da ingestão, hoje em dia.
+
+13
+00:00:44.850 --> 00:00:49.870
+Primeiramente, a gente pode utilizar alguns processors dos nossos Elastic Agents,
+
+14
+00:00:49.930 --> 00:00:53.470
+que a gente vai conseguir ver um pouquinho mais detalhes nas próximas aulas.
+
+15
+00:00:54.080 --> 00:00:56.900
+mas principalmente por conta dessa feature que é a
+
+16
+00:00:56.900 --> 00:01:00.180
+Ingest Pipeline que roda no próprio Elasticsearch.
+
+17
+00:01:00.440 --> 00:01:02.300
+Eu não sei se vocês estão lembrados,
+
+18
+00:01:02.440 --> 00:01:07.580
+mas existe uma role que pode ser aplicada para um dos nodes do Elasticsearch,
+
+19
+00:01:07.700 --> 00:01:12.040
+justamente chamada ingest, e ela se aplica justamente nesse contexto.
+
+20
+00:01:12.640 --> 00:01:17.960
+Então, a role ingest e ingest pipeline nada mais é do que uma sequência de
+
+21
+00:01:17.960 --> 00:01:21.460
+processadores que transformam documentos na entrada antes de
+
+22
+00:01:21.460 --> 00:01:23.440
+indexar no índice ou no data stream.
+
+23
+00:01:23.870 --> 00:01:27.470
+Ou seja, a gente vai ter uma camada de processamento de dados.
+
+24
+00:01:28.140 --> 00:01:30.140
+antes da indexação acontecer. Então,
+
+25
+00:01:30.220 --> 00:01:32.440
+a gente consegue fazer parsing dos nossos dados,
+
+26
+00:01:32.600 --> 00:01:34.000
+a gente consegue aplicar filtros,
+
+27
+00:01:34.080 --> 00:01:37.220
+a gente consegue dropar eventos que nós não queríamos indexar.
+
+28
+00:01:37.420 --> 00:01:40.980
+Então, tudo isso é possível fazer diretamente no Elasticsearch,
+
+29
+00:01:41.120 --> 00:01:44.120
+de forma distribuída entre os diferentes nós,
+
+30
+00:01:44.280 --> 00:01:48.320
+ao invés de ter um servidor apartado simplesmente para fazer essa task.
+
+31
+00:01:48.820 --> 00:01:52.180
+Então, a Ingest Pipeline é muito útil nesse tipo de contexto,
+
+32
+00:01:52.220 --> 00:01:54.360
+na qual a gente pode passar aqui o nosso JSON.
+
+33
+00:01:54.750 --> 00:01:56.710
+E aqui a gente tem diversos processadores,
+
+34
+00:01:56.890 --> 00:02:00.630
+que são justamente os steps que a gente pode colocar na nossa
+
+35
+00:02:00.630 --> 00:02:03.730
+pipeline para processar nossos dados antes de
+
+36
+00:02:03.730 --> 00:02:05.670
+fazer a inserção deles no Elasticsearch.
+
+37
+00:02:05.850 --> 00:02:09.870
+Isso aqui seria o equivalente aos filtros que nós podemos aplicar no Logstash.
+
+38
+00:02:09.970 --> 00:02:13.570
+E só depois o documento vai ser armazenado lá no Elasticsearch,
+
+39
+00:02:13.730 --> 00:02:17.190
+tá bom? Tem como definir nossa ingest pipeline via API.
+
+40
+00:02:17.740 --> 00:02:21.300
+Tem como fazer ela também via UI de uma maneira mais simplificada.
+
+41
+00:02:21.420 --> 00:02:24.000
+E aqui a forma que ela é utilizada na
+
+42
+00:02:24.000 --> 00:02:28.160
+identificação é via query parameter na nossa API.
+
+43
+00:02:28.600 --> 00:02:32.600
+Eu vou mostrar para vocês na prática como isso funciona agora.
+
+44
+00:02:33.500 --> 00:02:34.880
+Tá bom? Então vamos lá.
+
+45
+00:02:36.690 --> 00:02:39.390
+Perfeito. Vamos lá para o nosso exemplo prático.
+
+46
+00:02:39.530 --> 00:02:42.690
+Aqui eu já tenho um index template criado para um data stream.
+
+47
+00:02:42.930 --> 00:02:46.870
+Tá bom? Se vocês não tiverem, vocês podem seguir esse mesmo template aqui, test.
+
+48
+00:02:47.610 --> 00:02:51.840
+E aqui... Eu estou definindo o index pattern como teste asterisco.
+
+49
+00:02:51.980 --> 00:02:56.020
+Estou definindo uma prioridade 600. E aqui eu tenho meus mappings definidos.
+
+50
+00:02:56.600 --> 00:02:59.020
+Porém, eu vou adicionar um mapping.
+
+51
+00:03:00.280 --> 00:03:04.620
+Aqui é a mais. Eu vou adicionar um mapping chamado IP.
+
+52
+00:03:05.580 --> 00:03:08.420
+E vou colocar do tipo IP.
+
+53
+00:03:11.210 --> 00:03:16.020
+Por que, Guilherme? Porque aqui eu quero fazer um teste com vocês. Então,
+
+54
+00:03:16.040 --> 00:03:18.400
+a primeira coisa que a gente vai fazer é criar a nossa ingest pipeline.
+
+55
+00:03:19.530 --> 00:03:22.530
+O que seria uma ingest pipeline? Como que a gente cria isso?
+
+56
+00:03:22.710 --> 00:03:26.770
+A gente vem aqui, tem uma API chamada _ingest, e
+
+57
+00:03:27.500 --> 00:03:29.540
+aqui pipeline.
+
+58
+00:03:30.690 --> 00:03:32.770
+Aqui a gente vai definir um nome para a nossa pipeline,
+
+59
+00:03:33.010 --> 00:03:35.350
+eu posso chamar ela de test gel,
+
+60
+00:03:35.530 --> 00:03:37.770
+você vai ver o porquê que eu estou chamando ela com esse nome.
+
+61
+00:03:39.100 --> 00:03:40.900
+Aqui no payload a gente vai definir,
+
+62
+00:03:40.920 --> 00:03:47.280
+a gente pode definir uma descrição, então aqui, extrair informação
+
+63
+00:03:47.790 --> 00:03:50.250
+de gel localização.
+
+64
+00:03:52.040 --> 00:03:54.000
+E aqui eu posso definir meus processors.
+
+65
+00:03:54.360 --> 00:03:56.040
+O que eu vou fazer aqui nos meus processors?
+
+66
+00:03:56.200 --> 00:03:58.840
+Aqui é justamente onde eu vou definir o passo
+
+67
+00:03:58.840 --> 00:04:00.560
+a passo que será executado na minha pipeline.
+
+68
+00:04:01.200 --> 00:04:04.440
+Se eu abrir aspas,
+
+69
+00:04:04.440 --> 00:04:07.060
+você vai ver todos os processors disponíveis que eu tenho para uso.
+
+70
+00:04:07.360 --> 00:04:09.880
+Eu vou utilizar dois processors nesse nosso caso.
+
+71
+00:04:09.940 --> 00:04:11.240
+Eu vou utilizar o processor set.
+
+72
+00:04:11.740 --> 00:04:14.680
+O set é justamente para que a gente possa adicionar
+
+73
+00:04:14.680 --> 00:04:17.880
+novos campos ao nosso documento que vai ser ingerido.
+
+74
+00:04:18.120 --> 00:04:20.990
+Então vamos supor... que eu tenha que adicionar alguma tag,
+
+75
+00:04:21.170 --> 00:04:22.930
+que eu tenha que adicionar alguma label para os
+
+76
+00:04:22.930 --> 00:04:25.290
+meus documentos para identificar o centro de custo.
+
+77
+00:04:25.590 --> 00:04:27.690
+Então, eu posso colocar aqui, por exemplo, tag.
+
+78
+00:04:29.410 --> 00:04:31.650
+E aqui eu posso colocar COI, por exemplo,
+
+79
+00:04:31.810 --> 00:04:35.050
+centro de excelência. Só dando aqui um exemplo.
+
+80
+00:04:35.450 --> 00:04:40.610
+Então, para todos os documentos que forem ingeridos utilizando essa pipeline,
+
+81
+00:04:41.010 --> 00:04:44.190
+por mais que ele não tenha esse campo no payload dele,
+
+82
+00:04:44.370 --> 00:04:48.270
+esse campo será adicionado antes do processo de ingestão.
+
+83
+00:04:49.030 --> 00:04:51.570
+Outra coisa que nós vamos fazer aqui, que esse é bem interessante,
+
+84
+00:04:51.810 --> 00:04:53.690
+é justamente o processo de GeoIP.
+
+85
+00:04:54.590 --> 00:04:57.590
+Como é que ele funciona? Eu vou definir qual campo vai ter um IP.
+
+86
+00:04:58.110 --> 00:04:59.990
+Então aqui no meu caso vai ser o campo IP.
+
+87
+00:05:00.650 --> 00:05:04.270
+E a partir disso ele vai extrair esse IP e
+
+88
+00:05:04.270 --> 00:05:07.410
+conseguir fazer uma consulta para extrair a geolocalização dele.
+
+89
+00:05:07.710 --> 00:05:09.510
+Então primeiramente vamos criar nossa pipeline.
+
+90
+00:05:11.170 --> 00:05:15.250
+Pipeline criada. Então vamos aqui tentar criar o nosso DataStream agora.
+
+91
+00:05:16.620 --> 00:05:20.680
+Então vamos aqui dar um post. Eu vou chamar ele de... Teste gel.
+
+92
+00:05:21.600 --> 00:05:25.040
+Lembrando que esse nome aqui do meu data stream ainda dá match com
+
+93
+00:05:25.040 --> 00:05:27.320
+o index pattern que eu defini aqui no meu index template.
+
+94
+00:05:27.680 --> 00:05:32.780
+Então esse index template será acionado. Colocarei aqui doc.
+
+95
+00:05:34.940 --> 00:05:37.080
+Aqui eu colocarei um timestamp,
+
+96
+00:05:37.080 --> 00:05:41.380
+porque ele é um campo obrigatório quando a gente trabalha com data streams.
+
+97
+00:05:44.390 --> 00:05:46.630
+3 do 3, 6
+
+98
+00:05:47.810 --> 00:05:49.410
+horas da manhã. Vou
+
+99
+00:05:50.340 --> 00:05:53.790
+colocar aqui nome, e ler.
+
+100
+00:05:54.860 --> 00:05:58.880
+Nem vou adicionar nada no campo valor, e vou adicionar aqui p. Tá bom?
+
+101
+00:05:59.440 --> 00:06:00.560
+Vou adicionar aqui um IP.
+
+102
+00:06:01.340 --> 00:06:03.780
+E para o IP eu vou adicionar esse valor.
+
+103
+00:06:05.490 --> 00:06:07.050
+Eu vou adicionar um valor qualquer.
+
+104
+00:06:07.810 --> 00:06:10.070
+Então vamos aqui na própria documentação do Elastic.
+
+105
+00:06:11.160 --> 00:06:12.460
+Já o IP Processor.
+
+106
+00:06:13.620 --> 00:06:15.680
+E tem um IP aqui utilizado como exemplo.
+
+107
+00:06:16.060 --> 00:06:19.990
+Então vamos ver aqui. Eu vou pegar esse IP aqui. Vamos lá.
+
+108
+00:06:23.840 --> 00:06:26.140
+Perfeito. Adicionei meu IP. Só que o que acontece?
+
+109
+00:06:27.240 --> 00:06:31.640
+Se eu fizer só esse comando aqui, a minha pipeline não vai ser executada,
+
+110
+00:06:31.680 --> 00:06:33.880
+porque em nenhum momento eu estou pedindo que ela
+
+111
+00:06:33.880 --> 00:06:36.340
+seja utilizada durante esse processo de indexação.
+
+112
+00:06:36.700 --> 00:06:38.500
+Para que ela seja utilizada aqui,
+
+113
+00:06:38.600 --> 00:06:42.000
+eu preciso passar aqui um sinal de interrogação e colocar pipeline.
+
+114
+00:06:42.940 --> 00:06:47.300
+E eu coloco aqui igual o nome da minha pipeline que eu criei, que é test-gel.
+
+115
+00:06:47.840 --> 00:06:49.960
+Com essa configuração aqui...
+
+116
+00:06:50.240 --> 00:06:53.540
+Isso quer dizer que no momento que eu for inserir esse documento,
+
+117
+00:06:53.540 --> 00:06:56.360
+primeiro ele vai ser processado pela pipeline e só
+
+118
+00:06:56.360 --> 00:06:58.940
+depois ele será ingerido no meu data stream.
+
+119
+00:06:59.180 --> 00:07:00.600
+Vamos ver se isso aqui vai funcionar.
+
+120
+00:07:02.800 --> 00:07:04.960
+Funcionou, meu documento foi criado com sucesso
+
+121
+00:07:04.960 --> 00:07:06.720
+e agora vamos ver algumas peculiaridades.
+
+122
+00:07:08.210 --> 00:07:11.950
+Então vamos aqui, dar um get test-gel.
+
+123
+00:07:13.180 --> 00:07:17.800
+Se eu der um search para ver os meus documentos, olha que legal, tem um documento.
+
+124
+00:07:18.120 --> 00:07:22.690
+Então vamos lá, primeira coisa, foi adicionado um campo extra chamado tag.
+
+125
+00:07:23.210 --> 00:07:25.410
+com o valor COE, de centro de excelência.
+
+126
+00:07:25.650 --> 00:07:27.710
+Isso aqui foi adicionado pela minha pipeline.
+
+127
+00:07:28.150 --> 00:07:31.970
+E a outra coisa que é muito legal é justamente a questão da geolocalização.
+
+128
+00:07:32.230 --> 00:07:34.970
+Então, a partir do IP que eu forneci para ele,
+
+129
+00:07:35.050 --> 00:07:38.570
+ele conseguiu extrair informações de geolocalização referentes àquele IP,
+
+130
+00:07:38.650 --> 00:07:44.110
+sendo até mesmo latitude e longitude, o país, a região, a cidade,
+
+131
+00:07:44.270 --> 00:07:49.650
+até mesmo o código aqui da região e o continente na qual aquele IP está localizado.
+
+132
+00:07:51.130 --> 00:07:54.150
+A Inject Pipeline nos fornece muito poder de processamento
+
+133
+00:07:54.150 --> 00:07:57.270
+e enriquecimento dos nossos dados utilizando o próprio
+
+134
+00:07:57.270 --> 00:08:00.270
+Elasticsearch sem depender de uma ferramenta terceira para isso ou
+
+135
+00:08:00.270 --> 00:08:02.910
+até mesmo do Logstash instalado no servidor apartado.
+
+136
+00:08:03.470 --> 00:08:05.210
+Todas as nossas integrações,
+
+137
+00:08:05.310 --> 00:08:09.350
+elas utilizam Inject Pipelines para fazer o parsing dos dados porque
+
+138
+00:08:09.350 --> 00:08:12.650
+é uma forma muito simples e performática de aplicar esse procedimento.
+
+139
+00:08:12.910 --> 00:08:16.370
+E a gente vai estar abordando isso em mais detalhes nas nossas próximas aulas.
+
+140
+00:08:16.650 --> 00:08:19.790
+Era isso que eu tinha por hoje, pessoal, aguardo vocês na próxima aula.
+

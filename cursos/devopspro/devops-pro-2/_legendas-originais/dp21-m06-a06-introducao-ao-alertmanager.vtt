@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.400
+Bom, então agora vamos falar aqui sobre o último componente do Prometheus, que é o Alert Manager. E por que o Alert Manager, por mais que ele seja o último componente do Prometheus, ele é tão importante? Porque você viu aqui junto comigo, que na aula anterior, que o Prometheus não vai fazer o gerenciamento de alerta, ou melhor,
+
+2
+00:00:23.400 --> 00:00:44.750
+ele não vai fazer o gerenciamento das notificações. O Prometheus não envia notificações. O Prometheus detecta o problema utilizando os Alert Rules que a gente configurou e quem vai comunicar o problema é o Alert Manager. É o Alert Manager que envia as notificações.
+
+3
+00:00:44.750 --> 00:01:02.550
+E dessa forma eu tenho o que? Separação de responsabilidade. Imagina tudo ali no Prometheus. Você colocar o scrap, armazenamento, já tem ali a consulta. Imagina você ter a notificação ali também. Fica tudo concentrado numa única ferramenta.
+
+4
+00:01:02.550 --> 00:01:17.830
+Até a disponibilidade das métricas, eu tenho vários componentes da arquitetura do Prometheus. Então você ter essa separação de responsabilidade é uma boa prática. Inclusive, vou te falar, você pode utilizar o Alert Manager
+
+5
+00:01:17.830 --> 00:01:44.450
+para disparar outros tipos de notificações fora do Prometheus. Você consegue fazer isso também via API. Então, cara, você tem essa separação de responsabilidade. E aí, cara, você consegue ser muito mais assertivo na hora de disparar os seus alertas e também na hora de gerenciar, certo? Então, o Alert Manager, além de fazer esse gerenciamento de notificação, ele tem alguns recursos
+
+6
+00:01:44.450 --> 00:02:10.340
+que vai me ajudar a ter muito mais eficiência na hora de gerenciar essas notificações. Então, tem cinco problemas aqui que o Alert Manager vai resolver em relação a isso, que são os recursos dele. Primeiro é o agrupamento. Imagina o seguinte, cara, você tem ali diversos alertas, banco de dados, você tem ali, cara, API, serviços externos e por aí vai. Imagina
+
+7
+00:02:10.340 --> 00:02:40.070
+Se você, num cenário assim mais caótico, que esteja tendo algum problema caótico, você receber uma porrada de notificações separadamente. E tudo relacionado ao mesmo sistema. Você tem um sistema, deu pane geral, enfim. E cara, ao invés de receber tudo junto, você começa a receber uma porrada de notificação sozinha, independente, espalhada. Cara, você agrupar esses problemas fica ruim.
+
+8
+00:02:40.070 --> 00:02:55.080
+O Alert Manager tem um recurso de agrupamento, onde você consegue agrupar alertas relacionadas a uma única notificação. Então se eu tenho vários alertas de um único sistema, você pode utilizar o agrupamento.
+
+9
+00:02:55.080 --> 00:03:15.060
+e aí ele vai mandar uma única notificação com todas as informações. E aí quando a gente fala hoje inteligência artificial, cara, você pegar todas essas informações e disparar de uma única vez para o seu agente de IA, cara, você tá dando um contexto completo para ele ou também para a sua equipe, certo?
+
+10
+00:03:15.060 --> 00:03:42.280
+Outro ponto importante, notificações duplicadas. Você tem no Alert Manager recurso onde ele evita mandar notificações de forma duplicada, principalmente em ambiente de alta disponibilidade. E tem um outro recurso que esse aqui é sensacional, que é o silenciamento. Imagine o seguinte, você está fazendo uma manutenção planejada em uma aplicação,
+
+11
+00:03:42.280 --> 00:04:02.190
+Você está fazendo manutenção no banco, ou algum serviço está indisponível, está passando por uma atualização, uma mudança, enfim. Você sabe desse problema. E aí, putz, isso vai disparar uma série de alertas. Um único sistema fora pode disparar uma série de alertas.
+
+12
+00:04:02.190 --> 00:04:18.760
+E aí, cara, imagina a galera que tá de plantão ou então, pô, a galera que tá trabalhando em outra coisa ficar recebendo esses alertas sem necessidade porque tá em manutenção. Então, você consegue silenciar notificações temporariamente.
+
+13
+00:04:18.760 --> 00:04:42.080
+em uma janela de manutenção você pode silenciar as notificações e aí cara você vai conseguir fazer manutenção sem interromper ninguém sem ninguém ficar recebendo notificação e aí passou aquele período você consegue desligar ou colocar um timing para isso não período de silenciamento e aí você depois segue tranquilamente vai estar funcionando depois da manutenção
+
+14
+00:04:42.080 --> 00:05:11.650
+Beleza. Outro ponto importante é o roteamento baseado em Labels. A gente vai ver isso. Nós temos ali os alertas, as regras e temos os Receivers. E aí com o Alert Manager eu consigo disparar as minhas notificações para vários canais diferentes de notificação. Eu posso disparar para Telegram, para Slack. Eu posso disparar para Discord. Cara, tem diversas formas de disparar com o Alert Manager.
+
+15
+00:05:11.650 --> 00:05:31.360
+E um outro ponto legal também é quando você consegue inibir as notificações. O que é isso? O que é esse inibir? Digamos que você tenha um projeto, aqui no caso o TecCommerce. O nosso TecCommerce é uma aplicação web que depende do banco de dados Postgre, certo?
+
+16
+00:05:31.360 --> 00:05:53.730
+o banco de dados fora, ele vai gerar indisponibilidade ali na minha aplicação, certo? Vai gerar a minha indisponibilidade. Pô, faz sentido eu acionar a equipe de desenvolvimento sabendo que o problema tá no banco de dados? Eu tô, sei lá, com um problema ali na consulta do banco de dados, o meu banco de dados tá fora? Não faz sentido, né?
+
+17
+00:05:53.730 --> 00:06:23.210
+Então eu consigo criar aqui regras. Eu consigo criar uma hierarquia onde o fato de estar disparando um alerta ele inibe outros alertas de serem disparados. Ou seja, se o banco está fora eu não preciso notificar a equipe de aplicação porque eu já sei que o problema é no banco. Eu vou chamar ali DBA, equipe de infra e tudo mais. Então são alguns recursos que o Alert Manager me fornece que facilitam a gestão das minhas notificações.
+
+18
+00:06:23.210 --> 00:06:44.510
+E como é que funciona a arquitetura do Alert Manager? Eu vou ter aqui o meu Proneteus, detectando um problema, gerando um alerta. Ele vai enviar esse alerta para o meu Alert Manager. O Alert Manager vai utilizar esses recursos aqui dele de adupramento, de silenciamento, roteamento, inibição.
+
+19
+00:06:44.510 --> 00:07:04.050
+Certo. E aí vai enviar aqui pra ser disparado as notificações, meus Receivers. E de novo, posso utilizar Slack, Webhook. Então eu posso, cara, integrar o meu Alert Manager diretamente com um N8n da vida. Posso colocar num agente de IA.
+
+20
+00:07:04.050 --> 00:07:22.610
+Posso colocar em algum outro canal de comunicação que o Prometheus não tenha suporte direto, não tenha suporte nativo. Eu tenho uma série de formas de receber essas minhas notificações, além dos que já existem no Prometheus. Cara, tendo o Webhook, você pode fazer o que você quiser.
+
+21
+00:07:22.610 --> 00:07:50.890
+Certo? E para fazer as configurações no Alert Manager, você precisa ter alguns conceitos na cabeça, alguns conceitos fundamentais para você fazer a configuração e a definição da maneira correta. Primeira coisa, você tem que saber definir as rotas. O que são as rotas? As rotas são o direcionamento que você vai dar para os alertas recebidos pelo Prometheus, ou melhor, recebidos do Prometheus.
+
+22
+00:07:50.890 --> 00:08:12.140
+Lembra que eu falei que o Prometheus tem lá a configuração de Labels, onde eu coloco elemento e chave valor para classificar o meu alerta? Pois é, quando eu recebo do Prometheus esses alertas, aquelas Labels vão definir as rotas que eu vou fazer aqui de alerta.
+
+23
+00:08:12.140 --> 00:08:38.890
+Cada rota vai ter o seu Receiver, que vai ser o destino, vai ser para onde eu vou enviar as notificações, vai ser para o Slack, vai ser ali para o Telegram, vai ser ali para, sei lá, para o meu Pagedut, vai ser para um Webhook, tudo isso eu defino aqui no meu Receiver, certo? O Matcher vai ser a regra que eu vou colocar para filtrar por Label os meus alertas.
+
+24
+00:08:38.890 --> 00:08:54.750
+Cada rota vai ter o seu matcher, vai ter o seu filtro, certo? E eu vou definir também as minhas regras de agrupamento, para eu agrupar as notificações. Vai ficar mais claro quando eu mostrar aqui o arquivo de configuração.
+
+25
+00:08:54.750 --> 00:09:23.030
+Toda a configuração é feita num arquivo YAML, da mesma forma que eu fiz com Prometheus, com Asus, com os alertas e tudo mais. Então, aqui é da mesma forma. Eu tenho as seções globais, onde eu vou colocar as regras globais aqui do meu arquivo. Então, aqui eu estou colocando a minha rota global, onde eu estou botando aqui o meu recívio, que vai ser o meu destino. Estou botando aqui a regra de agrupamento.
+
+26
+00:09:23.030 --> 00:09:39.520
+Aqui eu estou agrupando pelo nome do alerta e também pelo serviço. Então eu consigo agrupar aqui pela minha aplicação. O tempo que eu vou botar aqui para ele aguardar, o intervalo de agrupamento e o tempo, aqui esse repeat interval, é o tempo que eu vou esperar.
+
+27
+00:09:39.520 --> 00:09:54.740
+esperar para disparar novamente um alerta para também não ficar mandando várias vezes o mesmo alerta e putz a galera tá lá trabalhando tá fazendo a manutenção e aí aqui eu tenho as minhas regras de rota que vão ser aqui ó e aí eu tenho aqui os matches
+
+28
+00:09:54.740 --> 00:10:22.480
+que vão ser aqui os filtros que eu vou colocar e aí cada um desses caras é uma regra de roteamento então por exemplo aqui ó sempre que um alerta tivesse habilidade crítica ele vai cair nessa rota aqui e aí o Receiver que é esse cara aqui que vai disparar vai ser aqui ó o Slack certo então aqui ó eu tenho o Receiver eu tenho aqui as rotas isso aqui é a rota padrão e eu tenho aqui os canais de notificação
+
+29
+00:10:22.480 --> 00:10:49.500
+a gente vai ver mais na prática isso e vai ficar mais claro como fazer isso aqui, certo? Bom, então, cara, um ponto muito importante. Como esse cara aqui é um arquivo, é importante você deixar isso versionado, você colocar isso junto no seu arquivo de configuração e também lá no caso do Kubernetes, você pode colocar num config map e por aí vai, beleza? Bom, então é isso.
+
+30
+00:10:49.500 --> 00:10:54.980
+Certo? Eu quero agora mostrar para você como fazer isso aqui na prática.
+

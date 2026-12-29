@@ -1,0 +1,234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.560
+Fala aí, beleza? Seja bem-vindo, seja bem-vinda a mais esse capítulo aqui no nosso curso de GitOps e Argo CD.
+
+2
+00:00:06.900 --> 00:00:11.780
+Esse capítulo aqui é o capítulo de gerenciamento de sincronização. Por que isso?
+
+3
+00:00:12.120 --> 00:00:18.300
+No capítulo anterior, a gente viu mais sobre uma introdução no conceito de applications,
+
+4
+00:00:18.500 --> 00:00:27.560
+os primeiros passos para sincronizar a nossa aplicação com o Argo CD, fazer com que o estado desejado lá no repositório
+
+5
+00:00:27.560 --> 00:00:32.120
+seja o estado corrente no nosso cluster Kubernetes.
+
+6
+00:00:32.120 --> 00:00:38.640
+A gente viu, inclusive, como utilizar os templates, Helm, Customize e também o arquivo YAML,
+
+7
+00:00:38.920 --> 00:00:42.000
+mas a gente fez tudo isso de uma forma simples.
+
+8
+00:00:42.300 --> 00:00:46.180
+Fizemos a sincronização de forma manual criamos ali o
+
+9
+00:00:46.180 --> 00:00:52.540
+application mas todo o processo de atualização era feito manualmente tinha que ir ali e fazer
+
+10
+00:00:52.540 --> 00:01:01.000
+a sincronização no painel web do Argo CD e cara tá longe de ser a melhor forma então esse capítulo
+
+11
+00:01:01.000 --> 00:01:13.000
+que eu vou mostrar para você mais sobre sincronização automática. Nós vamos ver também sobre self-healing, como configurar o webhook para conseguir ter uma sincronização em tempo real.
+
+12
+00:01:13.380 --> 00:01:15.280
+Então tem muita coisa para ver nesse capítulo.
+
+13
+00:01:15.280 --> 00:01:22.520
+Mas antes da gente ir para as aulas mesmo, é importante você ter o ambiente criado na sua máquina.
+
+14
+00:01:22.700 --> 00:01:28.340
+Ter tudo o que é necessário para poder fazer aqui as aulas
+
+15
+00:01:28.340 --> 00:01:34.580
+então todo capítulo vai ter um ambiente inicial e eu vou te mostrar aqui o desse capítulo agora
+
+16
+00:01:34.580 --> 00:01:42.020
+eu vou compartilhar aqui a minha tela e é importante você ter aqui um cluster kubernetes
+
+17
+00:01:42.020 --> 00:01:47.040
+se eu vir aqui agora o clube CTL get nodes, eu tenho aqui um cluster Kubernetes criado.
+
+18
+00:01:47.460 --> 00:01:50.960
+Esse cluster Kubernetes está rodando no AKS.
+
+19
+00:01:51.060 --> 00:01:53.360
+Eu estou utilizando aqui o ambiente Azure.
+
+20
+00:01:53.360 --> 00:01:56.000
+Estou rodando o cluster Kubernetes como um serviço.
+
+21
+00:01:56.320 --> 00:02:01.000
+Você pode rodar no EKS, no GKE, DigitalOcean,
+
+22
+00:02:01.280 --> 00:02:06.560
+local na sua máquina com o K3D ou o Kind, não importa.
+
+23
+00:02:06.680 --> 00:02:08.200
+Pode rodar no datacenter também.
+
+24
+00:02:08.660 --> 00:02:11.800
+O que importa é você ter um cluster Kubernetes rodando.
+
+25
+00:02:12.080 --> 00:02:16.460
+Outro ponto importante também é ter já o Argo CD instalado.
+
+26
+00:02:16.740 --> 00:02:19.760
+A gente já tem aqui um capítulo de instalação do Argo CD.
+
+27
+00:02:19.860 --> 00:02:26.160
+Eu não vou mostrar isso em todos os capítulos, então aqui eu já tenho o
+
+28
+00:02:26.160 --> 00:02:27.080
+Argo CD
+
+29
+00:02:27.080 --> 00:02:29.620
+rodando no namespace
+
+30
+00:02:29.620 --> 00:02:31.920
+Argo CD, certo?
+
+31
+00:02:32.060 --> 00:02:33.960
+É a instalação simples, então você
+
+32
+00:02:33.960 --> 00:02:35.860
+pode utilizar a instalação simples ou
+
+33
+00:02:35.860 --> 00:02:37.940
+com alta disponibilidade, não tem
+
+34
+00:02:37.940 --> 00:02:39.940
+problema, se você tiver qualquer dúvida
+
+35
+00:02:39.940 --> 00:02:41.760
+na hora de instalar o Argo CD
+
+36
+00:02:41.760 --> 00:02:43.460
+é só você voltar no capítulo
+
+37
+00:02:43.460 --> 00:02:45.080
+de instalação, então você precisa ter Cluster Kubernetes com o Argo CD, é só você voltar no capítulo de instalação.
+
+38
+00:02:45.420 --> 00:02:48.840
+Então você precisa ter Cluster Kubernetes com o Argo CD rodando.
+
+39
+00:02:49.000 --> 00:02:50.540
+Onde está rodando? Não importa.
+
+40
+00:02:50.680 --> 00:02:54.060
+Pode ser local, pode ser Azure Service, pode ser on-premise, não tem problema.
+
+41
+00:02:54.560 --> 00:03:00.820
+Além disso, nós vamos utilizar também aqui um repositório para ter a base de verdade,
+
+42
+00:03:00.960 --> 00:03:06.660
+para garantir a declaração do meu deployment do meu
+
+43
+00:03:06.660 --> 00:03:13.920
+service para rodar aqui no caso eu vou utilizar aqui ó esse aqui como base que
+
+44
+00:03:13.920 --> 00:03:19.500
+é o web color deploy ele tá lá no repositório do cubedev e como a gente
+
+45
+00:03:19.500 --> 00:03:29.120
+vai atualizar aqui vai alterar o aqui a declaração do meu do meu depoimento aqui do meu arquivo de
+
+46
+00:03:29.120 --> 00:03:37.520
+depoimento é importante você não utilizar direto esse repositório então faz um forte aqui ó vem
+
+47
+00:03:37.520 --> 00:03:46.480
+aqui ó forte faz um forte bota na sua conta que nem eu estou fazendo aqui, para você conseguir utilizar aqui, fazer as alterações
+
+48
+00:03:46.480 --> 00:03:47.900
+no manifesto,
+
+49
+00:03:48.000 --> 00:03:50.060
+para ver realmente a coisa
+
+50
+00:03:50.060 --> 00:03:51.860
+funcionando. Então, pega esse
+
+51
+00:03:51.860 --> 00:03:53.940
+repositório como base e já
+
+52
+00:03:53.940 --> 00:03:56.060
+faz o fork. Se você já assistiu
+
+53
+00:03:56.060 --> 00:03:58.060
+os capítulos anteriores, pode
+
+54
+00:03:58.060 --> 00:03:59.800
+ser que você já tenha o fork
+
+55
+00:03:59.800 --> 00:04:02.000
+desse repositório, que é
+
+56
+00:04:02.000 --> 00:04:03.980
+exatamente o que a gente utilizou também.
+
+57
+00:04:04.100 --> 00:04:06.840
+Então, só verifica se a estrutura
+
+58
+00:04:06.840 --> 00:04:13.500
+tá igual para a gente continuar aqui, fechado? Então agora com o ambiente configurado vamos para aula.
+

@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.540
+Antes de a gente ver na prática como trabalhar com o Docker Network,
+
+2
+00:00:03.840 --> 00:00:07.360
+vamos entender primeiro o que forma a network no Docker.
+
+3
+00:00:07.680 --> 00:00:11.720
+E quando a gente fala em rede no Docker, eu tenho dois elementos que são muito importantes.
+
+4
+00:00:12.060 --> 00:00:18.940
+Eu tenho o Container Network Model, que é a definição de como trabalhar com rede no Docker,
+
+5
+00:00:19.180 --> 00:00:23.560
+e também eu tenho a LibNetwork, que é a implementação desse modelo.
+
+6
+00:00:23.560 --> 00:00:29.800
+É importante falar que a LibNetwork é um módulo que faz parte do projeto MOB,
+
+7
+00:00:29.800 --> 00:00:34.860
+aquele projeto que é utilizado como base, open source, movido pela comunidade,
+
+8
+00:00:35.240 --> 00:00:39.080
+que é utilizado como base lá para o Docker Deep, o Docker Demon.
+
+9
+00:00:39.340 --> 00:00:43.800
+Então, a implementação de rede desse modelo é no LibNetwork.
+
+10
+00:00:44.680 --> 00:00:46.840
+E é importante falar que o
+
+11
+00:00:46.840 --> 00:00:53.080
+CNM, que é o Container Network Model, ele tem alguns elementos na sua definição
+
+12
+00:00:53.080 --> 00:00:59.080
+que eu vou te mostrar agora. O primeiro elemento é o sandbox, ele é o isolamento
+
+13
+00:00:59.080 --> 00:01:06.660
+da minha camada de network, da minha stack de network. Dentro do sandbox, eu vou ter todos os elementos
+
+14
+00:01:06.660 --> 00:01:14.660
+ali de rede de uma forma isolada. Basicamente, o sandbox é o seu container. Lembra que quando
+
+15
+00:01:14.660 --> 00:01:23.540
+eu executei lá atrás, na introdução, o one share, eu poderia isolar o meu processo a nível de processo,
+
+16
+00:01:23.540 --> 00:01:26.280
+a nível de rede e a nível de usuário?
+
+17
+00:01:26.400 --> 00:01:32.980
+Então, aqui o sandbox é o container sendo executado de forma isolada a nível de processo,
+
+18
+00:01:33.420 --> 00:01:36.480
+de usuário, de network e de diversas outras coisas.
+
+19
+00:01:36.720 --> 00:01:37.700
+Ele é o sandbox.
+
+20
+00:01:38.420 --> 00:01:42.460
+Comparando aqui com o nosso mundo de computação tradicional que eu mostrei antes,
+
+21
+00:01:42.820 --> 00:01:49.240
+você pode pensar no sandbox como se fosse uma máquina, como se fosse um dispositivo que você vai ligar na rede,
+
+22
+00:01:49.240 --> 00:01:58.420
+certo? Então, puxando aqui o sandbox, certo? Ele é o meu isolamento, isolamento de
+
+23
+00:01:58.420 --> 00:02:05.280
+rede. E aí eu vou colocar aqui, entre parênteses para ficar mais claro
+
+24
+00:02:05.280 --> 00:02:12.360
+vou botar aqui que ele é quem ele é o meu com o treino certo e aí beleza eu
+
+25
+00:02:12.360 --> 00:02:17.280
+tenho ali a minha camada de isolamento de rede tendo aí o meu dispositivo que eu
+
+26
+00:02:17.280 --> 00:02:20.700
+quero conectar na rede o que eu vou ter que ter eu preciso ter
+
+27
+00:02:20.700 --> 00:02:25.280
+o meu dispositivo de rede para conectar, eu tenho que ter ali a minha
+
+28
+00:02:25.280 --> 00:02:31.580
+placa de rede espetada na minha máquina ou eu preciso ter o meu endpoint
+
+29
+00:02:31.580 --> 00:02:38.480
+vinculado ao sandbox que nada mais é do que uma interface virtual de rede é como
+
+30
+00:02:38.480 --> 00:02:50.540
+se eu tivesse pegando uma placa de rede virtual espetando lá no meu container. É importante de falar que eu posso ter mais de um endpoint em um container.
+
+31
+00:02:51.220 --> 00:02:53.720
+Então, o endpoint, o que ele é?
+
+32
+00:02:53.860 --> 00:02:55.120
+Vamos colocar aqui.
+
+33
+00:02:55.540 --> 00:03:04.500
+O endpoint, ele é aqui a minha interface virtual de rede.
+
+34
+00:03:04.500 --> 00:03:09.820
+Esse cara, ele vai fazer o que ele vai conectar o meu
+
+35
+00:03:09.820 --> 00:03:16.680
+container dentro de uma rede e aí eu vou ter a minha network aqui onde eu vou
+
+36
+00:03:16.680 --> 00:03:23.500
+conectar diversos outros containers é importante de te dizer o seguinte que a
+
+37
+00:03:23.500 --> 00:03:26.500
+network aqui o tipo de network pode ser
+
+38
+00:03:26.500 --> 00:03:31.740
+ali de diversas implementações eu tenho diversas implementações diferentes de
+
+39
+00:03:31.740 --> 00:03:38.300
+network no doc eu tenho a network do tipo bridge que vai criar uma ponte de
+
+40
+00:03:38.300 --> 00:03:46.360
+conexão em diversos containers como se eu tivesse esse cenário aqui ó como se eu tivesse diversos
+
+41
+00:03:46.360 --> 00:03:54.340
+outros containers conectados a uma network no caso aqui utilizando o tipo bridge eu também
+
+42
+00:03:54.340 --> 00:04:00.640
+tenho o tipo none onde eu não tenho nenhuma network vinculada ao meu container aí esse
+
+43
+00:04:00.640 --> 00:04:14.680
+cara vai rodar de forma totalmente isolada eu Eu tenho a rede do tipo host, onde eu pego o meu container e conecto ao mesmo dispositivo de rede da minha máquina local.
+
+44
+00:04:14.680 --> 00:04:21.080
+Então aquele container deixa de ter um isolamento a nível de rede em relação à minha máquina host,
+
+45
+00:04:21.180 --> 00:04:24.640
+e começa a fazer parte da minha máquina também.
+
+46
+00:04:24.860 --> 00:04:26.820
+Eu vou mostrar isso na prática para você.
+
+47
+00:04:27.660 --> 00:04:33.620
+Eu tenho um MacVLAN onde eu consigo conectar o meu container a uma rede física.
+
+48
+00:04:33.620 --> 00:04:39.760
+E aí o meu container vai fazer parte de uma rede onde eu conecto ele.
+
+49
+00:04:40.080 --> 00:04:46.840
+E eu tenho também o overlay, que é utilizado quando eu trabalho com diversas máquinas host,
+
+50
+00:04:46.960 --> 00:04:53.900
+diversas máquinas que tem ali o Docker D rodando para criar ali um cluster.
+
+51
+00:04:53.900 --> 00:05:03.080
+A gente vai utilizar o overlay no Docker Swarm, quando a gente falar sobre orquestração de containers e alta disponibilidade, certo?
+
+52
+00:05:03.380 --> 00:05:07.880
+Então, esses são os tipos de network que eu posso utilizar.
+
+53
+00:05:08.120 --> 00:05:12.500
+Eu posso implementar outros drivers, outros tipos de rede também, certo?
+
+54
+00:05:12.640 --> 00:05:15.540
+Mas, basicamente, você vai utilizar esse.
+
+55
+00:05:15.540 --> 00:05:23.740
+Na verdade, eu diria que em 95% dos casos, você vai utilizar o driver, o tipo bridge, certo?
+
+56
+00:05:23.960 --> 00:05:25.820
+É importante também te dizer que toda vez que eu falar aqui de driver, eu estou falando também do tipo bridge certo é importante também te dizer que toda vez
+
+57
+00:05:25.820 --> 00:05:30.800
+que falar que de driver é eu tô falando também do tipo de rede certo eu vou
+
+58
+00:05:30.800 --> 00:05:37.040
+deixar aqui embaixo no vídeo também é a documentação do libnetwork pra você
+
+59
+00:05:37.040 --> 00:05:42.440
+dar uma olhada é importante você vê aqui na documentação a documentação dele aqui
+
+60
+00:05:42.440 --> 00:05:48.180
+ver como é que a implementação aqui, eu também tenho a parte de design,
+
+61
+00:05:48.520 --> 00:05:53.560
+onde eu falo sobre... a documentação fala do container network model,
+
+62
+00:05:53.720 --> 00:05:57.800
+inclusive mostra aqui num gráfico bem interessante tudo que eu falei aqui.
+
+63
+00:05:58.060 --> 00:06:01.740
+O Docker container, o network sandbox com o endpoint,
+
+64
+00:06:02.400 --> 00:06:06.360
+eu tendo aqui containers que tem mais de um endpoints e eu
+
+65
+00:06:06.360 --> 00:06:14.400
+tendo aqui ó diversas networks e cada network pode ter uma implementação pode ter ali o driver sendo
+
+66
+00:06:14.400 --> 00:06:21.060
+utilizado de maneiras diferentes tipos diferentes de drivers certo bom essa teoria aqui eu tenho
+
+67
+00:06:21.060 --> 00:06:26.060
+certeza que você entendeu né mas que você quer ver algo na prática para ficar mais
+
+68
+00:06:26.060 --> 00:06:28.140
+claro. Então, agora, vamos pegar
+
+69
+00:06:28.140 --> 00:06:29.940
+cada tipo de rede que eu falei
+
+70
+00:06:29.940 --> 00:06:32.140
+aqui e ir a fundo, mostrando
+
+71
+00:06:32.140 --> 00:06:33.700
+na prática como funciona
+
+72
+00:06:33.700 --> 00:06:35.980
+para ficar mais claro aí para você.
+
+73
+00:06:36.120 --> 00:06:37.020
+Beleza? Então, vamos lá.
+

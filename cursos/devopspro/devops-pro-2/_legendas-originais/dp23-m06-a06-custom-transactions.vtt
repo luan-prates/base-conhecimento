@@ -1,0 +1,1138 @@
+WEBVTT
+
+1
+00:00:01.460 --> 00:00:03.920
+Fala pessoal, bem-vindos a mais uma aula,
+
+2
+00:00:04.020 --> 00:00:08.260
+e nessa aula abordaremos um tema muito importante aqui quando se trata de APM,
+
+3
+00:00:08.280 --> 00:00:12.060
+que é justamente Custom Transactions e Custom Spans.
+
+4
+00:00:12.640 --> 00:00:15.180
+Por que a gente está falando de Custom nesse cenário,
+
+5
+00:00:15.180 --> 00:00:18.800
+sendo que o Elastic APM Agent já faz a instrumentação automática?
+
+6
+00:00:19.500 --> 00:00:21.480
+Legal, então vamos entrar nesse tópico agora.
+
+7
+00:00:22.240 --> 00:00:25.020
+Vamos lá. Se a gente vir aqui em Supported Technologies,
+
+8
+00:00:25.180 --> 00:00:28.780
+a gente vai ver exatamente quais são os frameworks que o Elastic...
+
+9
+00:00:29.070 --> 00:00:33.130
+A gente consegue fazer a coleta de métricas e traces
+
+10
+00:00:33.130 --> 00:00:37.110
+de maneira automatizada sem a necessidade de nenhuma customização em código.
+
+11
+00:00:37.570 --> 00:00:40.710
+Simplesmente a adição da biblioteca e configurar para
+
+12
+00:00:40.710 --> 00:00:42.430
+onde esses dados precisam ser ingeridos.
+
+13
+00:00:42.470 --> 00:00:45.290
+Não é à toa que se a gente vier aqui na nossa UI do Kibana...
+
+14
+00:00:45.730 --> 00:00:46.890
+na nossa aplicação web,
+
+15
+00:00:47.030 --> 00:00:50.410
+por exemplo, ele já identificou automaticamente o que é uma transação de compra,
+
+16
+00:00:50.530 --> 00:00:52.230
+o que é uma transação de API Products,
+
+17
+00:00:52.510 --> 00:00:55.610
+e já conseguiu finalizar, por exemplo, onde essa transação começa,
+
+18
+00:00:55.750 --> 00:00:58.530
+onde ela termina, e como ela é dividida,
+
+19
+00:00:58.530 --> 00:01:01.110
+quais são os spans que nelas ocorrem, perfeito? Então,
+
+20
+00:01:01.130 --> 00:01:02.790
+seja enviar o dado para o Kafka,
+
+21
+00:01:02.970 --> 00:01:04.490
+seja fazer a inserção no banco de dados,
+
+22
+00:01:04.610 --> 00:01:07.850
+tudo isso foi detectado de maneira automática pelo APM Agent.
+
+23
+00:01:08.990 --> 00:01:10.490
+Porém... Se vocês notarem,
+
+24
+00:01:10.550 --> 00:01:13.990
+a gente ainda nem conversou direito sobre a nossa aplicação Worker.
+
+25
+00:01:14.190 --> 00:01:16.230
+E por que a gente não conversou sobre ela?
+
+26
+00:01:16.290 --> 00:01:17.750
+Porque a nossa aplicação Worker,
+
+27
+00:01:17.750 --> 00:01:22.110
+ela não utiliza um desses frameworks que é suportado por padrão.
+
+28
+00:01:22.370 --> 00:01:23.730
+Ela não é uma API,
+
+29
+00:01:24.070 --> 00:01:27.750
+ela não é uma aplicação web, ela é simplesmente uma aplicação Python comum,
+
+30
+00:01:27.890 --> 00:01:30.250
+uma aplicação batch, por exemplo, uma aplicação de streaming,
+
+31
+00:01:30.390 --> 00:01:32.910
+que foi simplesmente criada para...
+
+32
+00:01:33.260 --> 00:01:37.220
+consumir dados do Kafka e fazer o processamento do pagamento
+
+33
+00:01:37.220 --> 00:01:40.760
+e depois inserir essa informação no nosso banco de dados Postgres.
+
+34
+00:01:40.920 --> 00:01:42.220
+Então nesse caso,
+
+35
+00:01:42.280 --> 00:01:46.120
+ela não deveria conseguir ser instrumentada de maneira automática e
+
+36
+00:01:46.120 --> 00:01:49.940
+ela de fato não está sendo instrumentada de maneira automática.
+
+37
+00:01:50.000 --> 00:01:51.980
+Por quê? Porque por padrão...
+
+38
+00:01:52.260 --> 00:01:56.400
+a gente não conseguiria definir o que é de fato uma transação nesse nosso workflow,
+
+39
+00:01:56.560 --> 00:01:59.200
+o que de fato é considerado o início e o fim de uma transação,
+
+40
+00:01:59.340 --> 00:02:01.020
+sendo que eu não tenho uma chamada de API,
+
+41
+00:02:01.180 --> 00:02:02.360
+sendo que eu não tenho nada do tipo,
+
+42
+00:02:02.380 --> 00:02:06.180
+eu tenho simplesmente uma aplicação consumindo dados do Kafka e
+
+43
+00:02:06.180 --> 00:02:10.580
+fazendo a inserção ali no nosso Postgres no final. Então, legal.
+
+44
+00:02:11.140 --> 00:02:14.080
+Guilherme, então a gente não consegue monitorar? Não,
+
+45
+00:02:14.180 --> 00:02:16.300
+a gente consegue monitorar esse tipo de aplicação,
+
+46
+00:02:16.480 --> 00:02:20.620
+mas para esse tipo de cenário é aí que vem justamente a utilização de...
+
+47
+00:02:21.020 --> 00:02:22.860
+Custom Transactions e Custom Spans,
+
+48
+00:02:22.940 --> 00:02:26.020
+onde nós vamos definir a nível de código o
+
+49
+00:02:26.020 --> 00:02:28.900
+que deve ser considerado uma transação e Spans.
+
+50
+00:02:29.040 --> 00:02:31.740
+Legal? Então, a gente tem aqui na nossa documentação oficial,
+
+51
+00:02:32.140 --> 00:02:34.840
+Se a gente clicar aqui em Instrumenting Custom Code,
+
+52
+00:02:35.060 --> 00:02:37.340
+a gente vai ver justamente aqui como criar
+
+53
+00:02:37.340 --> 00:02:39.900
+Spans adicionais para uma transação e como,
+
+54
+00:02:39.960 --> 00:02:41.760
+de fato, criar uma nova transação,
+
+55
+00:02:41.780 --> 00:02:43.220
+que é justamente o nosso ponto aqui,
+
+56
+00:02:43.320 --> 00:02:45.880
+porque a gente não consegue determinar de maneira automática
+
+57
+00:02:45.880 --> 00:02:47.520
+o que seria uma transação nesse contexto.
+
+58
+00:02:47.800 --> 00:02:50.080
+Então, a gente precisa especificar para o Elastic Agent,
+
+59
+00:02:50.780 --> 00:02:51.980
+para o Elastic APM Agents,
+
+60
+00:02:51.980 --> 00:02:55.020
+o que ele deve considerar como uma transação nesse contexto, beleza?
+
+61
+00:02:55.480 --> 00:02:59.520
+Então é aqui de fato onde vai ser uma configuração bem importante para a gente
+
+62
+00:02:59.520 --> 00:03:02.980
+ver também a flexibilidade que a gente tem quando
+
+63
+00:03:02.980 --> 00:03:04.780
+a gente utiliza esses Elastic APM Agents,
+
+64
+00:03:04.780 --> 00:03:09.120
+mesmo para tecnologias que por padrão não seriam suportadas,
+
+65
+00:03:09.140 --> 00:03:11.160
+vamos dizer assim, beleza? Então vamos lá.
+
+66
+00:03:11.730 --> 00:03:14.890
+Vamos no código fonte da nossa aplicação para tentar entender isso melhor.
+
+67
+00:03:15.130 --> 00:03:17.530
+A gente sempre estava abrindo aqui a nossa aplicação web,
+
+68
+00:03:17.610 --> 00:03:21.310
+vamos agora abrir a nossa aplicação worker e vir aqui no consumer.py.
+
+69
+00:03:21.930 --> 00:03:24.190
+Vamos tentar entender algumas coisas aqui de fato.
+
+70
+00:03:24.310 --> 00:03:28.010
+Primeiro, a gente consegue ver que a gente consegue fazer o import do
+
+71
+00:03:28.010 --> 00:03:31.950
+nosso Elastic APM da mesma forma que a gente tem na nossa aplicação web,
+
+72
+00:03:32.110 --> 00:03:36.530
+porém... Aqui todos os métodos aqui são definidos justamente nesse arquivo.
+
+73
+00:03:36.570 --> 00:03:40.930
+Então, a gente vai fazer aqui as configurações de configuração do nosso Elastic APM,
+
+74
+00:03:40.970 --> 00:03:46.210
+definir o nosso Service Name, a nossa URL do APM Server, Secret Token e tudo mais, tá bom?
+
+75
+00:03:46.310 --> 00:03:48.210
+Então essa aqui seria a nossa função onde
+
+76
+00:03:48.210 --> 00:03:50.330
+nós vamos definir todas essas configurações.
+
+77
+00:03:50.630 --> 00:03:55.350
+E aqui ele vai de fato definir se o Elastic APM vai estar habilitado ou não,
+
+78
+00:03:55.470 --> 00:03:57.890
+tá? Então aqui na nossa função...
+
+79
+00:03:58.760 --> 00:04:01.740
+Deixa eu mostrar aqui para vocês. Tem o nosso método run.
+
+80
+00:04:02.380 --> 00:04:05.920
+Aqui que vai ser feita a chamada dessas configurações. Aqui,
+
+81
+00:04:05.920 --> 00:04:08.720
+configure stdout login exatamente da mesma forma como
+
+82
+00:04:08.720 --> 00:04:10.400
+a gente tem na nossa aplicação web.
+
+83
+00:04:10.600 --> 00:04:15.140
+A partir do momento que a variável apm for habilitada,
+
+84
+00:04:15.140 --> 00:04:18.180
+for como true, ela vai habilitar o APM correlation, ou seja,
+
+85
+00:04:18.260 --> 00:04:22.220
+ele vai modificar aqui os logs da nossa aplicação para que eles incluam
+
+86
+00:04:22.220 --> 00:04:25.980
+transaction ID e trace ID para todas as entradas de logs que tiverem,
+
+87
+00:04:26.060 --> 00:04:28.420
+para que a gente possa correlacionar essas informações na UI.
+
+88
+00:04:29.150 --> 00:04:33.050
+Utilizando a APM UI e os logs que estão sendo coletados via Kubernetes Integration.
+
+89
+00:04:33.590 --> 00:04:35.670
+Aqui a gente vai criar nosso APM Client,
+
+90
+00:04:35.770 --> 00:04:39.290
+aqui a gente vai definir que o APM vai de fato estar rodando.
+
+91
+00:04:39.470 --> 00:04:42.770
+Como a gente não tem aqui o nosso Flask, é um pouquinho diferente,
+
+92
+00:04:42.910 --> 00:04:44.710
+a gente utiliza o APM Client nesse contexto
+
+93
+00:04:44.710 --> 00:04:47.030
+para fazer a instrumentação da nossa aplicação.
+
+94
+00:04:47.370 --> 00:04:50.720
+Só que como eu mencionei anteriormente... A nossa aplicação web,
+
+95
+00:04:50.860 --> 00:04:55.840
+aquele método Elastic APM que recebia o nosso Flask como parâmetro,
+
+96
+00:04:55.920 --> 00:04:57.460
+era ali que a gente conseguia fazer a
+
+97
+00:04:57.460 --> 00:04:59.380
+instrumentação automática de todas essas rotas,
+
+98
+00:04:59.380 --> 00:05:03.840
+de todas essas transações e spans que estavam sendo configuradas na nossa aplicação.
+
+99
+00:05:03.920 --> 00:05:07.440
+Aqui, a gente não tem definido o que é de fato uma transação,
+
+100
+00:05:07.500 --> 00:05:11.420
+o que eu devo considerar como spans, nada disso está previamente definido.
+
+101
+00:05:11.480 --> 00:05:12.880
+Então, como isso deve ser feito?
+
+102
+00:05:13.640 --> 00:05:14.640
+Primeira coisa...
+
+103
+00:05:14.790 --> 00:05:17.090
+O que eu tenho que mencionar para vocês é que vocês podem notar
+
+104
+00:05:17.090 --> 00:05:20.070
+que estão sendo importados alguns métodos adicionais que
+
+105
+00:05:20.070 --> 00:05:21.890
+não tínhamos na nossa aplicação web,
+
+106
+00:05:21.990 --> 00:05:25.370
+que é captureSpan e setTransactionName, tá bom?
+
+107
+00:05:25.650 --> 00:05:27.690
+Esses dois métodos são hiper importantes aqui,
+
+108
+00:05:27.790 --> 00:05:30.190
+por quê? Se a gente for na nossa aplicação run...
+
+109
+00:05:30.770 --> 00:05:33.050
+Vamos tentar entender o que a nossa aplicação faz, tá?
+
+110
+00:05:33.590 --> 00:05:35.810
+Nosso método run, o que de fato vai acontecer?
+
+111
+00:05:35.950 --> 00:05:38.350
+Eu vou ter aqui meus tópicos, o meu tópico do Kafka,
+
+112
+00:05:38.510 --> 00:05:42.150
+eu vou ter meus Bootstrap Servers do Kafka e eu vou fazer um Kafka Consumer.
+
+113
+00:05:42.370 --> 00:05:46.010
+Então, eu vou começar a consumir essas informações que estão vindo lá do meu Kafka,
+
+114
+00:05:46.130 --> 00:05:49.930
+que são justamente as minhas novas ordens de compra, para que eu possa consumi-las,
+
+115
+00:05:50.010 --> 00:05:54.710
+poder processá-las e fazer um status de update no nosso Postgres,
+
+116
+00:05:54.770 --> 00:05:57.310
+indicando que essas transações agora foram pagas.
+
+117
+00:05:57.610 --> 00:05:59.030
+Legal? Então, aqui...
+
+118
+00:05:59.410 --> 00:06:02.990
+Eu vou fazer esse try para continuar consumindo o tempo inteiro, tá bom? Então,
+
+119
+00:06:03.010 --> 00:06:04.770
+isso aqui vai estar rodando em tempo real e streaming.
+
+120
+00:06:04.990 --> 00:06:08.570
+Não vai ser o processo batch que vai consumir essas informações de tempos em tempos.
+
+121
+00:06:08.570 --> 00:06:11.330
+Ele vai estar escutando a todo momento. E olha que interessante.
+
+122
+00:06:12.170 --> 00:06:16.030
+No nosso APM client, eu vou ter um método chamado beginTransaction.
+
+123
+00:06:16.450 --> 00:06:19.190
+Ele vai ser do tipo messaging. O que isso aqui significa?
+
+124
+00:06:19.820 --> 00:06:21.260
+Se a gente for aqui no nosso UI do Kibana,
+
+125
+00:06:21.420 --> 00:06:24.000
+a gente vai notar que aqui tem request e messaging.
+
+126
+00:06:24.580 --> 00:06:28.540
+Request são justamente para essas aplicações que são exportadas via API.
+
+127
+00:06:28.760 --> 00:06:30.820
+Então, por exemplo, Flask, Django,
+
+128
+00:06:31.000 --> 00:06:33.660
+nós temos requests que serão feitos de um
+
+129
+00:06:33.660 --> 00:06:35.420
+client para essa aplicação o tempo inteiro,
+
+130
+00:06:35.440 --> 00:06:38.260
+o que é diferente desse nosso contexto da nossa aplicação worker,
+
+131
+00:06:38.480 --> 00:06:41.320
+porque não vai ter nenhum client interagindo diretamente com ela.
+
+132
+00:06:41.400 --> 00:06:44.400
+É ela que vai atuar como client consultando uma ferramenta
+
+133
+00:06:44.400 --> 00:06:47.000
+de mensageria para consumir eventos e processá-los.
+
+134
+00:06:47.200 --> 00:06:48.900
+Então, nesse tipo de contexto...
+
+135
+00:06:49.100 --> 00:06:52.660
+O tipo de transação que nós devemos utilizar é justamente o messaging. Legal?
+
+136
+00:06:53.720 --> 00:06:56.160
+Então aqui a gente vai setar um nome para a nossa transação.
+
+137
+00:06:56.320 --> 00:06:59.300
+A partir daqui a nossa transação iniciou e a gente
+
+138
+00:06:59.300 --> 00:07:00.600
+vai setar um nome para a nossa transação.
+
+139
+00:07:00.720 --> 00:07:02.560
+A gente vai chamá-la de Kafka Order Payment.
+
+140
+00:07:02.580 --> 00:07:03.960
+Poderia ser qualquer nome, tá bom?
+
+141
+00:07:04.000 --> 00:07:07.040
+Mas o mais importante é que a partir desse exato momento é que a
+
+142
+00:07:07.040 --> 00:07:09.540
+gente está definindo que de fato a gente está trabalhando com uma transação.
+
+143
+00:07:10.140 --> 00:07:13.180
+E aqui a gente vai definir o nosso primeiro span.
+
+144
+00:07:13.580 --> 00:07:18.350
+Então lembrando que os spans... Seriam esses blocos individuais de configuração,
+
+145
+00:07:18.350 --> 00:07:23.770
+que estão dentro da nossa transaction. Então, aqui, esse envio,
+
+146
+00:07:23.770 --> 00:07:26.370
+por exemplo, dessas informações para o Kafka é um span.
+
+147
+00:07:26.970 --> 00:07:30.010
+Inserir essa ordem de compra no Postgres é outro span. Então,
+
+148
+00:07:30.030 --> 00:07:32.630
+a gente está criando um span aqui manualmente na nossa aplicação,
+
+149
+00:07:33.290 --> 00:07:35.870
+na qual a gente está falando que a gente está recebendo os nossos dados do Kafka.
+
+150
+00:07:36.010 --> 00:07:37.610
+A gente vai seguir o nome do nosso span,
+
+151
+00:07:37.770 --> 00:07:39.610
+O tipo dele, o subtype,
+
+152
+00:07:39.670 --> 00:07:42.030
+que é justamente para a gente conseguir fazer essas
+
+153
+00:07:42.030 --> 00:07:43.910
+segregações aqui do que é do Kafka,
+
+154
+00:07:44.150 --> 00:07:46.330
+do que é do Postgres e do que é Web. Então,
+
+155
+00:07:46.350 --> 00:07:49.930
+a gente consegue quebrar isso aqui e fazer uma análise muito melhor sobre
+
+156
+00:07:49.930 --> 00:07:55.030
+de onde que estão vindo e de qual dependência aquele request está vindo. Isso é bem legal.
+
+157
+00:07:56.180 --> 00:08:02.160
+Então, vamos voltar. Corta. Isso é bem legal.
+
+158
+00:08:02.620 --> 00:08:04.200
+Então, a gente pode vir aqui na nossa aplicação
+
+159
+00:08:04.200 --> 00:08:05.940
+e falar que o nosso SpanSubtype é Kafka,
+
+160
+00:08:06.120 --> 00:08:07.540
+e SpanActionReceive,
+
+161
+00:08:07.620 --> 00:08:10.880
+que é justamente aqui, a ação de fato, tá bom?
+
+162
+00:08:10.980 --> 00:08:14.860
+Que é a que a gente está recebendo esses dados do Kafka, perfeito? Então, vamos lá.
+
+163
+00:08:15.500 --> 00:08:17.820
+Esse aqui é o nosso primeiro Span. E depois,
+
+164
+00:08:18.040 --> 00:08:21.600
+aqui, após o consumo dessas mensagens do Kafka,
+
+165
+00:08:21.820 --> 00:08:26.440
+eu vou processar o meu evento, eu vou chamar esse meu método de ProcessOrderEvent.
+
+166
+00:08:27.230 --> 00:08:31.050
+Legal. O que é isso? É uma outra função que nós temos criada aqui.
+
+167
+00:08:31.350 --> 00:08:33.510
+E dentro dessa função, olha que legal.
+
+168
+00:08:34.460 --> 00:08:36.420
+Vamos ver aqui. A nossa função começa aqui.
+
+169
+00:08:36.580 --> 00:08:38.740
+E dentro dessa função também eu vou definir um span.
+
+170
+00:08:39.060 --> 00:08:42.680
+Porque essa função agora já é outra etapa dentro dessa minha transação.
+
+171
+00:08:42.760 --> 00:08:46.900
+Dentro desse meu tracing. Então, eu quero mapear ela de forma individual para aqui.
+
+172
+00:08:47.320 --> 00:08:48.360
+Caso eu tenha algum problema,
+
+173
+00:08:48.440 --> 00:08:51.060
+caso eu tenha um problema de performance, ou até mesmo algum problema de erro,
+
+174
+00:08:51.220 --> 00:08:53.740
+eu vou identificar exatamente de onde está vindo esse erro.
+
+175
+00:08:53.880 --> 00:08:55.880
+Não é mais a hora de receber a mensagem do Kafka,
+
+176
+00:08:55.940 --> 00:09:00.880
+esse passo já foi concluído. Agora é na hora do processamento da minha mensagem,
+
+177
+00:09:00.900 --> 00:09:03.600
+do meu evento. Então aqui eu vou definir o nome de Span,
+
+178
+00:09:03.660 --> 00:09:08.420
+e eu vou definir o SpanTypeApp, que é justamente a nossa aplicação por si só,
+
+179
+00:09:08.460 --> 00:09:12.240
+ela não está interagindo com uma dependência terceira. Order e Payment,
+
+180
+00:09:12.320 --> 00:09:16.440
+que vai ser justamente aqui a nossa ordem que está sendo processada.
+
+181
+00:09:16.650 --> 00:09:19.390
+E a nossa ação que está sendo feita, que é justamente o pagamento,
+
+182
+00:09:19.430 --> 00:09:22.990
+que no caso de um ambiente real, seria, por exemplo,
+
+183
+00:09:23.070 --> 00:09:25.770
+se interagir com uma API de terceiros de um Gateway de pagamento.
+
+184
+00:09:26.170 --> 00:09:27.970
+Então, beleza. Aqui a gente vai definir um outro span.
+
+185
+00:09:29.290 --> 00:09:30.390
+E mais abaixo...
+
+186
+00:09:30.620 --> 00:09:32.540
+A gente vai ter outro span que vai ser justamente a
+
+187
+00:09:32.540 --> 00:09:34.460
+nossa interação com o nosso banco de dados Postgres,
+
+188
+00:09:34.580 --> 00:09:38.360
+onde a partir do momento que o nosso processamento foi feito, beleza,
+
+189
+00:09:38.440 --> 00:09:40.280
+agora eu vou inserir essa informação no nosso banco de
+
+190
+00:09:40.280 --> 00:09:43.620
+dados para confirmar na nossa aplicação que agora,
+
+191
+00:09:43.680 --> 00:09:46.660
+quando eu for ver as minhas relações, as minhas ordens de serviço,
+
+192
+00:09:46.720 --> 00:09:50.060
+todas elas vão estar concluídas e elas vão estar pagas com sucesso.
+
+193
+00:09:50.280 --> 00:09:53.840
+Então, eu vou vir aqui no meu Postgres e fazer essa inserção dessa informação.
+
+194
+00:09:54.080 --> 00:09:57.600
+Então, eu quero capturar um span justamente para esse evento também específico.
+
+195
+00:09:57.830 --> 00:09:58.870
+Então, eu criei um span novo,
+
+196
+00:09:58.890 --> 00:10:01.910
+que é justamente a maior parte de persistir meu dado no Postgres,
+
+197
+00:10:02.050 --> 00:10:04.370
+e eu vou colocar aqui o meu subtype Postgres para
+
+198
+00:10:04.370 --> 00:10:06.150
+que eu entenda que é uma outra dependência,
+
+199
+00:10:06.150 --> 00:10:09.150
+um outro serviço aqui que está sendo utilizado nesse exato momento.
+
+200
+00:10:09.430 --> 00:10:11.510
+Então, eu vou identificar de uma maneira muito
+
+201
+00:10:11.510 --> 00:10:13.850
+Mais simples, a UI com essas nomenclaturas.
+
+202
+00:10:13.890 --> 00:10:16.210
+Onde está sendo gargalo na minha aplicação e onde
+
+203
+00:10:16.210 --> 00:10:18.070
+eu preciso focar em caso de troubleshooting.
+
+204
+00:10:18.460 --> 00:10:21.940
+Legal. Vou definir esse span aqui para fazer a minha inserção no Postgres e aqui
+
+205
+00:10:21.940 --> 00:10:24.400
+vai ser feito aqui o meu update no Postgres
+
+206
+00:10:24.400 --> 00:10:28.320
+da minha informação, colocando status para a página. Legal.
+
+207
+00:10:28.660 --> 00:10:33.850
+Basicamente, aqui vai ser isso e aqui, no final de tudo isso, eu vou ter
+
+208
+00:10:33.850 --> 00:10:39.250
+o meu APM End Transaction, que vai ter o meu resultado de sucesso ou falha.
+
+209
+00:10:39.540 --> 00:10:43.140
+Correto? Caso algum desses passos tenha falhado nesse meio tempo. E aqui,
+
+210
+00:10:43.240 --> 00:10:47.020
+com esses métodos que eu vou definir de forma clara para o meu Electric ITP Agent,
+
+211
+00:10:47.120 --> 00:10:51.300
+o que ele deve considerar como uma transação e todos os spans que ele deve
+
+212
+00:10:51.300 --> 00:10:53.920
+quebrar essa minha transação para que eu possa fazer uma análise da UI.
+
+213
+00:10:54.260 --> 00:10:56.060
+Isso tudo de forma customizada.
+
+214
+00:10:56.380 --> 00:10:59.560
+Então agora eu tenho uma identificação clara do que deve ser considerado
+
+215
+00:10:59.560 --> 00:11:02.860
+uma transação e de como eu vou poder analisar esse log. Então, vamos lá?
+
+216
+00:11:03.320 --> 00:11:06.280
+Se eu vier aqui agora na minha aplicação web e
+
+217
+00:11:06.280 --> 00:11:08.060
+agora a gente começar a acessar o nosso...
+
+218
+00:11:09.420 --> 00:11:14.430
+Nós vamos notar que existe uma transação chamada Kafka Order Payment. Olha que interessante.
+
+219
+00:11:15.230 --> 00:11:19.090
+A gente tem o time spent by span, porque a gente conseguiu quebrar os spans aqui,
+
+220
+00:11:19.150 --> 00:11:21.550
+então a gente consegue quebrar exatamente onde está demorando mais.
+
+221
+00:11:21.830 --> 00:11:23.450
+Isso a gente vê aqui na nossa transação.
+
+222
+00:11:25.290 --> 00:11:28.470
+A gente vai ver aqui que não tem nenhum índice de falha, a gente consegue ver o throughput,
+
+223
+00:11:28.650 --> 00:11:30.470
+consegue ver a latência e o time - span,
+
+224
+00:11:30.490 --> 00:11:34.450
+como qualquer aplicação que seria suportada nativamente, como por exemplo o Flask.
+
+225
+00:11:34.450 --> 00:11:38.090
+Então a gente tem essa mesma visibilidade que a gente tinha na nossa
+
+226
+00:11:38.090 --> 00:11:40.410
+aplicação web para essa aplicação worker que está
+
+227
+00:11:40.410 --> 00:11:41.890
+simplesmente consumindo os dados do Kafka.
+
+228
+00:11:42.150 --> 00:11:44.510
+Legal? Então a gente consegue ter todas essas mesmas métricas,
+
+229
+00:11:44.510 --> 00:11:47.570
+a gente não perde nada utilizando esse approach. E aqui no final,
+
+230
+00:11:47.590 --> 00:11:49.150
+quando vamos ver nosso trecho distribuído,
+
+231
+00:11:49.270 --> 00:11:52.270
+a gente vai ver exatamente o tempo que está levando para consumir do Kafka,
+
+232
+00:11:52.390 --> 00:11:54.830
+que é bem... pequeno mesmo, muito rápido,
+
+233
+00:11:54.910 --> 00:11:56.770
+essa informação está sendo consumida do Kafka aqui.
+
+234
+00:11:57.090 --> 00:12:00.830
+A gente consegue ver o tempo de processamento da nossa ordem de serviço
+
+235
+00:12:00.830 --> 00:12:04.330
+e o tempo que está levando para propagar essa informação aqui no nosso Postgres.
+
+236
+00:12:04.470 --> 00:12:05.950
+Como a gente pode ver nesse quesito,
+
+237
+00:12:05.950 --> 00:12:09.110
+olha que interessante a discrepância do tempo que está sendo levado
+
+238
+00:12:09.110 --> 00:12:12.190
+para simplesmente ingerir essa informação de pagamento no Postgres,
+
+239
+00:12:12.270 --> 00:12:15.230
+para consumir essa informação do Kafka e o tempo que efetivamente
+
+240
+00:12:15.230 --> 00:12:18.050
+está levando para fazer o processamento da nossa ordem,
+
+241
+00:12:18.070 --> 00:12:19.990
+que está levando 400 milissegundos.
+
+242
+00:12:20.730 --> 00:12:23.390
+Então, se a gente tivesse alguma coisa aqui para a gente otimizar,
+
+243
+00:12:23.510 --> 00:12:25.790
+a gente já consegue ver de uma maneira muito clara que seria
+
+244
+00:12:25.790 --> 00:12:29.370
+no nosso procedimento de processar a nossa ordem de serviço,
+
+245
+00:12:29.410 --> 00:12:33.070
+porque nos demais, a performance está sendo excelente. Então, é justamente...
+
+246
+00:12:33.320 --> 00:12:37.160
+esse tipo de cenário que é muito útil para fazer troubleshooting com o nosso APM. E aqui,
+
+247
+00:12:37.240 --> 00:12:40.020
+a gente mantém toda a mesma lógica,
+
+248
+00:12:40.020 --> 00:12:41.780
+porque a gente também está coletando os metadados,
+
+249
+00:12:41.820 --> 00:12:43.620
+então a gente consegue ver os dados de documento,
+
+250
+00:12:43.620 --> 00:12:45.860
+e também estamos coletando os logs dessas informações.
+
+251
+00:12:46.020 --> 00:12:47.460
+Então a gente consegue ver exatamente os logs
+
+252
+00:12:47.460 --> 00:12:49.220
+dessa transação específica que foi criada,
+
+253
+00:12:49.320 --> 00:12:52.280
+que é justamente o pagamento que foi processado,
+
+254
+00:12:52.300 --> 00:12:55.140
+então aqui significa que eu comecei a consumir informação do
+
+255
+00:12:55.140 --> 00:12:57.520
+meu Kafka e já estou processando esse pagamento.
+
+256
+00:12:57.900 --> 00:12:59.820
+E aqui é quando de fato o meu pagamento foi
+
+257
+00:12:59.820 --> 00:13:01.860
+processado e eu estou inserindo essa informação no Postgres.
+
+258
+00:13:02.060 --> 00:13:06.440
+Então eu consigo ter a visibilidade tanto a nível de distribuição aqui dos traces,
+
+259
+00:13:06.540 --> 00:13:11.080
+mas também nos logs identificando como o meu evento se comportou. Perfeito?
+
+260
+00:13:12.070 --> 00:13:13.390
+Pessoal, é isso, tá bom?
+
+261
+00:13:13.490 --> 00:13:16.450
+Eu só queria mostrar aqui para vocês adicionalmente dois detalhes,
+
+262
+00:13:16.450 --> 00:13:20.170
+que é... Aqui, se a gente clicar no nosso ícone do Python para a nossa aplicação,
+
+263
+00:13:20.310 --> 00:13:21.950
+a gente também consegue pegar, por exemplo,
+
+264
+00:13:22.050 --> 00:13:23.570
+qual que é o runtime que está sendo utilizado,
+
+265
+00:13:23.570 --> 00:13:25.570
+qual que é a versão do Python que está sendo utilizada aqui.
+
+266
+00:13:26.090 --> 00:13:29.350
+Isso aqui é muito útil também para caso a sua aplicação tenha começado,
+
+267
+00:13:29.350 --> 00:13:31.150
+por exemplo, a quebrar em uma versão específica,
+
+268
+00:13:31.150 --> 00:13:33.830
+a gente consegue ver no decorrer do tempo qual que era a
+
+269
+00:13:33.830 --> 00:13:37.150
+versão que estava sendo utilizada e quando estava funcionando corretamente.
+
+270
+00:13:37.490 --> 00:13:39.070
+E aqui a gente tem uma aba de Environment.
+
+271
+00:13:39.770 --> 00:13:42.350
+Lembrando que a gente setou na nossa aplicação Environment Development.
+
+272
+00:13:43.130 --> 00:13:44.850
+Então, se a gente filtrasse aqui por development,
+
+273
+00:13:45.190 --> 00:13:47.690
+a gente veria simplesmente todos os nossos serviços
+
+274
+00:13:47.690 --> 00:13:50.710
+e métricas só para o ambiente de development.
+
+275
+00:13:51.150 --> 00:13:53.230
+Se a gente tivesse outros ambientes como production,
+
+276
+00:13:53.550 --> 00:13:57.870
+staging, development e assim por diante, caso a gente filtre aqui por environment,
+
+277
+00:13:57.930 --> 00:14:01.270
+a gente vai ver o nosso mesmo serviço, então o serviço web,
+
+278
+00:14:01.470 --> 00:14:04.130
+só que a gente vai ver as métricas deles só referentes ao
+
+279
+00:14:04.130 --> 00:14:07.030
+ambiente de desenvolvimento ou só referentes ao ambiente de staging,
+
+280
+00:14:07.210 --> 00:14:10.630
+mantendo tudo na mesma UI de uma maneira bem simplificada,
+
+281
+00:14:10.710 --> 00:14:12.470
+só que muito útil para que você possa fazer...
+
+282
+00:14:12.420 --> 00:14:15.060
+um troubleshooting de ambientes completamente segregados utilizando
+
+283
+00:14:15.060 --> 00:14:16.500
+a mesma UI aqui no Kibana.
+
+284
+00:14:16.660 --> 00:14:20.060
+Legal, pessoal? Isso que eu tinha por hoje. Aguardo vocês na próxima aula.
+

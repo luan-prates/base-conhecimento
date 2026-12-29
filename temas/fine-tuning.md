@@ -114,3 +114,11 @@ Nenhuma aula com foco neste tema.
 - [Explorando o dataset](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m01-modelos-de-classificacao/da22-m01-a03-explorando-o-dataset.md) — Modelos de Classificação e Regressão, 06:36, 0 menções
 - [Preparando o ambiente e conhecendo os dados](../cursos/asimov/analista-de-dados/da12-montando-seu-primeiro-relatorio-profissional/m01-projeto-completo/da12-m01-a02-preparando-o-ambiente-e-conhecendo-os-dados.md) — Montando seu primeiro relatório profissional em dados (projeto), 07:13, 5 menções
 - [Distribuição normal padronizada](../cursos/asimov/analista-de-dados/da11-estatistica-para-iniciantes-aprenda-a-pensar/m03-estatistica-inferencial/da11-m03-a02-distribuicao-normal-padronizada.md) — Estatística para iniciantes - aprenda a pensar como um analista, 14:37, 8 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 1 aulas
+
+**Comece por estas:**
+
+- [Integration Data Streams](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m04-logs/dp23-m04-a05-integration-data-streams.md) — Observabilidade com Elastic Stack, 08:55, 9 menções

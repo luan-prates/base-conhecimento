@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:10.730
+Para começar a coletar as métricas da aplicação, eu preciso primeiro ter a aplicação rodando. No caso, a gente não tem nada. Vou ver aqui.
+
+2
+00:00:11.470 --> 00:00:30.100
+cubectl get all eu não tenho nada aqui rodando em namespace nenhum só tem aqui no namespace default o endpoint do kubernetes e não tenho mais nada então vamos fazer aqui o deploy da aplicação do conversão temperatura mesma aplicação que a gente utilizou antes
+
+3
+00:00:30.100 --> 00:00:55.670
+Eu vou criar aqui um deployment.yml, e eu tenho aqui já o yml pronto, que vai estar disponível aí pra você. E aí, aqui, basicão. Manifesto bem básico, que a aplicação também é bem básica. E aí, eu vou executar aqui agora, com o ctr apply-f deployment.yml. E aí, aqui, ele vai criar, vamos ver aqui agora, com o ctr,
+
+4
+00:00:55.670 --> 00:01:07.750
+cat all eu vou ter a minha aplicação rodando ó ele tá criando aqui o endpoint mas beleza daqui a pouco ele vai exibir aqui o IP já exibiu eu posso pegar aqui o IP e aí
+
+5
+00:01:08.510 --> 00:01:27.710
+Coloco aqui o IP e aí ele vai mostrar aqui pra mim a minha aplicação. Deixa eu até ver aqui. Aqui no caso eu tô usando a porta 8080, então boto aqui 8080. Olha lá, beleza. Tá rodando aqui a minha aplicação. Vamos dar uma olhada agora aqui no Prometheus.
+
+6
+00:01:27.710 --> 00:01:56.330
+Já que eu estou rodando a minha aplicação, o Conversão Temperatura, e eu estou trabalhando agora aqui com o Kubernetes, a minha aplicação aqui, ela tem que aparecer, deixa eu recolher aqui, mas a minha aplicação tem que aparecer como um POD, certo? Tem que aparecer aqui como um POD sendo monitorado. E aqui, não aconteceu nada. Ele ainda está pegando aqui só o SIEM, só o Container Network. O que acontece?
+
+7
+00:01:56.330 --> 00:02:12.180
+Fazendo a configuração como eu fiz, fazendo a criação do manifesto, ele vai fazer o deploy. Mas o Prometheus ainda não entendeu que esse pod criado precisa ser coletado as métricas.
+
+8
+00:02:12.180 --> 00:02:27.250
+Lembra que eu falei que o Prometheus tem o recurso de Service Discovery para fazer a descoberta dos serviços que ele vai coletar ali no Kubernetes? Pois é, ele está aqui funcionando com o Service Discovery, já que ele também está pegando aqui já do SIGNL.
+
+9
+00:02:27.250 --> 00:02:45.540
+mas eu ainda não configurei para a minha aplicação. E como é que eu faço para configurar isso para a minha aplicação? Utilizando aqui o Prometheus, a minha aplicação, no caso aqui o Pod, ele precisa ter uma annotation, ou melhor, precisa ter algumas annotations.
+
+10
+00:02:45.540 --> 00:03:03.680
+Annotation é um elemento chave-valor que você coloca aqui no Prometheus e você adiciona metadados ao seu pod, aos seus objetos. Você pode utilizar em outros objetos também, mas aqui no pod ele é utilizado para também algumas configurações. Então aqui
+
+11
+00:03:03.680 --> 00:03:26.180
+eu vou colocar a notation aqui no meu manifesto eu vou botar aqui ó annotations e aí eu defino prometeu os pontos aí o barra scrap true verdadeiro definiu ó você vai fazer aqui o scrap desse pod e eu vou botar aqui a porta que ele vai acessar para fazer esse scrap para fazer essa coleta
+
+12
+00:03:26.180 --> 00:03:48.690
+bem parecido, na verdade aqui eu tô pegando as configurações de Service Discovery e definindo bem parecido aqui com o Static Config, só que aqui eu tô botando, aqui no caso ele considera o endereço é o próprio do POD, então não preciso colocar, eu tô só botando aqui que ele vai coletar e aqui no caso a porta. Eu posso também definir o
+
+13
+00:03:48.690 --> 00:04:06.100
+e Path, colocando aqui mais uma notation que vai ser o prometheus.io barra path que no default também é matrix e aí eu não precisaria colocar, mas vou deixar aqui para você visualizar e vai tá disponível aí para você também. Então aí dessa forma
+
+14
+00:04:06.100 --> 00:04:35.950
+Agora, eu executando com ctr apply-f deployment.yml, ele vai alterar aqui a configuração. E aí, agora, se eu vir aqui e atualizar, vamos ver o que vai acontecer. Vamos lá. Olha lá, apareceu aqui a minha aplicação. Está aqui como unknown, mas eu posso atualizar aqui de novo. E aí, aqui, ainda está aqui como unknown. Vamos lá.
+
+15
+00:04:36.760 --> 00:05:05.330
+Ah lá, já está aqui como up agora, conversão temperatura. E aí agora o Prometheus sabe que ele vai coletar as métricas dessa minha aplicação. E o legal é que eu estou trabalhando com o Service Discovery. Então, por exemplo, se eu vir aqui e alterar a quantidade de réplicas, botar aqui 10, trabalhar com escalabilidade, trabalhar com a elasticidade aqui que eu preciso e que eu tenho como benefício no Prometheus,
+
+16
+00:05:05.330 --> 00:05:25.650
+melhor no kubernetes o prometheus ele vai seguir aqui também então aqui ó beleza apply-f beleza aqui ó ele aumentou aqui ó configured se eu vir aqui kubectl get all ele vai mostrar aqui pra mim ó a quantidade de réplicas se eu vir aqui agora
+
+17
+00:05:26.870 --> 00:05:42.100
+Se eu vir aqui agora, ele vai mostrar aqui a quantidade. Aqui, app, conversão, temperatura. Aqui, conversão, temperatura. Ele está pegando de todas as réplicas.
+
+18
+00:05:42.100 --> 00:06:00.750
+aí vai mostrando aqui ó 9 de 13 e por aí vai chover aqui ó 10 de 13 depois ele vai pegar aqui 13 de 13 que a aplicação tá subindo e aí ele começa depois aqui a coletar então aqui ó 12 de 13 aqui ó opa
+
+19
+00:06:00.750 --> 00:06:28.580
+Vamos lá, 12 de 13, cadê o 13? Ué, aqui é uma só instância, uma instância só, agora já foi lá, e tá coletando aqui de tudo. E se eu diminuir, ele vai fazer aqui a mesma coisa. Se eu botar aqui 2, por exemplo, e der aqui um apply, der aqui um apply, olha lá, ele vai configurar, e aí, se eu vir aqui agora,
+
+20
+00:06:30.270 --> 00:06:59.730
+Olha lá, ele vai diminuindo. Aqui ainda está em 13, mas ele vai diminuindo aqui aos poucos. Daqui a pouco ele vai começar a diminuir a quantidade de répteis, vai começar a eliminar. E aí, de 13, ele vai diminuindo até ter ali, se não me engano, 5. Deixe-me alterar aqui corretamente. Deixe-me ver aqui. Está aqui em 2, beleza? Kubectl get all. Aqui, running, beleza.
+
+21
+00:07:00.350 --> 00:07:24.840
+Deixa eu ver aqui. Agora vamos ver. Provavelmente foi o tempo. Olha lá, já está em cinco. Aí já diminuiu. Então, com o Service Discovery do Prometheus, eu tenho essa elasticidade aqui no Kubernetes, certo? Bom, então agora você já sabe como fazer pelo menos a configuração inicial do Prometheus, no Docker e no Kubernetes.
+
+22
+00:07:24.840 --> 00:07:35.470
+Agora, como é que eu faço para exibir as métricas numa aplicação? Como é que eu faço para consultar essas métricas? Vamos ver isso agora nos próximos capítulos.
+

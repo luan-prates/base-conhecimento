@@ -1,0 +1,482 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.980
+Bom, então vamos ver aqui o nosso cenário e o que a gente vai fazer.
+
+2
+00:00:03.980 --> 00:00:11.960
+Eu tenho aqui o Cluster Kubernetes rodando o Argo CD e eu tenho aqui uma application que é a WebColor,
+
+3
+00:00:12.020 --> 00:00:13.900
+que a gente já utilizou aqui várias vezes.
+
+4
+00:00:14.420 --> 00:00:22.340
+Só que essa application está rodando aqui em Cluster, está rodando nesse Cluster Kubernetes local.
+
+5
+00:00:22.980 --> 00:00:25.600
+E eu não quero isso. Eu quero agora fazer o seguinte
+
+6
+00:00:25.600 --> 00:00:28.020
+Eu quero ter esse cenário aqui
+
+7
+00:00:28.020 --> 00:00:29.980
+Onde eu tenho o
+
+8
+00:00:29.980 --> 00:00:32.060
+Argo CD rodando nesse
+
+9
+00:00:32.060 --> 00:00:34.100
+Cluster Kubernetes, vamos dizer assim
+
+10
+00:00:34.100 --> 00:00:36.200
+Cluster Kubernetes de tools
+
+11
+00:00:36.200 --> 00:00:38.100
+Vamos dizer assim, né? E eu quero
+
+12
+00:00:38.100 --> 00:00:40.260
+Na verdade, que o WebColor
+
+13
+00:00:40.260 --> 00:00:41.700
+Ele seja
+
+14
+00:00:41.700 --> 00:00:43.620
+Executado aqui
+
+15
+00:00:43.620 --> 00:00:46.500
+Nos dois clusters Kubernetes.
+
+16
+00:00:47.000 --> 00:00:51.900
+Vamos imaginar que aqui seja um ambiente com múltiplas regiões,
+
+17
+00:00:52.020 --> 00:00:59.100
+onde eu vou ter aqui o meu cluster Kubernetes aqui no Brasil e outro nos Estados Unidos, certo?
+
+18
+00:00:59.280 --> 00:01:05.300
+E eu quero rodar a mesma aplicação, a mesma versão nesse ambiente aqui.
+
+19
+00:01:05.520 --> 00:01:08.860
+Depois a gente vai montar também o ambiente de desenvolvimento
+
+20
+00:01:08.860 --> 00:01:10.780
+e também o ambiente de homologação.
+
+21
+00:01:10.900 --> 00:01:12.500
+Vamos montar os dois cenários.
+
+22
+00:01:12.680 --> 00:01:17.360
+Mas eu quero aqui ele rodando nos dois clusters Kubernetes.
+
+23
+00:01:17.520 --> 00:01:21.000
+Quero que o Argo CD seja capaz de fazer isso nos dois clusters.
+
+24
+00:01:21.300 --> 00:01:33.800
+O primeiro passo é fazer a configuração desses clusters, é fazer com que o Argo CD enxergue e consiga fazer o gerenciamento das aplicações nesses clusters.
+
+25
+00:01:34.380 --> 00:01:49.060
+Então, por padrão, ele vai utilizar aqui só o InCluster. Mas se a gente vir aqui em Settings, eu consigo ver a opção clusters e aqui ele tem justamente ó é o cluster em cluster
+
+26
+00:01:49.060 --> 00:01:57.040
+configurado e aqui ó ele já dá uma cola e fala assim olha vem aqui na documentação como adicionar
+
+27
+00:01:57.040 --> 00:02:05.020
+um cluster se eu clicar aqui ele abre a documentação e ele mostra o todo o passo a passo para adicionar um cluster,
+
+28
+00:02:07.680 --> 00:02:08.000
+que é o que a gente vai fazer aqui agora.
+
+29
+00:02:12.560 --> 00:02:12.900
+Então, você vê que ele utiliza aqui a ferramenta de linha de comando.
+
+30
+00:02:18.560 --> 00:02:18.960
+Eu vou deixar o link dessa documentação aqui para você ver também,
+
+31
+00:02:21.720 --> 00:02:22.100
+mas, basicamente, o que você vai ter que fazer?
+
+32
+00:02:26.140 --> 00:02:27.980
+Primeiro, você tem que ter o kubiconfig dos clusters Kubernetes que você
+
+33
+00:02:27.980 --> 00:02:30.080
+quer adicionar. Como eu tenho
+
+34
+00:02:30.080 --> 00:02:31.680
+aqui 3, o
+
+35
+00:02:31.680 --> 00:02:34.600
+Aula AKS, o K8S1
+
+36
+00:02:34.600 --> 00:02:36.480
+AKS e o K8S2
+
+37
+00:02:36.480 --> 00:02:38.020
+AKS, eu tenho
+
+38
+00:02:38.020 --> 00:02:40.140
+o kubiconfig de todos os
+
+39
+00:02:40.140 --> 00:02:42.000
+clusters. No caso aqui o Aula é onde
+
+40
+00:02:42.000 --> 00:02:43.960
+está rodando o Argo CD e aqui
+
+41
+00:02:43.960 --> 00:02:45.640
+os outros dois são os
+
+42
+00:02:45.640 --> 00:02:53.020
+que eu quero adicionar para montar esse cenário aqui na onde eu tenho o arco-cd e as aplicações
+
+43
+00:02:53.020 --> 00:03:08.640
+rodando aqui nos dois crostas então como eu já tenho aqui o no cubiconfig vamos até dar uma olhada aqui na vou ver aqui barra. Que o b barra config
+
+44
+00:03:08.640 --> 00:03:14.760
+o certo aqui ó eu tenho todas as configurações dos três clusters e eu
+
+45
+00:03:14.760 --> 00:03:21.880
+tenho os contextos olha eu tenho um contextual a ksk 8s1 e o k8s2 então eu
+
+46
+00:03:21.880 --> 00:03:26.280
+tenho tudo aqui que é necessário é importante também, como a gente
+
+47
+00:03:26.280 --> 00:03:28.180
+vai usar o Argo CD Série I
+
+48
+00:03:28.180 --> 00:03:30.540
+você está autenticado
+
+49
+00:03:30.540 --> 00:03:32.460
+com o Argo CD Login
+
+50
+00:03:32.460 --> 00:03:33.980
+eu no caso aqui já estou
+
+51
+00:03:33.980 --> 00:03:36.360
+você já sabe como fazer, já fiz aqui
+
+52
+00:03:36.360 --> 00:03:38.080
+em outros capítulos, é só você
+
+53
+00:03:38.080 --> 00:03:39.300
+autenticar aí de novo
+
+54
+00:03:39.300 --> 00:03:42.320
+e aqui, só para a gente testar
+
+55
+00:03:42.320 --> 00:03:44.560
+eu vou executar aqui o comando
+
+56
+00:03:44.560 --> 00:03:47.420
+Argo CD Cluster List, para listar E aqui, só para a gente testar, eu vou executar aqui o comando argocd cluster list,
+
+57
+00:03:47.620 --> 00:03:49.980
+para listar os clusters Kubernetes.
+
+58
+00:03:50.140 --> 00:03:52.440
+Aí você vê que eu só tenho um.
+
+59
+00:03:52.440 --> 00:03:59.880
+Agora, como é que eu faço para adicionar aqui mais um cluster aqui no argocd?
+
+60
+00:04:00.180 --> 00:04:08.080
+Eu vou utilizar o comando argocd, claro, cluster add, para adicionar um cluster.
+
+61
+00:04:08.400 --> 00:04:14.140
+E aí é importante eu saber o nome do contexto aqui no meu arquivo de configuração.
+
+62
+00:04:14.620 --> 00:04:20.260
+E aí é só eu pegar, no caso aqui, ó, k8s1.aks, né?
+
+63
+00:04:20.480 --> 00:04:32.440
+Colocar aqui o nome do contexto e botar aqui o name, o nome que eu quero botar para esse cluster lá no meu ambiente do Argo.
+
+64
+00:04:32.580 --> 00:04:35.660
+No caso aqui, K8S1, certo?
+
+65
+00:04:36.080 --> 00:04:45.280
+Se você não estiver utilizando aqui o kubiconfig padrão, no diretório padrão, no seu diretório home.kubi.config,
+
+66
+00:04:45.400 --> 00:04:51.400
+você pode colocar aqui também o arquivo kubi.config.
+
+67
+00:04:51.720 --> 00:04:53.560
+E aí botar o caminho do arquivo.
+
+68
+00:04:53.660 --> 00:04:57.320
+Aqui no caso não precisa, porque eu já tenho aqui o caminho padrão.
+
+69
+00:04:57.440 --> 00:04:58.620
+Estou utilizando o caminho padrão.
+
+70
+00:04:59.000 --> 00:04:59.900
+E aí só isso.
+
+71
+00:05:00.180 --> 00:05:00.760
+Executo.
+
+72
+00:05:01.100 --> 00:05:04.900
+Ele fala aqui, olha, ele vai criar um service account no cluster.
+
+73
+00:05:08.320 --> 00:05:08.660
+Ele vai fazer aqui toda a configuração necessária,
+
+74
+00:05:13.920 --> 00:05:19.300
+por isso que também é importante que esse kubiconfig tenha as credenciais de administração do cluster kubernetes, e aí eu venho aqui, yes, ele vai fazer aqui tudo para mim.
+
+75
+00:05:19.300 --> 00:05:24.620
+Então, o que o ArgoCG está fazendo aqui no cluster kubernetes?
+
+76
+00:05:22.600 --> 00:05:24.220
+o que o ArgoCG está fazendo aqui no Cluster
+
+77
+00:05:24.220 --> 00:05:26.120
+Kubernetes? Ele está criando
+
+78
+00:05:26.120 --> 00:05:27.800
+um Service Account
+
+79
+00:05:27.800 --> 00:05:30.200
+no Namespace
+
+80
+00:05:30.200 --> 00:05:32.260
+Kubisystem. Ele está criando
+
+81
+00:05:32.260 --> 00:05:33.900
+a role necessária,
+
+82
+00:05:34.420 --> 00:05:36.220
+o Cluster Role, na verdade,
+
+83
+00:05:36.440 --> 00:05:37.800
+o Cluster Role Bind
+
+84
+00:05:37.800 --> 00:05:40.240
+e está criando aqui o token
+
+85
+00:05:40.240 --> 00:05:42.060
+para ser utilizado do
+
+86
+00:05:42.060 --> 00:05:43.760
+Service Account. Então,
+
+87
+00:05:43.960 --> 00:05:47.320
+agora, se a gente vir aqui no cluster
+
+88
+00:05:47.320 --> 00:05:55.760
+kubernetes que a gente configurou o k8s1 aks a gente vai ver isso vir aqui ó set current context
+
+89
+00:05:55.760 --> 00:06:05.800
+certo ou você pode utilizar o kubectl config também não tem problema e aí eu executo aqui, ó. Cube CTL. Get service.
+
+90
+00:06:06.240 --> 00:06:06.600
+Opa.
+
+91
+00:06:07.160 --> 00:06:09.080
+Service account.
+
+92
+00:06:10.720 --> 00:06:11.560
+Menos N.
+
+93
+00:06:11.800 --> 00:06:13.360
+Cube system.
+
+94
+00:06:14.040 --> 00:06:15.440
+E aí a gente vai ver aqui.
+
+95
+00:06:15.820 --> 00:06:16.260
+Cadê?
+
+96
+00:06:17.040 --> 00:06:18.220
+Qual foi o nome lá?
+
+97
+00:06:18.360 --> 00:06:19.120
+Foi Argo, né?
+
+98
+00:06:19.700 --> 00:06:20.320
+Aqui, ó.
+
+99
+00:06:20.400 --> 00:06:21.600
+Argo CD Manager.
+
+100
+00:06:22.000 --> 00:06:24.360
+E aí ele já fez todo o processo para mim.
+
+101
+00:06:24.680 --> 00:06:28.060
+Então, por que é legal você utilizar o Argo CD Série I?
+
+102
+00:06:28.140 --> 00:06:32.780
+Porque ele vai fazer todo o processo para você e você não precisa se preocupar.
+
+103
+00:06:32.780 --> 00:06:39.780
+E aí, agora, se a gente olhar aqui em Série I, atualizar, eu tenho aqui...
+
+104
+00:06:39.780 --> 00:06:41.340
+Vamos lá.
+
+105
+00:06:41.520 --> 00:06:50.320
+Aqui, eu tenho o K8S1 configurado configurado e aí eu já posso começar a utilizar aqui no caso
+
+106
+00:06:50.320 --> 00:06:56.440
+ele tá com o connection state como unknown desconhecido por quê porque eu não tenho nada
+
+107
+00:06:56.440 --> 00:07:01.620
+rodando nele ainda então o arco ele ainda não se comunicou com ele não tá se comunicando aqui
+
+108
+00:07:01.620 --> 00:07:07.740
+então esse status ele vai mudar né vai ficar igual aqui o WinCluster
+
+109
+00:07:07.740 --> 00:07:14.460
+quando a gente começar a rodar aqui as applications nesse ambiente.
+
+110
+00:07:14.940 --> 00:07:15.880
+Então, vamos lá.
+
+111
+00:07:15.880 --> 00:07:22.220
+Eu vou vir aqui e vou adicionar agora o 2, certo?
+
+112
+00:07:22.440 --> 00:07:23.840
+Botar aqui o 2 também.
+
+113
+00:07:24.620 --> 00:07:25.960
+E aí, a mesma coisa.
+
+114
+00:07:26.040 --> 00:07:28.460
+Aí vai fazer todo o processo de criação.
+
+115
+00:07:29.280 --> 00:07:35.860
+E aí, agora, se eu executar aqui o Argo.
+
+116
+00:07:36.600 --> 00:07:41.680
+Aqui, Argo CD Cluster List.
+
+117
+00:07:41.680 --> 00:07:48.580
+Ele vai mostrar aqui que agora eu tenho três clusters como você vê é bem simples
+
+118
+00:07:48.580 --> 00:07:55.000
+adicionar aqui os clusters no Argo CD depois a gente vai voltar aqui para ver outros comandos
+
+119
+00:07:55.000 --> 00:08:01.840
+para eu estar ver mais detalhes e também para excluir mas agora vamos para o próximo vídeo
+
+120
+00:08:01.840 --> 00:08:08.000
+onde a gente vai começar a trabalhar com as applications apontando agora para esses dois
+

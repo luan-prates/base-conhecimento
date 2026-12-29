@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.920
+Bom, vamos lá. Vamos ver um exemplo prático aqui de uso do init container.
+
+2
+00:00:04.140 --> 00:00:07.020
+Eu tenho aqui um cluster Kubernetes, certo?
+
+3
+00:00:07.300 --> 00:00:08.660
+Rodando aqui com K3D.
+
+4
+00:00:08.980 --> 00:00:11.100
+Você pode utilizar qualquer cluster Kubernetes.
+
+5
+00:00:11.580 --> 00:00:13.300
+E eu vou abrir aqui o VS Code.
+
+6
+00:00:13.620 --> 00:00:15.440
+Eu tenho aqui uma aplicação inicial.
+
+7
+00:00:15.680 --> 00:00:20.680
+É a nossa aplicação WebColor, que a gente já utilizou aí atrás.
+
+8
+00:00:20.860 --> 00:00:25.160
+E eu vou criar um exemplo que vai ser o seguinte eu quero criar um
+
+9
+00:00:25.160 --> 00:00:32.480
+depósito de um enginex para pegar o html dessa aplicação aqui e persistir no
+
+10
+00:00:32.480 --> 00:00:38.240
+enginex para rodar aí a mesma página aqui que eu tô rodando no recolor mas no
+
+11
+00:00:38.240 --> 00:00:46.240
+meu outro pode com o enginex então para isso que que eu vou fazer aqui? Primeiro eu vou rodar esse cara. Eu vou pegar ele aqui e vou rodar.
+
+12
+00:00:46.640 --> 00:00:50.640
+kubectl apply-f initial.
+
+13
+00:00:51.100 --> 00:00:53.880
+E esse manifesto vai estar aí embaixo na plataforma.
+
+14
+00:00:54.480 --> 00:00:55.760
+E eu vou fazer o seguinte.
+
+15
+00:00:56.080 --> 00:00:58.580
+Eu vou criar um novo deployment aqui.
+
+16
+00:00:59.420 --> 00:01:00.960
+Certo? .yaml.
+
+17
+00:01:00.960 --> 00:01:08.040
+E no init container eu vou fazer um call para esse endpoint aqui do webcaller
+
+18
+00:01:08.040 --> 00:01:11.980
+no caso eu vou fazer aqui com o service, eu vou acessar aqui pelo service
+
+19
+00:01:11.980 --> 00:01:21.920
+e eu vou persistir esse resultado, esse download do HTML em um volume dentro do meu pod
+
+20
+00:01:21.920 --> 00:01:26.120
+e eu vou compartilhar isso com o pode principal dessa forma a
+
+21
+00:01:26.120 --> 00:01:31.240
+gente vai ver aqui a inicialização do container com o init container a
+
+22
+00:01:31.240 --> 00:01:36.020
+inicialização nosso pode com o init container e também compartilhamento de
+
+23
+00:01:36.020 --> 00:01:40.240
+filesystem vamos ver aqui na prática que o desenvolvimento vamos lá
+
+24
+00:01:40.240 --> 00:01:45.560
+a primeira coisa eu vou criar aqui um deployment como eu sempre faço.
+
+25
+00:01:45.660 --> 00:01:52.940
+Vou colocar aqui, deployment, utilizando aqui, eu vou botar o nome de Nginx, certo?
+
+26
+00:01:53.420 --> 00:01:58.020
+Botar aqui Nginx, Nginx, Nginx, Nginx.
+
+27
+00:01:58.080 --> 00:02:02.260
+E aqui eu vou colocar também a imagem do Nginx, certo?
+
+28
+00:02:09.300 --> 00:02:17.640
+imagem do enginex certo esse essa estrutura aqui inicial eu vou colocar aí embaixo para você acompanhar junto comigo tá essa estrutura aqui beleza então vamos lá vou pegar aqui vou colocar
+
+29
+00:02:17.640 --> 00:02:25.280
+aqui o service beleza aqui eu vou botar o app como Nginx. Aqui também.
+
+30
+00:02:25.560 --> 00:02:26.300
+Opa.
+
+31
+00:02:28.600 --> 00:02:29.240
+Botar aqui o nome de Nginx.
+
+32
+00:02:31.920 --> 00:02:32.240
+Colocar aqui o app Nginx.
+
+33
+00:02:33.900 --> 00:02:34.120
+Aqui também porta 80.
+
+34
+00:02:36.080 --> 00:02:36.220
+E aqui a porta 80.
+
+35
+00:02:42.760 --> 00:02:42.960
+Como eu disse, essa estrutura inicial eu vou deixar aí para você junto na plataforma.
+
+36
+00:02:44.520 --> 00:02:44.960
+E agora eu vou aplicar esse cara.
+
+37
+00:02:50.140 --> 00:02:57.520
+Kubectl apply-f deployment como eu tô rodando ele aqui com K3D e eu não fiz aqui o publish de porta eu vou fazer o seguinte eu
+
+38
+00:02:57.520 --> 00:03:09.000
+vou utilizar aqui o port forward mesmo ok então kubectl port forward vou colocar aqui o nome do meu set barra de next e aí vou colocar
+
+39
+00:03:09.000 --> 00:03:18.540
+aqui porta 8080 80 beleza vamos lá agora eu vou vir aqui e vou local roxo 8080 eu tô abrindo aqui
+
+40
+00:03:18.540 --> 00:03:26.420
+o end next na como deveria estar realmente se comportando agora eu quero fazer o seguinte eu quero pegar aqui
+
+41
+00:03:26.420 --> 00:03:34.880
+esse meu deployment e alterar para inicializar um container tem um container aqui de start que
+
+42
+00:03:34.880 --> 00:03:41.660
+vai armazenar essa página do webcolor em um volume e mapear esse volume aqui no meu container
+
+43
+00:03:41.660 --> 00:03:53.440
+principal então a primeira coisa que eu vou fazer aqui vai ser declarar um volume na que vai fazer o meu enginex-vol certo? meu enginex-vol
+
+44
+00:03:53.440 --> 00:03:58.180
+e aí o tipo de volume que eu vou utilizar aqui vai ser o emptydir
+
+45
+00:03:58.180 --> 00:04:04.360
+porque porque eu só quero compartilhar esse diretório entre os dois containers
+
+46
+00:04:04.360 --> 00:04:05.760
+o init container e o meu
+
+47
+00:04:05.760 --> 00:04:13.060
+container principal, para eu poder ter o arquivo ali e executar e disponibilizar pelo Nginx.
+
+48
+00:04:13.320 --> 00:04:18.960
+Depois que o meu pod foi eliminado, não me preocupo com o conteúdo desse volume.
+
+49
+00:04:19.120 --> 00:04:20.920
+Então, vai ser um empty dir mesmo.
+
+50
+00:04:21.340 --> 00:04:26.240
+Eu vou botar aqui um size limit de 30 megas vou botar aqui um tamanho para ele
+
+51
+00:04:26.240 --> 00:04:32.680
+de 30 megas é mais do que suficiente e eu já vou fazer o seguinte eu declarei aqui o volume eu já
+
+52
+00:04:32.680 --> 00:04:54.080
+vou marcar ele aqui no meu container então eu vou executar aqui um volume mount vou declarar e vou colocar aqui o mount path que vai ser usr-share-enginex-html, certo?
+
+53
+00:04:54.260 --> 00:04:57.340
+Vou colocar aqui nesse diretório.
+
+54
+00:04:58.060 --> 00:05:06.480
+E aqui eu vou utilizar o meu volume engine ginex.vol. Então, já mapeei esse volume aqui no diretório,
+
+55
+00:05:06.580 --> 00:05:12.980
+onde eu quero que o arquivo seja armazenado, o index.html.
+
+56
+00:05:13.240 --> 00:05:17.280
+Dessa forma aqui, se eu executar agora esse cara,
+
+57
+00:05:18.040 --> 00:05:22.960
+ele vai dar ruim, porque ele aparentemente vai dar ruim.
+
+58
+00:05:23.080 --> 00:05:23.400
+Por quê?
+
+59
+00:05:23.800 --> 00:05:31.700
+Porque eu não vou ter mais arquivo nenhum aqui. eu executar aqui deixa eu ver até aqui na clube ctr get
+
+60
+00:05:31.700 --> 00:05:37.700
+pode na e está rodando aqui na deixa eu ver aqui o que vai rolar
+
+61
+00:05:37.700 --> 00:05:43.820
+deixou executar aqui o que vai acontecer a lá e dá ruim porque eu não tenho
+
+62
+00:05:43.820 --> 00:05:45.580
+arquivo index html nenhum
+
+63
+00:05:45.580 --> 00:05:51.280
+botem num o volume mapeado no empty de não tem arquivo nenhum não vai funcionar
+
+64
+00:05:51.280 --> 00:05:58.000
+então agora eu quero criar um init container aqui no meu pode pra ele pegar
+
+65
+00:05:58.000 --> 00:06:03.820
+aqui o resultado de um cão aqui de uma chamada pra esse em de ponte do web
+
+66
+00:06:03.820 --> 00:06:10.240
+cola para poder armazenar aqui ea gente vê a página rodando no meu Nginx aqui,
+
+67
+00:06:10.400 --> 00:06:13.240
+de forma compartilhada com o volume.
+
+68
+00:06:13.780 --> 00:06:19.420
+Então, aqui no spec, eu vou junto com o container declarar aqui o init container.
+
+69
+00:06:19.740 --> 00:06:22.620
+E a declaração do container vai ser da mesma forma.
+
+70
+00:06:22.800 --> 00:06:26.780
+Eu vou colocar aqui, eu vou chamar aqui de Ubuntu
+
+71
+00:06:26.780 --> 00:06:36.140
+vou botar aqui de start tá botar aqui o nome dele de start vou definir a imagem como é a imagem
+
+72
+00:06:36.140 --> 00:06:46.040
+Fabrício Veronese barra Ubuntu Cull que nada mais é do que uma imagem da distribuição Ubuntu com o CRO
+
+73
+00:06:46.040 --> 00:06:53.020
+instalado, eu tenho aqui o Ubuntu com o CRO instalado para poder executar o comando
+
+74
+00:06:53.020 --> 00:06:57.700
+e aqui eu vou simplesmente colocar o comando de inicialização
+
+75
+00:06:57.700 --> 00:07:03.440
+que vai ser o comando, deixa eu colocar aqui como lista
+
+76
+00:07:03.440 --> 00:07:08.760
+vai ser aqui o comando deixa eu pegar ele deixa eu colocar aqui como lista vai ser aqui o comando sh certo vou
+
+77
+00:07:08.760 --> 00:07:17.940
+botar aqui o menos ser beleza e aqui eu vou colocar o comando que eu vou executar aqui o
+
+78
+00:07:17.940 --> 00:07:26.560
+cão Lembrando que o cão aqui no meu caso eu vou executar ele internamente no Cluster Kubernetes, porque eu vou chamar
+
+79
+00:07:26.560 --> 00:07:30.320
+na verdade essa aplicação aqui a webcolor.
+
+80
+00:07:30.320 --> 00:07:41.680
+Então eu já coloco aqui web-color e eu vou botar aqui "-o", persistindo aqui o resultado
+
+81
+00:07:41.680 --> 00:07:51.700
+no diretório barra app barra index.html certo então eu vou pegar o resultado dessa chamada
+
+82
+00:07:51.700 --> 00:07:59.140
+e vou persistir aqui no barra app barra index.html acabou não eu tenho que fazer aqui a mesma coisa
+
+83
+00:07:59.140 --> 00:08:07.300
+do volume mount mapear esse volume aqui que eu criei dentro desse container aqui, então vamos lá
+
+84
+00:08:07.300 --> 00:08:11.380
+volume mount, certo?
+
+85
+00:08:11.980 --> 00:08:15.100
+e aqui no caso eu vou botar o diretório
+
+86
+00:08:15.100 --> 00:08:19.480
+barra app, mapeado, e o nome vai ser aqui
+
+87
+00:08:19.480 --> 00:08:24.040
+o enginex, e aí vamos ver agora o que vai acontecer
+
+88
+00:08:24.040 --> 00:08:27.920
+eu vou agora sair daqui e agora eu
+
+89
+00:08:27.920 --> 00:08:36.260
+vou executar aqui dessa forma o cubictl apply menos f vou botar aqui o deploy e vou colocar
+
+90
+00:08:36.260 --> 00:08:49.720
+aqui para ir logo em seguida executar o watch com o cubictl get pod para a gente ver o que vai acontecer executo opa que que aconteceu aqui
+
+91
+00:08:49.720 --> 00:09:09.180
+vamos ver deu algum ruim aqui em relação ao init encher a aqui a minha imagem ou que algum ruim deixa eu ver o que que eu
+
+92
+00:09:09.180 --> 00:09:17.580
+ver aqui e a botei imagem né na verdade aí imagina faz certo que dá certo agora sim aplico aqui a lá
+
+93
+00:09:17.580 --> 00:09:28.080
+beleza olha só percebe que ele aqui ó ele vai executar o meu init. Ele está fazendo o processo de execução aqui, inicialização.
+
+94
+00:09:28.940 --> 00:09:33.840
+Primeiro executou o init container e depois ele executou aqui o meu pod.
+
+95
+00:09:34.340 --> 00:09:37.080
+Então, ele teve esse processo inicial.
+
+96
+00:09:37.300 --> 00:09:41.880
+Se a gente ver aqui agora, ele tem que me mostrar lá o arquivo.
+
+97
+00:09:41.880 --> 00:09:53.760
+Não mostrou por quê? Porque eu não fiz o portfólio de na fábrica vai certo que dá certo o bctl forte ford na botando aqui o serviço
+
+98
+00:09:53.760 --> 00:10:02.140
+barra foi de nex que eu coloquei 80 80 80 beleza agora a eu tenho aqui a minha
+
+99
+00:10:02.140 --> 00:10:06.600
+página é claro ele aqui no caso deu problema com conta do acento
+
+100
+00:10:06.600 --> 00:10:14.160
+aqui tá fez o download aqui mas deu problema no encode na string mas aqui ó tá funcionando e você
+
+101
+00:10:14.160 --> 00:10:22.200
+percebe que ele nem muda aqui na porque eu fiz a requisição e aí vai pegar o nome daquele servidor
+
+102
+00:10:22.200 --> 00:10:26.900
+né no caso do pódio que processou naquele momento então agora você
+
+103
+00:10:26.900 --> 00:10:34.640
+entendeu como é que funciona o init container ele vai ser aqui o container que vai ser executado
+
+104
+00:10:34.640 --> 00:10:41.540
+antes dos containers do seu pod serem criados em um processo de inicialização é como se estivesse
+
+105
+00:10:41.540 --> 00:10:46.480
+lá botando o pod para funcionar no tranco e é claro como aqui é uma
+
+106
+00:10:46.480 --> 00:10:54.280
+lista eu posso colocar diversos containers para ser executado e não ser executados sequencialmente
+
+107
+00:10:54.280 --> 00:11:08.760
+eu posso colocar aqui também inclusive ó isso se request resource limit é um container como se você tivesse declarando aqui também certo e novamente caso de problema que ele não vai
+
+108
+00:11:08.760 --> 00:11:16.260
+inicializar a sua aplicação beleza é importante você tem isso aqui em mente também
+

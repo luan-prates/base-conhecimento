@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+Antes da gente falar sobre alta disponibilidade do Kubernetes
+
+2
+00:00:03.360 --> 00:00:05.000
+e entender como funciona,
+
+3
+00:00:05.560 --> 00:00:09.600
+vamos revisar aqui um pouquinho sobre a arquitetura do Kubernetes.
+
+4
+00:00:10.040 --> 00:00:14.300
+Eu já falo sobre a arquitetura do Kubernetes no Kubernetes Aplicações,
+
+5
+00:00:14.620 --> 00:00:18.120
+mas é importante a gente revisitar aqui os conceitos,
+
+6
+00:00:18.300 --> 00:00:22.040
+revisitar aqui o básico para a gente conseguir avançar
+
+7
+00:00:22.040 --> 00:00:23.860
+com muito mais tranquilidade.
+
+8
+00:00:24.200 --> 00:00:29.120
+Eu vou compartilhar aqui a minha tela e vou mostrar para você a arquitetura do Kubernetes.
+
+9
+00:00:29.260 --> 00:00:35.100
+Esse desenho aqui eu tirei da própria documentação do Kubernetes, no site do Kubernetes.
+
+10
+00:00:35.760 --> 00:00:39.700
+E a arquitetura do Kubernetes é formada da seguinte forma.
+
+11
+00:00:40.080 --> 00:00:43.420
+Quando eu tenho um Kubernetes, eu tenho um cluster.
+
+12
+00:00:43.420 --> 00:00:46.000
+O cluster é um conjunto de máquinas.
+
+13
+00:00:46.380 --> 00:00:48.360
+Então, toda vez que eu vou criar um cluster Kubernetes,
+
+14
+00:00:48.480 --> 00:00:52.160
+eu vou ter um conjunto de máquinas que vai formar o Kubernetes.
+
+15
+00:00:52.660 --> 00:00:58.680
+E dentro do cluster Kubernetes, cada máquina vai ter um de dois papéis possíveis.
+
+16
+00:00:58.680 --> 00:01:02.920
+Eu vou ter máquinas que vão cumprir o papel de control plane
+
+17
+00:01:02.920 --> 00:01:08.440
+e máquinas que vão cumprir o papel de control plane e máquinas que vão cumprir o papel de worker node.
+
+18
+00:01:08.580 --> 00:01:14.860
+Então, cada cluster vai ter um conjunto de máquinas e cada máquina vai ter um papel desses dois papéis possíveis.
+
+19
+00:01:15.060 --> 00:01:16.980
+Worker nodes e control plane.
+
+20
+00:01:16.980 --> 00:01:23.120
+Quando a gente fala no control plane, o control plane é o gerenciador do cluster Kubernetes.
+
+21
+00:01:23.200 --> 00:01:27.380
+É ele que vai ser o maestro do meu cluster Kubernetes.
+
+22
+00:01:27.880 --> 00:01:31.040
+Como se fosse mesmo um maestro de uma orquestra.
+
+23
+00:01:31.120 --> 00:01:33.160
+Eu vou ter lá a minha orquestra
+
+24
+00:01:33.160 --> 00:01:37.380
+e o maestro é quem conduz o espetáculo.
+
+25
+00:01:37.820 --> 00:01:43.740
+E os worker nodes são os que vão tocar o instrumento.
+
+26
+00:01:43.840 --> 00:01:49.700
+Ou aqui no caso, vão executar os containers através dos pods.
+
+27
+00:01:49.840 --> 00:01:52.980
+Tudo isso eu falo no Kubernetes Aplicações.
+
+28
+00:01:53.160 --> 00:01:57.180
+Então, se você não sabe o que é um pod, um deployment e por aí vai,
+
+29
+00:01:57.520 --> 00:02:01.340
+cara, assiste lá primeiro o curso Kubernetes Aplicações.
+
+30
+00:02:02.040 --> 00:02:07.100
+Dentro do control plane, eu tenho alguns componentes que vão me ajudar nesse
+
+31
+00:02:07.100 --> 00:02:14.140
+gerenciamento do cluster Kubernetes. Eu tenho o kubeapi server, que vai ser o meu ponto de comunicação,
+
+32
+00:02:14.640 --> 00:02:22.020
+vai ser através dele que quando eu executar lá kubectl apply, kubectl destroy ou qualquer comando
+
+33
+00:02:22.020 --> 00:02:26.040
+no kubectl, eu vou me comunicar com o Cluster Kubernetes.
+
+34
+00:02:26.180 --> 00:02:29.200
+Eu posso também me comunicar por endpoint.
+
+35
+00:02:29.560 --> 00:02:35.800
+Eu tenho o endereço lá do API Server, tenho lá os endereços, os paths, os endpoints,
+
+36
+00:02:36.120 --> 00:02:38.340
+para poder executar operações.
+
+37
+00:02:38.580 --> 00:02:42.780
+Então, você pode utilizar a Kubectl ou você pode fazer uma requisição direto
+
+38
+00:02:42.780 --> 00:02:45.820
+utilizando o SDK de linguagem, até o próprio
+
+39
+00:02:45.820 --> 00:02:47.320
+CURL e por aí vai.
+
+40
+00:02:48.120 --> 00:02:50.120
+Depois do Kube API Server
+
+41
+00:02:50.120 --> 00:02:51.660
+que vai fazer essa comunicação,
+
+42
+00:02:52.240 --> 00:02:54.420
+eu tenho o ETCD. O ETCD
+
+43
+00:02:54.420 --> 00:02:56.060
+é um banco chave valor
+
+44
+00:02:56.060 --> 00:02:57.960
+onde todas as informações
+
+45
+00:02:57.960 --> 00:03:00.260
+do Kubernetes são armazenadas.
+
+46
+00:03:00.660 --> 00:03:02.200
+Então o banco ETCD
+
+47
+00:03:02.200 --> 00:03:04.300
+aqui, ele vai ser a base
+
+48
+00:03:04.300 --> 00:03:07.120
+de dados do meu cluster Kubernetes.
+
+49
+00:03:07.440 --> 00:03:11.100
+Sempre que eu criar um deployment, sempre que eu criar um pod,
+
+50
+00:03:11.380 --> 00:03:15.600
+vai ser armazenado no ETCD todas as informações.
+
+51
+00:03:16.180 --> 00:03:17.700
+Então você pode até estar pensando,
+
+52
+00:03:17.820 --> 00:03:23.340
+pô Fabrício, e se eu quiser pegar o meu cluster Kubernetes e restaurar ele,
+
+53
+00:03:23.380 --> 00:03:28.880
+ou fazer um backup dele para poder restaurar caso tenha algum problema.
+
+54
+00:03:29.120 --> 00:03:36.580
+Você vai fazer backup do ETCD, e aí quando você restaurar esse ETCD, você vai ter todas as informações ali.
+
+55
+00:03:36.700 --> 00:03:41.540
+Então se você quer fazer backup do seu cluster Kubernetes, você vai fazer backup do ETCD.
+
+56
+00:03:41.700 --> 00:03:46.960
+A gente vai ver como fazer isso relaxa mas outro ponto importante aqui também
+
+57
+00:03:46.960 --> 00:03:54.040
+é o seguinte é o etcd ele é esse banco chave valor onde tem todas as informações do kubernetes mas
+
+58
+00:03:54.040 --> 00:04:08.000
+você não vai acessar o etcd diretamente você não vai direto ali no etcd e vai acessar as informações. Para isso, você precisa ir pelo kube-api-server para acessar as informações do ETCD.
+
+59
+00:04:08.560 --> 00:04:11.800
+Depois do ETCD, eu tenho o kube-scheduler.
+
+60
+00:04:12.080 --> 00:04:18.660
+O scheduler é responsável por receber todas as requisições do API server
+
+61
+00:04:18.660 --> 00:04:25.320
+em relação à criação de containers, para que ele veja toda a especificação do que deve ser criado
+
+62
+00:04:25.320 --> 00:04:30.540
+e especificar, eleger aonde vai ser executado.
+
+63
+00:04:30.840 --> 00:04:34.580
+Então, se eu quiser criar um pod aqui, sei lá, com o Nginx,
+
+64
+00:04:34.700 --> 00:04:40.320
+eu vou ter lá todas as premissas, todos os requisitos do que eu quero criar,
+
+65
+00:04:40.680 --> 00:04:46.300
+quanto de memória eu preciso, o limite, o resource e tudo mais, toda a especificação
+
+66
+00:04:46.300 --> 00:04:47.960
+dele. O Kube API
+
+67
+00:04:47.960 --> 00:04:50.520
+Server vai receber essa especificação,
+
+68
+00:04:50.640 --> 00:04:52.080
+essa solicitação de criação
+
+69
+00:04:52.080 --> 00:04:54.020
+e vai mandar para o Kube Scheduler.
+
+70
+00:04:54.240 --> 00:04:56.260
+O Kube Scheduler vai pegar o manifesto,
+
+71
+00:04:56.280 --> 00:04:58.320
+as informações do manifesto e vai analisar.
+
+72
+00:04:58.660 --> 00:04:59.800
+Ah, beleza, eu tenho aqui
+
+73
+00:04:59.800 --> 00:05:02.180
+um pod que vai rodar um Nginx,
+
+74
+00:05:02.500 --> 00:05:05.160
+que precisa aqui de meia vCPU,
+
+75
+00:05:05.700 --> 00:05:09.220
+que precisa de 64 MB de memória RAM.
+
+76
+00:05:09.680 --> 00:05:12.820
+Beleza, ele vai analisar quais máquinas,
+
+77
+00:05:13.120 --> 00:05:17.600
+quais worker nodes podem executar esse pod.
+
+78
+00:05:17.600 --> 00:05:20.740
+Tem os requisitos necessários para executar esse pod.
+
+79
+00:05:21.100 --> 00:05:23.620
+E aí ele vai passar de volta para o API server e vai falar,
+
+80
+00:05:23.740 --> 00:05:26.020
+olha, endereça esse pod, sei lá
+
+81
+00:05:26.020 --> 00:05:27.880
+no worker node 1
+
+82
+00:05:27.880 --> 00:05:30.260
+e aí ele vai fazer todo o processo.
+
+83
+00:05:30.440 --> 00:05:32.040
+Então quem gerencia aonde
+
+84
+00:05:32.040 --> 00:05:34.040
+cada container vai ser
+
+85
+00:05:34.040 --> 00:05:35.920
+executado no Kubernetes é
+
+86
+00:05:35.920 --> 00:05:38.140
+o kubischeduler. Depois
+
+87
+00:05:38.140 --> 00:05:39.900
+aqui eu tenho o controller
+
+88
+00:05:39.900 --> 00:05:41.980
+manager. O controller manager
+
+89
+00:05:41.980 --> 00:05:44.060
+ele vai gerenciar
+
+90
+00:05:44.060 --> 00:05:45.440
+aqui os meus controladores.erenciar aqui os meus
+
+91
+00:05:45.440 --> 00:05:47.760
+controladores. Ele vai ter aqui os meus
+
+92
+00:05:47.760 --> 00:05:50.140
+controladores pra serem
+
+93
+00:05:50.140 --> 00:05:52.100
+executados e cuidar da gestão
+
+94
+00:05:52.100 --> 00:05:54.100
+do cluster Kubernetes. Mas Fabrício,
+
+95
+00:05:54.200 --> 00:05:55.880
+o que é esse lance de controlador?
+
+96
+00:05:56.360 --> 00:05:58.180
+O Kubernetes, ele trabalha
+
+97
+00:05:58.180 --> 00:05:59.980
+baseado em estado.
+
+98
+00:06:00.200 --> 00:06:02.400
+Ele tem ali tudo que está sendo executado,
+
+99
+00:06:02.520 --> 00:06:04.440
+tem os parâmetros de execução
+
+100
+00:06:04.440 --> 00:06:05.600
+atual do cluster.
+
+101
+00:06:05.720 --> 00:06:13.680
+Então, por exemplo, a quantidade de pods em execução, a quantidade de nodes em execução e por aí vai.
+
+102
+00:06:14.080 --> 00:06:21.080
+E aí, toda vez que eu tenho uma mudança nesse estado, um worker node fica indisponível, cai,
+
+103
+00:06:21.400 --> 00:06:25.040
+ou um pod é eliminado e outros parâmetros,
+
+104
+00:06:25.300 --> 00:06:29.420
+eu tenho os controladores que vão verificar essa mudança de estado
+
+105
+00:06:29.420 --> 00:06:30.800
+e tomar uma decisão.
+
+106
+00:06:31.220 --> 00:06:36.840
+Então, eu tenho o Node Controller que vai verificar os estados dos meus nodes,
+
+107
+00:06:37.200 --> 00:06:41.420
+eu tenho o replica set que verifica a quantidade de replicas ali
+
+108
+00:06:41.420 --> 00:06:47.480
+dos pods especificamente, aí caso a quantidade de pods seja alterada,
+
+109
+00:06:47.540 --> 00:06:49.500
+ele vai tomar ali uma ação,
+
+110
+00:06:49.640 --> 00:06:51.920
+seja criar outro ou até diminuir,
+
+111
+00:06:52.060 --> 00:06:54.600
+caso eu mude ali a quantidade de estados e por aí vai.
+
+112
+00:06:54.600 --> 00:06:59.640
+Então, o Kubernetes trabalha baseado no estado atual dele
+
+113
+00:06:59.640 --> 00:07:01.820
+e eu tenho os controladores para gerenciar
+
+114
+00:07:01.820 --> 00:07:04.400
+essas mudanças de estado e de parâmetros.
+
+115
+00:07:04.580 --> 00:07:08.380
+Eu posso também criar os meus parâmetros
+
+116
+00:07:08.380 --> 00:07:10.800
+utilizando o Custom Resource Definition,
+
+117
+00:07:10.880 --> 00:07:13.280
+que eu falo lá no Kubernetes Aplicações,
+
+118
+00:07:13.280 --> 00:07:16.660
+e eu também posso criar os meus próprios controladores.
+
+119
+00:07:16.900 --> 00:07:19.280
+Esse é o conceito do Operator,
+
+120
+00:07:19.380 --> 00:07:23.660
+é você criar parâmetros adicionais para o seu cluster Kubernetes,
+
+121
+00:07:23.820 --> 00:07:26.320
+para determinada ação que você queira fazer,
+
+122
+00:07:26.520 --> 00:07:29.160
+ou uma aplicação que você esteja criando,
+
+123
+00:07:29.480 --> 00:07:34.340
+e você vai ter ali o controlador que vai fazer as alterações necessárias.
+
+124
+00:07:34.340 --> 00:07:40.000
+E todos esses controladores, eles são executados no Controller Manager.
+
+125
+00:07:40.240 --> 00:07:43.720
+E caso você esteja trabalhando num ambiente de cloud,
+
+126
+00:07:43.980 --> 00:07:46.600
+tem também o Cloud Controller Manager,
+
+127
+00:07:46.740 --> 00:07:57.180
+que vai ser responsável por se comunicar com o Kube API Server para fazer o controle e a comunicação com os recursos do Cloud Provider.
+
+128
+00:07:57.600 --> 00:08:03.600
+Então, por exemplo, você está criando aqui um deployment e você quer criar também um service.
+
+129
+00:08:03.600 --> 00:08:07.940
+O service é o ponto de comunicação ali da sua aplicação,
+
+130
+00:08:08.080 --> 00:08:09.780
+vai expor ali os seus pods.
+
+131
+00:08:10.320 --> 00:08:11.900
+Quando a gente trabalha com service,
+
+132
+00:08:12.000 --> 00:08:16.020
+eu posso solicitar o uso do service load balancer,
+
+133
+00:08:16.100 --> 00:08:18.760
+onde ele vai precisar de um IP público
+
+134
+00:08:18.760 --> 00:08:21.980
+e um load balancer na frente para expor o meu pod.
+
+135
+00:08:22.400 --> 00:08:45.840
+Quando eu trabalho no ambiente de cloud, eu estou trabalhando ali com um AKS, um EKS da vida, o Cloud Controller Manager, ele vai ver essa requisição solicitando ali o Load Balancer, ele vai se comunicar com o Cloud Provider para criar esse Load Balancer, esse IP público para mim. É claro que aqui no nosso cenário, aqui
+
+136
+00:08:45.840 --> 00:08:48.020
+nesse curso, a gente não
+
+137
+00:08:48.020 --> 00:08:49.860
+vai ter o Cloud Controller Manager
+
+138
+00:08:49.860 --> 00:08:51.780
+porque o objetivo aqui é criar
+
+139
+00:08:51.780 --> 00:08:53.960
+um ambiente on-premise, utilizando
+
+140
+00:08:53.960 --> 00:08:55.980
+máquinas virtuais. Por mais que
+
+141
+00:08:55.980 --> 00:08:57.580
+a gente vá utilizar aqui
+
+142
+00:08:57.580 --> 00:09:00.220
+para construir o nosso ambiente
+
+143
+00:09:00.220 --> 00:09:01.940
+um ambiente de cloud, onde eu vou
+
+144
+00:09:01.940 --> 00:09:04.080
+utilizar ali para criar as máquinas
+
+145
+00:09:04.080 --> 00:09:05.500
+virtuais, as VMs,
+
+146
+00:09:05.860 --> 00:09:09.340
+eu não vou me comunicar com o Cloud Controller Manager,
+
+147
+00:09:09.460 --> 00:09:12.860
+porque o objetivo aqui é simular realmente um data center.
+
+148
+00:09:13.300 --> 00:09:20.320
+Beleza, então esse é o control plane, eu tenho aqui todos os componentes que fazem parte do control plane,
+
+149
+00:09:20.680 --> 00:09:29.920
+mas eu tenho também os worker nodes, que são as máquinas que vão executar a minha aplicação dentro de containers e dentro de pods.
+
+150
+00:09:30.680 --> 00:09:36.320
+Dentro aqui do worker node, eu tenho dois componentes que são importantes.
+
+151
+00:09:36.820 --> 00:09:42.000
+O kubeproxy, que vai fazer toda a comunicação de rede no meu cluster kubernetes.
+
+152
+00:09:42.900 --> 00:09:46.240
+Então as minhas máquinas vão ser capazes de se comunicar
+
+153
+00:09:46.240 --> 00:09:48.580
+através do kubeproxy.
+
+154
+00:09:48.920 --> 00:09:50.320
+E eu tenho também o kubelet.
+
+155
+00:09:50.320 --> 00:09:54.740
+O kubelet é responsável por gerenciar
+
+156
+00:09:54.740 --> 00:10:00.060
+e manter o monitoramento da execução dos meus containers.
+
+157
+00:10:00.460 --> 00:10:04.260
+Então, toda vez que o kubescheduler define
+
+158
+00:10:04.260 --> 00:10:07.260
+onde vai ser executado um pod,
+
+159
+00:10:07.740 --> 00:10:13.560
+ele vai voltar para o kubeapi server, o api server vai se comunicar com o worker node
+
+160
+00:10:13.560 --> 00:10:19.480
+e o kubelet vai ser responsável por solicitar a criação desse meu container
+
+161
+00:10:19.480 --> 00:10:26.280
+e vai ficar verificando a saúde desse meu container, que no caso aqui é com o pod,
+
+162
+00:10:26.700 --> 00:10:31.460
+e vai passar essas informações para o kubeapi server.
+
+163
+00:10:31.820 --> 00:10:36.340
+Então o kubelet é essencial para a execução correta
+
+164
+00:10:36.340 --> 00:10:39.980
+e o gerenciamento dos meus containers dentro do kubernetes.
+
+165
+00:10:40.720 --> 00:10:44.540
+E é o kubelet que faz a execução do container em si,
+
+166
+00:10:44.600 --> 00:10:45.600
+é ele que executa? Não, ele solicita a execução do container em si, é ele que executa?
+
+167
+00:10:45.900 --> 00:10:49.720
+Não, ele solicita a execução para o container runtime,
+
+168
+00:10:50.320 --> 00:10:54.900
+que é o componente responsável por executar os containers.
+
+169
+00:10:55.240 --> 00:10:59.040
+E eu posso utilizar vários containers runtime diferentes
+
+170
+00:10:59.040 --> 00:11:01.880
+nessa arquitetura do cluster Kubernetes.
+
+171
+00:11:02.080 --> 00:11:08.420
+Eu posso utilizar o container G, o Kryrial, tem diversas opções no mercado. E como é que ele faz para
+
+172
+00:11:08.420 --> 00:11:12.700
+ter essa comunicação com o container runtime? Ele utiliza
+
+173
+00:11:12.700 --> 00:11:16.460
+um contrato, uma interface de comunicação
+
+174
+00:11:16.460 --> 00:11:20.520
+do Kubernetes que é o container runtime interface, a interface
+
+175
+00:11:20.520 --> 00:11:24.620
+de comunicação com o container runtime
+
+176
+00:11:24.620 --> 00:11:26.200
+e o kubelet.
+
+177
+00:11:26.620 --> 00:11:30.580
+Então, é dessa forma que o Kubernetes funciona.
+
+178
+00:11:31.540 --> 00:11:36.120
+E lembrando, o control plane, como ele é o componente,
+
+179
+00:11:36.120 --> 00:11:39.520
+ele é responsável por gerenciar o cluster Kubernetes,
+
+180
+00:11:39.660 --> 00:11:41.460
+ele é o maestro aqui da orquestra.
+
+181
+00:11:41.860 --> 00:11:44.920
+Quando a gente trabalha em um cenário de desenvolvimento,
+
+182
+00:11:44.920 --> 00:11:45.400
+maestro aqui da orquestra, quando a gente trabalha em um cenário de desenvolvimento,
+
+183
+00:11:50.440 --> 00:11:50.580
+um cenário aqui local, tudo bem a gente ter aqui só um control plane,
+
+184
+00:11:58.340 --> 00:12:03.760
+porque caso o control plane caia, o meu cluster Kubernetes não vai deixar exatamente de funcionar, mas ele não vai conseguir gerenciar a mudança de estados.
+
+185
+00:12:04.120 --> 00:12:06.000
+O que isso significa? O que está
+
+186
+00:12:06.000 --> 00:12:08.300
+em execução, continua em execução,
+
+187
+00:12:08.460 --> 00:12:10.220
+os meus pods, os meus containers,
+
+188
+00:12:10.620 --> 00:12:12.200
+mas caso aconteça qualquer
+
+189
+00:12:12.200 --> 00:12:14.200
+problema, um worker node
+
+190
+00:12:14.200 --> 00:12:15.460
+fique fora também,
+
+191
+00:12:15.860 --> 00:12:18.120
+ou um pod seja eliminado, ou seja
+
+192
+00:12:18.120 --> 00:12:20.240
+necessário criar outros
+
+193
+00:12:20.240 --> 00:12:21.840
+pods, outros deployments,
+
+194
+00:12:22.280 --> 00:12:24.240
+ele não vai conseguir. Por quê?
+
+195
+00:12:24.480 --> 00:12:26.120
+Porque o control plane está fora do ar.
+
+196
+00:12:26.440 --> 00:12:29.820
+Então, é importante, quando a gente trabalha num ambiente de produção,
+
+197
+00:12:29.820 --> 00:12:31.880
+um ambiente com alta disponibilidade,
+
+198
+00:12:32.320 --> 00:12:36.800
+ter aqui um cluster Kubernetes utilizando alta disponibilidade.
+
+199
+00:12:36.900 --> 00:12:40.520
+Então, quando a gente fala sobre alta disponibilidade no Kubernetes,
+
+200
+00:12:41.120 --> 00:12:47.100
+quando a gente fala em high availability, ou HA no Kubernetes, a gente está falando sobre isso.
+
+201
+00:12:47.460 --> 00:12:50.440
+Ter um cluster Kubernetes, uma plataforma Kubernetes,
+
+202
+00:12:51.160 --> 00:12:55.860
+que tenha mais de um control plane para poder ter uma contingência.
+
+203
+00:12:55.860 --> 00:13:01.060
+Caso um control plane caia, meu cluster Kubernetes fica ainda operacional.
+
+204
+00:13:01.520 --> 00:13:03.920
+E eu tenho duas formas de fazer isso.
+
+205
+00:13:04.140 --> 00:13:09.220
+O cluster Kubernetes me permite montar de duas formas essa arquitetura
+
+206
+00:13:09.220 --> 00:13:21.420
+eu tenho aqui com o Kubernetes utilizando o Stacked ETCD e eu tenho também com o External ETCD, ou seja, quando o ETCD
+
+207
+00:13:21.420 --> 00:13:28.820
+está dentro aqui do control plane e quando ele está fora, isso aqui, essa estrutura eu vou falar no próximo vídeo
+

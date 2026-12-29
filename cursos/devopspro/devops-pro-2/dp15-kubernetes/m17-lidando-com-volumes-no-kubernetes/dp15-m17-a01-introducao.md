@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Kubernetes"
+modulo: "Lidando com volumes no Kubernetes"
+aula: 1
+titulo: "Introdução"
+duracao: "09:47"
+status: transcrita
+conteudo_id: 129
+video_id: "86a1be73-6cb6-41e2-b685-e7a5d59e0cba"
+temas: []
+---
+
+# Introdução
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Kubernetes](../dp15-kubernetes.md) › [Lidando com volumes no Kubernetes](dp15-m17-lidando-com-volumes-no-kubernetes.md)
+
+← [Init Container](../m16-o-ciclo-de-vida-de-um-pod/dp15-m16-a06-init-container.md) · [Criando um Volume HostPath](../m17-lidando-com-volumes-no-kubernetes/dp15-m17-a02-criando-um-volume-hostpath.md) →
+
+## Transcrição
+
+**[00:00]** Bom, sabemos que os pods são efêmeros, eles nascem e morrem ali com muita velocidade. E quando nós trabalhamos com aplicações stateless, ou seja, aplicações que não guardam estado, isso é bem tranquilo. Só que o problema começa a surgir quando eu trabalho com aplicações stateful, ou seja, que guardam estado. Por exemplo, MongoDB, sei lá, storage de arquivo, qualquer aplicação que armazena dado é um problema quando se trata dos pods, porque são efêmeros, vão nascer e morrer e eu vou sempre perder esse dado. A não ser que eu trabalhe com volume. Para trabalhar com volume no Kubernetes é diferente do Docker que você tem lá apenas que setar o mount diretamente no container. Existem mais objetos envolvidos aqui no Kubernetes. O primeiro deles eu tenho que me preocupar com o volume. Qual o volume que eu vou utilizar? Eu tenho uma infinidade de volumes na documentação do Kubernetes.
+
+**[01:07]** Aqui no site do Kubernetes, eu tenho aqui a lista de tipos de volume que eu posso utilizar. Eu posso utilizar o Elastic Block Storage, posso utilizar o Edge Disk, Edge Refile, posso utilizar o ConfigMap. Isso aí, eu posso pegar lá as configurações que eu coloquei no config map. E utilizar como arquivo direto no meu pod. Sem problema nenhum. Esse caso aqui, o empty dir. Ele é um pouquinho diferente. Porque, na verdade, o empty dir é um arquivo, um diretório. Na verdade, que é criado temporariamente. Então, quando o pod morre, ele também vai embora. Mas por que você vai utilizar o emptyD? Lembra que eu falei sobre casos em que eu trabalho com um sidecar onde eu tenho um container principal e um container auxiliar, por exemplo, coletando log?
+
+**[01:59]** Eu posso compartilhar um volume emptyD entre eles para poder compartilhar alguma informação, algum arquivo de log, algo desse tipo. Então, eu posso utilizar nessas abordagens. Eu tenho o host path, que na verdade ele mapeia um diretório ali do meu nó, do Cluster Kubernetes, o nó que está executando aquele pod. Eu tenho o NFS, que é o Network File System, que é um porrado aqui, tem várias opções. Então, o volume nada mais é do que onde eu estou armazenando os meus dados. Mas, para representar o volume no cluster Kubernetes, eu tenho o persistent volume, o PV. A configuração do persistent volume é mais ou menos dessa forma. Esse é um exemplo de arquivo que eu configuro o persistent volume. Nada muito diferente do que a gente já viu. Eu coloco lá o persistent volume, o kind, o nome no metadata e na especificação eu seto a capacidade, que é a capacidade desse storage, quanto que ele aguenta armazenar, no caso aí do exemplo, 5 GB. Eu tenho o Volume Mode, que no caso o default é File System.
+
+**[03:13]** Eu tenho o Access Mode, que no caso pode ser Read Write 11, que ele pode ter leitura e escrita por apenas um nó do Cluster Kubernetes eu tenho Read Only Many que pode ser lido por qualquer nó do Cluster Kubernetes por mais de um nó do Cluster Kubernetes e o Read Write Many que pode ser lido e escrito por mais de um nó então eu tenho aí essas três opções depois eu tenho o President Volume Reclaim Policy, que é o que eu vou fazer com esse cara depois que eu deixo de utilizar. Depois que eu deixo de utilizar esse volume, qual o comportamento que eu espero assim que eu paro de usar esse volume.
+
+**[04:01]** Eu tenho o Retain, que vai, no caso, reter esse volume. É muito utilizado, por exemplo, banco de dados, que eu não posso perder esse dado de jeito nenhum. Então, putz, deletei lá o uso desse volume. Não estou mais utilizando. Esse volume vai continuar lá, mesmo não sendo mais utilizado. Eu tenho o DELETE, que, no caso, ele deleta o volume então eu deixo de utilizar ele vai lá deleta e eu tenho recycle o recycle ele basicamente faz um remount quando é dispensado o volume aí se eu for utilizar novamente ele vai lá e dá um remount no volume eu tenho o storage class name que eu tenho que declarar um storage class a gente vai ver mais na frente que é o storage class em detalhes eu posso precisar passar algumas opções de montagem no caso ele tá passando alguns parâmetros de montagem que eu tô utilizando NFS e embaixo tá declarando ali que está utilizando o NFS passando o path do diretório do servidor NFS e o endereço do servidor. Então esse é o persistent volume.
+
+**[05:16]** Com o persistent volume criado eu preciso ter o objeto que vai definir o uso desse volume e vai fazer a ligação do volume com o meu pod. E esse cara se chama persistent volume claim, porque ele solicita o uso do volume, ele faz a solicitação do uso do volume. Então, quem vai linkar o volume com o meu pod é o persistent volume claim. Aqui eu tenho um exemplo do persistent volume claim. Eu tenho aí a declaração do meuente volume claim aqui eu tenho um exemplo do persistente volume claim eu tenho aí a declaração do meu persistente volume claim no caso eu tenho aí o kind persistente volume claim eu tenho metadata o nome aí tá my claim é o nome do persistente volume claim o access mode onde eu digo olha o que que eu preciso que esse volume atenda? No caso, sei lá, read-write 11.
+
+**[06:06]** Pô, mas se eu tiver só volumes lá no meu cluster Kubernetes declarados que são read-write many, não tem problema. Read-write many, um volume read-write many, atende a necessidade de read-write 11. Mas o inverso já não acontece. Então, se eu solicitar um volume que seja read write many, e eu só tiver volumes que seja read write onse, eu não vou ter esse volume, eu não vou conseguir utilizar o persistent volume claim. O volume mode, mesma coisa. Resource, eu coloco o quanto que eu preciso de storage. Por isso que eu coloco aqui o request. E é o mesmo princípio do access mode. Se eu tiver lá um storage que atenda esse requisito ou mais, eu vou utilizar esse storage.
+
+**[06:56]** Caso não tenha, eu vou ficar ali aguardando esse volume ser criado. O storage class name, a gente vai ver logo em seguida, e o Selector, porque eu também posso colocar labels no meu volume e fazer essa seleção com labels e match labels, assim como a maioria dos objetos que nós vimos aí utilizando o Kubernetes. Trabalhar com o volume no Kubernetes pode ser feito de duas formas. Pode ser feito de forma estáticaica onde o administrador do cluster kubernetes vai lá e declara o volume e cria o persistente volume para aquele volume que foi criado ou eu posso fazer isso de forma dinâmica eu posso ter algum serviço de alocação dinâmica de storage por exemplo o disk ele vai lá e aloca dinamicamente para essas alocações dinâmicas eu utilizo o Stories de classe normalmente quando você já tá utilizando um Kubernetes as acesse você já tem ali as opções de Stories de classe para utilizar e a diferença é você não cria persistente volume ali no objeto com manifesto.
+
+**[08:06]** Você utiliza o persistent volume claim apontando para o storage class e ele vai lá e cria dinamicamente. No caso ali, quando a gente declara um persistent volume, você coloca ali um storage class para fazer o bind com persistent volume claim, isso é muito comum, mas você pode utilizar um storage class dinâmico, seu provedor de nuvem, ou até instalar um, você pode fazer isso também, e ele vai criar dinamicamente os seus persistent volumes. Eu tenho aqui a declaração do objeto de storage class, no caso estou utilizando o edgeifier, e eu coloco os parâmetros ali da minha conta. O fluxo é mais ou menos o seguinte quando eu estou utilizando o volume. Eu tenho o meu volume, que no caso pode ser um NFS, pode ser um host pass, enfim, várias opções.
+
+**[08:59]** Eu crio um persistent volume e eu um persistente volume claim logo em seguida solicitando o uso desse volume e lá no meu pod eu faço a declaração de uso desse persistente volume claim dentro do container eu vou lá e monto esse volume quando eu trabalho com volumes dinâmicos eu tenho lá o persistente volume claim apontando para o storage class e esse criando o precedente volume e o volume logo em seguida então agora que você sabe os objetos que estão envolvidos ali no uso de volume no kubernetes tá na hora da gente começar a criar ali o volume para trabalhar com o mongo DB na nossa aplicação sem perder os dados lá que eu persistir
+
+---
+
+← [Init Container](../m16-o-ciclo-de-vida-de-um-pod/dp15-m16-a06-init-container.md) · [Criando um Volume HostPath](../m17-lidando-com-volumes-no-kubernetes/dp15-m17-a02-criando-um-volume-hostpath.md) →

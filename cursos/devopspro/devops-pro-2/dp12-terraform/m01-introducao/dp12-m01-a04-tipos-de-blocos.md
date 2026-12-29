@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Terraform"
+modulo: "Introdução"
+aula: 4
+titulo: "Tipos de Blocos"
+duracao: "09:51"
+status: transcrita
+conteudo_id: 239
+video_id: "0fbe08a3-d1dc-4c92-a616-46b6ab71daf4"
+temas: []
+---
+
+# Tipos de Blocos
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Terraform](../dp12-terraform.md) › [Introdução](dp12-m01-introducao.md)
+
+← [Hashicorp Configuration Language](../m01-introducao/dp12-m01-a03-hashicorp-configuration-language.md) · [Introdução ao Projeto](../m02-momento-hands-on-01/dp12-m02-a01-introducao-ao-projeto.md) →
+
+## Transcrição
+
+**[00:00]** O primeiro tipo de bloco que eu quero te mostrar é o Terraform Series. No Terraform Series eu vou ter toda a configuração do Terraform no projeto. Eu posso, por exemplo, configurar qual vai ser a versão do Terraform que eu vou utilizar. Mas Fabrício, faz sentido fazer isso? Claro que faz sentido. Porque vamos imaginar que aqui eu estou utilizando a 1.0 para cima. aqui eu estou utilizando a 1.0 para cima. Mas vamos supor que, sei lá, na versão 2.0, quando sair, tem alguma feature, alguma remoção ali de recurso que faz com que o projeto não funcione. Faz sentido eu pegar ali a última versão que faz o projeto rodar tranquilo e colocar aqui como required version. Falar assim, olha, você para executar esse projeto, faz o projeto rodar tranquilo e colocar aqui como required version.
+
+**[00:47]** Falar assim, olha, você para executar esse projeto, você tem que usar aqui a versão, sei lá, 1.0, por exemplo, 1.5, por exemplo. Então, faz muito sentido você fazer isso. A mesma coisa aqui para o required providers. Aqui onde eu defino, além do provider que eu vou utilizar qual a versão então aqui ó se eu especificar o uso de um provider chamado digitalocean o source né o a fonte dele vai ser aqui a digitalocean onde aqui a nomenclatura do provider utilizado vai ser muito semelhante ali ao docker então por exemplo aqui eu não tenho aqui o registro então eu já entendo que antes do digitalocean como não tem aqui o registro eu estou utilizando o registro oficial do terraform aqui esse primeiro digitalocean é justamente o namespace, quem pertence esse provider que está sendo utilizado.
+
+**[01:49]** E aqui eu tenho o provider. A gente vai ver depois lá no Terraform Registry direitinho como é que funciona essa busca pelo provider, como é que eu especifico versão. Mas aqui, se eu declarar o uso de um provider chamado DigitalOcean, ele vai ser desse source aqui e utilizando essa versão. É só isso que eu vou ter configurado no Terraform Settings? Não, tem muito mais coisa. Posso configurar o back-end para poder persistir o estado do meu projeto, mas isso a gente vai ver mais na frente. Não vamos ver isso agora, não. Basicamente, vamos nos prender agora a isso aqui. Mas conforme for evoluindo o módulo, você vai entender que tem muito mais coisa. O bloco seguinte é o bloco de providers, onde eu vou especificar qual provider eu vou utilizar.
+
+**[02:39]** No caso aqui, eu estou utilizando a DigitalOcean. Então, você vê que esse bloco aqui, esse tipo de bloco, ele tem um bloco label que é o DigitalOcean, onde eu especifico qual é o provider que eu estou utilizando. E dentro dele aqui nos identifiers e nas expressions, eu vou colocar as configurações desse meu provider. No caso aqui, eu estou especificando o token, que é justamente a chave de acesso à minha conta da DigitalOcean, para dizer, olha, o Terraform utiliza esse token para você autenticar com a DigitalOcean. E o legal é que no mesmo projeto eu posso ter vários providers. Eu posso ter AWS, Azure, posso ter uma porrada e fazer a criação da minha infraestrutura em diversos Cloud Providers diferentes, fazendo com que Terraform seja a ferramenta multicloud, você consiga trabalhar com várias nuvens diferentes no mesmo projeto.
+
+**[03:36]** E para cada nuvem que você fosse conectar, cada serviço de código que você fosse conectar, você vai ter um provider sendo declarado e também configurado seguindo também as configurações aí as especificações da documentação de cada provider a gente vai ver isso mais na frente também agora esse tipo de bloco aqui é o bloco que você mais vai ver nos projetos é o bloco de ressource Esse bloco, ele representa um recurso, um elemento de infraestrutura que você quer criar ali no seu Cloud Provider, ou no seu serviço lá de provisionamento. Então, dentro de cada bloco aqui, cada bloquinho aqui de resource vai ser um elemento de Cloud, vai ser um recurso que você vai estar criando.
+
+**[04:23]** E é interessante que esse carinha aqui, o resource block ele tem aqui dois block labels. Por quê? Porque esse primeiro aqui, que vem logo depois do resource, ele representa o tipo de recurso que eu estou criando. No caso aqui, eu estou utilizando o DigitalOcean Droplet, porque eu estou criando uma máquina virtual na DigitalOcean. Em seguida, eu tenho aqui o nome desse bloco no meu projeto. Como eu falei, eu posso manipular esses recursos ou vincular eles a outros recursos dentro do meu projeto. E aí eu preciso especificar o nome desse meu bloco. Em seguida, eu tenho as configurações, os parâmetros aqui, a imagem, no caso, criar uma máquina com Ubuntu, o nome dela, a região.
+
+**[05:13]** Eu tenho aqui também se eu estou utilizando o CPU, o quanto de CPU, o quanto de memória eu estou utilizando. Tudo isso eu vou ter configurado aqui na especificação do meu no meu resource então quando eu uso um bloco de resource eu tô criando um recurso que vai ser gerenciado pelo meu projeto terraform já esse bloco aqui o datasource ele representa também um recurso no cloud provider mas ele não é criado e nem gerenciado pelo meu projeto terraform é um recurso já existente mas que eu quero vincular ele eu quero linkar o recurso que vai ser criado no meu projeto com esse elemento que já foi criado anteriormente então vamos supor o seguinte eu tenho ali uma sub rede no meu lá na na ws ou na digital ocean que foi criada sei lá um clique ops clicando lá na AWS ou na DigitalOcean, que foi criada, sei lá, com click ops, clicando lá na telinha, utilizando ali um outro projeto Terraform, esse recurso já existe lá.
+
+**[06:13]** Mas eu quero criar agora uma máquina virtual que vai ser vinculada a essa rede também. Eu já tenho o recurso criado lá na DigitalOcean, no meu serviço AWS, enfim. Então, eu não posso criar outra subrede, vou ter que pegar uma já existente. E é aí que entra o DataSource. Eu vou fazer um vínculo no meu projeto a esse elemento já existente para poder colocar a minha máquina virtual nele. Então, o DataSource entra justamente para isso. Aqui na declaração, eu vou botar o tipo de bloco dele como data. Eu tenho que especificar qual é o tipo de recurso que eu vou referenciar. Vou dar um nome para ele, porque já que eu tenho que linkar ele a um recurso que eu estou criando agora.
+
+**[06:59]** Então, eu tenho que ter uma referência a ele, no caso aqui o nome. E aqui eu tenho os parâmetros que vão representar, que eu vou achar ele lá no meu Cloud Provider. A gente vai fazer isso mais pra frente também, mas eu vou utilizar esse cara e referenciar com a minha máquina ou com o meu outro recurso. Aqui no caso, eu estou utilizando uma chave SSH e vou vincular no meu Droplet pra poder acessar via SSH. Então, o DataSource também é bastante utilizado. Não tanto quanto o Resource, porque a ideia é que você crie mais recursos no projeto, mas pode ser que você utilize também. E para você criar um projeto Terraform que seja reutilizável, que seja parametrizável, que você consiga mudar parâmetros, como por exemplo, quantidade de recurso, e reaproveitar mais esse projeto, entra o bloco Variables.
+
+**[07:58]** Ele nada mais é do que realmente criação de variáveis, para que você não tenha que imputar todos os dados manualmente nos identificadores e nas expressões. Você vai criar variáveis e quando você for aplicar o projeto, você pode colocar o parâmetro que você quiser. Então, você pode utilizar o mesmo projeto, mas mudando, por exemplo, a imagem da máquina. Ao invés de utilizar a imagem 20.04, você pode utilizar 22. Você pode utilizar uma outra região para criar aquele projeto, pode criar um outro perfil de máquina, botar 4 processadores ou 4 GB de memória, enfim, você vai utilizar esse cara para criar essas variáveis você consegue reaproveitar o projeto só imputando variáveis diferentes e por último eu tenho o output o output ele me dá saída o resultado ali de algum parâmetro do meu projeto para que eu possa utilizar para por exemplo acessar uma máquina virtual posso precisar do ip para poder acessar a máquina virtual.
+
+**[09:12]** Sem o Output, eu teria que ir lá no meu terminal web, lá na ferramenta de série I, para poder consultar qual é o IP resultante da criação do meu projeto. Com o Output, não. Eu falo, olha, me retorna aqui o IP, me retorna os parâmetros de configuração, enfim. Com o output eu consigo ter esse retorno e conseguir os dados necessários para acessar um recurso ou passar em uma pipeline. Eu consigo ter o resultado da criação do meu projeto. Bom, então agora você já sabe o que é infraestrutura como código, já sabe o que é o Terraform, já sabe quais são os parâmetros, os blocos. Então, agora vamos botar isso em prática, criando um projeto do zero.
+
+---
+
+← [Hashicorp Configuration Language](../m01-introducao/dp12-m01-a03-hashicorp-configuration-language.md) · [Introdução ao Projeto](../m02-momento-hands-on-01/dp12-m02-a01-introducao-ao-projeto.md) →

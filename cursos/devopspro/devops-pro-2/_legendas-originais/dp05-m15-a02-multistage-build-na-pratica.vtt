@@ -1,0 +1,1318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.420
+Bom, então vamos lá, vamos fazer aqui a criação da nossa imagem com o Multiface Build.
+
+2
+00:00:04.620 --> 00:00:10.100
+Aqui, no caso, eu vou utilizar uma aplicação web escrita em Go.
+
+3
+00:00:10.100 --> 00:00:16.440
+Então, eu vou abrir aqui o VS Code e eu já tenho aqui o código da aplicação, certo?
+
+4
+00:00:16.460 --> 00:00:23.120
+Uma aplicação muito simples, vai ser uma aplicação web que vai aqui, ó, rodar uma página de teste.
+
+5
+00:00:23.220 --> 00:00:24.440
+Muito simples, certo?
+
+6
+00:00:27.740 --> 00:00:34.940
+aqui ó rodar uma página de teste muito simples certo mas esse cara aqui já vai dar para você ver a diferença que dá na imagem final dessa aplicação você deve tá pensando aí pô Fabrício
+
+7
+00:00:34.940 --> 00:00:39.680
+mas por que que você vai fazer em Go por que que você não faz em Java porque você não faz em .net
+
+8
+00:00:39.680 --> 00:00:47.660
+e tal calma relaxa a gente vai ver Java daqui a pouquinho, mais pra frente no curso, a gente vai ver .NET também mais pra frente.
+
+9
+00:00:48.200 --> 00:00:50.700
+Eu vou utilizar aqui o Go por alguns motivos.
+
+10
+00:00:50.780 --> 00:00:55.860
+Primeiro que ele é 100% compilado, então não tem ali a linguagem intermediária.
+
+11
+00:00:56.700 --> 00:01:01.220
+Segundo, que a diferença de tamanho fica muito clara aqui, o tamanho de imagem.
+
+12
+00:01:01.800 --> 00:01:05.760
+E terceiro, que vale muito a pena você aprender Go. Hoje ele é
+
+13
+00:01:05.760 --> 00:01:11.460
+muito utilizado no mercado, ele é utilizado em DevOps, SRE, desenvolvimento
+
+14
+00:01:11.460 --> 00:01:17.400
+de aplicações. Quando a gente entra mais a fundo em alguns recursos de containers
+
+15
+00:01:17.400 --> 00:01:22.860
+como Kubernetes e Docker, primeiro que o Docker e o Kubernetes são escritos em Go
+
+16
+00:01:22.860 --> 00:01:28.340
+e quando você entra mais a fundo em Kubernetes e entende ali alguns conceitos,
+
+17
+00:01:28.420 --> 00:01:32.640
+dá para você criar ferramentas viradas utilizando o Go, então vale muito a pena.
+
+18
+00:01:33.260 --> 00:01:38.120
+Mas se você não quiser aprender Go também, não tem problema, só acompanha aqui a ideia, certo?
+
+19
+00:01:38.560 --> 00:01:40.900
+Não precisa ter Go instalado, nem nada disso.
+
+20
+00:01:41.300 --> 00:01:47.000
+Bom, legal, então tem aqui o projeto, vai estar aí embaixo na plataforma
+
+21
+00:01:47.000 --> 00:01:52.680
+para você fazer aqui o download, poder fazer aqui junto comigo o processo.
+
+22
+00:01:53.340 --> 00:01:59.340
+Antes da gente criar aqui a imagem, executar a aplicação em container, eu vou fazer aquela
+
+23
+00:01:59.340 --> 00:02:07.800
+execução clássica aqui local. Para você executar localmente, você precisa ter o Go instalado na sua máquina. Ah,
+
+24
+00:02:07.800 --> 00:02:12.360
+Fabrício, não quero instalar o Go, não sei instalar o Go. Não tem problema, não precisa fazer essa
+
+25
+00:02:12.360 --> 00:02:18.600
+etapa aqui, só acompanha para você ver a aplicação rodando e aí quando for fazer container você faz.
+
+26
+00:02:18.600 --> 00:02:29.420
+Se não, pode entrar no site que vai estar aí embaixo do Go, ver como é que faz o passo a passo de instalação se você quiser instalar certo legal então aqui é eu vou rodar a
+
+27
+00:02:29.420 --> 00:02:35.900
+aplicação utilizando o comando gol run botando main.go e aqui ó servidor
+
+28
+00:02:35.900 --> 00:02:42.860
+rodando na porta 80 legal muito lindo vou pegar aqui localhost 8080 tá lá
+
+29
+00:02:42.860 --> 00:02:47.360
+minha página está funcionando como disse, é uma aplicação web
+
+30
+00:02:47.360 --> 00:02:51.940
+simples, tranquilona, só mostra aqui páginas de teste
+
+31
+00:02:51.940 --> 00:02:55.580
+tudo certo. Então agora, vamos fazer o seguinte, vamos criar
+
+32
+00:02:55.580 --> 00:02:59.700
+aqui a nossa imagem de container, vamos
+
+33
+00:02:59.700 --> 00:03:04.120
+rodar aqui o go em container
+
+34
+00:03:04.120 --> 00:03:09.300
+e o primeiro passo para isso é criar aqui o Dockerfile
+
+35
+00:03:09.300 --> 00:03:11.500
+para fazer o processo de construção.
+
+36
+00:03:12.300 --> 00:03:17.560
+Então, eu vou vir aqui e vou criar o meu arquivo Dockerfile.
+
+37
+00:03:17.860 --> 00:03:19.620
+Eu vou fazer aqui um pouco diferente.
+
+38
+00:03:19.760 --> 00:03:24.840
+Eu não vou utilizar a padronização normal aqui de Dockerfile,
+
+39
+00:03:24.960 --> 00:03:26.840
+de nomenclatura, eu vou botar
+
+40
+00:03:26.840 --> 00:03:35.640
+aqui dockerfile simples, que vai ser, opa, não é simple, é simples, onde eu vou fazer
+
+41
+00:03:35.640 --> 00:03:43.680
+essa primeira construção da minha imagem, beleza? Legal, então vamos construir agora
+
+42
+00:03:43.680 --> 00:03:46.640
+o dockerfile para rodar a minha aplicação.
+
+43
+00:03:47.420 --> 00:03:52.960
+Aqui o primeiro passo que eu vou fazer é especificar a imagem que eu vou utilizar como base.
+
+44
+00:03:52.960 --> 00:04:01.560
+É uma boa prática utilizar imagens oficiais, utilizar a imagem mais otimizada com tudo que eu preciso.
+
+45
+00:04:01.760 --> 00:04:06.840
+Então, aqui o que eu vou fazer eu vou entrar aqui no site
+
+46
+00:04:06.840 --> 00:04:16.340
+hub.docker.com e eu vou procurar aqui goleng eu tenho uma imagem oficial da
+
+47
+00:04:16.340 --> 00:04:25.180
+docker onde eu tenho aqui o goleng eu tenho aqui o gol já instalado nessa imagem,
+
+48
+00:04:25.560 --> 00:04:29.840
+com tudo que é necessário para executar aqui aplicações em Go,
+
+49
+00:04:29.960 --> 00:04:31.840
+para fazer o processo de compilação.
+
+50
+00:04:32.100 --> 00:04:35.540
+Tudo que eu preciso em relação ao Go vai ter nessa imagem.
+
+51
+00:04:35.820 --> 00:04:37.500
+Então, eu vou utilizar esse cara.
+
+52
+00:04:38.060 --> 00:04:40.840
+Agora, uma outra prática que eu preciso seguir aqui,
+
+53
+00:04:40.840 --> 00:04:44.100
+além de utilizar a imagem Golang,
+
+54
+00:04:48.940 --> 00:04:49.060
+preciso seguir aqui, além de utilizar a imagem golang, é colocar a versão, colocar a tag,
+
+55
+00:04:53.540 --> 00:05:01.840
+versionar essa imagem, para que eu tenha a idempotência, garantir que eu sempre vou ter o mesmo comportamento. Eu tenho aqui as versões da imagem do golang, tem latest, tem aqui 1.21,
+
+56
+00:05:02.180 --> 00:05:06.220
+pelerel, tem aqui várias versões. Mas, vamos fazer o seguinte.
+
+57
+00:05:06.700 --> 00:05:10.740
+Como eu estou desenvolvendo aqui local, eu rodei aqui localmente e funcionou,
+
+58
+00:05:11.060 --> 00:05:13.660
+vamos dar uma olhada em Go Version.
+
+59
+00:05:14.160 --> 00:05:17.240
+E eu estou utilizando aqui a 1.18.1.
+
+60
+00:05:17.600 --> 00:05:18.500
+Esse carinha aqui.
+
+61
+00:05:18.720 --> 00:05:20.280
+Então, eu vou fazer o seguinte.
+
+62
+00:05:20.740 --> 00:05:27.020
+Eu vou procurar aqui se eu tenho um ponto 18.1.
+
+63
+00:05:27.180 --> 00:05:28.000
+Então, tem aqui, ó.
+
+64
+00:05:28.080 --> 00:05:31.520
+Tem aqui 1.18.10.
+
+65
+00:05:31.680 --> 00:05:34.240
+Vou utilizar essa imagem aqui, certo?
+
+66
+00:05:34.740 --> 00:05:35.860
+Então, vamos lá.
+
+67
+00:05:35.860 --> 00:05:42.860
+Vou botar aqui 1.18.10.
+
+68
+00:05:43.720 --> 00:05:45.940
+Vou utilizar essa imagem.
+
+69
+00:05:46.180 --> 00:05:46.620
+Beleza.
+
+70
+00:05:46.940 --> 00:05:49.860
+Então, especifiquei aqui a minha imagem base.
+
+71
+00:05:50.240 --> 00:05:51.720
+E agora, o que eu vou ter que fazer?
+
+72
+00:05:52.080 --> 00:05:58.960
+Eu vou ter que fazer aqui a cópia desses arquivos para fazer a compilação,
+
+73
+00:05:58.960 --> 00:06:07.940
+para pegar esse código que eu tenho em Go e transformar aqui no binário. Pegar e transformar esse
+
+74
+00:06:07.940 --> 00:06:11.140
+cara no binário. Então eu vou vir aqui
+
+75
+00:06:11.140 --> 00:06:15.840
+e vou fazer a cópia do arquivo. Como eu não tenho
+
+76
+00:06:15.840 --> 00:06:20.040
+aqui gerenciador de dependências, a dependência que eu tenho aqui
+
+77
+00:06:20.040 --> 00:06:23.680
+é só... não tem aqui dependência, eu estou utilizando só
+
+78
+00:06:23.680 --> 00:06:27.500
+realmente elementos que fazem parte da linguagem.
+
+79
+00:06:27.740 --> 00:06:30.560
+Então, eu não vou precisar baixar nenhuma dependência.
+
+80
+00:06:30.680 --> 00:06:37.020
+Eu vou simplesmente copiar tudo que está aqui e vou copiar ali para dentro da imagem.
+
+81
+00:06:37.300 --> 00:06:40.060
+Mas antes, é importante também, né?
+
+82
+00:06:40.180 --> 00:06:44.000
+Eu colocar aqui o OrkD, o meu diretório de trabalho.
+
+83
+00:06:44.200 --> 00:06:47.080
+E aí, eu vou colocar aqui um barra app.
+
+84
+00:06:47.280 --> 00:06:51.520
+Vou utilizar aqui o barra app como diretório de trabalho.
+
+85
+00:06:51.900 --> 00:06:56.140
+Vou fazer aqui a cópia dos meus arquivos
+
+86
+00:06:56.140 --> 00:07:00.160
+e vou agora fazer o seguinte, vou rodar o comando
+
+87
+00:07:00.160 --> 00:07:04.200
+de compilação, para pegar aqui o meu código
+
+88
+00:07:04.200 --> 00:07:09.180
+e transformar no
+
+89
+00:07:09.180 --> 00:07:45.860
+binário então eu vou utilizar aqui o comando go build, Sufix, certo? CGO, menos O.
+
+90
+00:07:46.560 --> 00:07:50.900
+E aí eu boto aqui o meu arquivo que vai ser o main.
+
+91
+00:07:51.160 --> 00:07:54.460
+Vou transformar aqui no binário chamado main.
+
+92
+00:07:54.680 --> 00:07:55.820
+Opa, beleza.
+
+93
+00:07:56.680 --> 00:08:01.440
+E aí coloco aqui o último parâmetro, certo?
+
+94
+00:08:02.140 --> 00:08:02.620
+Beleza.
+
+95
+00:08:02.620 --> 00:08:10.080
+Então aqui eu já criei o Dockerckerfile tem um outro ponto eu tenho
+
+96
+00:08:10.080 --> 00:08:18.000
+que botar aqui o cmd que é o comando de execução aqui no meu container onde eu vou executar aqui
+
+97
+00:08:18.000 --> 00:08:26.300
+o binário que eu acabei de criar certo então esse carinha aqui é o Dockerfile da maneira simples, da maneira que você aprendeu até agora.
+
+98
+00:08:26.440 --> 00:08:32.660
+Onde eu pego aqui o código, faço o processo de build e executo aqui depois quando executo o container.
+
+99
+00:08:32.840 --> 00:08:35.600
+Então, vamos lá. Vamos agora fazer a construção.
+
+100
+00:08:36.400 --> 00:08:38.560
+Eu dou um ls, estou aqui no diretório, beleza?
+
+101
+00:08:39.140 --> 00:08:42.260
+E eu vou executar o comando docker build.
+
+102
+00:08:42.880 --> 00:08:45.840
+E aí eu vou passar o nome da imagem, eu vou seguir aqui
+
+103
+00:08:45.840 --> 00:08:47.540
+o padrão de nomenclatura
+
+104
+00:08:47.540 --> 00:08:49.560
+por mais que eu não vá subir esse cara
+
+105
+00:08:49.560 --> 00:08:51.960
+pra nenhum lugar, mas eu vou seguir
+
+106
+00:08:51.960 --> 00:08:53.580
+aqui, vou botar Fabrício
+
+107
+00:08:53.580 --> 00:08:54.920
+Peronês
+
+108
+00:08:54.920 --> 00:08:58.140
+barra, deixa eu botar aqui
+
+109
+00:08:58.140 --> 00:08:58.780
+app
+
+110
+00:08:58.780 --> 00:09:02.120
+multispage
+
+111
+00:09:02.120 --> 00:09:03.600
+certo? dessa forma aqui
+
+112
+00:09:03.600 --> 00:09:05.580
+e aí eu vou botar a tag simples,
+
+113
+00:09:05.880 --> 00:09:09.020
+pra gente saber que é a imagem que eu fiz com o dockerfile simples.
+
+114
+00:09:09.340 --> 00:09:12.040
+Vou especificar aqui o dockerfile, né?
+
+115
+00:09:12.120 --> 00:09:14.160
+Vou botar aqui o dockerfile.simples.
+
+116
+00:09:14.580 --> 00:09:16.000
+E vou passar aqui o contexto.
+
+117
+00:09:16.640 --> 00:09:17.080
+Executo.
+
+118
+00:09:17.180 --> 00:09:20.040
+Ele vai fazer todo o processo de construção da imagem
+
+119
+00:09:20.040 --> 00:09:22.860
+da mesma forma que eu fiz antes.
+
+120
+00:09:23.000 --> 00:09:24.220
+Vamos lá, vamos ver aqui.
+
+121
+00:09:24.520 --> 00:09:25.080
+Show de bola
+
+122
+00:09:25.080 --> 00:09:25.880
+Então aqui, ó
+
+123
+00:09:25.880 --> 00:09:27.700
+Construir a minha imagem
+
+124
+00:09:27.700 --> 00:09:31.000
+Vamos dar uma olhada aqui agora na imagem
+
+125
+00:09:31.000 --> 00:09:33.720
+Docker, Image, RS
+
+126
+00:09:33.720 --> 00:09:34.760
+Olha lá
+
+127
+00:09:34.760 --> 00:09:36.340
+Cara, a minha imagem
+
+128
+00:09:36.340 --> 00:09:37.520
+Ela tem, ó
+
+129
+00:09:37.520 --> 00:09:39.580
+1.3 GB
+
+130
+00:09:39.580 --> 00:09:41.600
+Cara, 1 GB
+
+131
+00:09:41.600 --> 00:09:44.080
+Pra rodar uma aplicação em Go
+
+132
+00:09:44.080 --> 00:09:45.840
+Mas vamos ver se esse caso funciona
+
+133
+00:09:45.840 --> 00:09:47.320
+antes da gente falar qualquer coisa, né?
+
+134
+00:09:47.620 --> 00:09:50.020
+porque tem 1.3GB, mas vamos ver
+
+135
+00:09:50.020 --> 00:09:51.560
+se pelo menos roda, né?
+
+136
+00:09:51.980 --> 00:09:53.760
+então, vamos lá, docker
+
+137
+00:09:53.760 --> 00:09:56.240
+container run
+
+138
+00:09:56.240 --> 00:09:57.900
+menos d
+
+139
+00:09:57.900 --> 00:09:59.560
+menos p
+
+140
+00:09:59.560 --> 00:10:01.440
+vou botar aqui 8080
+
+141
+00:10:01.440 --> 00:10:03.660
+porque eu estou utilizando lá a porta 8080
+
+142
+00:10:03.660 --> 00:10:07.140
+e aqui eu vou botar aqui a imagem, no caso vou botar aqui 8080, porque eu estou utilizando a porta 8080. E aqui eu vou botar a imagem.
+
+143
+00:10:07.300 --> 00:10:09.660
+No caso, eu vou botar a simples.
+
+144
+00:10:10.300 --> 00:10:10.660
+Certo?
+
+145
+00:10:11.660 --> 00:10:12.180
+Executo.
+
+146
+00:10:12.660 --> 00:10:14.500
+Vamos ver aqui o que vai acontecer.
+
+147
+00:10:16.500 --> 00:10:17.020
+Multistage.
+
+148
+00:10:17.020 --> 00:10:18.500
+Ah, faltou aqui um E.
+
+149
+00:10:19.860 --> 00:10:20.380
+Multistage.
+
+150
+00:10:21.260 --> 00:10:22.020
+Vamos lá.
+
+151
+00:10:22.440 --> 00:10:22.880
+Beleza.
+
+152
+00:10:23.180 --> 00:10:24.600
+Vamos ver agora se funcionou.
+
+153
+00:10:27.260 --> 00:10:29.440
+Dock container ls, tá lá rodando
+
+154
+00:10:29.440 --> 00:10:31.400
+vamos ver aqui agora
+
+155
+00:10:31.400 --> 00:10:33.380
+se funciona
+
+156
+00:10:33.380 --> 00:10:35.360
+localhost 8080
+
+157
+00:10:35.360 --> 00:10:36.700
+tá lá, página de teste
+
+158
+00:10:36.700 --> 00:10:38.960
+funcionou, mas, cara
+
+159
+00:10:38.960 --> 00:10:40.740
+1.3 gigas
+
+160
+00:10:40.740 --> 00:10:41.880
+o que acontece?
+
+161
+00:10:42.620 --> 00:10:51.640
+esse processo, ele funciona mas, eu tô carregando todo o STK aqui do goleng
+
+162
+00:10:51.640 --> 00:11:05.940
+vamos dar uma olhada só o tamanho da imagem do já tá, né? Vamos dar aqui um... Opa!
+
+163
+00:11:06.340 --> 00:11:07.360
+Um image
+
+164
+00:11:07.360 --> 00:11:09.880
+ls. Olha lá, ó. Só
+
+165
+00:11:09.880 --> 00:11:12.060
+a imagem, né?
+
+166
+00:11:12.160 --> 00:11:13.620
+Do Golang, onde eu tenho
+
+167
+00:11:13.620 --> 00:11:16.220
+SDK, compilador, tudo que é necessário
+
+168
+00:11:16.220 --> 00:11:18.040
+pra desenvolver em Go, cara,
+
+169
+00:11:18.300 --> 00:11:20.060
+965
+
+170
+00:11:20.060 --> 00:11:21.740
+megas. Pô!
+
+171
+00:11:22.480 --> 00:11:24.140
+Então é por isso que a minha imagem
+
+172
+00:11:24.140 --> 00:11:27.500
+tá muito grande. Cara, Só a minha imagem base é desse
+
+173
+00:11:27.500 --> 00:11:35.000
+tamanho. Então agora vamos fazer aqui o mesmo processo de construção da imagem, só que agora
+
+174
+00:11:35.000 --> 00:11:45.480
+utilizando o multistage build. Para isso vamos fazer o seguinte, vamos voltar aqui no Visual Studio Code. Eu vou fechar aqui.
+
+175
+00:11:46.560 --> 00:11:46.880
+E eu vou fazer o seguinte.
+
+176
+00:11:48.620 --> 00:11:49.080
+Eu vou criar um outro Dockerfile.
+
+177
+00:11:51.880 --> 00:11:52.380
+Copiar aqui esse que eu acabei de criar.
+
+178
+00:11:54.080 --> 00:11:54.420
+Que eu vou utilizar como base.
+
+179
+00:11:58.500 --> 00:11:59.380
+E eu vou criar aqui o Dockerfile multistage.
+
+180
+00:11:59.840 --> 00:12:00.100
+Certo?
+
+181
+00:12:01.660 --> 00:12:07.680
+Só que baseado nesse cara. Como é que vai ser aqui essa imagem que eu vou construir com o multistage?
+
+182
+00:12:07.940 --> 00:12:16.340
+A primeira coisa é que eu preciso, de qualquer forma, compilar o meu código e criar o binário.
+
+183
+00:12:16.460 --> 00:12:20.140
+Então, isso aqui, essa imagem já faz.
+
+184
+00:12:20.660 --> 00:12:23.640
+Mas, eu não preciso desse cmd.
+
+185
+00:12:24.300 --> 00:12:28.160
+Porque eu não vou executar a aplicação nessa imagem,
+
+186
+00:12:28.540 --> 00:12:33.660
+eu só quero compilar aqui a minha aplicação.
+
+187
+00:12:34.180 --> 00:12:38.880
+Então, como esse cara vai ser uma imagem intermediária,
+
+188
+00:12:39.020 --> 00:12:42.560
+eu preciso nomear essa imagem aqui no meu Dockerfile.
+
+189
+00:12:43.000 --> 00:12:46.700
+E aí, para isso, logo depois do from golang,
+
+190
+00:12:47.080 --> 00:12:48.920
+aqui onde eu boto a minha imagem base,
+
+191
+00:12:49.300 --> 00:12:52.180
+eu vou colocar aqui, um as build.
+
+192
+00:12:52.180 --> 00:13:01.180
+Eu vou nomear aqui essa minha etapa de construção como build.
+
+193
+00:13:01.420 --> 00:13:10.920
+Vou nomear essa imagem intermediária como build. Vou nomear essa imagem intermediária como build. Então, aqui, levando em conta que eu
+
+194
+00:13:10.920 --> 00:13:16.560
+botei build, eu vou botar aqui o workdir também como build. Aqui não vai fazer diferença isso,
+
+195
+00:13:17.000 --> 00:13:22.280
+que é simplesmente o workdir. Mas como não é onde eu vou rodar a aplicação, eu vou botar como build
+
+196
+00:13:22.280 --> 00:13:29.040
+também. Então, aqui eu tenho a imagem intermediária que vai fazer o processo de compilação, ok?
+
+197
+00:13:29.400 --> 00:13:31.940
+Agora, eu preciso criar a minha imagem final,
+
+198
+00:13:32.240 --> 00:13:36.120
+que vai ser utilizando o binário que está aqui nessa imagem.
+
+199
+00:13:36.320 --> 00:13:40.120
+Então, aqui embaixo, eu vou colocar um outro front,
+
+200
+00:13:40.740 --> 00:13:42.800
+porque eu vou criar uma outra imagem,
+
+201
+00:13:42.800 --> 00:13:46.160
+que vai ser minha imagem final final baseada em outra imagem.
+
+202
+00:13:46.340 --> 00:13:52.300
+Não vai ser utilizando aqui a imagem do Golang, porque ela é pesada, 900 e poucos megas, quase 1 giga.
+
+203
+00:13:52.660 --> 00:13:54.140
+Não vou usar isso aqui.
+
+204
+00:13:54.920 --> 00:13:58.420
+Então, eu vou utilizar uma imagem mais leve.
+
+205
+00:13:58.420 --> 00:14:06.200
+Eu já falei aqui sobre utilizar imagens de distribuições de sistemas operacionais
+
+206
+00:14:06.200 --> 00:14:09.860
+para você executar ali com o container.
+
+207
+00:14:09.860 --> 00:14:13.600
+E eu falei também sobre o Alpine,
+
+208
+00:14:13.760 --> 00:14:17.660
+que é uma distribuição otimizada para rodar containers,
+
+209
+00:14:17.780 --> 00:14:18.860
+para rodar em containers,
+
+210
+00:14:19.040 --> 00:14:21.380
+onde o objetivo dele é justamente ser leve.
+
+211
+00:14:21.620 --> 00:14:26.080
+Então, se eu só preciso de um sistema
+
+212
+00:14:26.080 --> 00:14:27.900
+operacional Linux, né?
+
+213
+00:14:27.900 --> 00:14:29.660
+Porque eu tô compilando aqui com o Linux.
+
+214
+00:14:29.660 --> 00:14:31.420
+Eu vou utilizar um binário.
+
+215
+00:14:31.580 --> 00:14:33.180
+Não vou precisar de mais nada.
+
+216
+00:14:33.720 --> 00:14:35.540
+Pô, faz sentido eu utilizar o
+
+217
+00:14:35.540 --> 00:14:37.580
+Alpine, não faz? Então,
+
+218
+00:14:37.800 --> 00:14:39.460
+vamos utilizar esse cara aqui.
+
+219
+00:14:39.960 --> 00:14:40.820
+Eu vou vir aqui,
+
+220
+00:14:41.260 --> 00:14:43.120
+no repositório, no Docker Hub,
+
+221
+00:14:43.380 --> 00:14:45.400
+e vou procurar aqui Alpine.
+
+222
+00:14:45.740 --> 00:14:46.800
+Eu só quero o Linux.
+
+223
+00:14:46.980 --> 00:14:48.060
+Poderia fazer com o Ubuntu?
+
+224
+00:14:48.240 --> 00:14:48.780
+Poderia.
+
+225
+00:14:49.040 --> 00:14:50.240
+Poderia fazer com o Ubuntu.
+
+226
+00:14:50.620 --> 00:14:53.260
+Mas vamos fazer aqui, vamos comparar aqui depois.
+
+227
+00:14:53.460 --> 00:14:54.340
+Deixa eu pegar aqui.
+
+228
+00:14:55.060 --> 00:15:00.300
+Eu vou utilizar a 3.18.4.
+
+229
+00:15:00.640 --> 00:15:02.280
+Deixa eu pegar aqui, é a última.
+
+230
+00:15:03.660 --> 00:15:04.920
+Vou pegar aqui a tag.
+
+231
+00:15:08.160 --> 00:15:29.960
+3.18.4. Vamos utilizar esse carinha aqui com Alpine 3.18.4 poderia utilizar o Ubuntu? Poderia mas vamos lá executar aqui ó docker image image pool ou docker pool tá poderia fazer também vamos baixar aqui
+
+232
+00:15:29.960 --> 00:15:38.120
+um docker image pool vou baixar aqui primeiro do alpine que é 3.18.4 e vamos depois pegar aqui a
+
+233
+00:15:38.120 --> 00:15:49.000
+Ubuntu vamos botar 22.04 tá vamos pegar essa versão aqui do Ubuntu. Vamos lá. Vou baixar aqui. Ok. Vamos executar aqui.
+
+234
+00:15:49.120 --> 00:15:58.140
+Dock Image RS. Cara, olha só a diferença. O Ubuntu tem 77 MB. Tudo bem. É relativamente pequeno.
+
+235
+00:15:58.140 --> 00:16:06.080
+É bem melhor do que 1 GB. Mas, cara, olha a diferença aqui do Alpine. 7 MB. 7.34 MB.
+
+236
+00:16:06.500 --> 00:16:08.000
+Então, putz, eu só preciso do Linux.
+
+237
+00:16:08.540 --> 00:16:10.380
+Só preciso do sistema Linux.
+
+238
+00:16:10.700 --> 00:16:11.420
+Não preciso de mais nada.
+
+239
+00:16:11.700 --> 00:16:12.780
+Então, está tudo certo.
+
+240
+00:16:13.080 --> 00:16:14.380
+Vou utilizar aqui o Alpine.
+
+241
+00:16:14.780 --> 00:16:20.040
+Então, agora, eu tenho aqui a imagem básica, que vai ser o Alpine.
+
+242
+00:16:20.040 --> 00:16:22.720
+E aí, eu vou botar aqui como S App.
+
+243
+00:16:23.280 --> 00:16:25.460
+Porque vai ser aqui a minha aplicação.
+
+244
+00:16:25.600 --> 00:16:28.160
+Vou nomear aqui também essa fase, certo?
+
+245
+00:16:28.400 --> 00:16:30.960
+E aí eu vou criar um workday, né?
+
+246
+00:16:30.980 --> 00:16:32.340
+Porque é um diretório de trabalho.
+
+247
+00:16:32.680 --> 00:16:35.940
+Vou botar aqui o barra app, porque aí eu vou executar agora a aplicação.
+
+248
+00:16:36.700 --> 00:16:38.320
+E agora, o que eu tenho que fazer?
+
+249
+00:16:38.680 --> 00:16:47.220
+Eu tenho que fazer o processo muito parecido com o que eu desenhei aqui, desenhei aqui, de pegar aqui o binário e colocar
+
+250
+00:16:47.220 --> 00:16:54.800
+na imagem final. O que eu faço quando eu quero copiar um arquivo? Eu utilizo o copy. Então, é o
+
+251
+00:16:54.800 --> 00:17:07.400
+copy que eu vou utilizar aqui. Vou fazer uma cópia, só que tem um ponto muito importante. Essa cópia aqui, ela não é da minha máquina para dentro da imagem.
+
+252
+00:17:07.780 --> 00:17:11.260
+É de uma imagem para dentro de outra imagem.
+
+253
+00:17:11.480 --> 00:17:15.140
+Então, aqui eu passo o from.
+
+254
+00:17:16.060 --> 00:17:16.380
+Certo?
+
+255
+00:17:16.380 --> 00:17:19.160
+E aí, o que eu vou especificar aqui?
+
+256
+00:17:19.320 --> 00:17:23.280
+Eu vou especificar a imagem-alvo, o target.
+
+257
+00:17:23.620 --> 00:17:28.460
+A imagem intermediária aqui que eu vou utilizar que no caso é a imagem
+
+258
+00:17:28.460 --> 00:17:35.120
+build que é onde tem aqui o meu binário então eu poderia ter várias imagens aqui intermediárias
+
+259
+00:17:35.120 --> 00:17:39.120
+fazendo aqui o build da minha aplicação de pacote dependência posso ter uma porrada
+
+260
+00:17:39.120 --> 00:17:47.000
+de imagem aqui e fazer a cópia de qualquer uma delas, botando copy from. Então, copy from build.
+
+261
+00:17:47.460 --> 00:17:52.760
+E aí, eu vou pegar aqui, justamente, da pasta,
+
+262
+00:17:53.320 --> 00:17:56.840
+o carinha que vai estar na pasta build, da minha imagem.
+
+263
+00:17:56.840 --> 00:18:01.300
+É importante botar o diretório aqui da imagem original,
+
+264
+00:18:01.860 --> 00:18:09.760
+build barra main, que vai ser aqui o meu executável, e eu vou copiar aqui para o meu
+
+265
+00:18:09.760 --> 00:18:17.880
+diretório barra app, direto aqui para o diretório da imagem. E aí, aí sim, eu vou usar o SMD e vou
+
+266
+00:18:17.880 --> 00:18:26.460
+colocar aqui o barra main, dessa forma aqui, certo? E aí, vamos ver o que vai acontecer.
+
+267
+00:18:27.460 --> 00:18:30.860
+Vamos lá, deixa eu executar aqui o build.
+
+268
+00:18:31.880 --> 00:18:33.200
+Vamos lá, build.
+
+269
+00:18:33.500 --> 00:18:35.980
+Só que agora eu vou mudar aqui um pouquinho.
+
+270
+00:18:35.980 --> 00:18:44.100
+Então, ao invés de simples, eu vou botar multistage.
+
+271
+00:18:44.300 --> 00:18:50.980
+Dá para saber que é o multistage, para saber que é um multistage build, vou passar aqui o dockerfile multistage
+
+272
+00:18:50.980 --> 00:18:58.900
+com o texto, vamos agora fazer aqui a construção. Repara que aqui no caso ele já pegou a imagem
+
+273
+00:18:58.900 --> 00:19:06.440
+golang, porque já tinha sido utilizada, ele faz aqui o processo de build, olha lá, ele está fazendo
+
+274
+00:19:06.440 --> 00:19:08.460
+aqui a construção e aí
+
+275
+00:19:08.460 --> 00:19:10.240
+beleza, criou a minha
+
+276
+00:19:10.240 --> 00:19:11.520
+imagem aqui
+
+277
+00:19:11.520 --> 00:19:14.380
+multistage, você vê aqui
+
+278
+00:19:14.380 --> 00:19:16.640
+que ele já executou
+
+279
+00:19:16.640 --> 00:19:17.920
+deu tudo certo
+
+280
+00:19:17.920 --> 00:19:20.600
+e agora vamos dar uma olhada
+
+281
+00:19:20.600 --> 00:19:21.640
+aqui
+
+282
+00:19:21.640 --> 00:19:23.660
+na imagem final
+
+283
+00:19:23.660 --> 00:19:30.020
+docker image ls olha lá 13 megas
+
+284
+00:19:30.020 --> 00:19:36.960
+olha a diferença de uma imagem para outra tem aqui ó 1.3 gigas e eu tenho
+
+285
+00:19:36.960 --> 00:19:47.860
+aqui ó 13.6 megabytes vamos pegar aqui deixa eu pegar aqui o ID, que vai ser mais fácil. Vou botar aqui, ó, doc, history.
+
+286
+00:19:49.040 --> 00:19:50.180
+Vou botar aqui.
+
+287
+00:19:50.640 --> 00:19:52.640
+Olha lá, olha a diferença das camadas.
+
+288
+00:19:52.780 --> 00:20:00.080
+Eu tenho muito menos camadas de construção aqui do que nessa imagem aqui.
+
+289
+00:20:00.720 --> 00:20:02.220
+Doc, history.
+
+290
+00:20:04.140 --> 00:20:06.800
+Olha lá, olha a quantidade de camadas
+
+291
+00:20:06.800 --> 00:20:08.400
+de construção que eu tenho aqui
+
+292
+00:20:08.400 --> 00:20:10.980
+essa aqui é uma imagem muito mais
+
+293
+00:20:10.980 --> 00:20:12.580
+otimizada, e agora
+
+294
+00:20:12.580 --> 00:20:14.700
+o importante é ver
+
+295
+00:20:14.700 --> 00:20:16.460
+se ela vai funcionar
+
+296
+00:20:16.460 --> 00:20:18.760
+deixa eu pegar aqui, vamos fazer o seguinte
+
+297
+00:20:18.760 --> 00:20:20.840
+eu vou executar aqui o mesmo
+
+298
+00:20:20.840 --> 00:20:23.080
+comando, docker container
+
+299
+00:20:23.080 --> 00:20:23.900
+run
+
+300
+00:20:23.900 --> 00:20:27.400
+certo, passando aqui o
+
+301
+00:20:27.400 --> 00:20:34.760
+"-d", "-p", e aí eu vou fazer o seguinte ao invés do 8080 vou utilizar 81 81 8080
+
+302
+00:20:34.760 --> 00:20:49.940
+para mapear aqui a porta local 81 81 com a 8080 do container vou passar aqui o nome da minha imagem, deixa eu só copiar aqui, no caso aqui vai ser o
+
+303
+00:20:49.940 --> 00:21:00.900
+mult stage, e eu executo, beleza, agora eu tenho aqui os dois, opa, tenho aqui agora os dois em execução,
+
+304
+00:21:01.380 --> 00:21:08.000
+sendo que um é com uma imagem de 1GB e blau, e e a outra com 13MB e um pouquinho lá também.
+
+305
+00:21:08.000 --> 00:21:10.560
+Mas vamos ver se vai funcionar.
+
+306
+00:21:10.560 --> 00:21:19.280
+Aqui funciona da mesma forma, agora vamos duplicar aqui, vamos lá, 81, 81, tá lá,
+
+307
+00:21:19.280 --> 00:21:21.480
+funciona também, igualzinho.
+
+308
+00:21:21.480 --> 00:21:26.780
+Da mesma forma, só que com a diferença que uma imagem tem 1 giga e a outra tem 13 megas
+
+309
+00:21:26.780 --> 00:21:28.380
+qual que você vai querer
+
+310
+00:21:28.380 --> 00:21:29.740
+utilizar no seu ambiente?
+
+311
+00:21:30.300 --> 00:21:32.280
+com certeza de 13 megas
+
+312
+00:21:32.280 --> 00:21:34.420
+então, cara, é assim
+
+313
+00:21:34.420 --> 00:21:36.360
+que você vai trabalhar com
+
+314
+00:21:36.360 --> 00:21:37.940
+o multistage build
+
+315
+00:21:37.940 --> 00:21:40.600
+lembrando, funciona em diversas
+
+316
+00:21:40.600 --> 00:21:42.340
+outras tecnologias, diversas
+
+317
+00:21:42.340 --> 00:21:44.480
+outras linguagens, você vai utilizar em diversas
+
+318
+00:21:44.480 --> 00:21:45.360
+outras situações.
+
+319
+00:21:45.740 --> 00:21:50.860
+Mas é importante você ter esse conceito, onde você cria imagens intermediárias que
+
+320
+00:21:50.860 --> 00:21:56.380
+vão executar tarefas específicas de construção e você vai pegar simplesmente o resultado
+
+321
+00:21:56.380 --> 00:21:58.280
+e copiar para uma imagem final.
+
+322
+00:21:58.600 --> 00:22:00.600
+Quer dizer que você vai sempre utilizar o Alpine?
+
+323
+00:22:00.600 --> 00:22:06.060
+Não, pode ter casos em que você vai ter que utilizar o Ubuntu por alguma dependência
+
+324
+00:22:06.060 --> 00:22:08.060
+de pacote, ou você vai ter
+
+325
+00:22:08.060 --> 00:22:10.280
+que instalar alguma coisa no Alpine
+
+326
+00:22:10.280 --> 00:22:12.280
+por algum requisito de biblioteca,
+
+327
+00:22:12.360 --> 00:22:13.620
+enfim, mas
+
+328
+00:22:13.620 --> 00:22:15.820
+você consegue fazer de uma forma
+
+329
+00:22:15.820 --> 00:22:17.100
+muito mais otimizada.
+

@@ -143,3 +143,9 @@ Nenhuma aula com foco neste tema.
 - [Skills e comandos: transformando o Claude em um analista](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a03-skills-e-comandos-transformando-o-claude-em-um.md) — Análise de dados em 10 minutos com Claude Code, 08:27, 18 menções
 - [Masterclass Claude Code](../cursos/asimov/analista-de-dados/da03-masterclass-claude-code/m01-assista-a-masterclass-claude-code/da03-m01-a01-masterclass-claude-code.md) — Masterclass Claude Code, 26:22, 26 menções
 - [Exploração com métricas descritivas](../cursos/asimov/analista-de-dados/da12-montando-seu-primeiro-relatorio-profissional/m01-projeto-completo/da12-m01-a03-exploracao-com-metricas-descritivas.md) — Montando seu primeiro relatório profissional em dados (projeto), 26:47, 8 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

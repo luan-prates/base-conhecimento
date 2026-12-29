@@ -1,0 +1,55 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "GitOps com ArgoCD"
+modulo: "Estratégias Avançadas de Implantação"
+aula: 8
+titulo: "Resource Hooks na Prática"
+duracao: "15:13"
+status: transcrita
+conteudo_id: 1126
+video_id: "819c8995-febf-42a0-bdb5-7eec25e97a61"
+temas: []
+---
+
+# Resource Hooks na Prática
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [GitOps com ArgoCD](../dp18-gitops-com-argocd.md) › [Estratégias Avançadas de Implantação](dp18-m05-estrategias-avancadas-de-implantacao.md)
+
+← [Sync Phases and Waves](../m05-estrategias-avancadas-de-implantacao/dp18-m05-a07-sync-phases-and-waves.md) · [Sync Waves na Prática](../m05-estrategias-avancadas-de-implantacao/dp18-m05-a09-sync-waves-na-pratica.md) →
+
+## Transcrição
+
+**[00:00]** Bom, a gente parou aqui nesse momento, onde eu consegui sincronizar a minha application, eu tenho todos os recursos aqui criados e tem aqui também os jobs que dispararam ali os hooks, mas conforme eu vou atualizando aqui, ele vai mantendo esses jobs. E, putz, vai chegar em algum momento que vai ficar uma quantidade enorme de jobs. Quer ver? Eu vou mostrar para você aqui. Kubectl get jobs menos n web color. E aí, olha lá, ele vai mostrar aqui tudo e vai acumulando cada vez mais. Tem como eu deletar aqui esses jobs, vindo aqui e deletando um a um?
+
+**[00:47]** Tem, eu posso fazer isso a qualquer momento, mas, putz, não é eficiente. Toda vez que eu for fazer aqui a sincronização, vou ter que deletar esse cara? Não é legal. Eu queria algo que fizesse automaticamente. Tem como fazer isso? Tem. Eu preciso adicionar aqui nos meus jobs, que vão executar aqui os hooks, eu preciso adicionar aqui o deletion policy, a política de exclusão. Então, a gente vai colocar aqui e ver o comportamento delas. Então, eu vou fazer o seguinte, para facilitar, para a gente ver aqui do zero o comport Então, eu vou fazer o seguinte, para facilitar, para a gente ver aqui do zero o comportamento, eu vou fazer o seguinte, eu vou, de novo, deletar aqui a minha application, vou botar aqui o app e vou deletar esse cara, beleza? E eu vou deletar aqui também o namespace, certo?
+
+**[01:43]** Vou botar aqui a web namespace certo? botar aqui a webcolor certo? e enquanto ele está excluindo aqui, a gente vai fazer a alteração no repositório como eu tenho aqui os três os três hooks os três jobs, eu posso adicionar aqui a política de exclusão junto da annotation toda a configuração aqui de de hook e deletion policy são feitas aqui na annotation, nada mais é do que uma annotation aqui a mais então eu vou copiar essa parte aqui inicial, tá? que é praticamente o início é o mesmo, é argocd.argoproj.io.hook e eu vou definir dessa forma, não, opa, suksided, pronto, aqui ó, faz certo que dá certo, né?
+
+**[02:53]** Então, o que é o hook suksed? Ele é executado, aqui o meu hook, e a exclusão aqui vai acontecer logo depois que ele é executado com sucesso ou seja quando eu determino aqui que eu vou utilizar o delete policy como hook success ele vai deletar logo que acontecer a execução com sucesso então eu vou colocar aqui em todos eles certo vamos botar aqui em todos a gente vê acontecendo aqui em todos eles beleza ok vou botar aqui agora o delete policy certo e vou adicionar aqui e fazer o commit. E aí agora que eu tenho aqui, já tenho aqui o meu application zerada, eu vou executar o kubectl apply menos f app-color. Mas antes eu vou fazer até o seguinte, vamos lá no webhook, no webhook site e vamos deletar aqui tudo pra gente ver aqui a execução criei aqui ele vai começar a criar a minha application ele executou aqui o pressync, ele executou aqui o webcaller executou aqui a sincronização execut aqui a sincronização.
+
+**[04:25]** Está aqui executando a sincronização. Vai fazer aqui o post sync. Beleza. Foi. E aí excluiu tudo. Então você vê que ele não ficou com nada. Executou tudo com sucesso. Cara, acabou. Ele vai ser excluído. Mas os eventos foram disparados. Eu tenho aqui o pré-sync, eu tenho aqui o entro em sync e eu tenho aqui o entro em post-sync. Então, se eu executar aqui também, clubectl get job- n webcolor a gente vai ver que não tem nenhum job e o que acontece se eu atualizar aqui o repositório, alterar aqui a imagem e sincronizar de novo, vamos ver se eu vir aqui, vou botar blue vamos fazer aqui o commit de novo, vou botar aqui, imagem blue vamos fazer aqui o commit de novo vou botar aqui imagem blue certo? vou fazer aqui o commit e aí vamos lá fazer o refresh faço aqui o refresh olha lá, ele vai fazer aqui de novo o pre-sync vai executar o pre-sync depois ele vai fazer o sync e executar aqui o hook sync também, e depois que ele sincronizou, ele vai executar o post sync também, e aí terminou tudo, sincronizou com sucesso, vai lá e deleta, de novo, não tenho nada aqui, não tenho nada aqui mapeado, não tenho nada aqui, opa, aqui, não tenho nada, mas o evento, ele foi disparado, eu tenho os três aqui, agora, vamos imaginar o seguinte, legal, eu consegui aqui excluir, eu tenho aqui o job, excluir, está tudo certo, ele exclui, beleza, mas pô Fabrício, eu quero aqui um meio termo, eu não quero que ele acumule, uma porrada de jobs ali, mas ao mesmo tempo, eu queria que ele continuasse, que ele mantivesse o job,
+
+**[06:48]** pelo menos depois, para eu dar uma olhada no que aconteceu, se aconteceu com sucesso e tal, debugar, vlog e tudo mais, só que sem acumular vários jobs. Dá para fazer isso? Dá para fazer isso. Você pode alterar aqui o delete policy para outro tipo de política que é o before hook creation. O que vai acontecer aqui com o before hook creation? Quando eu utilizo essa policy, ele vai manter aqui o job ou qualquer objeto que faça parte aqui do meu hook e ele vai deletar somente quando eu for executar o próximo.
+
+**[07:35]** Antes de criar o próximo hook de sincronização, ele vai lá e deleta. Então eu sempre vou ter ali a última execução, os objetos da última execução do meu hook. Vamos ver aqui. Vou adicionar aqui, alterando o job, certo? E aí eu vou vir aqui, vou dar um commit. Ah, tem um ponto importante aqui que a gente tem que alterar aqui no biforco que creation é até agora eu utilizei aqui o generate name porque porque como eu empilhava aí os jobs não adicionava vários jobs no como rux na eu tinha que utilizar que oate Name para poder sempre criar novos jobs.
+
+**[08:27]** Aqui, como eu estou trabalhando com o Before Rook Creation, eu não preciso mais. Eu posso alterar aqui para simplesmente Name. E aqui, Name também. Coloco aqui ó name também e aí na como eu estou utilizando before hook creation ele vai funcionar e eu posso manter aqui o meu nome fixo então eu vou adicionar aqui o meu hook.yml, vou fazer aqui um novo commit, vou botando aqui ajuste de nome, certo? Vou botar aqui essa mensagem e aí vou dar um commit e um push.
+
+**[09:12]** E aí agora sim, colocando aqui o before hook creation e o name, eu vou executar o cubictl delete-f app cubictl delete ns webcolor pra que? pra gente ver ele funcionando do zero então se eu vir aqui agora eu não vou ter mais aqui a application certo deixa ele terminar aqui de deletar o web color e aí a gente vai dar o apply e ver o comportamento do zero fazendo alteração e vendo como ele vai se comportar aqui ó ele já deletou agora vamos executar aqui o cubit ctr apply menos f o cubit ctr apply-f app-color.yml e aí ele criou vamos ver o que vai acontecer lá ele criou aqui novamente ela começou o processo de pressin que ela ele fez o sim que sincronizou tudo não sincronizou aqui os meus objetos aqui sincronizou aqui os meus objetos, está aqui sincronizando, beleza, sincronizou, vai disparar aqui o post sync também, vamos ver, cadê, cadê o post sync, vamos lá, aqui ele já deletou o sync, ou melhor, ele deletou aqui o pré sync, o pré-sync.
+
+**[10:44]** Vamos lá. Deixa eu ver aqui o que aconteceu. Vamos ver. Aqui está dizendo que é inválido. Ah, faz certo que dá certo. Faz certo que dá certo. O que aconteceu? Eu não tirei aqui o nome, o traço aqui do post-sync. Faz certo que dá certo. Vamos lá. de novo. Ajuste no nome. Beleza? Vamos lá. Do um commit. Vamos lá. Beleza? Vamos fazer aqui todo o processo de novo. Kubectl delete, menos f, pra gente ver tudo acontecendo do zero. Eu não vou cortar essa parte aqui. Para vocês verem que é importante manter a nomenclatura correta nesse caso.
+
+**[11:33]** Certo? Não posso ter o traço aqui no final. E aí deixa ele terminar aqui de novo. E aí a gente executa. Enquanto isso deixa eu acertar aqui. Porque provavelmente o webhook foi dispar deixa eu acertar aqui, né? Porque provavelmente, aqui, o webhook foi disparado. Vamos zerar aqui tudo e ver acontecer. Beleza. Ok, aqui terminou. E agora sim, kubectl apply, menos f, app, colo. Executo, e aí, vamos ver. Agora aí tem que funcionar. Executei aqui. Olha lá. Beleza. Olha lá. Ele executou o pre-sync. Executou o sync. Executou ali a sincronização. Olha lá. Ele está executando aqui a sincronização.
+
+**[12:21]** Executou o post-sync. Olha lá. Executou o post sync olha lá, executou o post sync tudo com sucesso beleza, tudo sincronizado eventos disparados então deu tudo certo, agora vamos alterar aqui o meu manifesto do deploy onde era green agora eu vou botar aqui o blue e aí eu vou adicionar aqui, vou botar aqui blue commit, e aí agora a gente vai fazer aqui um refresh, e aí, por enquanto do jeito que está aqui, eu estou com os meus jobs ainda, kubectl get job menos n web color está aqui. E aí, vamos ver agora como é que vai ficar.
+
+**[13:15]** Dou um refresh, olha lá, out of sync, ele começa a sincronizar. E olha lá, ele deletou o pré-sync, executou o pré-sync, agora ele vai deletar o sync, vai executar a sincronização, certo? Terminou a sincronização, ele vai executar o post-sync, mas antes, deletando aqui o post-sync que já existia. Então, se atenta a essas características aqui também do before-hook creation, que eu quase errei aqui na hora de fazer o commit. Quando você for trabalhar aqui com o Rook em BeforeRookCreation, aqui no RookDeletePolice, você tem que colocar o name.
+
+**[14:00]** Você não pode colocar o GenerateName, certo? E tem que seguir o padrão de nomenclatura, não colocando aqui o traço no final. E aí, se a gente vir aqui agora, olha lá, eu tenho a execução que aconteceu agora em pouco, olha lá, tudo na ordem certinho, beleza? Então, essa é a forma que você tem de trabalhar com os hooks para você executar as fases de sincronização. Outro ponto importante, esses eventos aqui são os mais utilizados e você tem também o hook failed, certo? Que ele só vai deletar depois que o Hulk falha. Se o Hulk falhar, ele vai lá e deleta.
+
+**[14:49]** Você pode testar também. Eu não recomendo muito utilizar ele, porque se o Hulk falhou, é bom você investigar o que aconteceu. Mas você pode testar ele também. Certo? Bom, agora que você entendeu como utilizar o Hulk, como disparar ele em cada fase, vamos entender na prática como funciona o Sink Wave.
+
+---
+
+← [Sync Phases and Waves](../m05-estrategias-avancadas-de-implantacao/dp18-m05-a07-sync-phases-and-waves.md) · [Sync Waves na Prática](../m05-estrategias-avancadas-de-implantacao/dp18-m05-a09-sync-waves-na-pratica.md) →

@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.220
+Antes da gente começar a criar aqui o Cluster Kubernetes utilizando o EKS,
+
+2
+00:00:04.560 --> 00:00:09.140
+eu quero trocar uma ideia com você aqui e falar sobre as etapas de criação,
+
+3
+00:00:09.260 --> 00:00:13.680
+porque não é simplesmente lá colocar que era um Cluster Kubernetes e tudo mais.
+
+4
+00:00:13.780 --> 00:00:20.540
+Não, eu tenho algumas etapas aqui que são importantes para você criar um Cluster Kubernetes com perfil produtivo
+
+5
+00:00:20.540 --> 00:00:24.240
+e eu quero listar aqui com você antes da gente começar.
+
+6
+00:00:24.240 --> 00:00:28.560
+Na verdade a gente vai fazer tudo isso com terraform, mas você pode fazer na
+
+7
+00:00:28.560 --> 00:00:29.840
+interface também.
+
+8
+00:00:30.240 --> 00:00:36.620
+Primeiro ponto, eu tenho que ter uma VPC, todo o cluster Kubernetes é inserido, ele
+
+9
+00:00:36.620 --> 00:00:43.320
+é executado numa VPC, e aí eu tenho toda a questão de alta disponibilidade, distribuição
+
+10
+00:00:43.320 --> 00:00:47.500
+regional, onde eu tenho a VPC em cada região, as zonas de disponibilidade,
+
+11
+00:00:48.020 --> 00:00:52.840
+internet gateway, NAT gateway e tudo mais.
+
+12
+00:00:52.960 --> 00:01:01.680
+Então, eu preciso ter uma VPC seguindo as boas práticas de construção de VPC da AWS.
+
+13
+00:01:01.680 --> 00:01:09.900
+Aqui, a gente vai utilizar o módulo de VPC que nós temos disponível para simplificar
+
+14
+00:01:09.900 --> 00:01:17.700
+todo o processo mas além disso eu tenho que criar também uma role para o EKS para dar permissão para
+
+15
+00:01:17.700 --> 00:01:27.840
+AWS para manipular os recursos do cluster Kubernetes então tem que ter a VPC, eu tenho que ter a role para trabalhar com o EKS.
+
+16
+00:01:28.080 --> 00:01:29.880
+Além disso, eu preciso ter também uma
+
+17
+00:01:29.880 --> 00:01:31.980
+role para os meus worker nodes,
+
+18
+00:01:32.080 --> 00:01:33.580
+para dar permissão de acesso
+
+19
+00:01:33.580 --> 00:01:36.220
+aos recursos da AWS a nível
+
+20
+00:01:36.220 --> 00:01:37.760
+de worker node,
+
+21
+00:01:37.940 --> 00:01:38.860
+de node group.
+
+22
+00:01:39.860 --> 00:01:41.840
+Aí depois nós vamos criar aqui
+
+23
+00:01:41.840 --> 00:01:43.740
+o cluster Kubernetes
+
+24
+00:01:43.740 --> 00:01:46.940
+utilizando o serviço do EKS,
+
+25
+00:01:47.080 --> 00:01:50.820
+onde ele vai criar os meus control planes, certo?
+
+26
+00:01:50.960 --> 00:01:52.940
+Onde ele vai criar o cluster Kubernetes em si.
+
+27
+00:01:53.280 --> 00:02:01.220
+E depois nós vamos criar o node group, o grupo de nós onde eu vou executar os meus containers,
+
+28
+00:02:01.220 --> 00:02:04.300
+onde eu vou executar os meus pods que vão ser os meus worker nodes.
+
+29
+00:02:04.280 --> 00:02:04.400
+os meus containers, onde eu vou executar os meus pods que vão ser os meus worker nodes.
+
+30
+00:02:07.960 --> 00:02:08.380
+Então, eu tenho que criar o VPC, tenho que criar a role para o EKS,
+
+31
+00:02:12.900 --> 00:02:13.520
+a role para o worker node, para os meus worker nodes,
+
+32
+00:02:16.820 --> 00:02:17.060
+o cluster Kubernetes em si, com o EKS,
+
+33
+00:02:20.580 --> 00:02:24.000
+e depois eu vou criar o meu node group. Todas essas etapas a gente vai fazer aqui com o Terraform.
+
+34
+00:02:24.140 --> 00:02:26.000
+Você vai ver que a gente vai declarar tudo com código,
+
+35
+00:02:26.240 --> 00:02:28.220
+aplicar e ele vai fazer tudo
+
+36
+00:02:28.220 --> 00:02:30.100
+de uma vez só. É claro
+
+37
+00:02:30.100 --> 00:02:31.900
+que você pode fazer via
+
+38
+00:02:31.900 --> 00:02:34.140
+interface também. Então, bora
+
+39
+00:02:34.140 --> 00:02:35.980
+lá agora fazer todas essas
+
+40
+00:02:35.980 --> 00:02:38.160
+etapas passo a passo.
+

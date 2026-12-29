@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:27.420
+Agora, vamos entender como é que é a arquitetura de Tracing no Istio. Como é que funciona o Tracing no Istio integrado nas minhas aplicações que fazem parte do meu Service Mesh? Se você veio já das aulas de OpenTelemetry, de Jaeger, da formação, você já deve ter visto que, para criar a solução de Tracing, eu tenho uma combinação de implementação de código
+
+2
+00:00:27.420 --> 00:00:54.550
+e também de ferramenta. Eu preciso ter a ferramenta que vai receber essas informações de Tracing, no caso o IEG, ou outra ferramenta de mercado, mas eu também preciso ter implementação de código para fazer a criação do Tracing, gerar aquele Tracing ID e propagar nos microserviços, a criação do SPAM para colocar o meu ID, popular com as informações necessárias e por aí vai.
+
+3
+00:00:54.550 --> 00:01:16.440
+E boa parte do trabalho que é feito em código vai deixar de ser feito. Por quê? Porque o Istio vai implementar isso. A gente já falou aqui que o objetivo do Service Mesh é tirar a complexidade do meu código e colocar na infraestrutura. Então uma boa parte do que é necessário para criar
+
+4
+00:01:16.440 --> 00:01:35.650
+o Tracing nas minhas aplicações, o Issue vai fazer para mim. E como é que funciona isso? O Issue vai utilizar fortemente o Envoy Proxy, porque ele vai utilizar a funcionalidade nativa de Tracing do Envoy Proxy. Então, cada requisição
+
+5
+00:01:35.650 --> 00:01:53.870
+que eu for fazer para um microserviço, no caso um pod, o Envoy, aquele sidecar que intercepta as requisições, que funciona como o Data Plane do issue, ele vai gerar um SpamID único.
+
+6
+00:01:53.870 --> 00:02:18.050
+Então, no momento em que eu faço uma requisição e ele entra na minha malha de serviço, já é criado o Trace ID e para cada instância, para cada pod que eu vou fazendo as requisições, eu também vou gerar aqui um ID único. E ele já faz aqui a medida de latência. Ele diz,
+
+7
+00:02:18.050 --> 00:02:36.040
+qual foi o início, qual foi o tempo de início e o tempo de fim. Então eu já vou ter aqui a latência. Além disso, eu também tenho aqui alguns metadados que são incluídos. Então, por exemplo, HTTP method, por exemplo, para saber se é GET, POST, PUT, ele já insere.
+
+8
+00:02:36.040 --> 00:02:59.330
+O status code para saber a taxa de erro, saber se foi executado com sucesso, se teve erro, se não teve erro, ele já coloca aqui para mim também. Além disso, ele também tem dados de upstream. Então, algumas informações que eu tinha que fazer no meu código, eu já não tenho que fazer. Já não tenho que criar o SpamID e outras coisas mais.
+
+9
+00:02:59.330 --> 00:03:24.560
+Além disso, ele também envia já os dados de spam direto para o Collector. Então também não preciso me preocupar com a configuração do Collector a nível de biblioteca e da minha aplicação. O Issue vai fazer tudo isso para mim. Então funciona mais ou menos dessa forma aqui. Eu tenho o usuário fazendo a requisição, entrando ali na minha malha
+
+10
+00:03:24.560 --> 00:03:51.220
+de serviço. É claro que aqui no caso eu vou ter um Gateway na frente, mas ele vai bater no meu pod principal, que no caso aqui da gente é a aplicação ProductPage. Essa requisição vai bater aqui no Envoy. Ele vai gerar aqui o Request mais o Trace, certos dados de Trace, o SpanID e tudo mais. Vai fazer aqui o redirecionamento para a aplicação.
+
+11
+00:03:51.220 --> 00:04:11.130
+O retorno, no caso aqui não vai ser o retorno, mas vai ser a chamada para os meus outros microserviços. Ele vai também passar aqui pelo review, fazendo aqui a mesma coisa, pelo podrating a mesma coisa. E aí percebe que os dados de tracing são enviados
+
+12
+00:04:11.130 --> 00:04:32.900
+direto aqui do Envoy para o meu Collector, que no caso aqui é o Jaeger ou o OpenTelemetry. Então toda essa configuração de Collector, essa criação dos meus spans, vai ser feita aqui diretamente pelo próprio issue. Ele vai cuidar dessa abstração.
+
+13
+00:04:32.900 --> 00:04:56.540
+E é um ponto aqui também muito importante. O isho trabalha de forma ativa enviando essas informações. Ele trabalha com o modelo de envio PUSH, ou seja, é o Envoy que vai enviar esses dados para o Collector, diferente do Prometheus. O Prometheus tem uma forma passiva
+
+14
+00:04:56.540 --> 00:05:25.840
+de envio das minhas métricas. A aplicação não envia diretamente as métricas para o Prometheus. O Prometheus é que vai lá coletar. Então aqui não. O Istio vai enviar essas informações diretamente lá para o meu colector, no caso o Jaeger ou o OpenTelemetry. É claro que isso vai depender de configuração. Então os data planes, no caso os invoice, vão mandar essas informações.
+
+15
+00:05:25.840 --> 00:05:47.050
+E aqui eu tenho suporte a diversas ferramentas diferentes de Tracing. Eu tenho aqui o suporte às principais do mercado, o OpenTelemetry, tendo aqui suporte ao OpenTelemetry Protocol, ou até LP, utilizando GRPC ou HTTP.
+
+16
+00:05:47.050 --> 00:06:03.010
+Ah, trabalhe com HTTP. Beleza, você pode configurar. Trabalhe com GRPC. Também não tem problema, pode utilizar. Inclusive, é o padrão atual do issue. Aqui, você pode utilizar também o Jaeger ou o Zipkin, utilizando o mesmo protocolo.
+
+17
+00:06:03.010 --> 00:06:32.140
+E você tem também implementações legadas, onde você pode utilizar o Zipkin HTTP legado. Você pode utilizar o Apache Skywalking utilizando o gRPC. Cara, eu nunca utilizei essa ferramenta. Eu já ouvi falar, mas nunca utilizei. Não sei se você já utilizou, se você já teve contato, mas eu nunca utilizei. O que eu utilizo mais é o Jaeger integrado hoje com o OpenTelemetry e, cara, funciona muito bem.
+
+18
+00:06:32.140 --> 00:06:55.190
+E você pode também utilizar com ferramentas de terceiro como o Datadog, Trackdriver e outras mais. Então o que eu quero dizer para você sobre isso é que não tem motivo para você não utilizar o Tracing integrado com isso se você estiver utilizando isso. Você tem suporte a diversas ferramentas do mercado. Além disso, você tem suporte direto ao OpenTelemetry
+
+19
+00:06:55.190 --> 00:07:15.310
+que já é um padrão aberto de mercado que você tem aí sendo suportado pelas principais ferramentas de observabilidade do mercado. As principais portas de comunicação aqui que você vai utilizar é a porta 4317 que é utilizando o gRPC que é o mais recomendado porque você tem
+
+20
+00:07:15.310 --> 00:07:32.620
+mais performance, você tem segurança, porque obrigatoriamente você está trabalhando com HTTPS, você pode utilizar também aqui HTTP, utilizando a porta 4318, e você tem também a compatibilidade legada aqui utilizando o 9411, certo? Agora um ponto muito importante.
+
+21
+00:07:32.620 --> 00:07:51.620
+Eu falei que o Issue facilita muita coisa a nível de aplicação, porque ele cria algumas abstrações, vai te ajudar a criar o Tracing, o SpamID, ele vai te ajudar enviando as informações de Tracing também para o Collector.
+
+22
+00:07:51.620 --> 00:08:19.890
+mas isso não elimina totalmente a responsabilidade da aplicação. Então é importante você saber o que você vai ter implementado no Envoy e o que você vai ter que ter implementado na sua aplicação. Ele não acaba com todas as responsabilidades. Então é importante você se ligar nisso que eu estou falando aqui porque pode ser que a sua aplicação não funcione junto com o issue
+
+23
+00:08:19.890 --> 00:08:36.440
+E chega lá a equipe de desenvolvimento e fala com você, ah, olha, cara, não tá funcionando, putz, você não implementou direito aí o isho, coloca isso aí pra funcionar direito, mas muitas vezes a responsabilidade tá no nível de aplicação.
+
+24
+00:08:36.440 --> 00:08:54.680
+É pra você jogar a culpa no dev e mandar isso virar? Não. É importante você entender essas responsabilidades e saber auxiliar a equipe de desenvolvimento. Porque muitas vezes a galera acha também que o Istio faz mágica. O Istio, aleluia, executa lá.
+
+25
+00:08:54.680 --> 00:09:09.680
+Tudo vai funcionar, vai ter tudo ali funcionando em relação a trace, observabilidade, segurança, tráfego e a gente já tá vendo aqui que não é bem assim, né? Que funciona muito bem, mas você precisa ter aqui alguns cuidados. O que o isho vai
+
+26
+00:09:09.680 --> 00:09:37.850
+fazer? O que o Envoy vai fazer? Ele vai gerar o TraceID ali na primeira requisição. Então, cara, bateu ali no seu Gateway, ele vai gerar o TraceID. Você já vai ter ali a inicialização do TraceID. Ele vai gerar o SPAN para cada chamada que você for fazer. Tá aqui cada ROP, mas posso botar aqui, ó, cada chamada em microserviços, pra ficar mais claro, vamos dizer assim, certo?
+
+27
+00:09:37.850 --> 00:09:52.870
+para cada chamada nos meus microserviços ou chamadas externas que façam parte da minha malha de serviço. Ele vai medir a minha latência e vai enviar os spans para os collectors.
+
+28
+00:09:52.870 --> 00:10:12.440
+Basicamente foi o que eu falei aqui com você. Essa aqui é a responsabilidade do Envoy, do Data Plane e do Issue. Agora, o que você precisa fazer a nível de aplicação? Você precisa propagar os headers entre os seus serviços.
+
+29
+00:10:12.440 --> 00:10:28.050
+Fabrício, como assim? Quando é criado o TraceID e o SpamID no meu sidecar e é enviado para minha aplicação,
+
+30
+00:10:28.050 --> 00:10:46.990
+Ele envia aqui esses dados de Trace, esses dados do Spam, o Spam que foi utilizado no serviço anterior e por aí vai. Esses dados são enviados por headers ali na minha chamada, no meu HTTP. Vai fazer parte dos meus headers.
+
+31
+00:10:46.990 --> 00:11:09.040
+E se você não propagar esses headers, se você não pegar esses headers do meu request e mandar ele para a próxima requisição, que você vai fazer chamando um outro microserviço, fazer a propagação dessas informações, o Envoy não vai capturar essas informações e não vai conseguir fazer a correlação
+
+32
+00:11:09.040 --> 00:11:25.650
+corretamente. Então você precisa ter essa implementação de código. Você vai precisar propagar os headers de tracing para a outra chamada. Isso não é responsabilidade do issue. Isso é responsabilidade da aplicação.
+
+33
+00:11:25.650 --> 00:11:44.550
+E aí você pode estar falando, ah Fabrício, mas pô, então eu vou ter que fazer implementação de código, o issue ele não faz 100%? Não cara, ele não faz 100%, mas ele faz 90% do trabalho. Fica muito mais fácil você implementar tracing quando você tá utilizando aqui o issue. E de novo, se você adotar
+
+34
+00:11:44.550 --> 00:12:09.230
+O OpenTelemetry, como padrão, se você estiver utilizando a biblioteca do OpenTelemetry, que tem lá no curso de OpenTelemetry, ensinando como fazer a propagação, você vai ver que isso é muito simples de fazer. Eu vou mostrar exemplo de código aqui, como é que é implementado, mas eu entro mais a fundo lá no curso de OpenTelemetry. Então, é importante você saber dessa responsabilidade.
+
+35
+00:12:09.230 --> 00:12:18.040
+Certo? Perfeito. Então, agora que você entendeu como é que funciona a arquitetura de trace no issue, vamos fazer aqui a configuração.
+

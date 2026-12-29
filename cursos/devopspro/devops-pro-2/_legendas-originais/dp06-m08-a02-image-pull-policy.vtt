@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Bom, a primeira coisa que a gente vai falar aqui é sobre o Image Pool Policy.
+
+2
+00:00:03.600 --> 00:00:05.180
+O que é Image Pool Policy?
+
+3
+00:00:05.220 --> 00:00:13.320
+É a política de download, não, de pool da imagem de container que vai ser utilizada para criar o container.
+
+4
+00:00:13.320 --> 00:00:18.820
+Você já sabe que todo container é criado a partir de uma imagem.
+
+5
+00:00:19.080 --> 00:00:26.660
+E quando eu crio o meu container com o Docker, ele verifica se essa imagem se pare localmente
+
+6
+00:00:26.660 --> 00:00:33.380
+para poder ser utilizada por conta do sistema de arquivo né e tudo mais você viu isso no curso de
+
+7
+00:00:33.380 --> 00:00:40.940
+docker aqui no kubernetes acontece da mesma forma toda vez que eu especifico a criação de um pod
+
+8
+00:00:40.940 --> 00:00:48.760
+através do meu deployment vai criar o replica set e tudo mais, o kubescheduler ele vai verificar
+
+9
+00:00:48.760 --> 00:00:56.380
+a especificação do pod que eu quero criar, do que eu quero rodar no kubernetes, vai eleger qual
+
+10
+00:00:56.380 --> 00:01:03.700
+nó que vai executar esse cara e dentro do nó vai acontecer todo o processo de verificar se a imagem
+
+11
+00:01:03.700 --> 00:01:08.120
+está lá, fazer o pool da imagem para poder criar o container e executar o pod. É a mesma
+
+12
+00:01:08.120 --> 00:01:12.180
+forma que eu executo um container com docker container run,
+
+13
+00:01:12.260 --> 00:01:15.800
+mas a gente tem aí outros recursos no kubernetes.
+
+14
+00:01:16.100 --> 00:01:20.020
+Mas a forma que eu executo é a mesma. Eu preciso da imagem
+
+15
+00:01:20.020 --> 00:01:23.820
+para poder criar o container. O image pull policy é a
+
+16
+00:01:23.820 --> 00:01:26.280
+política que eu vou implementar
+
+17
+00:01:26.280 --> 00:01:28.980
+para baixar essa imagem.
+
+18
+00:01:28.980 --> 00:01:32.220
+Eu tenho três políticas que eu posso utilizar.
+
+19
+00:01:32.600 --> 00:01:36.240
+Eu posso definir que a minha política de pool policy
+
+20
+00:01:36.240 --> 00:01:38.980
+para baixar a imagem pode ser always,
+
+21
+00:01:39.640 --> 00:01:43.140
+ou seja, toda vez que eu for criar um container,
+
+22
+00:01:43.260 --> 00:01:44.840
+que eu for criar ali o meu pod,
+
+23
+00:01:47.260 --> 00:01:47.440
+eu vou baixar essa imagem novamente.
+
+24
+00:01:52.260 --> 00:01:52.680
+E aí, se tiver alguma alteração, ele vai lá e pega essa alteração.
+
+25
+00:01:57.000 --> 00:01:57.760
+Eu posso também definir que a política vai ser o if not present.
+
+26
+00:02:07.700 --> 00:02:07.780
+Ou seja, caso não exista essa imagem no meu nó, eu vou baixar essa imagem. Caso já tenha, eu não vou fazer nada.
+
+27
+00:02:10.300 --> 00:02:10.800
+Eu vou utilizar a imagem que já está lá.
+
+28
+00:02:12.960 --> 00:02:13.240
+E o Never é para eu nunca pegar.
+
+29
+00:02:16.140 --> 00:02:16.560
+Esse Never você acaba não utilizando tanto,
+
+30
+00:02:21.560 --> 00:02:26.600
+porque você precisa inserir essas imagens previamente no Kubernetes. Aí você teria que colocar todas essas imagens dentro dos nós e tal não é tão
+
+31
+00:02:26.600 --> 00:02:33.440
+prático assim os mais utilizados acaba sendo o always e o if not present então agora eu vou te
+
+32
+00:02:33.440 --> 00:02:40.880
+mostrar isso mais na prática para você entender melhor certo eu aqui no caso eu tenho aqui um
+
+33
+00:02:40.880 --> 00:02:47.580
+cluster kubernetes né kubectl get nodes eu pego aqui o meu cluster e eu só tenho um nó.
+
+34
+00:02:47.780 --> 00:02:52.680
+Criei aqui com K3D, você pode criar com Kind, não tem problema nenhum.
+
+35
+00:02:52.800 --> 00:02:56.000
+É só você ter aí um cluster Kubernetes, certo?
+
+36
+00:02:56.000 --> 00:03:02.020
+E aqui, eu abrindo aqui o meu VS Code, eu tenho também já um manifesto pronto.
+
+37
+00:03:02.380 --> 00:03:06.080
+Esse manifesto é igualzinho que a gente já fez para rodar
+
+38
+00:03:06.080 --> 00:03:07.960
+a aplicação WebColor.
+
+39
+00:03:08.100 --> 00:03:10.100
+Então, eu não vou te mostrar de novo, porque você
+
+40
+00:03:10.100 --> 00:03:12.160
+já sabe como fazer aqui
+
+41
+00:03:12.160 --> 00:03:14.160
+a criação de um deployment, criar
+
+42
+00:03:14.160 --> 00:03:16.240
+aqui o service. No caso aqui,
+
+43
+00:03:16.460 --> 00:03:18.080
+eu botei o NodePort,
+
+44
+00:03:18.160 --> 00:03:20.160
+com a porta 30.000, mas de
+
+45
+00:03:20.160 --> 00:03:22.280
+qualquer forma, esse manifesto
+
+46
+00:03:22.280 --> 00:03:23.880
+vai estar aí embaixo na
+
+47
+00:03:23.880 --> 00:03:26.440
+plataforma para você acompanhar aqui comigo.
+
+48
+00:03:26.540 --> 00:03:32.240
+É só você copiar, colar e colocar aqui no seu editor e executar aqui junto.
+
+49
+00:03:32.460 --> 00:03:32.700
+Certo?
+
+50
+00:03:32.820 --> 00:03:34.040
+Então, eu vou fazer o seguinte.
+
+51
+00:03:34.300 --> 00:03:40.080
+Eu vou executar aqui, kubectl apply-f deployment.
+
+52
+00:03:40.080 --> 00:03:41.740
+Ele vai executar aqui.
+
+53
+00:03:42.100 --> 00:03:49.420
+E se eu verificar aqui em kubectl describe pod no caso só tem um pod rodando
+
+54
+00:03:49.420 --> 00:03:54.280
+ele vai mostrar aqui só esse não tem problema que é o que a gente acabou de criar mas se eu olhar
+
+55
+00:03:54.280 --> 00:04:07.480
+aqui ele vai mostrando pra mim os eventos de criação e ele tem aqui o pool image, ou seja, ele vai pegar aqui a imagem. No caso, eu estou utilizando aqui a imagem
+
+56
+00:04:07.480 --> 00:04:11.020
+em kubedev.io webcolor latest, ou seja,
+
+57
+00:04:11.140 --> 00:04:13.860
+eu estou pegando a última versão da imagem.
+
+58
+00:04:14.280 --> 00:04:17.340
+Novamente, não é uma boa prática fazer isso,
+
+59
+00:04:17.520 --> 00:04:20.380
+colocar aqui a imagem latest,
+
+60
+00:04:20.720 --> 00:04:23.980
+porque tem todo aquele lance de garantir da impotência,
+
+61
+00:04:24.120 --> 00:04:25.100
+pode ser que atualize a
+
+62
+00:04:25.100 --> 00:04:30.500
+versão ea minha aplicação tem um comportamento diferente e tudo mais não
+
+63
+00:04:30.500 --> 00:04:35.360
+é uma boa prática mas porque eu quero te mostrar aqui do imã de poupou esse é
+
+64
+00:04:35.360 --> 00:04:41.420
+faz todo o sentido de mostrar dessa forma então aqui ele já baixou a imagem
+
+65
+00:04:41.420 --> 00:04:46.600
+eu roda aqui de novo a eleria aqui o container, ele start o container
+
+66
+00:04:46.600 --> 00:04:57.100
+se eu vir aqui e executar localhost 30.000 tá lá funcionando na aplicação só tem uma réplica ok
+
+67
+00:04:57.100 --> 00:05:06.900
+agora vamos entender aqui qual é a política que eu tô utilizando aqui por padrão eu utilizo sempre o always como é que eu sei disso
+
+68
+00:05:06.900 --> 00:05:17.460
+só vir aqui ó clubectl get pods aqui o nome do meu pod eu vou pegar aqui clubectl get pod colocar
+
+69
+00:05:17.460 --> 00:05:26.560
+aqui o nome menos o e amos certo se eu executar aqui aqui algum lugar, ele vai ter aqui, cadê?
+
+70
+00:05:26.900 --> 00:05:29.960
+O image, aqui, image pool pods, always.
+
+71
+00:05:29.960 --> 00:05:38.540
+Ou seja, toda vez que eu executar um pod, que eu criar um pod dentro do meu cluster Kubernetes,
+
+72
+00:05:38.920 --> 00:05:48.000
+e ele for executado ali em um node, ele vai baixar a imagem, independente se essa imagem já existe no nó ou não
+
+73
+00:05:48.000 --> 00:05:51.000
+vamos testar isso aqui? eu vou fazer o seguinte
+
+74
+00:05:51.000 --> 00:05:56.000
+aqui eu tenho a aplicação rodando como o blue
+
+75
+00:05:56.000 --> 00:06:00.000
+a minha imagem blue que o fundo é azul
+
+76
+00:06:00.000 --> 00:06:05.700
+eu vou fazer o seguinte deixa eu pegar até aqui o nome da nossa imagem.
+
+77
+00:06:06.240 --> 00:06:12.920
+Eu vou fazer o seguinte, docker pool e vou pegar aqui o green.
+
+78
+00:06:13.880 --> 00:06:19.060
+Ou seja, eu estou baixando a imagem com o bidev webcolor green.
+
+79
+00:06:19.420 --> 00:06:21.200
+Estou baixando aqui localmente.
+
+80
+00:06:21.520 --> 00:06:24.140
+E aí eu vou fazer o seguinte, eu vou mudar a tag latest.
+
+81
+00:06:24.260 --> 00:06:27.540
+Eu vou botar agora a tag latest como a green.
+
+82
+00:06:28.260 --> 00:06:31.500
+E aí vamos ver o que vai acontecer. Eu vou
+
+83
+00:06:31.500 --> 00:06:35.700
+pegar aqui, certo? E vou executar o docker
+
+84
+00:06:35.700 --> 00:06:39.480
+tag, certo? E vou mudar aqui pra
+
+85
+00:06:39.480 --> 00:06:42.620
+tag latest. Você pode fazer isso
+
+86
+00:06:42.620 --> 00:06:50.240
+com uma imagem sua, você pode construir aqui o webcaller sem problema nenhum
+
+87
+00:06:50.240 --> 00:07:12.540
+vou executar aqui, aqui no caso eu bote ó a tag latest que agora é a green e eu
+
+88
+00:07:12.540 --> 00:07:29.500
+vou fazer o seguinte vou executar o docker 1 colocando aqui a tag latest na subindo esse cara. Eu vou fazer o seguinte, eu vou subir aqui, vamos verificar aqui, eu vou botar aqui o Hub Docker
+
+89
+00:07:29.500 --> 00:07:37.200
+e a gente vai dar uma olhada no que vai acontecer. Você, novamente, você pode pegar essa imagem, mudar a tag,
+
+90
+00:07:37.620 --> 00:07:46.600
+não tem problema nenhum, certo? Eu vou, inclusive, colocar aí embaixo o repositório do GitHub desse projeto caso você queira
+
+91
+00:07:46.600 --> 00:07:49.840
+reconstruir colocar sua tag não tem problema
+
+92
+00:07:49.840 --> 00:07:57.400
+eu vou colocar aqui o kubedev aqui o webcolor deixa eu ver aqui ó
+
+93
+00:07:57.400 --> 00:08:09.600
+cadê aqui no caso não botei é push, faz certo que dá certo né, agora sim né, no caso
+
+94
+00:08:09.600 --> 00:08:14.760
+dei o pull, no caso aqui eu vou ter que fazer de novo, vou ter que executar aqui o docker tag
+
+95
+00:08:14.760 --> 00:08:31.280
+latest e agora aqui o push, por isso que não tinha funcionado, viajei, agora sim vamos ver vamos ver aqui foi agora o latest acabou de subir certo então agora
+
+96
+00:08:31.280 --> 00:08:41.420
+o que vai acontecer se eu pegar agora esse pod aqui pegar aqui esse pod e deletar o que vai
+
+97
+00:08:41.420 --> 00:08:48.460
+rolar eu deletando aqui ele esse pod ele por ser ter sido excluído réplica
+
+98
+00:08:48.460 --> 00:08:55.180
+7 ele vai criar um novo pode porque ele vai garantir ali a quantidade de podes em execução
+
+99
+00:08:55.180 --> 00:09:05.100
+e como o ímãs de pulpo ele está como always que que ele vai fazer ele vai pegar essa imagem novamente então como eu criei aqui um
+
+100
+00:09:05.100 --> 00:09:11.160
+crucho kubernetes com um nó só eu sei que esse cara ele vai ser executado no
+
+101
+00:09:11.160 --> 00:09:17.120
+mesmo nó ou seja eu sei que aquela imagem ela tá aqui nesse nó eu tenho uma
+
+102
+00:09:17.120 --> 00:09:23.760
+imagem latest lá webcolor latest aqui nesse cara só que o que vai acontecer ele
+
+103
+00:09:23.760 --> 00:09:26.760
+vai pegar a imagem de novo porque que eu
+
+104
+00:09:26.760 --> 00:09:34.280
+ia mas por pode citar como always então ele vai mudar aqui se eu atualizar aqui se eu ficar aqui
+
+105
+00:09:34.280 --> 00:09:45.300
+atualizando em algum momento vai ficar verde e eu não mudei nada só botei a tag latest e aí ele vai pegar justamente a latency de novo que foi alterada.
+
+106
+00:09:45.600 --> 00:09:52.160
+Então vamos lá, kubectl, delete pod, executo, ele deletou.
+
+107
+00:09:54.020 --> 00:09:54.940
+Vamos ver aqui.
+
+108
+00:09:55.980 --> 00:09:56.680
+Beleza.
+
+109
+00:09:57.300 --> 00:10:00.000
+Agora deixa eu verificar de novo.
+
+110
+00:10:00.300 --> 00:10:01.620
+No caso é get pod.
+
+111
+00:10:01.620 --> 00:10:04.120
+Aí está terminando, já está rodando.
+
+112
+00:10:04.480 --> 00:10:05.860
+Então se eu atualizar aqui
+
+113
+00:10:05.860 --> 00:10:07.080
+Vamos ver, olha lá
+
+114
+00:10:07.080 --> 00:10:08.820
+Está como verde
+
+115
+00:10:08.820 --> 00:10:12.340
+Ele está aqui com o fundo verde
+
+116
+00:10:12.340 --> 00:10:14.340
+Porque foi o que eu acabei de alterar
+
+117
+00:10:14.340 --> 00:10:17.220
+Ou seja, ele pegou a imagem de novo
+
+118
+00:10:17.220 --> 00:10:19.660
+Ele tinha a imagem já armazenada no nó
+
+119
+00:10:19.660 --> 00:10:22.780
+Mas ele foi lá e pegou de novo
+
+120
+00:10:22.780 --> 00:10:25.740
+Eu posso colocar aqui agora Por padrão ele vem de novo. Eu posso colocar aqui agora.
+
+121
+00:10:26.160 --> 00:10:27.800
+Por padrão ele vem com always.
+
+122
+00:10:27.960 --> 00:10:29.460
+Mas eu posso colocar aqui.
+
+123
+00:10:30.240 --> 00:10:31.740
+Deixa eu pegar aqui.
+
+124
+00:10:32.600 --> 00:10:36.920
+O image.pullport e se colocar if not present.
+
+125
+00:10:37.160 --> 00:10:39.360
+Ou seja, ele só vai trocar.
+
+126
+00:10:39.460 --> 00:10:41.280
+Ele só vai pegar a imagem de novo.
+
+127
+00:10:41.980 --> 00:10:44.580
+Caso essa imagem não exista no nó.
+
+128
+00:10:44.740 --> 00:10:47.500
+No caso, a gente sabe que ela já existe que
+
+129
+00:10:47.500 --> 00:10:54.040
+está agora com o fundo verde mas agora eu vou fazer o seguinte eu vou fazer a mesma coisa só
+
+130
+00:10:54.040 --> 00:11:06.220
+que agora com o fundo azul vou pegar aqui o blue na cubicete docker image pool e vou pegar lá a imagem
+
+131
+00:11:06.220 --> 00:11:07.420
+blue
+
+132
+00:11:07.420 --> 00:11:10.660
+executo, ele vai pegar lá a imagem
+
+133
+00:11:10.660 --> 00:11:12.220
+no caso já tinha
+
+134
+00:11:12.220 --> 00:11:13.940
+aqui né, então
+
+135
+00:11:13.940 --> 00:11:16.220
+agora eu vou fazer o seguinte, docker
+
+136
+00:11:16.220 --> 00:11:18.520
+tag, passando aqui
+
+137
+00:11:18.520 --> 00:11:19.460
+o blue
+
+138
+00:11:19.460 --> 00:11:22.300
+e vou colocar agora
+
+139
+00:11:22.300 --> 00:11:24.140
+como latest
+
+140
+00:11:24.140 --> 00:11:27.160
+troquei aqui e vou subir agora essa imagem.
+
+141
+00:11:27.600 --> 00:11:29.360
+Vou botar aqui com o docker push.
+
+142
+00:11:29.920 --> 00:11:30.240
+Opa.
+
+143
+00:11:31.180 --> 00:11:33.700
+Botando aqui a tag latest.
+
+144
+00:11:34.340 --> 00:11:34.660
+Opa.
+
+145
+00:11:35.060 --> 00:11:35.960
+Fiz besteira.
+
+146
+00:11:36.960 --> 00:11:38.180
+Faz certo que dá certo.
+
+147
+00:11:38.680 --> 00:11:39.340
+Latest.
+
+148
+00:11:39.820 --> 00:11:40.200
+Beleza.
+
+149
+00:11:40.360 --> 00:11:42.240
+Vai subir a imagem de novo.
+
+150
+00:11:42.240 --> 00:11:43.820
+Se eu olhar aqui.
+
+151
+00:11:44.740 --> 00:11:45.320
+Cadê? Vamos lá. Está aqui. vai subir a imagem de novo se eu olhar aqui cadê
+
+152
+00:11:45.320 --> 00:11:47.640
+vamos lá
+
+153
+00:11:47.640 --> 00:11:49.300
+tá aqui, ó
+
+154
+00:11:49.300 --> 00:11:50.720
+ele já subiu
+
+155
+00:11:50.720 --> 00:11:53.740
+alguns minutos atrás
+
+156
+00:11:53.740 --> 00:11:55.240
+certo?
+
+157
+00:11:55.820 --> 00:11:57.620
+e agora eu vou fazer o seguinte
+
+158
+00:11:57.620 --> 00:11:59.840
+esse cara agora tá com
+
+159
+00:11:59.840 --> 00:12:01.820
+a imagem blue, só pra gente ter
+
+160
+00:12:01.820 --> 00:12:04.060
+certeza, tá? Só pra gente ter
+
+161
+00:12:04.060 --> 00:12:05.620
+certeza disso eu
+
+162
+00:12:05.620 --> 00:12:08.240
+vou fazer o seguinte eu vou executar aqui ó
+
+163
+00:12:08.240 --> 00:12:19.440
+a doc container run menos é a p eu vou botar aqui 81 81 é 80 e aí eu vou
+
+164
+00:12:19.440 --> 00:12:26.000
+colocar aqui na web color latest certo ele vai rod vai rodar, ih, esqueci de botar
+
+165
+00:12:26.000 --> 00:12:27.640
+o "-d", mas não tem problema, né?
+
+166
+00:12:27.900 --> 00:12:30.060
+não tem problema, eu vou
+
+167
+00:12:30.060 --> 00:12:30.960
+colocar aqui
+
+168
+00:12:30.960 --> 00:12:33.860
+deixa eu abrir aqui
+
+169
+00:12:33.860 --> 00:12:36.300
+opa, local
+
+170
+00:12:36.300 --> 00:12:38.080
+local host
+
+171
+00:12:38.080 --> 00:12:39.680
+80, ah não
+
+172
+00:12:39.680 --> 00:12:41.620
+é 81, 81
+
+173
+00:12:41.620 --> 00:12:44.020
+tá lá, ó, é o fundo azul, então a latest
+
+174
+00:12:44.020 --> 00:12:45.100
+agora é azul.
+
+175
+00:12:45.700 --> 00:12:51.180
+Vamos, então, agora matar o nosso pod.
+
+176
+00:12:51.920 --> 00:12:52.820
+De novo.
+
+177
+00:12:53.480 --> 00:12:55.220
+Kubectl get pod.
+
+178
+00:12:55.660 --> 00:12:56.220
+Está aqui.
+
+179
+00:12:57.060 --> 00:12:59.560
+Vou pegar aqui e vou executar.
+
+180
+00:13:00.180 --> 00:13:03.340
+Kubectl delete pod.
+
+181
+00:13:03.340 --> 00:13:09.480
+E aí, eu vou fazer aqui agora o seguinte já vou juntar aqui com o watch para
+
+182
+00:13:09.480 --> 00:13:30.020
+pegar aqui as informações do pod novo ctr get pod executo opa esqueci de botar o nome aqui do pod pode, né? Faz certo, dá certo. Show, ó lá, ele deletou. Ele tá agora, ó, criando de novo e, cara, deletou, né?
+
+183
+00:13:30.100 --> 00:13:45.860
+Deletou e eu tenho agora um rodando. Então, como tá if not present, né? Que é, ou seja, ele só vai pegar a imagem A imagem não exista Já no meu Node Olha lá
+
+184
+00:13:45.860 --> 00:13:48.440
+Azul
+
+185
+00:13:48.440 --> 00:13:50.260
+Ah rapaz
+
+186
+00:13:50.260 --> 00:13:51.960
+Por que isso aconteceu
+
+187
+00:13:51.960 --> 00:13:53.620
+Porque eu não botei aqui
+
+188
+00:13:53.620 --> 00:13:57.220
+Eu não apliquei o ImagePoolPolicy
+
+189
+00:13:57.220 --> 00:13:59.020
+Se eu vir aqui
+
+190
+00:13:59.020 --> 00:14:00.440
+Cadê
+
+191
+00:14:00.440 --> 00:14:03.360
+Vamos lá
+
+192
+00:14:03.360 --> 00:14:04.620
+CubCTL
+
+193
+00:14:04.620 --> 00:14:05.860
+GetPod Menos O YAML Cadê? Vamos lá. Cube CTR.
+
+194
+00:14:06.960 --> 00:14:07.560
+Get pod.
+
+195
+00:14:08.380 --> 00:14:09.000
+Menos O.
+
+196
+00:14:09.700 --> 00:14:10.260
+E emul.
+
+197
+00:14:10.720 --> 00:14:12.220
+Cadê?
+
+198
+00:14:13.500 --> 00:14:15.480
+Cadê? Cadê? Cadê?
+
+199
+00:14:16.960 --> 00:14:18.280
+Cadê? Cadê? Cadê?
+
+200
+00:14:19.000 --> 00:14:20.080
+Aqui. Ah, não.
+
+201
+00:14:20.820 --> 00:14:21.160
+Cadê? Ué.
+
+202
+00:14:21.640 --> 00:14:21.780
+Ah, tá aqui, ó.
+
+203
+00:14:23.100 --> 00:14:23.240
+Image pool policy always.
+
+204
+00:14:24.920 --> 00:14:25.420
+Então, putz, não ia funcionar.
+
+205
+00:14:26.100 --> 00:14:26.260
+Mas não tem problema.
+
+206
+00:14:27.260 --> 00:14:27.880
+Vamos fazer de novo aqui.
+
+207
+00:14:30.100 --> 00:14:31.600
+Kubectl apply-f.
+
+208
+00:14:32.000 --> 00:14:33.060
+Deploy.
+
+209
+00:14:33.460 --> 00:14:33.960
+Ok.
+
+210
+00:14:34.500 --> 00:14:34.620
+Não tem problema.
+
+211
+00:14:35.820 --> 00:14:36.340
+Faz certo, dá certo, né?
+
+212
+00:14:36.840 --> 00:14:36.940
+Vamos lá.
+
+213
+00:14:38.980 --> 00:14:39.980
+Vamos ver o que vai acontecer aqui agora.
+
+214
+00:14:41.080 --> 00:14:41.840
+Se a gente olhar aqui.
+
+215
+00:14:42.980 --> 00:14:43.080
+Ah, agora sim, ó.
+
+216
+00:14:46.040 --> 00:14:46.740
+If not present. Então agora ele vai funcionar.
+
+217
+00:14:47.760 --> 00:14:47.900
+Então vamos fazer o seguinte.
+
+218
+00:14:49.020 --> 00:14:49.420
+Vamos testar aqui de novo. Agora.
+
+219
+00:14:49.660 --> 00:14:52.500
+Já que ele está aqui com o azul.
+
+220
+00:14:52.780 --> 00:14:53.540
+E está com o blue.
+
+221
+00:14:53.700 --> 00:14:55.020
+Vamos fazer agora o mesmo processo.
+
+222
+00:14:56.460 --> 00:14:57.580
+Com o green.
+
+223
+00:14:58.180 --> 00:14:59.440
+Docker tag.
+
+224
+00:15:00.960 --> 00:15:01.560
+Ah não.
+
+225
+00:15:02.500 --> 00:15:03.500
+Vou botar aqui.
+
+226
+00:15:03.560 --> 00:15:04.120
+Docker.
+
+227
+00:15:04.440 --> 00:15:30.600
+IMAGES. Aí aí sim eu pego aqui, beleza, docker tag, agora vamos ver aqui a imagem, aqui o green e o latest estão iguais,
+
+228
+00:15:31.160 --> 00:15:47.880
+aqui o blue diferente, então agora eu vou executar o doc push, para subir aqui o latest, certo? Ok. Agora eu venho aqui para verificar
+
+229
+00:15:47.880 --> 00:15:48.920
+se mudou.
+
+230
+00:15:51.780 --> 00:15:56.140
+Deixa eu ver aqui. Aqui, ó.
+
+231
+00:15:57.000 --> 00:15:59.000
+Mudou, foi três minutos atrás.
+
+232
+00:15:59.000 --> 00:16:02.520
+E agora eu vou fazer o seguinte.
+
+233
+00:16:02.960 --> 00:16:06.300
+Eu vou executar de novo aqui local a gente vê
+
+234
+00:16:06.300 --> 00:16:14.380
+a cade o docker container run beleza eu vou deixar aqui sem o
+
+235
+00:16:14.380 --> 00:16:17.960
+menos de deus também que a gente depois vai matar ele ok
+
+236
+00:16:17.960 --> 00:16:55.660
+aqui no caso está com a 3000 localhost 81 81 tá lá ó agora tá com verde exclusão certo e eu vou voltar aqui o bictr opa o bictr
+
+237
+00:16:55.660 --> 00:17:10.240
+get pode falar e tá processando aqui tá terminando né e já tem aqui um em execução. Então, agora, ele não vai mudar pro verde, né?
+
+238
+00:17:10.240 --> 00:17:17.480
+Ele tá no azul aqui, né? Se eu atualizar, ele não pode ir pro verde, mesmo o verde sendo agora o
+
+239
+00:17:17.480 --> 00:17:29.120
+latest, porque eu botei o if not present, certo? Se eu atualizar aqui, ó, ó lá, ó a lá eu posso fazer aqui à vontade que ele não vai atualizar
+
+240
+00:17:29.120 --> 00:17:37.640
+porque porque dentro do meu nó eu já tinha imagem leite a mais tarde atualizada não é a atual beleza
+
+241
+00:17:37.640 --> 00:17:49.000
+mas ele já existe lá certo então é assim que funciona o ímã. Como eu disse, eu posso usar aqui o Never, mas o Never eu teria que colocar a imagem em todos os nós e tal.
+
+242
+00:17:49.240 --> 00:17:51.340
+Não é muito prático em relação a isso.
+
+243
+00:17:52.320 --> 00:17:56.440
+Pode ser que você queira colocar se você estiver rodando no ambiente on-premise
+
+244
+00:17:56.440 --> 00:17:57.840
+e por questões de segurança,
+
+245
+00:17:58.260 --> 00:18:01.120
+mas tem outras formas de você garantir segurança da imagem.
+
+246
+00:18:01.520 --> 00:18:02.880
+A gente vai falar mais sobre isso.
+
+247
+00:18:02.980 --> 00:18:09.760
+Então, eu nem recomendo que você utilize muito o neve certo bom então você já percebe aqui é como
+
+248
+00:18:09.760 --> 00:18:16.380
+funciona na o ciclo de criação ali do meu pode pelo menos esse ciclo inicial
+
+249
+00:18:16.380 --> 00:18:21.180
+onde eu pego a imagem verifica se está no nosso não tiver ele vai verificar
+
+250
+00:18:21.180 --> 00:18:26.280
+dependendo da política ele vai baixar novamente. O que eu recomendo para você?
+
+251
+00:18:26.420 --> 00:18:30.720
+Primeira coisa é, cara, não utilizar isso aqui.
+
+252
+00:18:31.600 --> 00:18:37.080
+Esse carinha aqui, usar o latest, não faça isso, não utilize, certo?
+
+253
+00:18:37.700 --> 00:18:40.740
+E o que eu recomendo fora isso?
+
+254
+00:18:41.580 --> 00:18:49.780
+Utilize o always por padrão mas o always ele vai fazer com que você baixa a imagem
+
+255
+00:18:49.780 --> 00:18:57.400
+o tempo todo então pode fazer sentido você colocar aqui o if not present eu recomendo que você coloque
+
+256
+00:18:57.400 --> 00:19:07.420
+o if not present tá mas você tem que garantir que você não vai mudar a tag da imagem. Você vai sempre, que você criar uma imagem nova,
+
+257
+00:19:07.560 --> 00:19:09.740
+você vai incrementar, você vai mudar
+
+258
+00:19:09.740 --> 00:19:14.940
+e vai ter que atualizar a imagem no seu manifesto.
+
+259
+00:19:14.940 --> 00:19:17.040
+Não utilizem o latest.
+
+260
+00:19:17.620 --> 00:19:18.820
+Bom, legal.
+
+261
+00:19:19.120 --> 00:19:21.400
+Então, vamos passar aqui para o próximo tópico.
+

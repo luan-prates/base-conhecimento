@@ -1,0 +1,610 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.860
+Bom, agora que você sabe quais são as formas de garantir alta disponibilidade no Kubernetes,
+
+2
+00:00:06.440 --> 00:00:08.140
+como é que esse negócio funciona?
+
+3
+00:00:08.340 --> 00:00:13.760
+Como é que o cluster Kubernetes faz para garantir essa alta disponibilidade?
+
+4
+00:00:14.080 --> 00:00:17.820
+Primeira coisa, esse algoritmo Raft que eu vou mostrar para você,
+
+5
+00:00:18.340 --> 00:00:24.660
+ele vai ser aplicado não nos control planes, ele vai ser aplicado no ETCD,
+
+6
+00:00:27.060 --> 00:00:27.260
+aplicado não nos control planes, ele vai ser aplicado no ETCD, porque o control plane em si,
+
+7
+00:00:33.800 --> 00:00:33.920
+ele vai ter o API server que vai escrever no ETCD, mas onde eu preciso ter alta disponibilidade,
+
+8
+00:00:50.240 --> 00:00:55.140
+a consistência das informações é no ETCD. Então isso aqui vai ser aplicado no ETCD. E o que é o Raft? O Raft é um algoritmo de consenso utilizado para você garantir alta disponibilidade em sistemas distribuídos, que é exatamente o cenário aqui de um cluster Kubernetes.
+
+9
+00:00:55.260 --> 00:01:05.380
+Eu tenho várias máquinas que precisam garantir alta disponibilidade, mas elas estão distribuídas ali na minha rede. Então, o Raft tem esse objetivo,
+
+10
+00:01:05.500 --> 00:01:09.760
+garantir o consenso e a integridade das informações
+
+11
+00:01:09.760 --> 00:01:13.240
+em um cluster para garantir alta disponibilidade.
+
+12
+00:01:13.660 --> 00:01:17.180
+E o Raft tem alguns objetivos.
+
+13
+00:01:17.180 --> 00:01:21.560
+A primeira coisa é a eleição de um líder.
+
+14
+00:01:22.060 --> 00:01:25.800
+Toda vez que eu tenho um cluster que implementa o Raft, eu tenho
+
+15
+00:01:25.800 --> 00:01:27.880
+uma máquina, um elemento
+
+16
+00:01:27.880 --> 00:01:30.000
+líder que vai gerenciar
+
+17
+00:01:30.000 --> 00:01:31.760
+todo o resto e a
+
+18
+00:01:31.760 --> 00:01:34.000
+consistência das informações.
+
+19
+00:01:34.800 --> 00:01:36.060
+Além disso, eu tenho a
+
+20
+00:01:36.060 --> 00:01:38.100
+consistência e replicação dos dados
+
+21
+00:01:38.100 --> 00:01:40.280
+que você vai ouvir aqui eu falando
+
+22
+00:01:40.280 --> 00:01:42.000
+sobre log. Então,
+
+23
+00:01:42.000 --> 00:01:43.600
+log, quando eu estiver falando aqui,
+
+24
+00:01:43.820 --> 00:01:46.780
+não é o log da minha aplicação,
+
+25
+00:01:47.280 --> 00:01:53.880
+é o dado que está sendo inserido e que precisa ter a consistência. E, além disso, ele é tolerante
+
+26
+00:01:53.880 --> 00:02:01.080
+a falhas. Então, aqui, a implementação do Raft é importantíssima para você ter a consistência
+
+27
+00:02:01.080 --> 00:02:05.440
+do dado e também a alta disponibilidade no ETCD.
+
+28
+00:02:10.460 --> 00:02:10.880
+Então, para ficar mais fácil de explicar aqui, para explicar melhor para você,
+
+29
+00:02:14.460 --> 00:02:14.980
+eu vou fazer o seguinte, eu vou compartilhar aqui a minha tela,
+
+30
+00:02:21.060 --> 00:02:26.200
+deixa eu abrir aqui, e vou mostrar para você um cenário onde eu tenho aqui, eu tenho cinco máquinas na verdade. Opa, é isso aqui.
+
+31
+00:02:26.760 --> 00:02:27.780
+E o que que acontece?
+
+32
+00:02:27.960 --> 00:02:30.100
+Vamos botar aqui que cada uma dessas
+
+33
+00:02:30.100 --> 00:02:31.960
+máquinas aqui são
+
+34
+00:02:31.960 --> 00:02:34.220
+elementos que vão
+
+35
+00:02:34.220 --> 00:02:36.420
+fazer parte ali do meu
+
+36
+00:02:36.420 --> 00:02:38.220
+cluster. Vai ser ali que vai fazer parte
+
+37
+00:02:38.220 --> 00:02:39.780
+do meu TCD.
+
+38
+00:02:40.320 --> 00:02:40.800
+Então,
+
+39
+00:02:41.980 --> 00:02:44.140
+aqui, com as cinco máquinas,
+
+40
+00:02:44.280 --> 00:02:46.660
+eu vou ter alguns papéis nesse cluster.
+
+41
+00:02:47.060 --> 00:02:51.580
+Eu vou ter o papel do líder, que alguma máquina vai ser o líder,
+
+42
+00:02:51.720 --> 00:02:56.800
+o principal responsável para coordenar as operações aqui do meu cluster.
+
+43
+00:02:57.140 --> 00:03:01.620
+Eu vou ter os followers, que vão ser os nós que vão seguir as instruções do líder.
+
+44
+00:03:02.060 --> 00:03:07.760
+E eu tenho aqui os candidatos, que vão tentar ser líder quando em algum momento eu não tiver líder.
+
+45
+00:03:07.860 --> 00:03:15.000
+Por exemplo, aqui eu estou começando o meu cluster e eu não tenho nenhum líder aqui nesse momento.
+
+46
+00:03:15.400 --> 00:03:28.940
+Então ele vai disparar aqui um timer, cada um deles, se eu botar aqui, ele está disparando aqui um timer, e no momento em que esse timer chega a zero, o que acontece?
+
+47
+00:03:29.140 --> 00:03:35.340
+Olha lá, aqui nesse caso, a minha máquina S5, o timer acabou primeiro,
+
+48
+00:03:35.560 --> 00:03:40.340
+e esse timer aqui é aleatório, ele gera um número e esse timer é disparado.
+
+49
+00:03:40.340 --> 00:03:55.260
+No momento em que esse timer é zerado, a máquina S5 vai disparar uma solicitação de voto para que ela seja a líder desse cluster.
+
+50
+00:03:55.580 --> 00:04:11.060
+Quando esse timer zera, ele dispara para todas as outras máquinas que vão ser aqui candidatos para que elejam ele como líder. E aí todas as máquinas vão receber aqui essa solicitação e retornam aqui o voto,
+
+51
+00:04:11.340 --> 00:04:15.060
+fazendo com que aqui essa máquina seja o líder.
+
+52
+00:04:15.400 --> 00:04:20.280
+Então quando eu não tenho uma máquina como líder nesse meu cluster,
+
+53
+00:04:20.280 --> 00:04:28.280
+eu vou disparar esse timer e aí eu vou ter aqui, assim que o timer zerar de alguma dessas máquinas,
+
+54
+00:04:28.780 --> 00:04:32.240
+a solicitação de voto e ele vai ser devolvido aqui.
+
+55
+00:04:32.580 --> 00:04:36.800
+Para que uma máquina seja líder, para que ela seja eleita líder,
+
+56
+00:04:37.120 --> 00:04:48.980
+eu preciso ter uma quantidade de votos que seja igual a metade da quantidade de máquinas de candidatos que eu tenho aqui no meu cluster, mais um.
+
+57
+00:04:48.980 --> 00:04:57.440
+Então eu preciso ter mais que a metade de votos aqui em relação à quantidade de candidatos, beleza?
+
+58
+00:04:57.920 --> 00:05:10.020
+Recebi aqui, no caso ele teve aqui cinco votos, né, dele mesmo e também das outras máquinas, das outras quatro máquinas, e aí beleza, ele foi líder e tá tudo certo.
+
+59
+00:05:10.520 --> 00:05:31.900
+E aí, a partir desse momento, eu tenho aqui um termo ou um term, que agora o seguinte, essa máquina aqui eu posso simular, ela vai parar.
+
+60
+00:05:32.080 --> 00:05:34.520
+Eu vou parar aqui a máquina 5.
+
+61
+00:05:34.520 --> 00:05:35.680
+O que vai acontecer?
+
+62
+00:05:36.340 --> 00:05:43.360
+Essa máquina vai deixar de ser líder e aí passa por um processo de eleição novamente.
+
+63
+00:05:43.520 --> 00:05:46.840
+Todas as máquinas vão entrar como candidatas e
+
+64
+00:05:46.840 --> 00:05:53.520
+essa máquina aqui parece não essa aqui parece que vai ter um timer menor ela vai disparar e todas
+
+65
+00:05:53.520 --> 00:06:01.480
+vão receber a solicitação de voto vamos ver aqui ó vamos lá e vai disparar beleza ela disparou e
+
+66
+00:06:01.480 --> 00:06:09.300
+aí olha só que interessante olha só aqui ele tá mostrando para mim que a máquina S1 já tem um voto dela mesma
+
+67
+00:06:09.300 --> 00:06:13.280
+e ela disparou aqui a solicitação de votos para as máquinas votarem nela.
+
+68
+00:06:14.040 --> 00:06:15.760
+A máquina 5 está fora.
+
+69
+00:06:15.960 --> 00:06:18.220
+Então ela não vai devolver esse voto.
+
+70
+00:06:18.220 --> 00:06:21.960
+Quem vai devolver aqui é a S2, S3 e S4.
+
+71
+00:06:22.280 --> 00:06:23.440
+Então aqui, beleza.
+
+72
+00:06:24.040 --> 00:06:25.960
+Mas mesmo assim ela consegue ser líder.
+
+73
+00:06:26.100 --> 00:06:31.100
+Por quê? Eu tenho cinco máquinas, dividido aqui por dois eu vou ter 2,5.
+
+74
+00:06:31.180 --> 00:06:35.940
+Então se eu tiver três votos arredondando aqui para cima, a máquina consegue ser líder.
+
+75
+00:06:36.080 --> 00:06:41.400
+Então ela teve aqui 1, 2, 3, 4, é o suficiente para eleger ela como líder.
+
+76
+00:06:41.400 --> 00:06:45.980
+E aí eu entro aqui num outro termo, num outro termo, e aí o processo continua.
+
+77
+00:06:46.360 --> 00:06:56.160
+E repara que, periodicamente, a máquina S1, a máquina líder, ela vai fazer uma comunicação periódica
+
+78
+00:06:56.160 --> 00:07:06.460
+com as outras máquinas para dizer, olha, eu ainda sou líder, eu sou líder, eu estou aqui saudável. Então, esse processo é o que a gente chama de heartbeat.
+
+79
+00:07:07.120 --> 00:07:10.920
+É o processo em que ela diz aqui a saúde dela, beleza?
+
+80
+00:07:11.500 --> 00:07:14.480
+Agora, como é que é feita aqui a escrita?
+
+81
+00:07:14.600 --> 00:07:18.080
+Como é que é feito aqui o registro de uma informação?
+
+82
+00:07:18.080 --> 00:07:21.900
+Eu vou simular aqui, clicando no S1, no server 1,
+
+83
+00:07:22.180 --> 00:07:23.640
+e eu vou fazer aqui um request.
+
+84
+00:07:24.300 --> 00:07:25.840
+Vamos ver o que vai acontecer.
+
+85
+00:07:26.080 --> 00:07:30.480
+A máquina S1, a máquina líder, ela vai receber um request,
+
+86
+00:07:30.600 --> 00:07:34.540
+então toda solicitação de escrita é sempre feita para a máquina líder.
+
+87
+00:07:35.000 --> 00:07:38.040
+E aí a máquina líder recebe esse request e fala,
+
+88
+00:07:38.160 --> 00:07:40.540
+olha, eu tenho registro aqui de uma informação,
+
+89
+00:07:40.800 --> 00:07:43.720
+inclusive ele já mostra aqui, eu tenho registro de uma informação.
+
+90
+00:07:43.720 --> 00:08:05.360
+Ele vai enviar essa informação para todas as máquinas que fazem parte do cluster, certo? Para que elas recebam essa informação e registrem também, e aí eles devolvem ali uma confirmação de recebimento, e aí esse dado passa realmente a valer. Então você vê que tudo parte do líder.
+
+91
+00:08:05.360 --> 00:08:11.280
+O líder vai lá, joga a informação, recebe a confirmação dos outros elementos
+
+92
+00:08:11.280 --> 00:08:13.100
+e vai registrando a informação.
+
+93
+00:08:13.540 --> 00:08:18.120
+E aí, quando essa máquina aqui voltar, essa máquina server 1 voltar,
+
+94
+00:08:18.740 --> 00:08:24.840
+ela vai voltar fazendo parte aqui do cluster, mas não sendo líder.
+
+95
+00:08:24.980 --> 00:08:28.600
+Ela não vai ser a líder aqui do meu cluster.
+
+96
+00:08:28.980 --> 00:08:33.480
+Ela vai fazer parte aqui dos outros que em algum momento podem ser líder.
+
+97
+00:08:33.720 --> 00:08:38.660
+E é claro, o que acontece aqui, se eu parar aqui essa líder,
+
+98
+00:08:39.060 --> 00:08:49.840
+eu parar esse cara aqui e eu parar aqui o server 5, os1 s2 eu vou ter aqui duas máquinas que vão estar aqui como
+
+99
+00:08:49.840 --> 00:08:58.720
+operacionais mas como eu não vou ter aqui é a quantidade necessária de máquinas para eleger
+
+100
+00:08:58.720 --> 00:09:26.260
+aqui um novo líder para montar aqui o meu coro é esse aqui, ele vai ficar indisponível, até que pelo menos uma dessas máquinas aqui volte, certo? Fiquem disponíveis, e aí eu vou conseguir criar uma eleição onde eu vou ter ali um número de votos suficiente para eleger aqui um líder. E aí eu posso de novo passar por um processo aqui de escrita, beleza?
+
+101
+00:09:26.620 --> 00:09:27.320
+Olha lá, ok.
+
+102
+00:09:27.980 --> 00:09:29.900
+E aí, em algum momento
+
+103
+00:09:29.900 --> 00:09:31.540
+eu posso fazer aqui o restart
+
+104
+00:09:31.540 --> 00:09:34.020
+e fazer com que todas
+
+105
+00:09:34.020 --> 00:09:35.500
+as minhas máquinas aqui
+
+106
+00:09:35.500 --> 00:09:38.000
+voltem a funcionar. E aí é claro
+
+107
+00:09:38.000 --> 00:09:40.300
+que as máquinas que não tinham as informações
+
+108
+00:09:40.300 --> 00:09:42.220
+elas sincronizam a informação
+
+109
+00:09:42.220 --> 00:09:43.860
+aqui novamente.
+
+110
+00:09:44.440 --> 00:09:48.460
+De novo, isso aqui impacta o meu cluster Kubernetes
+
+111
+00:09:48.460 --> 00:09:51.380
+quando eu penso em alta disponibilidade.
+
+112
+00:09:51.500 --> 00:09:56.000
+É assim que funciona o algoritmo de alta disponibilidade.
+
+113
+00:09:56.920 --> 00:09:59.360
+Agora, um ponto muito importante aqui, de novo,
+
+114
+00:09:59.860 --> 00:10:02.900
+essa estrutura funciona para o ETCD.
+
+115
+00:10:03.300 --> 00:10:07.920
+Se eu tiver aquela arquitetura que o ETCD está de forma externa,
+
+116
+00:10:09.000 --> 00:10:14.420
+eu posso ter quantidade de control planes independente do ETCD.
+
+117
+00:10:14.680 --> 00:10:19.680
+Mas o que vai funcionar é a quantidade de máquinas aqui do ETCD.
+
+118
+00:10:20.440 --> 00:10:22.360
+E um outro ponto aqui importante.
+
+119
+00:10:23.060 --> 00:10:39.120
+Quando a gente fala no Raft, quando a gente fala na eleição, no quórum e ali na quantidade de máquinas que eu preciso para eleger um líder, eu tenho que ter uma resiliência também, eu tenho uma tolerância a falhas como eu mostrei aqui no próprio simulador.
+
+120
+00:10:48.000 --> 00:10:48.080
+Então, quando eu tenho aqui três máquinas, eu preciso ter um quórum de dois votos,
+
+121
+00:10:50.680 --> 00:10:50.980
+de duas máquinas votando para eleger o líder.
+
+122
+00:10:53.600 --> 00:10:53.720
+Então, a minha tolerância à falha é de uma máquina.
+
+123
+00:10:59.440 --> 00:11:02.980
+Se eu tenho três máquinas fazendo parte do meu cluster, eu tenho uma tolerância à falha de um. Quando eu tenho quatro, eu tenho aqui o quórum de três.
+
+124
+00:11:02.040 --> 00:11:03.900
+tenho 4, eu tenho aqui o quórum de 3, e aí a minha tolerância
+
+125
+00:11:03.100 --> 00:11:04.820
+E aí, a minha tolerância à falha é um.
+
+126
+00:11:03.900 --> 00:11:05.680
+falha é 1. 5,
+
+127
+00:11:05.920 --> 00:11:07.700
+2, 6, 2,
+
+128
+00:11:07.900 --> 00:11:09.880
+7, eu tenho a tolerância falha de 3
+
+129
+00:11:09.880 --> 00:11:11.840
+máquinas. Então é importante ter
+
+130
+00:11:11.840 --> 00:11:13.880
+essa tabela que eu vou deixar aí pra você
+
+131
+00:11:13.880 --> 00:11:15.720
+junto com esse simulador
+
+132
+00:11:15.720 --> 00:11:17.620
+que eu mostrei aqui na aula
+
+133
+00:11:17.620 --> 00:11:19.940
+pra você saber que
+
+134
+00:11:19.940 --> 00:11:21.860
+talvez você ter
+
+135
+00:11:21.860 --> 00:11:23.740
+3 máquinas e ir pra 4
+
+136
+00:11:23.740 --> 00:11:25.060
+não faz tanto sentido,
+
+137
+00:11:25.180 --> 00:11:28.040
+porque você vai ter ainda uma tolerância de um.
+
+138
+00:11:28.400 --> 00:11:33.080
+Então, é importante para você ter uma ideia, fazer esse cálculo da quantidade de máquinas
+
+139
+00:11:33.080 --> 00:11:38.460
+dividido por dois mais um, para você saber qual é a sua tolerância a falhas
+
+140
+00:11:38.460 --> 00:11:41.560
+e saber quantas máquinas vale a pena colocar.
+
+141
+00:11:41.560 --> 00:11:46.460
+No ambiente de produção, normalmente a galera bota ali no mínimo três,
+
+142
+00:11:46.620 --> 00:11:48.400
+para você ter uma tolerância a falha de um,
+
+143
+00:11:48.660 --> 00:11:52.240
+mas eu recomendo que você coloque ali pelo menos cinco control planes,
+
+144
+00:11:52.440 --> 00:11:55.560
+porque você pode ter um control plane fora do ar,
+
+145
+00:11:55.580 --> 00:11:59.020
+está fazendo manutenção em outro, então cinco é um bom número.
+
+146
+00:11:59.020 --> 00:12:03.200
+Mas tudo depende de como você está montando essa plataforma.
+
+147
+00:12:03.440 --> 00:12:07.500
+Bom, então agora que você já sabe os principais conceitos
+
+148
+00:12:07.500 --> 00:12:09.280
+em relação à arquitetura do Kubernetes,
+
+149
+00:12:09.580 --> 00:12:11.600
+arquitetura de alta disponibilidade,
+
+150
+00:12:11.720 --> 00:12:14.540
+como funciona essa eleição de líder
+
+151
+00:12:14.540 --> 00:12:16.940
+para poder ter a alta disponibilidade,
+
+152
+00:12:17.400 --> 00:12:19.700
+vamos para a prática montar o nosso cluster Kubernetes.
+

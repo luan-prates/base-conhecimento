@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Observabilidade com Elastic Stack"
+modulo: "Logs"
+aula: 1
+titulo: "Arquitetura Ingestao Logs e Metricas"
+duracao: "08:13"
+status: transcrita
+conteudo_id: 1517
+video_id: "37a18d58-bc1c-43f9-9519-2b07d98fc2ff"
+temas: []
+---
+
+# Arquitetura Ingestao Logs e Metricas
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Observabilidade com Elastic Stack](../dp23-observabilidade-com-elastic-stack.md) › [Logs](dp23-m04-logs.md)
+
+← [Full Text Search](../m03-elasticsearch-features/dp23-m03-a08-full-text-search.md) · [Fleet Server](../m04-logs/dp23-m04-a02-fleet-server.md) →
+
+## Transcrição
+
+**[00:03]** Fala pessoal, bem-vindos a mais uma aula e nessa aula já abordaremos agora a arquitetura de ingestão de dados que será utilizada para armazenamento de logs e métricas. Agora que nós passamos pelos pontos principais do Elasticsearch e seus fundamentos, Agora nós já estamos prontos para começar com o nosso workload principal, que é justamente a ingestão de logs e métricas de aplicações e infraestrutura de um cluster Kubernetes. Perfeito? Então vamos dar uma revisada aqui na nossa arquitetura para que isso possa funcionar corretamente. Hoje, nós temos no nosso cluster aqui três worker nodes, perfeito? Então como que vai funcionar essa coleta de métricas e logs? Primeiramente, nós teremos que fazer o deploy. De um componente a mais chamado Fleet Server.
+
+**[00:50]** O que é o Fleet Server, tá bom? O Fleet Server é um componente que funciona como plano de controle do Elastic Agent, que será o que efetivamente fará a coleta dos logs e das métricas, tá? A principal diferença em uso do Fleet Server nesse contexto, como já mencionado anteriormente no curso, é justamente a questão de você poder ter um inventário de agentes, então você consegue gerenciar tudo isso daqui de forma centralizada via Kibana, e você consegue distribuir e atualizar as políticas utilizando o Fleet. Então, por exemplo, se eu quero que um determinado Elastic Agent colete um tipo de métrica, eu não preciso declarar um manifesto específico para que isso aconteça, eu não preciso ir lá no pod individualmente fazer essa modificação, eu posso fazer a mudança via Kibana, que propagará toda essa mudança no Elasticsearch, o que vai refletir no Fleet Server, e o Fleet Server que será o responsável por fazer essa atualização no Elastic Agent para que ele entenda quais métricas e logs que ele deve monitorar.
+
+**[01:51]** Então, com o Fleet Server, a gente tem essa camada de abstração no gerenciamento de todos os nossos agentes na nossa infraestrutura. E o Elastic Agent é o ponto-chave de tudo isso daqui. Por quê? O Elastic Agent, na nossa arquitetura, vai ser deployado como um daemon set no nosso cluster Kubernetes, o que significa que a gente vai ter uma instância do Elastic Agent rodando em cada um dos nós do nosso cluster Kubernetes, e ele vai ser o responsável por capturar todos os logs das nossas... das nossas aplicações que estiverem rodando, em cada um dos nós, e também as métricas do cluster Kubernetes. Sobre as métricas, a gente vai entrar em mais detalhes mais à frente no curso, no módulo de coleta de métricas, mas eu consigo te adiantar agora que isso aqui não vai fazer com que as métricas sejam coletadas de forma duplicada.
+
+**[02:40]** O Elastic Agent vai utilizar um conceito de Leader Election para determinar qual deles que vai fazer a coleta das métricas de forma centralizada. Perfeito? Então legal, qual que é a principal função aqui do Elastic Agents e qual que é a melhoria de utilização do Elastic Agents nesse contexto? Antigamente a gente utilizaria os bits, Mas eles não fornecem essa forma de gerenciamento centralizado, e outra coisa, cada bit tinha um tipo específico de dado que ele podia coletar. Então, a diferença principal com o Elastic Agent é que a gente agora tem um agente unificado, que vai coletar todas as métricas que a gente precisa, logs, métricas e traces. No caso dos traces, a gente vai utilizar um outro approach aqui no nosso curso que eu vou estar mostrando mais pra frente, então a gente vai focar agora em logs e métricas, tá bom? Mas a gente vai utilizar o Elasticsearch para deployar o APM Server, que a gente também vai mostrar mais pra frente.
+
+**[03:29]** E ele aplica uma policy vinda do Fleet, dizendo o que coletar e para onde enviar. Normalmente é o Elasticsearch. Perfeito? Mas como que a gente vai determinar o que vai ser coletado? O que de fato é criado no Kibana para determinar isso? E aqui vêm dois pontos principais, que são as integrações e a agent policy. Uma integração... É um bloco pronto que define como observar uma tecnologia específica. Então, Kubernetes, Nginx, AWS e a Elastic têm diversas integrações built-in que já estão configuradas de acordo para coletar com diversas fontes de dados. Deixa eu mostrar para vocês como isso funcionaria mais ou menos. Se a gente vem aqui no nosso console do nosso Kibana, no menu lateral, se a gente clicar aqui em Integrações, A gente vai ver uma lista gigantesca de integrações com diversas ferramentas.
+
+**[04:21]** Então justamente aqui são as integrações. Então, se eu clicar, por exemplo, aqui no audit logs, por exemplo, ele vai me mostrar aqui alguns exemplos de documentos que seriam ingeridos utilizando essa integração. Quais são os campos que são criados a partir dessa integração. Quais são os arquivos que são criados nela, então ela já cria uma ingest pipeline automaticamente para mim, ela também já cria um dashboard automaticamente para mim para analisar o dado que está sendo coletado. Quais são as compatibilidades dela com quais sistemas operacionais que essa integração funciona. Aqui, por exemplo, eu tenho a configuração de como ela é definida. Aqui eu posso instalar os assets dela, então eu posso aqui instalar aqueles dashboards, aquela ingest pipeline, ou eu posso vir aqui e adicionar efetivamente a minha integração.
+
+**[05:11]** E aqui ela já vai estar... pré-populada, para que eu tenha simplesmente que setar aqui, no caso, paths, e o resto, toda a integração vai lidar para mim. Então, com parsing desses logs, com criação de data stream aqui no Elasticsearch, tudo isso é uma integração que vai cuidar. Então, ela vem com uma camada de abstração, justamente para facilitar com que você possa conectar com diversas fontes e ingerir os dados dessas fontes no Elasticsearch. Tudo isso seria feito via Elastic Agent também. E ela também fornece certas flexibilidades, como... utilização de processors aqui, por exemplo. Os processors são camadas no nível do Elastic Agent, na qual a gente pode implementar alguns filtros, alguns parsings localmente para conseguir colocar algumas informações e enriquecer nosso dado antes que ele seja ingerido no Elasticsearch.
+
+**[05:59]** Legal? Isso aqui é só um exemplo de uma integração. E a gente pode criar aqui uma integração. A partir do momento que a gente cria ela, por exemplo, a gente vai ver aqui na parte de baixo que ela vai ser vinculada a uma... No caso aqui eu criei uma policy manualmente. O que é essa policy? Essa agent policy é um conjunto centralizado de configurações do fleet que define quais integrações, quais dessas integrações que um Elastic Agent deve executar e o que cada integração deve coletar e para onde os dados são enviados. Então aqui, como a gente pode ver aqui na nossa policy que foi criada agora, ela vai definir... exatamente que tipo de informação que vai ser coletada. Então aqui eu quero coletar dados de audit, eu quero coletar dados de sistema, que a gente já vai ver como isso aqui funciona, e se eu quero adicionar algum agente para que ele esteja vinculado a essa minha policy.
+
+**[06:54]** O que significa isso? Significa que quando eu instalar esse agente, por padrão, ele vai estar configurado com todas as integrações que estão definidas aqui na minha policy. Então isso é interessante. Uma integração não se correlaciona diretamente com um agente, com um Elastic Agent. O que acontece? O Elastic Agent se correlaciona com uma Agent Policy. E na Agent Policy, sim, vão estar definidas todas as integrações que aquele Elastic Agent deve rodar. Então você pode ter diversas integrações aqui configuradas para um mesmo agent, ou você também pode ter vários agents vinculados à mesma policy. O que significa aqui? A partir do momento que eu faço uma mudança aqui, adiciono, por exemplo, uma integração a essa policy, todos os Elastic Agents que estiverem vinculados com essa policy receberão essa atualização automaticamente, sem nenhuma intervenção manual.
+
+**[07:47]** Então essa é a facilidade que essa arquitetura de Fleet mais Elastic Agent nos fornece. Quando a gente fala do Elastic Stack. Perfeito? Nas próximas aulas a gente vai estar abordando de forma prática a instalação do Fleet Server e tentar entender melhor na prática a criação, por exemplo, de uma integração com Kubernetes para coletar logs e métricas. Aguardo vocês nas próximas aulas.
+
+---
+
+← [Full Text Search](../m03-elasticsearch-features/dp23-m03-a08-full-text-search.md) · [Fleet Server](../m04-logs/dp23-m04-a02-fleet-server.md) →

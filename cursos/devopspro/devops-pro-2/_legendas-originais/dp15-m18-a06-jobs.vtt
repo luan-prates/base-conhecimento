@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.140
+Para utilizar esse exemplo com o job, eu criei uma imagem onde é uma aplicação console que sorteia um número e verifica com o número que eu escolhi.
+
+2
+00:00:10.520 --> 00:00:17.820
+Se forem iguais, ele encerra retornando 0, se não, ele retorna 255, no caso, gerando um erro.
+
+3
+00:00:18.540 --> 00:00:37.200
+Vamos executar primeiro esse cara no docker para ver como é que ele funciona, vocês entenderem e depois a gente vai criar o job. Eu vou colocar aqui docker container run kubedev.io barra coleta e eu vou
+
+4
+00:00:37.200 --> 00:00:46.040
+passar aqui os parâmetros, menos w no caso 5, que eu vou esperar ali gerar um delay de 5 segundos. Menos C, que é o choice.
+
+5
+00:00:46.260 --> 00:00:49.620
+Eu vou colocar aqui 2, que eu estou escolhendo o número 2.
+
+6
+00:00:50.220 --> 00:00:52.300
+E o menos M, que é o max.
+
+7
+00:00:52.660 --> 00:00:56.240
+Que é o número máximo, que ele vai sortear de 0 até esse número.
+
+8
+00:00:56.500 --> 00:00:58.560
+No caso, eu vou botar aqui 5.
+
+9
+00:00:58.920 --> 00:00:59.960
+Vou executar.
+
+10
+00:01:08.220 --> 00:01:10.660
+Então aqui, ele baixou a imagem E executou aqui ó, o número escolhido foi 2
+
+11
+00:01:10.660 --> 00:01:12.040
+Sorteado foi 3
+
+12
+00:01:12.040 --> 00:01:14.940
+Se eu for lá nos meus containers
+
+13
+00:01:14.940 --> 00:01:16.620
+Docker, container
+
+14
+00:01:16.620 --> 00:01:18.380
+LSA
+
+15
+00:01:18.380 --> 00:01:21.560
+Tá aqui ó, retornou 255
+
+16
+00:01:21.560 --> 00:01:23.260
+Deixa eu executar novamente aqui
+
+17
+00:01:23.260 --> 00:01:25.400
+E ver se eu tenho sorte
+
+18
+00:01:25.400 --> 00:01:31.180
+não
+
+19
+00:01:31.180 --> 00:01:38.280
+também não foi
+
+20
+00:01:44.280 --> 00:01:45.580
+também não
+
+21
+00:01:45.580 --> 00:01:50.960
+agora foi
+
+22
+00:01:50.960 --> 00:01:52.900
+vou ver aqui
+
+23
+00:01:52.900 --> 00:01:54.340
+docker container
+
+24
+00:01:54.340 --> 00:01:56.100
+ls
+
+25
+00:01:56.100 --> 00:01:59.220
+uma porrada de 255
+
+26
+00:01:59.220 --> 00:02:00.960
+e no final aqui, o zero
+
+27
+00:02:00.960 --> 00:02:02.480
+que foi com sucesso
+
+28
+00:02:02.480 --> 00:02:06.600
+então, a gente já viu que esse cara funciona vamos criar agora
+
+29
+00:02:06.600 --> 00:02:17.560
+nosso job no kubernetes vou vir aqui job.eml e vou fazer o manifesto igual eu
+
+30
+00:02:17.560 --> 00:02:30.760
+faço com deployment com statefulset, o da monset, por aí vai. Vamos lá, apibushon, no caso aqui eu uso o batch,
+
+31
+00:02:30.760 --> 00:02:37.440
+opa, v1, ou seja, o apigroup é diferente.
+
+32
+00:03:05.640 --> 00:03:06.700
+Coloco aqui o job, metadata, o codename, coleta job, vou colocar aqui o spec, oC eu vou especificar o template do meu pod.
+
+33
+00:03:10.040 --> 00:03:10.400
+O SPEC do meu pod.
+
+34
+00:03:16.180 --> 00:03:18.440
+No caso eu não preciso colocar aqui o metadata igual normalmente a gente faz. Eu não preciso criar labels e selectors.
+
+35
+00:03:18.440 --> 00:03:21.460
+É mais tranquilo quando é com job.
+
+36
+00:03:22.080 --> 00:03:24.420
+Coloco aqui agora containers.
+
+37
+00:03:31.680 --> 00:04:14.000
+Colocar aqui o nome com job. Coloco aqui agora containers, colocar aqui o nome do job, imagem, vou colocar aqui, kubedev.io.boleto, utilizando essa imagem. E agora eu vou passar os argumentos. Opa! "-am", coloco aqui, no caso, 5.
+
+38
+00:04:14.000 --> 00:04:18.000
+Mesma coisa que eu executei lá no doc.
+
+39
+00:04:18.000 --> 00:04:20.000
+Deixa eu limpar aqui.
+
+40
+00:04:20.000 --> 00:04:25.700
+E agora, vamos executar esse cidadão.
+
+41
+00:04:27.060 --> 00:04:28.660
+O VCTL.
+
+42
+00:04:29.620 --> 00:04:30.160
+Apply.
+
+43
+00:04:30.780 --> 00:04:31.720
+F.
+
+44
+00:04:32.180 --> 00:04:32.360
+Oprar.
+
+45
+00:04:32.820 --> 00:04:36.020
+Jobs.
+
+46
+00:04:37.360 --> 00:04:37.960
+Ah, verdade.
+
+47
+00:04:40.540 --> 00:04:41.640
+Eu tenho que colocar o restart policy.
+
+48
+00:04:44.260 --> 00:04:53.000
+O que o restart policy faz? ele define o que eu faço quando eu tenho algum erro na execução do container
+
+49
+00:04:53.000 --> 00:05:09.060
+quando eu coloco always ele vai sempre restartar o container, certo? é o padrão por exemplo do deployment. Quando eu coloco onfail, eu estou falando para ele, olha, restart container
+
+50
+00:05:09.060 --> 00:05:17.060
+sempre que tiver um retorno sem sucesso, ele vai sempre restartar. Ou eu coloco aqui never
+
+51
+00:05:17.060 --> 00:05:25.140
+e ele nunca vai restartar. Eu vou colocar aqui como never, porque eu não quero que ele restaque. E agora sim, vamos aplicar.
+
+52
+00:05:25.740 --> 00:05:26.740
+Beleza.
+
+53
+00:05:28.020 --> 00:05:28.780
+MCTR, get pods.
+
+54
+00:05:30.040 --> 00:05:31.380
+Ele já começou aqui
+
+55
+00:05:31.380 --> 00:05:32.980
+a executar.
+
+56
+00:05:34.780 --> 00:05:35.940
+Olha lá. Já teve a primeira
+
+57
+00:05:35.940 --> 00:05:38.000
+tentativa. Já falhou.
+
+58
+00:05:40.000 --> 00:05:41.520
+Próxima tentativa.
+
+59
+00:05:44.740 --> 00:05:45.960
+Também falhou.
+
+60
+00:05:50.340 --> 00:05:51.560
+Também falhou.
+
+61
+00:05:52.320 --> 00:05:54.500
+Terceira tentativa e falhou. Vai para a quarta.
+
+62
+00:05:56.340 --> 00:05:57.900
+Quarta tentativa.
+
+63
+00:05:59.620 --> 00:06:01.820
+Quarta tentativa também falhou.
+
+64
+00:06:03.700 --> 00:06:05.860
+Vai para a quinta tentativa também falhou. Agora é para a quinta tentativa.
+
+65
+00:06:07.740 --> 00:06:09.020
+Falhou também.
+
+66
+00:06:11.680 --> 00:06:15.060
+E agora ele está indo para a sexta tentativa.
+
+67
+00:06:19.000 --> 00:06:20.640
+Que também falhou.
+
+68
+00:06:21.440 --> 00:06:30.120
+Se eu instar aqui o meu job, eu tenho aqui o dado dele, quantas vezes ele precisa executar e
+
+69
+00:06:30.120 --> 00:06:36.000
+quantas vezes ele completou. Quantas vezes ele precisa completar essa execução e quantas vezes completou.
+
+70
+00:06:36.000 --> 00:06:50.880
+No caso, não completou nenhuma. Se eu executar aqui um describe, como ctr describe job, aqui eu tenho detalhamento, todos os pods que ele criou,
+
+71
+00:06:50.880 --> 00:06:58.500
+a execução, a imagem, os argumentos, e eu tenho aqui a quantidade de falhas,
+
+72
+00:06:58.500 --> 00:07:02.180
+a caseira ainda está mostrando como rodando, deixa eu até rodar de novo aqui,
+
+73
+00:07:04.000 --> 00:07:07.000
+aí conta ainda como se estivesse executando, deixa eu até rodar de novo aqui. Aí conta ainda como se estivesse executando.
+
+74
+00:07:07.000 --> 00:07:17.000
+Ah, estranho, mas enfim, aqui eu tenho cinco falhas, ele conta como se estivesse executando
+
+75
+00:07:17.000 --> 00:07:24.000
+aqui ainda, mas nós já vimos que ele encerrou. No caso, quantas vezes eu preciso completar
+
+76
+00:07:24.000 --> 00:07:26.860
+essa tarefa e quantas vezes eu rodo em paralelo.
+
+77
+00:07:27.220 --> 00:07:28.740
+Pô Fabrício, eu posso rodar isso em paralelo?
+
+78
+00:07:28.940 --> 00:07:30.640
+Pode, vamos fazer isso agora.
+
+79
+00:07:31.700 --> 00:07:38.040
+E aqui em cima, aqui em cima já é o que eu executei antes.
+
+80
+00:07:38.780 --> 00:07:47.980
+Então, por padrão, eu tenho aqui a definição de quantas tentativas eu posso fazer no caso são seis eu
+
+81
+00:07:47.980 --> 00:07:57.760
+posso tentar um máximo de seis vezes ele vai tentar e executar esse esse job até entrar em
+
+82
+00:07:57.760 --> 00:08:08.220
+modo backoff limit que é o modo que diz olha eu já tentei meu máximo de tentativas é falei não consigo
+
+83
+00:08:08.220 --> 00:08:14.240
+mais é tentar e para ele considerar como encerrado estou achando até estranho que
+
+84
+00:08:14.240 --> 00:08:21.440
+ele não já não considerou já aqui ó tem aqui três é já tem as seis tentativas e
+
+85
+00:08:21.440 --> 00:08:25.760
+ainda não entrou em modo backoff limit, deixa eu limpar aqui
+
+86
+00:08:25.760 --> 00:08:37.320
+ver aqui os pods, todos os pods já foram encerrados, é estranho não ter entrado com
+
+87
+00:08:37.320 --> 00:08:46.440
+backoff limit, mas outro detalhe que eu também posso fazer aqui é o seguinte, eu posso ver os logs aqui,
+
+88
+00:08:46.440 --> 00:08:57.440
+o Ctr, logs, aqui eu vejo todos os logs desse processo, dessa aplicação que eu rodei.
+
+89
+00:08:58.440 --> 00:09:14.360
+Vejo aqui também, o Ctr, logs, a mesma coisa. Então eu consigo ver tudo o que aconteceu com spots que não
+
+90
+00:09:14.360 --> 00:09:19.140
+executaram com sucesso. Posso até também ver os que foram, não tem problema. Deixa
+
+91
+00:09:19.140 --> 00:09:30.260
+eu só voltar aqui no describe. É estranho não ter mudado aqui ainda o status, bem estranho, aqui ó,
+
+92
+00:09:30.260 --> 00:09:38.000
+ele entrou agora em backoff limit, então o que que aconteceu, excedeu o número de tentativas
+
+93
+00:09:38.000 --> 00:09:49.780
+que eu posso, por padrão no kubernetes é 6, tá, então pass passar os números de tentativas vamos agora mudar um pouco essas
+
+94
+00:09:49.780 --> 00:09:57.940
+configurações eu vou ver aqui ó fechar aqui e vou mudar um pouco essas configurações do
+
+95
+00:09:57.940 --> 00:10:06.200
+backup limit do paralelismo e eu faço isso aqui na especificação. Eu venho aqui, por exemplo, backup limit.
+
+96
+00:10:06.400 --> 00:10:11.880
+Vou mudar para, sei lá, 20.
+
+97
+00:10:13.300 --> 00:10:15.900
+Vou botar aqui também, paralelismo.
+
+98
+00:10:15.900 --> 00:10:25.100
+Eu quero executar mais de um pod paralelamente para ter mais velocidade para executar, para completar essa minha tarefa.
+
+99
+00:10:25.380 --> 00:10:28.960
+No caso, eu vou botar aqui, sei lá, 2.
+
+100
+00:10:30.060 --> 00:10:33.440
+E eu também quero aumentar o número de tentativas,
+
+101
+00:10:33.800 --> 00:10:38.400
+e eu também quero aumentar o número de sucessos que eu tenho que ter.
+
+102
+00:10:38.400 --> 00:10:44.060
+No caso, aqui eu boto completions, eu quero que seja, sei lá, 3.
+
+103
+00:10:44.440 --> 00:10:51.620
+Então, eu tenho que completar 3 vezes essa tarefa para considerar que ela está aceita, que ela foi concluída.
+
+104
+00:10:51.620 --> 00:11:15.500
+Então vamos lá, vem aqui, deixa eu deletar primeiro esse job, vou botar aqui direto, e joga f joga não pode vir beleza dele ator
+
+105
+00:11:15.500 --> 00:11:31.220
+o voto é que o apai e vai alterar o comportamento. Se eu vier aqui agora, get job, get pods, ele está rodando dois em paralelo.
+
+106
+00:11:32.220 --> 00:11:41.220
+Antes ele só rodava um. Vamos ver aqui, está com erro, tem dois executando.
+
+107
+00:11:44.300 --> 00:11:50.000
+Mais dois executando e toma erro.
+
+108
+00:11:50.000 --> 00:12:10.000
+rodando, um foi completed, um foi executado com Vamos ver como está agora. Deixa eu aumentar aqui.
+
+109
+00:12:10.000 --> 00:12:15.000
+Olha lá, tem dois rodando.
+
+110
+00:12:19.000 --> 00:12:22.000
+Olha lá, agora eu estou com dois completed.
+
+111
+00:12:29.000 --> 00:13:09.760
+agora eu estou com dois comprimidos então esse job também executou com sucesso. Aqui no caso é a criação. Eita, demorando a mostrar aqui.
+
+112
+00:13:09.760 --> 00:13:15.000
+Certo, ó, nove falhas, três sucessos.
+
+113
+00:13:16.680 --> 00:13:25.120
+Mostra aqui no evento. Mas aqui ó, ele já mostra que foi com sucesso
+
+114
+00:13:25.120 --> 00:13:29.120
+três bem sucedidos
+
+115
+00:13:29.120 --> 00:13:35.040
+então pessoal é assim que funciona o job eu consigo trabalhar executando essas
+
+116
+00:13:35.040 --> 00:13:41.780
+rotinas em batch porém o job tem um detalhe ele executa uma vez e acabou
+
+117
+00:13:41.780 --> 00:13:48.560
+você executa esse job e concluiu beleza você não tem ali é nenhum
+
+118
+00:13:48.560 --> 00:13:56.500
+agendamento em cima dele para fazer agendamento você precisa do com job vamos dar uma olhada nele
+

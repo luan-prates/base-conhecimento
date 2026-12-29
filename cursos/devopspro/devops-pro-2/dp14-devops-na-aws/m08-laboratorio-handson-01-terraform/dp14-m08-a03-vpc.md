@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "DevOps na AWS"
+modulo: "Laboratório HandsOn 01 - Terraform"
+aula: 3
+titulo: "VPC"
+duracao: "12:03"
+status: transcrita
+conteudo_id: 410
+video_id: "47e01064-730a-4750-a5b0-035c74163a17"
+temas: []
+---
+
+# VPC
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [DevOps na AWS](../dp14-devops-na-aws.md) › [Laboratório HandsOn 01 - Terraform](dp14-m08-laboratorio-handson-01-terraform.md)
+
+← [Setup iam](../m08-laboratorio-handson-01-terraform/dp14-m08-a02-setup-iam.md) · [Sub-net](../m08-laboratorio-handson-01-terraform/dp14-m08-a04-sub-net.md) →
+
+## Transcrição
+
+**[00:00]** E aqui no meu projeto Terraform, para começar o meu projeto, eu vou fazer o seguinte, vou abrir aqui o meu VSCode, para iniciar aqui a criação do meu código, da minha infraestrutura. E o primeiro passo aqui para começar o meu projeto é entrar na documentação do provider da AWS. Como eu já disse, lá na aula de terraforme é esse cara é muito importante para que você faça comunicação com o cloud provider o provider vai ser o plugin que vai fazer essa comunicação então você precisa ter a documentação em mãos porque cara isso a criação dos recursos tipos de recursos mudam para cada Cloud Provider.
+
+**[00:49]** Inclusive, se você não assistiu a aula de Terraform, o nosso módulo de Terraform, eu recomendo fortemente que você vá para esse módulo antes de dar os primeiros passos aqui. Então, se você ainda não assistiu, vai lá. Então, aqui, o que acontece? Eu vou começar o meu projeto, criando aqui o meu arquivo main.tf, certo? Já vou deixar aqui, e eu vou lá para a documentação do Terraform. Eu vou vir aqui e vou procurar registre terraform.io, e eu vou, aqui embaixo já tem, né? Eu vou direto no da AWS, e o primeiro passo é fazer a configuração inicial do Terraform settings e também do provider da AWS aqui eu já tenho uma colinha na inicial onde eu posso copiar esse cara aqui e colar aqui na direto no meu main.tf configurando o Terraform settings e também especificando o meu provider. Lembrando, aqui eu já estou especificando que sempre que eu definir o provider AWS, ele vai no source hashcorp AWS e vai pegar a versão 5.17.0, beleza?
+
+**[01:58]** Legal. Então, agora eu volto aqui para a minha documentação e eu venho aqui na documentação onde ele me explica como fazer a configuração do provider porque beleza eu especifiquei aqui o provider que eu vou utilizar mas agora eu preciso configurar eu tô falando olha eu vou utilizar o provider da AWS mas eu preciso agora configurar esse cara com o que é necessário para utilizar ele. Primeira coisa tem que ter ali as credenciais né para saber que eu sou eu, qual conta vai utilizar, se eu tenho acesso, quais as permissões que eu tenho e aqui vindo na documentação, deixa eu aumentar aqui um pouquinho, você já vê que eu preciso especificar a região onde essa infraestrutura vai ser criada. Então, aqui, vou copiar esse carinha.
+
+**[02:47]** Por acaso, é o S-East 1 também. Utilizar o norte da Virgínia. Então, vou especificar aqui. Beleza. Agora, tem um ponto muito importante. Eu posso utilizar aqui algumas formas diferentes de autenticação e configuração do meu provider a primeira coisa que eu posso fazer é passar aqui ó direto pelo meu provider eu posso especificar aqui o access key e o secret key direto aqui no meu provider e aí você pode utilizar como variables você pode especificar uma variable você pode passar a variável, depois que você criar a variable, você pode colocar como variável de ambiente, utilizando o tf var, não tem problema nenhum, você pode fazer dessa forma.
+
+**[03:35]** Ou você pode utilizar variáveis de ambiente já específicas aqui do provider, aqui, o aws access key id o aws secret access key também passando aqui como variável de ambiente a região também certo e aí você pode também não fazer nada simplesmente utilizar as configurações do aws série que é o que eu vou utilizar aqui nesse caso. Eu não vou determinar aqui a configuração utilizando aqui o provider e nem as variáveis de ambiente, certo? Eu vou direto no AWS Série I. Como eu já fiz o AWS Configure aqui, ele já vai funcionar tranquilamente.
+
+**[04:24]** Então, não preciso fazer configuração nenhuma. Pô, Fabrício, qual que eu devo utilizar? A que for melhor para você. Eu recomendo que você faça todas as configurações possíveis para você se familiarizar, para você ver ali o funcionamento. Utiliza aqui, passando as variáveis direto no provider, coloca aqui com variáveis de ambiente, faz todas essas possibilidades para você exercitar. Eu aqui, no caso, vou simplificar utilizando simplesmente o AWS CLI. Então, aqui eu já estou configurado, porque eu tenho ele já especificado, porque eu utilizei o AWS Configure Ok então beleza já tem aqui configurado as credenciais de acesso e eu vou agora começar aqui o meu projeto começar a criar os elementos de infraestrutura começando pela VPC vou pegar aqui novamente o nosso diagrama aqui ó eu tenho o meu diagrama né com projeto que a gente fez anteriormente e o primeiro passo né tirando aqui a parte de AM que eu não vou criar aqui no projeto eu vou criar realmente aí no terminal como eu fiz antes é criar a nossa VPC, a nossa Virtual Private Cloud, a nossa rede na AWS.
+
+**[05:47]** E como eu já disse nas aulas de Terraform, a melhor forma de criar os meus elementos gerenciados na AWS, no meu projeto AWS, é utilizando aqui o block type do tipo resource. E o block type do tipo resource e o block type do tipo resource né ele vai pedir aqui um block label com o subtipo desse recurso qual é o recurso que eu estou querendo é declarar nesse meu bloco resource aqui também o nome é claro então eu vou fazer o seguinte, eu vou vir na documentação, né, que é onde eu vou consultar aqui quais são os recursos disponíveis na AWS, e eu vou procurar aqui como VPC, certo?
+
+**[06:36]** E aqui eu vou ver na documentação, vou buscar aqui, né, onde é que tem aqui o tipo VPC. onde é que tem aqui o tipo VPC. No caso aqui, virtual private cloud, já são os recursos de rede, então aqui eu já tenho uma porrada com VPC. E aqui embaixo, eu tenho a AWS VPC, onde eu declaro aqui a minha VPC, a minha virtual private cloud, certo? Beleza, mas vamos fazer o seguinte um outro ponto muito importante é em relação à organização do projeto na e como você pode ver aqui né no nosso projeto eu vou ter vários elementos eu vou ter VPC eu vou ter subnet eu vou ter aqui internet gateway vários elementos colocar tudo aqui na main não vai ser uma boa prática vai ficar um arquivo gigante cheio de coisa que eu vou é inserir então vou fazer o seguinte aqui o resource eu vou tirar esse resource daqui certo e a gente vai fazer o seguinte a gente vai começar a segregar os elementos aqui no nosso projeto. Vou separar por arquivos diferentes.
+
+**[07:47]** Ah, Fabrício, mas não vai fazer diferença na hora de criar? Eu vou ter que fazer algo diferente? Não. Se você colocar tudo no mesmo diretório aqui, não vai ter problema. Então, o main, eu vou colocar aqui o terraform-settings e o provider apenas. E aqui eu vou criar um outro arquivo que eu vou chamar de VPC que aí todas as configurações aqui de rede eu vou colocar aqui então nosso resource type aqui do tipo resource ou melhor nosso block type do tipo resource vai ficar aqui e eu vou utilizar na como tá na documentação dessa forma aqui vou criar o nosso riscos eu posso pegar esse exemplo aqui da documentação posso sem problema nenhum inclusive aqui tem ó um outro exemplo muito mais detalhado aqui onde eu coloco o nome coloca o nome aqui para mim a ver PC coloca aqui o meu Instance Tenancy, certo?
+
+**[08:46]** Aqui no caso nem precisaria colocar o default, porque o default já é o padrão. Então eu vou pegar aqui esse bloco e vou utilizar ele como exemplo, certo? Eu já vou utilizar aqui o CiderBlock como 10.0.0.0.0.16, que foi o que eu utilizei antes. Aqui eu vou tirar, não vou utilizar esse campo. E aqui o nome eu vou mudar também. 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0 dessa forma e aqui mesma coisa só que ao invés do underscore vou utilizar aqui ó um traço avg traço vpc beleza dessa forma aqui então eu já criei o meu primeiro recurso aqui do projeto utilizando terraform eu posso validar esse cara inclusive começar a ver se ele realmente já está funcionando. Vem aqui, ó, Terraform.
+
+**[09:49]** Primeiro, o init, para inicializar, baixar todos os plugins aqui, os providers necessários para executar o projeto. Vou executar aqui o init. Ele já vai baixar aqui para mim, vai instalar o provider. Daqui a pouquinho ele vai começar a baixar aqui. Vamos ver, esperar ele terminar. e terminar a já foi um cria e pegou aqui ó já tenho aqui os provas e agora eu posso executar o terraforme validez na primeira vamos fazer todo o fluxo aqui eu vou executar o validez para verificar se é válido é válido terraforme fmt para formatar fica bonitinho porque não né ficar melhor aqui é legível né utilizando aqui as boas práticas de separação do projeto né criar aqui a indentação e agora terraforme apply ou melhor vamos terraforme plan para ver o plano de execução. Vamos lá, terraform plan.
+
+**[10:46]** Beleza, ele adicionou aqui o recurso, que vai ser a minha VPC. Eu vou vir aqui, ok, é isso mesmo que eu quero, eu quero adicionar, não vou alterar nada e também não vou destruir nada. Então dou um clear, terraform apply, executo. Ele vai mostrar novamente o plano de ação de execução que eu dou um yes ele vai mostrar tudo aqui pra mim e vai criar o meu recurso no caso aqui só a vpc rapidinho de fazer né então agora se eu vir aqui no meu terminal vou lá na parte de vp. VPC. Cadê? Está aqui. Ele vai estar lá com a minha VPC criada. Aqui, no caso, tem uma porrada de VPCs aqui criadas.
+
+**[11:34]** Mas é isso aí. Essa aqui que eu acabei de criar. Então, funcionou. Já comecei a me comunicar, fazer a criação do meu primeiro elemento de infraestrutura. Então, agora eu já comecei o meu projeto para chegar no objetivo aqui, que é essa mesma solução que a gente fez antes. Então, agora que eu criei a VPC, eu vou criar as subnets.
+
+---
+
+← [Setup iam](../m08-laboratorio-handson-01-terraform/dp14-m08-a02-setup-iam.md) · [Sub-net](../m08-laboratorio-handson-01-terraform/dp14-m08-a04-sub-net.md) →

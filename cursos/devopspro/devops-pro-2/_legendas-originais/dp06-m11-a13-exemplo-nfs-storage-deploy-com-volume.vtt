@@ -1,0 +1,774 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.860
+Bom, show de bola.
+
+2
+00:00:02.020 --> 00:00:05.680
+Então, o nosso servidor NFS está configurado.
+
+3
+00:00:05.960 --> 00:00:09.220
+Eu já tenho aqui o meu cluster Kubernetes configurado também.
+
+4
+00:00:09.400 --> 00:00:11.280
+Aqui, kubectl get nodes.
+
+5
+00:00:11.800 --> 00:00:18.140
+Agora, a gente vai configurar o manifesto para utilizar o volume lá do servidor NFS.
+
+6
+00:00:18.140 --> 00:00:24.320
+Eu vou usar como base aqui o mesmo manifesto que a gente utilizou no exemplo anterior.
+
+7
+00:00:24.460 --> 00:00:26.140
+Só que a gente vai transformar
+
+8
+00:00:26.140 --> 00:00:35.040
+esse cara para utilizar o NFS. E para fazer isso aqui, eu vou criar o PVC, o Presidente
+
+9
+00:00:35.040 --> 00:00:40.700
+Volume e o PV, que é o Presidente Volume. Tudo isso eu vou fazer manualmente. O Presidente
+
+10
+00:00:40.700 --> 00:00:45.500
+Volume eu vou criar manualmente e a solicitação, que é o claim, vai ser feita aqui também.
+
+11
+00:00:46.120 --> 00:00:48.100
+Agora, como é que eu posso organizar isso?
+
+12
+00:00:48.540 --> 00:00:53.740
+Eu poderia colocar o persistent volume aqui junto com o deployment,
+
+13
+00:00:54.220 --> 00:00:58.360
+mas o persistent volume não necessariamente faz parte do projeto,
+
+14
+00:00:58.500 --> 00:01:07.860
+porque ele é um volume alocado estaticamente que pode ser utilizado por qualquer projeto, por qualquer aplicação. Quem faz parte do
+
+15
+00:01:07.860 --> 00:01:14.940
+projeto de execução aqui da minha aplicação é o Presidente Volume Client, que é a solicitação de
+
+16
+00:01:14.940 --> 00:01:21.260
+uso de um volume. Então não importa para o Presidente Volume Client qual é o tipo de volume, qual vai ser o
+
+17
+00:01:21.260 --> 00:01:27.100
+volume utilizado, desde que ele atenda os requisitos que eu vou colocar no persistent volume claim.
+
+18
+00:01:27.280 --> 00:01:32.360
+Então aqui, para ficar organizado melhor, eu vou fazer o seguinte, eu vou criar aqui
+
+19
+00:01:32.360 --> 00:01:37.700
+o pv, que vai ser o persistent volume, separado do meu projeto.
+
+20
+00:01:38.040 --> 00:01:40.520
+Lá eu só vou colocar o persistent volume claim.
+
+21
+00:01:41.080 --> 00:01:41.340
+Certo?
+
+22
+00:01:41.340 --> 00:01:47.020
+Então eu vou vir aqui e vou criar agora o meu persistente volume
+
+23
+00:01:47.020 --> 00:01:54.160
+o persistente volume vai ter todos os acessos ali do meu servidor nfs certo no caso aqui eu
+
+24
+00:01:54.160 --> 00:02:11.520
+vou criar o api version certo e agora eu vou colocar aqui o kind? Que vai ser o persistente volume, certo? Aqui eu vou colocar
+
+25
+00:02:11.520 --> 00:02:29.900
+o metadata, eu vou definir aqui o nome, que vai ser dbpv-nfs, certo? e aqui eu vou botar a especificação vou botar aqui o spec e aí
+
+26
+00:02:29.900 --> 00:02:36.920
+eu vou definir a capacidade não capacity certo eu vou colocar aqui como o
+
+27
+00:02:36.920 --> 00:02:46.720
+histórico de 4 gigas poderia colocar mais aqui, sem problema, mas 4 GB está bom aqui para o nosso uso.
+
+28
+00:02:46.720 --> 00:02:51.220
+Vou definir aqui o Access Mode, certo?
+
+29
+00:02:51.660 --> 00:03:00.660
+E como se trata aqui de um banco de dados, eu vou colocar aqui como Read Write 11, certo?
+
+30
+00:03:00.840 --> 00:03:02.880
+Vou colocar aqui como Read Write 11.
+
+31
+00:03:03.200 --> 00:03:06.420
+Poderia ser Read Write Many, no caso de ser um NFS?
+
+32
+00:03:06.580 --> 00:03:10.020
+Poderia, mas vou colocar aqui read write 11.
+
+33
+00:03:10.660 --> 00:03:22.960
+Depois eu vou definir aqui o persistente volume reclaim policy.
+
+34
+00:03:23.580 --> 00:03:30.440
+E aí eu vou colocar como delete mesmo, certo? Poderia colocar aqui retain, mas vou colocar como delete mesmo.
+
+35
+00:03:32.020 --> 00:03:36.180
+Persistente volume, faz certo que dá certo.
+
+36
+00:03:36.180 --> 00:03:53.440
+E aqui eu vou colocar um storage class name, certo? Eu vou chamar aqui de nfs static storage como foi criado aqui é um servidor nfs
+
+37
+00:03:53.440 --> 00:04:07.480
+criado estaticamente eu vou colocar esse nome aqui certo e aí agora vem as configurações do servidor NFS, para eu poder acessar o meu volume externamente.
+
+38
+00:04:07.740 --> 00:04:13.420
+Aqui eu vou colocar o server, vou colocar aqui o endereço do meu servidor,
+
+39
+00:04:13.840 --> 00:04:21.860
+que no caso eu vou ver aqui em droplets, e vou ver qual é o endereço, endereço IP, deixa eu ver aqui, live.
+
+40
+00:04:23.060 --> 00:04:26.260
+Aqui no caso eu vou pegar o endereço do NFS deixa eu ver aqui, live aqui no caso eu vou pegar aqui o endereço do nfs
+
+41
+00:04:26.260 --> 00:04:28.140
+vou colocar aqui
+
+42
+00:04:28.140 --> 00:04:29.840
+e eu vou colocar aqui também
+
+43
+00:04:29.840 --> 00:04:31.940
+o path, qual é o diretório
+
+44
+00:04:31.940 --> 00:04:34.420
+que eu vou acessar, que no caso vai ser
+
+45
+00:04:34.420 --> 00:04:35.520
+mnt
+
+46
+00:04:35.520 --> 00:04:38.000
+barra nfs
+
+47
+00:04:38.920 --> 00:04:40.080
+underscore
+
+48
+00:04:40.080 --> 00:04:41.620
+shared
+
+49
+00:04:41.620 --> 00:04:43.880
+vai ser esse diretório aqui
+
+50
+00:04:43.880 --> 00:05:11.280
+e também vou passar aqui o mount options, né? Que são as outras opções de montagem referentes a essa configuração aqui e eu vou colocar nfs verse igual a 4.2, dessa forma aqui beleza então criado agora o presidente volume né eu vou é aplicar esse cara
+
+51
+00:05:11.280 --> 00:05:34.820
+e criar o meu pvc o meu presidente volume claim então vamos lá vamos agora para o terminal aqui o que que aconteceu aqui a perversão is not set a putz não botei aqui o apê e vou no caso é ver
+
+52
+00:05:34.820 --> 00:05:53.260
+um certo vem aqui aplico vamos ver o que que vai acontecer aqui que aconteceu a accessmode ué a accessmodes vixi tô doido certo agora vamos lá
+
+53
+00:05:53.260 --> 00:06:05.740
+beleza aqui no ctr get pv agora sim então aqui o que que eu corrigi Eu botei aqui o v1 no API version que eu não tinha colocado.
+
+54
+00:06:05.860 --> 00:06:07.580
+E aqui o access modes.
+
+55
+00:06:08.200 --> 00:06:09.740
+O S aqui no final.
+
+56
+00:06:10.160 --> 00:06:10.880
+Faz parte, galera.
+
+57
+00:06:11.000 --> 00:06:11.600
+Acontece.
+
+58
+00:06:12.020 --> 00:06:14.180
+Às vezes escrever aqui errado.
+
+59
+00:06:14.280 --> 00:06:14.860
+Não tem problema.
+
+60
+00:06:15.700 --> 00:06:17.740
+Kubectl get pv.
+
+61
+00:06:17.960 --> 00:06:18.820
+Vamos ver aqui.
+
+62
+00:06:19.120 --> 00:06:19.320
+Olha lá.
+
+63
+00:06:19.520 --> 00:06:20.980
+Ele foi criado.
+
+64
+00:06:21.280 --> 00:06:24.500
+E você percebe que o status dele está como available.
+
+65
+00:06:24.720 --> 00:06:28.400
+Por quê? Porque ele não tá sendo utilizado
+
+66
+00:06:28.400 --> 00:06:33.920
+eu não tô utilizando ele nesse momento para utilizar ele que que eu vou ter que fazer eu
+
+67
+00:06:33.920 --> 00:06:48.200
+vou ter que criar o presidente volume clã e mapear ele no meu pode então agora eu vou vir aqui, vou botar junto com o meu deployment o persistent volume claim. Então, eu venho aqui
+
+68
+00:06:48.200 --> 00:06:51.300
+e vou novamente
+
+69
+00:06:51.300 --> 00:06:55.980
+API version, aí aqui faz certo, bota o v1
+
+70
+00:06:55.980 --> 00:07:00.100
+certo? Coloco aqui o kind como
+
+71
+00:07:00.100 --> 00:07:04.280
+persistent volume
+
+72
+00:07:04.280 --> 00:07:07.340
+claim, certo?
+
+73
+00:07:07.740 --> 00:07:08.960
+Aqui a definição.
+
+74
+00:07:09.380 --> 00:07:20.460
+Metadata, eu coloco aqui o name como db, vou botar aqui db pvc, certo?
+
+75
+00:07:20.880 --> 00:07:30.720
+Vou colocar aqui o spec e na especificação, aqui no meu spec, eu preciso colocar todos os requisitos que eu preciso para o volume.
+
+76
+00:07:30.880 --> 00:07:35.440
+Porque o persistent volume claim é a solicitação de uso de um volume.
+
+77
+00:07:35.820 --> 00:07:39.700
+Lembrando que tem que bater com o volume que eu tenho disponível.
+
+78
+00:07:39.700 --> 00:07:44.940
+Então eu vou colocar aqui, primeira coisa, o access modes.
+
+79
+00:07:54.160 --> 00:08:03.160
+Modes, não é molde. Então eu vou colocar aqui, primeira coisa, o access modes, eu vou colocar aqui como read, deixa eu até pegar aqui, igualzinho no pv. Vou pegar esse carinha aqui e vou colocar read, write, once, aqui exatamente como eu preciso.
+
+80
+00:08:04.100 --> 00:08:06.240
+O storage class name nem vou pegar aqui
+
+81
+00:08:06.240 --> 00:08:11.160
+também pra copiar da mesma forma vou botar aqui não para não ter nenhum erro
+
+82
+00:08:11.160 --> 00:08:16.680
+de digitação colocar aqui história de classe nem me o nfc estética história só
+
+83
+00:08:16.680 --> 00:08:25.400
+para garantir que eu estou digitando certo ok e agora eu vou fazer aqui os meus resource requests, certo?
+
+84
+00:08:25.980 --> 00:08:30.000
+Eu vou botar aqui como resource requests.
+
+85
+00:08:30.540 --> 00:08:37.100
+Eu vou definir como storage de 4 GB.
+
+86
+00:08:37.100 --> 00:08:46.900
+Então aqui eu coloquei um perfil exatamente igual ao persistent volume que eu acabei de criar então se eu vir aqui
+
+87
+00:08:46.900 --> 00:08:50.560
+agora e aplicar esse cara ele tem que funcionar
+
+88
+00:08:50.560 --> 00:08:56.080
+eu vou fazer o seguinte antes da gente continuar aqui eu vou comentar tá todo o
+
+89
+00:08:56.080 --> 00:09:05.920
+meu depoio e o meu serviço deixou comentar esse carinha aqui, certo? Ele não está querendo
+
+90
+00:09:05.920 --> 00:09:06.860
+comentar?
+
+91
+00:09:07.980 --> 00:09:10.060
+Não tem problema. Eu deixo
+
+92
+00:09:10.060 --> 00:09:12.240
+ele aqui. Deixa eu pegar
+
+93
+00:09:12.240 --> 00:09:14.300
+ele aqui e comentar tudo.
+
+94
+00:09:14.940 --> 00:09:16.120
+Meu atalho aqui não
+
+95
+00:09:16.120 --> 00:09:17.440
+está funcionando para ele
+
+96
+00:09:17.440 --> 00:09:20.260
+comentar, mas não tem
+
+97
+00:09:20.260 --> 00:09:21.500
+problema. Eu vou fazer o seguinte.
+
+98
+00:09:22.060 --> 00:09:24.200
+Eu vou tirar ele aqui, certo?
+
+99
+00:09:24.680 --> 00:09:27.200
+E vou executar aqui.
+
+100
+00:09:27.420 --> 00:09:31.960
+O kubectl apply-f deployment.
+
+101
+00:09:32.460 --> 00:09:33.320
+Aplico aqui.
+
+102
+00:09:33.680 --> 00:09:34.200
+Beleza?
+
+103
+00:09:35.260 --> 00:09:37.300
+kubectl get pvc.
+
+104
+00:09:37.920 --> 00:09:38.280
+Olha lá.
+
+105
+00:09:39.020 --> 00:09:41.580
+Então, aqui, ele fez o bound.
+
+106
+00:09:41.580 --> 00:09:42.140
+Olha lá.
+
+107
+00:09:42.300 --> 00:09:47.660
+Eu consegui linkar o meu pv com o p o PVC, com a minha solicitação de uso.
+
+108
+00:09:47.760 --> 00:09:52.840
+Se eu vir aqui, kubectl get pv, aqui, ele está como bound.
+
+109
+00:09:53.060 --> 00:09:55.320
+Então, agora, eles estão vinculados.
+
+110
+00:09:55.480 --> 00:10:01.680
+O precedente volume que eu criei está vinculado com o precedente volume claim que eu acabei de criar.
+
+111
+00:10:02.460 --> 00:10:09.900
+Então, agora, eu posso vir aqui, dar aqui no control z e mudar aqui o meu deployment
+
+112
+00:10:09.900 --> 00:10:17.040
+certo alteração que eu vou fazer aqui é muito simples eu vou simplesmente alterar aqui a
+
+113
+00:10:17.040 --> 00:10:23.340
+definição do volume que eu vou utilizar aqui no meu pod pô Fabrício mas você não vai mudar aqui o
+
+114
+00:10:23.340 --> 00:10:26.060
+volume mount também não porque eu vou utilizar
+
+115
+00:10:26.060 --> 00:10:28.140
+o mesmo nome de volume, vou utilizar
+
+116
+00:10:28.140 --> 00:10:30.260
+o mesmo diretório, vai ser a mesma
+
+117
+00:10:30.260 --> 00:10:31.940
+estrutura, que é o mesmo deploy
+
+118
+00:10:31.940 --> 00:10:34.080
+e só vou mudar aqui o tipo
+
+119
+00:10:34.080 --> 00:10:36.000
+de volume que eu vou utilizar. Ao invés de
+
+120
+00:10:36.000 --> 00:10:37.800
+utilizar o host path aqui direto,
+
+121
+00:10:38.020 --> 00:10:39.840
+o que eu vou fazer? Eu vou utilizar
+
+122
+00:10:39.840 --> 00:10:41.980
+um persistente
+
+123
+00:10:41.980 --> 00:10:43.480
+volume claim, certo?
+
+124
+00:10:45.900 --> 00:10:48.020
+Eu vou vir aqui e vou botar persistente
+
+125
+00:10:48.020 --> 00:10:50.680
+volume
+
+126
+00:10:50.680 --> 00:10:51.920
+claim
+
+127
+00:10:51.920 --> 00:10:53.880
+dessa forma aqui
+
+128
+00:10:53.880 --> 00:10:56.400
+e aí eu coloco o claim
+
+129
+00:10:56.400 --> 00:10:58.500
+name como
+
+130
+00:10:58.500 --> 00:10:59.700
+db
+
+131
+00:10:59.700 --> 00:11:01.780
+traço pvc
+
+132
+00:11:01.780 --> 00:11:04.560
+certo? dessa forma aqui
+
+133
+00:11:04.560 --> 00:11:11.280
+ok? e agora eu posso aplicar e esse cara vai funcionar.
+
+134
+00:11:11.780 --> 00:11:29.420
+Eu venho aqui, vou no Apply, ele vai fazer alteração, olha lá, não alterei o PVC, ele vai criar, eu, POD, e começou a criar. Então, você percebe que se eu trabalhar sempre com o persistent volume claim,
+
+135
+00:11:29.580 --> 00:11:34.360
+mapeando os meus volumes nos diretórios do meu container,
+
+136
+00:11:34.920 --> 00:11:39.300
+eu tenho uma abstração exata do que eu estou utilizando como volume.
+
+137
+00:11:39.300 --> 00:11:42.880
+Eu não sei, o POD aqui, manifesto olhando dessa forma,
+
+138
+00:11:43.200 --> 00:11:45.640
+você nem sabe qual volume que você está utilizando. Isso é definido aqui no persistent volume claim, com o olhando dessa forma, você nem sabe qual o volume que você está utilizando.
+
+139
+00:11:45.720 --> 00:11:49.800
+Isso é definido aqui no persistent volume claim, com o perfil de uso,
+
+140
+00:11:50.120 --> 00:11:53.420
+e aí você vai saber exatamente no persistent volume.
+
+141
+00:11:53.780 --> 00:11:59.800
+Então, dessa forma, você consegue ter um reaproveitamento melhor do seu manifesto,
+
+142
+00:11:59.840 --> 00:12:02.120
+porque fica tudo abstraído aqui.
+
+143
+00:12:02.620 --> 00:12:05.260
+Então, se eu vir aqui agora, kubectl
+
+144
+00:12:05.260 --> 00:12:08.300
+get pod, provavelmente ele está rodando,
+
+145
+00:12:08.480 --> 00:12:09.380
+já está rodando aqui,
+
+146
+00:12:09.800 --> 00:12:12.040
+kubectl get service,
+
+147
+00:12:12.540 --> 00:12:13.840
+ele está aqui
+
+148
+00:12:13.840 --> 00:12:16.100
+independente para criar o
+
+149
+00:12:16.100 --> 00:12:17.980
+IP, vamos esperar ele
+
+150
+00:12:17.980 --> 00:12:19.800
+terminar. Show de bola aqui,
+
+151
+00:12:19.800 --> 00:12:22.300
+ele terminou de provisionar
+
+152
+00:12:22.300 --> 00:12:23.640
+o meu IP externo,
+
+153
+00:12:23.780 --> 00:12:27.140
+agora eu posso vir aqui no meu
+
+154
+00:12:27.140 --> 00:12:36.380
+Debiver, deixa eu abrir aqui o Debiver de novo e a gente consegue acessar lá o banco de
+
+155
+00:12:36.380 --> 00:12:47.880
+dados, deixa eu pegar aqui, banco de dados, opa, deixa eu fechar aqui, deixa eu reabrir. Ah, tem que pegar aqui, editar conexão.
+
+156
+00:12:48.720 --> 00:12:56.440
+No caso aqui eu vou botar o IP do nosso service.
+
+157
+00:12:57.120 --> 00:12:59.060
+Vou testar aqui a conexão, vamos ver.
+
+158
+00:13:01.220 --> 00:13:02.960
+Ok, um ok.
+
+159
+00:13:03.600 --> 00:13:04.260
+Beleza.
+
+160
+00:13:04.260 --> 00:13:14.820
+Aí eu rodo aqui, lá cadê aqui show de bola aí aqui a tabela vai estar vazia mas
+
+161
+00:13:14.820 --> 00:13:34.400
+eu vou fazer o seguinte eu vou vir aqui cadê cadê cadê vou pegar aqui o meu script aqui e vou executar aqui a criação de novo do banco de dados
+
+162
+00:13:34.400 --> 00:13:45.620
+e aqui também dos das informações dos registros vem aqui agora minha tabela. Deixa eu dar um refresh. Certo.
+
+163
+00:13:46.040 --> 00:13:46.960
+Agora aqui, ó.
+
+164
+00:13:47.340 --> 00:13:48.280
+Ver os dados.
+
+165
+00:13:49.400 --> 00:13:50.880
+Vou visualizar as informações.
+
+166
+00:13:51.100 --> 00:13:52.020
+Ó, show de bola.
+
+167
+00:13:52.720 --> 00:13:54.260
+E se eu vir aqui agora.
+
+168
+00:13:55.760 --> 00:13:56.440
+Kubectl.
+
+169
+00:13:56.920 --> 00:13:57.560
+GetPod.
+
+170
+00:13:58.500 --> 00:14:00.900
+Deletar aqui esse pod.
+
+171
+00:14:02.280 --> 00:14:03.000
+Kubectl.
+
+172
+00:14:03.760 --> 00:14:04.440
+DeletePod.
+
+173
+00:14:04.440 --> 00:14:12.860
+Eu vou executar aqui a exclusão, beleza, vou criar, vou ver aqui ele criando o novo pod,
+
+174
+00:14:12.860 --> 00:14:23.280
+olha lá, já criou, mas se eu vir aqui e der um refresh, atualizar aqui, ele não vai ter perdido as informações,
+
+175
+00:14:23.260 --> 00:14:24.000
+ele não vai ter perdido as informações.
+
+176
+00:14:25.380 --> 00:14:25.740
+Olha lá, está aqui.
+
+177
+00:14:27.760 --> 00:14:28.580
+Opa, deixa eu ver aqui.
+
+178
+00:14:29.700 --> 00:14:30.060
+Vamos lá, de novo.
+
+179
+00:14:31.220 --> 00:14:38.020
+Está aqui a tabela. Ele consegue consultar de boa as informações, os dados do meu banco.
+
+180
+00:14:38.260 --> 00:14:40.260
+Lembrando aqui o seguinte, galera.
+
+181
+00:14:40.860 --> 00:14:49.140
+Esse cara aqui, o NFS, ele tem problemas sérios de performance por conta do acesso ser baseado em rede.
+
+182
+00:14:49.140 --> 00:14:57.300
+Então, apesar de estar utilizando aqui como exemplo um banco de dados, eu não recomendo muito que você utilize como um banco de dados.
+
+183
+00:14:57.440 --> 00:15:07.300
+Agora, você quer utilizar, por exemplo, para um WordPress da vida, para colocar os arquivos do wordpress sem problema nenhum,
+
+184
+00:15:07.300 --> 00:15:14.100
+você quer utilizar para um serviço de s3 como o Minio no kubernetes, beleza não tem
+
+185
+00:15:14.100 --> 00:15:20.940
+problema, você tem que levar em consideração o quanto de performance você precisa no acesso
+
+186
+00:15:20.940 --> 00:15:25.520
+às informações em disco, porque isso pode impactar o que você está
+
+187
+00:15:25.520 --> 00:15:33.760
+rodando certo mas aqui a gente conseguiu rodar é o nosso o nosso cluster aqui com
+
+188
+00:15:33.760 --> 00:15:41.300
+o volume acessando o nfs e agora vamos só fazer um teste aqui pra gente verificar
+
+189
+00:15:41.300 --> 00:15:48.580
+vamos fazer o seguinte vamos acessar aqui via ssh o nosso servidor
+
+190
+00:15:48.580 --> 00:15:57.620
+nfs ver as informações vou copiar aqui vou botar aqui ssh root arroba certo
+
+191
+00:15:57.620 --> 00:16:14.640
+aqui beleza botar aqui a minha senha ok vou vir aqui e dar um clia e dar um ls barra mnt nfs shared tá lá ó meu pgdata
+
+192
+00:16:14.640 --> 00:16:27.140
+deixa eu botar aqui meu pgdata pgdata pgdata tá lá ó todas as informações. Então, conseguimos aí trabalhar com persistência no NFS conectando,
+
+193
+00:16:27.140 --> 00:16:31.400
+o Kubernetes conectando a persistência do NFS.
+

@@ -132,3 +132,27 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Análise de dados direcionada: engenharia de prompt](../cursos/asimov/analista-de-dados/da01-fundamentos-de-analise-de-dados-com-ia/m02-analise-de-dados-com-ia-na-pratica/da01-m02-a02-analise-de-dados-direcionada-engenharia-de-prompt.md) — Fundamentos de análise de dados com IA, 04:25, 0 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 14 aulas
+
+**Comece por estas:**
+
+- [Introdução](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a01-introducao.md) — Inteligência Artificial, 01:32, 4 menções
+- [Zero-Shot Prompt](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a02-zero-shot-prompt.md) — Inteligência Artificial, 14:37, 16 menções
+- [One-Shot e Few-Shot Prompting](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a03-one-shot-e-few-shot-prompting.md) — Inteligência Artificial, 14:50, 13 menções
+- [Chain-of-Thought Prompting](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a04-chain-of-thought-prompting.md) — Inteligência Artificial, 25:43, 24 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a01-introducao.md) — Inteligência Artificial, 00:55, 1 menções
+- [Frameworks para construir Prompts](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a03-frameworks-para-construir-prompts.md) — Inteligência Artificial, 00:52, 1 menções
+- [O que é engenharia de Prompt ?](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a02-o-que-e-engenharia-de-prompt.md) — Inteligência Artificial, 16:17, 6 menções
+- [Tree of Thoughts (ToT)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a05-tree-of-thoughts-tot.md) — Inteligência Artificial, 20:48, 2 menções
+
+**Também falam do tema:**
+
+- [Self-Consistency](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a06-self-consistency.md) — Inteligência Artificial, 11:39, 1 menções
+- [Framework R-I-S-E (Papel, Entrada, Etapas, Expectativa)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a08-framework-r-i-s-e-papel-entrada-etapas-expectativa.md) — Inteligência Artificial, 05:11, 0 menções
+- [Framework C-A-R-E (Contexto, Ação, Resultado, Exemplo)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a07-framework-c-a-r-e-contexto-acao-resultado-exemplo.md) — Inteligência Artificial, 07:28, 0 menções
+- [Framework B-A-B Before-After-Bridge (Antes, Depois, Ponte)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a06-framework-b-a-b-before-after-bridge-antes-depois.md) — Inteligência Artificial, 07:41, 0 menções
+- [Framework T-A-G: Task, Action, Goal (Tarefa, Ação, Objetivo)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a05-framework-t-a-g-task-action-goal-tarefa-acao.md) — Inteligência Artificial, 05:13, 0 menções
+- [R-T-F: Role, Task, Format (Papel, Tarefa, Formato)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a04-r-t-f-role-task-format-papel-tarefa-formato.md) — Inteligência Artificial, 08:26, 0 menções

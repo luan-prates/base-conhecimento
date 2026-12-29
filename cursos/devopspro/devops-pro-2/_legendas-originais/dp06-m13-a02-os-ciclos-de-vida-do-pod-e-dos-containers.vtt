@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.180
+Antes da gente falar aqui mais sobre o ciclo de vida do pod,
+
+2
+00:00:03.280 --> 00:00:06.740
+entender como são os ciclos de vida também dos containers
+
+3
+00:00:06.740 --> 00:00:11.600
+e também os status que o seu pod ou seu container pode ter,
+
+4
+00:00:12.140 --> 00:00:17.180
+vamos revisar um pouquinho aqui em relação a qual o processo de criação de um pod
+
+5
+00:00:17.180 --> 00:00:18.460
+dentro do Cluster Kubernetes.
+
+6
+00:00:19.120 --> 00:00:22.540
+Esses aqui são os elementos que estão envolvidos, os principais,
+
+7
+00:00:23.020 --> 00:00:24.400
+e vamos entender aqui o fluxo.
+
+8
+00:00:24.400 --> 00:00:26.540
+Eu já falei um pouquinho lá quando disse sobre
+
+9
+00:00:26.540 --> 00:00:30.080
+arquitetura do Kubernetes, mas vamos revisar aqui. Tudo
+
+10
+00:00:30.080 --> 00:00:35.840
+começa quando eu, o usuário, vou solicitar a criação de um
+
+11
+00:00:35.840 --> 00:00:40.580
+deployment, de outros objetos que a gente vai ver aqui ainda
+
+12
+00:00:40.580 --> 00:00:46.560
+ou até de um pod, de um naked pod, mas envolve a criação ali de um pod no cluster Kubernetes.
+
+13
+00:00:46.660 --> 00:00:53.400
+Essa requisição vai ser feita lá pelo API server, onde eu vou solicitar ali a criação.
+
+14
+00:00:53.840 --> 00:01:01.580
+O API server vai receber essa requisição, vai enviar isso para o scheduler,
+
+15
+00:01:01.580 --> 00:01:07.360
+que vai analisar qual é a especificação desse pod, quais são os requisitos,
+
+16
+00:01:07.520 --> 00:01:13.680
+consumo de memória, consumo de CPU, resource request, resource limit, outros elementos também
+
+17
+00:01:13.680 --> 00:01:21.280
+que a gente ainda vai ver aqui no curso e vai especificar em qual pod que eu vou executar esse
+
+18
+00:01:21.280 --> 00:01:29.300
+meu, essa minha, esse pod que foi requisitado. Em qual worker node eu vou processar e criar esse cara?
+
+19
+00:01:29.380 --> 00:01:31.840
+Vamos dizer que ele vai criar aqui nesse primeiro.
+
+20
+00:01:32.220 --> 00:01:35.640
+Ele vai retornar isso para o API server.
+
+21
+00:01:35.640 --> 00:01:39.760
+O API server vai armazenar as informações no ETCD.
+
+22
+00:01:40.460 --> 00:01:50.840
+E o API server vai se comunicar com o Kubelet do Worker Node e o Kubelet vai fazer aqui a execução com o Container Runtime.
+
+23
+00:01:50.940 --> 00:02:01.400
+Fazendo a comunicação com o Container Runtime e ele vai ficar verificando ali como é que está a execução desse pod e sempre notificar aqui o API Server.
+
+24
+00:02:01.780 --> 00:02:04.300
+O fluxo é mais ou menos esse aqui.
+
+25
+00:02:04.520 --> 00:02:09.040
+Tudo isso acontece quando você solicita a criação do seu pod.
+
+26
+00:02:09.040 --> 00:02:19.460
+E em cada fase de criação do seu pod, você vai ter algumas fases, você vai ter alguns momentos e também alguns status.
+
+27
+00:02:19.940 --> 00:02:25.580
+Então, para a gente ver aqui como exemplo, eu vou fazer o seguinte, a gente já fez isso aqui algumas vezes,
+
+28
+00:02:26.360 --> 00:02:29.920
+mas eu tenho aqui um cluster Kubernetes, certo?
+
+29
+00:02:30.340 --> 00:02:36.740
+Ele está rodando aqui local, é um cluster que eu criei com K3D, mas vai funcionar também com qualquer um.
+
+30
+00:02:36.740 --> 00:02:42.040
+E eu tenho aqui um manifesto do Kubernetes aqui, simplesmente com o Nginx.
+
+31
+00:02:42.140 --> 00:02:48.320
+Nada mais do que isso, porque o que a gente vai fazer aqui isso aqui já atende esse manifesto de qualquer forma vai estar
+
+32
+00:02:48.320 --> 00:02:53.380
+embaixo na plataforma para você pegar ele e executar e também eu vou fazer o
+
+33
+00:02:53.380 --> 00:03:01.220
+seguinte eu vou executar aqui kubectl apply-f endnex certo vou criar aqui o meu
+
+34
+00:03:01.220 --> 00:03:06.120
+pod se eu vir aqui eu vou falei o seguinte vou fazer melhor é
+
+35
+00:03:06.120 --> 00:03:15.360
+como ctr de it ver aqui de it é menos f em diné fazer aqui de novo e eu vou
+
+36
+00:03:15.360 --> 00:03:20.880
+executar que o apai novamente mas eu vou fazer o seguinte eu vou usar aqui o ótimo
+
+37
+00:03:20.880 --> 00:03:25.820
+certo pra o pa botar aqui o watch pra poder
+
+38
+00:03:25.820 --> 00:03:28.060
+a gente ver a coisa
+
+39
+00:03:28.060 --> 00:03:29.940
+que ia acontecendo, ó, ctrl
+
+40
+00:03:29.940 --> 00:03:32.020
+get pod, vou executar
+
+41
+00:03:32.020 --> 00:03:33.940
+aqui, o que que vai acontecer, ó, você vê que
+
+42
+00:03:33.940 --> 00:03:35.280
+ele tá aqui, ó, o status
+
+43
+00:03:35.280 --> 00:03:37.900
+create container, ele tá ali
+
+44
+00:03:37.900 --> 00:03:39.840
+mostrando o processo
+
+45
+00:03:39.840 --> 00:03:41.900
+de criação aqui do meu pod
+
+46
+00:03:41.900 --> 00:03:43.960
+você vê que ele foi do create container e foi
+
+47
+00:03:43.960 --> 00:03:45.760
+direto pro rani se
+
+48
+00:03:45.760 --> 00:03:53.020
+eu pegar aqui agora esse meu pode na cubicetl get pode e pegar que o nome
+
+49
+00:03:53.020 --> 00:04:01.660
+dele na indynex e para lá que está aqui e executar o cubicetl describe pode e dá
+
+50
+00:04:01.660 --> 00:04:07.620
+uma olhada aqui ó no describe ele também me dá aqui alguns eventos que aconteceram
+
+51
+00:04:07.620 --> 00:04:14.460
+justamente todo o processo você vê que aqui ó ele mostra o esquerdula ele mostra aqui o cuba
+
+52
+00:04:14.460 --> 00:04:21.220
+de né quem é que tá sendo responsável por esse processo a casa diz aqui o esquerdula ele diz
+
+53
+00:04:21.220 --> 00:04:25.240
+aqui tudo que tá acontecendo aqui no processo.
+
+54
+00:04:30.980 --> 00:04:31.440
+E conforme o pod vai evoluindo aqui na criação,
+
+55
+00:04:36.020 --> 00:04:36.420
+eu tenho os status que podem acontecer aqui com o meu pod.
+
+56
+00:04:39.740 --> 00:04:44.980
+Quando eu executo aqui o kubectl get pod, eu tenho aqui esses status que é importantíssimo você saber o que está acontecendo.
+
+57
+00:04:45.140 --> 00:04:50.780
+Então, a gente vai ver aqui primeiro os status, depois o que acontece com o container e depois as conditions.
+
+58
+00:04:51.040 --> 00:04:53.720
+O que pode estar também em relação a status do pod.
+
+59
+00:04:54.420 --> 00:04:55.740
+As condições do pod.
+
+60
+00:04:56.160 --> 00:04:57.980
+A primeira coisa aqui é o status.
+
+61
+00:04:57.980 --> 00:05:02.560
+O status me diz qual é o estado atual desse meu pod.
+
+62
+00:05:02.640 --> 00:05:06.460
+O que está acontecendo com o meu pod nesse exato momento?
+
+63
+00:05:06.620 --> 00:05:08.440
+Aqui ele está em running.
+
+64
+00:05:08.580 --> 00:05:13.220
+Em running quer dizer que o pod já foi vinculado no nó.
+
+65
+00:05:13.600 --> 00:05:16.500
+E todos os containers dele já foram criados.
+
+66
+00:05:16.880 --> 00:05:20.740
+Pelo menos um deles já foi criado e ainda está em execução.
+
+67
+00:05:21.000 --> 00:05:24.740
+Caso eu tenha aqui mais de um container dentro do meu pod.
+
+68
+00:05:24.880 --> 00:05:26.760
+É sempre legal você verificar
+
+69
+00:05:26.760 --> 00:05:33.340
+aqui, quantos containers você tem sendo criados aqui dentro do pod e quantos estão em ready,
+
+70
+00:05:33.480 --> 00:05:39.880
+quantos estão prontos. Você verificar isso aqui, você vai ver a saúde de execução do seu pod.
+
+71
+00:05:39.880 --> 00:05:45.940
+Aqui no restart, você vai ver sempre a quantidade de vezes que o container foi restartado
+
+72
+00:05:45.940 --> 00:05:52.420
+e a gente já sabe que isso acontece principalmente quando a gente trabalha com o Livreness Probe
+
+73
+00:05:52.420 --> 00:05:56.040
+e acontece algum erro ali no container, ele é restartado.
+
+74
+00:05:56.680 --> 00:06:02.420
+Ou caso o container tenha sido encerrado e você esteja lá com ele em Always On,
+
+75
+00:06:02.580 --> 00:06:04.400
+ele vai ser restartado também.
+
+76
+00:06:04.980 --> 00:06:07.800
+Então, é importante você entender essa mecânica.
+
+77
+00:06:08.280 --> 00:06:11.460
+Mas aqui no status, a gente já viu aqui o Running,
+
+78
+00:06:11.900 --> 00:06:14.200
+a gente já viu aqui o Container Creating,
+
+79
+00:06:14.620 --> 00:06:16.980
+mas eu tenho alguns outros estados aqui,
+
+80
+00:06:16.980 --> 00:06:22.840
+outros status que podem acontecer no meu ciclo de vida aqui no meu pod.
+
+81
+00:06:22.960 --> 00:06:28.120
+A primeira coisa que pode acontecer é o meu pod aqui, ele está em pending,
+
+82
+00:06:28.500 --> 00:06:30.460
+ele está pendente de criação.
+
+83
+00:06:30.880 --> 00:06:35.120
+Isso acontece muito quando eu não tenho um worker node
+
+84
+00:06:35.120 --> 00:06:39.020
+que atenda os requisitos para criar esse pod.
+
+85
+00:06:39.020 --> 00:06:43.720
+A gente já viu isso quando nós falamos lá sobre o resource request,
+
+86
+00:06:44.120 --> 00:06:48.340
+sobre o resource limit, quando eu especifiquei um resource request
+
+87
+00:06:48.340 --> 00:06:52.140
+para o meu pod e nenhum worker node
+
+88
+00:06:52.140 --> 00:06:55.920
+tinha capacidade computacional para
+
+89
+00:06:55.920 --> 00:06:59.620
+executar esse cara. Então, o meu pod
+
+90
+00:06:59.620 --> 00:07:03.760
+sempre vai entrar em pending quando o scheduler
+
+91
+00:07:03.760 --> 00:07:06.540
+recebe aqui uma especificação para
+
+92
+00:07:06.540 --> 00:07:15.120
+criar um pod e nenhum nenhum worker Node ele vai atender os requisitos então ele vai ser aceito
+
+93
+00:07:15.120 --> 00:07:27.260
+ali pelo kubernetes certo só que ele não vai ser executado e não vai ser criado até que algum worker node atenda esse requisito ali, certo?
+
+94
+00:07:27.740 --> 00:07:31.860
+Um outro ponto também muito importante que ele entra em pending é quando você está
+
+95
+00:07:31.860 --> 00:07:33.580
+baixando ali a imagem.
+
+96
+00:07:33.740 --> 00:07:39.840
+Quando você está ali baixando a imagem do container, ele vai ficar ali em pendente,
+
+97
+00:07:39.840 --> 00:07:42.960
+porque ele ainda está fazendo o processo de baixar a imagem.
+
+98
+00:07:43.040 --> 00:07:46.880
+Depois ele vai fazer a criação do container e por aí vai.
+
+99
+00:07:47.380 --> 00:07:53.060
+Depois eu tenho o momento em que o pod é encerrado com sucesso.
+
+100
+00:07:53.560 --> 00:08:01.040
+O meu pod executa todos os processos, os containers que estavam sendo executados.
+
+101
+00:08:01.040 --> 00:08:02.900
+E ele é encerrado.
+
+102
+00:08:02.900 --> 00:08:03.060
+sendo executados e ele é encerrado.
+
+103
+00:08:03.080 --> 00:08:04.960
+Aí ele entra em Completed.
+
+104
+00:08:04.940 --> 00:08:05.100
+Aí ele entra em Completed.
+
+105
+00:08:08.460 --> 00:08:11.200
+A gente vai ver o status Completed mais a fundo quando a gente estiver falando sobre Job e Cron Job,
+
+106
+00:08:11.580 --> 00:08:13.320
+que são um dos próximos tópicos.
+
+107
+00:08:13.420 --> 00:08:18.240
+Aí você vai entender melhor essa execução dos containers em Success.
+
+108
+00:08:18.240 --> 00:08:23.840
+Eu tenho o Faded, que é no caso onde o meu processo retorna com erro,
+
+109
+00:08:24.020 --> 00:08:27.420
+quando ele dá um Exit retornando um código diferente de zero. No meu processo retorna com erro, quando ele dá um exit retornando um código diferente de zero,
+
+110
+00:08:27.800 --> 00:08:31.800
+no success ele retorna zero, no fail ele não retorna zero.
+
+111
+00:08:32.100 --> 00:08:35.900
+E eu tenho o unknown, que aconteceu alguma falha, algum problema aqui,
+
+112
+00:08:36.340 --> 00:08:38.960
+mas não foi identificado o que aconteceu.
+
+113
+00:08:38.960 --> 00:08:49.240
+Esses são os possíveis status que você pode ter aqui no seu pod, alguns dos status que você pode ter aqui,
+
+114
+00:08:49.240 --> 00:08:56.680
+certo? É importante o seguinte também, eu vou deixar aqui embaixo na plataforma a tabela com
+
+115
+00:08:56.680 --> 00:09:06.100
+esses status e também a documentação referente lá no Kubernetes que fala sobre isso. É importante você também depois dar uma olhada, ok?
+
+116
+00:09:06.520 --> 00:09:09.840
+Além disso, eu tenho os status dos meus containers.
+
+117
+00:09:09.840 --> 00:09:14.840
+Os meus containers podem estar em um status de rating,
+
+118
+00:09:15.640 --> 00:09:17.840
+quando ele está esperando para ser executado,
+
+119
+00:09:18.660 --> 00:09:23.340
+nesse processo justamente de puxar a imagem para poder ser executado.
+
+120
+00:09:23.620 --> 00:09:25.640
+Eu tenho o running e o terminated.
+
+121
+00:09:25.880 --> 00:09:27.940
+Esses são os status dos containers.
+
+122
+00:09:28.520 --> 00:09:34.760
+O running está em execução e o terminated está ali já encerrado.
+
+123
+00:09:34.840 --> 00:09:38.000
+Para verificar o estado aqui do container, você pode vir aqui,
+
+124
+00:09:38.000 --> 00:09:50.380
+o kubectl get pod, pegar aqui o nome do pode e verificar no describe cubctl describe pode verificar aqui ó
+
+125
+00:09:50.380 --> 00:09:56.200
+aqui em cima onde eu tenho a definição do container eu tenho aqui o state e aí eu vou ter o
+
+126
+00:09:56.200 --> 00:10:00.520
+wait onde ele tá aguardando para ser criado normalmente quando ele tá nesse processo de
+
+127
+00:10:00.520 --> 00:10:06.900
+pull da imagem por aí vai eu tenho também aqui é running, que é quando ele está em execução.
+
+128
+00:10:07.640 --> 00:10:11.980
+E eu tenho aqui o terminated, que é quando ele foi encerrado.
+
+129
+00:10:12.360 --> 00:10:14.240
+Novamente, quando a gente fala sobre job,
+
+130
+00:10:15.060 --> 00:10:18.880
+e como é um job é onde esse cara vai ser realmente alterado,
+
+131
+00:10:18.960 --> 00:10:20.900
+ele vai entrar em terminated, certo?
+
+132
+00:10:20.900 --> 00:10:27.560
+Então, aqui eu vejo as informações do meu container agora os pod conditions são as
+
+133
+00:10:27.560 --> 00:10:34.340
+condições que o meu pod se encontra e eu consigo ver melhor é aqui também na
+
+134
+00:10:34.340 --> 00:10:42.560
+especificação mas eu vejo melhor aqui quando eu pego o meu pod o nome do meu
+
+135
+00:10:42.560 --> 00:10:47.600
+pod e faz o seguinte executa aqui com o kubectl get pod
+
+136
+00:10:47.600 --> 00:10:51.920
+e eu passo aqui menos o yaml. Aí, quando
+
+137
+00:10:51.920 --> 00:10:56.180
+eu quero verificar aqui o yaml, eu tenho aqui os status,
+
+138
+00:10:56.320 --> 00:10:59.560
+aí eu consigo ver as conditions. E aí eu tenho
+
+139
+00:10:59.560 --> 00:11:03.160
+quando ele é inicializado, quando ele está passando pelo processo
+
+140
+00:11:03.160 --> 00:11:09.780
+de inicialização, ele está começando a inicializar os containers eu tenho quando ele está
+
+141
+00:11:09.780 --> 00:11:13.720
+pronto que é o ready certo quando eu tenho quando o meu container está pronto
+
+142
+00:11:13.720 --> 00:11:18.880
+para ser executado e está apto a atender as solicitações do container quando eu
+
+143
+00:11:18.880 --> 00:11:24.000
+tenho aqui o container ready quando ele está aqui já com os containers prontos em
+
+144
+00:11:24.000 --> 00:11:25.200
+execução eu tenho aqui o podscheduled quando ele foi atribu os containers prontos em execução.
+
+145
+00:11:28.980 --> 00:11:29.440
+Eu tenho aqui o pod scheduled, quando ele foi atribuído a um nó.
+
+146
+00:11:32.280 --> 00:11:32.400
+E eu tenho o pod ready to start container,
+
+147
+00:11:35.080 --> 00:11:35.220
+que é quando ele está pronto para estartar o container.
+
+148
+00:11:38.880 --> 00:11:39.500
+De novo, todos esses status, todas essas informações,
+
+149
+00:11:44.080 --> 00:11:48.140
+eu vou colocar as tabelas aí embaixo junto com o link da documentação. Aqui é para você entender os estados e todo
+
+150
+00:11:48.140 --> 00:11:52.360
+o ciclo de vida que pode ter os pods e os containers.
+
+151
+00:11:52.540 --> 00:11:55.820
+Aqui embaixo também, ele aparece as informações
+
+152
+00:11:55.820 --> 00:12:00.060
+aqui dos meus containers. Essa parte
+
+153
+00:12:00.060 --> 00:12:04.260
+de status aqui do manifesto ajuda bastante você entender
+
+154
+00:12:04.260 --> 00:12:06.860
+o que está acontecendo aqui com os pods, certo?
+
+155
+00:12:07.200 --> 00:12:13.660
+Então agora que você entendeu aqui esses status, entendeu os containers, vamos seguir aqui para falar
+
+156
+00:12:13.660 --> 00:12:21.220
+sobre como eu consigo gerenciar e interceptar o ciclo de vida e entender como o processo é executado
+
+157
+00:12:21.220 --> 00:12:23.360
+no container e como eu faço para encerrar.
+

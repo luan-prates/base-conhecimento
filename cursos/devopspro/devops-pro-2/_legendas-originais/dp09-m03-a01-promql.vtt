@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.440
+Agora que você instalou já o Prometheus no seu ambiente e já sabe como coletar as métricas da sua aplicação,
+
+2
+00:00:08.000 --> 00:00:10.300
+chegou a hora de consultar essas métricas.
+
+3
+00:00:10.640 --> 00:00:13.860
+E para coletar essas métricas, nós vamos utilizar o PromQL.
+
+4
+00:00:13.860 --> 00:00:18.200
+O PromQL é uma linguagem de consulta criada para o Prometheus.
+
+5
+00:00:18.620 --> 00:00:22.820
+Ele se baseia em você pegar o nome da métrica que você quer coletar,
+
+6
+00:00:23.100 --> 00:00:27.080
+essa que aparece lá no metrics da aplicação,
+
+7
+00:00:27.700 --> 00:00:35.260
+e você selecionar ele filtrando baseado nas labels que você utilizou na coleta das métricas,
+
+8
+00:00:35.300 --> 00:00:37.300
+que você criou na coleta das métricas.
+
+9
+00:00:37.880 --> 00:00:41.720
+É claro que você pode criar subqueries, você pode criar funções,
+
+10
+00:00:42.040 --> 00:00:46.440
+você pode fazer várias manipulações com esse dado,
+
+11
+00:00:46.640 --> 00:00:48.660
+assim como você faz com o SQL.
+
+12
+00:00:49.160 --> 00:00:50.540
+Você deve estar se perguntando,
+
+13
+00:00:50.640 --> 00:00:54.140
+pô Fabrício, mas eu vou ter que aprender outra linguagem de consulta?
+
+14
+00:00:55.000 --> 00:01:02.000
+Vai, mas cara, relaxa, o PROMQL pode parecer difícil no início, mas é tranquilo.
+
+15
+00:01:02.500 --> 00:01:07.080
+E o PROMQL é tranquilo e o PRONQL ele é a base do logql que é uma linguagem de
+
+16
+00:01:07.080 --> 00:01:15.120
+consulta para logs utilizada pelo lock que a gente vai ver no próximo módulo. Então relaxa e vamos
+
+17
+00:01:15.120 --> 00:01:21.240
+curtir aí aprendendo o PRONQL. Eu tenho aqui a nossa aplicação rodando, está rodando aqui no
+
+18
+00:01:21.240 --> 00:01:32.300
+docker, aqui ó eu tenho as minhas métricas já da aplicação rodando api e aqui no caso eu tenho o do mongo db e aqui eu tenho a tela de consulta do
+
+19
+00:01:32.300 --> 00:01:36.920
+prometeus novamente essa tela aqui ela não é ideal
+
+20
+00:01:36.920 --> 00:01:49.240
+para você trabalhar no seu dia a dia mas o que a gente vai fazer aqui estudando o PROMQL ele tá de bom tamanho vai ajudar bastante a gente
+
+21
+00:01:49.240 --> 00:01:57.400
+então vamos ficar por aqui o primeiro passo é nós vemos justamente qual a métrica que eu quero
+
+22
+00:01:57.400 --> 00:02:05.000
+consultar aqui eu tenho várias métricas na cada uma dessas aqui é uma métrica. E esse aqui é o nome da métrica que eu quero consultar.
+
+23
+00:02:05.500 --> 00:02:07.840
+Tanto que você vê que tem as labels aqui também.
+
+24
+00:02:07.840 --> 00:02:12.840
+E eu vou consultar primeiro o HTTP.
+
+25
+00:02:13.560 --> 00:02:17.620
+Você vê que ele também tem um autocomplete.
+
+26
+00:02:18.280 --> 00:02:19.160
+Request.
+
+27
+00:02:21.320 --> 00:02:22.860
+Cadê? Cadê? Cadê?
+
+28
+00:02:22.920 --> 00:02:23.240
+Aqui, olha.
+
+29
+00:02:23.380 --> 00:02:31.280
+Request Received Total. Então, eu vou consultar essa métrica aqui executo aqui
+
+30
+00:02:31.280 --> 00:02:50.800
+ó você vê que ele tá me mostrando dois valores ele tá me mostrando o valor com aqui o código 200 e aqui o código 404 só que eu não tô fazendo requisições nessa aplicação tá parada
+
+31
+00:02:50.800 --> 00:02:57.160
+para a gente começar a ter algumas métricas mais interessantes eu vou executar aqui um comando
+
+32
+00:02:57.160 --> 00:03:06.080
+best deixa eu pegar ele aqui ó onde eu vou entrar em um loop infinito, executando aqui um cronco, listando o produto.
+
+33
+00:03:06.340 --> 00:03:09.360
+Não vai ter nenhum produto lá, porque eu não inseri nada,
+
+34
+00:03:09.520 --> 00:03:15.040
+mas eu vou ter ali um loop de consulta que vai gerar ali uma quantidade de acesso
+
+35
+00:03:15.040 --> 00:03:20.360
+para a gente poder ver aqui a coisa evoluindo.
+
+36
+00:03:20.660 --> 00:03:27.320
+Aqui eu estou dando um sleep, então eu vou fazer essa requisição de um em um segundo, mais ou menos, e aqui eu estou dando um sleep então eu vou fazer essa requisição de um em um segundo mais ou menos
+
+37
+00:03:27.320 --> 00:03:35.780
+e aqui estou finalizando executo ele vai começar a consultar pra mim e essas métricas aqui do
+
+38
+00:03:35.780 --> 00:03:49.500
+prometeu vão começar a mudar aqui ó já começou e agora já começou a mostrar consultas no controle de produto, porque eu estou consultando lá a lista de produtos.
+
+39
+00:03:49.740 --> 00:03:55.760
+E você nota que cada vez que eu executo, ele vai somando cada vez mais.
+
+40
+00:03:56.000 --> 00:03:57.040
+Deixa eu ver.
+
+41
+00:03:57.660 --> 00:04:02.600
+Ele está somando cada vez mais o valor.
+
+42
+00:04:03.040 --> 00:04:03.860
+Isso por quê?
+
+43
+00:04:03.860 --> 00:04:07.980
+Porque esse dado aqui que ele é como um ativo ele vai
+
+44
+00:04:07.980 --> 00:04:13.620
+sempre somando vai sempre acrescentando a quantidade de requisições já que a
+
+45
+00:04:13.620 --> 00:04:19.380
+quantidade de requisições que eu fiz não diminui e pra saber quanto eu fiz naquele
+
+46
+00:04:19.380 --> 00:04:27.860
+exato momento em um instante no tempo eu consigo mudar aqui ó eu venho aqui coloco o tempo que eu fiz
+
+47
+00:04:27.860 --> 00:04:35.600
+essa consulta tanto que eu o espaço de tempo que eu fiz a consulta eu estou querendo consultar você
+
+48
+00:04:35.600 --> 00:04:45.720
+vê que aqui ó ele já não ainda não tem o controle produto porque foi antes de eu executar o comando bash. Se eu tirar aqui, ele vai para o instante atual novamente.
+
+49
+00:04:46.060 --> 00:04:46.320
+Olha lá.
+
+50
+00:04:46.920 --> 00:04:49.100
+Deixa ele executar mais vezes.
+
+51
+00:04:49.620 --> 00:04:51.900
+Eu tenho um gráfico também aqui.
+
+52
+00:04:52.760 --> 00:04:54.920
+Você vê que ele está bem íngreme,
+
+53
+00:04:55.060 --> 00:04:58.420
+porque eu botei para ele exibir um período de uma hora.
+
+54
+00:04:58.420 --> 00:05:00.000
+Se eu diminuir esse cara,
+
+55
+00:05:00.180 --> 00:05:04.240
+ele vai ficando com uma curva mais suave,
+
+56
+00:05:11.020 --> 00:05:11.140
+ele vai ficando com uma curva mais suave, porque eu estou diminuindo o intervalo que eu quero visualizar aqui no gráfico.
+
+57
+00:05:16.360 --> 00:05:17.220
+Quanto mais eu colocar, mais íngreme vai ficar, porque ele tem que me mostrar esse espaço de tempo maior.
+
+58
+00:05:21.520 --> 00:05:25.060
+E aqui embaixo eu tenho justamente os resultados que ele me retornou. Esse formato de resultado aqui,
+
+59
+00:05:28.000 --> 00:05:31.160
+onde eu tenho uma consulta com as labels especificando qual é a métrica,
+
+60
+00:05:31.160 --> 00:05:34.660
+qual é a origem dessa métrica,
+
+61
+00:05:34.940 --> 00:05:37.600
+é o que a gente chama de instant vector,
+
+62
+00:05:38.080 --> 00:05:40.420
+porque eu tenho o resultado da query
+
+63
+00:05:40.420 --> 00:05:42.380
+e eu tenho um valor único.
+
+64
+00:05:42.980 --> 00:05:44.280
+É um exato momento.
+
+65
+00:05:44.500 --> 00:05:45.280
+É o instant vector, porque é o valor daquele instante. query e eu tenho um valor único. É um exato momento. É um o
+
+66
+00:05:45.280 --> 00:05:51.940
+porque é o valor daquele instante. Beleza. Então, aqui eu
+
+67
+00:05:51.940 --> 00:05:57.520
+consigo pegar esses valores. Mas, cara, ele tá me retornando
+
+68
+00:05:57.520 --> 00:06:01.420
+vários valores, como se fosse uma tabela do banco de dados.
+
+69
+00:06:01.420 --> 00:06:08.580
+Eu quero retornar agora filtrando só pelos códigos que foram executados
+
+70
+00:06:08.580 --> 00:06:17.940
+com sucesso onde eu tenho aqui o código 200 sem problema eu consigo fazendo uma seleção e a
+
+71
+00:06:17.940 --> 00:06:25.720
+seleção funciona abrindo aqui as minhas chaves e colocando aqui, code igual a 200
+
+72
+00:06:25.720 --> 00:06:27.520
+olha lá
+
+73
+00:06:27.520 --> 00:06:29.960
+ele vai começar a filtrar
+
+74
+00:06:29.960 --> 00:06:32.340
+a partir desses valores que eu coloco
+
+75
+00:06:32.340 --> 00:06:34.060
+a mesma coisa
+
+76
+00:06:34.060 --> 00:06:36.400
+se eu colocar aqui, method
+
+77
+00:06:36.400 --> 00:06:38.160
+igual a
+
+78
+00:06:38.800 --> 00:06:40.580
+get
+
+79
+00:06:40.580 --> 00:06:42.560
+olha lá, aí vai me mostrar
+
+80
+00:06:42.560 --> 00:06:43.520
+todos, no caso
+
+81
+00:06:43.520 --> 00:06:47.620
+que eu estou executando com o método get no caso todos aqui
+
+82
+00:06:47.620 --> 00:06:54.640
+né então não ajuda muito mas vamos fazer o seguinte vamos consultar uma outra métrica
+
+83
+00:06:54.640 --> 00:07:11.520
+agora eu vou consultar aqui do mongodb mongodbunders for counter total agora eu quero ver a o número total de comandos de
+
+84
+00:07:11.520 --> 00:07:20.760
+consulta eu fiz no mongol de bbq me mostra que ela tá e comand elite get more query update e
+
+85
+00:07:20.760 --> 00:07:28.640
+vai me mostrando todos os comandos todos os tipos tipos de consulta, de execuções que eu posso fazer no MongoDB,
+
+86
+00:07:29.140 --> 00:07:30.440
+e ele vai me mostrando o tipo.
+
+87
+00:07:30.440 --> 00:07:37.580
+Eu quero filtrar agora pelo tipo, vou botar aqui o type, igual a query.
+
+88
+00:07:38.380 --> 00:07:40.280
+Eu quero só ver as consultas.
+
+89
+00:07:41.020 --> 00:07:47.660
+Ele mostra para mim somente as consultas. Ele mostra para mim somente as consultas e o
+
+90
+00:07:47.660 --> 00:07:52.940
+prompt.erl ele também aceita negação. Se eu colocar aqui não igual ele vai
+
+91
+00:07:52.940 --> 00:08:00.340
+mostrar todos menos o que é de comando query. E ele também aceita uma outra
+
+92
+00:08:00.340 --> 00:08:08.460
+forma que é baseada em expressões regulares eu posso por exemplo tirar aqui botar um tio e
+
+93
+00:08:08.460 --> 00:08:19.800
+colocar aqui ó query e o comand a lá ele vai aceitar para mim esse comando porque eu tô
+
+94
+00:08:19.800 --> 00:08:27.380
+utilizando uma expressão regular também aceita a negação eu posso colocar aqui e ele vai listar para mim
+
+95
+00:08:27.380 --> 00:08:31.900
+só os valores que não fazem parte daquela
+
+96
+00:08:31.900 --> 00:08:35.680
+expressão regular, beleza, eu consegui aqui
+
+97
+00:08:35.680 --> 00:08:40.260
+trabalhar com o instant vector, retornando para mim esses resultados
+
+98
+00:08:40.260 --> 00:08:44.000
+posso inclusive aqui verificar também no gráfico
+
+99
+00:08:44.740 --> 00:08:50.500
+mas cara, dessa forma aqui eu tô mostrando um valor
+
+100
+00:08:50.500 --> 00:08:58.240
+exato daquele exato momento e em alguns casos eu posso querer um range de tempo eu posso ter
+
+101
+00:08:58.240 --> 00:09:05.780
+que pegar as métricas de um período por exemplo de um minuto nos de um minuto. Os últimos um minuto.
+
+102
+00:09:05.880 --> 00:09:11.340
+Eu quero pegar as métricas dos instantes dos últimos um minuto.
+
+103
+00:09:11.960 --> 00:09:15.060
+Então, dessa forma aqui, eu não consigo.
+
+104
+00:09:15.320 --> 00:09:19.660
+Porque eu só trabalho com o momento daquele instante.
+
+105
+00:09:19.900 --> 00:09:21.600
+Com aquele momento exato.
+
+106
+00:09:21.600 --> 00:09:29.720
+E para trabalhar com o range vector, eu vou utilizar aqui um colchetes
+
+107
+00:09:29.720 --> 00:09:39.820
+eu abro aqui o colchetes um minuto e ele vai me dar as métricas exatamente do range de
+
+108
+00:09:39.820 --> 00:09:45.860
+um minuto ele vai pegar as métricas que aconteceram naquele range de tempo.
+
+109
+00:09:57.660 --> 00:09:58.760
+Pô Fabrício, beleza, ele mostrou aqui vários, no caso aqui tem 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
+
+110
+00:10:01.660 --> 00:10:02.160
+Por que ele me deu 12 amostras?
+
+111
+00:10:05.940 --> 00:10:08.520
+Porque lá na configuração do meu Prometheus deixa eu até pegar aqui o arquivo pra gente ver
+
+112
+00:10:08.520 --> 00:10:10.820
+aqui ó
+
+113
+00:10:10.820 --> 00:10:12.500
+eu coloquei
+
+114
+00:10:12.500 --> 00:10:13.940
+o Scrap Interval
+
+115
+00:10:13.940 --> 00:10:15.660
+aqui no caso King
+
+116
+00:10:15.660 --> 00:10:18.300
+mas aqui ó, o Scrap Interval da API
+
+117
+00:10:18.300 --> 00:10:19.680
+e do Mongo Exporter
+
+118
+00:10:19.680 --> 00:10:21.580
+estão em 5 segundos
+
+119
+00:10:21.580 --> 00:10:24.460
+então ele vai me mostrar todas as amostras
+
+120
+00:10:24.460 --> 00:10:27.740
+que ele fez desses intervalos, no caso 5 então vai me mostrar todas as amostras que ele fez nesses intervalos no
+
+121
+00:10:27.740 --> 00:10:35.480
+caso 5 segundos vai me mostrar 12 se eu utilizar alguma métrica do prometeu ele já vai diminuir
+
+122
+00:10:35.480 --> 00:10:46.620
+porque que os craque intervalo é de 15 segundos quer ver vamos dar uma olhada aqui deixa eu botar esse cara pra cá ea gente consegue ver também do prometeu
+
+123
+00:10:46.620 --> 00:10:56.680
+prometeu prometeu http duration seco http request total
+
+124
+00:10:56.680 --> 00:11:02.080
+por exemplo tá aqui eu tenho um retorno como um instante vector agora vou
+
+125
+00:11:02.080 --> 00:11:05.180
+utilizar aqui o range vector.
+
+126
+00:11:05.820 --> 00:11:07.540
+Olha lá, ele já me mostrou 4.
+
+127
+00:11:07.760 --> 00:11:08.200
+Por quê?
+
+128
+00:11:08.480 --> 00:11:10.940
+Porque ele está coletando de 15 em 15 segundos.
+
+129
+00:11:11.640 --> 00:11:17.840
+Caso você queira mudar esses intervalos, essas amostragens,
+
+130
+00:11:18.180 --> 00:11:28.760
+você consegue colocando aqui a especificação do qual intervalo você quer lá e ele vai lá e muda para
+
+131
+00:11:28.760 --> 00:11:38.960
+mim aqui no caso não aconteceu mas se eu colocar um valor aqui que não seja é um número redondo
+
+132
+00:11:38.960 --> 00:11:47.800
+ele gere aqui um número que não não consiga gerar essa métrica de um número redondo ele pode me dar
+
+133
+00:11:47.800 --> 00:12:00.700
+valores decimais tá então pô mas eu vou ter ali é sei lá eu tive 2,3 request naquele momento isso
+
+134
+00:12:00.700 --> 00:12:05.700
+pode acontecer porque quando você tá utilizando o intervalo diferente do que ele está coletando,
+
+135
+00:12:06.240 --> 00:12:09.840
+o Prometheus faz uma interpolação dos valores.
+
+136
+00:12:09.840 --> 00:12:14.740
+Então, pode dar um valor que não é preciso, é um valor quebrado.
+
+137
+00:12:15.300 --> 00:12:16.580
+Isso pode acontecer.
+
+138
+00:12:17.160 --> 00:12:22.800
+Eu recomendo você utilizar o intervalo que você setou lá no Scrap Interval.
+
+139
+00:12:29.240 --> 00:12:38.600
+intervalo que você setou lá no scrap interval, certo? Então aqui eu consigo pegar esse intervalo de tempo do... esse range de tempo utilizando o range vector. Só que se você perceber aqui no
+
+140
+00:12:38.600 --> 00:12:45.480
+gráfico, olha lá, ele diz para mim que não consegue mostrar esse valor.
+
+141
+00:12:45.660 --> 00:12:45.960
+Por quê?
+
+142
+00:12:46.220 --> 00:12:48.640
+Porque eu estou trabalhando com um range de valores.
+
+143
+00:12:48.740 --> 00:12:53.300
+Eu estou trabalhando com vários valores para o mesmo resultado de query.
+
+144
+00:12:54.020 --> 00:12:57.180
+E não dá para montar isso no gráfico.
+
+145
+00:12:57.180 --> 00:13:02.260
+Eu só consigo montar no gráfico quando eu utilizo o instant vector.
+
+146
+00:13:02.800 --> 00:13:10.580
+Fora o seguinte, beleza, eu tenho esses valores aqui, mas, cara, como é que eu consigo, por exemplo,
+
+147
+00:13:10.580 --> 00:13:27.260
+saber quantas requisições por segundo eu tive nesse intervalo de um minuto? Aqui eu não conseguiria fazer, eu teria que fazer uma fórmula matemática aqui para isso. Mas o Prometheus, já pensando nisso,
+
+148
+00:13:27.260 --> 00:13:32.260
+ele tem algumas funções que ajudam a criar essas consultas.
+
+149
+00:13:32.940 --> 00:13:35.760
+Para trabalhar com funções no Prometheus,
+
+150
+00:13:36.260 --> 00:13:39.680
+você tem aqui uma lista de funções que você pode utilizar.
+
+151
+00:13:40.100 --> 00:13:43.560
+Aqui no caso, querendo funções.
+
+152
+00:13:44.520 --> 00:13:50.440
+Aqui, tem a lista de funções que você pode utilizar e as mais
+
+153
+00:13:50.440 --> 00:13:59.120
+utilizadas no caso aqui que eu pelo menos utilizo mais é o rei que vai calcular para mim é a média
+
+154
+00:13:59.120 --> 00:14:07.300
+de chamadas por segundo certo aqui ó você vê que ele utiliza o rate dentro da query.
+
+155
+00:14:07.600 --> 00:14:10.280
+Você coloca a query dentro dessa função.
+
+156
+00:14:10.860 --> 00:14:12.200
+E eu uso também muito
+
+157
+00:14:12.200 --> 00:14:13.700
+o sum, que ele vai
+
+158
+00:14:13.700 --> 00:14:15.500
+somar os valores.
+
+159
+00:14:16.280 --> 00:14:18.180
+Vamos dar uma olhada aqui. Por exemplo,
+
+160
+00:14:18.180 --> 00:14:20.180
+deixa eu voltar aqui a query
+
+161
+00:14:20.180 --> 00:14:22.360
+e botar
+
+162
+00:14:22.360 --> 00:14:23.640
+aqui o request
+
+163
+00:14:23.640 --> 00:14:32.660
+received total. Vou botar aqui o requestReceivedTotal, botar aqui um minuto, beleza, e aqui eu vou usar o rate,
+
+164
+00:14:32.660 --> 00:14:47.680
+ele vai me dar mais ou menos a média de chamadas naquele intervalo, se eu aumentar aqui o intervalo, ele também me dá, baseado num intervalo maior.
+
+165
+00:14:48.180 --> 00:14:54.440
+Aqui ele vai me dar um valor muito aproximado, porque eu estou fazendo aquela chamada por segundo, né?
+
+166
+00:14:54.860 --> 00:15:05.260
+E aqui, no caso, ele está, se eu somar aqui, ele vai me dar mais ou menos aí um, por volta de uma chamada por segundo. Pode ser um valor um pouquinho menor realmente,
+
+167
+00:15:05.400 --> 00:15:11.920
+porque eu tenho ali um delay até a chamada bater no servidor.
+
+168
+00:15:12.480 --> 00:15:15.100
+Mas aí o valor é bem aproximado.
+
+169
+00:15:15.100 --> 00:15:21.780
+Só que o valor aqui está me mostrando um valor individual,
+
+170
+00:15:21.900 --> 00:15:28.620
+porque eu não estou recebendo aqui todas essas chamadas no gráfico eu consigo
+
+171
+00:15:28.620 --> 00:15:36.620
+ver também mas eu quero ver o total disso para conseguir ver o total eu posso utilizar justamente
+
+172
+00:15:36.620 --> 00:15:47.000
+o santo ou Fabrício eu posso utilizar uma função dentro da outra pode não tem problema nenhum a lá e está mostrando 89 aqui mais ou menos
+
+173
+00:15:47.000 --> 00:15:56.920
+na 90 e 0.9 é um valor de quase próximo de um segundo realmente mas não só você
+
+174
+00:15:56.920 --> 00:16:02.860
+consegue utilizar esse essa soma como você também consegue utilizar o
+
+175
+00:16:02.860 --> 00:16:05.460
+agrupamento porque se você reparar aqui
+
+176
+00:16:05.460 --> 00:16:11.460
+ó eu perdi o valor da da label porque ele deu simplesmente a soma eu quero
+
+177
+00:16:11.460 --> 00:16:17.100
+somar utilizando uma label como se fosse o groupby do SQL então bota aqui ó
+
+178
+00:16:17.100 --> 00:16:30.620
+sumby job a lá aí ele me dá aqui a soma bonitinho se eu tivesse aqui outras aplicações rodando ele já mostraria
+
+179
+00:16:30.620 --> 00:17:14.280
+aqui também as outras aplicações os outros Jobs utilizando esse mesmo valor claro por exemplo do mundo era a mão o pior é o de b o pk um calma a conta aqui ó aqui no caso eu botei vai jovem mas por exemplo se
+
+180
+00:17:14.280 --> 00:17:25.240
+eu botar aqui vai tá aí ele vai somar para mim pelos tipos que eu tô utilizando. Ele me mostra no gráfico também.
+
+181
+00:17:26.580 --> 00:17:27.900
+Então é assim que eu trabalho com o Pronter.
+
+182
+00:17:28.140 --> 00:17:30.780
+Eu posso sempre trabalhar com os elementos
+
+183
+00:17:30.780 --> 00:17:32.960
+das métricas,
+
+184
+00:17:33.660 --> 00:17:35.020
+filtrar com as labels
+
+185
+00:17:35.020 --> 00:17:36.660
+e utilizar as funções
+
+186
+00:17:36.660 --> 00:17:38.640
+de forma que eu também consigo
+
+187
+00:17:38.640 --> 00:17:40.680
+agrupar os valores
+
+188
+00:17:40.680 --> 00:17:42.300
+corretos das métricas
+
+189
+00:17:42.300 --> 00:17:43.240
+da minha aplicação.
+

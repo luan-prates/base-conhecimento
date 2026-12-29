@@ -1,0 +1,1162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.860
+Bom, então agora a gente vai criar aqui o nosso banco de dados utilizando o Terraform.
+
+2
+00:00:05.500 --> 00:00:09.140
+O banco de dados que eu vou criar aqui vai ser o MySQL.
+
+3
+00:00:09.880 --> 00:00:15.880
+E eu vou criar o banco de dados com uma única instância vinculada a uma zona de disponibilidade.
+
+4
+00:00:15.880 --> 00:00:20.800
+Então eu vou ter que criar aqui a VPC, definir que eu vou utilizar o MySQL.
+
+5
+00:00:21.320 --> 00:00:46.080
+E outro ponto importante é que eu vou deixar esse banco de dados aqui primeiro de forma pública, para poder acessar aqui e poder fazer o teste, depois eu vou mostrar como fazer isso de forma privada, então vamos lá, vamos fazer aqui, deixa eu compartilhar aqui a minha tela, eu vou abrir aqui o VS Code, para a gente já começar aqui criando o projeto Terraform
+
+6
+00:00:46.080 --> 00:00:47.920
+e aqui eu vou começar
+
+7
+00:00:47.920 --> 00:00:50.020
+como eu sempre começo o projeto
+
+8
+00:00:50.020 --> 00:00:51.580
+Terraform, eu já tenho aqui
+
+9
+00:00:51.580 --> 00:00:53.720
+definido o AWS
+
+10
+00:00:53.720 --> 00:00:55.900
+CLI, já está tudo configurado
+
+11
+00:00:55.900 --> 00:00:57.920
+e a gente vai definir
+
+12
+00:00:57.920 --> 00:00:59.700
+aqui primeiro os
+
+13
+00:00:59.700 --> 00:01:02.040
+providers, eu vou colocar aqui
+
+14
+00:01:02.040 --> 00:01:03.940
+o providers.tf, deixa eu
+
+15
+00:01:03.940 --> 00:01:10.940
+aumentar aqui um pouquinho para ficar melhor de visualizar, eu acho que assim é melhor.
+
+16
+00:01:10.940 --> 00:01:30.020
+E eu vou fazer o seguinte, eu vou vir na documentação do provider da AWS e vou copiar aqui a configuração inicial, como eu fiz isso algumas vezes aqui já com você e agora eu vou ver aqui
+
+17
+00:01:30.020 --> 00:01:37.460
+e vou definir a região na de novo como eu já fiz aqui algumas vezes eu vou deixar aqui hardcode
+
+18
+00:01:37.460 --> 00:01:45.120
+mais você pode colocar variable sem problema nenhum vou botar aqui o sist1, certo?
+
+19
+00:01:45.820 --> 00:01:46.820
+E vamos lá.
+
+20
+00:01:47.280 --> 00:01:53.480
+Beleza, definido aqui o provider, agora eu preciso fazer as configurações de rede,
+
+21
+00:01:53.860 --> 00:01:55.880
+ou seja, definir a minha VPC.
+
+22
+00:01:56.360 --> 00:01:59.640
+Aqui eu vou utilizar o módulo de VPC.
+
+23
+00:01:59.640 --> 00:02:05.320
+Eu vou criar uma VPC aqui utilizando o módulo que a gente já usou aqui algumas vezes.
+
+24
+00:02:05.780 --> 00:02:10.200
+Então, eu vou definir aqui a VPC.tf, certo?
+
+25
+00:02:10.280 --> 00:02:14.580
+Vai ser o meu arquivo com a configuração da VPC.
+
+26
+00:02:14.580 --> 00:02:18.020
+E eu também depois vou adicionar aqui também o Security Group.
+
+27
+00:02:18.200 --> 00:02:19.700
+Então, vamos lá.
+
+28
+00:02:19.840 --> 00:02:22.780
+Deixa eu pegar aqui agora na documentação.
+
+29
+00:02:23.240 --> 00:02:26.460
+Abrir aqui a documentação do meu módulo,
+
+30
+00:02:26.920 --> 00:02:29.800
+e eu vou copiar aqui essa estrutura inicial.
+
+31
+00:02:30.160 --> 00:02:33.700
+Você vê que essa parte de VPC é muito parecida, né?
+
+32
+00:02:34.140 --> 00:02:42.880
+Então, aqui também, quase que eu dou mole aqui, eu pegar aqui a versão que eu vou utilizar, certo?
+
+33
+00:02:43.420 --> 00:02:45.520
+Boa prática, eu vou colocar aqui a versão.
+
+34
+00:02:46.040 --> 00:02:51.740
+Vou mudar aqui o nome para aula RDSVPC.
+
+35
+00:02:52.640 --> 00:02:55.980
+E aqui eu vou deixar o CiderBlock dessa forma,
+
+36
+00:02:56.460 --> 00:02:58.540
+a iSubnet também vou deixar dessa forma.
+
+37
+00:02:59.100 --> 00:03:01.660
+Pô, Fabrício, mas a gente vai trabalhar com um público,
+
+38
+00:03:01.940 --> 00:03:03.720
+pô, eu vou deixar aqui o privado também.
+
+39
+00:03:04.260 --> 00:03:06.480
+Aqui é mais como uma referência.
+
+40
+00:03:06.620 --> 00:03:08.020
+A gente vai, num cenário
+
+41
+00:03:08.020 --> 00:03:09.940
+produtivo, que depois
+
+42
+00:03:09.940 --> 00:03:11.720
+vou mostrar para vocês aqui com Kubernetes
+
+43
+00:03:11.720 --> 00:03:12.700
+e tudo mais,
+
+44
+00:03:13.400 --> 00:03:16.280
+eu teria aqui o privado e o público.
+
+45
+00:03:16.460 --> 00:03:18.060
+No caso aqui, a gente só vai usar o público.
+
+46
+00:03:18.180 --> 00:03:20.020
+Mas eu vou deixar aqui o privado também,
+
+47
+00:03:20.020 --> 00:03:21.640
+não tem problema nenhum, até porque
+
+48
+00:03:21.640 --> 00:03:23.980
+depois a gente vai colocar isso privado
+
+49
+00:03:23.980 --> 00:03:25.280
+também.
+
+50
+00:03:28.260 --> 00:03:28.520
+Então, aqui eu vou deixar dessa forma.
+
+51
+00:03:31.300 --> 00:03:31.380
+Vou só tirar aqui o VPN Gateway, certo?
+
+52
+00:03:34.680 --> 00:03:35.240
+Vou tirar aqui essa tag, ok?
+
+53
+00:03:36.540 --> 00:03:37.300
+E, beleza.
+
+54
+00:03:43.540 --> 00:03:43.940
+Então, aqui no caso, eu só vou alterar também para ser o SIST1, certo?
+
+55
+00:03:47.040 --> 00:03:47.520
+Aqui, o SIST1, Certo? Aqui, ó. O SIST1.
+
+56
+00:03:48.000 --> 00:03:48.280
+Beleza?
+
+57
+00:03:49.480 --> 00:03:50.320
+Dessa forma aqui.
+
+58
+00:03:53.460 --> 00:03:53.680
+E agora, o que eu vou fazer aqui?
+
+59
+00:03:55.000 --> 00:03:55.120
+Nesse cenário.
+
+60
+00:03:57.540 --> 00:03:58.080
+Deixa eu botar aqui primeiro para formatar.
+
+61
+00:03:58.480 --> 00:03:59.020
+Certo?
+
+62
+00:03:59.500 --> 00:03:59.940
+Beleza.
+
+63
+00:04:01.360 --> 00:04:01.580
+Coloquei aqui a VPC.
+
+64
+00:04:02.940 --> 00:04:03.180
+E agora, o que eu vou fazer?
+
+65
+00:04:04.060 --> 00:04:04.220
+Nesse cenário aqui.
+
+66
+00:04:08.680 --> 00:04:09.140
+Eu vou criar também o meu Security Group, meu grupo de segurança.
+
+67
+00:04:11.320 --> 00:04:11.460
+Ah, Fabrício, o RDS também tem Security Group?
+
+68
+00:04:17.280 --> 00:04:20.020
+Tem, assim como o EC2 tem, assim como o ECS tem e o Kubernetes também. Aqui eu também vou definir o meu Security Group.
+
+69
+00:04:20.340 --> 00:04:26.320
+Como eu vou trabalhar com o MySQL, eu vou liberar a porta 3306.
+
+70
+00:04:26.500 --> 00:04:30.900
+Eu vou botar o Ingress a 3306 e o Igress eu vou deixar qualquer porta.
+
+71
+00:04:31.740 --> 00:04:32.660
+Então, beleza.
+
+72
+00:04:32.840 --> 00:04:47.440
+Eu vou botar aqui a c vir aqui a documentação e vou
+
+73
+00:04:47.440 --> 00:04:58.240
+procurar aqui o security security group certo e aí a gente vai procurar aqui deixou baixar aqui
+
+74
+00:04:58.240 --> 00:05:06.880
+e aqui ó security group E aí eu vou pegar aqui essa estrutura inicial, certo?
+
+75
+00:05:07.300 --> 00:05:09.440
+E vou colocar aqui.
+
+76
+00:05:10.000 --> 00:05:16.680
+E aí eu vou botar aqui o nome de RDS underscore security group.
+
+77
+00:05:17.160 --> 00:05:43.400
+E aí eu vou botar aqui também RDS Security Group. Eu coloco aqui Security Group do banco de dados.
+
+78
+00:05:44.660 --> 00:05:45.180
+Certo?
+
+79
+00:05:45.780 --> 00:05:47.780
+Aqui no caso eu tenho que alterar.
+
+80
+00:05:48.040 --> 00:05:49.940
+O VPC ID não vai ser esse.
+
+81
+00:05:50.320 --> 00:05:53.460
+Eu vou pegar aqui do módulo que a gente está utilizando.
+
+82
+00:05:53.900 --> 00:05:54.960
+Módulo VPC.
+
+83
+00:05:56.220 --> 00:05:58.700
+VPC underscore ID.
+
+84
+00:05:59.240 --> 00:05:59.600
+Opa.
+
+85
+00:06:01.080 --> 00:06:03.780
+VPC underscore ID.
+
+86
+00:06:04.440 --> 00:06:04.940
+Certo?
+
+87
+00:06:04.940 --> 00:06:05.440
+E aqui eu vou remover esse cara. Beleza. VPC underscore ID, certo?
+
+88
+00:06:09.160 --> 00:06:10.600
+E aqui eu vou remover esse cara, beleza?
+
+89
+00:06:13.940 --> 00:06:14.140
+E agora, o que eu vou fazer aqui?
+
+90
+00:06:17.060 --> 00:06:17.540
+Eu vou adicionar as regras de Ingress e de Egress.
+
+91
+00:06:22.160 --> 00:06:24.760
+Então aqui o Ingress eu vou colocar dessa forma aqui, deixa eu fechar aqui o bloco, depois eu vou alterar aqui,
+
+92
+00:06:28.580 --> 00:06:37.440
+e aqui eu vou botar o egress, certo? Também vou botar aqui o egress, aqui até o copilot já me ajudou, ele já colocou aqui o from port e o to port,
+
+93
+00:06:37.700 --> 00:06:48.680
+o 3306, 3306, protocolo tcp, e aqui o cider block eu vou colocar qualquer IP, certo?
+
+94
+00:06:49.620 --> 00:06:53.720
+É claro, um cenário produtivo, eu vou colocar aqui o CIDR block da subnet,
+
+95
+00:06:53.800 --> 00:06:57.400
+onde vai estar rodando a aplicação, que vai acessar e tudo mais.
+
+96
+00:06:57.520 --> 00:07:01.160
+Mas aqui, como a gente também vai acessar publicamente esse cara,
+
+97
+00:07:01.160 --> 00:07:04.260
+eu vou deixar dessa forma aqui.
+
+98
+00:07:08.220 --> 00:07:18.480
+especificamente esse cara eu vou deixar dessa forma aqui então beleza aí aqui eu vou definir o CIDER block também do Egress e aí o que eu vou deixar ele totalmente aberto para poder acessar
+
+99
+00:07:18.480 --> 00:07:27.920
+qualquer serviço na qualquer porta qualquer endere aí, beleza. Eu tenho aqui criado a VPC com a iSubnet.
+
+100
+00:07:27.920 --> 00:07:31.860
+Tenho aqui criado também o Security Group, certo?
+
+101
+00:07:32.360 --> 00:07:40.440
+E eu vou agora aqui definir o meu AWS DB Subnet Group.
+
+102
+00:07:40.560 --> 00:07:42.500
+O Database Subnet Group,
+
+103
+00:07:42.580 --> 00:07:45.980
+para agrupar as subnets que eu vou poder utilizar
+
+104
+00:07:45.980 --> 00:07:46.980
+no banco de dados
+
+105
+00:07:46.980 --> 00:07:50.300
+então eu vou vir aqui na documentação
+
+106
+00:07:50.300 --> 00:07:52.200
+e vou procurar
+
+107
+00:07:52.200 --> 00:07:53.120
+aqui
+
+108
+00:07:53.120 --> 00:07:56.040
+subnet
+
+109
+00:07:56.040 --> 00:07:58.200
+database
+
+110
+00:07:58.960 --> 00:08:00.200
+não, bota aqui
+
+111
+00:08:00.200 --> 00:08:01.500
+database
+
+112
+00:08:01.500 --> 00:08:03.300
+subnet
+
+113
+00:08:03.300 --> 00:08:08.100
+subnet group, no caso aqui é
+
+114
+00:08:08.100 --> 00:08:11.100
+db, db subnet
+
+115
+00:08:11.100 --> 00:08:15.600
+group, cadê, vamos ver se a gente acha aqui, database
+
+116
+00:08:15.600 --> 00:08:20.400
+subnet group, e então eu vou copiar esse cara, essa estrutura
+
+117
+00:08:20.400 --> 00:08:23.740
+e vou colar aqui, no caso, vou botar
+
+118
+00:08:23.740 --> 00:08:29.100
+aula db underscore subnet group.
+
+119
+00:08:29.680 --> 00:08:31.560
+E aqui eu vou colocar o nome.
+
+120
+00:08:32.080 --> 00:08:33.200
+Deixa eu copiar aqui.
+
+121
+00:08:34.580 --> 00:08:36.500
+Deixa eu botar aqui, certo?
+
+122
+00:08:37.500 --> 00:08:40.260
+Vamos lá, vou botar aqui dessa forma.
+
+123
+00:08:41.780 --> 00:08:42.300
+Certo?
+
+124
+00:08:42.300 --> 00:08:48.520
+E aqui eu tenho que definir quais são as subnet que vão fazer parte desse grupo
+
+125
+00:08:48.520 --> 00:08:56.200
+aqui eu vou tirar essa tag certo não vou colocar esse cara e eu vou definir aqui as subnet que vão
+
+126
+00:08:56.200 --> 00:09:06.540
+fazer parte para isso que que eu vou fazer eu vou pegar do modo então modo módulo. module, ponto, vpc, ponto, public, subnets.
+
+127
+00:09:08.100 --> 00:09:10.500
+Vão ser as subnets que eu vou utilizar. Por quê?
+
+128
+00:09:10.740 --> 00:09:13.800
+Porque eu estou expondo esse cara publicamente.
+
+129
+00:09:14.040 --> 00:09:16.900
+É claro que se eu estivesse trabalhando num cenário aqui
+
+130
+00:09:16.900 --> 00:09:19.200
+onde o R10 ficaria privado,
+
+131
+00:09:19.200 --> 00:09:23.160
+eu iria colocar aqui as subnets privadas.
+
+132
+00:09:23.700 --> 00:09:24.680
+Então, beleza.
+
+133
+00:09:25.900 --> 00:09:26.480
+Definido. É só isso, Então, beleza. Definido.
+
+134
+00:09:26.760 --> 00:09:28.180
+É só isso, Fabrício, só isso.
+
+135
+00:09:28.440 --> 00:09:33.440
+Só que eu já tenho definido a minha estrutura de rede.
+
+136
+00:09:33.660 --> 00:09:38.720
+Agora, vamos criar o RDS, vamos criar o nosso database.
+
+137
+00:09:38.720 --> 00:09:43.920
+E aí, para isso, eu vou criar aqui rds.tf, certo?
+
+138
+00:09:44.420 --> 00:09:50.000
+E a gente vai criar aqui, vamos procurar aqui na documentação o DB
+
+139
+00:09:50.000 --> 00:10:01.100
+underscore instance aí aqui cadê vamos lá deixa eu procurar aqui cadê cadê cadê cadê aqui ó rds
+
+140
+00:10:01.100 --> 00:10:05.760
+relational database a gente vai criar aqui ó uma instância do banco de dados,
+
+141
+00:10:05.900 --> 00:10:08.020
+aqui, AWS DB Instance.
+
+142
+00:10:08.020 --> 00:10:14.020
+Então, aqui, eu tenho um bloco inicial, onde eu posso utilizar também como referência,
+
+143
+00:10:14.740 --> 00:10:18.660
+que eu vou utilizar, e aí eu vou colocar aqui, certo?
+
+144
+00:10:19.380 --> 00:10:28.180
+E aí eu vou botar aqui aula underscore DB.
+
+145
+00:10:29.300 --> 00:10:29.900
+Certo?
+
+146
+00:10:30.300 --> 00:10:33.020
+E aqui eu vou fazer todas as configurações.
+
+147
+00:10:33.400 --> 00:10:36.520
+Esse primeiro é a quantidade de histórias,
+
+148
+00:10:36.520 --> 00:10:39.580
+a quantidade de armazenamento em gigas
+
+149
+00:10:39.580 --> 00:10:42.940
+que eu vou definir aqui para esse banco de dados.
+
+150
+00:10:43.120 --> 00:10:44.880
+O segundo é o nome.
+
+151
+00:10:47.440 --> 00:10:58.660
+E aí eu vou botar aqui para esse banco de dados o segundo é o nome e aí eu vou botar aqui é aula db opa aula db certo o engine é qual vai ser o banco de dados na qual o serviço o banco de
+
+152
+00:10:58.660 --> 00:11:12.020
+dados que eu vou rodar nesse serviço e aí aqui pode ser maisSQL, pode ser o Postgre, pode ser o Aurora, pode ser o Oracle, pode ser aqui o SQL Server, todos os bancos de dados que eu já falei aqui antes.
+
+153
+00:11:12.560 --> 00:11:29.640
+Então aqui no caso vou utilizar o MySQL. Aqui eu tenho a versão, qual é a versão que eu vou utilizar do MySQL. No caso aqui é 8.0, ou eu posso tirar aqui e ele vai criar para mim já com a última versão.
+
+154
+00:11:30.600 --> 00:11:34.800
+No caso aqui, eu vou utilizar a versão...
+
+155
+00:11:34.800 --> 00:11:38.120
+Deixa eu ver qual versão que tem aqui disponível.
+
+156
+00:11:38.280 --> 00:11:42.080
+Vamos ver aqui no serviço do RDS, na tela.
+
+157
+00:11:43.060 --> 00:11:45.440
+E a gente vai ver aqui o que tem.
+
+158
+00:11:45.700 --> 00:11:49.020
+Deixa eu ver aqui como se eu fosse criar visualmente.
+
+159
+00:11:49.520 --> 00:11:52.580
+Vou pegar aqui o MySQL, vamos ver aqui a versão.
+
+160
+00:11:54.360 --> 00:11:55.620
+Deixa eu carregar aqui.
+
+161
+00:11:55.860 --> 00:11:59.280
+8.0.39.
+
+162
+00:12:00.420 --> 00:12:01.760
+Então, vou botar aqui.
+
+163
+00:12:02.200 --> 00:12:04.240
+Vou deixar aqui 8.0 mesmo,
+
+164
+00:12:04.240 --> 00:12:06.180
+que aí ele vai criar aqui para mim.
+
+165
+00:12:06.580 --> 00:12:13.480
+Eu tenho o perfil computacional, a instância, qual o perfil de máquina que eu vou utilizar aqui para essa instância.
+
+166
+00:12:13.800 --> 00:12:19.960
+Eu vou deixar o T3 Micro, até porque ele está disponível lá no Free Tire, na camada gratuita,
+
+167
+00:12:19.980 --> 00:12:24.120
+para você não gastar nada caso você esteja nesse momento.
+
+168
+00:12:24.500 --> 00:12:29.180
+Aqui, no caso, eu vou botar o username e o password, o usuário e a senha.
+
+169
+00:12:29.560 --> 00:12:34.480
+Aqui é importante você colocar como variables, no caso se você for botar isso em produção.
+
+170
+00:12:34.480 --> 00:12:43.420
+E é claro, puxar esse valor aqui de uma secret, de algum lugar que tem esses dados armazenados de forma confiável.
+
+171
+00:12:50.380 --> 00:13:06.840
+que tem esses dados armazenados de forma confiável no caso eu vou botar aqui banco exemplo botar aqui Cadê banco exemplo botar aqui os dois botar aqui pwd e aqui eu vou botar e user certo Só para ficar diferente. Aqui esse ParameterGroupName a gente não vai utilizar.
+
+172
+00:13:07.620 --> 00:13:15.760
+O SkipFinalSnapshot vai pular a criação de um snapshot final.
+
+173
+00:13:16.380 --> 00:13:21.340
+Ou seja, caso eu queira destruir esse banco de dados aqui,
+
+174
+00:13:22.020 --> 00:13:25.780
+ele pula a criação de um backup final.
+
+175
+00:13:26.300 --> 00:13:27.740
+Aqui, no caso, eu vou botar como
+
+176
+00:13:27.740 --> 00:13:29.660
+verdadeiro, porque como eu vou depois
+
+177
+00:13:29.660 --> 00:13:31.740
+executar o Terraform
+
+178
+00:13:31.740 --> 00:13:33.840
+Destroy, é importante
+
+179
+00:13:33.840 --> 00:13:35.880
+você colocar isso aqui, senão ele dá
+
+180
+00:13:35.880 --> 00:13:37.720
+erro, tá? Que aí ele vai tentar
+
+181
+00:13:37.720 --> 00:13:39.800
+fazer lá o snapshot e tal, e aí não
+
+182
+00:13:39.800 --> 00:13:40.520
+funciona.
+
+183
+00:13:41.780 --> 00:13:43.980
+E aí, beleza. Outro ponto
+
+184
+00:13:43.980 --> 00:13:47.300
+também que eu vou colocar aqui é o acesso.
+
+185
+00:13:47.700 --> 00:13:50.640
+Como é que eu vou acessar esse banco de dados?
+
+186
+00:13:50.740 --> 00:13:53.500
+Ele vai ser acessado publicamente?
+
+187
+00:13:53.780 --> 00:13:54.060
+Vai.
+
+188
+00:13:54.240 --> 00:13:56.500
+Então, eu vou botar aqui como verdadeiro.
+
+189
+00:13:57.320 --> 00:14:11.540
+Outro ponto aqui que eu vou colocar, deixa eu colocar aqui, é o VPC Group, ou melhor, o Database Subnet Group.
+
+190
+00:14:11.540 --> 00:14:19.540
+Então, eu vou definir aqui, db.subnet.group.name, e aí eu vou puxar o nome lá do que eu criei.
+
+191
+00:14:22.240 --> 00:14:22.720
+Pegar aqui, cadê, cadê, cadê?
+
+192
+00:14:33.180 --> 00:14:33.920
+VPC subnet group ponto aula subnet group ponto name, certo?
+
+193
+00:14:38.680 --> 00:14:42.180
+Eu vou até fazer o seguinte, eu vou pegar aqui o subnet group name e vou botar aqui junto no RDS.
+
+194
+00:14:43.340 --> 00:14:44.800
+Peraí, beleza.
+
+195
+00:14:44.800 --> 00:14:46.420
+Para ficar mais organizadinho,
+
+196
+00:14:46.520 --> 00:14:48.300
+né? Que tudo é em relação
+
+197
+00:14:48.300 --> 00:14:49.460
+a banco de dados.
+
+198
+00:14:50.540 --> 00:14:51.920
+Ok. E
+
+199
+00:14:51.920 --> 00:14:54.000
+aqui eu também vou vincular o
+
+200
+00:14:54.000 --> 00:14:55.940
+Security Group, né?
+
+201
+00:14:56.020 --> 00:14:56.940
+Deixa eu botar aqui.
+
+202
+00:14:57.580 --> 00:14:59.800
+VPC underscore
+
+203
+00:14:59.800 --> 00:15:02.300
+Security Group
+
+204
+00:15:02.300 --> 00:15:03.880
+ID, certo?
+
+205
+00:15:04.700 --> 00:15:05.920
+Deixa eu colocar aqui, certo? Deixa eu colocar
+
+206
+00:15:05.920 --> 00:15:06.680
+aqui,
+
+207
+00:15:07.760 --> 00:15:10.220
+deixa eu botar aqui, aws
+
+208
+00:15:10.220 --> 00:15:11.040
+underscore
+
+209
+00:15:11.040 --> 00:15:13.640
+security group,
+
+210
+00:15:14.340 --> 00:15:15.760
+ah, está aqui, beleza.
+
+211
+00:15:16.700 --> 00:15:18.100
+Aqui, e aí, ok.
+
+212
+00:15:18.620 --> 00:15:20.600
+Agora, outro ponto também importante,
+
+213
+00:15:21.000 --> 00:15:22.400
+caso eu quisesse colocar
+
+214
+00:15:22.400 --> 00:15:24.220
+essa instância como multi
+
+215
+00:15:24.220 --> 00:15:25.120
+az, para eu ter lá a conting essa instância como multi-AZ,
+
+216
+00:15:28.620 --> 00:15:28.980
+para eu ter a contingência em uma outra zona de disponibilidade,
+
+217
+00:15:31.500 --> 00:15:32.260
+eu poderia colocar aqui multi-AZ.
+
+218
+00:15:36.360 --> 00:15:38.680
+E aí, no caso, eu posso colocar aqui como verdadeiro. E aí ele vai ter ali a contingência.
+
+219
+00:15:38.920 --> 00:15:41.140
+Não é a mesma coisa que ter o cluster.
+
+220
+00:15:41.300 --> 00:15:42.540
+O cluster é diferente.
+
+221
+00:15:42.760 --> 00:15:46.280
+Aqui, no caso, eu vou ainda trabalhar com uma única instância,
+
+222
+00:15:46.760 --> 00:15:47.880
+mas trabalhando
+
+223
+00:15:47.880 --> 00:15:49.960
+multi-AZ. No caso aqui,
+
+224
+00:15:50.040 --> 00:15:51.440
+eu vou botar como false,
+
+225
+00:15:51.860 --> 00:15:53.880
+para que você
+
+226
+00:15:53.880 --> 00:15:56.220
+não seja cobrado em relação
+
+227
+00:15:56.220 --> 00:15:58.120
+a esse laboratório, caso você
+
+228
+00:15:58.120 --> 00:15:59.800
+esteja na camada gratuita.
+
+229
+00:16:00.100 --> 00:16:02.060
+Ah, mas você quer trabalhar com multi-AZ?
+
+230
+00:16:02.220 --> 00:16:03.960
+Beleza, pode colocar aí e aí depois
+
+231
+00:16:03.960 --> 00:16:08.840
+você vê o resultado também nesse cenário, certo?
+
+232
+00:16:08.840 --> 00:16:16.620
+Então agora eu vou vir aqui no terminal, vou executar um terraform fmt para formatar, beleza?
+
+233
+00:16:16.760 --> 00:16:18.540
+Vai ficar bonitinho, né?
+
+234
+00:16:19.040 --> 00:16:29.240
+E é isso, está pronto aqui o nosso projeto, onde eu tenho a VPC, tenho aqui o Security Group e tenho o RDS criado.
+
+235
+00:16:29.560 --> 00:16:40.040
+Agora, vamos ver aqui, executar o Terraform init, para ele baixar aqui os módulos, baixar aqui o provider,
+
+236
+00:16:40.560 --> 00:16:45.240
+e a gente conseguir aqui executar esse projeto e criar lá na AWS.
+
+237
+00:16:45.820 --> 00:16:47.440
+Então, deixa ele terminar.
+
+238
+00:16:47.860 --> 00:16:49.120
+Ah lá, baixou, beleza.
+
+239
+00:16:49.680 --> 00:16:54.700
+E agora eu vou executar aqui o Terraform Apply.
+
+240
+00:16:55.160 --> 00:16:57.420
+Ou melhor, vamos executar aqui primeiro o plan,
+
+241
+00:16:57.520 --> 00:17:00.080
+para ver o plano de execução, ver o que ele vai fazer.
+
+242
+00:17:01.320 --> 00:17:04.120
+E aí ele vai mostrar aqui para mim tudo o que ele vai criar,
+
+243
+00:17:04.120 --> 00:17:05.300
+todos os componentes.
+
+244
+00:17:05.360 --> 00:17:08.860
+Elas são 34 componentes, principalmente cada VPC.
+
+245
+00:17:10.040 --> 00:17:11.760
+Então, beleza.
+
+246
+00:17:13.040 --> 00:17:14.740
+Agora, o que eu vou fazer aqui?
+
+247
+00:17:15.960 --> 00:17:18.660
+Terraform Apply.
+
+248
+00:17:19.280 --> 00:17:30.600
+Aqui no caso eu vou botar o Auto Approve, porque eu eu já sei que ele vai executar. E aí, esse processo vai demorar um pouco, porque o RDS demora um pouquinho para ser criado.
+
+249
+00:17:31.140 --> 00:17:35.120
+Eu vou deixar ele aqui rodando, vou cortar para a gente ver depois o resultado.
+
+250
+00:17:35.420 --> 00:17:39.380
+Pronto, agora eu tenho aqui disponível o meu banco de dados.
+
+251
+00:17:39.380 --> 00:17:49.380
+Deixa eu agora ver aqui na tela da AWS para a gente conferir. Vou ver aqui, RDS, a gente vai ver aqui
+
+252
+00:17:49.380 --> 00:17:56.720
+que eu tenho uma instância aqui de banco de dados rodando. Se eu ver aqui agora, DB Instance, olha lá,
+
+253
+00:17:56.720 --> 00:18:07.640
+que bonito, que bonito aqui o nosso banco de dados. E aí eu consigo agora também acessar esse banco de dados.
+
+254
+00:18:08.080 --> 00:18:09.720
+Eu posso pegar ele aqui.
+
+255
+00:18:09.880 --> 00:18:11.580
+Eu tenho o endpoint.
+
+256
+00:18:12.480 --> 00:18:12.860
+Certo?
+
+257
+00:18:12.860 --> 00:18:16.660
+E agora eu venho aqui.
+
+258
+00:18:16.860 --> 00:18:18.660
+Deixa eu abrir aqui o debiver.
+
+259
+00:18:20.360 --> 00:18:21.000
+Certo?
+
+260
+00:18:21.140 --> 00:18:21.800
+Vamos lá.
+
+261
+00:18:22.840 --> 00:18:24.440
+Ele vai abrir aqui para mim.
+
+262
+00:18:26.060 --> 00:18:26.600
+Aqui. Opa. Certo? Vamos lá. Ele vai abrir aqui para mim. Aqui, ó.
+
+263
+00:18:27.020 --> 00:18:27.420
+Opa!
+
+264
+00:18:28.660 --> 00:18:30.160
+Deixa eu puxar ele para cá.
+
+265
+00:18:31.360 --> 00:18:32.100
+Aqui, ó.
+
+266
+00:18:32.240 --> 00:18:39.780
+Eu puxo ele para cá e aí eu consigo trabalhar aqui a seção do banco de dados.
+
+267
+00:18:39.980 --> 00:18:41.940
+Deixa eu criar aqui uma nova conexão.
+
+268
+00:18:42.520 --> 00:18:44.920
+No caso, eu vou utilizar MySQL.
+
+269
+00:18:44.920 --> 00:18:45.780
+Vou botar aqui o server caso, vou utilizar MySQL.
+
+270
+00:18:48.840 --> 00:18:49.120
+Vou botar aqui o server host, o endereço.
+
+271
+00:18:52.020 --> 00:18:52.180
+Aqui o endpoint do banco de dados.
+
+272
+00:18:53.860 --> 00:18:54.480
+A porta é a 3306.
+
+273
+00:18:58.020 --> 00:19:00.900
+As configurações de banco de dados e senha estão aqui. O dbname é o aula db.
+
+274
+00:19:01.380 --> 00:19:03.580
+E aí eu vou colocar aqui o database.
+
+275
+00:19:04.300 --> 00:19:09.420
+Vou pegar aqui o usuário, vai ser o que eu defini
+
+276
+00:19:09.420 --> 00:19:18.420
+também aqui ó banco exemplo user e o banco exemplo pwd vou colocar aqui testar conexão vamos ver se
+
+277
+00:19:18.420 --> 00:19:29.000
+vai vamos lá a lá foi então aqui eu já tenho o banco de dados funcionando. Aula DB, eu consigo acessar o meu banco.
+
+278
+00:19:30.020 --> 00:19:36.480
+Então, a gente conseguiu aqui criar o banco de dados utilizando o serviço do RDS.
+
+279
+00:19:36.880 --> 00:19:40.820
+Agora, eu vou fazer o seguinte, vou destruir esse cara.
+
+280
+00:19:41.540 --> 00:19:43.920
+Certo? Vamos lá. Destroy.
+
+281
+00:19:44.360 --> 00:19:45.660
+Vou botar aqui o auto
+
+282
+00:19:45.660 --> 00:19:46.860
+approve.
+
+283
+00:19:47.840 --> 00:19:49.880
+E enquanto ele está destruindo
+
+284
+00:19:49.880 --> 00:19:51.640
+aqui esse banco de dados
+
+285
+00:19:51.640 --> 00:19:53.020
+que a gente criou,
+
+286
+00:19:53.720 --> 00:19:55.820
+eu vou para o próximo vídeo onde eu vou te
+
+287
+00:19:55.820 --> 00:19:57.560
+mostrar as alterações,
+
+288
+00:19:57.680 --> 00:19:59.460
+que você vai ver que é muito simples,
+
+289
+00:19:59.860 --> 00:20:01.720
+para fazer com que esse banco de dados
+
+290
+00:20:01.720 --> 00:20:03.360
+seja privado.
+

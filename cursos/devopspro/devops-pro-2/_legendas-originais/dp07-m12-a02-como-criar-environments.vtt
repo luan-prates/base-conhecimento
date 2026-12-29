@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.420
+Então vamos lá, vamos começar aqui na prática a criar o nosso deploy em múltiplos ambientes.
+
+2
+00:00:04.520 --> 00:00:11.020
+Mas primeiro vamos entender como vai ser feito esse deploy, qual vai ser a estrutura que eu vou utilizar.
+
+3
+00:00:11.020 --> 00:00:15.020
+Eu poderia fazer aqui esse deploy de algumas formas diferentes.
+
+4
+00:00:15.660 --> 00:00:24.280
+Eu poderia criar aqui um cluster Kubernetes, um K8S aqui de homologação.
+
+5
+00:00:24.280 --> 00:00:25.820
+Um K8S aqui de homologação.
+
+6
+00:00:26.620 --> 00:00:27.300
+Homologação.
+
+7
+00:00:32.780 --> 00:00:33.120
+E fazer o deploy aqui, tanto no de homologação, quanto no de produção.
+
+8
+00:00:33.440 --> 00:00:33.600
+Certo?
+
+9
+00:00:36.280 --> 00:00:36.760
+Aqui, clusters Kubernetes separados.
+
+10
+00:00:41.120 --> 00:00:41.680
+É claro que eu vou utilizar também o conceito de namespace aqui.
+
+11
+00:00:48.040 --> 00:00:56.980
+Cada ambiente, independente se vai ser em clusters Kubernetes separados ou não, eu vou ter aqui o namespace para separar. Se você não sabe esses conceitos de namespace do Kubernetes,
+
+12
+00:00:57.180 --> 00:01:06.340
+eu recomendo que você assista ao curso de Kubernetes Aplicações pra você entender melhor esse conceito
+
+13
+00:01:06.340 --> 00:01:08.500
+de separação de ambiente no Kubernetes.
+
+14
+00:01:08.940 --> 00:01:09.920
+Mas eu poderia
+
+15
+00:01:09.920 --> 00:01:11.960
+fazer dessa forma, tendo aqui
+
+16
+00:01:11.960 --> 00:01:13.760
+um cluster Kubernetes
+
+17
+00:01:13.760 --> 00:01:15.800
+com homologação e outro pra produção
+
+18
+00:01:15.800 --> 00:01:18.060
+criando o namespace pra cada um deles,
+
+19
+00:01:18.060 --> 00:01:20.020
+é claro, ou, que é o que a gente vai
+
+20
+00:01:20.020 --> 00:01:22.240
+fazer aqui, eu ter um cluster
+
+21
+00:01:22.240 --> 00:01:23.620
+Kubernetes apenas
+
+22
+00:01:23.620 --> 00:01:27.640
+e separar aqui os ambientes por namespace.
+
+23
+00:01:28.020 --> 00:01:33.420
+Pô, Fabrício, mas o ideal não é ter ali um cluster de produção separado?
+
+24
+00:01:33.580 --> 00:01:39.280
+Sim, mas como a gente está aqui num ambiente mais simples, um ambiente de demonstração,
+
+25
+00:01:39.720 --> 00:01:43.740
+eu vou fazer dessa forma para você não ter que criar dois clusters Kubernetes para isso.
+
+26
+00:01:43.740 --> 00:01:48.640
+A gente vai utilizar só um cluster Kubernetes, que é o que a gente tem aqui.
+
+27
+00:01:48.800 --> 00:01:49.180
+Beleza?
+
+28
+00:01:49.600 --> 00:01:50.540
+Então, vamos lá.
+
+29
+00:01:51.240 --> 00:01:52.980
+Então, para isso, o que eu vou fazer?
+
+30
+00:01:52.980 --> 00:01:58.300
+Eu vou vir aqui no meu repositório, primeira pipeline de CI, e eu vou fazer o seguinte.
+
+31
+00:01:58.420 --> 00:02:02.920
+Vou vir aqui em settings e começar a fazer as configurações de environment.
+
+32
+00:02:06.720 --> 00:02:15.120
+começar a fazer as configurações de environment mas antes vamos fazer o seguinte eu vou vir aqui no secret variables do repositório porque porque eu vou ter aqui é três secret eu tenho docker
+
+33
+00:02:15.120 --> 00:02:22.500
+hub token o docker hub username é que é o nome do usuário do docker hub e eu tenho k8s config o
+
+34
+00:02:22.500 --> 00:02:26.900
+docker hub token e o username eles vão ficar aqui no repositório mesmo porque
+
+35
+00:02:26.900 --> 00:02:34.400
+porque eles fazem parte do processo de CI que é aqui o processo de integração continua onde
+
+36
+00:02:34.400 --> 00:02:48.160
+eu crio a imagem e subo para o repositório agora o K8S config ele é utilizado aqui no deploy, no meu continuous deployment, que inclusive é reaproveitado já, já está aqui separado,
+
+37
+00:02:48.200 --> 00:02:53.160
+com o workflow call, onde ele chama aqui o K8s config.
+
+38
+00:02:53.880 --> 00:02:57.900
+Então, esse cara, ele não pode estar aqui no repositório,
+
+39
+00:02:57.900 --> 00:03:01.020
+porque agora eu vou tratar ele em múltiplos ambientes.
+
+40
+00:03:01.340 --> 00:03:07.500
+Mas Fabrício, você não vai utilizar aqui o mesmo k8s config né porque vai
+
+41
+00:03:07.500 --> 00:03:13.920
+utilizar o mesmo que eu chego na net sim mas eu vou me deixar pronto caso eu queira mudar o meu
+
+42
+00:03:13.920 --> 00:03:19.980
+que eu chego na net queira separar é só eu simplesmente no environment lá que eu vou
+
+43
+00:03:19.980 --> 00:03:26.320
+trabalhar separado colocar e vai dar tudo certo. Não faz sentido deixar esse cara aqui. E como eu vou trabalhar
+
+44
+00:03:26.320 --> 00:03:33.100
+também com o namespace, eu preciso especificar no meu environment o namespace que eu vou utilizar.
+
+45
+00:03:33.100 --> 00:03:39.640
+Mas como não é um dado necessariamente sensível, eu vou botar ele como variable, porque aí a gente trabalha
+
+46
+00:03:39.640 --> 00:03:46.300
+com os dois conceitos, o conceito de secret e também o de variables. Então, vamos fazer isso aqui,
+
+47
+00:03:46.300 --> 00:03:53.960
+vamos trabalhar aqui dessa forma. Então, eu vou já deletar esse cara aqui, eu já vou até abrir
+
+48
+00:03:53.960 --> 00:04:00.620
+aqui um notepad para colar aqui o nome certinho, para eu copiar e colar sem problema, e eu vou
+
+49
+00:04:00.620 --> 00:04:06.920
+deletar aqui o k8s-config. Então, deletei aqui. E agora a gente vai criar os environments.
+
+50
+00:04:07.040 --> 00:04:08.480
+Eu poderia vir aqui direto.
+
+51
+00:04:08.700 --> 00:04:10.800
+Tá em Management, Environment Secrets.
+
+52
+00:04:10.900 --> 00:04:11.540
+Vamos vir por aqui.
+
+53
+00:04:11.700 --> 00:04:12.440
+Um atalhozinho.
+
+54
+00:04:12.880 --> 00:04:13.360
+Beleza.
+
+55
+00:04:13.640 --> 00:04:17.880
+Então, aqui em environments, eu já vou criar o meu novo environment.
+
+56
+00:04:18.020 --> 00:04:19.440
+O meu novo ambiente.
+
+57
+00:04:19.880 --> 00:04:22.820
+E aí, eu vou criar aqui primeiro homologação.
+
+58
+00:04:23.180 --> 00:04:23.420
+Certo?
+
+59
+00:04:23.420 --> 00:04:25.300
+Não vou colocar acento, nada disso,
+
+60
+00:04:25.380 --> 00:04:27.380
+que eu não quero ter esse problema lá na pipeline.
+
+61
+00:04:28.100 --> 00:04:30.580
+E vou configurar o meu primeiro ambiente.
+
+62
+00:04:30.980 --> 00:04:32.160
+Aqui eu não vou mexer em nada,
+
+63
+00:04:32.460 --> 00:04:34.980
+não vou colocar nenhuma regra de proteção, nada disso.
+
+64
+00:04:35.040 --> 00:04:36.480
+Vamos fazer isso lá no final.
+
+65
+00:04:37.080 --> 00:04:42.560
+E aí eu vou adicionar aqui a minha secret no meu environment.
+
+66
+00:04:42.560 --> 00:04:44.920
+Depois a gente vai botar também no variable.
+
+67
+00:04:45.700 --> 00:04:56.020
+Então eu vou colocar aqui k8s config para a gente poder fazer aqui a configuração e agora eu
+
+68
+00:04:56.020 --> 00:05:13.620
+vou vir aqui também e pegar o meu arquivo config do kubernetes então aqui barra ponto kubi config opa aqui tá certo kubi config certo opa não
+
+69
+00:05:13.620 --> 00:05:31.940
+tem permissão permissão denied permission denied bom deixa eu abrir aqui um outro terminal vamos ver aqui beleza que code barra kubi config algum problema ali no meu terminal
+
+70
+00:05:31.940 --> 00:05:49.240
+beleza abriu aqui agora eu vou colocar aqui meu k8s config beleza já configurei aqui e agora vou botar minha variable eu vou chamar de app underscore
+
+71
+00:05:49.240 --> 00:05:59.440
+namespace e aqui no caso vou botar o namespace que vai ser vou botar homologação adicionei aqui ok
+
+72
+00:05:59.440 --> 00:06:05.440
+então agora eu tenho parametrizado o meu kubernetes config e eu tenho aqui também o meu app namespace.
+
+73
+00:06:05.440 --> 00:06:13.420
+E feito isso, show de bola, vou agora adicionar aqui o novo environment, que vai ser produção.
+
+74
+00:06:13.700 --> 00:06:19.160
+Você vê que ele já mostra aqui, uma secret, uma variable, depois ele vai mostrar aqui a proteção também,
+
+75
+00:06:19.240 --> 00:06:25.060
+quando a gente fizer, produção, configure environment Environment E aqui, mesma coisa
+
+76
+00:06:25.060 --> 00:06:27.080
+Vou adicionar aqui o Secret
+
+77
+00:06:27.080 --> 00:06:32.220
+Que vai ser também o meu arquivo kubiconfig
+
+78
+00:06:32.220 --> 00:06:33.360
+Vou adicionar aqui
+
+79
+00:06:33.360 --> 00:06:36.400
+Vou adicionar também aqui a Variable
+
+80
+00:06:36.400 --> 00:06:39.220
+Que no caso vai ser Produção
+
+81
+00:06:39.220 --> 00:06:41.340
+Beleza, adicionei
+
+82
+00:06:41.340 --> 00:06:42.300
+Show de bola
+
+83
+00:06:42.300 --> 00:06:48.820
+Então agora eu criei aqui os meus ambientes os meus environment tem aqui o
+
+84
+00:06:48.820 --> 00:06:57.040
+k8s config e o app namespace agora eu preciso também criar o namespace aqui no kubernetes
+
+85
+00:06:57.040 --> 00:07:05.220
+então vou vir aqui e executar o kubectl get namespace só tem os
+
+86
+00:07:05.220 --> 00:07:07.060
+defaults e agora eu vou vir aqui
+
+87
+00:07:07.060 --> 00:07:09.420
+ctr create
+
+88
+00:07:09.420 --> 00:07:11.080
+namespace
+
+89
+00:07:11.080 --> 00:07:12.580
+vou botar aqui
+
+90
+00:07:12.580 --> 00:07:14.080
+homologação
+
+91
+00:07:14.080 --> 00:07:17.260
+beleza e aqui também
+
+92
+00:07:17.260 --> 00:07:19.240
+produção
+
+93
+00:07:19.240 --> 00:07:21.560
+ok show de bola
+
+94
+00:07:21.560 --> 00:07:22.600
+então agora
+
+95
+00:07:22.600 --> 00:07:26.200
+criado aqui os meus ambientes criado aqui os meus ambientes,
+
+96
+00:07:26.380 --> 00:07:30.660
+criado aqui os meus namespaces no Cluster Kubernetes,
+
+97
+00:07:30.900 --> 00:07:34.860
+vamos para a alteração agora do nosso workflow, da nossa pipeline.
+

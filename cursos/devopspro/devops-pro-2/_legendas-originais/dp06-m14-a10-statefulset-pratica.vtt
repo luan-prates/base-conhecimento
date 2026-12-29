@@ -1,0 +1,882 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.140
+Bom, então vamos lá. Vamos começar aqui a entender melhor o Stateful Set partindo aqui de um deploy clássico utilizando o Nginx, certo?
+
+2
+00:00:10.140 --> 00:00:17.140
+Eu vou colocar esse arquivo de manifesto aí embaixo na plataforma, mas é um manifesto basicão.
+
+3
+00:00:17.900 --> 00:00:19.640
+É um Nginx aqui basicão.
+
+4
+00:00:20.320 --> 00:00:22.040
+E o que acontece com esse cara?
+
+5
+00:00:22.580 --> 00:00:26.840
+Aqui eu estou trabalhando com uma aplicação e statement ele
+
+6
+00:00:26.840 --> 00:00:33.240
+não persiste aqui estado nenhum e tô utilizando o certo aqui no caso eu já tenho rodando aqui ó
+
+7
+00:00:33.240 --> 00:00:41.420
+clube CTL get all já tô com ele aqui rodando para mim ó tá aqui ó só tá com um cluster IP deixa eu
+
+8
+00:00:41.420 --> 00:00:46.100
+até mudar aqui para gente ver a um, um ponto muito importante, esse cluster Kubernetes
+
+9
+00:00:46.100 --> 00:00:47.840
+aqui, ele tá rodando
+
+10
+00:00:47.840 --> 00:00:49.880
+na DigitalOcean, mas
+
+11
+00:00:49.880 --> 00:00:51.960
+você pode utilizar aí no seu
+
+12
+00:00:51.960 --> 00:00:54.020
+ambiente local também sem problema.
+
+13
+00:00:54.420 --> 00:00:55.960
+Eu vou utilizar aqui a DigitalOcean
+
+14
+00:00:55.960 --> 00:00:57.860
+porque eu quero mostrar pra você também
+
+15
+00:00:57.860 --> 00:01:00.260
+a escala dos volumes,
+
+16
+00:01:00.460 --> 00:01:01.700
+dos stories, então
+
+17
+00:01:01.700 --> 00:01:03.960
+aqui vai ficar mais fácil de te mostrar
+
+18
+00:01:03.960 --> 00:01:05.880
+do que no ambiente local mas
+
+19
+00:01:05.880 --> 00:01:13.020
+você pode fazer sem problema nenhum então vou salvar aqui deixa eu abrir aqui KubCTL apply
+
+20
+00:01:13.020 --> 00:01:30.140
+menos F e aqui o enginex nossa voz até falhou aqui mas beleza que alterei KubCTl get all ele vai daqui a pouquinho criar aqui para mim o ip mas basicamente eu tenho aqui
+
+21
+00:01:30.140 --> 00:01:54.040
+um ambiente padrão na onde eu vou rodar aqui um service 808080 beleza e aí eu vou abrir aqui o meu browser
+
+22
+00:01:54.040 --> 00:02:07.380
+e vou colocar localhost 8080 beleza lá tô rodando o nginx caso eu queira escalar essa minha aplicação eu posso pegar aqui na colocar aqui o número de
+
+23
+00:02:07.380 --> 00:02:30.740
+réplicas certo botar aqui no caso vou botar 20 aqui talvez ele não consiga criar todos mas vamos em next e aí eu coloco aqui é o watch cube ctr get pode e aí a gente vai ver
+
+24
+00:02:30.740 --> 00:02:35.780
+aqui aumentando o número de répteis na aqui da minha aplicação
+
+25
+00:02:35.780 --> 00:02:48.760
+cadê deixa eu ver aqui o que aconteceu aqui a putz olha só faz certo que dá certo né acabei colocando aqui duas vezes não tem problema
+
+26
+00:02:48.760 --> 00:02:57.340
+não aparelho aqui de novo beleza ele vai começar aqui a fazer a escala da aplicação de uma forma
+
+27
+00:02:57.340 --> 00:03:08.180
+aleatória e vai colocar aqui em diversos lugares né então essa é a característica do deployment. Vamos agora migrar esse cara aqui para utilizar o StatefulSet.
+
+28
+00:03:08.560 --> 00:03:10.300
+E aí o que vai acontecer aqui?
+
+29
+00:03:10.700 --> 00:03:19.400
+Ele vai ter uma escala muito mais controlada e cada um desses pods aqui que ele for criar vai ter o seu próprio volume.
+
+30
+00:03:19.560 --> 00:03:23.240
+Aqui eu não tenho volume ainda, poderia ter um volume compartilhado,
+
+31
+00:03:23.380 --> 00:03:25.880
+utilizando o conceito do persistent
+
+32
+00:03:25.880 --> 00:03:27.780
+volume, persistent volume claim
+
+33
+00:03:27.780 --> 00:03:30.040
+mas aqui agora a gente vai trabalhar com
+
+34
+00:03:30.040 --> 00:03:31.540
+o stateful set
+
+35
+00:03:31.540 --> 00:03:34.220
+e aí, pra trabalhar com o stateful set
+
+36
+00:03:34.220 --> 00:03:35.720
+primeiro, eu vou
+
+37
+00:03:35.720 --> 00:03:37.420
+deletar aqui tudo, tá?
+
+38
+00:03:37.560 --> 00:03:39.760
+vou executar aqui o kubectl
+
+39
+00:03:39.760 --> 00:03:41.640
+delete-f
+
+40
+00:03:41.640 --> 00:03:44.020
+enginex, certo?
+
+41
+00:03:44.260 --> 00:03:46.060
+matei aqui esse cara.
+
+42
+00:03:46.520 --> 00:03:47.680
+E agora eu vou fazer o seguinte.
+
+43
+00:03:48.060 --> 00:03:50.580
+Eu vou colocar aqui uma réplica.
+
+44
+00:03:51.140 --> 00:03:53.940
+E aqui no kind, ele vai alterar.
+
+45
+00:03:54.000 --> 00:03:58.760
+De deployment, eu vou colocar aqui o state full set.
+
+46
+00:03:58.760 --> 00:04:10.660
+Olha lá, ele já até tem um autocomplete, mas ele botou aqui já tudo. No caso eu vou cancelar, botar aqui só o statefulset, certo?
+
+47
+00:04:10.980 --> 00:04:17.380
+E agora, o que vai acontecer aqui? Eu preciso definir toda a especificação do statefulset,
+
+48
+00:04:17.560 --> 00:04:27.700
+que é muito parecida aqui com o do deployment, mas tem algumas alterações. A primeira é que eu tenho que colocar aqui o service name.
+
+49
+00:04:28.080 --> 00:04:30.760
+No caso aqui, eu vou utilizar nginx.
+
+50
+00:04:30.860 --> 00:04:32.120
+O que é o service name?
+
+51
+00:04:32.280 --> 00:04:37.920
+Vai ser o nome que esse pod vai ter, ou melhor, os pods vão ter
+
+52
+00:04:37.920 --> 00:04:40.400
+para serem acessados via rede.
+
+53
+00:04:40.400 --> 00:04:42.820
+A gente vai ver isso daqui a pouquinho.
+
+54
+00:04:43.720 --> 00:04:45.400
+Mas a gente vai botar aqui o
+
+55
+00:04:45.400 --> 00:04:53.860
+o serviço como o cfn como engenhex e aqui eu vou junto com isso eu vou fazer
+
+56
+00:04:53.860 --> 00:05:01.600
+o seguinte eu vou adicionar aqui também na junto no meu template aqui eu preciso
+
+57
+00:05:01.600 --> 00:05:05.360
+adicionar o volume claim template.
+
+58
+00:05:07.300 --> 00:05:07.620
+Aqui, volume claim template.
+
+59
+00:05:09.640 --> 00:05:20.180
+O que é esse volume claim template? É justamente a definição do persistent volume claim que eu vou utilizar para solicitar todos os volumes das minhas réplicas.
+
+60
+00:05:30.500 --> 00:05:36.000
+ou seja quando eu crio um pod utilizando o deployment e eu preciso escalar eu só defino uma vez o persistente volume claim porque eu vou utilizar apenas um persistente volume como aqui eu vou criar volumes dinamicamente
+
+61
+00:05:36.600 --> 00:05:42.240
+porque eu ainda não sei a quantidade de réplicas que o stateful set vai criar aqui para mim
+
+62
+00:05:42.240 --> 00:05:47.260
+eu preciso criar um template por persistente volume claim.
+
+63
+00:05:47.760 --> 00:05:53.380
+Eu preciso criar aqui qual vai ser a base para solicitar os meus persistente volumes,
+
+64
+00:05:53.520 --> 00:05:58.060
+para criar vários persistente volume claims e criar vários persistente volumes.
+
+65
+00:05:58.540 --> 00:06:06.260
+Se você ainda não está habituado, se você ainda não conhece bem os conceitos de persistente volume e persistente volume claim,
+
+66
+00:06:06.860 --> 00:06:13.620
+volta lá no nosso capítulo de persistência de dados, de volume, e depois você volta para cá.
+
+67
+00:06:13.620 --> 00:06:17.340
+Porque é importante você ter esses conceitos bem definidos.
+
+68
+00:06:17.400 --> 00:06:25.500
+Então, defini aqui o volume claim template para criar os meus persistente volume client para cada réplica
+
+69
+00:06:25.500 --> 00:06:35.240
+aqui do statefulset então vou definir aqui e aqui eu vou colocar é meta data vou colocar aqui é o
+
+70
+00:06:35.240 --> 00:06:46.720
+nome botar aqui é o name deixa eu botar ele mais para cá e aí eu vou botar www, certo? Ele já está até aqui fazendo o autocomplete para mim.
+
+71
+00:06:47.300 --> 00:06:49.600
+E aí eu vou colocar aqui o spec.
+
+72
+00:06:50.280 --> 00:06:54.920
+O access mode, ele vai ser read, write, on-se, certo?
+
+73
+00:06:55.020 --> 00:06:58.920
+Eu vou utilizar aqui o resource request.
+
+74
+00:06:59.420 --> 00:07:01.880
+Poderia colocar aqui qualquer valor de storage.
+
+75
+00:07:02.000 --> 00:07:04.580
+Como a gente vai trabalhar com um arquivo pequeno,
+
+76
+00:07:06.300 --> 00:07:14.940
+eu vou colocar aqui, sei lá história de como a gente vai trabalhar com um arquivo pequeno eu vou colocar aqui sei lá vai é um giga mesmo certo dessa forma e agora o que que eu vou ter que fazer aqui
+
+77
+00:07:14.940 --> 00:07:27.260
+junto com a especificação aqui do presidente volume claim da concluem template eu preciso também colocar aqui o meu storage class ele tá até
+
+78
+00:07:27.260 --> 00:07:35.000
+mostrando o storage class name storage class name e aí como é que eu vou saber qual o storage class
+
+79
+00:07:35.000 --> 00:07:40.040
+name que eu vou utilizar você precisa utilizar o que tá disponível aí no seu cluster kubernetes
+
+80
+00:07:40.040 --> 00:07:45.040
+se você tiver local você vai utilizar o seu ambiente local se você tiver utilizando ambiente
+
+81
+00:07:45.040 --> 00:07:50.920
+de nuvem você vai utilizar do ambiente de nuvem e aí como é que você faz para saber isso você vai
+
+82
+00:07:50.920 --> 00:08:07.000
+ver aqui e vai executar o ctrl get e storage opa storage class e aí você vai ter aqui todos os storage classes. No caso aqui eu vou utilizar o DOBROCKSTORAGE,
+
+83
+00:08:07.000 --> 00:08:14.780
+certo? Que vai ser read write on. Pô Fabrício, mas eu não tenho que colocar read write many
+
+84
+00:08:14.780 --> 00:08:20.340
+porque eu vou ter vários pods? Não, você não precisa. Por quê? Porque cada pod vai
+
+85
+00:08:20.340 --> 00:08:26.020
+ter o seu próprio volume, vai ter o seu persistent volume claim e vai ter o seu persistent volume.
+
+86
+00:08:26.200 --> 00:08:27.920
+Então, você não precisa se preocupar com isso.
+
+87
+00:08:28.400 --> 00:08:31.860
+Beleza, defini aqui o meu volume claim template.
+
+88
+00:08:32.180 --> 00:08:33.940
+O que eu vou fazer aqui agora?
+
+89
+00:08:34.780 --> 00:08:39.540
+Eu vou criar o mapeamento aqui do volume no meu pod.
+
+90
+00:08:40.360 --> 00:08:46.460
+E aí, eu não preciso declarar aqui o volume dentro do meu pod.
+
+91
+00:08:46.540 --> 00:08:48.840
+Por quê? Porque eu já declarei aqui o template.
+
+92
+00:08:49.020 --> 00:08:50.560
+Ele já vai ser criado.
+
+93
+00:08:50.560 --> 00:08:58.700
+Então, eu vou vir aqui no meu container e vou declarar aqui o volume mount.
+
+94
+00:08:59.140 --> 00:08:59.460
+Certo?
+
+95
+00:08:59.760 --> 00:09:03.480
+E aí, eu vou definir aqui o mount path.
+
+96
+00:09:04.160 --> 00:09:08.880
+Igualzinho eu fiz com o volume lá atrás no caso é o
+
+97
+00:09:08.880 --> 00:09:27.440
+sr barra share barra nginx barra html aí já até colocou aqui pra mim certo no caso aqui eu não vou botar propagation não vou botar aqui também sub path certo e aqui o name
+
+98
+00:09:27.440 --> 00:09:36.680
+vai ser www certo e aí o próprio statefulset ele vai fazer esse gerenciamento aqui pra mim
+
+99
+00:09:36.680 --> 00:09:47.140
+do persistent volume claim criado e aqui do volume mount mapeado legal beleza só que se eu trabalhar dessa forma aqui com o
+
+100
+00:09:47.140 --> 00:09:56.800
+statefulset dessa forma o meu arquivo o index.html ele não vai existir porque eu
+
+101
+00:09:56.800 --> 00:10:01.180
+não tô criando ele aqui em momento nenhum então eu vou fazer o seguinte eu
+
+102
+00:10:01.180 --> 00:10:07.800
+vou fazer a mesma coisa que eu fiz lá atrás com o volume e utilizando o init container
+
+103
+00:10:07.800 --> 00:10:13.680
+eu vou fazer um compartilhamento desse volume aqui criado com o init container para ele criar o
+
+104
+00:10:13.680 --> 00:10:30.440
+arquivo index.html se você não sabe esse conceito do init container volta para o capítulo de ciclo de vida do pod para você entender melhor mas basicamente eu vou criar aqui um init container
+
+105
+00:10:30.440 --> 00:10:38.600
+certo onde eu vou colocar o nome aqui de volume page certo bem parecido com que a gente fez no
+
+106
+00:10:38.600 --> 00:10:48.820
+capítulo de init container do ciclo de vida do pod vou utilizar aqui uma imagem aqui no caso vai ser a busy box certo
+
+107
+00:10:48.820 --> 00:10:58.120
+opa busy box opa sim a imagem do busy box e eu vou fazer o seguinte eu vou executar aqui um comando
+
+108
+00:10:58.120 --> 00:11:07.920
+que vai ser justamente o para criar essa minha essa minha página que no caso eu vou simplesmente executar aqui um comando shell
+
+109
+00:11:07.920 --> 00:11:27.400
+passando aqui como parâmetro o menos ser e eu vou pegar o nome do pod, aqui hostname, certo?
+
+110
+00:11:27.400 --> 00:11:43.880
+E vou colocar esse nome, esse conteúdo aqui, que vai ser o nome do meu host, eu vou colocar em barra app barra index.html, certo?
+
+111
+00:11:44.340 --> 00:11:45.740
+Dessa forma aqui.
+
+112
+00:11:45.940 --> 00:11:47.860
+E aí, o que vai acontecer aqui?
+
+113
+00:11:48.780 --> 00:11:56.060
+Eu vou conseguir pegar o nome do meu pod e colocar no arquivo index.html.
+
+114
+00:11:56.360 --> 00:11:57.720
+E aí, o que vai acontecer?
+
+115
+00:11:58.500 --> 00:12:01.680
+Cada pod vai ter um arquivo HTML diferente,
+
+116
+00:12:01.680 --> 00:12:06.720
+porque ele vai escalar de forma individual os volumes
+
+117
+00:12:06.720 --> 00:12:12.840
+vai ser persistido um volume para cada vai ser mapeado um volume para cada pode
+
+118
+00:12:12.840 --> 00:12:18.900
+e aí dessa forma eu consigo ter várias réplicas com vários arquivos é diferente
+
+119
+00:12:18.900 --> 00:12:26.560
+porque cada um vai ser o nome diferente e vai ter o seu próprio arquivo index.html com esse nome mapeado.
+
+120
+00:12:26.560 --> 00:12:32.940
+Então beleza, agora o que eu vou fazer aqui? Eu vou botar o volume mount mapeando
+
+121
+00:12:32.940 --> 00:12:40.280
+aqui o diretório barra app utilizando o nome www também e aqui no caso eu vou
+
+122
+00:12:40.280 --> 00:12:48.580
+tirar esse cara dessa forma aqui ó volume mount o mount path e aqui eu vou tirar esse cara dessa forma aqui ó volume mount o mount path e aqui eu vou utilizar o mesmo
+
+123
+00:12:48.580 --> 00:12:56.920
+volume que é o www que tá especificado aqui no volume claim template certo bom legal então feito
+
+124
+00:12:56.920 --> 00:13:06.900
+isso vamos agora executar esse cara e ver o que que vai acontecer eu vou colocar aqui uma réplica apenas e eu vou executar aqui com o bctr a
+
+125
+00:13:06.900 --> 00:13:13.620
+antes de executar vamos fazer o seguinte vamos ver aqui na dista ocean e vamos procurar aqui ó
+
+126
+00:13:13.620 --> 00:13:20.100
+em volumes block storage a gente vai ver que não tem nenhum eu não tenho nenhum volume aqui ó
+
+127
+00:13:20.100 --> 00:13:27.140
+beleza não tenho né Tá certo então agora a gente vai fazer o seguinte eu vou executar cubctl apply
+
+128
+00:13:27.140 --> 00:13:38.180
+menos fng next beleza e vai criar aqui para mim cubctl get pod aqui ó ele tá executando aqui o
+
+129
+00:13:38.180 --> 00:13:45.420
+init para mim e aqui ó repara olha só como é que já mudou aqui a estrutura do meu pod O meu pod agora
+
+130
+00:13:45.420 --> 00:13:48.580
+Ele não tem aquela mesma estrutura de nomes
+
+131
+00:13:48.580 --> 00:13:51.660
+Que tinha antes com o deployment
+
+132
+00:13:51.660 --> 00:13:52.520
+Por quê?
+
+133
+00:13:52.600 --> 00:13:54.900
+Porque aqui eu criei uma réplica só
+
+134
+00:13:54.900 --> 00:13:56.900
+Trabalhando com o stateful set
+
+135
+00:13:56.900 --> 00:14:00.160
+Então é uma escala controlada
+
+136
+00:14:00.160 --> 00:14:04.040
+Então eu consigo ter justamente também aqui
+
+137
+00:14:04.040 --> 00:14:10.140
+Uma previsibilidade do host do nome na de cada um dos
+
+138
+00:14:10.140 --> 00:14:17.000
+meus podes aqui ó em de next traço zero porque porque é o primeiro né aqui no caso eu tô
+
+139
+00:14:17.000 --> 00:14:27.160
+trabalhando com a rei então começa com zero e vai ser o nome do meu statefulset, traço aqui o index, começando com 0, igualzinho com array.
+
+140
+00:14:27.160 --> 00:14:35.920
+Se eu vir aqui, cubctl get replica7, aqui ele não cria um replica7 para mim.
+
+141
+00:14:36.060 --> 00:14:38.700
+O statefulset não cria replica7. Por quê?
+
+142
+00:14:39.000 --> 00:14:43.380
+Porque ele faz a escala de forma controlada.
+
+143
+00:14:43.780 --> 00:14:45.140
+Certo? Então, vamos lá.
+
+144
+00:14:46.060 --> 00:14:48.380
+Kubectl get pod.
+
+145
+00:14:48.680 --> 00:14:49.980
+Está aqui, ó, rodando.
+
+146
+00:14:50.300 --> 00:14:50.840
+Beleza.
+
+147
+00:14:50.840 --> 00:14:55.620
+Se eu vir aqui, Kubectl get service osvc,
+
+148
+00:14:56.100 --> 00:14:58.800
+ele ainda está criando aqui para mim, IP.
+
+149
+00:14:59.200 --> 00:14:59.900
+É estranho.
+
+150
+00:15:00.100 --> 00:15:00.420
+Ah, não.
+
+151
+00:15:00.640 --> 00:15:02.460
+É porque eu tinha deletado, né?
+
+152
+00:15:02.520 --> 00:15:03.740
+Tem 83 segundos.
+
+153
+00:15:03.820 --> 00:15:04.780
+Daqui a pouco ele vai criar.
+
+154
+00:15:05.660 --> 00:15:07.000
+Beleza, não tem problema.
+
+155
+00:15:07.620 --> 00:15:11.380
+Então daqui a pouquinho a gente volta nele, mas aqui eu botei uma réplica.
+
+156
+00:15:11.760 --> 00:15:13.920
+E vamos dar uma olhada aqui no meu volume.
+
+157
+00:15:14.460 --> 00:15:18.040
+Se eu atualizar aqui, quantos volumes eu tenho.
+
+158
+00:15:18.040 --> 00:15:27.560
+Olha lá, tenho um volume mapeado ali para ser utilizado no meu NGINX. Daqui a pouco ele vai me dar
+
+159
+00:15:27.560 --> 00:15:34.100
+aqui o IP, demora um pouco aqui mas não tem problema vamos fazer o seguinte né
+
+160
+00:15:34.100 --> 00:15:46.660
+aquele mesmo esquema kubectl port forward svc SVC No caso eu acho que o nome é Nginx Deixa eu botar aqui
+
+161
+00:15:46.660 --> 00:15:48.900
+Barra Nginx
+
+162
+00:15:48.900 --> 00:15:50.780
+8080
+
+163
+00:15:50.780 --> 00:15:51.800
+80
+
+164
+00:15:51.800 --> 00:15:53.520
+Vamos ver se é Nginx mesmo
+
+165
+00:15:53.520 --> 00:15:57.480
+Se eu vir aqui agora e atualizar
+
+166
+00:15:57.480 --> 00:15:58.820
+Olha lá, Nginx
+
+167
+00:15:58.820 --> 00:15:59.780
+Zero
+
+168
+00:15:59.780 --> 00:16:03.340
+Pegou o nome do meu pod e colocou no arquivo
+
+169
+00:16:03.340 --> 00:16:04.660
+Index.html
+
+170
+00:16:04.660 --> 00:16:09.500
+Agora vamos ver o que vai acontecer comigo escalando esse cara.
+
+171
+00:16:10.200 --> 00:16:18.480
+Eu vou pegar aqui e vou limpar e criar aqui, no caso, vamos começar pequeno.
+
+172
+00:16:18.580 --> 00:16:20.300
+Vamos começar aqui com 3.
+
+173
+00:16:20.520 --> 00:16:22.400
+Eu vou criar mais duas réplicas.
+
+174
+00:16:22.400 --> 00:16:23.880
+Vamos fazer o seguinte.
+
+175
+00:16:27.800 --> 00:16:47.860
+três eu vou criar mais duas réplicas vou fazer o seguinte eu vou executar aqui kubectl apply menos f end next e eu vou executar aqui o comando watch com o kubectl get pod executo vamos ver o que vai rolar a lá ó ele começou a criar aqui mais uma réplica mas eu
+
+176
+00:16:47.860 --> 00:16:54.820
+pedi três réplicas e só criou mais uma porque cara a escala com o stateful set é controlada
+
+177
+00:16:54.820 --> 00:17:09.540
+então a lá ó ele cria mais uma réplica para depois criar a próxima e cada um vai ter o seu próprio volume se eu pegar aqui agora e atualizar que que vai acontecer aí
+
+178
+00:17:09.540 --> 00:17:16.380
+eu tirei aqui né o port ford mas aqui ó ele escalou se eu vir aqui no meu volume eu vou ter
+
+179
+00:17:16.380 --> 00:17:27.680
+mais dois volumes no total de três volumes aqui ó mais dois foram criados e eu vou colocar aqui agora deixa eu ver se ele já
+
+180
+00:17:27.680 --> 00:17:36.440
+criou aqui para mim não vou colocar aqui para o CTL get service a pegar o endereço lá que ó beleza
+
+181
+00:17:36.440 --> 00:17:50.500
+e aí se eu colocar aqui que que vai acontecer eu vou conseguir acessar o meu pod aqui, ó, Nginx 0, e se eu der refresh aqui, né, ele vai intercalando entre as minhas réplicas.
+
+182
+00:17:50.620 --> 00:17:59.900
+Aqui ele não tá fazendo, mas conforme eu ficar fazendo aqui constantemente, ele vai fazer essa mudança.
+
+183
+00:18:00.020 --> 00:18:06.960
+Deixa eu abrir aqui num outro navegador, botar aqui, por exemplo. Aqui, já está aqui com o 1.
+
+184
+00:18:07.400 --> 00:18:08.580
+E por aí vai.
+
+185
+00:18:08.580 --> 00:18:12.840
+Então, aqui o comportamento do service está igualzinho.
+
+186
+00:18:13.300 --> 00:18:19.600
+E se eu vir aqui agora e aumentar o número de réplicas para, sei lá, para 10,
+
+187
+00:18:20.380 --> 00:18:23.480
+vai acontecer exatamente a mesma coisa.
+
+188
+00:18:23.680 --> 00:18:30.840
+Eu vou vir aqui, vou dar um Apply, e ele vai fazer aqui a escala sequencialmente.
+
+189
+00:18:30.940 --> 00:18:38.180
+Ele vai para o 3, depois ele vai para o 4, 5, até chegar no 9, que é o total.
+
+190
+00:18:38.320 --> 00:18:40.300
+Vai ser de 0 a 9, certo?
+
+191
+00:18:40.880 --> 00:18:49.300
+E caso eu diminua a escala, caso eu diminua o número de réplicas, ele vai fazer aqui o mesmo comportamento.
+
+192
+00:18:49.440 --> 00:18:52.800
+Ele vai diminuir gradativamente, sequencialmente.
+
+193
+00:18:53.400 --> 00:18:59.140
+Não é aquela forma aleatória que o deployment e o réplica sete fazem.
+
+194
+00:18:59.140 --> 00:19:00.260
+Deixa eu terminar aqui.
+
+195
+00:19:00.780 --> 00:19:06.680
+Eu até botei demais, meio exager né? Botando 10, mas não tem problema.
+
+196
+00:19:07.080 --> 00:19:09.660
+Ele vai pegar aqui, ó, o 7, né?
+
+197
+00:19:10.000 --> 00:19:13.420
+7, 8, e aí depois ele vai para o 9.
+
+198
+00:19:13.680 --> 00:19:16.600
+E se eu pegar aqui o serviço, mesma coisa.
+
+199
+00:19:16.800 --> 00:19:23.580
+Ele vai aqui, ó, alterando 3, vai para o 4, e por aí vai também da mesma forma.
+
+200
+00:19:23.580 --> 00:19:28.940
+9, beleza. E aí o que que acontece agora né vou
+
+201
+00:19:28.940 --> 00:19:38.000
+botar aqui na 14 para ele fazer aqui a escala na para diminuir a escala deixa eu ver aqui ó
+
+202
+00:19:38.000 --> 00:19:46.480
+do um apply aí vai alterar só que aí ó ele vai terminar o 8 depois vai terminar o 7 o 6 então ele vai ter
+
+203
+00:19:46.480 --> 00:19:53.260
+aqui basicamente o mesmo comportamento mas olha só que interessante se eu vir aqui em volumes e
+
+204
+00:19:53.260 --> 00:20:05.800
+atualizar ele vai manter aqui os 10 volumes na aquece e mantém todos os volumes ele só não atacha aqui o volume, ele vai ficar aqui retido e
+
+205
+00:20:05.800 --> 00:20:08.180
+vai ficar aqui no meu
+
+206
+00:20:08.180 --> 00:20:09.720
+Cloud Provider, no meu
+
+207
+00:20:09.720 --> 00:20:12.140
+serviço, se eu vir aqui e aumentar
+
+208
+00:20:12.140 --> 00:20:13.880
+de novo para 10
+
+209
+00:20:13.880 --> 00:20:15.340
+o que vai acontecer?
+
+210
+00:20:16.240 --> 00:20:17.420
+ele vai utilizar
+
+211
+00:20:17.420 --> 00:20:20.180
+os storages que já estão
+
+212
+00:20:20.180 --> 00:20:21.440
+lá criados
+
+213
+00:20:21.440 --> 00:20:23.680
+claro, até o 10, caso
+
+214
+00:20:23.680 --> 00:20:29.180
+eu coloque 11, 12 ré réplicas ele vai criar ali novos
+
+215
+00:20:29.180 --> 00:20:36.740
+volumes então ele vai reter isso para mim esse é o comportamento na padrão do statefulset ele tem
+
+216
+00:20:36.740 --> 00:20:49.360
+essa escala controlada ele vai criar um volume para cada pode ele também tem na a redução de réplicas também controlada e eu tenho também a definição
+
+217
+00:20:49.360 --> 00:20:57.400
+de nomes de forma controlada que você vê que ele sempre vai é incrementando só aqui o índice vai
+
+218
+00:20:57.400 --> 00:21:07.680
+criando aqui novamente se eu vir aqui ó deixa eu atualizar aqui ele não criou novos volumes para mim, ele simplesmente foi lá e
+
+219
+00:21:07.680 --> 00:21:14.880
+atachou aqui os já existentes, certo? Então esse é um comportamento básico do Statefulset,
+
+220
+00:21:14.880 --> 00:21:18.340
+mas vamos avançar que tem mais detalhes que eu quero te mostrar.
+

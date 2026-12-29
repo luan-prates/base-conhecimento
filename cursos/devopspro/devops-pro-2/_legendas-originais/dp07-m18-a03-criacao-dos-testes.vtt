@@ -1,0 +1,3010 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+Bom, então agora que a gente já criou aqui a pipeline base,
+
+2
+00:00:04.060 --> 00:00:07.280
+que a gente tem aqui a parte de build e release,
+
+3
+00:00:07.500 --> 00:00:10.880
+falta inserir também os critérios de qualidade.
+
+4
+00:00:11.560 --> 00:00:15.340
+E aí, a gente vai executar aqui os nossos testes.
+
+5
+00:00:15.700 --> 00:00:20.540
+Teste de unidade, teste de integração e análise de código utilizando o Sonar Cube.
+
+6
+00:00:20.540 --> 00:00:27.920
+Então, eu vou executar tanto teste de código aqui que eu montei e eu vou me comunicar
+
+7
+00:00:27.920 --> 00:00:34.700
+com o sonar para fazer a análise de código vamos fazer cada um desses caras mas tem um ponto muito
+
+8
+00:00:34.700 --> 00:00:48.440
+importante aqui que vai fazer você se se diferenciar quando você tá montando uma solução de pipeline, se ICD, quando você está seguindo boas práticas de construção.
+
+9
+00:00:49.220 --> 00:00:53.980
+Concordam comigo que essa parte aqui,
+
+10
+00:00:54.340 --> 00:00:59.100
+teste, qualidade, até integração aqui com o Sonar Cube,
+
+11
+00:00:59.540 --> 00:01:04.020
+é uma etapa que está mais voltada para a equipe de Ikea,
+
+12
+00:01:04.360 --> 00:01:05.660
+para a equipe de Ikea, para a equipe de qualidade.
+
+13
+00:01:06.100 --> 00:01:12.960
+Muitas vezes, até, quem vai trabalhar nessas etapas aqui são equipes diferentes
+
+14
+00:01:12.960 --> 00:01:16.400
+ou, então, momentos diferentes de construção.
+
+15
+00:01:16.780 --> 00:01:25.000
+E que até essas etapas aqui eu posso criar de uma forma que seja reaproveitável em outros projetos?
+
+16
+00:01:25.780 --> 00:01:26.660
+Concorda comigo?
+
+17
+00:01:27.240 --> 00:01:29.160
+Faz uma reflexão aí.
+
+18
+00:01:29.560 --> 00:01:36.000
+Essas etapas de QA fazem sentido estar meio que reaproveitável,
+
+19
+00:01:36.860 --> 00:01:48.140
+então desacoplada dessa minha pipeline principal de integração contínua, para que eu consiga alterar o meu código independente
+
+20
+00:01:48.140 --> 00:01:55.040
+de mexer na pipeline principal, para poder gerar um reaproveitamento, para que outras equipes
+
+21
+00:01:55.040 --> 00:02:06.360
+consigam trabalhar de forma mais independente. Não é verdade? Então, o que eu vou fazer aqui? Eu poderia pegar aqui e colocar no meu código,
+
+22
+00:02:06.680 --> 00:02:07.760
+aqui no meu job,
+
+23
+00:02:08.140 --> 00:02:10.660
+mais essas etapas como job aqui,
+
+24
+00:02:10.840 --> 00:02:13.040
+criar um job de teste de unidade,
+
+25
+00:02:13.460 --> 00:02:17.360
+criar um job de teste de integração e por aí vai.
+
+26
+00:02:17.620 --> 00:02:19.500
+Poderia, poderia fazer isso,
+
+27
+00:02:19.900 --> 00:02:20.880
+mas eu não vou fazer,
+
+28
+00:02:21.300 --> 00:02:24.180
+por conta de todos esses critérios que eu falei antes.
+
+29
+00:02:25.040 --> 00:02:31.100
+Reaproveitamento, modularização, distribuição entre as equipes,
+
+30
+00:02:31.220 --> 00:02:35.280
+fazer com que as equipes consigam trabalhar de forma mais independente,
+
+31
+00:02:35.980 --> 00:02:43.200
+simplificar a estrutura do projeto, deixar mais arrumada a estrutura do projeto.
+
+32
+00:02:43.200 --> 00:02:43.700
+mais arrumada a estrutura do projeto.
+
+33
+00:02:43.720 --> 00:02:44.960
+Então, o que eu vou fazer aqui?
+
+34
+00:02:44.980 --> 00:02:45.180
+Então, o que eu vou fazer aqui?
+
+35
+00:02:47.560 --> 00:02:48.460
+Ao invés de criar os jobs aqui,
+
+36
+00:02:52.640 --> 00:02:53.160
+nesse meu workflow principal,
+
+37
+00:02:54.980 --> 00:02:55.880
+eu vou criar um novo workflow.
+
+38
+00:02:57.200 --> 00:02:57.320
+Putz, sabe se dá para fazer isso?
+
+39
+00:02:58.580 --> 00:03:00.980
+Dá, dá para fazer isso. Tem lá, módulo capítulo,
+
+40
+00:03:01.380 --> 00:03:03.860
+na aula de GitHub e GitHub Actions,
+
+41
+00:03:04.200 --> 00:03:06.800
+para reaproveitamento de workflows
+
+42
+00:03:06.800 --> 00:03:12.620
+Criar workflows independentes. Então aqui o que eu vou fazer? Eu vou criar um novo
+
+43
+00:03:12.620 --> 00:03:20.260
+arquivo e vou chamar aqui de testes.yaml. Certo? E aqui eu vou criar um novo
+
+44
+00:03:20.260 --> 00:03:25.940
+workflow. Ah Fabio, você vai criar a mesma estrutura aqui? Cara, eu vou criar uma
+
+45
+00:03:25.940 --> 00:03:33.380
+estrutura muito parecida, você vai ver aqui junto comigo. Então eu venho aqui, name, vou colocar aqui
+
+46
+00:03:33.380 --> 00:03:47.420
+execução de testes, certo? Vai ser aqui o nome desse meu workflow e aqui no all, no evento que vai disparar esse workflow,
+
+47
+00:03:48.300 --> 00:03:49.940
+é que eu vou alterar um pouquinho.
+
+48
+00:03:50.400 --> 00:03:54.060
+Ele não vai ser executado no push do projeto.
+
+49
+00:03:54.060 --> 00:03:58.020
+Eu vou executar via workflow call.
+
+50
+00:03:58.440 --> 00:04:04.380
+Ou seja, esse workflow aqui vai ser chamado por outro workflow,
+
+51
+00:04:04.820 --> 00:04:07.500
+gerando um enorme reaproveitamento
+
+52
+00:04:07.500 --> 00:04:15.120
+técnicas como essa estruturas como essa fazem você se diferenciar na hora de montar uma pipeline
+
+53
+00:04:15.120 --> 00:04:25.860
+profissional é por isso que tem lá o capítulo de reaproveitamento de workflows lá no DevOps Pro. Então, aqui, on workflow call,
+
+54
+00:04:26.140 --> 00:04:28.520
+a gente vai declarar aqui os jobs.
+
+55
+00:04:28.660 --> 00:04:30.480
+Igualzinho eu fiz ali no main.
+
+56
+00:04:30.600 --> 00:04:34.580
+Só que aqui eu vou trabalhar de forma reaproveitável,
+
+57
+00:04:34.960 --> 00:04:38.000
+modularizada, aqui só focando em teste.
+
+58
+00:04:38.240 --> 00:04:40.060
+Tudo de teste eu vou colocar aqui.
+
+59
+00:04:40.060 --> 00:04:43.120
+E aí eu simplesmente chamo isso lá na main,
+
+60
+00:04:43.380 --> 00:04:44.380
+que vai funcionar.
+
+61
+00:04:46.180 --> 00:04:51.640
+Então, vamos lá primeiro passo aqui é botar o meu teste de unidade
+
+62
+00:04:51.640 --> 00:05:10.040
+vou botar aqui unit test e aí vamos lá botar aqui name, opa, name teste de unidade, certo?
+
+63
+00:05:10.040 --> 00:05:20.400
+E agora vou botar aqui o runs on, vou botar aqui o Ubuntu latest, certo?
+
+64
+00:05:20.800 --> 00:05:26.060
+E aqui eu vou botar os meus passos de execução, os meus steps.
+
+65
+00:05:26.280 --> 00:05:32.040
+E aí, vou declarar aqui tudo que é necessário para executar o meu teste de unidade.
+
+66
+00:05:32.040 --> 00:05:37.960
+Que no caso, é executar aqui o comando teste aqui nesse projeto.
+
+67
+00:05:38.240 --> 00:05:38.500
+Ok?
+
+68
+00:05:39.520 --> 00:05:41.300
+Que é exatamente isso que eu vou fazer.
+
+69
+00:05:44.800 --> 00:05:50.440
+Mas aí, o que eu vou ter que fazer aqui? Eu tenho que garantir
+
+70
+00:05:50.440 --> 00:05:58.120
+que eu vou ter o .NET utilizando a mesma versão, vou ter que ter aqui o meu código, então boa parte
+
+71
+00:05:58.120 --> 00:06:05.140
+do que tá aqui no build, uma parte que tá aqui do build, eu vou pegar, eu vou copiar aqui e vou colar.
+
+72
+00:06:06.080 --> 00:06:06.420
+Certo?
+
+73
+00:06:07.260 --> 00:06:11.440
+Ah, Fabrício, pô, dá para reaproveitar, dá para botar isso aqui separado?
+
+74
+00:06:11.820 --> 00:06:14.720
+Dá, você poderia criar uma action só para isso e tudo mais,
+
+75
+00:06:14.780 --> 00:06:16.420
+ou então deixar parametrizado,
+
+76
+00:06:16.900 --> 00:06:20.180
+mas aqui eu vou simplificar um pouco mais o projeto.
+
+77
+00:06:20.180 --> 00:06:22.480
+O nosso primeiro projeto final aqui,
+
+78
+00:06:23.040 --> 00:06:28.040
+eu vou mostrar aqui, eu vou deixar aqui dessa forma
+
+79
+00:06:28.040 --> 00:06:35.180
+simplesmente copiando mas poderia colocar aqui também parametrizado sem problema e aí o que
+
+80
+00:06:35.180 --> 00:06:45.500
+que eu vou fazer aqui agora que eu tenho a versão eu vou executar o meu teste de integração. E aí eu vou botar aqui, dot net,
+
+81
+00:06:46.240 --> 00:06:47.600
+vou executar aqui,
+
+82
+00:06:48.040 --> 00:06:54.780
+execução do teste de unidade, certo?
+
+83
+00:06:56.380 --> 00:06:57.720
+Dessa forma.
+
+84
+00:06:58.300 --> 00:07:02.380
+Vou botar aqui também o working directory,
+
+85
+00:07:02.900 --> 00:07:10.920
+passando aqui o ponto barra src e vou executar aqui o comando run o comando
+
+86
+00:07:10.920 --> 00:07:20.040
+que vai executar esse teste para mim e aí eu boto aqui ó dotnet teste e aí eu vou fazer aqui mesmo
+
+87
+00:07:20.040 --> 00:07:26.200
+macete que eu fiz antes vou pegar aqui ó vou copiar o projeto, copiar caminho relativo
+
+88
+00:07:26.200 --> 00:07:27.740
+e aí eu coloco aqui.
+
+89
+00:07:28.300 --> 00:07:30.040
+Opa, no caso eu só tenho que tirar
+
+90
+00:07:30.040 --> 00:07:31.480
+aqui, que eu já estou no
+
+91
+00:07:31.480 --> 00:07:33.820
+Working Directory SRC
+
+92
+00:07:33.820 --> 00:07:35.220
+e aí, beleza,
+
+93
+00:07:35.860 --> 00:07:37.820
+ele já vai executar
+
+94
+00:07:37.820 --> 00:07:39.500
+aqui o teste. Agora,
+
+95
+00:07:40.480 --> 00:07:42.300
+beleza, criei aqui o teste
+
+96
+00:07:42.300 --> 00:08:09.900
+e já vai estar funcionando. A gente já vai ver isso, mas para esse cara ser executado, eu tenho que adicionar ele aqui não vou adicionar essa execução aqui no meu workflow para que eu
+
+97
+00:08:09.900 --> 00:08:17.340
+consiga executar aqui os testes beleza para isso que que eu vou fazer eu vou criar um novo
+
+98
+00:08:17.340 --> 00:08:25.000
+job aqui que vai ser o meu job de teste pô Fabrício mas a gente não criou aqui o workflow? sim, calma, mas o que a gente vai fazer aqui?
+
+99
+00:08:27.600 --> 00:08:29.620
+esse job aqui de teste ele vai simplesmente chamar esse workflow
+
+100
+00:08:29.620 --> 00:08:31.320
+então eu vou vir aqui
+
+101
+00:08:31.320 --> 00:08:33.860
+e vou criar, ó, testes
+
+102
+00:08:33.860 --> 00:08:36.000
+vai ser o meu job
+
+103
+00:08:36.000 --> 00:08:38.480
+eu vou botar aqui a dependência
+
+104
+00:08:38.480 --> 00:08:40.940
+desse meu teste aqui no build
+
+105
+00:08:40.940 --> 00:08:43.100
+eu vou criar essa dependência
+
+106
+00:08:43.100 --> 00:08:50.440
+porque eu preciso que esse cara compie para eu poder executar os testes senão eu nem executa então já bota aqui o nid
+
+107
+00:08:51.220 --> 00:09:07.740
+e aí eu coloco aqui o build e agora eu teria que colocar os meus é o meu ronzon e os meus steps na para eu criar aqui esse job mas eu não vou
+
+108
+00:09:07.740 --> 00:09:15.420
+fazer isso porque porque eu vou chamar esse workflow aqui que já tem definido o ronzon e
+
+109
+00:09:15.420 --> 00:09:28.360
+tudo mais e aí para isso que que eu vou fazer eu vou colocar aqui o uses? E ao invés de eu colocar ele chamando para uma action, eu vou chamar esse
+
+110
+00:09:28.360 --> 00:09:32.260
+workflow. E aí como é que eu faço isso? É simples, eu vou pegar
+
+111
+00:09:32.260 --> 00:09:36.400
+aqui o meu diretório do projeto, eu vou pegar aqui o meu projeto, que é
+
+112
+00:09:36.400 --> 00:09:39.620
+Fabrício Veronese desafio CICD,
+
+113
+00:09:40.840 --> 00:09:43.680
+certo? E vou colocar aqui, eu vou botar o owner,
+
+114
+00:09:43.680 --> 00:09:49.040
+o nome do repositório certo barra é
+
+115
+00:09:49.040 --> 00:09:55.120
+o arquivo que eu quero chamar que no caso aqui é o teste ponto e amo e aí eu
+
+116
+00:09:55.120 --> 00:10:08.580
+copio caminho relativo aqui também certo aqui ó dessa forma e aí eu coloco também a versão que eu vou trabalhar aqui no caso vai ser aqui é
+
+117
+00:10:08.580 --> 00:10:17.880
+o do meu no caso aqui o do meu da minha branchman certo de novo isso aí tá lá na formação devops pro
+
+118
+00:10:17.880 --> 00:10:25.820
+reaproveitamento de workflows certo mas é bom você entender quem está assistindo aí, não assistiu as aulas ainda, vê que
+
+119
+00:10:25.820 --> 00:10:27.640
+eu posso chamar dessa forma.
+
+120
+00:10:27.820 --> 00:10:29.380
+Pegando aqui o nome,
+
+121
+00:10:29.880 --> 00:10:32.100
+o meu AUNER, o meu repositório
+
+122
+00:10:32.100 --> 00:10:33.680
+e aqui o meu arquivo
+
+123
+00:10:33.680 --> 00:10:34.780
+de workflow.
+
+124
+00:10:35.740 --> 00:10:37.780
+Beleza. E aí coloco aqui
+
+125
+00:10:37.780 --> 00:10:39.960
+uses, está tudo certo.
+
+126
+00:10:40.860 --> 00:10:42.100
+Então, vamos lá.
+
+127
+00:10:43.160 --> 00:10:43.800
+Eu vou
+
+128
+00:10:43.800 --> 00:10:45.040
+vir aqui agora e vou fazer esse commit. Então, vamos lá Eu vou vir aqui agora
+
+129
+00:10:45.040 --> 00:10:48.080
+E vou fazer esse commit
+
+130
+00:10:48.080 --> 00:10:49.620
+Então vamos lá
+
+131
+00:10:49.620 --> 00:10:53.140
+Vou adicionar aqui os dois e vou botar
+
+132
+00:10:53.140 --> 00:10:54.180
+Testes
+
+133
+00:10:54.180 --> 00:10:56.080
+Executo
+
+134
+00:10:56.080 --> 00:10:59.140
+E aí vamos ver como é que vai acontecer
+
+135
+00:10:59.140 --> 00:11:01.320
+Vamos lá
+
+136
+00:11:01.320 --> 00:11:02.920
+Vou vir aqui em actions
+
+137
+00:11:02.920 --> 00:11:04.920
+Olha lá, ele está executando
+
+138
+00:11:12.960 --> 00:11:20.580
+vamos lá vir aqui em actions e está executando e aí olha como é que já mudou inclusive eu acho que eu fiz besteira a besteira que o deixou cancelar aqui porque é que eu fiz aqui eu
+
+139
+00:11:20.580 --> 00:11:25.660
+botei execução de teste mas a criação de release executando paralelamente de novo
+
+140
+00:11:25.660 --> 00:11:26.900
+o que eu tinha que fazer?
+
+141
+00:11:27.900 --> 00:11:29.080
+eu tenho que vir aqui
+
+142
+00:11:29.080 --> 00:11:31.380
+e alterar na release
+
+143
+00:11:31.380 --> 00:11:33.700
+para ele não depender mais do build
+
+144
+00:11:33.700 --> 00:11:35.520
+ele tem que depender de quem?
+
+145
+00:11:35.700 --> 00:11:37.660
+de testes, porque eu só
+
+146
+00:11:37.660 --> 00:11:39.580
+vou criar agora a minha release
+
+147
+00:11:39.580 --> 00:11:42.140
+quando eu tiver a execução
+
+148
+00:11:42.140 --> 00:11:43.560
+dos meus testes
+
+149
+00:11:43.560 --> 00:11:46.040
+aqui no meu job de teste.
+
+150
+00:11:46.460 --> 00:11:46.740
+Certo?
+
+151
+00:11:47.120 --> 00:11:47.780
+Então, beleza.
+
+152
+00:11:48.040 --> 00:11:49.360
+Vamos subir aqui de novo.
+
+153
+00:11:49.880 --> 00:11:50.540
+Vamos lá, né?
+
+154
+00:11:50.960 --> 00:11:52.020
+Faz certo.
+
+155
+00:11:52.200 --> 00:11:52.460
+Opa!
+
+156
+00:11:53.360 --> 00:11:54.460
+Faz certo.
+
+157
+00:11:55.080 --> 00:11:56.520
+E dá certo.
+
+158
+00:11:57.840 --> 00:11:58.140
+Né?
+
+159
+00:11:59.760 --> 00:12:00.740
+Vamos lá.
+
+160
+00:12:01.540 --> 00:12:02.600
+Subir aqui.
+
+161
+00:12:02.600 --> 00:12:04.600
+Ele vai executar.
+
+162
+00:12:10.920 --> 00:12:19.500
+Vamos vir aqui em Actions. Olha lá. ele vai executar vamos ver aqui em actions ele vai executar e agora sim eu tenho ele agora sendo executado sequencialmente tem o build vai executar o teste ele tem aqui o
+
+163
+00:12:19.500 --> 00:12:27.060
+teste de unidade né que é o job dentro do meu workflow de testes que ele vai executar e aí a criação da release.
+
+164
+00:12:27.160 --> 00:12:28.540
+Vamos ver o que vai acontecer.
+
+165
+00:12:29.520 --> 00:12:32.120
+Quando ele começar a criação de release, a gente volta.
+
+166
+00:12:34.760 --> 00:12:36.820
+A gente já sabe o que vai acontecer.
+
+167
+00:12:38.460 --> 00:12:39.080
+Então, vamos lá.
+
+168
+00:12:39.240 --> 00:12:41.000
+Aqui, testes de...
+
+169
+00:12:41.560 --> 00:12:43.840
+O build está executando aqui agora.
+
+170
+00:12:44.180 --> 00:12:47.180
+Vamos lá. Terminou. Vamos voltar aqui.
+
+171
+00:12:47.380 --> 00:12:50.440
+Ele vai executar agora o teste de unidade.
+
+172
+00:12:51.760 --> 00:12:53.960
+Certo? Deixa ele terminar ali.
+
+173
+00:12:55.840 --> 00:13:00.060
+Vamos lá. Deixa ele executar.
+
+174
+00:13:02.060 --> 00:13:04.000
+Olha lá. Execução do teste de unidade.
+
+175
+00:13:04.740 --> 00:13:05.260
+Beleza. E aí, a execução do teste de unidade beleza
+
+176
+00:13:05.260 --> 00:13:07.660
+e aí
+
+177
+00:13:07.660 --> 00:13:10.400
+dessa forma eu começo a garantir
+
+178
+00:13:10.400 --> 00:13:11.900
+mais qualidade
+
+179
+00:13:11.900 --> 00:13:14.300
+para o meu projeto e para a minha aplicação
+
+180
+00:13:14.300 --> 00:13:16.340
+porque, cara, se o teste
+
+181
+00:13:16.340 --> 00:13:17.080
+falhar
+
+182
+00:13:17.080 --> 00:13:19.700
+se o meu teste de unidade falhar
+
+183
+00:13:19.700 --> 00:13:22.340
+ele não continua, ele não vai criar
+
+184
+00:13:22.340 --> 00:13:24.680
+a release do meu projeto
+
+185
+00:13:24.680 --> 00:13:28.040
+deixa eu terminar ali que a gente vai
+
+186
+00:13:28.040 --> 00:13:34.640
+ver mas se eu executar aqui ó está executando teste de unidade beleza passou vai começar a
+
+187
+00:13:34.640 --> 00:13:46.100
+criar aqui a release aí deixa deixa ir rodando aqui e eu vou fazer o seguinte. Eu vou criar aqui um erro. Eu vou vir aqui no meu próprio código.
+
+188
+00:13:46.540 --> 00:13:49.500
+Deixa eu vir aqui direto no meu GitHub.
+
+189
+00:13:50.360 --> 00:13:54.360
+Eu vou vir aqui no unit e eu vou mudar o meu código de teste.
+
+190
+00:13:54.860 --> 00:14:00.540
+Eu vou botar ele aqui para ser igual a...
+
+191
+00:14:00.540 --> 00:14:03.100
+Ao invés de 1, para ele ser igual a 2.
+
+192
+00:14:03.560 --> 00:14:04.740
+Para ser igual a 2.
+
+193
+00:14:05.580 --> 00:14:07.700
+E a gente sabe que vai dar erro,
+
+194
+00:14:07.780 --> 00:14:10.380
+porque aqui eu estou tratando para que ele seja igual a 1.
+
+195
+00:14:11.020 --> 00:14:12.800
+E aí eu vou fazer aqui a alteração,
+
+196
+00:14:13.800 --> 00:14:18.940
+gerando erro no UnityTest.
+
+197
+00:14:19.980 --> 00:14:21.320
+E aí eu dou um commit.
+
+198
+00:14:21.740 --> 00:14:22.800
+O que vai acontecer?
+
+199
+00:14:23.180 --> 00:14:26.820
+Agora ele vai executar aqui de novo a minha action,
+
+200
+00:14:27.320 --> 00:14:27.600
+certo?
+
+201
+00:14:27.740 --> 00:14:28.780
+Ele está executando de novo.
+
+202
+00:14:29.080 --> 00:14:31.320
+Inclusive, ele está executando paralelamente.
+
+203
+00:14:31.440 --> 00:14:35.820
+Aqui eu poderia controlar isso especificando concorrência.
+
+204
+00:14:36.220 --> 00:14:38.740
+Eu explico isso também lá no curso,
+
+205
+00:14:39.180 --> 00:14:40.660
+mas aqui não tem problema.
+
+206
+00:14:41.380 --> 00:14:44.240
+E aqui, ele vai fazer o build de novo,
+
+207
+00:14:44.240 --> 00:14:49.360
+só que agora, na minha etapa de teste de
+
+208
+00:14:49.360 --> 00:15:09.360
+unidade no meu unit test ele vai falhar certo então o que que vai certo ele vai executar o que o meu teste de unidade e agora aqui ó
+
+209
+00:15:09.360 --> 00:15:18.600
+quando eu executo a minha pipeline na execução aqui ele vai falhar e não vai
+
+210
+00:15:18.600 --> 00:15:29.760
+seguir ele não vai seguir lá com a execução do meu da minha release a ele vai executar o teste
+
+211
+00:15:30.060 --> 00:15:45.140
+vamos lá deixei falhar deixei terminar ali Ele está executando. Beleza. E olha lá.
+
+212
+00:15:45.640 --> 00:15:46.820
+Falhou.
+
+213
+00:15:47.320 --> 00:15:47.940
+E falhou.
+
+214
+00:15:49.160 --> 00:15:50.060
+Não passou.
+
+215
+00:15:51.340 --> 00:15:51.780
+O teste não passou.
+
+216
+00:15:52.940 --> 00:15:53.480
+E aí, com isso, olha lá.
+
+217
+00:15:56.240 --> 00:15:56.340
+Criação de release não foi executada.
+
+218
+00:16:02.340 --> 00:16:02.780
+Então, brother, olha a qualidade que você consegue inserir no seu projeto.
+
+219
+00:16:04.040 --> 00:16:04.320
+Não executou o teste?
+
+220
+00:16:07.860 --> 00:16:15.900
+Nem continua. nem vai continuar você pode colocar inclusive para enviar e-mail inclusive eu recebo e-mail quando não é executado com sucesso
+
+221
+00:16:15.900 --> 00:16:24.480
+aqui o a minha pai pio aí né então beleza eu vou lá acerto nas eu ver aqui acertar esse código
+
+222
+00:16:28.760 --> 00:17:01.420
+já acerto, se eu vir aqui acertar esse código ele vai ser executado com sucesso e vai seguir ali na criação da minha release. Vamos lá, está aqui dois, vai lá beleza e aí vai tá eu coloco aqui e aí
+
+223
+00:17:01.420 --> 00:17:07.680
+vai executar e agora vai passar de novo ok bom legal agora o teste de
+
+224
+00:17:07.680 --> 00:17:14.580
+unidade ele é o mais simples de ser executado porque o teste de unidade ele é um teste que
+
+225
+00:17:14.580 --> 00:17:21.120
+vai testar a funcionalidade de uma função específica do seu código uma unidade do seu
+
+226
+00:17:21.120 --> 00:17:27.620
+código e o primeiro princípio dele do teste de unidade é que ele não pode ter
+
+227
+00:17:27.620 --> 00:17:35.660
+dependências externas então ou você vai fazer um mock para reproduzir para reproduzir a integração
+
+228
+00:17:35.660 --> 00:17:46.020
+com serviços externos para simular e uma camada específica mas você não tem necessidade de lidar com serviços externos.
+
+229
+00:17:46.860 --> 00:17:51.400
+E agora a gente vai trabalhar com outro tipo de teste,
+
+230
+00:17:51.880 --> 00:17:57.480
+que é o teste de integração, onde já muda um pouco o contexto.
+
+231
+00:17:57.480 --> 00:18:08.160
+O teste de integração serve para testar se o meu código está integrando com outros serviços, com serviços externos.
+
+232
+00:18:08.520 --> 00:18:10.120
+E quais serviços são esses?
+
+233
+00:18:10.540 --> 00:18:16.880
+Pode ser um banco de dados, pode ser um serviço de mensageria, pode ser um outro micro serviço
+
+234
+00:18:16.880 --> 00:18:18.080
+e por aí vai.
+
+235
+00:18:18.080 --> 00:18:24.620
+Então, agora a gente vai criar esse teste de integração.
+
+236
+00:18:31.940 --> 00:18:48.480
+eu vou criar esse teste de integração então aqui eu vou colocar um novo job para colocar o integration integration test certo então agora a gente vai criar a integração contínua melhor o teste contínua, melhor, o teste contínuo, mas eu acabei de falar o quê? O teste de integração, ele verifica
+
+237
+00:18:48.480 --> 00:18:55.760
+se o meu código, ele está integrando com serviços externos. No meu caso aqui, o meu teste de
+
+238
+00:18:55.760 --> 00:19:08.220
+integração, ele vai fazer um teste de integração com o meu banco de dados. A minha aplicação ela aqui ela tem a integração com o banco de dados eu preciso
+
+239
+00:19:08.220 --> 00:19:14.880
+informação no banco de dados a por favor eu tô trabalhando com uma parte online eu tô trabalhando
+
+240
+00:19:14.880 --> 00:19:21.180
+aqui montando a minha parte online de integração continua cara eu não tenho um banco de dados aqui
+
+241
+00:19:21.180 --> 00:19:26.300
+configurado eu não tenho esse cara aqui p, eu vou ter que criar um serviço,
+
+242
+00:19:26.360 --> 00:19:28.040
+um banco de dados lá na
+
+243
+00:19:28.040 --> 00:19:29.800
+nuvem, ou um banco de dados
+
+244
+00:19:29.800 --> 00:19:31.440
+num servidor para fazer esse teste?
+
+245
+00:19:32.060 --> 00:19:33.960
+Você até poderia fazer isso.
+
+246
+00:19:34.060 --> 00:19:35.960
+Você pode ter um banco de dados para fazer o teu
+
+247
+00:19:35.960 --> 00:19:37.960
+teste de integração, mas não é eficiente.
+
+248
+00:19:38.460 --> 00:19:40.340
+Cara, você está subindo um serviço
+
+249
+00:19:40.340 --> 00:19:42.280
+na sua nuvem
+
+250
+00:19:42.280 --> 00:19:45.960
+para fazer teste de integração, sendo que você não vai fazer isso o tempo todo.
+
+251
+00:19:46.340 --> 00:19:52.200
+Fora que você teria que ficar mexendo nesse banco o tempo inteiro e tal.
+
+252
+00:19:52.320 --> 00:19:53.560
+Pô, trabalheira do cão.
+
+253
+00:19:54.100 --> 00:19:56.240
+Então, o que a gente vai fazer aqui?
+
+254
+00:19:56.880 --> 00:20:01.980
+Eu vou utilizar um recurso do GitHub Action chamado de service,
+
+255
+00:20:01.980 --> 00:20:08.880
+onde eu crio containers Docker para rodar esses serviços que
+
+256
+00:20:08.880 --> 00:20:16.820
+eu preciso integrar. Então, essa abordagem, utilizando o Service Container aqui no GitHub
+
+257
+00:20:16.820 --> 00:20:26.480
+Actions, permite você criar o recurso para você executar o teste e de instruir eles eu não precisa ter isso lá no seu Cloud provider
+
+258
+00:20:26.480 --> 00:20:34.040
+certo então você vai utilizar aqui containers doc de novo tem um capítulo dedicado só uso de
+
+259
+00:20:34.040 --> 00:20:49.800
+containers no GitHub action na formação devops pro é só você conferir lá então aqui eu vou botar aqui, Name, teste de integração, certo?
+
+260
+00:20:50.320 --> 00:20:59.880
+E aqui eu vou especificar, Runs On, e aí eu vou definir como Ubuntu Latest.
+
+261
+00:20:59.880 --> 00:21:00.720
+Opa!
+
+262
+00:21:02.440 --> 00:21:03.700
+Ubuntu Latest.
+
+263
+00:21:03.680 --> 00:21:04.840
+Opa, Ubuntu Latest.
+
+264
+00:21:12.060 --> 00:21:12.560
+E antes de colocar aqui os meus steps, eu vou definir aqui o meu services.
+
+265
+00:21:16.100 --> 00:21:16.560
+Os serviços que eu vou rodar em containers para poder me comunicar.
+
+266
+00:21:22.660 --> 00:21:23.540
+E aí, no caso, eu vou definir aqui que eu vou utilizar primeiro o serviço Postgre.
+
+267
+00:21:26.000 --> 00:21:30.860
+No caso aqui, eu só vou usar um na verdade vou ter o postgree mas poderia ter o RabbitMQ poderia ter quantos serviços eu
+
+268
+00:21:30.860 --> 00:21:38.540
+quisesse vou definir aqui a imagem que eu vou utilizar botar aqui postgree latest
+
+269
+00:21:38.540 --> 00:21:44.120
+não façam isso em casa tá crianças não usem aqui o latest utilizem a tag
+
+270
+00:21:44.120 --> 00:21:47.740
+utilizem a versão do postgree que vocês pretendem utilizar,
+
+271
+00:21:47.740 --> 00:22:07.040
+mas aqui o fim é mais didático, não tem problema. Vou colocar aqui o image postgree latest, certo? 5, 4, 3, 2 5, 4, 3, 2
+
+272
+00:22:07.040 --> 00:22:08.060
+beleza?
+
+273
+00:22:09.300 --> 00:22:11.460
+vou definir aqui as variáveis de ambiente
+
+274
+00:22:11.460 --> 00:22:14.040
+você percebe que na verdade
+
+275
+00:22:14.040 --> 00:22:15.880
+eu estou utilizando o YAML
+
+276
+00:22:15.880 --> 00:22:18.440
+para criar aqui
+
+277
+00:22:18.440 --> 00:22:20.000
+o meu container
+
+278
+00:22:20.000 --> 00:22:20.980
+que inclusive
+
+279
+00:22:20.980 --> 00:22:24.280
+esses services aqui para baixo
+
+280
+00:22:24.280 --> 00:22:28.340
+é muito parecido com a criação de
+
+281
+00:22:28.340 --> 00:22:34.280
+um Compose, certo? Só que o Envy que é diferente, que no caso do Compose é
+
+282
+00:22:34.280 --> 00:22:39.860
+Environment, mas aqui é muito parecido. Eu vou fazer o seguinte, esses parâmetros
+
+283
+00:22:39.860 --> 00:22:46.060
+aqui eu vou copiar daqui, vou colocar aqui da minha colinha vai ser só os parâmetros de
+
+284
+00:22:46.060 --> 00:22:55.120
+ambiente da criação da imagem certo postg user review e o postg password junto com o postg DB
+
+285
+00:22:55.120 --> 00:23:06.780
+certo e aí eu vou utilizar aqui o meu a minha configuração certo? legal, beleza
+
+286
+00:23:06.780 --> 00:23:08.960
+services, vou botar aqui
+
+287
+00:23:08.960 --> 00:23:10.640
+steps, certo?
+
+288
+00:23:11.340 --> 00:23:11.740
+e
+
+289
+00:23:11.740 --> 00:23:15.100
+agora eu vou colocar o meu passo a passo
+
+290
+00:23:15.100 --> 00:23:16.600
+aqui de execução
+
+291
+00:23:16.600 --> 00:23:19.020
+de novo, eu vou ter que pegar
+
+292
+00:23:19.020 --> 00:23:21.180
+aqui e obter o código
+
+293
+00:23:21.180 --> 00:23:22.900
+e fazer o setup do .NET
+
+294
+00:23:22.900 --> 00:23:26.880
+então esse cara aqui eu vou copiar e vou colar, certo?
+
+295
+00:23:27.480 --> 00:23:35.320
+Vou colar aqui, beleza. Vamos lá, coloco aqui, coloco aqui, beleza.
+
+296
+00:23:36.400 --> 00:23:41.820
+Opa, deixa eu só ver aqui a indentação, que pode ter dado ruim.
+
+297
+00:23:43.080 --> 00:23:49.540
+Deixa eu ver aqui, a indentação aqui está errada. Ok. E aí,
+
+298
+00:23:49.780 --> 00:23:58.500
+setei aqui o ambiente. E agora, eu vou fazer o seguinte. Eu vou declarar aqui a minha variável
+
+299
+00:23:58.500 --> 00:24:08.340
+de ambiente, certo? Porque como eu estou trabalhando agora com conexão de banco de dados, eu preciso configurar a variável de ambiente da aplicação.
+
+300
+00:24:08.340 --> 00:24:13.500
+E aí, para isso, aqui no .NET, eu tenho aqui essa configuração,
+
+301
+00:24:13.580 --> 00:24:16.440
+default connection, e aí eu tenho que definir aqui.
+
+302
+00:24:16.800 --> 00:24:23.040
+Vou botar aqui, connection strings,
+
+303
+00:24:23.700 --> 00:24:36.320
+aqui, default connections connection certo e aí aqui eu vou pegar a connection
+
+304
+00:24:36.320 --> 00:24:47.620
+string que eu vou também copiar aqui para não fazer cagadinha na digitação, certo? Peguei aqui e coloquei a connection string. Pô Fabrício, mas você
+
+305
+00:24:47.620 --> 00:24:54.400
+colocou aqui localhost, por quê? Porque eu fiz aqui o bind de porta, fiz aqui o publish de porta,
+
+306
+00:24:54.400 --> 00:25:02.920
+ele vai funcionar, certo? E aí agora eu vou executar o comando de teste, vou até copiar aqui essa action,
+
+307
+00:25:07.000 --> 00:25:15.000
+vou até copiar aqui essa action porque ela vai ser aqui igual deixa eu ver aqui, ah fiz besteira essa env na verdade ela vem aqui
+
+308
+00:25:15.000 --> 00:25:22.000
+no meu teste na execução no meu teste de integração
+
+309
+00:25:22.000 --> 00:25:30.740
+na verdade o meu env fica aqui, não é aqui. Eu vou botar na execução no meu teste de
+
+310
+00:25:30.740 --> 00:25:37.880
+unidade, certo? E aí no caso aqui eu vou pegar o meu teste, ou melhor, teste de unidade não,
+
+311
+00:25:37.880 --> 00:25:45.960
+teste de integração. E aí eu vou pegar aqui, certo? Dessa forma aqui. Agora eu vou pegar aqui. Certo?
+
+312
+00:25:47.180 --> 00:25:47.280
+Dessa forma aqui.
+
+313
+00:25:49.540 --> 00:25:50.580
+Agora eu vou disparar para o teste de integração.
+
+314
+00:25:54.800 --> 00:25:55.440
+E aqui teste de integração.
+
+315
+00:25:56.080 --> 00:25:56.840
+Certo?
+
+316
+00:25:57.600 --> 00:26:00.800
+Vamos lá.
+
+317
+00:26:01.480 --> 00:26:04.620
+Beleza.
+
+318
+00:26:12.360 --> 00:26:32.280
+Agora eu venho aqui. Adiciono e faço commit teste de integração dou um commit e agora a fazer aqui o pull e o push fazer aqui fazer aqui a sincronização, é beleza. Eu tinha alterado aqui, se eu pegar aqui a action ele vai executar.
+
+319
+00:26:32.280 --> 00:26:46.240
+E agora, você vê que ele vai executar de novo e eu não mudei ali na minha mente eu simplesmente mudei aqui no meu arquivo
+
+320
+00:26:46.240 --> 00:26:52.040
+de workflow e ele já replicou aqui ó ele já replicou aqui que tem o teste de interação e o
+
+321
+00:26:52.040 --> 00:27:00.220
+teste de unidade e aí você pode estar até pensando o seguinte por favor legal mas cara você esqueceu
+
+322
+00:27:00.220 --> 00:27:05.020
+de botar o nides ali na integração, ele vai executar em paralelo.
+
+323
+00:27:07.640 --> 00:27:07.980
+Nesse caso aqui, não tem problema.
+
+324
+00:27:08.420 --> 00:27:08.920
+Por quê?
+
+325
+00:27:12.000 --> 00:27:13.940
+Porque como o teste de unidade e o de integração são independentes,
+
+326
+00:27:14.040 --> 00:27:15.940
+eu posso executar de forma paralela,
+
+327
+00:27:16.040 --> 00:27:16.840
+sem problema nenhum.
+
+328
+00:27:17.240 --> 00:27:18.900
+Não tem dependência entre eles.
+
+329
+00:27:19.120 --> 00:27:21.160
+Inclusive, é uma boa prática
+
+330
+00:27:21.160 --> 00:27:23.420
+eu executar assim de forma paralela.
+
+331
+00:27:23.540 --> 00:27:23.920
+Por quê?
+
+332
+00:27:24.160 --> 00:27:25.380
+Porque eu otimizo o tempo. Eu não eu executar assim de forma paralela. Por quê? Porque eu otimizo o tempo.
+
+333
+00:27:26.140 --> 00:27:30.040
+Eu não preciso executar o de unidade para executar o de integração.
+
+334
+00:27:30.440 --> 00:27:32.780
+E aí, se qualquer um deles falhar,
+
+335
+00:27:33.420 --> 00:27:36.060
+cara, ele não vai fazer aqui a minha release.
+
+336
+00:27:36.440 --> 00:27:37.820
+Então, não tem problema nenhum.
+
+337
+00:27:37.820 --> 00:27:39.620
+Se eu olhar aqui o de integração,
+
+338
+00:27:39.840 --> 00:27:46.000
+ele tem aqui agora uma etapa a mais de inicialização do container.
+
+339
+00:27:46.380 --> 00:27:50.800
+E aí aqui, ele executa o teste de unidade e o teste de integração.
+
+340
+00:27:51.240 --> 00:27:53.660
+Se a gente ver, o teste de unidade já passou.
+
+341
+00:27:54.480 --> 00:27:57.680
+O teste de integração, eu espero que passe.
+
+342
+00:27:58.680 --> 00:28:00.180
+Mas vamos ver aqui.
+
+343
+00:28:01.180 --> 00:28:03.380
+Eu consigo executar aqui.
+
+344
+00:28:03.380 --> 00:28:11.820
+Ele vai... Opa,a acho que não passou vamos ver o que que aconteceu aqui
+
+345
+00:28:11.820 --> 00:29:11.120
+a deu ruim na conexão ver que o que deu ruim aqui na conexão do banco de dados deixa eu ver aqui pode ser o nome aqui do meu acho que é o nome do meu banco cadê username o password, password, postgri pwd, reviewfilms, review vê aqui, review, beleza, aqui o banco de dados review
+
+346
+00:29:11.120 --> 00:29:28.880
+filmes, tá aqui, vamos ver aqui teste, qual foi o erro que ele deu? password authentication failed for user review
+
+347
+00:29:28.880 --> 00:29:38.900
+é, ele deu algum erro aqui na hora de autenticar o meu usuário aqui, o review
+
+348
+00:29:38.900 --> 00:29:50.620
+será que eu coloquei aqui corretamente o connection... Ah, aqui, olha o erro de digitação. Eu botei
+
+349
+00:29:50.620 --> 00:30:10.880
+connections strings, é connection strings. vamos lá faz certo que dá certo
+
+350
+00:30:10.880 --> 00:30:26.080
+vamos lá agora sim executo beleza e agora vai executar aqui de novo, pipeline CICG beleza
+
+351
+00:30:26.080 --> 00:30:28.180
+vamos ver aqui
+
+352
+00:30:28.180 --> 00:30:30.420
+agora, olha lá, ele está fazendo a etapa
+
+353
+00:30:30.420 --> 00:30:31.100
+de build
+
+354
+00:30:31.100 --> 00:30:34.240
+vai fazer aqui
+
+355
+00:30:34.240 --> 00:30:36.040
+o meu teste
+
+356
+00:30:36.040 --> 00:30:38.500
+teste de integração, teste de unidade
+
+357
+00:30:38.500 --> 00:30:46.460
+vamos lá
+
+358
+00:30:46.460 --> 00:30:54.600
+e aí ele vai executar aqui
+
+359
+00:30:54.600 --> 00:30:55.400
+o build
+
+360
+00:30:55.400 --> 00:30:58.900
+executou o build, vai executar o teste de unidade
+
+361
+00:30:58.900 --> 00:31:00.580
+teste de integração
+
+362
+00:31:00.580 --> 00:31:02.760
+vamos focar aqui no teste de integração
+
+363
+00:31:02.760 --> 00:31:04.400
+que é a novidade
+
+364
+00:31:04.400 --> 00:31:06.000
+que a gente acabou de seguir
+
+365
+00:31:06.000 --> 00:31:17.460
+aí vai inicializar o container vai fazer aqui o teste de integração depois aqui ó vai obter o código
+
+366
+00:31:17.460 --> 00:31:30.560
+vai fazer aqui o .NET o setup do .NET vai fazer aqui a execução do teste de integração e aí, beleza ok, está executando
+
+367
+00:31:30.560 --> 00:31:35.860
+executou aqui, ok
+
+368
+00:31:35.860 --> 00:31:40.400
+beleza, stop
+
+369
+00:31:40.400 --> 00:31:42.700
+já foi, teste de integração
+
+370
+00:31:42.700 --> 00:31:45.200
+e agora ele vai para o teste de unidade.
+
+371
+00:31:48.400 --> 00:31:49.360
+Executa ali.
+
+372
+00:31:53.300 --> 00:31:57.720
+Criação da release, agora já foi criar a minha release, beleza?
+
+373
+00:31:58.420 --> 00:32:06.160
+Agora que eu tenho aqui a criação da minha release eu vou fazer o seguinte eu vou executar aqui agora
+
+374
+00:32:06.160 --> 00:32:08.000
+a integração
+
+375
+00:32:08.720 --> 00:32:10.080
+com o sonar cube
+
+376
+00:32:10.080 --> 00:32:11.940
+e também fazer aqui
+
+377
+00:32:11.940 --> 00:32:13.440
+análise de qualidade
+
+378
+00:32:13.440 --> 00:32:15.340
+faltam mais dois
+
+379
+00:32:15.340 --> 00:32:17.860
+carinhas aqui, deixa eu voltar aqui
+
+380
+00:32:17.860 --> 00:32:19.120
+para o diagrama para a gente ver
+
+381
+00:32:19.120 --> 00:32:21.940
+esse cara aqui, o teste
+
+382
+00:32:21.940 --> 00:32:23.840
+de unidade de integração foi
+
+383
+00:32:23.840 --> 00:32:25.580
+agora eu vou fazer aqui
+
+384
+00:32:25.580 --> 00:32:36.800
+análise de código com o sonar cube certo então agora eu vou vir aqui e vou criar
+
+385
+00:32:36.800 --> 00:32:46.000
+aqui mais um teste que vai ser o Sonar Cube. Quem não conhece o Sonar Cube...
+
+386
+00:32:46.000 --> 00:32:47.480
+Opa!
+
+387
+00:32:49.000 --> 00:32:50.060
+Vou botar aqui.
+
+388
+00:32:50.440 --> 00:32:51.980
+Quem não conhece o Sonar Cube,
+
+389
+00:32:52.060 --> 00:32:56.680
+o Sonar Cube é essa ferramenta aqui para análise de código.
+
+390
+00:32:56.900 --> 00:33:00.200
+Vou botar aqui o site dele, Sonar Cube.
+
+391
+00:33:01.200 --> 00:33:04.640
+O Sonar Cube é essa ferramenta para análise de código,
+
+392
+00:33:04.640 --> 00:33:09.880
+onde você consegue fazer análise estática do seu código.
+
+393
+00:33:10.340 --> 00:33:15.480
+Inclusive, você pode ver bugs, vulnerabilidades da linguagem.
+
+394
+00:33:15.920 --> 00:33:17.540
+É uma ferramenta excelente.
+
+395
+00:33:17.780 --> 00:33:27.720
+Como ela funciona com Java, você consegue rodar em diversas plataformas diferentes, tem integração com diversas ferramentas de DevOps e de automação,
+
+396
+00:33:27.860 --> 00:33:32.900
+e integra com GitHub Actions, com GitLab, com Azure Pipelines, com Jenkins.
+
+397
+00:33:33.560 --> 00:33:38.480
+Ele tem aqui também integração com ferramenta de lente direto na sua IDE.
+
+398
+00:33:39.020 --> 00:33:44.400
+Vale muito a pena você aprender sobre o Sonar Cube.
+
+399
+00:33:44.860 --> 00:33:46.600
+Inclusive, para quem faz
+
+400
+00:33:46.600 --> 00:33:48.220
+parte da formação DevOps Pro,
+
+401
+00:33:48.780 --> 00:33:50.280
+tem um capítulo bônus
+
+402
+00:33:50.280 --> 00:33:52.260
+no GitHub Actions, onde
+
+403
+00:33:52.260 --> 00:33:54.420
+eu mostro como criar aqui
+
+404
+00:33:54.420 --> 00:33:56.740
+um servidor com o
+
+405
+00:33:56.740 --> 00:33:58.600
+Sonar Cube utilizando o Docker.
+
+406
+00:33:59.240 --> 00:34:01.060
+Como fazer a configuração,
+
+407
+00:34:01.240 --> 00:34:02.100
+como criar aqui,
+
+408
+00:34:02.540 --> 00:34:04.620
+entendendo mais como criar regras,
+
+409
+00:34:04.620 --> 00:34:06.620
+quality gate, por aí vai.
+
+410
+00:34:07.220 --> 00:34:10.060
+E também tem vídeo no YouTube, tá?
+
+411
+00:34:10.140 --> 00:34:12.320
+Quem não é aluno da formação DevOps Pro.
+
+412
+00:34:12.840 --> 00:34:16.440
+Então, aqui a gente vai trabalhar com o Sonar Cube.
+
+413
+00:34:16.540 --> 00:34:20.080
+No caso aqui, eu já tenho o Sonar Cube rodando.
+
+414
+00:34:20.080 --> 00:34:24.120
+A gente só vai fazer aqui a integração com ele no projeto.
+
+415
+00:34:26.180 --> 00:34:36.460
+a gente só vai fazer aqui a integração com ele no projeto então eu vou vir aqui no meu job e vou adicionar aqui o sonar cube certo e agora eu vou adicionar essa
+
+416
+00:34:36.460 --> 00:34:45.880
+integração beleza é no caso o primeiro passo aqui como eu estou trabalhando com o sonar cube o primeiro
+
+417
+00:34:45.880 --> 00:34:54.680
+passo vai ser adicionar aqui é o java já que ele utiliza java pra trabalhar aqui
+
+418
+00:34:54.680 --> 00:35:09.720
+com a integração dele então eu vou botar aqui o meu primeiro a minha estrutura inicial, né? Scan com o Sonar Cube, certo?
+
+419
+00:35:09.920 --> 00:35:11.540
+Vai ser o nome aqui do meu job.
+
+420
+00:35:11.980 --> 00:35:17.240
+Ele vai rodar aqui com o Ubuntu Latest, certo?
+
+421
+00:35:17.620 --> 00:35:19.820
+Vou vir aqui, ó, Ubuntu Latest.
+
+422
+00:35:22.280 --> 00:35:22.800
+Beleza.
+
+423
+00:35:23.740 --> 00:35:29.060
+Ok, deixa eu botar aqui mais para baixo. e aqui eu vou fazer todo o passo a passo como eu
+
+424
+00:35:29.060 --> 00:36:34.040
+disse primeiro eu tenho que setar o java então vou vir aqui eu vou botar aqui a minha action para setar botar v1 certo o if java version definir aqui java é e agora é um ponto 17 deixa eu ver aqui até confirmar it hub actions marketplace
+
+425
+00:36:34.040 --> 00:36:38.000
+até confirmar aqui
+
+426
+00:36:39.680 --> 00:36:42.680
+opa
+
+427
+00:36:43.640 --> 00:36:47.000
+setup java
+
+428
+00:36:50.340 --> 00:36:55.500
+deixa eu botar esse carinha aqui
+
+429
+00:36:55.500 --> 00:36:59.600
+deixa eu ver aqui a documentação
+
+430
+00:37:30.880 --> 00:37:33.000
+Java 21, vou botar aqui no caso, sabia que estava errado aqui, beleza e aqui eu vou botar o java version 21
+
+431
+00:37:48.580 --> 00:37:54.880
+beleza, soluzi bola, e agora eu vou fazer o seguinte eu vou pegar aqui o código fonte de novo, pegar aqui obter o código fonte do projeto, vou tá aqui para ir pegar o código primeiro, que a gente está fazendo, beleza e agora
+
+432
+00:37:54.880 --> 00:38:12.720
+o que eu vou fazer aqui, eu preciso fazer toda a parte de integração do do sonar cube com o meu projeto aqui enviar as informações mas para isso que que eu vou
+
+433
+00:38:12.720 --> 00:38:18.180
+ter que fazer aqui eu vou ter que criar um projeto aqui no sonar cube para poder fazer essa integração
+
+434
+00:38:18.180 --> 00:38:25.260
+então no caso eu poderia fazer aqui o setup direto com o GitHub, mas eu não vou fazer.
+
+435
+00:38:28.680 --> 00:38:29.280
+Eu vou vir aqui e fazer essa integração de forma manual.
+
+436
+00:38:34.000 --> 00:38:34.220
+E aí quando eu vou criar um projeto, eu tenho que criar aqui o nome do meu projeto,
+
+437
+00:38:36.320 --> 00:38:36.680
+que no caso vai ser projeto filme.
+
+438
+00:38:41.360 --> 00:38:41.940
+E aqui especificar qual vai ser a branch que eu vou utilizar, que no caso vai ser a main.
+
+439
+00:38:45.140 --> 00:38:46.020
+Aí eu seto aqui o meu projeto, eu tenho um projeto criado.
+
+440
+00:38:48.260 --> 00:38:49.800
+E aqui, ele já me mostra como eu faço
+
+441
+00:38:49.800 --> 00:38:51.540
+para fazer essa
+
+442
+00:38:51.540 --> 00:38:53.660
+integração com as
+
+443
+00:38:53.660 --> 00:38:54.980
+ferramentas de pipeline.
+
+444
+00:38:55.540 --> 00:38:57.460
+Eu posso vir aqui fazer com Jenkins,
+
+445
+00:38:57.760 --> 00:38:59.780
+posso fazer aqui com GitHub Actions,
+
+446
+00:38:59.960 --> 00:39:01.840
+com Bitbucket e por aí vai.
+
+447
+00:39:02.300 --> 00:39:03.840
+No caso aqui, se eu vir
+
+448
+00:39:03.840 --> 00:39:08.580
+aqui no GitHub, ele já me mostra aqui como
+
+449
+00:39:08.580 --> 00:39:16.440
+fazer para gerar token tudo mais mas no caso aqui eu vou fazer de forma manual para você entender
+
+450
+00:39:16.440 --> 00:39:28.100
+como funciona deixa eu ver aqui filme eu vou botar aqui ó localmente e aí a gente vai fazer aqui a integração com esse cara vou botar aqui
+
+451
+00:39:28.100 --> 00:39:34.760
+para ele gerar um token para eu fazer a comunicação com ele ele vai gerar aqui o token para mim
+
+452
+00:39:34.760 --> 00:39:41.040
+eu vou continuar e aqui eu posso escolher qual tecnologia que eu vou fazer análise
+
+453
+00:39:41.040 --> 00:39:46.120
+de código no caso aqui eu vou trabalhar com o .NET se eu tivesse trabalhando
+
+454
+00:39:46.120 --> 00:39:53.380
+com Java colocaria aqui o Maven o Gradle ou se eu tivesse trabalhando aqui com outras linguagens no
+
+455
+00:39:53.380 --> 00:40:09.240
+caso utilizar .NET e já me mostra aqui toda a estrutura e aí é eu aqui no caso já tenho todos os comandos que preciso executar para garantir aqui essa integração.
+
+456
+00:40:09.780 --> 00:40:10.740
+E aí, o que eu vou fazer?
+
+457
+00:40:10.820 --> 00:40:14.180
+Eu vou pegar esses comandos, vou copiar esses comandos
+
+458
+00:40:14.180 --> 00:40:16.340
+e vou colar na execução da minha pipeline.
+
+459
+00:40:17.040 --> 00:40:18.880
+Tão simples quanto isso.
+
+460
+00:40:19.260 --> 00:40:23.700
+É simplesmente você pegar esses comandos e colocar na sua integração.
+
+461
+00:40:24.300 --> 00:40:24.540
+Certo?
+
+462
+00:40:24.760 --> 00:40:27.160
+Então, eu já vou pegar esse primeiro comando,
+
+463
+00:40:27.260 --> 00:40:31.220
+que é para instalar a ferramenta necessária aqui
+
+464
+00:40:31.220 --> 00:40:34.680
+para trabalhar com o Sonar Cube.
+
+465
+00:40:35.100 --> 00:40:35.360
+Certo?
+
+466
+00:40:35.420 --> 00:40:36.360
+Que no caso aqui,
+
+467
+00:40:37.160 --> 00:40:39.380
+outro ponto também importante que eu não fiz,
+
+468
+00:40:39.940 --> 00:40:45.320
+eu não especifiquei aqui a versão do .NET.
+
+469
+00:40:45.940 --> 00:40:50.400
+Eu tenho que pegar aqui e também fazer o setup do Java e do .NET.
+
+470
+00:40:51.760 --> 00:40:53.000
+Vira aqui.
+
+471
+00:40:53.660 --> 00:40:56.120
+Beleza, a gente acerta aqui, não tem problema.
+
+472
+00:40:56.900 --> 00:40:57.820
+Coloco aqui.
+
+473
+00:40:57.820 --> 00:41:05.200
+E agora, junto aqui com os steps do .NET, de instalação do .NET,
+
+474
+00:41:05.620 --> 00:41:09.100
+eu preciso executar esse comando.
+
+475
+00:41:09.100 --> 00:41:22.440
+Então, eu vou adicionar também aqui a instalação do Sonar Cube Scanner.
+
+476
+00:41:23.280 --> 00:41:24.240
+Certo?
+
+477
+00:41:24.940 --> 00:41:31.740
+Dessa forma aqui. Deve está com algum erro de inventação
+
+478
+00:41:31.740 --> 00:41:38.720
+aqui agora sim então agora vou botar aqui a instalação e vou executar
+
+479
+00:41:38.720 --> 00:41:50.620
+aqui com o run certo executar aquele comando para ele fazer a instalação ok e agora eu vou fazer o comando
+
+480
+00:41:50.620 --> 00:42:12.900
+para ele fazer essa análise e o envio lá para o sonar. E aí eu vou colocar aqui o meu working directory como
+
+481
+00:42:12.900 --> 00:42:31.880
+barra src e aqui eu vou executar o comando de execução, o run, e aí eu vou copiar esses comandos aqui tão simples quanto isso certo opa
+
+482
+00:42:34.160 --> 00:42:38.540
+beleza no caso aqui eu tenho que passar a minha solution
+
+483
+00:42:48.460 --> 00:43:06.000
+cadê cadê cadê cadê cadê cadê cadê tá aqui beleza ok e aí aqui eu vou botar o último que aí vai fazer o envio para mim beleza show de bola então agora
+
+484
+00:43:06.000 --> 00:43:11.220
+eu vou executar esse cara e vamos ver o que que vai acontecer
+
+485
+00:43:11.220 --> 00:43:15.100
+sonar ilbe
+
+486
+00:43:15.100 --> 00:43:18.400
+vou executar
+
+487
+00:43:18.400 --> 00:43:23.560
+e agora vamos ver aqui a execução
+
+488
+00:43:23.560 --> 00:43:25.500
+vamos lá e agora vamos ver aqui a execução
+
+489
+00:43:27.320 --> 00:43:33.820
+vamos lá ele vai executar aqui pra mim
+
+490
+00:43:37.360 --> 00:43:47.340
+vamos esperar que ele executar esse scan aqui do código.
+
+491
+00:43:47.560 --> 00:43:49.300
+Ah, não. Primeiro aqui ele está fazendo o build, né?
+
+492
+00:43:50.940 --> 00:43:54.240
+E aí, aqui, depois ele vai executar o scan com o Sonar Cube.
+
+493
+00:43:54.600 --> 00:43:56.440
+E a mesma coisa, o mesmo princípio aqui.
+
+494
+00:43:57.100 --> 00:43:59.600
+Como o scan com o Sonar Cube
+
+495
+00:43:59.600 --> 00:44:05.080
+não é dependente do teste de integração e do teste de unidade,
+
+496
+00:44:05.600 --> 00:44:07.380
+deixa ele rodando em paralelo.
+
+497
+00:44:07.920 --> 00:44:10.780
+Poderia criar aqui um workflow só para o Sonar Cube?
+
+498
+00:44:10.940 --> 00:44:12.760
+Também poderia, não tem problema nenhum.
+
+499
+00:44:13.140 --> 00:44:16.240
+Como eu criei aqui um workflow de teste e qualidade,
+
+500
+00:44:16.720 --> 00:44:19.140
+faz sentido colocar aqui, não tem problema nenhum.
+
+501
+00:44:20.080 --> 00:44:22.180
+E aí, vamos lá, deixei ele executar.
+
+502
+00:44:23.300 --> 00:44:24.480
+Opa, deu ruim.
+
+503
+00:44:25.300 --> 00:44:27.360
+Deu erro aqui, vamos ver o que aconteceu.
+
+504
+00:44:30.600 --> 00:44:32.340
+Vamos ver o que aconteceu.
+
+505
+00:44:35.640 --> 00:44:36.940
+Deixa eu ver aqui.
+
+506
+00:44:38.400 --> 00:44:42.340
+Ah, eu não coloquei lá da documentação a distribuição.
+
+507
+00:44:44.340 --> 00:44:49.600
+Vamos ver aqui. Não botei aqui a distribuição
+
+508
+00:44:51.820 --> 00:45:00.460
+aqui no caso deixa eu ver aqui deixa eu botar aqui a distribuição
+
+509
+00:45:12.660 --> 00:45:28.040
+distribuição, cadê cadê cadê aqui, jdk, vamos ver aqui qual é a distribuição, se não me engano é o adopt, vamos botar aqui o adopt, tá, vamos ver aqui, tá, não tem problema, então vou botar aqui distribution cadê cadê cadê cadê aqui
+
+510
+00:45:29.500 --> 00:45:43.500
+distribution instalar aqui a versão openjdk e vamos lá faz certo e dá certo
+
+511
+00:46:11.460 --> 00:46:15.960
+e dá certo. Vamos lá, sub fazendo aqui o meu build
+
+512
+00:46:15.960 --> 00:46:24.360
+vamos ver deixa eu até ver aqui se tem o openjdk
+
+513
+00:46:26.060 --> 00:46:27.240
+vamos ver, deixa eu até ver aqui se ele tem o openjdk
+
+514
+00:46:33.560 --> 00:46:37.880
+vamos ver, é, não mas isso não tem problema vamos ver aqui, que coisa eu mudo lá
+
+515
+00:46:39.580 --> 00:46:42.680
+beleza
+
+516
+00:46:40.680 --> 00:46:46.960
+Beleza.
+
+517
+00:46:48.720 --> 00:46:48.840
+Ele vai fazer aqui agora.
+
+518
+00:46:50.440 --> 00:46:51.440
+Vamos ver se ele vai fazer o setup.
+
+519
+00:46:53.100 --> 00:46:53.940
+Vamos ver se vai funcionar.
+
+520
+00:46:55.000 --> 00:46:56.380
+Aparentemente foi.
+
+521
+00:46:56.980 --> 00:46:57.360
+Foi.
+
+522
+00:46:57.920 --> 00:47:00.540
+Beleza.
+
+523
+00:47:03.200 --> 00:47:03.300
+E aí ele fez aqui o setup do .NET.
+
+524
+00:47:06.180 --> 00:47:17.520
+Agora ele está instalando o Sonak Cube Scanner. E agora ele está aqui executando o processo de build e de análise.
+
+525
+00:47:19.600 --> 00:47:20.800
+Certo?
+
+526
+00:47:22.000 --> 00:47:22.960
+Executou.
+
+527
+00:47:27.760 --> 00:47:30.760
+Beleza. certo executou beleza
+
+528
+00:47:32.400 --> 00:47:36.620
+está executando aqui ainda
+
+529
+00:47:37.120 --> 00:47:42.040
+então a princípio está se comunicando
+
+530
+00:47:42.040 --> 00:47:51.520
+vamos ver olha lá, fazendo o scan
+
+531
+00:47:51.520 --> 00:47:53.920
+inclusive é ele só que está faltando
+
+532
+00:47:53.920 --> 00:47:56.480
+que aí é mais demorado
+
+533
+00:47:56.480 --> 00:47:58.300
+tem interação com o seu arquivo e tal
+
+534
+00:47:58.300 --> 00:47:59.300
+olha lá, funcionou
+
+535
+00:47:59.300 --> 00:48:01.960
+então, se eu vir aqui agora
+
+536
+00:48:01.960 --> 00:48:03.920
+no meu projeto
+
+537
+00:48:03.920 --> 00:48:09.960
+olha lá, ele já mostra aqui para mim como é que está o meu projeto.
+
+538
+00:48:10.360 --> 00:48:12.200
+E aí ele passou, mas passou por quê?
+
+539
+00:48:12.740 --> 00:48:21.080
+Porque tanto as minhas regras de qualidade, o meu Quality Gate, o meu Quality Gate Profile,
+
+540
+00:48:21.080 --> 00:48:23.620
+tudo isso deixa ele passar.
+
+541
+00:48:23.620 --> 00:48:23.900
+site, gate, profile, tudo isso deixa ele passar.
+
+542
+00:48:27.540 --> 00:48:27.740
+Eu botei uma regra ali, padrão, bem básica,
+
+543
+00:48:31.880 --> 00:48:32.020
+porque eu teria que fazer aqui um refinamento de segurança.
+
+544
+00:48:36.060 --> 00:48:40.300
+De novo, tem um módulo bônus, tem um capítulo bônus de Sonar Cube lá no DevOps Pro para você assistir.
+
+545
+00:48:40.480 --> 00:48:44.020
+Tem vídeo também no YouTube que eu fiz sobre Sonar Cube.
+
+546
+00:48:44.020 --> 00:48:50.380
+É só você assistir que você vai conseguir rodar esse carinho aqui mas agora eu vou fazer o
+
+547
+00:48:50.380 --> 00:48:57.460
+seguinte eu consegui integrar o sonar cube aqui na minha pai pela consegui
+
+548
+00:48:57.460 --> 00:49:01.800
+fazer o melhor consegui integrar minha pai pilar nos no sonar que eu consegui
+
+549
+00:49:01.800 --> 00:49:06.100
+executar que a análise enviar por para o Sonar Cube. Agora, o que
+
+550
+00:49:06.100 --> 00:49:08.200
+eu vou fazer aqui? Eu tenho
+
+551
+00:49:08.200 --> 00:49:09.940
+que fazer aqui uma
+
+552
+00:49:09.940 --> 00:49:12.020
+verificação de qualidade.
+
+553
+00:49:12.460 --> 00:49:14.000
+Eu tenho que verificar se a qualidade
+
+554
+00:49:14.000 --> 00:49:15.280
+do meu
+
+555
+00:49:15.280 --> 00:49:18.060
+projeto aqui, do meu código,
+
+556
+00:49:18.560 --> 00:49:20.360
+está válida e passou para eu poder
+
+557
+00:49:20.360 --> 00:49:22.100
+seguir adiante com
+
+558
+00:49:22.100 --> 00:49:24.400
+o processo de
+
+559
+00:49:24.400 --> 00:49:27.080
+construção da minha release.
+
+560
+00:49:27.220 --> 00:49:32.580
+Porque aqui eu só peguei a análise e enviei para o Sonar Cube.
+
+561
+00:49:32.720 --> 00:49:37.640
+Agora eu tenho que verificar qual é o status dessa análise
+
+562
+00:49:37.640 --> 00:49:40.040
+para poder seguir adiante.
+
+563
+00:49:40.040 --> 00:49:49.360
+Então eu vou vir aqui de novo no meu projeto, no meu workflow, e eu vou adicionar aqui essa análise.
+
+564
+00:49:49.460 --> 00:49:58.020
+Depois do envio, eu vou vir aqui e vou adicionar o name.
+
+565
+00:49:58.020 --> 00:50:09.840
+E aí eu vou botar aqui, verificação do quality gate, certo?
+
+566
+00:50:10.980 --> 00:50:13.020
+Dessa forma aqui.
+
+567
+00:50:13.020 --> 00:50:35.120
+E aí eu vou usar aqui, eu vou definir aqui o uses como o sonar cube barra... Vamos procurar aqui o projeto vai cadê aqui a minha tela aqui beleza
+
+568
+00:50:35.120 --> 00:50:48.120
+vamos procurar aqui ó no GitHub Actions Marketplace vamos colocar aqui o meu sonar cube e aí eu consigo ver aqui ó
+
+569
+00:50:48.120 --> 00:50:56.000
+sonar cube quality gate check que é esse cara aqui que eu vou usar então eu vou pegar aqui
+
+570
+00:50:56.000 --> 00:51:09.180
+cadê cadê cadê aqui ó quality gate action certo e vou usar esse carinha aqui mesmo cadê cadê cadê
+
+571
+00:51:12.600 --> 00:51:27.200
+vou usar esse carinha aqui certo e fazer aqui toda a verificação ok e aí para isso eu acabei colocando aqui olha olha que vacil que eu fiz
+
+572
+00:51:27.200 --> 00:51:32.000
+olha eu copiei o comando e não seguir boas práticas aqui mas vamos mudar é o
+
+573
+00:51:32.000 --> 00:51:38.720
+que eu fiz aqui que eu vou fazer aqui agora né eu vou agora fazer o seguinte
+
+574
+00:51:38.720 --> 00:51:45.000
+corrigir essa besteira daqui que eu fiz na que eu passei a credencial aqui do meu sonar
+
+575
+00:51:45.000 --> 00:51:52.480
+cube aqui direto na e aqui também a url então o que que eu vou fazer eu vou
+
+576
+00:51:52.480 --> 00:52:01.060
+adicionar aqui a minha ação certo e eu vou adicionar aqui as variáveis de
+
+577
+00:52:01.060 --> 00:52:11.400
+ambiente eu vou trabalhar certo e vão ser aqui o sonar token sonar underscore token
+
+578
+00:52:12.840 --> 00:52:15.480
+o sonar host URL
+
+579
+00:53:05.760 --> 00:53:08.000
+host url certo e aqui eu pegar aqui o caminho, vai estar aqui .sonarCube .sonarCube
+
+580
+00:53:08.000 --> 00:53:10.000
+.sonarCube
+
+581
+00:53:10.000 --> 00:53:12.180
+Opa, botei Cube com K
+
+582
+00:53:12.180 --> 00:53:13.360
+Cube
+
+583
+00:53:13.360 --> 00:53:19.300
+.sonar
+
+584
+00:53:19.300 --> 00:53:20.000
+.sonar
+
+585
+00:53:20.000 --> 00:53:21.000
+.sonar
+
+586
+00:53:21.000 --> 00:53:22.000
+.sonar
+
+587
+00:53:22.000 --> 00:53:24.000
+.sonar
+
+588
+00:53:24.000 --> 00:53:38.420
+.sonar .sonar .sonar .sonar .sonar barra report report task.txt certo é agora feito isso feito isso aqui que que eu vou fazer aqui
+
+589
+00:53:38.420 --> 00:53:49.760
+é além do envio aqui da verificação eu vou agora corrigir essa besteira aqui que eu fiz certo de
+
+590
+00:53:49.760 --> 00:53:58.360
+deixar a credencial aqui direto para isso eu vou vir aqui e vou cadastrar esse cara como
+
+591
+00:53:58.360 --> 00:54:09.760
+Secret aqui no meu projeto então vou utilizar aqui secret.sonartoken vou botar aqui esse carinha aqui mesmo
+
+592
+00:54:09.760 --> 00:54:32.660
+sonartoken e aqui mesma coisa secret sonarhost url beleza dessa forma aqui e aí aqui em cima eu vou agora ao invés de usar esse cara eu vou usar o
+
+593
+00:54:32.660 --> 00:54:54.540
+token, deixa eu pegar aqui o token, vou pegar aqui e vou usar aqui o meu token, beleza? Dessa forma aqui. E a minha URL, mesma coisa, eu vou pegar aqui a URL
+
+594
+00:54:54.540 --> 00:55:11.160
+e vou, opa, fiz besteira, esse carinha aqui eu tenho que salvar, deixa eu vir aqui e botar aqui o meu token e aqui é o URL também,
+
+595
+00:55:11.160 --> 00:55:27.000
+vou ter que cadastrar esse carinha ali depois, beleza, aí eu pego aqui o token, beleza, coloco aqui o token e aqui eu coloco a URL
+
+596
+00:55:27.000 --> 00:55:37.520
+beleza dessa forma aqui e aí é claro vou pegar aqui cadastrar esse cara
+
+597
+00:55:39.260 --> 00:55:43.560
+vamos cadastrar aqui esse cara
+
+598
+00:55:57.800 --> 00:56:05.040
+vou cadastrar aqui esse cara, vamos lá, aqui host url, aí eu vou colocar o token
+
+599
+00:56:05.040 --> 00:56:11.200
+vou colocar aqui o token
+
+600
+00:56:11.200 --> 00:56:20.960
+certo, vou colocar aqui
+
+601
+00:56:20.960 --> 00:56:26.840
+e eu vou adicionar aqui, beleza colocar aqui
+
+602
+00:56:33.500 --> 00:56:49.000
+e eu vou adicionar aqui beleza show show de bola então beleza criei aqui esses dois e agora eu vou fazer o seguinte adicionei aqui o meu quality gate certo e agora só pra gente ter aqui
+
+603
+00:56:49.000 --> 00:56:57.640
+um output pra gente ter um feedback eu vou gerar aqui uma saída pra ele printar aqui pra mim tá
+
+604
+00:56:57.640 --> 00:57:09.180
+eu vou botar aqui pra ele me avisar aqui me dá o status no output. Só para ter um exemplo aqui desse quality gate.
+
+605
+00:57:09.180 --> 00:58:12.120
+Então eu vou pegar aqui e vou colocar para ele exibir. o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o quality-gate dessa forma e aí agora um ponto muito importante vou botar aqui para ele sempre
+
+606
+00:58:12.120 --> 00:58:24.240
+ser executado mesmo caso fale opa cadê aqui vamos lá cadê aqui o tomando uma surra aqui do teclado
+
+607
+00:58:33.500 --> 00:59:27.420
+vou botar aqui para ele ser executado mesmo que falhe caso falhe ele exibe esse cara para mim, eu vou executar aqui run, apple, o status do, vou colocar aqui always valor certo? steps.sonarquilb qualitygatecheck. gate, status.
+
+608
+00:59:28.200 --> 00:59:29.160
+Beleza?
+
+609
+00:59:30.420 --> 00:59:31.840
+E aí, show de bola.
+
+610
+00:59:32.620 --> 00:59:33.720
+Coloco aqui tudo.
+
+611
+00:59:34.180 --> 00:59:35.160
+Vamos conferir.
+
+612
+00:59:35.760 --> 00:59:37.920
+Está tudo certo a princípio.
+
+613
+00:59:38.540 --> 00:59:39.000
+Vamos lá.
+
+614
+00:59:39.780 --> 00:59:42.720
+Quality, gate.
+
+615
+00:59:44.140 --> 00:59:46.500
+Opa, quase que eu botei aqui errado.
+
+616
+00:59:49.560 --> 00:59:50.360
+Vamos lá.
+
+617
+00:59:51.520 --> 00:59:52.400
+Salvei aqui.
+
+618
+00:59:53.360 --> 00:59:53.980
+E aí, beleza.
+
+619
+00:59:54.920 --> 00:59:55.380
+Certo?
+
+620
+00:59:57.480 --> 00:59:58.400
+Show de bola.
+
+621
+00:59:59.140 --> 01:00:00.240
+Bota aqui o Actions.
+
+622
+01:00:00.780 --> 01:00:01.160
+Ok.
+
+623
+01:00:01.160 --> 01:00:10.240
+E aí, vamos lá.
+
+624
+01:00:11.060 --> 01:00:12.740
+Vamos lá.
+
+625
+01:00:14.540 --> 01:00:16.520
+Ele vai executar aqui todo o processo.
+
+626
+01:00:17.720 --> 01:00:19.360
+E aí, vamos ver o que vai acontecer.
+
+627
+01:00:21.740 --> 01:00:22.740
+Lembrando, pessoal,
+
+628
+01:00:23.140 --> 01:00:25.980
+essa aula aqui, ela faz parte do DevOps Pro,
+
+629
+01:00:26.080 --> 01:00:27.620
+é o projeto final do DevOps Pro.
+
+630
+01:00:28.000 --> 01:00:29.860
+Essa live não vai ficar salva aqui.
+
+631
+01:00:30.140 --> 01:00:33.120
+Acabou a aula, ela vai sair do ar, certo?
+
+632
+01:00:33.120 --> 01:00:40.140
+E lá na plataforma do DevOps Pro vai ter não só o curso de GitHub e GitHub Actions,
+
+633
+01:00:40.940 --> 01:00:50.200
+como também vai ter essa aula aqui como o primeiro projeto final da formação do GitHub GitHub Action,
+
+634
+01:00:50.380 --> 01:00:55.100
+junto com o código também aqui que eu estou montando.
+
+635
+01:00:55.840 --> 01:01:12.300
+Então, acabou a aula, a live não vai ficar disponível, beleza? Então aqui, ele está fazendo todo esse processo de execução e a gente
+
+636
+01:01:12.300 --> 01:01:20.100
+vai ver aqui ele exibindo. Opa, deu erro lá, vamos dar uma olhada. Deixa eu ver o que aconteceu.
+
+637
+01:01:20.100 --> 01:01:25.060
+Ele não pegou o URL. Ah, faz certo que dá certo, né Fabrício?
+
+638
+01:01:25.400 --> 01:01:26.080
+O que aconteceu?
+
+639
+01:01:26.660 --> 01:01:31.520
+A gente colocou aqui para executar pegando aqui as secrets,
+
+640
+01:01:31.720 --> 01:01:33.120
+mas eu não defini as secrets.
+
+641
+01:01:33.660 --> 01:01:36.000
+Então, deixa eu já cancelar aqui.
+
+642
+01:01:37.060 --> 01:01:39.420
+Vamos colocar aqui os settings.
+
+643
+01:01:41.080 --> 01:01:47.160
+E agora a gente vai colocar aqui a nossa action ou melhor a nossa secret
+
+644
+01:01:48.240 --> 01:01:54.040
+eu vou pegar aqui a secret para cadastrar sonar token beleza
+
+645
+01:01:56.980 --> 01:02:01.480
+beleza deixa eu pegar esse cara aqui deixa eu pegar o sonar token
+
+646
+01:02:16.800 --> 01:02:26.280
+pegar o sonar token ok adicionei aqui a secret opa sonar token ué já existe não já tinha colocado né mas aí não tava pegando ah olha só olha só Eu já coloquei aqui sim.
+
+647
+01:02:26.420 --> 01:02:27.440
+Só que o que acontece?
+
+648
+01:02:27.800 --> 01:02:29.260
+Foi falha minha, falha minha.
+
+649
+01:02:29.700 --> 01:02:30.760
+O que acontece aqui?
+
+650
+01:02:31.280 --> 01:02:34.240
+Eu coloquei aqui, ele executou.
+
+651
+01:02:34.980 --> 01:02:36.800
+E o que rolou?
+
+652
+01:02:37.680 --> 01:02:39.920
+Como eu estou executando esse cara aqui,
+
+653
+01:02:40.660 --> 01:02:40.980
+cadê?
+
+654
+01:02:41.720 --> 01:02:44.840
+Como eu estou executando esse teste aqui
+
+655
+01:02:44.840 --> 01:02:48.140
+no meu workflow call,
+
+656
+01:02:48.480 --> 01:02:51.420
+eu estou utilizando aqui um workflow reaproveitável,
+
+657
+01:02:51.860 --> 01:03:00.800
+eu tenho que passar essas secrets aqui como parâmetros na chamada desse workflow.
+
+658
+01:03:00.800 --> 01:03:09.780
+Então, aqui no main.yaml, eu tenho que passar esses parâmetros e eu não tinha feito isso
+
+659
+01:03:09.780 --> 01:03:17.400
+aqui eu não tô passando parâmetro nenhum e aí como é que o workflow de teste ele vai pegar esses
+
+660
+01:03:17.400 --> 01:03:29.240
+valores não vai então aqui eu tenho que passar esses valores e aí para passar as minhas Secrets eu vou colocar aqui Secrets in Heads
+
+661
+01:03:29.240 --> 01:03:46.960
+certo para ir mandar as Secrets botar aqui ó, passagem de
+
+662
+01:03:46.960 --> 01:03:54.240
+parâmetros e aí vamos lá, agora sim, agora vai funcionar
+
+663
+01:03:54.240 --> 01:03:59.400
+se eu vir aqui na minha action
+
+664
+01:04:05.380 --> 01:04:09.380
+agora tem que pegar os valores faz certo que dá certo
+
+665
+01:04:09.380 --> 01:04:11.020
+faz certo que dá certo
+
+666
+01:04:11.020 --> 01:04:13.500
+por isso que é importante conferir
+
+667
+01:04:13.500 --> 01:04:15.480
+sempre, verificar os parâmetros
+
+668
+01:04:15.480 --> 01:04:17.300
+verificar se você está passando aqui
+
+669
+01:04:17.300 --> 01:04:19.140
+é importante colocar
+
+670
+01:04:19.140 --> 01:04:21.160
+o workflow de espécie
+
+671
+01:04:21.160 --> 01:04:23.520
+porque tu vê, se fosse ali
+
+672
+01:04:23.520 --> 01:04:26.060
+simplesmente colocar no projeto poderia executar
+
+673
+01:04:26.060 --> 01:04:34.020
+manualmente então é importante você quando tiver fazendo essa construção sempre executar
+
+674
+01:04:34.020 --> 01:04:48.600
+ali várias vezes para ver se está tudo certo que os parâmetros estão sendo enviados acontece acontece esses errinhos no dia a dia também. Vamos lá.
+
+675
+01:04:55.520 --> 01:05:02.160
+Beleza, aqui está executando a análise agora e ele vai fazer a verificação agora do quality gate.
+
+676
+01:05:04.520 --> 01:05:11.560
+Vamos ver. Vamos lá, enquanto ele está fazendo aqui.
+
+677
+01:05:16.300 --> 01:05:28.220
+Pessoal, quem tiver dúvida pode colocar aí que depois eu vou dar uma parada, vou tirar as dúvidas e seguir no segmento aqui da nossa pipeline
+
+678
+01:05:28.220 --> 01:05:33.920
+aqui está fazendo o build e análise
+
+679
+01:05:36.560 --> 01:05:39.760
+vamos lá
+
+680
+01:05:40.600 --> 01:05:45.940
+opa deu erro que aconteceu aqui
+
+681
+01:05:45.940 --> 01:05:52.900
+ele falou que o arquivo não existe vamos ver aqui o que houve
+
+682
+01:05:52.900 --> 01:06:13.080
+vamos ver aqui o que aconteceu deixa eu só conferir aqui o seu arquivo é esse mesmo sonar ah ah faltou aqui peraí faltou aqui eu botar o alt
+
+683
+01:06:31.500 --> 01:06:33.680
+SonarCube barra alt ponto sonar botei aqui errado
+
+684
+01:06:33.680 --> 01:06:35.920
+e aí vamos lá
+
+685
+01:06:35.920 --> 01:06:37.120
+faz certo
+
+686
+01:06:37.120 --> 01:06:40.120
+e dá certo
+
+687
+01:06:40.120 --> 01:06:42.500
+show
+
+688
+01:06:42.500 --> 01:06:44.680
+adicionei aqui, vamos embora
+
+689
+01:06:44.680 --> 01:06:45.000
+show de bola show, adicionei aqui, vamos embora
+
+690
+01:06:45.000 --> 01:06:49.420
+show de bola
+
+691
+01:06:49.420 --> 01:06:52.000
+executo aqui de novo
+
+692
+01:06:52.000 --> 01:06:53.600
+vamos lá
+
+693
+01:06:53.600 --> 01:06:56.260
+beleza
+
+694
+01:06:56.260 --> 01:07:00.580
+vou botar aqui o build
+
+695
+01:07:00.580 --> 01:07:10.440
+o build é relativamente rápido mas vamos esperar e terminar aqui o build, o build é relativamente rápido, mas vamos esperar e terminar aqui o processo todo. Bom,
+
+696
+01:07:10.440 --> 01:07:18.240
+legal, aí aqui ele está criando aqui a release, vamos botar aqui, ele está criando aqui a release,
+
+697
+01:07:18.240 --> 01:07:25.700
+e aí beleza, mas a gente já sabe que ele passou aqui no sonar cube,be tá vendo o sonarquilbe ele foi e se a gente olhar aqui o
+
+698
+01:07:25.700 --> 01:07:33.020
+sonarquilbe se a gente olhar aqui no output no status do quietgate olha lá ele pegou o status
+
+699
+01:07:33.020 --> 01:07:49.180
+do quietgate como passage então ele passou aqui no quietgate certo então se eu olhar aqui no meu sonar cube
+
+700
+01:07:49.180 --> 01:07:57.280
+se eu vir aqui, new code, dá um refresh aqui, ele mostra aqui pra mim o que eu fiz
+
+701
+01:07:57.280 --> 01:08:02.140
+se eu fizer uma besteira, vamos dizer que eu vou fazer uma parada aqui
+
+702
+01:08:02.140 --> 01:08:05.500
+eu vou vou fazer uma caradinha aqui no meu código
+
+703
+01:08:05.500 --> 01:08:16.200
+vou pegar aqui um controller aqui da vida e aí eu vou fazer o seguinte eu vou
+
+704
+01:08:16.200 --> 01:08:31.520
+botar aqui ó string test tão simples quanto isso aqui e eu vou fazer aqui ó gerando gerando erro
+
+705
+01:08:33.320 --> 01:08:46.240
+e aí vou adicionar aqui e dar um commit push vamos ver o que que vai acontecer aqui ele mostrou o quiet gate como approved. Beleza. E aí, se eu executar aqui agora.
+
+706
+01:08:48.020 --> 01:08:51.400
+Eu executar aqui o meu build.
+
+707
+01:08:52.100 --> 01:08:52.520
+Certo?
+
+708
+01:08:53.480 --> 01:08:57.000
+A gente vai executar o processo de construção.
+
+709
+01:08:57.240 --> 01:09:00.240
+Vamos executar aqui os testes.
+
+710
+01:09:00.320 --> 01:09:00.560
+Certo?
+
+711
+01:09:00.600 --> 01:09:01.720
+E aí vai fazer a release.
+
+712
+01:09:02.160 --> 01:09:04.120
+Se passar no Sonar Cube.
+
+713
+01:09:04.120 --> 01:09:07.000
+Mas a gente sabe que eu fiz uma cagadinha aqui no código
+
+714
+01:09:07.000 --> 01:09:16.640
+botei um string test ele não vai passar a ideia é que quando ele bata aqui no quality gate agora
+
+715
+01:09:16.640 --> 01:09:27.680
+ele não passa eu quero reprovar essa análise e aí a gente vai ver que vai dar ruim e não vai funcionar
+
+716
+01:09:27.680 --> 01:10:05.740
+certo? deixa ele rodar aqui scan com o sonar cube, vamos lá, tá aqui, ó, os outros eu tô ignorando, tá, porque eu sei que ele vai passar.
+
+717
+01:10:07.920 --> 01:10:12.600
+Estou querendo ver aqui o Sonar Cube.
+
+718
+01:10:13.900 --> 01:10:16.860
+Vamos lá.
+
+719
+01:10:18.740 --> 01:10:20.600
+Build e análise.
+
+720
+01:10:21.620 --> 01:10:22.240
+Está lá fazendo.
+
+721
+01:10:24.080 --> 01:10:28.700
+Verificação do QuartGate.
+
+722
+01:10:29.500 --> 01:10:32.640
+Beleza.
+
+723
+01:10:34.540 --> 01:10:38.080
+Está lá executando.
+
+724
+01:10:41.200 --> 01:10:43.800
+Agora ele vai fazer a verificação do QuartGate.
+
+725
+01:10:48.460 --> 01:10:52.960
+Ah não, ele ainda está executando aqui agora vai fazer verificação e olha lá, falhou
+
+726
+01:10:52.960 --> 01:11:00.820
+ele não passou, ou seja, cara eu tive uma queda de qualidade no meu código e ele
+
+727
+01:11:00.820 --> 01:11:09.060
+não vai fazer a release, eu barrei, não vai subir bloqueou a minha release então esses
+
+728
+01:11:09.060 --> 01:11:15.660
+três aqui tem muito mais técnicas para garantir qualidade do meu código tá mas você utilizando
+
+729
+01:11:15.660 --> 01:11:28.640
+essas três cara já tá você já tá bem na fita tá utilizando esses três aqui então dessa forma eu consigo garantir qualidade no meu código e aí se
+
+730
+01:11:28.640 --> 01:11:38.780
+eu vir aqui tirar esse cara eu vou adicionar eu vou botar aqui de novo corrigindo certo
+
+731
+01:11:48.000 --> 01:11:57.000
+corrigindo, comite e push, ai ele vai lá e executa executa aqui de novo, actions e ai ele executa aqui, pipeline cicd de novo
+
+732
+01:11:57.000 --> 01:12:03.000
+vai executar aqui e vai passar, porque eu corrigi a besteirinha que eu fiz
+
+733
+01:12:03.000 --> 01:12:06.060
+se a gente olhar aqui inclusive se eu der um
+
+734
+01:12:06.060 --> 01:12:11.820
+refresh a gente vai ver que ele falhou falhou ele falhou ainda me mostra o que que eu fiz lá ó
+
+735
+01:12:11.820 --> 01:12:19.260
+variável teste tá declarado ali não deveria entendeu E aí eu corrija ele vai acertar para
+
+736
+01:12:19.260 --> 01:12:26.600
+mim então o sonar que o bem é tão irado que ele não só diz qual é o problema mas ele diz também cara olha para
+
+737
+01:12:26.600 --> 01:12:33.380
+você corrigir por acerta essa variável aqui camarada tu deixou aqui ó olha o teste brother
+
+738
+01:12:33.380 --> 01:12:51.900
+qual é né aí vai lá e mostra para gente então ele ajuda também no processo de correção. Então deixa só ele ficar todo certinho, ficar todo aqui em verdinho, e aí a gente continua.
+
+739
+01:12:51.900 --> 01:13:02.860
+Deixei terminar. Vamos ver aqui. É um processo que leva mais um tempo, mais um tempinho, por isso que é
+
+740
+01:13:02.860 --> 01:13:05.640
+legal você executar aqui em paralelo
+
+741
+01:13:05.640 --> 01:13:11.680
+esses testes porque imagina se você tivesse que fazer tudo isso sequencialmente aqui você
+
+742
+01:13:11.680 --> 01:13:22.440
+tá otimizando o tempo tá fazendo aqui o build e análise beleza ok show de bola
+
+743
+01:13:24.000 --> 01:13:29.000
+ok show de bola está fazendo aqui
+
+744
+01:13:29.000 --> 01:13:32.000
+vamos lá deixa eu vir aqui embaixo
+
+745
+01:13:32.000 --> 01:13:36.000
+beleza agora passou e vai começar a fazer a revisão
+
+746
+01:13:36.000 --> 01:13:38.000
+se a gente entrar aqui
+
+747
+01:13:38.000 --> 01:13:40.000
+cadê cadê cadê
+
+748
+01:13:40.000 --> 01:13:42.000
+meu projeto
+
+749
+01:13:42.000 --> 01:13:44.000
+passou agora passou
+
+750
+01:13:44.000 --> 01:13:49.040
+e aí me mostra aqui todo o meu código, uma visão
+
+751
+01:13:49.040 --> 01:13:50.840
+geral do meu código.
+
+752
+01:13:50.840 --> 01:13:56.640
+Então agora a gente tem aqui toda a parte de qualidade construída.
+

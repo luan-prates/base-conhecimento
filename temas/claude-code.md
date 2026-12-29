@@ -125,3 +125,12 @@ Nenhuma aula com foco neste tema.
 - [Jupyter MCP: conectando o Claude ao Notebook](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a04-jupyter-mcp-conectando-o-claude-ao-notebook.md) — Análise de dados em 10 minutos com Claude Code, 04:58, 2 menções
 - [Como um sênior analisa dados?](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m01-a-analise-de-dados-mais-rapida-do-mundo/da04-m01-a03-como-um-senior-analisa-dados.md) — Análise de dados em 10 minutos com Claude Code, 04:52, 2 menções
 - [Analisando dados em 10 minutos](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m01-a-analise-de-dados-mais-rapida-do-mundo/da04-m01-a01-analisando-dados-em-10-minutos.md) — Análise de dados em 10 minutos com Claude Code, 07:36, 2 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 2 aulas
+
+**Comece por estas:**
+
+- [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 29:20, 29 menções
+- [MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a08-mcp-na-pratica.md) — Inteligência Artificial, 16:36, 6 menções

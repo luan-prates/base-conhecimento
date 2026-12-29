@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.960
+Fala aí, Cubidev! Beleza? Bom dia, boa tarde, boa noite.
+
+2
+00:00:04.180 --> 00:00:06.920
+Cara, é um prazer ter você aqui nesse módulo.
+
+3
+00:00:07.240 --> 00:00:09.820
+Nós já falamos aí sobre observabilidade,
+
+4
+00:00:10.140 --> 00:00:12.780
+falamos sobre métrica e sobre log,
+
+5
+00:00:12.900 --> 00:00:16.460
+mas faltou aí o último pilar da observabilidade,
+
+6
+00:00:16.640 --> 00:00:18.080
+faltou falar sobre tracing.
+
+7
+00:00:18.500 --> 00:00:21.500
+Então, esse módulo aqui é dedicado para você entender
+
+8
+00:00:21.500 --> 00:00:24.680
+os fundamentos de tracing e implementar ele
+
+9
+00:00:24.680 --> 00:00:27.120
+com ferramentas amplamente
+
+10
+00:00:27.120 --> 00:00:34.280
+utilizadas no mercado que é o Open Tracing e o Jager mas antes de começar a falar sobre o uso
+
+11
+00:00:34.280 --> 00:00:41.900
+de implementação do Trace vamos entender aqui o que é Trace porque ele é fundamental quando se
+
+12
+00:00:41.900 --> 00:00:47.020
+pensa em trabalhar com microserviços com sistemas distribuídos quem
+
+13
+00:00:47.020 --> 00:00:54.760
+cuida justamente do fluxo de eventos quando se tá transitando em vários microserviços e você
+
+14
+00:00:54.760 --> 00:01:05.760
+cubedev profissional de elite que tá aí querendo se diferenciar no mercado sem dúvida, esse conhecimento vai te colocar mais um passo rumo à elite.
+
+15
+00:01:06.000 --> 00:01:06.940
+Então vamos lá.
+
+16
+00:01:07.400 --> 00:01:08.960
+O que é o tracing?
+
+17
+00:01:09.760 --> 00:01:14.540
+O tracing é o rastreamento do fluxo de eventos de uma requisição
+
+18
+00:01:14.540 --> 00:01:16.700
+entre os processos transitados.
+
+19
+00:01:17.180 --> 00:01:21.760
+Enquanto o log foca no fluxo de eventos de um determinado processo,
+
+20
+00:01:21.760 --> 00:01:25.740
+o tracing analisa todo o percurso para uma análise mais
+
+21
+00:01:25.740 --> 00:01:33.060
+detalhada do comportamento do fluxo em si. Ficou meio complexo, né? Mas vamos voltar um pouquinho
+
+22
+00:01:33.060 --> 00:01:40.460
+no log e entender aqui como o Tracing complementa o log. Quando nós falamos lá sobre log, eu falei
+
+23
+00:01:40.460 --> 00:01:50.340
+sobre fluxo de eventos, que o log é o registro de vários eventos que acontecem ali na minha aplicação, no meu serviço, no meu microserviço.
+
+24
+00:01:50.340 --> 00:01:59.420
+Quando o desenvolvedor está ali desenvolvendo o microserviço, desenvolvendo uma aplicação, quando acontece um problema, ele vai lá no arquivo log,
+
+25
+00:02:08.340 --> 00:02:14.880
+utilizando um mecanismo de log centralizado como o lock que a gente viu vai lá consulta os logs e entende o que aconteceu na aplicação verificando todos os eventos que foram registrados certo
+
+26
+00:02:14.880 --> 00:02:22.440
+beleza mas quando a gente fala em microserviços eu não tenho ali apenas a minha aplicação sendo
+
+27
+00:02:22.440 --> 00:02:27.680
+executado o meu microserviço eu desenvolvo o meu microserviço mas a minha aplicação sendo executada o meu microserviço desenvolvo o meu microserviço mas a minha aplicação
+
+28
+00:02:27.680 --> 00:02:34.100
+é muito mais complexa porque ela é formada por um conjunto de microserviços certo e quando eu tenho
+
+29
+00:02:34.100 --> 00:02:40.340
+um problema em um determinado microserviço microserviço D aqui por exemplo e eu registro
+
+30
+00:02:40.340 --> 00:02:45.220
+o log pode estar tudo certo com a minha aplicação aplicação pode estar toda correta
+
+31
+00:02:45.220 --> 00:02:53.560
+mas o problema pode vir de outro micro serviço que chamou ele que faz parte ali da requisição
+
+32
+00:02:53.560 --> 00:03:00.880
+e do fluxo certo transitando por vários microserviços então só o log ele não vai me
+
+33
+00:03:00.880 --> 00:03:07.140
+ajudar a verificar o meu problema porque o meu log não tem ali todos os insumos necessários
+
+34
+00:03:07.140 --> 00:03:09.520
+para que eu saiba o que realmente aconteceu,
+
+35
+00:03:09.900 --> 00:03:14.320
+já que o problema pode ter vindo do microserviço B aqui nessa ilustração,
+
+36
+00:03:14.320 --> 00:03:18.420
+algum dado que veio errado, que deveria ter vindo de outra forma
+
+37
+00:03:18.420 --> 00:03:20.760
+e veio de uma maneira errada.
+
+38
+00:03:21.280 --> 00:03:24.000
+E para isso vem justamente o tracing,
+
+39
+00:03:31.240 --> 00:03:39.080
+errada e para isso vem justamente o tracing para eu poder verificar todo o fluxo que aconteceu até chegar ao meu microserviços então o tracing ele é o conjunto de eventos que acontece em um fluxo
+
+40
+00:03:39.080 --> 00:03:47.820
+de requisição em um fluxo de chamada de, onde os meus eventos vão ser registrados
+
+41
+00:03:47.820 --> 00:03:52.240
+para todos os microserviços que essa requisição passou,
+
+42
+00:03:52.540 --> 00:03:54.440
+esse determinado fluxo passou.
+
+43
+00:03:54.880 --> 00:03:58.400
+Então, por isso que o Trace é tão importante
+
+44
+00:03:58.400 --> 00:04:00.220
+quando se trata de microserviços,
+
+45
+00:04:00.360 --> 00:04:02.600
+porque no Trace eu vou ter o registro
+
+46
+00:04:02.600 --> 00:04:06.780
+não só do fluxo de eventos de um processo mas
+
+47
+00:04:06.780 --> 00:04:14.580
+eu vou ter o registro de todos os eventos de todos os microserviços que o fluxo de requisição passou
+
+48
+00:04:14.580 --> 00:04:29.260
+então ele é muito mais completo quando se trata de depurar um fluxo certo o log ele cuida apenas da aplicação do processo e o tracing ele cuida do fluxo essa
+
+49
+00:04:29.260 --> 00:04:33.920
+é a diferença e eu tenho a forma aqui de visualização do trace olha aqui ó onde eu tenho
+
+50
+00:04:33.920 --> 00:04:41.720
+o trace e eu tenho justamente aqui ó a chamada do microserviço A passando pelo microserviço B
+
+51
+00:04:41.720 --> 00:04:47.560
+que o microserviço B chama o microserviço D e depois dessa chamada ao microserviço B que o micro serviço B chama o micro serviço D e depois dessa chamada ao micro
+
+52
+00:04:47.560 --> 00:04:55.300
+serviço B eu tenho aqui a chamada do micro serviço C aqui ó no final certo então aqui ó eu tenho todo
+
+53
+00:04:55.300 --> 00:05:07.940
+o fluxo que foi feito a partir do meu micro serviço A que vai cuidar de todo o fluxo de negócio, certo? E no Trace, eu tenho alguns componentes aqui importantíssimos
+
+54
+00:05:07.940 --> 00:05:09.840
+para formar o meu Trace.
+
+55
+00:05:10.040 --> 00:05:14.340
+Eu tenho o Trace, que é justamente o conjunto de todo o fluxo,
+
+56
+00:05:14.440 --> 00:05:18.040
+todos os microserviços que ele passa e todos os eventos registrados.
+
+57
+00:05:18.040 --> 00:05:22.660
+Eu tenho o Spam, que é um bloco de operação que acontece
+
+58
+00:05:22.660 --> 00:05:24.040
+dentro de um microserviço.
+
+59
+00:05:24.920 --> 00:05:27.860
+E dentro do Spam, eu tenho a tag e tem o
+
+60
+00:05:27.860 --> 00:05:33.460
+log. A tag são elementos chave de valor que eu posso registrar naquele determinado spam e o log
+
+61
+00:05:33.460 --> 00:05:39.320
+são fluxos, são eventos que acontecem em um determinado momento naquele spam. Nós vamos falar
+
+62
+00:05:39.320 --> 00:05:45.800
+mais sobre eles lá na frente. E eu tenho o spam context Context, que tem o Trace ID e o Spam ID
+
+63
+00:05:45.800 --> 00:05:48.380
+para que com isso eu consiga
+
+64
+00:05:48.380 --> 00:05:50.220
+registrar e
+
+65
+00:05:50.220 --> 00:05:52.260
+cadastrar e ter a visibilidade
+
+66
+00:05:52.260 --> 00:05:54.360
+de todos os dados
+
+67
+00:05:54.360 --> 00:05:56.320
+do meu Trace, certo? A gente vai falar mais
+
+68
+00:05:56.320 --> 00:05:58.480
+sobre esses elementos depois, mas
+
+69
+00:05:58.480 --> 00:05:59.960
+o importante agora é entender
+
+70
+00:05:59.960 --> 00:06:02.520
+o que é o Trace e como
+
+71
+00:06:02.520 --> 00:06:04.780
+implementar esse cara. Para implementar
+
+72
+00:06:04.780 --> 00:06:08.180
+o Trace, eu tenho a implementação a nível de aplicação
+
+73
+00:06:08.180 --> 00:06:09.800
+e a nível de ferramenta.
+
+74
+00:06:09.800 --> 00:06:14.920
+A nível de aplicação, eu vou utilizar ferramentas e bibliotecas no meu código
+
+75
+00:06:14.920 --> 00:06:16.480
+para inserir o Tracing.
+
+76
+00:06:17.040 --> 00:06:20.400
+Tem como fazer isso sem modificar minha aplicação, Fabrício?
+
+77
+00:06:20.720 --> 00:06:25.940
+Tem. Você pode utilizar serviços como Service Mesh ferramentas como Issue
+
+78
+00:06:25.940 --> 00:06:27.920
+que vão te dar um nível de
+
+79
+00:06:27.920 --> 00:06:29.960
+tracing das suas aplicações
+
+80
+00:06:29.960 --> 00:06:32.040
+e do seu microserviço, mas
+
+81
+00:06:32.040 --> 00:06:34.040
+para você implementar a nível de
+
+82
+00:06:34.040 --> 00:06:36.420
+código, você vai ter que ter alteração
+
+83
+00:06:36.420 --> 00:06:37.520
+na sua aplicação
+
+84
+00:06:37.520 --> 00:06:39.780
+e podem ter casos que mesmo você
+
+85
+00:06:39.780 --> 00:06:42.000
+utilizando o Issue, você vai ter que
+
+86
+00:06:42.000 --> 00:06:43.760
+ter também implementações de código
+
+87
+00:06:43.760 --> 00:06:45.640
+para ir num detalhe
+
+88
+00:06:45.640 --> 00:06:52.420
+maior ali no fluxo de evento maior do seu Tracing certo e eu tenho também o uso de alguma ferramenta
+
+89
+00:06:52.420 --> 00:06:58.300
+porque o Tracing além de ser coletado pela aplicação ele precisa ser enviado para algum lugar e aí vai
+
+90
+00:06:58.300 --> 00:07:08.400
+entrar essas ferramentas aqui para aplicação eu tenho bibliotecas do OpenTelemetry e o OpenTracing
+
+91
+00:07:08.400 --> 00:07:17.040
+certo o OpenTracing ele é uma um conjunto de especificações de API e de bibliotecas e o
+
+92
+00:07:17.040 --> 00:07:24.360
+OpenTelemetry é a união do OpenTracing junto com outro projeto que formou o OpenTelemetry Fabrício
+
+93
+00:07:24.360 --> 00:07:26.440
+se eu for implementar algo do zero, o que eu vou utilizar?
+
+94
+00:07:26.620 --> 00:07:28.400
+Você pode utilizar qualquer um dos dois.
+
+95
+00:07:29.460 --> 00:07:32.460
+Eu recomendo que você utilize o OpenTelemetry.
+
+96
+00:07:32.560 --> 00:07:36.140
+Nós vamos falar sobre ele futuramente nesse módulo.
+
+97
+00:07:36.140 --> 00:07:42.100
+Eu vou incluir o conteúdo também do OpenTelemetry em uma nova versão, em breve.
+
+98
+00:07:42.500 --> 00:07:47.260
+E o OpenTracing ainda é muito muito utilizado então vale a pena a gente
+
+99
+00:07:47.260 --> 00:07:55.900
+ver aqui também certo e a nível de ferramenta eu tenho o Zipkin certo e eu tenho também o Jager e
+
+100
+00:07:55.900 --> 00:08:05.740
+o Grafana tempo essas são as principais ferramentas existem outras também muito utilizadas no mercado mas eu tenho como fazer isso com o Elasticsearch também
+
+101
+00:08:05.740 --> 00:08:09.080
+tem como ter o Tracing também no Elasticsearch
+
+102
+00:08:09.080 --> 00:08:12.800
+mas esses três aqui são amplamente utilizados
+
+103
+00:08:12.800 --> 00:08:17.020
+e o Jager é um projeto criado pelo Uber Cloud Native
+
+104
+00:08:17.020 --> 00:08:21.840
+que vale muito a pena você entender como ele funciona
+
+105
+00:08:21.840 --> 00:08:24.840
+porque ele é um dos mais utilizados aí no mercado
+
+106
+00:08:24.840 --> 00:08:29.520
+hoje nós vamos ver aqui o Open Tracing e o Jager
+

@@ -1,0 +1,493 @@
+WEBVTT
+
+NOTE Transcrição da plataforma (Mostrar Transcrição); o player não entregou a legenda desta aula.
+
+00:00:00.000 --> 00:00:07.780
+Então vamos começar aqui com o nosso primeiro passo, que é a configuração do HProx, que vai ser o nosso load balancer aqui, né?
+
+00:00:07.780 --> 00:00:13.480
+Vai ser o elemento responsável por receber as requisições, receber os comandos lá do Kubectl,
+
+00:00:13.560 --> 00:00:20.020
+isso comunicando com o API Server e fazendo aqui o balanceamento com os control planes.
+
+00:00:20.580 --> 00:00:29.580
+Então eu não vou utilizar aqui ainda as outras máquinas, eu vou abrir aqui só o LB, que vai ser o meu load balancer, beleza?
+
+00:00:29.780 --> 00:00:32.140
+Essa máquina aqui, certo?
+
+00:00:33.000 --> 00:00:49.820
+E ponto muito importante, aqui eu já executei o apt upgrade nas máquinas, eu estou trabalhando com o root, mas você pode e deve ter o seu usuário criado com permissões para executar o sudo aqui,
+
+00:00:49.960 --> 00:00:52.640
+executar em modo privilegiado alguns comandos.
+
+00:00:53.360 --> 00:00:56.320
+Aqui no caso eu vou utilizar o root mesmo, não tem problema nenhum.
+
+00:00:57.460 --> 00:01:07.140
+Beleza, então o primeiro passo aqui nessa máquina, que vai ser o nosso load balancer é instalar o hproxy então eu vou executar aqui o
+
+00:01:07.140 --> 00:01:15.720
+comando apt update para atualizar a minha lista de repositórios e junto já vou colocar aqui o comando
+
+00:01:15.720 --> 00:01:26.760
+junto aqui eu vou executar o apt install hproxy certo e aí já vou colocar aqui o yes para ele fazer a instalação.
+
+00:01:27.360 --> 00:01:28.880
+E esse processo demora um pouquinho,
+
+00:01:29.080 --> 00:01:30.160
+depende da sua internet,
+
+00:01:30.240 --> 00:01:32.340
+da internet que você vai estar trabalhando aí
+
+00:01:32.340 --> 00:01:34.620
+o seu laboratório.
+
+00:01:34.760 --> 00:01:37.060
+Aqui, no caso, a internet é rapidinho, né?
+
+00:01:37.540 --> 00:01:40.480
+E aqui está aparecendo essa parte
+
+00:01:40.480 --> 00:01:43.600
+para restartar alguns serviços.
+
+00:01:44.420 --> 00:01:47.620
+No seu ambiente pode ser que isso não apareça não tem
+
+00:01:47.620 --> 00:02:10.440
+problema eu só dei o ok e beleza já executou aqui a inst hproxy ativado mas eu tô com ele aqui em execução e já tá rodando
+
+00:02:10.440 --> 00:02:19.380
+aqui no meu na minha máquina no meu ambiente mas agora eu preciso configurar o hproxy e para fazer
+
+00:02:19.380 --> 00:02:48.340
+a configuração toda a parte de configuração do hproxy fica nesse arquivo aqui, dentro de etc, hproxy, hproxy.cfg, é o arquivo de configuração do tem aqui a configuração default dele aqui ó com os arquivos de o error
+
+00:02:48.340 --> 00:02:55.960
+file quando tem 400 403 e por aí vai agora o que que eu vou fazer aqui eu vou trocar esse
+
+00:02:55.960 --> 00:03:07.920
+arquivo de configuração então deixa eu deletar aqui esse arquivo todo e o e eu vou colocar o arquivo que vai estar aí na documentação no nosso guia
+
+00:03:07.920 --> 00:03:14.340
+de configuração e criação do cluster kubernetes então eu vou vir aqui ó vou apertar aqui o insert
+
+00:03:14.340 --> 00:03:22.500
+e vou colar aqui o conteúdo de novo vai estar aí embaixo tá o o arquivo não precisa se preocupar
+
+00:03:22.500 --> 00:03:27.040
+em relação a isso que que mud? Aqui configuração global eu
+
+00:03:27.040 --> 00:03:33.680
+deixei praticamente a mesma coisa, tem aqui a configuração de SSL, aqui o default eu só tirei
+
+00:03:33.680 --> 00:03:45.160
+as páginas de erro, o que eu realmente alterei aqui que é importante é a configuração aqui do front-end e do back-end.
+
+00:03:45.660 --> 00:03:51.380
+O front-end é a configuração das requisições que vão chegar, certo?
+
+00:03:51.820 --> 00:03:54.800
+Aí na máquina, no load balance.
+
+00:03:54.980 --> 00:04:00.420
+Então aqui, eu vou escutar a porta 443 em todas as interfaces.
+
+00:04:00.420 --> 00:04:27.140
+Eu vou trabalhar aqui com TCP e eu vou redirecionar as chamadas do front-end aqui do control plane, as requisições que vão bater aqui, eu vou redirecionar para o back-end aqui K8S control plane, que é justamente esse back-end aqui. Então aqui eu estou escutando as requisições na minha máquina aqui no H-proxy
+
+00:04:27.140 --> 00:04:32.900
+e aqui eu estou configurando para onde eu vou redirecionar, para os servidores que eu vou
+
+00:04:32.900 --> 00:04:39.560
+redirecionar, que no caso vão ser os control planes. Então aqui eu tenho que fazer algumas
+
+00:04:39.560 --> 00:04:45.400
+alterações. Primeira coisa, estou trabalhando com TCP, beleza, beleza tá tudo certo é isso que eu vou fazer
+
+00:04:45.400 --> 00:04:51.940
+eu vou trabalhar aqui com balanceamento round Robin ou seja quando vai bater uma requisição
+
+00:04:51.940 --> 00:04:57.040
+aqui ele vai no servidor um quando chegar a segunda requisição ele vai para o servidor dois
+
+00:04:57.040 --> 00:05:01.880
+depois ele vai para o três e depois ele volta um dois três um dois três ele vai fazendo o
+
+00:05:01.880 --> 00:05:07.240
+balanceamento dessa forma tem outros algoritmos de balanceamento, mas aqui vai atender de boa.
+
+00:05:07.320 --> 00:05:11.480
+Se você quiser entender mais sobre esses algoritmos de balanceamento de carga,
+
+00:05:12.000 --> 00:05:15.860
+eu vou deixar um material extra para você dar uma olhada,
+
+00:05:15.860 --> 00:05:20.440
+mas eu não vou entrar a fundo aqui porque não é o objetivo.
+
+00:05:20.680 --> 00:05:22.540
+Aqui o foco é o cluster Kubernetes.
+
+00:05:23.320 --> 00:05:25.160
+E aqui, depois de configurco é o cluster Kubernetes, e aqui depois de
+
+00:05:25.160 --> 00:05:27.920
+configurar aqui o round robin, eu vou
+
+00:05:27.920 --> 00:05:30.080
+habilitar aqui a checagem de
+
+00:05:30.080 --> 00:05:31.660
+saúde, ou seja
+
+00:05:31.660 --> 00:05:34.180
+o Hprox aí vai verificar
+
+00:05:34.180 --> 00:05:35.420
+periodicamente
+
+00:05:35.420 --> 00:05:37.840
+se essas máquinas aqui
+
+00:05:37.840 --> 00:05:40.160
+elas estão no ar, elas estão funcionando
+
+00:05:40.160 --> 00:05:41.740
+caso não esteja
+
+00:05:41.740 --> 00:05:43.980
+ele vai tirar ali do
+
+00:05:43.980 --> 00:05:45.080
+round robin, se a máquina não tiver disponível, ele vai tirar do route robin.
+
+00:05:48.800 --> 00:05:48.980
+Se a máquina não estiver disponível, ele nem vai redirecionar para essa máquina,
+
+00:05:53.000 --> 00:05:53.080
+porque vai dar ruim, porque ela está indisponível, está fora do ar.
+
+00:05:56.660 --> 00:05:56.940
+Quando voltar, ele vai começar a redirecionar para ela de novo.
+
+00:05:59.060 --> 00:05:59.840
+Agora, ponto importante aqui.
+
+00:06:07.060 --> 00:06:07.640
+Eu tenho aqui os servidores configurados, eu tenho aqui a regra de health check das máquinas,
+
+00:06:14.760 --> 00:06:15.480
+mas eu tenho aqui o endereço IP dessas máquinas, do control plane 1, do control plane 2 e do control plane 3.
+
+00:06:18.860 --> 00:06:26.360
+E aqui é importante você fazer a alteração. Por quê? Quando a gente vai criar aqui o nosso ambiente, assim como eu tive lá no ambiente simples,
+
+00:06:26.420 --> 00:06:31.000
+eu vou ter dois endereços IPs nas minhas máquinas.
+
+00:06:31.000 --> 00:06:38.100
+Eu tenho aqui o endereço público e se eu entrar aqui em cada um deles, eu vou ter também o IP privado.
+
+00:06:38.420 --> 00:06:46.160
+É importante que o World Balance se comunique com o endereço IP privado, porque
+
+00:06:46.160 --> 00:06:48.360
+todos eles estão na mesma rede
+
+00:06:48.360 --> 00:06:50.140
+e quando eu bater aqui
+
+00:06:50.140 --> 00:06:52.440
+uma requisição, quando eu vir aqui
+
+00:06:52.440 --> 00:06:54.400
+e chamar aqui
+
+00:06:54.400 --> 00:06:56.420
+essa requisição, bater
+
+00:06:56.420 --> 00:06:58.640
+aqui no servidor
+
+00:06:58.640 --> 00:07:00.420
+no load balance
+
+00:07:00.420 --> 00:07:02.680
+não faz sentido eu utilizar
+
+00:07:02.680 --> 00:07:04.440
+o IP público, porque aí eu vou sair
+
+00:07:04.440 --> 00:07:06.760
+da rede, vou acessar a internet
+
+00:07:06.760 --> 00:07:13.740
+para poder acessar a máquina que tá na mesma rede então é importante colocar aqui o IP de cada um
+
+00:07:13.740 --> 00:07:27.700
+dos control planes E aí vai variar dependendo de como você tá trabalhando aí vai gerar o endereço IP. E aí você vai utilizar. Então aqui no caso. O 1 é o final 10.0.0.7.
+
+00:07:28.400 --> 00:07:28.980
+Então aqui.
+
+00:07:29.460 --> 00:07:32.000
+Eu vou editar esse arquivo.
+
+00:07:32.160 --> 00:07:33.700
+Deixa eu ver aqui onde é que está.
+
+00:07:33.940 --> 00:07:34.240
+Está aqui.
+
+00:07:34.420 --> 00:07:36.340
+Eu vou editar esse arquivo.
+
+00:07:36.660 --> 00:07:39.220
+E eu vou colocar aqui o 7.
+
+00:07:39.620 --> 00:07:40.060
+Beleza?
+
+00:07:40.240 --> 00:07:41.720
+Vou voltar aqui.
+
+00:07:42.140 --> 00:07:44.920
+E agora eu vou no CP2.
+
+00:07:47.120 --> 00:07:47.360
+E eu vou botar aqui o 3.
+
+00:07:50.100 --> 00:07:51.220
+Então aqui eu vou botar o 3.
+
+00:07:58.020 --> 00:07:58.340
+E agora eu vou vir aqui no CP2, foi o que eu fui agora.
+
+00:08:00.600 --> 00:08:00.960
+Deixa eu até dar uma olhada aqui, conferir.
+
+00:08:02.160 --> 00:08:02.340
+É isso mesmo, 3.
+
+00:08:10.440 --> 00:08:21.720
+E agora eu vou no CP3 para ver aqui o IP dele também ela no caso aqui é 8 então eu vou alterar aqui para 8 então ficou aqui é final 07 03 e depois o 08 de novo você tem
+
+00:08:21.720 --> 00:08:28.840
+que pegar o IP privado do seu ambiente aí se Se você só tiver o endereço público, beleza, você coloca o público,
+
+00:08:28.960 --> 00:08:33.160
+mas você vai ter esse problema de sair da sua rede e da internet e depois voltar.
+
+00:08:33.240 --> 00:08:36.700
+O ideal é que você tenha o IP privado, certo?
+
+00:08:37.180 --> 00:08:42.040
+Legal, então agora vou salvar aqui, salvei o arquivo.
+
+00:08:42.520 --> 00:08:46.540
+E depois que eu salvo aqui o arquivo Eu preciso fazer o restart
+
+00:08:46.540 --> 00:08:51.000
+Eu preciso carregar essas configurações aqui no Hproxy
+
+00:08:51.000 --> 00:08:55.260
+Então eu vou executar aqui o systemctl
+
+00:08:55.260 --> 00:08:59.360
+Restart Hproxy
+
+00:08:59.360 --> 00:09:00.340
+Certo?
+
+00:09:00.480 --> 00:09:01.440
+Dessa forma aqui
+
+00:09:01.440 --> 00:09:02.600
+Restartei
+
+00:09:02.600 --> 00:09:08.980
+Agora eu vou executar aqui o Systemctl.
+
+00:09:10.820 --> 00:09:11.540
+Status.
+
+00:09:13.120 --> 00:09:13.840
+HAProxy.
+
+00:09:14.000 --> 00:09:16.040
+E vamos ver se ele está rodando.
+
+00:09:16.180 --> 00:09:16.620
+Beleza.
+
+00:09:16.620 --> 00:09:17.920
+Está rodando.
+
+00:09:18.180 --> 00:09:20.380
+Está funcionando aqui de boa.
+
+00:09:20.700 --> 00:09:24.120
+Mas eu quero fazer outras verificações aqui.
+
+00:09:28.160 --> 00:09:52.900
+de boa mas eu quero fazer outras verificações aqui eu quero validar se ele realmente está escutando a porta 6443 aqui eu vou ver se ele tá escutando você tá utilizando a
+
+00:09:52.900 --> 00:10:01.540
+porta 6443 a no caso aqui eu não tenho netstat instalado eu tenho que ir primeiro na instalar
+
+00:10:01.540 --> 00:10:06.820
+aqui o net tools mas não tem problema vou colocar aqui É bom que se isso acontecer para você
+
+00:10:06.820 --> 00:10:09.500
+Você consegue consertar aí também
+
+00:10:09.500 --> 00:10:11.680
+Apt install NetTools
+
+00:10:11.680 --> 00:10:14.100
+E vai fazer aqui a instalação
+
+00:10:14.100 --> 00:10:15.140
+É rapidinho
+
+00:10:15.140 --> 00:10:18.320
+É o pacote aqui para gerenciamento de redes
+
+00:10:18.320 --> 00:10:20.120
+Beleza
+
+00:10:20.120 --> 00:10:21.320
+Ok
+
+00:10:21.320 --> 00:10:24.080
+Dou um ok aqui
+
+00:10:24.080 --> 00:10:26.100
+E vamos lá, foi
+
+00:10:26.100 --> 00:10:27.760
+Então agora
+
+00:10:27.760 --> 00:10:29.380
+Deixa eu aumentar aqui um pouquinho
+
+00:10:29.380 --> 00:10:32.460
+Eu posso executar aqui
+
+00:10:32.460 --> 00:10:33.840
+E está lá
+
+00:10:33.840 --> 00:10:36.360
+Ele está escutando aqui a porta
+
+00:10:36.360 --> 00:10:38.380
+6443
+
+00:10:38.380 --> 00:10:40.460
+Agora um ponto muito importante
+
+00:10:41.200 --> 00:10:42.440
+Vamos ver aqui como é que estão
+
+00:10:42.440 --> 00:10:44.400
+Os logs do Hproxy
+
+00:10:44.400 --> 00:10:48.400
+Eu vou executar aqui um tail e
+
+00:10:48.400 --> 00:10:59.260
+verificar aqui no var barra log barra log barra Haproxy e você vai ver que olha ele tá dando
+
+00:10:59.260 --> 00:11:05.820
+problema, ele tá dando erro, né? Ele tá dando erro aqui de conectividade com os meus control planes, e
+
+00:11:05.820 --> 00:11:07.940
+faz total sentido, por quê?
+
+00:11:08.080 --> 00:11:09.620
+porque a porta
+
+00:11:09.620 --> 00:11:11.880
+6443 dos meus control
+
+00:11:11.880 --> 00:11:13.520
+planes não vão responder
+
+00:11:13.520 --> 00:11:16.100
+por quê? porque eu não tenho ainda
+
+00:11:16.100 --> 00:11:17.600
+o cluster kubernetes
+
+00:11:17.600 --> 00:11:20.000
+configurado, então se tiver
+
+00:11:20.000 --> 00:11:21.920
+esse erro aqui, não tem problema
+
+00:11:21.920 --> 00:11:23.740
+o que tem que acontecer
+
+00:11:23.740 --> 00:11:26.400
+é quando você executar
+
+00:11:26.400 --> 00:11:27.760
+aqui o system
+
+00:11:27.760 --> 00:11:29.480
+ctr
+
+00:11:29.480 --> 00:11:31.580
+status
+
+00:11:31.580 --> 00:11:33.960
+hproxy, esse cara
+
+00:11:33.960 --> 00:11:35.580
+ele tem que estar rodando.
+
+00:11:35.860 --> 00:11:38.060
+Se não estiver rodando aqui, quer dizer que
+
+00:11:38.060 --> 00:11:39.900
+o seu arquivo de configuração
+
+00:11:39.900 --> 00:11:42.120
+está com algum problema, dá uma conferida
+
+00:11:42.120 --> 00:11:44.400
+lá. Agora, se estiver funcionando
+
+00:11:44.400 --> 00:11:45.540
+não tem problema nenhum,
+
+00:11:45.680 --> 00:11:50.460
+você consegue continuar aqui, só dá uma olhada,
+
+00:11:50.860 --> 00:11:52.880
+verifica o log se realmente está dando problema,
+
+00:11:53.020 --> 00:11:56.240
+se estiver dando problema agora, não está errado,
+
+00:11:56.380 --> 00:11:59.500
+é porque realmente as máquinas, os control planes,
+
+00:11:59.500 --> 00:12:02.100
+ainda não estão com o cluster Kubernetes rodando,
+
+00:12:02.260 --> 00:12:04.720
+e eles não vão responder, certo?
+
+00:12:05.300 --> 00:12:09.680
+Então, agora que a gente configurou o HProxy, vamos para o próximo passo
+
+00:12:09.680 --> 00:12:14.900
+que é a instalação do container runtime em todas as minhas máquinas.
+

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:15.880
+Vamos lá, vamos começar então aqui a implementar as funcionalidades do issue. Mas antes da gente ir lá para o destination rule e também para o virtual service, eu quero mostrar um detalhe muito importante para você e preste atenção mesmo porque
+
+2
+00:00:15.880 --> 00:00:45.860
+porque é algo que gera muita dúvida e muitas vezes você pode estar testando aí a sua aplicação, colocando a sua aplicação com issue, não vai estar funcionando, e você, putz, mas caraca, eu vi lá no curso do Fabrício, como é que faz e tal, e você não se atentou a esse detalhe. Vamos dar uma olhada aqui de novo na aplicação, o Bookinfo rodando. Vou executar aqui, ó, kubectl, get all, para a gente ver aqui tudo executando. Poderia até ser o pod, mas tudo bem. Aqui, ó,
+
+3
+00:00:45.860 --> 00:01:02.760
+Se você executar o Kubectl get all e observar os seus pods em execução, o detail, o product page, o rating e por aí vai, você vai ver que no ready está aqui 1 barra 1.
+
+4
+00:01:02.760 --> 00:01:20.190
+Só para a gente revisar o que é esse Ready. O Ready mostra quantos containers eu tenho em execução no meu POD e quantos eu tenho prontos, que estão já preparados para receber o Workloads, já estão processando informações.
+
+5
+00:01:20.190 --> 00:01:39.760
+E, olhando aqui, eu só tenho um container em cada pod. Pô, Fabrício, mas espera aí. A gente não vai trabalhar com o issue utilizando o modo sidecar? Cadê o sidecar? Cadê o envoy ali atuando como data plane, atuando ali no redirecionamento de rede?
+
+6
+00:01:39.760 --> 00:02:03.960
+Pois é, por padrão, quando você faz a instalação do Istio no seu ambiente Kubernetes, ele não vai injetar automaticamente o pod como sidecar, o envoy dentro dos seus pods. Para que isso aconteça, você precisa definir que esse seu namespace, ou seja, a configuração é feita por namespace,
+
+7
+00:02:03.960 --> 00:02:24.950
+Você precisa definir que esse namespace vai trabalhar injetando o Envoy dentro dos pods. E como é que isso é feito? Através de uma label que você insere no seu namespace. Então, toda vez que você quiser habilitar o Istio no seu namespace, você vai ter que fazer isso.
+
+8
+00:02:24.950 --> 00:02:52.000
+E aí isso é legal porque você consegue, no mesmo cluster Kubernetes, separar aplicações que utilizam o ish e aplicações que não utilizam o ish. E aí você consegue ter mais controle. Vamos ver aqui a label. Eu vou executar aqui o kubectl label, que é o comando para adicionar e gerenciar labels, namespace, que eu vou trabalhar com o namespace. Vou pegar aqui o namespace que eu estou utilizando,
+
+9
+00:02:52.000 --> 00:03:15.170
+No caso, eu estou utilizando o namespace default, certo? E qual é a label que eu preciso colocar aqui? Qual é o elemento chave-valor? Você vai adicionar aqui a label com a chave issue-injection. Issue-injection é a chave que vai definir se esse namespace está habilitado ou não para
+
+10
+00:03:15.170 --> 00:03:30.800
+ser configurado ali com o issue com o sidecar. E aí, no caso aqui, eu vou botar issue traço injection, certo? E aí eu vou colocar aqui enable, né? No caso, enable. E executo aqui.
+
+11
+00:03:30.800 --> 00:03:58.750
+Beleza. Ah, o meu namespace agora, ele tem essa label definida. Então, agora, o meu ambiente ali, o meu namespace, toda vez que eu criar um novo pod, ele vai injetar automaticamente o sidecar. Se eu executar aqui agora, kubectl get pod, você vai ver que, pô, não mudou nada, Fabrício. Ainda tem ali o pod com um container só. Por que isso?
+
+12
+00:03:58.750 --> 00:04:22.150
+porque quando eu faço essa alteração, ela vai ser aplicada nos próximos pods que forem criados, porque isso vai alterar o Admission Controller do Kubernetes. O Admission Controller vai atuar somente quando tem a requisição de criação do pod, do recurso lá no meu cluster, e aí ele vai analisar,
+
+13
+00:04:22.150 --> 00:04:45.470
+vai ver que está habilitado e vai injetar. Então, para eu agora ter toda a minha aplicação aqui utilizando esse sidecar, eu executo cubectl delete pod, para deletar os pods, aí eu vou botar aqui um traço traço all e aí dessa forma ele vai deletar todos os pods que eu tenho aqui agora em execução e vai recriar
+
+14
+00:04:45.470 --> 00:05:01.450
+porque eu tenho aqui o deployment replica 7 gerenciando, ele vai recriar para mim. Então, dou um clear aqui, cubectl, get pod, olha lá, olha como é que já mudou. Eu tenho agora dois containers em cada pod. Se eu pegar aqui
+
+15
+00:05:01.450 --> 00:05:28.550
+o pod do detail, por exemplo, e executar cubectl describe pod, colocando aqui o nome, eu vou ver aqui nos containers, vou ver que tem o container id aqui, ó, examples-bookinfo-details, que é o que a gente está utilizando aqui para o container mesmo da aplicação, e se eu subir aqui mais um pouquinho, vamos lá, aqui ó,
+
+16
+00:05:28.550 --> 00:05:44.600
+eu tenho um outro container que é o proxy v2 1.27.3. Então agora ele está injetando aqui o Envoy como sidecar aqui nos meus pods. Então de novo,
+
+17
+00:05:44.600 --> 00:06:14.590
+Preste atenção nesse detalhe, é um detalhe importante, é o que vai fazer a diferença se o seu Service Mesh, a sua malha de serviço, vai funcionar corretamente ou não vai funcionar corretamente. Então você precisa se atentar. Se você vê que não está criando junto o Envoy, dá uma olhada no seu namespace, vê se ele está lá com Istio Injection igual a Enable, para você garantir que vai estar tudo funcionando corretamente.
+
+18
+00:06:14.590 --> 00:06:20.630
+Então, entendido isso, vamos agora trabalhar com o Destination Rule.
+

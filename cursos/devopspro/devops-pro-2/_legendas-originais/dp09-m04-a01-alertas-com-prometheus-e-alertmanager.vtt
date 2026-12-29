@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.040
+Agora que você já sabe configurar o seu ambiente com Prometheus,
+
+2
+00:00:03.760 --> 00:00:07.060
+executar as consultas de métricas utilizando o Promquery,
+
+3
+00:00:07.380 --> 00:00:12.180
+está na hora de pensar em criar alertas para métricas.
+
+4
+00:00:12.340 --> 00:00:17.520
+Isso porque não dá para ficar sempre ali olhando o dashboard o tempo todo.
+
+5
+00:00:17.960 --> 00:00:20.660
+Tem hora que você não está de olho nos dados,
+
+6
+00:00:21.020 --> 00:00:25.860
+mas nem por isso você tem que deixar de saber quando está acontecendo um problema.
+
+7
+00:00:26.100 --> 00:00:30.380
+E para isso, eu preciso ter configurações de alertas.
+
+8
+00:00:30.740 --> 00:00:36.360
+E o Alert Manager entra justamente para cumprir esse papel junto com o Prometheus.
+
+9
+00:00:36.760 --> 00:00:43.060
+Então vamos entender como funciona o Alert Manager com o Prometheus e depois como implementar
+
+10
+00:00:43.060 --> 00:00:49.220
+isso na nossa solução. Bom, o Alist Manager, como a gente viu quando revisamos a arquitetura do Prometheus,
+
+11
+00:00:49.820 --> 00:00:52.800
+ele funciona justamente integrado com o Prometheus,
+
+12
+00:00:52.920 --> 00:00:56.420
+não é o Prometheus que dispara as notificações.
+
+13
+00:00:56.620 --> 00:00:59.840
+O Prometheus dispara um alerta para o Alist Manager
+
+14
+00:00:59.840 --> 00:01:10.160
+e o Alist Manager vai ter todas as configurações de comportamento sobre o que fazer em relação a esse alerta para envio de notificações.
+
+15
+00:01:10.520 --> 00:01:15.120
+Esses alertas podem ser agrupados e enviados em uma notificação só.
+
+16
+00:01:15.360 --> 00:01:21.140
+Podem ser silenciados ou podem até ser inibidos, que a gente vai ver mais na frente como faz.
+
+17
+00:01:21.460 --> 00:01:25.840
+Mas todo esse gerenciamento, toda essa regra do que fazer com alerta vai
+
+18
+00:01:25.840 --> 00:01:27.380
+estar no Alert Manager.
+
+19
+00:01:27.640 --> 00:01:35.040
+O Prometheus vai ter as regras definidas para enviar um alerta e a notificação, quem vai
+
+20
+00:01:35.040 --> 00:01:39.420
+cuidar disso é o Alert Manager enviando para o Slack, para o e-mail, Telegram, enfim,
+
+21
+00:01:39.760 --> 00:01:41.620
+o canal que você definiu.
+
+22
+00:01:42.340 --> 00:01:48.280
+Para definir a configuração de alertas no Prometheus, eu tenho a configuração
+
+23
+00:01:48.280 --> 00:01:54.700
+do Alert Rules, que é o exemplo que eu estou mostrando aí agora, onde eu tenho aqui os grupos
+
+24
+00:01:54.700 --> 00:02:00.820
+de alertas, aqui eu tenho a definição dos grupos, só tem um alerta aqui, só tem um grupo de alertas
+
+25
+00:02:00.820 --> 00:02:08.400
+e também uma regra, mas eu posso ter vários. E aqui eu tenho o nome do meu grupo e as regras que vão
+
+26
+00:02:08.400 --> 00:02:12.120
+definir esse meu grupo. Eu tenho o alerta aqui com o nome
+
+27
+00:02:12.120 --> 00:02:16.260
+do alerta, a expressão que é justamente o que que tem que
+
+28
+00:02:16.260 --> 00:02:20.580
+acontecer pra disparar esse alerta. Então, aqui no caso, eu
+
+29
+00:02:20.580 --> 00:02:24.960
+tenho que ter mais de uma requisição por segundo, tem que
+
+30
+00:02:24.960 --> 00:02:25.760
+ter aqui
+
+31
+00:02:25.760 --> 00:02:31.460
+um número maior que um para poder disparar esse alerta e aqui embaixo eu
+
+32
+00:02:31.460 --> 00:02:36.560
+tenho a tolerância porque não necessariamente eu quero disparar esse
+
+33
+00:02:36.560 --> 00:02:42.440
+alerta quando justamente esse valor passar exatamente de um eu posso dar uma
+
+34
+00:02:42.440 --> 00:02:46.600
+tolerância porque sei lá eu aguento aí um minuto de
+
+35
+00:02:46.600 --> 00:02:53.680
+requisições acima de um segundo de uma por segundo então coloca lá uma tolerância nesse for no fora
+
+36
+00:02:53.680 --> 00:03:08.940
+eu tô colocando aqui no caso 30 segundos embaixo eu defino as leis que eu vou utilizar lá no meu alert manager para definir as rotas que esse alerta vai seguir lá no alert manager para
+
+37
+00:03:08.940 --> 00:03:16.440
+gerar as notificações e em annotations eu coloco também atributos chave valor onde eu coloco uma
+
+38
+00:03:16.440 --> 00:03:25.160
+mensagem que eu vou utilizar lá no alert manager para montar a notificação que vai ser enviada lá pelo canal que eu defini
+
+39
+00:03:25.160 --> 00:03:32.780
+ok então a criação do alerta é feita dessa forma e o alerta ele tem três
+
+40
+00:03:32.780 --> 00:03:38.180
+estágios ele tem um estágio de nativo que é quando não está acontecendo esse
+
+41
+00:03:38.180 --> 00:03:44.480
+alerta o no nosso caso anterior aqui eu não tenho mais de uma requisição por
+
+42
+00:03:44.480 --> 00:03:45.080
+segundo então ele vai ficar inativo até tem também o exemplo do mongodb fora caso anterior aqui, eu não tenho mais de uma requisição por segundo,
+
+43
+00:03:46.520 --> 00:03:46.700
+então ele vai ficar inativo.
+
+44
+00:03:49.900 --> 00:03:50.640
+Até tem também o exemplo do MongoDB fora.
+
+45
+00:03:53.100 --> 00:03:58.920
+E eu tenho também o estágio pending. O pending é justamente aquele momento que está acontecendo ali o meu alerta,
+
+46
+00:03:58.960 --> 00:04:03.780
+aconteceu ali a regra, só que ele está naquele range de tempo de tolerância.
+
+47
+00:04:03.900 --> 00:04:07.600
+No caso ali que eu coloquei no for do exemplo, 30 segundos.
+
+48
+00:04:07.760 --> 00:04:11.360
+Então, ele está ali por um período menor que 30 segundos.
+
+49
+00:04:11.840 --> 00:04:18.900
+Caso passe esse valor de 30 segundos, aí sim ele vai ser disparado e enviado lá para o Alert Manager.
+
+50
+00:04:19.280 --> 00:04:27.320
+Aí no Alert Manager, ele vai receber esse valor, aqui no caso eu tenho aqui um exemplo de disparo
+
+51
+00:04:27.320 --> 00:04:31.940
+desse alerta está mostrando aqui o valor e no alert manager eu vou ter justamente
+
+52
+00:04:31.940 --> 00:04:37.740
+o meu envio do alerta vou ter que o meu alerta o recebimento do meu alerta na
+
+53
+00:04:37.740 --> 00:04:42.680
+verdade vou ter aqui o meu alerta recebido eu posso também silenciar ele
+
+54
+00:04:42.680 --> 00:04:50.520
+posso agrupar aqui nesse painel e vou seguir o fluxo da regra definida no Alert Manager.
+
+55
+00:04:50.880 --> 00:04:52.280
+Então funciona mais ou menos assim.
+
+56
+00:04:52.540 --> 00:05:08.220
+Eu tenho o meu Prometheus, esse Prometheus vai gerar um alerta com uma regra e esse alerta vai ser recebido pelo Alert Manager. Ele vai passar por todas as regras que fazem parte do Alert Manager,
+
+57
+00:05:08.300 --> 00:05:11.140
+vai verificar em qual regra ele se enquadra,
+
+58
+00:05:11.640 --> 00:05:14.740
+e batendo na regra, ele vai justamente para o Receiver,
+
+59
+00:05:14.840 --> 00:05:17.120
+que faz parte daquela regra.
+
+60
+00:05:17.260 --> 00:05:19.600
+Aí sim, vai ser notificado.
+
+61
+00:05:19.760 --> 00:05:28.660
+Mas não se trata apenas de fazer essa rota de alerta, regra, receiver e notificação.
+
+62
+00:05:28.980 --> 00:05:34.500
+Eu posso fazer algumas brincadeiras aí com o meu alert manager, com essa regra dos meus alertas.
+
+63
+00:05:34.500 --> 00:05:39.460
+Eu posso ser capaz de silenciar esse meu alerta. Por que eu vou silenciar?
+
+64
+00:05:39.840 --> 00:05:45.520
+Porque pode acontecer o seguinte, eu estou lá com o meu alerta, disparei, putz, o sistema caiu.
+
+65
+00:05:45.780 --> 00:05:50.060
+Só que eu estou trabalhando já nisso e eu vou ficar recebendo esse alerta o tempo inteiro?
+
+66
+00:05:50.500 --> 00:05:53.680
+Não é legal, não faz muito sentido, eu já estou trabalhando nele.
+
+67
+00:05:53.940 --> 00:05:58.820
+Então para não ficar lá enchendo o saco de quem está trabalhando com o problema,
+
+68
+00:05:58.820 --> 00:06:01.520
+eu vou lá e silencio esse cara.
+
+69
+00:06:01.640 --> 00:06:06.060
+Então ele vai ficar lá silenciado até que realmente o problema seja resolvido
+
+70
+00:06:06.060 --> 00:06:08.500
+de um tempo, de um timing de uma hora
+
+71
+00:06:08.500 --> 00:06:10.780
+duas horas, ele vai silenciar
+
+72
+00:06:10.780 --> 00:06:11.820
+esse alerta
+
+73
+00:06:11.820 --> 00:06:14.740
+e depois passado esse tempo ele vai continuar
+
+74
+00:06:14.740 --> 00:06:16.160
+a disparar caso
+
+75
+00:06:16.160 --> 00:06:18.500
+esteja acontecendo, aí você pode silenciar
+
+76
+00:06:18.500 --> 00:06:20.360
+pode desabilitar esse silenciamento
+
+77
+00:06:20.360 --> 00:06:22.520
+sem problema nenhum, mas é justamente
+
+78
+00:06:22.520 --> 00:06:24.680
+pra não ficar perturbando
+
+79
+00:06:24.680 --> 00:06:26.780
+o cara lá trabalhando na porcaria
+
+80
+00:06:26.780 --> 00:06:34.100
+do problema, certo? Deixa o cara resolver essa merda. Eu também posso inibir um alerta, isso no
+
+81
+00:06:34.100 --> 00:06:40.400
+caso que eu tenho um problema que está intimamente ligado a outro, por exemplo, eu tenho banco de
+
+82
+00:06:40.400 --> 00:06:45.340
+dados que caiu, meu banco está fora, eu já vou enviar esse alerta de que o banco está fora.
+
+83
+00:06:45.840 --> 00:06:51.420
+Mas, beleza, com o banco fora, a minha aplicação também vai ficar fora, ela vai cair.
+
+84
+00:06:51.900 --> 00:06:56.620
+Então, vai ser disparado o alerta também da aplicação fora.
+
+85
+00:06:57.000 --> 00:07:01.680
+Mas, faz sentido eu receber o alerta de que a aplicação está fora,
+
+86
+00:07:01.680 --> 00:07:03.600
+sabendo que o banco de dados está fora?
+
+87
+00:07:04.220 --> 00:07:05.700
+Talvez não. Então,
+
+88
+00:07:06.260 --> 00:07:08.200
+eu posso inibir esse alerta
+
+89
+00:07:08.200 --> 00:07:10.080
+da aplicação fora até que
+
+90
+00:07:10.080 --> 00:07:11.660
+o banco de dados esteja
+
+91
+00:07:11.660 --> 00:07:14.060
+normalizado. Então, assim, eu estou
+
+92
+00:07:14.060 --> 00:07:16.500
+criando as minhas regras de inibição.
+
+93
+00:07:17.000 --> 00:07:18.400
+E também posso
+
+94
+00:07:18.400 --> 00:07:20.080
+agrupar, porque, digamos
+
+95
+00:07:20.080 --> 00:07:22.160
+que deu uma pane geral, brother.
+
+96
+00:07:22.300 --> 00:07:24.080
+Fudeu tudo. Pô,
+
+97
+00:07:24.240 --> 00:07:30.380
+não faz sentido eu ficar ali recebendo uma porrada de mensagens ali de
+
+98
+00:07:30.380 --> 00:07:33.560
+todos os sistemas fora. Eu posso pegar todos os alertas,
+
+99
+00:07:33.560 --> 00:07:37.460
+agrupar em um só e enviar tudo de uma vez falando ó, isso,
+
+100
+00:07:37.460 --> 00:07:41.900
+isso, isso aqui tá fora. Muito mais simples e muito mais
+
+101
+00:07:41.900 --> 00:07:45.620
+eficiente pra quem tá recebendo essas notificações.
+
+102
+00:07:46.160 --> 00:07:49.160
+Então, beleza. Agora que a gente sabe como funciona o Alert Manager,
+
+103
+00:07:49.320 --> 00:07:52.400
+como é que eu consigo configurar o Alert Manager,
+
+104
+00:07:52.800 --> 00:07:55.640
+vamos fazer isso na prática, metendo a mão no código.
+

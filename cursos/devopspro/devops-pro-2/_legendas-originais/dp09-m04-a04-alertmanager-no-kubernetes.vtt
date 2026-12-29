@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.920
+Bom, para a gente começar a nossa setup aqui, eu tenho aquela aplicação que eu estou utilizando,
+
+2
+00:00:07.080 --> 00:00:12.920
+que é a cadastro de produto, com o Prometheus aqui habilitando as métricas,
+
+3
+00:00:12.920 --> 00:00:16.580
+habilitando as métricas Prometheus via Notations.
+
+4
+00:00:17.840 --> 00:00:27.440
+E aqui eu tenho as configurações de alerta e o alert rules do Prometheus que eu utilizei no exemplo do doc.
+
+5
+00:00:27.440 --> 00:00:34.040
+Então vou utilizar os mesmos exemplos que eu utilizei no doc só que agora fazendo setup com
+
+6
+00:00:34.040 --> 00:00:50.500
+o Prometheus no Kubernetes. Para fazer o setup do Prometheus no Kubernetes eu vou utilizar o Helm então basicamente eu vou alterar os velos de configuração do Helm e vou aplicar configurando
+
+7
+00:00:50.500 --> 00:00:58.780
+aí os alert rules e o alert manager eu já tenho aqui um cluster kubernetes CTL get nodes é um
+
+8
+00:00:58.780 --> 00:01:05.380
+cluster kubernetes rodando no K3D mas pode utilizar qualquer kubernetes que você tiver utilizando aí não tem problema nenhum
+
+9
+00:01:05.380 --> 00:01:12.840
+então a primeira coisa é fazer a instalação aqui fazer o deploy da minha aplicação
+
+10
+00:01:12.840 --> 00:01:18.260
+vou aplicar aqui pastaapp-r pra ele fazer recursivo
+
+11
+00:01:18.260 --> 00:01:22.220
+aplicou, ctrl, getall
+
+12
+00:01:22.220 --> 00:01:29.780
+ele vai fazer aqui o deployoimento nenhum tá aqui criando eu vou fazer o seguinte eu vou
+
+13
+00:01:29.780 --> 00:01:36.820
+dar outro gato show e vou esperar ele terminar aqui de criar o depoimento fazer o download da
+
+14
+00:01:36.820 --> 00:01:45.160
+imagem e criar os meus pode testar esse cara e aí fazer a instalação do Prometeus. Vamos só esperar ele terminar aqui a instalação.
+
+15
+00:01:45.160 --> 00:01:54.940
+Agora sim tá rodando eu vou fazer um port forward aqui o meu service porque como eu tô com ele aqui
+
+16
+00:01:54.940 --> 00:02:17.560
+load balancer mas como ele tá rodando local não vai gerar IP eu vou fazer com port forward. port.ubctl port.foldsvc api-service port 8080 80
+
+17
+00:02:17.560 --> 00:02:34.780
+vou aplicar aqui beleza já fez aqui vou só dar uma olhada no meu browser, deixa eu só abrir aqui no browser, localhost 8080
+
+18
+00:02:34.780 --> 00:02:47.020
+swag, a lá, a aplicação está rodando, está aqui listando, numa boa, então beleza, já está funcionando uma boa beleza já tá funcionando deixa eu ver só se as métricas estão aqui também
+
+19
+00:02:48.680 --> 00:02:49.660
+a roupa
+
+20
+00:02:51.500 --> 00:02:59.200
+o netflix a minhas métricas também então já posso partir para instalação do prometeu
+
+21
+00:02:59.200 --> 00:03:07.140
+para instalar o prometeu eu vou utilizar lá o artef artifact hub igual fiz na outra instalação.
+
+22
+00:03:07.140 --> 00:03:09.080
+Vem aqui Prometheus.
+
+23
+00:03:09.420 --> 00:03:09.900
+Opa.
+
+24
+00:03:11.040 --> 00:03:11.800
+Prometheus.
+
+25
+00:03:13.380 --> 00:03:15.400
+Vou usar aqui o community.
+
+26
+00:03:16.020 --> 00:03:18.320
+E vou seguir aqui passo a passo novamente.
+
+27
+00:03:18.580 --> 00:03:20.320
+Vou adicionar aqui o repositório.
+
+28
+00:03:21.840 --> 00:03:23.360
+Só para a gente conferir aqui.
+
+29
+00:03:24.040 --> 00:03:24.840
+Helm.
+
+30
+00:03:27.700 --> 00:03:29.320
+Rapplist. não tem nada vou adicionar aqui
+
+31
+00:03:29.320 --> 00:03:30.620
+prometeus community
+
+32
+00:03:30.620 --> 00:03:32.920
+vou adicionar aqui também
+
+33
+00:03:32.920 --> 00:03:34.520
+esse segundo
+
+34
+00:03:34.520 --> 00:03:36.460
+beleza
+
+35
+00:03:36.460 --> 00:03:39.360
+realme repo
+
+36
+00:03:39.360 --> 00:03:40.600
+update
+
+37
+00:03:40.600 --> 00:03:43.200
+beleza
+
+38
+00:03:43.200 --> 00:03:46.000
+limpo aqui
+
+39
+00:03:46.000 --> 00:04:07.000
+pubcetel não, realme apple wish tá lá já tem agora os dois rodando agora eu vou pegar o o values que é utilizado como template para instalar o meu Prometheus
+
+40
+00:04:07.000 --> 00:04:16.000
+help me show values Prometheus, deixa eu só copiar aqui
+
+41
+00:04:16.000 --> 00:04:26.000
+Prometheus community barra Prometheus prometeu ele vai soltar aqui pra mim o values
+
+42
+00:04:26.000 --> 00:04:32.000
+eu vou agora botar aqui em um arquivo yaml
+
+43
+00:04:32.000 --> 00:04:36.000
+e beleza, criou o arquivo pra mim
+
+44
+00:04:36.000 --> 00:04:39.000
+beleza, então eu tenho aqui o template que eu vou utilizar
+
+45
+00:04:39.000 --> 00:04:43.000
+nesse caso aqui, eu vou habilitar todos os serviços
+
+46
+00:04:43.000 --> 00:04:47.500
+vou deixar ele utilizar o post-it volume sem problema
+
+47
+00:04:47.500 --> 00:05:05.000
+nenhum eu vou focar aqui só na configuração do alert rules e do alert manager que no caso tá 1263 vou vir aqui
+
+48
+00:05:05.000 --> 00:05:07.000
+1263
+
+49
+00:05:07.000 --> 00:05:09.000
+aqui ó
+
+50
+00:05:09.000 --> 00:05:11.000
+em server files
+
+51
+00:05:11.000 --> 00:05:13.000
+que é justamente
+
+52
+00:05:13.000 --> 00:05:15.000
+toda a parte de configuração do prometheus
+
+53
+00:05:15.000 --> 00:05:17.000
+e aqui em cima
+
+54
+00:05:17.000 --> 00:05:19.000
+se eu subir mais um pouquinho aqui ó
+
+55
+00:05:19.000 --> 00:05:21.000
+o alert manager files
+
+56
+00:05:21.000 --> 00:05:23.000
+então tem aqui do prometheus e aqui
+
+57
+00:05:23.000 --> 00:05:27.980
+do alert manager vou mudar aqui primeiro do aqui ó no alert
+
+58
+00:05:27.980 --> 00:05:38.600
+rules.com.br vou pegar justamente aqui o conteúdo do alert rules que eu utilizei lá no doc a mesma
+
+59
+00:05:38.600 --> 00:05:48.580
+coisa não vou mudar nada você vê que a configuração é a mesma vou colar aqui ó em caso lógico vou só inventar para ele
+
+60
+00:05:48.580 --> 00:05:57.640
+tá aqui no formato certinho vou tirar esse essas chaves aqui porque eu tô definindo o valor beleza
+
+61
+00:05:57.640 --> 00:06:07.720
+já defini aqui o meu alert rules e agora eu vou pegar aqui as configurações do alert manager vou fazer a mesmíssima coisa
+
+62
+00:06:07.720 --> 00:06:15.100
+vou no caso aqui fazer separado deixa eu subir aqui no caso global não tem nada vou deixar
+
+63
+00:06:15.100 --> 00:06:29.240
+aqui a mesma coisa sem nada vou pegar aqui o alert manager vou pegar as rotas no caso aqui em route vou trocar aqui no caso eu tenho que indentar esse cara
+
+64
+00:06:29.240 --> 00:06:37.940
+tá aqui na indentação certa aqui tá certo também e agora eu vou pegar os receivers
+
+65
+00:06:51.220 --> 00:06:57.460
+aqui também beleza aqui também fazer a identificação marota aqui no global não colocar nada então tá tudo certo beleza agora eu posso fazer a instalação
+
+66
+00:06:57.460 --> 00:07:32.560
+baseado nesse velas uma coisa que eu vou fazer aqui diferente é o seguinte eu vou criar um namespace ctrl create namespace monitoramento vou criar aqui o namespace e vou instalar o prometheus fazer a mesma coisa que eu fiz antes realmente tal prometeu prometeu com
+
+67
+00:07:32.560 --> 00:07:42.480
+mil nítida barra prometeu é que eu só vou passar o nome space igual a
+
+68
+00:07:42.480 --> 00:07:45.620
+monitoramento e vai instalar
+
+69
+00:07:45.620 --> 00:07:47.860
+nesse namespace de monitoramento
+
+70
+00:07:47.860 --> 00:07:49.620
+tem que passar também aqui
+
+71
+00:07:49.620 --> 00:07:50.960
+o values
+
+72
+00:07:50.960 --> 00:07:53.880
+ele vai fazer o setup
+
+73
+00:07:53.880 --> 00:07:54.600
+correto
+
+74
+00:07:54.600 --> 00:07:56.660
+fez a instalação
+
+75
+00:07:56.660 --> 00:07:57.440
+ok
+
+76
+00:07:57.440 --> 00:08:00.180
+eu venho aqui, pubctl
+
+77
+00:08:00.180 --> 00:08:02.580
+get all
+
+78
+00:08:02.580 --> 00:08:03.920
+menos n
+
+79
+00:08:03.920 --> 00:08:14.700
+monitoramento tá lá rodando aqui tá criando aqui para mim ó no caso ele pegou tudo
+
+80
+00:08:14.700 --> 00:08:28.280
+botou o NodeExporter para coletar os dados do nó do meu cluster o kubestate matrix, o push gateway, o server e o alert manager. Se eu quisesse não precisava
+
+81
+00:08:28.280 --> 00:08:36.620
+colocar o push gateway, mas vou deixar ele aqui rodando sem problema e eu tenho aqui também os
+
+82
+00:08:36.620 --> 00:08:46.800
+services. Aqui no caso estão todos como cluster IP. Eu vou utilizar o port forward para acessar todos eles, vai ficar mais fácil
+
+83
+00:08:46.800 --> 00:08:53.680
+deixa eu até já criar aqui, deixa eu ver se já instalou tudo, já tá aqui com tudo
+
+84
+00:08:53.680 --> 00:09:05.600
+rodando, fazer aqui o port forward para cada um deles vou botar aqui ctrl port
+
+85
+00:09:05.600 --> 00:09:10.740
+svc
+
+86
+00:09:10.740 --> 00:09:12.740
+barra
+
+87
+00:09:12.740 --> 00:09:15.640
+81
+
+88
+00:09:15.640 --> 00:09:16.460
+81
+
+89
+00:09:16.460 --> 00:09:18.540
+aqui apontando para 80
+
+90
+00:09:18.540 --> 00:09:21.280
+que no caso 8080 vai ser da minha aplicação
+
+91
+00:09:21.280 --> 00:09:24.300
+menos n monitoramento
+
+92
+00:09:24.300 --> 00:09:25.940
+beleza já está aqui rodando 90 e 90 vai ser da minha aplicação e no isen monitoramento beleza
+
+93
+00:09:25.940 --> 00:09:27.300
+já está aqui rodando
+
+94
+00:09:27.300 --> 00:09:29.900
+na 90 e 90
+
+95
+00:09:29.900 --> 00:09:31.980
+agora qual vai ser
+
+96
+00:09:31.980 --> 00:09:34.460
+o Arrest Manager, ele também está na 80
+
+97
+00:09:34.460 --> 00:09:38.040
+vou pegar aqui, vou criar um outro
+
+98
+00:09:38.040 --> 00:09:38.800
+cursor
+
+99
+00:09:38.800 --> 00:09:42.000
+PubCTL
+
+100
+00:09:42.780 --> 00:09:43.900
+Port
+
+101
+00:09:43.900 --> 00:09:58.660
+Forward SVC pubctl port forward svc barra prometheus alert 82 82 80-n monitoramento
+
+102
+00:09:58.660 --> 00:10:12.000
+tá lá, tá aqui rodando então aqui o meu alimento vou colocar aqui também o ctr forte o word
+
+103
+00:10:12.000 --> 00:10:29.300
+svc api traço serve 8080 beleza então agora eu tenho aqui os três a minha API vamos verificar aqui agora local
+
+104
+00:10:29.300 --> 00:10:37.400
+host 81 81 tem meu prometeu vamos só dar uma olhada lá nos targets aqui tá pegando
+
+105
+00:10:37.400 --> 00:10:44.000
+os targets todos aqui ó o pod tá pegando as métricas certinho beleza
+
+106
+00:10:50.080 --> 00:10:58.760
+métricas certinho beleza se eu quiser aqui agora dá uma olhada no meu alice também local rússia 82 82 falar também não dá uma olhada aqui no status dele
+
+107
+00:10:58.760 --> 00:11:12.300
+aqui com meus alertas uma olhada no nos as URLs do Plu aqui, também tão vazias, certo?
+
+108
+00:11:14.640 --> 00:11:26.540
+Beleza, aqui rodando de boa, ok, agora eu vou fazer o teste justamente fazendo também a mesma coisa que eu fiz
+
+109
+00:11:26.540 --> 00:11:36.100
+antes criar aqui um um best aqui vou executar um loop para ele ficar ali fazendo a
+
+110
+00:11:36.100 --> 00:11:46.320
+busca pra mim só pegar o url e vou rodar aqui while true do pro
+
+111
+00:11:46.320 --> 00:11:59.120
+vou colar aqui no caso aqui vai ser produto sleep1 done
+
+112
+00:11:59.120 --> 00:12:11.760
+está executando beleza vamos dar uma olhada aqui agora nos meus alertas tá de boa consigo ver aqui ó
+
+113
+00:12:11.760 --> 00:12:31.760
+vou dar aqui tá de boa eu posso adicionar aqui o painel também deixa eu pegar lá no meu VSCode que fica mais fácil de pegar aqui a load
+
+114
+00:12:31.760 --> 00:12:50.920
+vamos ver aqui executar, está de boa também está ainda aumentando deixar só estabilizar e beleza não tá com problema nenhum deixa eu duplicar aqui ó tô com os meus
+
+115
+00:12:50.920 --> 00:13:01.240
+alertas de boa tá tudo tranquilo deixa só estabilizar aqui e ainda tá aumentando
+
+116
+00:13:06.600 --> 00:13:17.400
+ainda tá aumentando eu vou fazer o seguinte eu já vou colocar aqui meio segundo ele já disparar o alerta a gente espera ele vir aqui
+
+117
+00:13:17.400 --> 00:13:50.380
+disparar. Ah lá o Mongo já entrou em pendingGEN porque já está com valor já passou aqui o 0.15 já tá aqui também entrou aqui ó no no pende aqui no caso em cinco segundos
+
+118
+00:13:50.380 --> 00:13:57.880
+que a porque vai entrar em faim também a lá no caso já até disparou e até e também
+
+119
+00:13:57.880 --> 00:14:15.120
+vai entrar em seguida se eu for um alert manager, deixa eu subir aqui, já disparou o MongoDB, se eu for aqui na URI do MongoDB, já está a minha notificação disparada.
+
+120
+00:14:16.120 --> 00:14:18.420
+Vamos ver o da API agora.
+
+121
+00:14:20.700 --> 00:14:22.400
+A API ainda está.
+
+122
+00:14:24.400 --> 00:14:30.000
+Ainda está em pending. Vamos dar uma olhada aqui, esperar ele entrar em filing
+
+123
+00:14:30.000 --> 00:14:55.760
+olha lá, disparou o alerta, aqui 0.384 e vai lá mais números e aqui o value 1.8 eu vi aqui os dois alertas e no mongo já tem o alerta aqui e na API também
+
+124
+00:14:55.760 --> 00:15:03.040
+é assim que eu configuro o alert manager no kubernetes
+

@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500
+Fala aí, beleza? Agora nesse módulo aqui nós vamos falar sobre infraestrutura como código e terraform.
+
+2
+00:00:05.700 --> 00:00:12.120
+Então se você quer aprender a provisionar a sua infraestrutura de forma eficiente, de forma automatizada,
+
+3
+00:00:12.220 --> 00:00:18.840
+utilizando uma das ferramentas mais utilizadas hoje no mercado quando se trata de DevOps e Cloud,
+
+4
+00:00:19.260 --> 00:00:20.660
+cara, você está no módulo certo.
+
+5
+00:00:20.740 --> 00:00:25.760
+E se você já trabalha com terraform e pensa assim ah vou pular esse módulo
+
+6
+00:00:25.760 --> 00:00:31.100
+já utilizo aqui no meu dia a dia não faz isso brother fica aqui comigo vamos revisar aqui o
+
+7
+00:00:31.100 --> 00:00:36.980
+conteúdo que eu tenho certeza que você vai aprender alguma coisa vai aprender e boas práticas e vai
+
+8
+00:00:36.980 --> 00:00:42.500
+revisar também o que você já conhece certo mas antes de a gente falar sobre terraform vamos
+
+9
+00:00:42.500 --> 00:00:45.760
+entender um pouquinho sobre criação de infraestrutura.
+
+10
+00:00:45.840 --> 00:00:49.160
+Eu vou dar um foco aqui maior em um ambiente de nuvem,
+
+11
+00:00:49.160 --> 00:00:53.360
+mas você pode utilizar isso também em ambientes de data center,
+
+12
+00:00:53.440 --> 00:01:00.300
+utilizando ferramentas de provisionamento de infraestrutura virtualizada,
+
+13
+00:01:00.440 --> 00:01:02.380
+como VMware, Proxmox, enfim.
+
+14
+00:01:02.740 --> 00:01:05.400
+Mas o foco aqui é o ambiente de nuvem.
+
+15
+00:01:05.720 --> 00:01:14.380
+Quando você fala em criar um ambiente de infraestrutura na nuvem, principalmente quando você está começando,
+
+16
+00:01:14.380 --> 00:01:23.080
+tendo o primeiro contato com a tecnologia, seja Azure, AWS, Google, Oracle, DigitalOcean, enfim,
+
+17
+00:01:23.060 --> 00:01:23.560
+Google, Oracle, DigitalOcean, enfim.
+
+18
+00:01:28.420 --> 00:01:28.540
+A primeira forma que você aprende de criar elementos de infraestrutura,
+
+19
+00:01:32.860 --> 00:01:32.960
+criar máquina virtual, criar rede, subrede,
+
+20
+00:01:34.800 --> 00:01:35.200
+criar cluster Kubernetes, enfim.
+
+21
+00:01:38.840 --> 00:01:39.300
+A primeira forma é você utilizando o terminal web.
+
+22
+00:01:42.740 --> 00:01:45.800
+Você entrando lá na página do Cloud Provider, DigitalOcean, Azure, enfim.
+
+23
+00:01:46.360 --> 00:01:52.280
+E através do terminal web, você vai lá e cria a infraestrutura.
+
+24
+00:01:52.440 --> 00:02:00.200
+Clicando em todos os elementos, preenchendo com nome, colocando tudo linkado direitinho.
+
+25
+00:02:01.100 --> 00:02:06.960
+Essa é a primeira forma que você aprende, mas ela não é a forma mais eficiente maneira
+
+26
+00:02:06.960 --> 00:02:14.580
+profissional de se trabalhar com ambiente de provisionamento ambiente de nuvem porque imagina
+
+27
+00:02:14.580 --> 00:02:20.900
+você montar um ambiente e vamos lá homologação você tá montando o ambiente de homologação que
+
+28
+00:02:20.900 --> 00:02:30.760
+vai ser utilizado ali para testar aplicação onde você vai fazer ali a entrega da aplicação com a sua pipeline de CICD
+
+29
+00:02:30.760 --> 00:02:36.320
+para um ambiente de teste onde você vai fazer toda a verificação
+
+30
+00:02:36.320 --> 00:02:38.420
+se está tudo correto para depois colocar em produção.
+
+31
+00:02:38.720 --> 00:02:44.240
+Beleza, você foi lá, clicou no painel web, preencheu lá todo o formulário,
+
+32
+00:02:44.440 --> 00:02:45.760
+criou tudo lá bonitinho.
+
+33
+00:02:46.240 --> 00:02:51.440
+E aí, chega a hora de você pegar esse ambiente e replicar em produção.
+
+34
+00:02:51.980 --> 00:02:55.860
+Porque seguindo as boas práticas do Trial Factor Apps,
+
+35
+00:02:55.940 --> 00:03:00.460
+o ideal é que você tenha um ambiente de homologação mais próximo de produção.
+
+36
+00:03:00.620 --> 00:03:02.880
+E aí, quando você vai replicar isso,
+
+37
+00:03:03.300 --> 00:03:05.880
+você vai ter que passar por todo
+
+38
+00:03:05.880 --> 00:03:08.140
+aquele processo de clicar
+
+39
+00:03:08.140 --> 00:03:09.680
+no painel, criar
+
+40
+00:03:09.680 --> 00:03:11.900
+os elementos, linkar tudo
+
+41
+00:03:11.900 --> 00:03:13.900
+direitinho, preencher tudo.
+
+42
+00:03:14.320 --> 00:03:15.900
+E se você esquece alguma coisa?
+
+43
+00:03:16.560 --> 00:03:18.180
+Você vai ter problemas
+
+44
+00:03:18.180 --> 00:03:20.020
+e o seu ambiente não vai ser
+
+45
+00:03:20.020 --> 00:03:21.460
+o mais próximo
+
+46
+00:03:21.460 --> 00:03:23.520
+de homologação.
+
+47
+00:03:24.020 --> 00:03:25.860
+E como é que você documenta isso?
+
+48
+00:03:25.920 --> 00:03:29.440
+Você vai ficar aí plantando tela, botando passo a passo?
+
+49
+00:03:29.440 --> 00:03:33.660
+Olha, entra na tela aqui, preenche o campo X,
+
+50
+00:03:34.160 --> 00:03:35.880
+marca essa checkbox.
+
+51
+00:03:36.140 --> 00:03:38.880
+Cara, é uma droga para você documentar dessa forma.
+
+52
+00:03:39.240 --> 00:03:42.380
+E aí vamos pegar um outro cenário também,
+
+53
+00:03:42.720 --> 00:03:44.800
+muito comum quando a gente fala em pipeline.
+
+54
+00:03:44.920 --> 00:03:47.240
+Acabei de falar de pipeline para entregar a aplicação.
+
+55
+00:03:47.820 --> 00:03:51.880
+Você pega essa infraestrutura e você quer automatizar a criação dela.
+
+56
+00:03:52.000 --> 00:03:52.920
+Como é que você vai fazer isso?
+
+57
+00:03:53.260 --> 00:03:58.460
+Você vai criar um robô, um selênio, para entrar na página e fazer a criação da infraestrutura?
+
+58
+00:03:59.460 --> 00:04:00.340
+Fica uma bosta.
+
+59
+00:04:00.340 --> 00:04:03.920
+Só de pensar nisso já cansa um pouco.
+
+60
+00:04:03.920 --> 00:04:04.640
+E só de pensar nisso já cansa um pouco.
+
+61
+00:04:11.240 --> 00:04:11.380
+Então, utilizar o painel web é uma forma rápida de fazer a criação da infraestrutura.
+
+62
+00:04:16.240 --> 00:04:16.420
+É legal quando você está estudando, quando você quer criar algo rápido de estudo,
+
+63
+00:04:19.860 --> 00:04:20.000
+mas profissionalmente não é a forma que você vai trabalhar.
+
+64
+00:04:25.540 --> 00:04:25.900
+Não é como um profissional de elite, um profissional que está pronto para trabalhar com DevOps vai fazer.
+
+65
+00:04:30.880 --> 00:04:35.800
+E aí tem outras formas também, como utilizando ferramentas de Série I, onde você vai utilizar o Azure Série I, você vai utilizar o AWS Série I,
+
+66
+00:04:35.900 --> 00:04:39.020
+você vai usar o Google Série I, enfim.
+
+67
+00:04:39.260 --> 00:04:44.240
+Você vai utilizar ferramentas de linha de comando onde você vai fazer tudo ali no console.
+
+68
+00:04:44.380 --> 00:04:47.540
+Você vai executar a criação dos elementos de infraestrutura
+
+69
+00:04:47.540 --> 00:04:51.780
+e você pode criar um script para isso, onde você vai
+
+70
+00:04:51.780 --> 00:04:55.720
+executar todas as instruções no script. Você começa a ter mais
+
+71
+00:04:55.720 --> 00:05:00.100
+automação, você começa a conseguir replicar
+
+72
+00:05:00.100 --> 00:05:03.860
+de uma forma muito mais eficiente, porque você pode executar um script
+
+73
+00:05:03.860 --> 00:05:06.240
+para um ambiente de homolog eficiente você pode executar um script por ambiente de homologação
+
+74
+00:05:06.240 --> 00:05:14.580
+você pode executar o mesmo script por ambiente de produção vai funcionar de boa documentar já
+
+75
+00:05:14.580 --> 00:05:21.240
+fica você consegue utilizar aquele código ali como uma documentação mas não é tão claro não
+
+76
+00:05:21.240 --> 00:05:25.580
+fica tão evidente você vai ter que colocar comentários vai ter que explicar
+
+77
+00:05:25.580 --> 00:05:33.140
+o passo a passo né fora que tem um detalhe muito importante dessa forma você vai ter que se
+
+78
+00:05:33.140 --> 00:05:40.000
+preocupar com a ordem de execução da criação dos elementos você vai ter que criar primeiro a
+
+79
+00:05:40.000 --> 00:05:45.820
+subrede a rede antes de criar as máquinas virtuais para poder vincular, cluster kubernetes é a mesma
+
+80
+00:05:45.820 --> 00:05:53.580
+coisa, você tem que criar uma ordem de execução e se você mudar essa ordem pode acontecer algum
+
+81
+00:05:53.580 --> 00:06:10.800
+problema. Uma outra forma também que tem para vocêNET, Java, enfim, utilizando a sua linguagem favorita,
+
+82
+00:06:11.200 --> 00:06:30.860
+utilizando ferramententa de série I,
+
+83
+00:06:30.940 --> 00:06:33.600
+só que você está utilizando a linguagem que você mais gosta.
+
+84
+00:06:34.020 --> 00:06:39.880
+E o legal também dessa forma é que você consegue criar uma certa inteligência
+
+85
+00:06:39.880 --> 00:06:45.200
+de verificar se a rede já existe, se a rede não existe, criar ela,
+
+86
+00:06:45.300 --> 00:06:48.900
+depois colocar os elementos de infraestrutura.
+
+87
+00:06:49.040 --> 00:06:52.460
+Mas, de qualquer forma, você vai ter uma ordem de execução também.
+
+88
+00:06:52.900 --> 00:06:55.840
+A documentação talvez não fique tão clara,
+
+89
+00:06:56.040 --> 00:06:58.540
+mesma coisa da ferramenta de linha de comando.
+
+90
+00:06:58.540 --> 00:07:02.540
+E esses dois cenários trabalham de uma forma muito imperativa,
+
+91
+00:07:03.320 --> 00:07:09.480
+onde você executa a linha de instrução para criar esses elementos.
+
+92
+00:07:09.760 --> 00:07:12.380
+Você trabalha de forma imperativa.
+
+93
+00:07:12.500 --> 00:07:18.000
+Então, a ordem importa, tem alguns elementos que trazem uma certa desvantagem.
+
+94
+00:07:19.460 --> 00:07:24.860
+E aí, entra ferramentas de infraestrutura como o código, como o Terraform.
+
+95
+00:07:24.860 --> 00:07:25.040
+Como é que funciona essa ferramenta de infraestrutura como código, como terraform.
+
+96
+00:07:29.760 --> 00:07:29.900
+Como é que funciona essa ferramenta de infraestrutura como código?
+
+97
+00:07:32.480 --> 00:07:32.640
+Como é que funciona essa abordagem?
+
+98
+00:07:41.840 --> 00:07:42.180
+Ao invés de você criar um script, criar um código para fazer passo a passo a criação da sua infraestrutura,
+
+99
+00:07:46.580 --> 00:07:52.960
+você vai declarar os elementos que você quer da sua infraestrutura, você vai declarar os elementos que você quer da sua infraestrutura utilizando a linguagem da ferramenta, no caso aqui o Terraform, eu vou falar como funciona
+
+100
+00:07:52.960 --> 00:07:58.500
+essa declaração mais para frente, mas você declara a infraestrutura, todos os elementos que você quer.
+
+101
+00:07:58.640 --> 00:08:06.220
+Olha, eu quero uma subrede com esse range de IP, eu quero máquinas virtuais, eu quero
+
+102
+00:08:06.220 --> 00:08:08.180
+cluster Kubernetes, tudo isso você vai
+
+103
+00:08:08.180 --> 00:08:10.020
+declarar no arquivo
+
+104
+00:08:10.020 --> 00:08:11.920
+utilizando a linguagem e a
+
+105
+00:08:11.920 --> 00:08:13.900
+ferramenta de infraestrutura como código.
+
+106
+00:08:14.040 --> 00:08:15.640
+No caso aqui, o Terraform
+
+107
+00:08:15.640 --> 00:08:18.140
+vai pegar toda essa especificação
+
+108
+00:08:18.140 --> 00:08:20.100
+e vai criar aí os elementos
+
+109
+00:08:20.100 --> 00:08:22.060
+de infraestrutura no
+
+110
+00:08:22.060 --> 00:08:24.000
+seu serviço de nuvem. Vai criar lá
+
+111
+00:08:24.000 --> 00:08:26.680
+a máquina virtual, vai criar a rede, subrede,
+
+112
+00:08:26.760 --> 00:08:28.860
+custa Kubernetes, container hash,
+
+113
+00:08:28.940 --> 00:08:33.620
+a porra toda que você colocar lá declarado ali no seu arquivo.
+
+114
+00:08:33.920 --> 00:08:38.980
+Então, essa forma, diferente das outras ali que você utilizou antes,
+
+115
+00:08:38.980 --> 00:08:41.640
+com SDK, utilizando CLI,
+
+116
+00:08:42.300 --> 00:08:44.540
+você não se preocupa com a ordem de execução,
+
+117
+00:08:44.660 --> 00:08:45.320
+você simplesmente declara os elementos. utilizar utilizando série ir você não se preocupa com a ordem de execução você
+
+118
+00:08:45.320 --> 00:08:49.900
+simplesmente declara os elementos então quando você trabalha com esse tipo de
+
+119
+00:08:49.900 --> 00:08:54.760
+ferramenta você deixa de trabalhar de forma interativa se preocupando com a
+
+120
+00:08:54.760 --> 00:08:58.720
+execução da ilha da criação dos elementos com a ordem verificar se já
+
+121
+00:08:58.720 --> 00:09:04.560
+existe ou não e passa a trabalhar de forma declarativa você começa a
+
+122
+00:09:04.560 --> 00:09:07.620
+declarar os elementos de infraestrutura e a
+
+123
+00:09:07.620 --> 00:09:15.000
+ferramenta se preocupa com isso por você esse essa forma de trabalhar é igual a do kubernetes
+
+124
+00:09:15.000 --> 00:09:22.380
+quando você tá criando ali os seus depoimentos os seus pode seu réplica 7 você não se preocupa
+
+125
+00:09:22.380 --> 00:09:26.060
+em executar linha de comando e fazer a criação de tudo.
+
+126
+00:09:26.160 --> 00:09:30.940
+Não, você vai criar a especificação, manifesto o arquivo YAML,
+
+127
+00:09:31.280 --> 00:09:37.080
+vai aplicar no kubectl e o Kubernetes vai criar tudo isso para você,
+
+128
+00:09:37.200 --> 00:09:41.320
+se preocupando com a ordem de criação, com o pod, com o container.
+
+129
+00:09:41.720 --> 00:09:42.940
+É da mesma forma.
+
+130
+00:09:43.160 --> 00:09:45.500
+Você vai especificar o arquivo, vai aplicar,
+
+131
+00:09:45.900 --> 00:09:49.660
+e o Terraform aqui, no caso, vai fazer isso para você.
+
+132
+00:09:49.660 --> 00:09:53.580
+Então, dessa forma, você tem mais eficiência,
+
+133
+00:09:54.060 --> 00:09:58.280
+você tem mais controle sobre a criação dos elementos,
+
+134
+00:09:58.640 --> 00:10:01.040
+você consegue documentar de uma forma muito melhor,
+
+135
+00:10:01.240 --> 00:10:02.980
+porque você tem tudo ali declarado,
+
+136
+00:10:03.120 --> 00:10:06.900
+seguindo o padrão da linguagem da ferramenta
+
+137
+00:10:06.900 --> 00:10:10.660
+e replicar isso em diversos ambientes fica muito mais fácil.
+
+138
+00:10:10.780 --> 00:10:14.720
+Você vai ter ali a especificação, vai poder passar ali as variáveis
+
+139
+00:10:14.720 --> 00:10:19.080
+que eu vou mostrar mais na frente e vai criar ali vários ambientes
+
+140
+00:10:19.080 --> 00:10:24.120
+de uma forma muito mais eficiente, tendo automação, conseguindo replicar,
+
+141
+00:10:24.320 --> 00:10:27.260
+conseguindo distribuir de uma forma muito mais eficiente tendo automação conseguindo replicar conseguido distribuir uma forma muito
+
+142
+00:10:27.260 --> 00:10:31.560
+mais simples e além disso também você vai conseguir reaproveitar a gente vai ver alguns
+
+143
+00:10:31.560 --> 00:10:39.140
+recursos chamado como o modo onde você consegue criar blocos ali de infraestrutura já modelados
+
+144
+00:10:39.140 --> 00:10:49.760
+com que do jeito que você quer é uma forma muito mais eficiente de se trabalhar. Fora que o Terraform tem uma vantagem que é sensacional.
+
+145
+00:10:50.200 --> 00:10:53.200
+O Terraform é uma ferramenta agnóstica.
+
+146
+00:10:53.200 --> 00:11:00.700
+Como assim? Com o Terraform eu consigo criar infraestrutura em diversos cloud providers.
+
+147
+00:11:01.120 --> 00:11:05.760
+Com o Terraform eu consigo criar na AWS, eu consigo criar
+
+148
+00:11:05.760 --> 00:11:08.020
+na Azure, eu consigo criar no Google,
+
+149
+00:11:08.380 --> 00:11:10.440
+eu consigo criar na Oracle,
+
+150
+00:11:10.640 --> 00:11:12.020
+na DigitalOcean, eu consigo
+
+151
+00:11:12.020 --> 00:11:14.060
+criar em diversos serviços. Eu consigo
+
+152
+00:11:14.060 --> 00:11:16.080
+criar também em infraestrutura
+
+153
+00:11:16.080 --> 00:11:19.020
+bare metal, no data center
+
+154
+00:11:19.020 --> 00:11:19.960
+utilizando
+
+155
+00:11:19.960 --> 00:11:22.020
+VMware,
+
+156
+00:11:22.620 --> 00:11:24.020
+Proxmox, enfim.
+
+157
+00:11:24.200 --> 00:11:26.920
+Eu consigo trabalhar de diversas formas diferentes.
+
+158
+00:11:27.040 --> 00:11:32.620
+Por quê? Porque o Terraform trabalha utilizando providers.
+
+159
+00:11:32.900 --> 00:11:34.280
+O que é um provider?
+
+160
+00:11:34.460 --> 00:11:39.860
+O provider é um plugin, é um bloco de código criado por alguém
+
+161
+00:11:39.860 --> 00:11:44.220
+onde você consegue se comunicar com diversos serviços diferentes.
+
+162
+00:11:44.420 --> 00:11:48.140
+Então, eu tenho um provider para AWS, eu tenho um provider para Azure,
+
+163
+00:11:48.280 --> 00:11:51.340
+eu tenho um provider para DigitalOcean, eu tenho um provider para Oracle, VMware,
+
+164
+00:11:51.340 --> 00:11:52.820
+e por aí vai.
+
+165
+00:11:53.020 --> 00:11:59.340
+Tudo isso utilizando também o conceito de registro, igualzinho no Docker,
+
+166
+00:12:00.360 --> 00:12:05.300
+igualzinho também no GitHub, onde você tem repositório remoto,
+
+167
+00:12:05.400 --> 00:12:12.140
+onde você consegue ter lá uma infinidade de providers diferentes e consumir ali direto,
+
+168
+00:12:12.260 --> 00:12:14.900
+sem ter que criar nada do zero.
+
+169
+00:12:15.000 --> 00:12:20.100
+Muito parecido com o GitHub, com o Docker, onde você tem também esse tipo de serviço.
+
+170
+00:12:20.200 --> 00:12:27.320
+Você vai conectar lá no registro, vai baixar o provider, os plugins e vai consumindo uma boa.
+
+171
+00:12:28.540 --> 00:12:33.200
+O Terraform é uma ferramenta criada pela Hashcorp.
+
+172
+00:12:33.440 --> 00:12:39.120
+Se você não conhece a Hashcorp, é uma das principais empresas hoje no mercado
+
+173
+00:12:39.120 --> 00:12:50.340
+quando se trata de ferramentas no mundo DevOps, de infraestrutura. A HashCorp tem não só o Terraform, mas também tem o Vagrant, tem o Packer,
+
+174
+00:12:50.800 --> 00:12:57.980
+tem o Nomad também para gerenciamento de containers e de processos de uma forma geral.
+
+175
+00:12:58.540 --> 00:13:05.120
+É uma ferramenta, ou melhor, é uma empresa que é referência hoje no mercado
+
+176
+00:13:05.120 --> 00:13:07.920
+quando se trata de ferramentas DevOps.
+
+177
+00:13:08.060 --> 00:13:12.900
+E o Terraform é uma ferramenta que faz parte também da HashCorp.
+
+178
+00:13:13.020 --> 00:13:16.340
+O Terraform é open source, ele é escrito em Go.
+
+179
+00:13:16.700 --> 00:13:21.160
+Você pode utilizar ele tranquilamente, de forma gratuita.
+
+180
+00:13:21.500 --> 00:13:23.600
+Existe também o Terraform Enterprise,
+
+181
+00:13:24.000 --> 00:13:37.380
+mas todo o conteúdo aqui do curso nós vamos utilizar a parte gratuita então você pode pegar aqui e implementar na empresa sem problema nenhum certo então vamos lá
+

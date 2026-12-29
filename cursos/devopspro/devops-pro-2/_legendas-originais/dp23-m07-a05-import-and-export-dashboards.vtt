@@ -1,0 +1,614 @@
+WEBVTT
+
+1
+00:00:02.060 --> 00:00:06.460
+Fala pessoal, bem-vindos a mais uma aula e nesta aula abordaremos um tema bem legal que é
+
+2
+00:00:06.460 --> 00:00:10.080
+a questão de importação e exportação de dashboards
+
+3
+00:00:10.080 --> 00:00:13.980
+e a questão da movimentação de dashboards entre spaces.
+
+4
+00:00:14.460 --> 00:00:18.320
+Então vamos lá, vamos abordar esse tema. A primeira coisa importante é,
+
+5
+00:00:18.340 --> 00:00:20.360
+vão existir alguns cenários, por exemplo,
+
+6
+00:00:20.420 --> 00:00:22.100
+onde você tem uma instalação de um cluster de
+
+7
+00:00:22.100 --> 00:00:24.620
+Elasticsearch e você já tenha dashboards configurados.
+
+8
+00:00:25.380 --> 00:00:27.760
+E que você está, por exemplo, fazendo a migração de um ambiente.
+
+9
+00:00:27.920 --> 00:00:29.620
+Então você tem um cluster que está rodando ali,
+
+10
+00:00:29.720 --> 00:00:33.320
+por exemplo, self-managed e você agora acabou de criar o seu ECK.
+
+11
+00:00:33.800 --> 00:00:35.940
+Então você quer fazer uma migração, por exemplo,
+
+12
+00:00:35.940 --> 00:00:40.680
+desses objetos que você tem lá no seu self-managed aqui para o seu ECK,
+
+13
+00:00:40.740 --> 00:00:43.180
+principalmente quando a gente fala de dashboards que são bem
+
+14
+00:00:43.180 --> 00:00:45.220
+trabalhosos de você fazer muitas vezes do zero.
+
+15
+00:00:45.580 --> 00:00:47.280
+Então como é que a gente pode fazer, por exemplo,
+
+16
+00:00:47.340 --> 00:00:52.140
+a exportação ou importação desse dashboard aqui no nosso ambiente, tá bom? Então vamos lá.
+
+17
+00:00:52.840 --> 00:00:56.800
+A primeira coisa que a gente vai fazer é entender que dashboards, data views,
+
+18
+00:00:57.080 --> 00:01:00.660
+visualizations, todos eles nada mais são do que objetos aqui no Kibana.
+
+19
+00:01:01.080 --> 00:01:02.440
+E para a gente ver isso,
+
+20
+00:01:02.500 --> 00:01:05.100
+a gente pode vir aqui em Stack Management e
+
+21
+00:01:05.100 --> 00:01:08.020
+clicar em uma aba aqui chamada Saved Objects.
+
+22
+00:01:08.360 --> 00:01:11.900
+Então aqui a gente vai ver, por exemplo, as nossas visualizações que foram criadas,
+
+23
+00:01:11.940 --> 00:01:14.380
+os nossos dashboards, nossos data views,
+
+24
+00:01:14.480 --> 00:01:17.080
+tudo vai estar criado aqui em Saved Objects.
+
+25
+00:01:17.200 --> 00:01:20.540
+Se a gente pesquisar aqui, por exemplo, o nosso dashboard de APM Observability,
+
+26
+00:01:20.580 --> 00:01:21.960
+que é justamente o primeiro que está aqui.
+
+27
+00:01:22.470 --> 00:01:25.610
+Olha que legal. A gente vai ver aqui algumas opções, tá bom?
+
+28
+00:01:25.690 --> 00:01:28.630
+Então a gente pode fazer aqui, a gente pode inspecionar o nosso objeto.
+
+29
+00:01:28.930 --> 00:01:30.850
+Ele vai mostrar exatamente o JSON que é criado
+
+30
+00:01:30.850 --> 00:01:33.390
+por debaixo dos panos para representar esse objeto.
+
+31
+00:01:33.670 --> 00:01:36.110
+Por que JSON? Esse é um ponto bem legal.
+
+32
+00:01:36.850 --> 00:01:39.750
+Já se perguntaram por que o Kibana não tem um volume persistente
+
+33
+00:01:39.750 --> 00:01:43.110
+na definição dele lá no manifesto do Kubernetes?
+
+34
+00:01:43.930 --> 00:01:46.690
+Poxa, será que esses dashboards não serão perdidos se eu
+
+35
+00:01:46.690 --> 00:01:48.330
+fizer um restart no meu pod do Kibana?
+
+36
+00:01:48.630 --> 00:01:50.270
+E a resposta é não.
+
+37
+00:01:50.920 --> 00:01:56.080
+Porque o Kibana não é um serviço stateful, ele não armazena nada no pod,
+
+38
+00:01:56.260 --> 00:01:59.880
+no servidor que ele está rodando. Tudo que o Kibana cria, tudo,
+
+39
+00:02:00.100 --> 00:02:04.760
+efetivamente tudo, data views, dashboards, visualizations,
+
+40
+00:02:04.760 --> 00:02:08.420
+nada disso é armazenado em disco no próprio servidor do Kibana.
+
+41
+00:02:08.540 --> 00:02:12.580
+Eles são armazenados em índices do Elasticsearch.
+
+42
+00:02:13.210 --> 00:02:16.310
+Então, todas essas informações, por debaixo dos panos,
+
+43
+00:02:16.310 --> 00:02:18.490
+elas nada mais são do que objetos JSON que
+
+44
+00:02:18.490 --> 00:02:21.690
+são armazenados em índices de sistema do Elasticsearch.
+
+45
+00:02:22.090 --> 00:02:23.230
+Então, por conta disso,
+
+46
+00:02:23.470 --> 00:02:25.070
+se a gente for dar um inspect aqui,
+
+47
+00:02:25.230 --> 00:02:27.710
+a gente vai ver que nada mais é essa definição desse dashboard,
+
+48
+00:02:27.850 --> 00:02:31.110
+é um JSON gigantesco com diversos parâmetros aqui
+
+49
+00:02:31.110 --> 00:02:33.590
+que vai representar o nosso dashboard. Legal?
+
+50
+00:02:34.860 --> 00:02:37.940
+Perfeito. Então vamos voltar aqui em Saved Objects. Uma vez que entendemos isso,
+
+51
+00:02:38.100 --> 00:02:40.740
+A gente vai tentar entender qual que é o fluxo aqui para,
+
+52
+00:02:40.780 --> 00:02:43.160
+por exemplo, exportar esse objeto e importá-lo novamente.
+
+53
+00:02:43.700 --> 00:02:44.720
+Se a gente clicar aqui,
+
+54
+00:02:44.860 --> 00:02:48.800
+a gente vai ver que vai aparecer a opção aqui Export, tá bom?
+
+55
+00:02:49.590 --> 00:02:53.710
+Então a gente pode clicar aqui Export, Include Related Objects.
+
+56
+00:02:53.710 --> 00:02:56.950
+Essa flag é bem importante, tá? Por quê?
+
+57
+00:02:57.390 --> 00:03:01.690
+Porque todo esse dashboard contém diversas visualizações
+
+58
+00:03:01.690 --> 00:03:04.450
+que também utilizam por debaixo dos panos,
+
+59
+00:03:04.730 --> 00:03:08.610
+uma data view específica, ou algumas data views específicas. Nesse nosso caso,
+
+60
+00:03:08.710 --> 00:03:11.410
+a gente está utilizando a data view de logs para aquela
+
+61
+00:03:11.410 --> 00:03:13.610
+nossa Saved Search que a gente tinha no Discover.
+
+62
+00:03:13.910 --> 00:03:15.530
+E a gente está utilizando a nossa data view
+
+63
+00:03:15.530 --> 00:03:20.070
+de APM para todas as outras visualizações. Legal.
+
+64
+00:03:20.550 --> 00:03:24.350
+Vamos supor que eu exporte esse dashboard e importe ele em
+
+65
+00:03:24.350 --> 00:03:28.310
+outro ambiente no qual essas data views não tivessem sido criadas previamente.
+
+66
+00:03:28.710 --> 00:03:29.710
+Se isso acontecer,
+
+67
+00:03:29.990 --> 00:03:32.750
+todas as minhas visualizações e meu dashboard vão quebrar.
+
+68
+00:03:33.120 --> 00:03:35.540
+Porque ele não tem como referência a Data View
+
+69
+00:03:35.540 --> 00:03:37.540
+que é necessária para a criação das visualizações.
+
+70
+00:03:37.980 --> 00:03:39.540
+Então, na hora de exportar,
+
+71
+00:03:39.540 --> 00:03:41.460
+a gente tem essa opção de justamente incluir
+
+72
+00:03:41.460 --> 00:03:44.220
+esses related objects para ter certeza que
+
+73
+00:03:44.220 --> 00:03:46.960
+toda a cadeia de dependências daquele dashboard também vai
+
+74
+00:03:46.960 --> 00:03:50.360
+ser exportada e importada no ambiente corretamente.
+
+75
+00:03:50.640 --> 00:03:51.980
+Então, a gente pode clicar aqui em Export.
+
+76
+00:03:53.640 --> 00:03:57.600
+Legal, ele fez aqui um download para Export 5, a ND JSON.
+
+77
+00:03:57.880 --> 00:03:59.700
+Legal. Então, a gente vai fazer o seguinte.
+
+78
+00:04:00.520 --> 00:04:03.160
+Como que a gente pode testar se isso aqui está funcionando corretamente?
+
+79
+00:04:03.680 --> 00:04:08.100
+A gente pode acessar a nossa outra space que nós temos configurada, que é e-commerce.
+
+80
+00:04:08.750 --> 00:04:12.990
+A gente não possui esse dashboard lá, correto? Então a gente pode fazer o seguinte,
+
+81
+00:04:13.130 --> 00:04:19.470
+a gente pode vir aqui em Stack Management e vir aqui em Saved Objects e
+
+82
+00:04:20.560 --> 00:04:27.460
+fazer agora o import desse nosso dashboard. Então, se eu vier aqui em Downloads, eu
+
+83
+00:04:28.390 --> 00:04:29.850
+vou ter aqui o meu Export 5.
+
+84
+00:04:30.770 --> 00:04:34.790
+E aqui, ele vai checar se todos esses objetos já existem.
+
+85
+00:04:35.230 --> 00:04:37.610
+Aqui nessa minha space, nesse meu ambiente.
+
+86
+00:04:37.990 --> 00:04:42.150
+E, caso ele já exista, ele vai fazer o overwrite. Eu estou setando para isso.
+
+87
+00:04:42.870 --> 00:04:46.270
+Do contrário, se você tiver alguma ressalva, principalmente em ambientes produtivos,
+
+88
+00:04:46.270 --> 00:04:50.010
+você pode colocar Request Action on Conflict para que você decida se vai ser
+
+89
+00:04:50.010 --> 00:04:52.790
+feito o overwrite ou se vai ser cancelado o import daquele objeto.
+
+90
+00:04:53.270 --> 00:04:57.200
+Beleza? Então, eu vou fazer aqui um import. Olha que legal.
+
+91
+00:04:57.730 --> 00:05:01.430
+Todos esses recursos aqui foram criados automaticamente porque
+
+92
+00:05:01.430 --> 00:05:05.490
+eu tinha exportado todas as dependências também daquele dashboard.
+
+93
+00:05:05.630 --> 00:05:07.650
+Então, a gente vai ter aqui Matrix System,
+
+94
+00:05:07.850 --> 00:05:10.450
+Overview. Por que a gente tem esses outros dashboards?
+
+95
+00:05:10.530 --> 00:05:12.830
+Porque eu tinha configurado o Drill Down corretamente.
+
+96
+00:05:13.370 --> 00:05:16.270
+Ou seja, o meu Drill Down estava redirecionando para esses dashboards.
+
+97
+00:05:16.470 --> 00:05:19.250
+Ele estava, na verdade, redirecionando para o System Overview,
+
+98
+00:05:19.350 --> 00:05:22.770
+que tem, por sua vez, como dependência o Host Overview. Então,
+
+99
+00:05:22.830 --> 00:05:26.330
+toda realmente a cadeia de dependências aqui foi exportada com sucesso,
+
+100
+00:05:26.390 --> 00:05:32.490
+incluindo meus Data Views, APM, Logs, Metrics, a minha Saved Search.
+
+101
+00:05:32.610 --> 00:05:35.610
+Que é o Logs Worker and Web, que foi criado lá no Discover,
+
+102
+00:05:35.850 --> 00:05:39.630
+E aqui todas essas tags que são criadas para todos esses recursos.
+
+103
+00:05:39.990 --> 00:05:41.190
+Então, você dá um Done aqui.
+
+104
+00:05:41.760 --> 00:05:44.260
+A gente vai ver que foi importado aqui com sucesso.
+
+105
+00:05:44.460 --> 00:05:46.380
+Então, se eu vier agora na aba de Dashboards,
+
+106
+00:05:46.440 --> 00:05:49.780
+Aqui nessa Space E-Commerce, eu vou ver aqui em Dashboards,
+
+107
+00:05:49.960 --> 00:05:54.720
+O meu Dashboard APM Observability, com todos os meus dados configurados.
+
+108
+00:05:54.740 --> 00:05:57.080
+Aqui está com o filtro dos últimos sete dias,
+
+109
+00:05:57.160 --> 00:05:58.960
+Se eu colocar aqui para a última uma hora,
+
+110
+00:05:59.100 --> 00:06:01.700
+A gente vai ter uma visualização muito melhor aqui dos nossos dados.
+
+111
+00:06:02.120 --> 00:06:04.500
+Perfeito? Então, legal, funcionou com sucesso.
+
+112
+00:06:05.040 --> 00:06:10.120
+Só que, esse é realmente o melhor approach para fazer esse copy entre spaces?
+
+113
+00:06:11.200 --> 00:06:14.880
+Essa pergunta vem por conta do seguinte cenário. Às vezes,
+
+114
+00:06:14.920 --> 00:06:18.780
+É necessário que você tenha um objeto compartilhado entre spaces,
+
+115
+00:06:19.040 --> 00:06:24.140
+Porque aquele objeto é utilizado, por exemplo, de forma global. Então,
+
+116
+00:06:24.220 --> 00:06:26.500
+Vão existir alguns cenários em que você vai ter algum dashboard
+
+117
+00:06:26.500 --> 00:06:29.960
+Que ambas as spaces vão se beneficiar dele.
+
+118
+00:06:30.280 --> 00:06:34.880
+Então, esse aqui é o melhor approach? Fazer esse export e import? Então...
+
+119
+00:06:35.090 --> 00:06:37.150
+Ele pode ser um dos approaches, tá bom?
+
+120
+00:06:37.250 --> 00:06:40.030
+Nesse caso aqui, a gente utilizou essa questão das duas spaces
+
+121
+00:06:40.030 --> 00:06:45.710
+Para que a gente pudesse fazer export e import em ambientes isolados. Mas aqui, na verdade,
+
+122
+00:06:45.850 --> 00:06:47.530
+O melhor cenário seria que a gente tivesse
+
+123
+00:06:47.530 --> 00:06:49.870
+Duas classes de Elastic Search separadas, tá bom?
+
+124
+00:06:50.030 --> 00:06:52.330
+Aqui foi simplesmente um approach para demonstrar como
+
+125
+00:06:52.330 --> 00:06:54.350
+Funciona essa funcionalidade de import e export.
+
+126
+00:06:55.150 --> 00:06:57.630
+Porém... É importante entender que o melhor approach
+
+127
+00:06:57.630 --> 00:06:59.330
+Para fazer isso não é exatamente esse,
+
+128
+00:06:59.410 --> 00:07:01.550
+Tá bom? Se a gente vier aqui em Save Objects,
+
+129
+00:07:01.550 --> 00:07:03.750
+A gente vai agora utilizar, por exemplo, um outro dashboard.
+
+130
+00:07:04.070 --> 00:07:08.850
+A gente pode utilizar aqui na nossa E-Commerce o nosso dashboard de Orders aqui.
+
+131
+00:07:09.770 --> 00:07:13.310
+Opa, perdão. O nome do dashboard, na verdade, é Revenue Dashboard.
+
+132
+00:07:13.410 --> 00:07:15.310
+Legal. A gente pode utilizá-lo aqui como exemplo.
+
+133
+00:07:15.830 --> 00:07:20.260
+Vamos pegá-lo e a gente pode vir aqui em Actions.
+
+134
+00:07:20.860 --> 00:07:23.080
+Opa, perdão. A gente pode vir aqui em Actions nele.
+
+135
+00:07:27.030 --> 00:07:30.870
+E olha que legal. Ele vai ter uma opção aqui chamada Copy to Spaces,
+
+136
+00:07:31.010 --> 00:07:34.310
+Que é justamente o método mais prático e fácil de fazer isso.
+
+137
+00:07:34.430 --> 00:07:37.830
+Eu posso colocar aqui Check for Existing Objects,
+
+138
+00:07:37.830 --> 00:07:39.610
+Exatamente como se fosse um Import e Export,
+
+139
+00:07:39.890 --> 00:07:44.390
+Só que... O próprio Kibana vai lidar com isso para mim de maneira automática,
+
+140
+00:07:44.470 --> 00:07:46.370
+Eu não preciso fazer o download do arquivo da minha máquina
+
+141
+00:07:46.370 --> 00:07:49.610
+E depois acessar a outra space e fazer esse reimport.
+
+142
+00:07:49.950 --> 00:07:52.670
+Aqui dentro da mesma UI, eu já vou poder selecionar
+
+143
+00:07:52.670 --> 00:07:55.590
+As outras spaces disponíveis para fazer esse copy.
+
+144
+00:07:55.890 --> 00:07:59.750
+Caso eu tivesse mais de uma space, eu poderia fazer essa cópia para
+
+145
+00:07:59.750 --> 00:08:02.630
+Todas essas spaces nas quais eu desejo importar de uma vez só,
+
+146
+00:08:02.750 --> 00:08:07.170
+Facilitando ainda mais esse meu processo. E aqui eu posso colocar Copy to One Space.
+
+147
+00:08:08.130 --> 00:08:09.690
+Legal, eu posso dar aqui um Finish.
+
+148
+00:08:10.580 --> 00:08:12.640
+Para verificar se ele foi copiado com sucesso,
+
+149
+00:08:12.640 --> 00:08:14.180
+Eu posso voltar para a minha Space Default.
+
+150
+00:08:15.810 --> 00:08:21.070
+Se eu vier aqui em Dashboards e pesquisar por Revenue, eu
+
+151
+00:08:21.620 --> 00:08:24.320
+Vou ver aqui o meu dashboard criado com sucesso.
+
+152
+00:08:24.960 --> 00:08:27.620
+Beleza, pessoal? Era isso que eu tinha para a aula de hoje.
+
+153
+00:08:27.980 --> 00:08:29.380
+Aguardo vocês na próxima aula.
+

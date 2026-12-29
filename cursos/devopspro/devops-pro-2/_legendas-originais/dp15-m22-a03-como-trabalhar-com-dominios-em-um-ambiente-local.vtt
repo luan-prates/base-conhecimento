@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.320
+Bom, então agora você já tem o Nginx Ingress Control instalado no seu cluster Kubernetes local com K3D.
+
+2
+00:00:07.060 --> 00:00:12.440
+E agora eu preciso subir as aplicações que eu vou utilizar aqui como exemplo
+
+3
+00:00:12.440 --> 00:00:17.520
+e também mostrar para você como trabalhar com domínio localmente.
+
+4
+00:00:17.880 --> 00:00:23.180
+E não, eu não vou alterar arquivo host na máquina, nada disso.
+
+5
+00:00:23.180 --> 00:00:29.600
+Porque você acaba esquecendo ali que adicionou esses domínios e dá uma cagada depois.
+
+6
+00:00:30.280 --> 00:00:31.880
+Eu vou te mostrar um outro recurso.
+
+7
+00:00:32.140 --> 00:00:38.300
+Só que antes eu quero te explicar mais sobre DNS, o Domain Name System.
+
+8
+00:00:38.300 --> 00:00:42.480
+Como esse lance de domínio funciona na internet?
+
+9
+00:00:42.640 --> 00:00:47.300
+Como a gente faz para colocar um endereço e acessar uma máquina?
+
+10
+00:00:47.300 --> 00:00:57.680
+Como você sabe, pra acessar uma máquina diretamente, deixa eu colocar aqui o usuário e a máquina.
+
+11
+00:00:57.940 --> 00:01:08.100
+Pra acessar diretamente uma máquina, um servidor, eu preciso ter o endereço ip desse servidor na deixa eu colocar aqui o
+
+12
+00:01:08.100 --> 00:01:26.900
+servidor com cinza e usuário aqui vai ser um verde na para acessar o servidor diretamente eu preciso 192.168.x.y
+
+13
+00:01:26.900 --> 00:01:32.820
+Enfim, posso colocar aqui .100, .200
+
+14
+00:01:32.820 --> 00:01:37.460
+No caso aqui nem seria 192.168, mas você entendeu a pegada.
+
+15
+00:01:38.500 --> 00:01:41.760
+Então, para acessar o servidor eu teria que ter esse IP.
+
+16
+00:01:42.200 --> 00:01:46.120
+Só que, como eu disse disse antes utilizar endereço IP
+
+17
+00:01:46.120 --> 00:01:51.940
+não é intuitivo para nós seres humanos, eu teria que decorar essa cadeia de números
+
+18
+00:01:51.940 --> 00:01:56.680
+para poder acessar um e-commerce, é muito mais simples sabendo ali o domínio
+
+19
+00:01:56.680 --> 00:02:05.620
+www.amazon.com ou submarino.com.br e por aí vai. Então, é aí que entra o domínio.
+
+20
+00:02:05.900 --> 00:02:16.560
+Mas como é que eu digito www.amazon.com e consigo acessar esse servidor?
+
+21
+00:02:16.560 --> 00:02:24.360
+Tudo isso graças a DNS, ao Domain Name System, o sistema de nomes de domínios.
+
+22
+00:02:24.640 --> 00:02:28.440
+Como é que eu faço para trabalhar com o DNS?
+
+23
+00:02:29.520 --> 00:02:35.380
+Sempre que eu vou acessar um servidor, acessar um serviço que vai estar em um servidor,
+
+24
+00:02:35.900 --> 00:02:41.840
+eu, antes de ir para o servidor, eu vou pegar e vou acessar o DNS.
+
+25
+00:02:42.140 --> 00:02:47.240
+O DNS vai pegar o domínio que eu quero acessar
+
+26
+00:02:47.240 --> 00:02:48.980
+e vai traduzir para um IP.
+
+27
+00:02:49.340 --> 00:02:52.920
+Então, eu vou enviar para o DNS aqui o domínio,
+
+28
+00:02:53.200 --> 00:02:55.480
+por exemplo, amazon.com.
+
+29
+00:02:55.940 --> 00:02:59.300
+Ele vai acessar diversos outros servidores,
+
+30
+00:02:59.480 --> 00:03:02.940
+porque ele é um serviço para resolver o domínio para o IP.
+
+31
+00:03:02.940 --> 00:03:04.880
+Então, ele vai em vários outros servidores
+
+32
+00:03:04.880 --> 00:03:12.060
+para resolver o domínio por pinto e vai em vários outros servidores para resolver esse nome e vai me retornar aqui o ip vai falar olha esse
+
+33
+00:03:12.060 --> 00:03:18.960
+domínio que você está querendo acessar é esse pt vai me dar lá o ip e aí depois
+
+34
+00:03:18.960 --> 00:03:28.220
+o pavão daqui o ip e aí com esse ip eu vou lá e acesso o servidor simples assim então o DNS ele
+
+35
+00:03:28.220 --> 00:03:35.180
+nada mais faz do que pegar um domínio é dar um nome e resolver ali para mim me dando um IP e aí
+
+36
+00:03:35.180 --> 00:03:46.280
+com IP eu vou lá e acesso esse servidor e para trabalhar aqui com o ingress controller localmente eu vou utilizar um serviço chamado
+
+37
+00:03:46.280 --> 00:03:47.980
+nip.io
+
+38
+00:03:47.980 --> 00:03:50.140
+o que esse cara faz?
+
+39
+00:03:50.340 --> 00:03:52.260
+com ele eu não preciso
+
+40
+00:03:52.260 --> 00:03:53.820
+ele inclusive fala aqui
+
+41
+00:03:53.820 --> 00:03:55.860
+eu paro de editar
+
+42
+00:03:55.860 --> 00:03:58.100
+o arquivo etc host
+
+43
+00:03:58.100 --> 00:04:00.000
+com host names
+
+44
+00:04:00.000 --> 00:04:01.700
+com domínios específicos
+
+45
+00:04:01.700 --> 00:04:04.080
+e eu passo a utilizar
+
+46
+00:04:04.080 --> 00:04:07.740
+o nip.io para mapear o IP que eu quero utilizar.
+
+47
+00:04:08.180 --> 00:04:13.460
+Então, sempre que eu quero trabalhar com um IP específico e não quero adicionar nada no host,
+
+48
+00:04:13.820 --> 00:04:15.760
+eu utilizo o nip da seguinte forma.
+
+49
+00:04:15.920 --> 00:04:21.620
+Eu pego o IP que eu quero utilizar e adiciono no final .nip.io.
+
+50
+00:04:21.960 --> 00:04:26.200
+Aí, com isso, eu tenho um domínio Que vai apontar justamente para esse IP
+
+51
+00:04:26.200 --> 00:04:28.900
+Então como eu estou trabalhando aqui local
+
+52
+00:04:28.900 --> 00:04:29.940
+O que eu posso fazer?
+
+53
+00:04:30.040 --> 00:04:38.780
+Eu posso colocar 127.0.0.1.nip.io
+
+54
+00:04:38.780 --> 00:04:40.120
+Coloco aqui
+
+55
+00:04:40.120 --> 00:04:41.900
+E vai lá
+
+56
+00:04:41.900 --> 00:04:43.580
+Para o meu local host
+
+57
+00:04:43.580 --> 00:04:50.740
+Já que 127.0.0.1 é o local host e ele vai lá e trabalha com o meu
+
+58
+00:04:50.740 --> 00:05:01.600
+endereço local e eu posso colocar aqui também subdomínios posso botar subdomínio.127.0.0.1
+
+59
+00:05:01.600 --> 00:05:07.440
+ele vai trabalhar da mesma forma então dessa forma eu vou conseguir
+
+60
+00:05:07.440 --> 00:05:11.680
+trabalhar com domínios vou conseguir trabalhar com host sem ter que mexer no
+
+61
+00:05:11.680 --> 00:05:17.940
+meu arquivo host claro se você não tiver internet aí você precisa colocar esse
+
+62
+00:05:17.940 --> 00:05:23.280
+cara que eu preciso ter acesso à internet para poder resolver o domínio
+
+63
+00:05:23.280 --> 00:05:28.700
+aqui utilizando o nip.io aí tem que alterar o arquivo host, mas provavelmente
+
+64
+00:05:28.700 --> 00:05:34.120
+não é o seu caso, você vai ter internet e vai conseguir trabalhar numa boa. Beleza, feito isso,
+
+65
+00:05:34.240 --> 00:05:41.300
+vou utilizar então aqui o nip.io, mas feito isso, agora eu preciso subir a aplicação, eu vou pegar
+
+66
+00:05:41.300 --> 00:05:46.360
+aqui, vou nem criar um outro arquivo né já que eu não vou utilizar mais o
+
+67
+00:05:46.360 --> 00:05:55.000
+manifesto do ingress controller e vou colar aqui o manifesto com as aplicações que eu vou rodar eu
+
+68
+00:05:55.000 --> 00:06:01.060
+vou colocar esse manifesto embaixo na plataforma para não ter problema mas nada mais é do que a
+
+69
+00:06:01.060 --> 00:06:06.840
+aplicação web page com a página azul utilizando o service também aqui o green
+
+70
+00:06:06.840 --> 00:06:13.000
+né também utilizando o service e o engine next são três aplicações eu vou rodar deixa
+
+71
+00:06:13.000 --> 00:06:33.220
+eu abrir aqui o terminal kubectl apply menos f deploy aplico tá lá kubectl, get pods, namespace default mesmo, sem problema, vem aqui, já tá rodando, e agora sim eu posso ir para a criação dos ingressos.
+

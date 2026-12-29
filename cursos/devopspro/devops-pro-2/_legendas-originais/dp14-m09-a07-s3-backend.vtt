@@ -1,0 +1,994 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.260
+Agora que você sabe como criar uma bucket utilizando o S3,
+
+2
+00:00:05.720 --> 00:00:08.740
+vamos falar sobre um recurso importantíssimo,
+
+3
+00:00:08.820 --> 00:00:11.680
+ainda mais quando a gente trabalha com o Terraform.
+
+4
+00:00:11.920 --> 00:00:14.440
+Para você fazer aqui essa aula,
+
+5
+00:00:14.660 --> 00:00:20.480
+é importante que você tenha assistido o nosso curso de Terraform,
+
+6
+00:00:20.620 --> 00:00:31.940
+porque lá eu falo sobre criação de infraestrutura como código, sobre terraform, configuração do ambiente com o terraform aqui na AWS.
+
+7
+00:00:32.220 --> 00:00:37.020
+Então, é importante você ter assistido lá as aulas, certo?
+
+8
+00:00:37.380 --> 00:00:47.180
+E um ponto muito importante quando a gente fala em terraform é o armazenamento de estado do meu projeto.
+
+9
+00:00:47.340 --> 00:00:50.720
+Ou seja, quando eu aplico aquela infraestrutura
+
+10
+00:00:50.720 --> 00:00:53.560
+como código que eu defini no terraform,
+
+11
+00:00:53.820 --> 00:00:57.120
+eu preciso armazenar o que foi criado
+
+12
+00:00:57.120 --> 00:00:58.340
+com todas as informações
+
+13
+00:00:58.340 --> 00:01:02.040
+para que caso eu faça uma alteração no meu projeto,
+
+14
+00:01:02.620 --> 00:01:06.420
+eu consiga, ou melhor, o Terraform consiga
+
+15
+00:01:06.420 --> 00:01:08.320
+saber o que já tem criado
+
+16
+00:01:08.320 --> 00:01:10.140
+quais são os objetos para poder
+
+17
+00:01:10.140 --> 00:01:12.400
+atualizar e aplicar essa atualização
+
+18
+00:01:12.400 --> 00:01:14.540
+por padrão, o Terraform
+
+19
+00:01:14.540 --> 00:01:15.980
+ele cria o arquivo
+
+20
+00:01:15.980 --> 00:01:18.180
+Terraform.tf.state
+
+21
+00:01:18.180 --> 00:01:20.420
+local na minha máquina, mas
+
+22
+00:01:20.420 --> 00:01:21.900
+quando eu quero trabalhar de forma
+
+23
+00:01:21.900 --> 00:01:23.320
+colaborativa
+
+24
+00:01:23.320 --> 00:01:26.000
+em acesso remoto, quando eu quero trabalhar de forma colaborativa, em acesso remoto,
+
+25
+00:01:26.080 --> 00:01:28.000
+quando eu quero rodar esse cara numa pipeline,
+
+26
+00:01:28.500 --> 00:01:30.220
+não dá para trabalhar com arquivo local.
+
+27
+00:01:30.400 --> 00:01:32.800
+Porque se eu perder o arquivo, não, eu vou perder o estado,
+
+28
+00:01:32.880 --> 00:01:38.900
+eu vou perder o que eu criei no meu projeto Terraform lá na AWS.
+
+29
+00:01:38.900 --> 00:01:43.380
+Por isso, é importante utilizar o recurso back-end,
+
+30
+00:01:43.460 --> 00:01:46.380
+o remote state do Terraform,
+
+31
+00:01:46.520 --> 00:01:50.780
+onde eu pego esse estado que ficaria num arquivo local,
+
+32
+00:01:50.960 --> 00:01:55.560
+na minha máquina onde eu apliquei o projeto, e coloco em um local remoto.
+
+33
+00:01:55.980 --> 00:02:03.600
+E quando a gente fala em AWS Terraform, você pode armazenar o estado em um bucket S3,
+
+34
+00:02:03.800 --> 00:02:07.860
+um arquivo dentro de uma bucket utilizando o S3.
+
+35
+00:02:08.020 --> 00:02:10.500
+Então, é isso que a gente vai fazer aqui agora.
+
+36
+00:02:10.860 --> 00:02:13.940
+Primeiro passo é criar uma bucket específica
+
+37
+00:02:13.940 --> 00:02:17.940
+para armazenar o meu estado aqui do Terraform.
+
+38
+00:02:18.160 --> 00:02:19.520
+Então, eu vou fazer o seguinte,
+
+39
+00:02:19.640 --> 00:02:21.460
+eu vou criar uma nova bucket aqui
+
+40
+00:02:21.460 --> 00:02:24.080
+com um general propose mesmo,
+
+41
+00:02:24.220 --> 00:02:27.500
+propose mesmo, criar uma nova bucket aqui com general por pose mesmo por pose né mesmo e eu vou chamar aqui de
+
+42
+00:02:27.500 --> 00:02:39.020
+FSV terraforme State certo vou deixar desabilitado aqui o acl vou deixar aqui ele público para poder
+
+43
+00:02:39.020 --> 00:02:45.080
+acessar e é importante principalmente quando a gente fala aqui em projeto terraform,
+
+44
+00:02:45.200 --> 00:02:48.580
+quando a gente fala em armazenar o estado do meu projeto,
+
+45
+00:02:48.580 --> 00:02:57.000
+eu habilitar aqui o versionamento para que o arquivo não seja excluído ali de forma acidental.
+
+46
+00:02:57.580 --> 00:03:03.000
+Então habilita o versionamento para dar bom aí nos seus projetos, certo?
+
+47
+00:03:03.640 --> 00:03:05.240
+Eu vou deixar aqui habilitado.
+
+48
+00:03:05.300 --> 00:03:06.020
+Mesma coisa.
+
+49
+00:03:06.840 --> 00:03:08.180
+Criação aqui padrão.
+
+50
+00:03:08.280 --> 00:03:10.720
+Que a gente já fez aqui algumas vezes.
+
+51
+00:03:10.820 --> 00:03:11.680
+Vou criar aqui.
+
+52
+00:03:12.980 --> 00:03:14.660
+Esse cara já existe.
+
+53
+00:03:14.780 --> 00:03:15.800
+Então vamos botar aqui.
+
+54
+00:03:16.660 --> 00:03:18.600
+FSV Terraform State.
+
+55
+00:03:18.980 --> 00:03:19.580
+Aula.
+
+56
+00:03:19.960 --> 00:03:20.780
+Vamos botar aqui.
+
+57
+00:03:21.060 --> 00:03:21.600
+Beleza.
+
+58
+00:03:21.940 --> 00:03:23.480
+Ah, tem que marcar aqui também.
+
+59
+00:03:23.980 --> 00:03:24.340
+Ok.
+
+60
+00:03:24.860 --> 00:03:27.280
+E aí eu vou criar aqui a minha bucket.
+
+61
+00:03:27.760 --> 00:03:30.320
+Então aqui eu tenho criado a minha bucket.
+
+62
+00:03:30.320 --> 00:03:34.320
+E agora eu posso trabalhar com o meu projeto Terraform.
+
+63
+00:03:34.960 --> 00:03:36.140
+Eu vou fazer aqui o seguinte.
+
+64
+00:03:36.400 --> 00:03:38.520
+Eu tenho aqui o terminal.
+
+65
+00:03:38.860 --> 00:03:41.140
+Eu vou abrir aqui o meu VS Code.
+
+66
+00:03:41.560 --> 00:03:44.320
+E eu vou trabalhar aqui com um repositório bem simples.
+
+67
+00:03:46.540 --> 00:03:55.180
+Ou melhor, com um projeto Terraform aqui bem simples deixa eu aumentar aqui vou criar aqui o main.tf e lembrando como eu tô
+
+68
+00:03:55.180 --> 00:04:05.660
+utilizando aqui a WS vou criar os meus recursos na WS além de armazenar o meu estado lá né claro eu lá, né, claro, eu vou utilizar aqui o registro do
+
+69
+00:04:05.660 --> 00:04:07.900
+terraform, ou melhor, o registro
+
+70
+00:04:07.900 --> 00:04:09.860
+da AWS, então aqui, ó
+
+71
+00:04:09.860 --> 00:04:13.320
+em registro.terraform.io
+
+72
+00:04:13.320 --> 00:04:15.460
+eu vou utilizar aqui
+
+73
+00:04:15.460 --> 00:04:17.860
+o da AWS
+
+74
+00:04:17.860 --> 00:04:20.000
+certo? E aqui
+
+75
+00:04:20.000 --> 00:04:21.840
+na documentação eu tenho como fazer
+
+76
+00:04:21.840 --> 00:04:23.900
+toda a configuração, ele mostra
+
+77
+00:04:23.900 --> 00:04:49.000
+como eu faço toda a configuração de acesso aqui da minha conta na minha AWS, na minha conta da AWS, o Terraform entender qual é a conta que eu tenho aqui configurada para poder fazer a criação, aqui eu tenho um exemplo básico de uso, onde eu defino aqui o provider e aqui embaixo eu tenho as formas de fazer a configuração.
+
+78
+00:04:49.380 --> 00:04:55.900
+Lembrando, eu posso fazer a configuração aqui, definindo o access key e o secret key aqui, também junto com a região.
+
+79
+00:04:56.340 --> 00:05:08.340
+Posso passar por variável de ambiente ou eu posso deixar que ele utilize do próprio CLI. A gente já fez isso anteriormente aqui no DevOps, na AWS,
+
+80
+00:05:08.680 --> 00:05:12.560
+nos cursos, ou melhor, nas aulas iniciais.
+
+81
+00:05:12.860 --> 00:05:14.520
+Então, eu não vou abordar isso aqui.
+
+82
+00:05:14.520 --> 00:05:18.520
+Como o objetivo aqui é só o estado realmente do projeto,
+
+83
+00:05:19.280 --> 00:05:21.620
+armazenar o estado remotamente,
+
+84
+00:05:22.160 --> 00:05:24.580
+eu vou direto aqui com o projeto pronto.
+
+85
+00:05:24.700 --> 00:05:28.100
+Eu já tenho aqui, deixa eu copiar ele aqui, certo?
+
+86
+00:05:28.160 --> 00:05:31.900
+Vou colocar ele aqui, certo? O meu projeto.
+
+87
+00:05:32.480 --> 00:05:40.320
+E é um projeto simples, vai, utilizando aqui simplesmente a criação de uma VPC,
+
+88
+00:05:40.520 --> 00:05:45.540
+utilizando o provider da AWS, se eu executar dessa forma que está aqui,
+
+89
+00:05:46.080 --> 00:05:47.860
+ele vai armazenar
+
+90
+00:05:47.860 --> 00:05:49.340
+o arquivo aqui
+
+91
+00:05:49.340 --> 00:05:51.500
+na minha máquina, o Terraform
+
+92
+00:05:51.500 --> 00:05:53.460
+TF State. Então,
+
+93
+00:05:53.680 --> 00:05:55.940
+eu vou adicionar aqui a configuração
+
+94
+00:05:55.940 --> 00:05:57.500
+de back-end, para que ele
+
+95
+00:05:57.500 --> 00:05:59.380
+utilize, na verdade,
+
+96
+00:06:00.380 --> 00:06:01.800
+a minha
+
+97
+00:06:01.800 --> 00:06:03.360
+bucket
+
+98
+00:06:03.360 --> 00:06:25.980
+lá que eu criei na AWS, a minha bucket que está aqui, ele vai armazenar o arquivo aqui nessa bucket, e aí para isso, eu posso vir aqui na documentação do Terraform eu posso vir aqui, ó, in docs certo
+
+99
+00:06:25.980 --> 00:06:28.580
+configuration language
+
+100
+00:06:28.580 --> 00:06:29.800
+aqui eu tenho
+
+101
+00:06:29.800 --> 00:06:31.860
+Terraform settings, backends
+
+102
+00:06:31.860 --> 00:06:34.200
+e aí eu tenho aqui, ó, todos os
+
+103
+00:06:34.200 --> 00:06:35.920
+backends disponíveis
+
+104
+00:06:35.920 --> 00:06:37.780
+eu tenho aqui, inclusive, o
+
+105
+00:06:37.780 --> 00:06:39.360
+S3, de novo
+
+106
+00:06:39.360 --> 00:06:41.920
+tudo isso tem lá no curso
+
+107
+00:06:41.920 --> 00:06:44.020
+de Terraform, se você quer entender
+
+108
+00:06:44.020 --> 00:06:47.140
+mais sobre o backend-end sobre o
+
+109
+00:06:47.140 --> 00:06:56.320
+remote state tem lá no curso de terraform então aqui ó S3 eu tenho um exemplo de configuração
+
+110
+00:06:56.320 --> 00:07:10.240
+aqui do back-end que eu vou copiar só essa esse bloco aqui do back-end e vou colocar aqui ó em e qual é de provar eles certo E aí eu tenho aqui o nome da
+
+111
+00:07:10.240 --> 00:07:15.480
+bucket que eu vou utilizar que eu vou ter que passar os parâmetros aqui o nome da bucket aqui
+
+112
+00:07:15.480 --> 00:07:26.900
+o que que vai ser o arquivo e também a região então eu vou pegar o nome aqui da minha bucket, que é o terraform-state.
+
+113
+00:07:27.680 --> 00:07:30.500
+Vou colocar aqui, certo?
+
+114
+00:07:30.500 --> 00:07:43.360
+E esse cara, o meu arquivo aqui, ele vai ser terraform-aula.tf-state.
+
+115
+00:07:44.180 --> 00:07:51.580
+Dessa forma. E a região vai ser essa aqui mesmo como o meu usuário aqui da minha máquina
+
+116
+00:07:51.580 --> 00:08:00.880
+na usuária que vai aplicar esse projeto ele já tem permissão de acesso a essa bucket não tem problema
+
+117
+00:08:00.880 --> 00:08:06.260
+nenhum eu vou aplicar aqui e ele vai funcionar, sem problemas agora, se você precisar
+
+118
+00:08:06.260 --> 00:08:08.380
+adicionar as configurações
+
+119
+00:08:08.380 --> 00:08:09.740
+adicionar as policies
+
+120
+00:08:09.740 --> 00:08:11.420
+de acesso ao usuário
+
+121
+00:08:11.420 --> 00:08:12.940
+que vai ter ali
+
+122
+00:08:12.940 --> 00:08:15.280
+a key e o secret key
+
+123
+00:08:15.280 --> 00:08:17.700
+você vai ter que adicionar
+
+124
+00:08:17.700 --> 00:08:20.140
+aqui, essa policy
+
+125
+00:08:20.140 --> 00:08:22.420
+aqui no usuário
+
+126
+00:08:22.420 --> 00:08:23.860
+para poder acessar
+
+127
+00:08:23.860 --> 00:08:27.920
+a bucket, já tem tudo aqui direitinho é só você olhar na
+
+128
+00:08:27.920 --> 00:08:36.260
+documentação eu vou inclusive colocar a documentação aí embaixo então beleza coloquei aqui as configurações
+
+129
+00:08:36.260 --> 00:08:45.300
+na aqui do back-end eu vou executar aqui o terraform fmt certo Ele vai formatar aqui para mim.
+
+130
+00:08:45.860 --> 00:08:46.500
+Beleza.
+
+131
+00:08:50.780 --> 00:08:50.900
+E agora eu vou executar o Terraform Init.
+
+132
+00:08:53.440 --> 00:08:53.660
+Para inicializar e configurar o meu projeto.
+
+133
+00:08:56.940 --> 00:08:57.100
+Ele vai baixar aqui os plugins necessários.
+
+134
+00:08:59.500 --> 00:08:59.780
+No caso aqui eu tenho um plugin da AWS.
+
+135
+00:09:01.380 --> 00:09:02.100
+Ele vai instalar aqui.
+
+136
+00:09:03.320 --> 00:09:03.720
+Beleza, deixei instalar.
+
+137
+00:09:04.000 --> 00:09:07.760
+Ok. E agora eu posso criar aqui o meu recurso.
+
+138
+00:09:08.160 --> 00:09:08.800
+Terraform.
+
+139
+00:09:09.460 --> 00:09:10.080
+Apply.
+
+140
+00:09:11.000 --> 00:09:12.180
+É um projeto bem simples.
+
+141
+00:09:12.300 --> 00:09:14.080
+Só estou criando ali uma VPC.
+
+142
+00:09:14.640 --> 00:09:14.840
+Olha lá.
+
+143
+00:09:14.980 --> 00:09:15.500
+Beleza.
+
+144
+00:09:16.180 --> 00:09:17.360
+Boto aqui o Yes.
+
+145
+00:09:17.720 --> 00:09:19.340
+Ele vai aplicar rapidinho.
+
+146
+00:09:19.580 --> 00:09:20.420
+Vai funcionar.
+
+147
+00:09:20.420 --> 00:09:28.280
+E assim que ele terminar, você vai ver que ó não tem o arquivo terraform tfstate
+
+148
+00:09:28.280 --> 00:09:36.120
+o estado do meu projeto ele não tá aqui local ele tá onde tá lá na minha bucket se eu abrir
+
+149
+00:09:36.120 --> 00:09:46.000
+aqui a minha bucket e atualizar a lá meu objeto tá aqui então dessa, dessa forma, eu consigo, junto com o S3, trabalhar de
+
+150
+00:09:46.000 --> 00:09:47.980
+forma colaborativa com o meu
+
+151
+00:09:47.980 --> 00:09:49.840
+projeto Terraform. Eu posso
+
+152
+00:09:49.840 --> 00:09:52.060
+rodar numa pipeline, eu posso
+
+153
+00:09:52.060 --> 00:09:54.280
+rodar local, eu posso
+
+154
+00:09:54.280 --> 00:09:56.060
+rodar aqui com outra
+
+155
+00:09:56.060 --> 00:09:58.080
+pessoa da minha equipe, que ela vai utilizar
+
+156
+00:09:58.080 --> 00:10:00.020
+ali o mesmo estado, sem
+
+157
+00:10:00.020 --> 00:10:01.960
+problema nenhum. E aí,
+
+158
+00:10:02.280 --> 00:10:04.160
+você deve estar pensando, pô Fabrício,
+
+159
+00:10:04.600 --> 00:10:06.060
+mas e se duas
+
+160
+00:10:06.060 --> 00:10:08.160
+pessoas executarem ali
+
+161
+00:10:08.160 --> 00:10:10.100
+ao mesmo tempo o projeto? Não vai
+
+162
+00:10:10.100 --> 00:10:12.200
+dar ruim? Nesse cenário
+
+163
+00:10:12.200 --> 00:10:14.260
+aqui, dá ruim. Por quê?
+
+164
+00:10:14.380 --> 00:10:15.640
+Porque eu não tenho um lock
+
+165
+00:10:15.640 --> 00:10:17.800
+aqui do meu projeto.
+
+166
+00:10:18.000 --> 00:10:20.160
+Eu não loco aqui a execução
+
+167
+00:10:20.160 --> 00:10:21.900
+nesse meu projeto
+
+168
+00:10:21.900 --> 00:10:23.900
+Terraform. Só o S3,
+
+169
+00:10:23.900 --> 00:10:25.440
+ele não consegue fazer isso.
+
+170
+00:10:25.880 --> 00:10:28.420
+Para isso, eu preciso ter um banco de dados também
+
+171
+00:10:28.420 --> 00:10:32.860
+e eu vou utilizar o da AWS para poder fazer esse lock.
+
+172
+00:10:33.320 --> 00:10:35.000
+Mas eu não vou falar sobre isso agora.
+
+173
+00:10:35.140 --> 00:10:38.040
+Quando eu falar do serviço de banco de dados na AWS,
+
+174
+00:10:38.460 --> 00:10:41.060
+eu vou voltar aqui a esse assunto
+
+175
+00:10:41.060 --> 00:10:46.000
+e você vai ver como fazer aqui com o lock do
+
+176
+00:10:46.000 --> 00:10:47.900
+projeto, certo? Mas
+
+177
+00:10:47.900 --> 00:10:50.200
+você já consegue trabalhar aqui
+
+178
+00:10:50.200 --> 00:10:51.620
+armazenando o seu estado
+
+179
+00:10:51.620 --> 00:10:53.800
+remotamente. Então
+
+180
+00:10:53.800 --> 00:10:55.620
+aqui, eu já tenho
+
+181
+00:10:55.620 --> 00:10:57.900
+criado. Deixa eu fazer
+
+182
+00:10:57.900 --> 00:11:00.260
+uma alteração aqui. Vou botar
+
+183
+00:11:00.260 --> 00:11:02.300
+aqui, sei lá, para 10
+
+184
+00:11:02.300 --> 00:11:04.360
+1. Mudar
+
+185
+00:11:04.360 --> 00:11:05.240
+aqui o range
+
+186
+00:11:05.240 --> 00:11:07.960
+de IP, o CIDER
+
+187
+00:11:07.960 --> 00:11:09.880
+block, e aí eu dou um apply
+
+188
+00:11:09.880 --> 00:11:11.960
+ele vai recriar, né? Porque eu tô
+
+189
+00:11:11.960 --> 00:11:12.760
+mudando ali
+
+190
+00:11:12.760 --> 00:11:15.380
+o CIDER block, né?
+
+191
+00:11:15.720 --> 00:11:18.040
+Endereçamento IP, então ele vai recriar
+
+192
+00:11:18.040 --> 00:11:19.480
+e vai destruir e vai criar
+
+193
+00:11:19.480 --> 00:11:21.920
+novamente, mas toda
+
+194
+00:11:21.920 --> 00:11:23.620
+a informação, ela tá
+
+195
+00:11:23.620 --> 00:11:28.700
+remota, então, ó lá, aí vai destruir e vai criar novamente lá
+
+196
+00:11:28.700 --> 00:11:37.220
+beleza então dessa forma eu consigo trabalhar aqui é persistindo as minhas informações remotamente
+
+197
+00:11:37.220 --> 00:11:45.960
+eu posso tirar esse cara daqui e passar via parâmetro de execução, posso. Inclusive é uma boa
+
+198
+00:11:45.960 --> 00:11:48.320
+prática. Ao invés de utilizar dessa forma,
+
+199
+00:11:48.800 --> 00:11:50.060
+deixa eu até fazer o
+
+200
+00:11:50.060 --> 00:11:51.140
+seguinte, eu vou
+
+201
+00:11:51.140 --> 00:11:53.620
+recortar aqui na verdade,
+
+202
+00:11:53.620 --> 00:11:55.360
+e vou botar num
+
+203
+00:11:55.360 --> 00:11:57.520
+bloco de notas. Vou adicionar aqui
+
+204
+00:11:57.520 --> 00:11:59.220
+num bloco de notas, pra
+
+205
+00:11:59.220 --> 00:12:01.520
+mostrar pra você a execução
+
+206
+00:12:01.520 --> 00:12:02.300
+desse cara.
+
+207
+00:12:03.080 --> 00:12:05.800
+Pra isso, removendo aqui,
+
+208
+00:12:06.200 --> 00:12:11.480
+eu vou ter que agora executar de novo o terraform init,
+
+209
+00:12:11.480 --> 00:12:17.820
+mas agora passando aqui o backend config, certo?
+
+210
+00:12:18.120 --> 00:12:23.460
+E aí, aqui, eu vou passar todos os mesmos parâmetros
+
+211
+00:12:23.460 --> 00:12:26.440
+que eu coloquei aqui no bloco de notas.
+
+212
+00:12:26.940 --> 00:12:28.080
+Certo? Só que aí
+
+213
+00:12:28.080 --> 00:12:29.980
+agora eu vou colocar
+
+214
+00:12:29.980 --> 00:12:30.660
+aqui
+
+215
+00:12:30.660 --> 00:12:33.940
+aspas. Os dois vão ficar
+
+216
+00:12:33.940 --> 00:12:35.400
+aqui entre aspas.
+
+217
+00:12:36.240 --> 00:12:38.060
+Certo? Deixa eu cortar aqui.
+
+218
+00:12:38.900 --> 00:12:40.000
+Colar aqui
+
+219
+00:12:40.000 --> 00:12:41.680
+pra montar.
+
+220
+00:12:42.120 --> 00:12:42.440
+Opa!
+
+221
+00:12:44.220 --> 00:12:44.940
+Beleza?
+
+222
+00:12:45.400 --> 00:12:47.520
+Assim. E aí eu coloco
+
+223
+00:12:47.520 --> 00:12:48.760
+Aqui
+
+224
+00:12:48.760 --> 00:12:51.520
+Olha lá, beleza
+
+225
+00:12:51.520 --> 00:12:53.940
+Assim, ó
+
+226
+00:12:53.940 --> 00:12:55.160
+Dessa forma
+
+227
+00:12:55.160 --> 00:12:57.360
+Opa
+
+228
+00:12:57.360 --> 00:13:00.220
+Coloco aqui, ó
+
+229
+00:13:00.220 --> 00:13:02.220
+Dessa forma
+
+230
+00:13:02.220 --> 00:13:03.580
+Backend config
+
+231
+00:13:03.580 --> 00:13:05.400
+E aí eu boto aqui backend
+
+232
+00:13:05.400 --> 00:13:07.860
+Config
+
+233
+00:13:07.860 --> 00:13:10.480
+Vou botar aqui
+
+234
+00:13:10.480 --> 00:13:12.600
+De novo
+
+235
+00:13:12.600 --> 00:13:13.860
+Certo?
+
+236
+00:13:14.800 --> 00:13:15.560
+Aqui, ó
+
+237
+00:13:15.560 --> 00:13:16.800
+Dessa forma
+
+238
+00:13:16.800 --> 00:13:19.360
+Backend
+
+239
+00:13:19.360 --> 00:13:21.260
+Config
+
+240
+00:13:21.260 --> 00:13:24.700
+Certo? Cadê?
+
+241
+00:13:24.880 --> 00:13:25.600
+Aqui também.
+
+242
+00:13:26.640 --> 00:13:34.080
+E aí, vai funcionar aqui, da mesma forma.
+
+243
+00:13:34.080 --> 00:13:39.480
+De novo, tudo isso aqui, o back-end, o back-end config,
+
+244
+00:13:39.820 --> 00:13:44.160
+toda essa parametrização tem lá no nosso curso de Terraform.
+
+245
+00:13:44.160 --> 00:13:57.160
+essa parametrização tem lá no nosso curso de Terraform. Então assista esse conteúdo lá que é importante para você conseguir fazer aqui corretamente a configuração do seu Remote State.
+
+246
+00:13:57.460 --> 00:14:03.940
+Mas aí dessa forma você consegue armazenar o estado do seu projeto no Terraform.
+
+247
+00:14:03.960 --> 00:14:04.140
+o estado do seu projeto no Terraform.
+
+248
+00:14:07.880 --> 00:14:10.200
+Agora, no próximo vídeo, vamos ver como criar uma bucket utilizando aqui o Terraform.
+

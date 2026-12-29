@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.680
+Show de bola! Então agora a gente já sabe como limitar recursos da nossa aplicação dentro do Cluster Kubernetes.
+
+2
+00:00:06.220 --> 00:00:07.900
+Mas tem um ponto também muito importante.
+
+3
+00:00:08.020 --> 00:00:16.800
+As nossas aplicações, elas, na maioria das vezes, precisam também de recursos mínimos para funcionar de forma correta.
+
+4
+00:00:16.800 --> 00:00:23.240
+A sua API, ela precisa de uma quantidade mínima de CPU e memória para poder rodar.
+
+5
+00:00:28.100 --> 00:00:34.880
+de CPU e memória para poder rodar e saber também o recurso mínimo da sua aplicação para ser executada corretamente é muito importante para você garantir que a sua aplicação ela vai ser
+
+6
+00:00:34.880 --> 00:00:42.500
+criada em um nó que tenha esse recurso disponível lembra que eu falei lá atrás quando falei de
+
+7
+00:00:42.500 --> 00:00:46.380
+arquitetura do cluster k, que toda vez que eu
+
+8
+00:00:46.380 --> 00:00:52.680
+executo a criação de um container, de um pod no cluster, essa definição do que vai
+
+9
+00:00:52.680 --> 00:00:55.800
+ser executado é lida pelo kubescheduler?
+
+10
+00:00:55.800 --> 00:01:02.940
+Pois é, o consumo necessário para executar sua aplicação, ele pode estar definido aí,
+
+11
+00:01:02.940 --> 00:01:07.380
+na verdade ele deve estar definido na especificação
+
+12
+00:01:07.380 --> 00:01:13.020
+para que o kubiskelder verificar qual nó tem essa quantidade de recursos
+
+13
+00:01:13.020 --> 00:01:16.740
+disponível para garantir que a sua aplicação vai funcionar corretamente
+
+14
+00:01:16.740 --> 00:01:22.980
+então não só limitar recurso é importante mas também colocar o recurso
+
+15
+00:01:22.980 --> 00:01:27.200
+mínimo da sua aplicação e isso a gente faz com o
+
+16
+00:01:27.200 --> 00:01:35.420
+resource request então agora eu quero mostrar para você como trabalha o resource request como ele vai
+
+17
+00:01:35.420 --> 00:01:42.740
+ser utilizado e o que isso impacta na hora de utilizar sua aplicação no kubernetes vamos lá
+
+18
+00:01:42.740 --> 00:01:45.040
+então deixa eu compartilhar aqui a minha tela
+
+19
+00:01:45.040 --> 00:01:52.240
+a gente tem aqui os processos anteriores e agora eu vou fazer aqui o seguinte eu vou voltar aqui
+
+20
+00:01:52.240 --> 00:02:02.320
+para o meu manifesto e aqui eu não tenho ainda definido o meu recente request aí agora eu vou
+
+21
+00:02:02.320 --> 00:02:06.360
+fazer o seguinte eu tenho uma réplica dessa aplicação aqui rodando eu
+
+22
+00:02:06.360 --> 00:02:15.000
+vou fazer aqui é uma alteração e vou escalar essa aplicação vou colocar aqui 10 réplicas para rodar
+
+23
+00:02:15.000 --> 00:02:27.140
+aqui da minha aplicação então no control c eu vou fazer o seguinte eu vou executar aqui o cubctl apply-f deployment aplico aqui ele vai
+
+24
+00:02:27.140 --> 00:02:31.640
+alterar se eu executar aqui cubctl get pod
+
+25
+00:02:31.640 --> 00:02:39.000
+ele está rodando aqui tudo a princípio executo aqui beleza eu vou fazer o
+
+26
+00:02:39.000 --> 00:02:46.620
+seguinte aqui eu vou tirar aqui o meu resource limit também tá porque eu não quero nada é
+
+27
+00:02:46.620 --> 00:02:52.240
+influenciando nesse momento vou dar aqui um apply e eu vou executar aqui kubectl
+
+28
+00:02:52.240 --> 00:03:00.880
+get pod agora sim está rodando aqui é tudo corretamente tá aqui no caso só
+
+29
+00:03:00.880 --> 00:03:05.740
+está eliminando aqui a versão anterior.
+
+30
+00:03:11.080 --> 00:03:11.900
+Beleza, a gente tem aqui 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.
+
+31
+00:03:13.900 --> 00:03:14.040
+Só que o que acontece nesse cenário?
+
+32
+00:03:27.860 --> 00:03:35.180
+Aqui eu não tenho recurso mínimo para executar a minha aplicação de forma definida ou seja essa esses processos aqui eles vão ser executados no Node que ele foi agendado ali para ser executado e ele vai ser executado com o que
+
+33
+00:03:35.180 --> 00:03:42.020
+tiver de recurso e não necessariamente é a quantidade de recurso que eu preciso para rodar
+
+34
+00:03:42.020 --> 00:03:46.000
+a minha aplicação então agora vamos rodar aqui a mesma
+
+35
+00:03:46.000 --> 00:03:52.360
+quantidade de réplicas vou alterar que o meu manifesto mas eu vou colocar aqui o
+
+36
+00:03:52.360 --> 00:03:57.500
+meu resource request
+
+37
+00:03:57.500 --> 00:04:02.120
+vou botar aqui request
+
+38
+00:04:15.660 --> 00:04:31.280
+e agora agora não se não me engano é com essa request e aí eu vou colocar aqui cpu certo eu vou colocar aqui é vinte por cento né de uma vez cpu certo e eu vou colocar aqui memory deixa eu botar aqui sei lá 64 megas beleza e agora deixa
+
+39
+00:04:31.280 --> 00:04:37.400
+eu alterar aqui botar o aspas e agora a gente vai executar esse cara aqui de novo a gente vai
+
+40
+00:04:37.400 --> 00:04:46.600
+primeiro deletar deixa eu deletar esse cara aqui na agora mas eu não vou alterar aqui réplica nada disso só tô zerando aqui o meu
+
+41
+00:04:46.600 --> 00:04:54.760
+ambiente e agora eu vou aplicar Kubectl apply-f deployment vamos ver o que vai rolar Kubectl
+
+42
+00:04:54.760 --> 00:05:07.000
+get pod e vamos ver até agora aqui ó beleza ele tá rodando né porque porque o meu cluster na distribuindo ali entre os nós ele tem
+
+43
+00:05:07.000 --> 00:05:13.760
+recurso computacional suficiente pra rodar aqui a minha aplicação na rodar
+
+44
+00:05:13.760 --> 00:05:21.000
+que dez épocas da minha aplicação executar aqui cubicetl top pode na ele
+
+45
+00:05:21.000 --> 00:05:25.720
+vai mostrar aqui na que eu tenho aqui rodando se eu executar aqui o top node
+
+46
+00:05:25.720 --> 00:05:28.280
+beleza, está aqui rodando de boa
+
+47
+00:05:28.280 --> 00:05:32.380
+aqui no caso eu coloquei uma requisição de CPU
+
+48
+00:05:32.380 --> 00:05:34.320
+que eu não estou utilizando, mas beleza
+
+49
+00:05:34.320 --> 00:05:36.660
+está lá reservado para a minha aplicação
+
+50
+00:05:36.660 --> 00:05:39.820
+e se eu vir aqui, cubectl get pod
+
+51
+00:05:39.820 --> 00:05:41.860
+menos o wide
+
+52
+00:05:41.860 --> 00:05:45.560
+está lá distribuído entre nós aqui tranquilamente.
+
+53
+00:05:45.680 --> 00:05:49.660
+Agora eu vou fazer o seguinte, eu vou aumentar de 10, deixa eu ver aqui,
+
+54
+00:05:49.820 --> 00:05:55.140
+eu vou aumentar para 20, vamos botar aqui 20 réplicas.
+
+55
+00:05:55.460 --> 00:05:58.620
+E agora eu vou aplicar esse cara de novo.
+
+56
+00:05:59.340 --> 00:06:10.740
+Vem aqui, vou aumentar aqui um pouquinho o bictéria a pai menos f deployment executo configurou o bictéria
+
+57
+00:06:10.740 --> 00:06:17.760
+get pode falar olha só agora olha só que interessante a coisa já mudou e já mudou um
+
+58
+00:06:17.760 --> 00:06:28.820
+pouquinho aqui o cenário porque olha só eu tenho aqui é 20 pode só só que olha só, alguns dos meus pods, eles não estão em running, eles estão em pending.
+
+59
+00:06:29.160 --> 00:06:40.340
+O que é esse lance de pending? Quando eu solicito a execução de um pod e o meu cluster, ele não tem a quantidade
+
+60
+00:06:40.340 --> 00:06:45.920
+de recurso necessária ou não tem nenhum nó que obedeça ali
+
+61
+00:06:45.920 --> 00:06:47.860
+a especificação para executar
+
+62
+00:06:47.860 --> 00:06:49.900
+aquele meu pod, e aí entram
+
+63
+00:06:49.900 --> 00:06:51.920
+várias coisas, tá? Mas
+
+64
+00:06:51.920 --> 00:06:53.880
+aqui no caso é a quantidade de
+
+65
+00:06:53.880 --> 00:06:55.200
+recurso computacional
+
+66
+00:06:55.200 --> 00:06:57.760
+mínimo para reservar para a aplicação.
+
+67
+00:06:57.920 --> 00:06:58.460
+Ou seja, ter
+
+68
+00:06:58.460 --> 00:07:01.260
+20% de uma
+
+69
+00:07:01.260 --> 00:07:03.760
+vCPU e 64
+
+70
+00:07:03.760 --> 00:07:10.920
+megas de RAM. Nenhum nó do meu cluster tem esse requisito aqui mínimo
+
+71
+00:07:10.920 --> 00:07:25.780
+para reservar de recurso para executar esses pods aqui que estão impendem se eu pegar aqui esse cara ver, ó, kubectl describe pode me verificar aqui,
+
+72
+00:07:26.180 --> 00:07:28.080
+o que vai acontecer? Ele vai me dizer
+
+73
+00:07:28.080 --> 00:07:28.620
+aqui, ó,
+
+74
+00:07:29.160 --> 00:07:31.080
+ele não tem
+
+75
+00:07:31.080 --> 00:07:33.980
+a quantidade de recurso, aqui, ó, ele diz,
+
+76
+00:07:33.980 --> 00:07:35.940
+ó, ele não tem CPU
+
+77
+00:07:35.940 --> 00:07:38.060
+suficiente, nenhum dos meus nodes
+
+78
+00:07:38.060 --> 00:07:39.600
+tem CPU suficiente.
+
+79
+00:07:40.000 --> 00:07:42.380
+E aí, cara, eu não consigo
+
+80
+00:07:42.380 --> 00:07:44.020
+agendar, eu não consigo
+
+81
+00:07:44.020 --> 00:07:46.240
+executar esse pod em lugar nenhum.
+
+82
+00:07:46.240 --> 00:07:57.880
+Se eu vir aqui agora no meu setup do cluster, aqui no meu node pool, e aumentar a quantidade de nós, vamos botar aqui 6 e salvar.
+
+83
+00:07:58.340 --> 00:07:59.460
+O que vai acontecer aqui?
+
+84
+00:07:59.620 --> 00:08:04.200
+Agora eu estou colocando novos nós aqui no meu cluster.
+
+85
+00:08:07.760 --> 00:08:14.280
+agora eu tô colocando novos nós aqui no meu cluster eu tô colocando aqui mais máquinas dentro do meu curso da kubernetes para executar as minhas aplicações aqui no caso ele ainda tá locando
+
+86
+00:08:14.280 --> 00:08:27.740
+tá lá demoram um pouquinho se eu vir aqui ó eu tenho aqui ó topnode por enquanto eu ainda tô com três daqui a pouco ele vai aumentar ali para 6 certo vir aqui
+
+87
+00:08:27.740 --> 00:08:37.940
+ó clube CTL getnodes ainda tá em três mas daqui a pouquinho ele vai aumentar aqui para 6 deixa
+
+88
+00:08:37.940 --> 00:08:49.180
+ele aumentar aqui não deixa eu ver aqui ó clube CTL get nodes, deixa ele aumentar aqui para gente ver, aqui ó ele já
+
+89
+00:08:49.180 --> 00:08:55.900
+aumentou, tá aqui em not ready ainda, mas daqui a pouquinho ele vai entrar em ready, e aí o que que
+
+90
+00:08:55.900 --> 00:09:08.280
+acontece aqui, agora eu tenho mais máquinas para executar os meus pods, e aí esses pods e aí esses podes que estão impendem eles vão deixar de ficar impendem porque porque
+
+91
+00:09:08.280 --> 00:09:15.540
+agora eu tenho mais máquina para poder rodar aqui ó e aí eles ainda estão impendem mas daqui a
+
+92
+00:09:15.540 --> 00:09:28.160
+pouquinho eles vão ficar aqui em running já começou o processo de criação do container nesses novos nós e aí daqui a pouco vai estar aqui tudo como
+
+93
+00:09:28.160 --> 00:09:35.120
+running então é uma boa prática você definiu request porque você garante aquela quantidade
+
+94
+00:09:35.120 --> 00:09:42.740
+mínima necessária tanto de CPU quanto de memória para rodar a sua aplicação e aí você garante com
+
+95
+00:09:42.740 --> 00:09:55.720
+request que você vai ter o mínimo necessário para rodar a sua aplicação de forma eficiente e o limit vai limitar caso a sua aplicação consuma ali é muito recurso.
+
+96
+00:09:55.820 --> 00:10:01.120
+Então é uma boa prática você ter o request e o limit sempre definido.
+
+97
+00:10:01.760 --> 00:10:03.440
+Tem aqui o running.
+
+98
+00:10:04.600 --> 00:10:09.360
+Aqui estão todos em running se eu vir aqui agora e
+
+99
+00:10:09.360 --> 00:10:17.340
+diminuir o número de réplicas dá um resize aqui e diminuir o que que vai acontecer alguns nós vão
+
+100
+00:10:17.340 --> 00:10:27.260
+ser eliminados e alguns pods vão deixar ali de estar sendo executado naqueles nós e vão entrar em pende em porque eu também não tenho
+
+101
+00:10:27.260 --> 00:10:33.560
+recurso certo então é importante você entender quanto colocar de request e é claro é aqui no
+
+102
+00:10:33.560 --> 00:10:47.920
+caso eu tirei definir aqui também o limite definir aqui na quanto de mínimo e máximo você precisa para rodar a sua aplicação lembrando que isso é sempre definido
+
+103
+00:10:47.920 --> 00:10:52.840
+a nível de container eu posso colocar aqui os dois iguais pode não tem problema nenhum
+
+104
+00:10:52.840 --> 00:10:58.900
+inclusive a gente vai falar sobre isso daqui a pouquinho mas eu posso colocar aqui é um valor
+
+105
+00:10:58.900 --> 00:11:06.720
+um pouquinho maior né para limite da que vai ser o meu oo limite e aqui o request entra com um recurso mínimo é
+
+106
+00:11:06.720 --> 00:11:12.920
+importante também definir esses elementos cru hpa horizontal pode
+
+107
+00:11:12.920 --> 00:11:15.360
+alto esquerda que a gente vai falar daqui a pouquinho
+
+108
+00:11:15.360 --> 00:11:20.940
+por legal mas fabrício como é que eu faço pra saber quanto de request quanto
+
+109
+00:11:20.940 --> 00:11:28.340
+de limite eu vou definir ali pra cada processo da minha aplicação, para cada container ou para cada pod.
+
+110
+00:11:28.720 --> 00:11:35.520
+Não tem jeito, você vai ter que executar testes de carga, você vai ter que botar a sua aplicação para rodar no ambiente,
+
+111
+00:11:36.180 --> 00:11:50.740
+fazer testes de carga, ou seja, fazer requisições para a sua aplicação e verificar quanto que está sendo consumido e aí entra a importância de você monitorar sua aplicação no ambiente de homologação
+
+112
+00:11:50.740 --> 00:11:55.780
+desenvolvimento e por aí vai e também você enquanto estiver desenvolvendo a
+
+113
+00:11:55.780 --> 00:11:59.860
+sua aplicação analisar também esse comportamento quanto está consumindo
+
+114
+00:11:59.860 --> 00:12:06.320
+cpu quanto está consumindo de memória e no desenvolvimento também fazer essas limitações
+
+115
+00:12:06.320 --> 00:12:12.020
+utilizando o DevContainer ou a ferramenta da sua IDE para você saber como a sua aplicação
+
+116
+00:12:12.020 --> 00:12:18.380
+realmente se comporta para você definir aqui de maneira correta tanto o resource request
+
+117
+00:12:18.380 --> 00:12:20.680
+quanto o resource limit.
+

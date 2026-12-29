@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.500
+Agora eu quero falar com você sobre um outro conceito muito importante quando a gente trabalha com containers e com doc,
+
+2
+00:00:06.540 --> 00:00:08.100
+que é o conceito de imagem.
+
+3
+00:00:08.100 --> 00:00:15.360
+Lá atrás eu falei que a imagem é o template, é o blueprint para se criar containers.
+
+4
+00:00:15.620 --> 00:00:21.720
+A partir do blueprint de um projeto, eu consigo criar várias instâncias daquele projeto.
+
+5
+00:00:21.840 --> 00:00:29.640
+A partir do blueprint de um carro, eu consigo criar vários carros, porque eu tenho ali toda a estrutura necessária,
+
+6
+00:00:29.800 --> 00:00:34.320
+todo o conhecimento necessário para se criar um outro carro.
+
+7
+00:00:34.320 --> 00:00:41.420
+E aqui a ideia é a mesma, a partir de uma imagem eu consigo criar um ou mais contêineres.
+
+8
+00:00:41.460 --> 00:00:48.760
+E o que tem ali dentro de uma imagem a imagem ela nada mais é do que
+
+9
+00:00:48.760 --> 00:00:54.880
+todo o sistema de arquivo todo o arquivo tudo que é necessário para executar um
+
+10
+00:00:54.880 --> 00:01:01.420
+container lembra quando eu utilizei lá atrás a criação de containers de forma
+
+11
+00:01:01.420 --> 00:01:08.780
+tradicional de forma manual com o linux e eu utilizei o chroot para isolar o file system,
+
+12
+00:01:08.900 --> 00:01:13.480
+utilizei o debbootstrap para criar todo o file system necessário
+
+13
+00:01:13.480 --> 00:01:18.120
+para criar o meu processo isolando com o namespace
+
+14
+00:01:18.120 --> 00:01:24.020
+e limitando os recursos com o cgroup.
+
+15
+00:01:24.380 --> 00:01:30.240
+Então, aqui a ideia é exatamente essa. A imagem ela nada mais é do que o
+
+16
+00:01:30.240 --> 00:01:36.660
+dev bootstrap. Não é bem exatamente o dev bootstrap, mas ela vai ter ali todo o sistema de arquivo
+
+17
+00:01:36.660 --> 00:01:45.980
+necessário para executar o meu container. Então o que vai ter dentro da imagem todo o File System necessário para executar o meu processo?
+
+18
+00:01:46.180 --> 00:01:53.560
+Então, dentro da minha imagem eu vou ter que ter o Node.js, se eu quiser rodar uma aplicação em Node.js, como a gente fez antes,
+
+19
+00:01:53.660 --> 00:02:06.260
+mas eu posso ter ali a tecnologia que eu preciso, .NET, o Java, PHP, enfim, todos os arquivos necessários para executar os meus projetos na minha aplicação
+
+20
+00:02:06.260 --> 00:02:12.480
+e também, é claro, todas as bibliotecas necessárias mínimas do sistema operacional,
+
+21
+00:02:12.640 --> 00:02:16.640
+que faz parte do sistema operacional para ser executado.
+
+22
+00:02:16.840 --> 00:02:21.920
+E como é que eu faço para criar imagens de containers?
+
+23
+00:02:29.360 --> 00:02:39.560
+de imagens de containers. A criação de imagens de container utiliza uma tecnologia do Linux chamada overlayFS, overlay file system. E o que é essa tecnologia, o que é esse lance de overlay file system?
+
+24
+00:02:39.560 --> 00:02:47.780
+Como overlay file system eu consigo montar um sistema de arquivos baseados em outros sistemas de arquivos.
+
+25
+00:02:47.880 --> 00:02:55.460
+Ele pega diversos sistemas de arquivo e empilha um no outro, criando ali um sistema de arquivos próprio.
+
+26
+00:02:55.460 --> 00:03:05.580
+Então a imagem nada mais é do que o empilhamento de diversos filesystems, diversas camadas de filesystems para criar um sistema de arquivos
+
+27
+00:03:05.580 --> 00:03:13.680
+único. Então quando eu pego aqui uma imagem, quando eu pego a imagem de uma aplicação, na
+
+28
+00:03:13.680 --> 00:03:30.760
+verdade dentro dela eu tenho aqui várias subcamadas de filesystems. Então eu tenho mais ou menos isso aqui. Eu tenho, deixa eu botar aqui, File System 1, certo?
+
+29
+00:03:31.000 --> 00:03:34.280
+Eu tenho aqui, deixa eu botar aqui também,
+
+30
+00:03:34.480 --> 00:03:39.460
+eu tenho File System 1, eu tenho File System 2,
+
+31
+00:03:40.100 --> 00:03:46.540
+eu tenho aqui o File System 3 e por aí vai, certo?
+
+32
+00:03:46.620 --> 00:03:50.200
+Utilizando essa tecnologia de overlay.
+
+33
+00:03:50.420 --> 00:03:52.000
+E o interessante é o seguinte.
+
+34
+00:03:52.460 --> 00:03:56.920
+Digamos que eu tenha aqui, essa aqui é a imagem 1.
+
+35
+00:03:57.240 --> 00:03:59.520
+Imagem 1, certo?
+
+36
+00:03:59.520 --> 00:04:04.420
+Ela tem aqui essas camadas de File System, certo?
+
+37
+00:04:04.840 --> 00:04:08.700
+E aí, digamos que eu tenho que criar uma outra imagem.
+
+38
+00:04:09.060 --> 00:04:14.300
+Essa imagem aqui vai ser a minha imagem 2, certo?
+
+39
+00:04:14.300 --> 00:04:16.100
+E aí, o que acontece?
+
+40
+00:04:16.740 --> 00:04:23.640
+Eu posso utilizar camadas que fazem parte de uma imagem colocadas aqui em outra.
+
+41
+00:04:29.180 --> 00:04:37.640
+parte de uma imagem colocadas aqui em outra então eu posso ter aqui é faz camadas do file system da minha imagem aqui um sendo referenciadas na minha imagem dois mais ou menos dessa forma aqui por
+
+42
+00:04:37.640 --> 00:04:47.260
+Fabrício cita um exemplo aí do que que pode ser isso cara aplicações que utilizam, por exemplo, o Node.js, como foi aí que a gente fez anteriormente.
+
+43
+00:04:47.600 --> 00:04:55.400
+Putz, eu preciso ter várias imagens com o Node.js. Eu posso utilizar as camadas de instalação do Node.js
+
+44
+00:04:55.400 --> 00:05:07.340
+de uma imagem e outra. Na verdade, a gente vai ver mais na frente que eu posso reaproveitar, inclusive, imagens. E o legal disso é que quando eu reaproveito essas camadas,
+
+45
+00:05:07.780 --> 00:05:10.280
+elas não são simplesmente copiadas.
+
+46
+00:05:10.440 --> 00:05:12.060
+Eu pego ali e faço uma cópia.
+
+47
+00:05:12.160 --> 00:05:14.260
+Não, elas são referenciadas.
+
+48
+00:05:14.260 --> 00:05:18.700
+Então, por exemplo, aqui, digamos que eu vou criar uma imagem 2
+
+49
+00:05:18.700 --> 00:05:21.180
+que ela tem como base a imagem 1.
+
+50
+00:05:21.540 --> 00:05:30.860
+Então, aqui, eu vou ter como referência a imagem 1 então aqui ó eu vou ter como aqui como referência a imagem 1 como base vou empilhar
+
+51
+00:05:30.860 --> 00:05:38.480
+aqui camadas de file system e aí eu tenho um aproveitamento muito mais eficiente na construção
+
+52
+00:05:38.480 --> 00:05:45.940
+de imagens e o interessante aqui é o seguinte ponto muito importante todas essas camadas e a imagem de containers, a
+
+53
+00:05:45.940 --> 00:05:53.620
+imagem docker, tudo isso tem aí o acesso de somente leitura. Então, eu nunca vou
+
+54
+00:05:53.620 --> 00:05:59.300
+escrever diretamente numa imagem. Se eu quiser escrever algo a mais numa imagem,
+
+55
+00:05:59.440 --> 00:06:06.360
+adicionar mais arquivos numa imagem, eu vou criar mais uma camada de file system e vou empilhar em cima dessa
+
+56
+00:06:06.360 --> 00:06:13.280
+imagem, criando uma imagem nova, certo? Isso tem que ficar muito claro. Eu nunca escrevo diretamente
+
+57
+00:06:13.280 --> 00:06:20.340
+numa imagem. Eu sempre acumulo camadas de file system. E aí que entra um ponto muito interessante.
+
+58
+00:06:20.340 --> 00:06:25.620
+Eu falei que a imagem é o template de execução de um container.
+
+59
+00:06:25.860 --> 00:06:32.300
+Eu falei que a imagem é um conjunto de file systems de somente leitura.
+
+60
+00:06:32.480 --> 00:06:37.560
+E eu falei também que toda imagem pode criar um container.
+
+61
+00:06:37.860 --> 00:06:42.720
+O que é o container quando a gente trabalha com imagens e containers?
+
+62
+00:06:43.220 --> 00:06:45.740
+O container, quando eu vou criar um container,
+
+63
+00:06:45.920 --> 00:06:50.440
+ele nada mais faz do que pegar aqui uma imagem,
+
+64
+00:06:50.940 --> 00:06:54.820
+ele pega aqui uma imagem, certo?
+
+65
+00:06:54.820 --> 00:06:56.060
+E cria o quê?
+
+66
+00:06:56.220 --> 00:07:02.200
+Uma finíssima camada aqui de leitura e escrita.
+
+67
+00:07:02.420 --> 00:07:09.540
+Então, o container, ele é essa camada de leitura e escrita em cima de uma imagem
+
+68
+00:07:09.540 --> 00:07:19.500
+e aí sim no container aqui ó no container eu consigo fazer alterações no file system mas a
+
+69
+00:07:19.500 --> 00:07:25.680
+gente sabe que toda vez que eu deleto ali um container, eu perco tudo que está ali dentro dele.
+
+70
+00:07:25.800 --> 00:07:30.520
+A gente vai ver como não perder essas informações mais na frente,
+
+71
+00:07:31.040 --> 00:07:36.020
+mas agora, nesse momento, isso sempre vai acontecer.
+
+72
+00:07:36.240 --> 00:07:39.060
+Então, essa é a relação entre imagem e container.
+
+73
+00:07:39.060 --> 00:07:43.360
+E eu não falei que aqui eu tenho esse reaproveitamento de camadas,
+
+74
+00:07:43.500 --> 00:07:45.540
+que eu tenho essa referência entre as camadas,
+
+75
+00:07:45.680 --> 00:07:51.480
+o reaproveitamento de espaço, aqui é a mesma coisa. Eu disse que a partir de uma imagem,
+
+76
+00:07:51.700 --> 00:07:58.680
+eu consigo criar vários containers. Eu não vou fazer uma cópia da imagem para cada container, não.
+
+77
+00:07:58.680 --> 00:08:09.680
+Eu vou referenciar essa imagem, que é a camada de somente leitura e no meu container eu vou ter a referência da minha imagem
+
+78
+00:08:09.680 --> 00:08:14.180
+com essa camada de leitura e de escrita.
+
+79
+00:08:14.620 --> 00:08:16.740
+Dessa forma aqui.
+
+80
+00:08:17.840 --> 00:08:19.620
+Dessa forma aqui.
+
+81
+00:08:19.620 --> 00:08:26.940
+Aí eu vou ter a criação da minha imagem e do meu container.
+

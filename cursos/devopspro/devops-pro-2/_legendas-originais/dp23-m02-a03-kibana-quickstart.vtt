@@ -1,0 +1,1298 @@
+WEBVTT
+
+1
+00:00:01.940 --> 00:00:04.420
+Fala pessoal, bem-vindos a mais uma aula.
+
+2
+00:00:04.540 --> 00:00:09.060
+E nessa aula nós daremos prosseguimento agora ao deploy do nosso cluster QuickStart,
+
+3
+00:00:09.280 --> 00:00:13.040
+que é justamente o nosso cluster inicial com as mínimas configurações possíveis.
+
+4
+00:00:13.420 --> 00:00:16.320
+A gente já fez o deploy do Elasticsearch na nossa última aula,
+
+5
+00:00:16.380 --> 00:00:18.020
+validamos ela via curl command,
+
+6
+00:00:18.300 --> 00:00:20.820
+e agora nós vamos fazer a instalação do nosso Kibana,
+
+7
+00:00:20.880 --> 00:00:23.940
+que é justamente a nossa interface gráfica para gerenciar
+
+8
+00:00:23.940 --> 00:00:25.820
+e interagir com o nosso cluster de Elasticsearch.
+
+9
+00:00:26.730 --> 00:00:28.590
+A gente pode aqui seguir também a documentação
+
+10
+00:00:28.590 --> 00:00:30.870
+oficial aqui com o nosso deploy quickstart,
+
+11
+00:00:31.090 --> 00:00:33.570
+para vocês verem como é simples, tá bom?
+
+12
+00:00:33.950 --> 00:00:36.230
+Então vamos pegar aqui esse conteúdo do YAML.
+
+13
+00:00:38.670 --> 00:00:42.970
+A gente vai criar um novo arquivo aqui chamado kibana-quickstart
+
+14
+00:00:44.860 --> 00:00:46.500
+.yaml.
+
+15
+00:00:48.380 --> 00:00:51.320
+E aqui nesse arquivo a gente vai colar justamente as mesmas coisas,
+
+16
+00:00:51.540 --> 00:00:53.080
+só que a gente vai mudar algumas coisas aqui.
+
+17
+00:00:53.500 --> 00:00:56.260
+Primeira coisa, a gente vai mudar o nome do nosso recurso para kibana.
+
+18
+00:00:57.590 --> 00:00:59.450
+Segundo, nós vamos mudar a versão para a mesma
+
+19
+00:00:59.450 --> 00:01:01.110
+que nós fizemos o deploy do Elasticsearch,
+
+20
+00:01:01.170 --> 00:01:02.490
+que é 9.2.2.
+
+21
+00:01:03.090 --> 00:01:06.110
+Aqui a gente vai definir a quantidade de instâncias do Kibana que vai estar rodando,
+
+22
+00:01:06.130 --> 00:01:09.470
+a gente pode deixar como uma mesmo. E agora vem a parte mais importante.
+
+23
+00:01:10.210 --> 00:01:13.570
+O Kibana, para que ele possa gerenciar um cluster de Elasticsearch,
+
+24
+00:01:13.690 --> 00:01:16.130
+ele precisa se conectar no cluster, correto?
+
+25
+00:01:17.100 --> 00:01:19.920
+Se nós estivéssemos fazendo uma instalação self-managed,
+
+26
+00:01:20.040 --> 00:01:22.740
+a gente teria que passar exatamente o endpoint dos
+
+27
+00:01:22.740 --> 00:01:24.920
+nós de Elasticsearch onde eles estão rodando,
+
+28
+00:01:25.000 --> 00:01:28.400
+a gente teria que passar os certificados que estão sendo utilizados naquele endpoint
+
+29
+00:01:28.400 --> 00:01:31.940
+para que o Kibana confie nos certificados apresentados para aquele endpoint,
+
+30
+00:01:32.360 --> 00:01:34.620
+a gente teria que configurar qual é o usuário,
+
+31
+00:01:34.620 --> 00:01:36.800
+qual é a senha do usuário do sistema do Kibana
+
+32
+00:01:36.800 --> 00:01:39.520
+que utilizaria também para ser feita essa autenticação,
+
+33
+00:01:39.720 --> 00:01:43.360
+porque o Kibana nada mais é que um client interagindo com as APIs
+
+34
+00:01:43.360 --> 00:01:47.640
+do Elasticsearch para que a gente possa fazer esse gerenciamento de... todo o ambiente.
+
+35
+00:01:48.740 --> 00:01:52.700
+Só que, quando a gente utiliza o SK, a gente não precisa de nada disso,
+
+36
+00:01:52.780 --> 00:01:54.980
+a gente não precisa de toda essa camada de complexidade.
+
+37
+00:01:55.260 --> 00:01:58.420
+Isso já é totalmente abstraído pelo operator. Então,
+
+38
+00:01:58.460 --> 00:02:01.780
+basta a gente especificar ElasticsearchRef e passar aqui
+
+39
+00:02:01.780 --> 00:02:03.700
+o nome do cluster que foi criado,
+
+40
+00:02:03.700 --> 00:02:05.100
+que no caso foi Elasticsearch,
+
+41
+00:02:06.000 --> 00:02:08.620
+e tudo o resto é feito por debaixo dos planos pelo operator.
+
+42
+00:02:08.920 --> 00:02:11.820
+Ele vai identificar o endpoint que precisa ser conectado.
+
+43
+00:02:11.820 --> 00:02:15.040
+Ele vai identificar o usuário e senha que vai ser utilizado para essa comunicação.
+
+44
+00:02:15.400 --> 00:02:18.220
+Ele que vai utilizar os certificados que são necessários também.
+
+45
+00:02:18.280 --> 00:02:22.300
+Tudo isso será gerenciado pelo próprio operator. Isso é sensacional.
+
+46
+00:02:22.300 --> 00:02:24.420
+Isso facilita muito a nossa vida quando a gente
+
+47
+00:02:24.420 --> 00:02:26.240
+precisa fazer um deploy de uma Elasticsearch.
+
+48
+00:02:26.700 --> 00:02:28.100
+Então a gente salva esse arquivo.
+
+49
+00:02:29.750 --> 00:02:35.160
+Feito isso, a gente vai poder fazer aqui o kubectl apply -f
+
+50
+00:02:35.830 --> 00:02:36.890
+Kibana Quick Start.
+
+51
+00:02:37.510 --> 00:02:44.110
+E é isso. Agora a gente pode aqui monitorar. kubectl get pods watch.
+
+52
+00:02:45.100 --> 00:02:48.220
+A gente vai ver que vai ter um novo pod aqui sendo criado,
+
+53
+00:02:48.220 --> 00:02:49.380
+que é o pod do nosso Kibana.
+
+54
+00:02:49.620 --> 00:02:51.080
+Ele está em fase de init ainda,
+
+55
+00:02:51.220 --> 00:02:55.580
+porque ele ainda está fazendo o pooling da imagem do nosso registro público.
+
+56
+00:02:56.140 --> 00:02:59.400
+E daqui a alguns minutos ele já vai ser deployado com sucesso,
+
+57
+00:02:59.440 --> 00:03:02.200
+estabelecendo uma comunicação com esse cluster de
+
+58
+00:03:02.200 --> 00:03:06.070
+Elasticsearch que já está em execução. Vamos lá.
+
+59
+00:03:12.220 --> 00:03:15.220
+Perfeito, o pod já está inicializando, já está em execução.
+
+60
+00:03:18.180 --> 00:03:22.720
+Vamos ver aqui então se o nosso pod já está rodando 100%.
+
+61
+00:03:22.720 --> 00:03:25.920
+Estamos esperando o Readiness Probe aqui para ele dar 1 de 1.
+
+62
+00:03:27.640 --> 00:03:30.340
+Vamos ver. Perfeito, está rodando com sucesso.
+
+63
+00:03:31.370 --> 00:03:33.450
+Se não, o kubectl get pod,
+
+64
+00:03:33.530 --> 00:03:38.410
+nós vamos ver que o nosso Kibana já está executando com sucesso. Legal, Guilherme,
+
+65
+00:03:38.450 --> 00:03:40.390
+mas como é que eu faço para acessar esse Kibana?
+
+66
+00:03:40.530 --> 00:03:43.690
+Esse daqui a gente vai utilizar um método um pouquinho diferente,
+
+67
+00:03:44.110 --> 00:03:45.410
+tá bom? Aqui nesse contexto.
+
+68
+00:03:46.690 --> 00:03:49.190
+Vocês não precisam seguir esse mesmo método,
+
+69
+00:03:49.230 --> 00:03:51.990
+vocês podem continuar utilizando o port forward,
+
+70
+00:03:52.330 --> 00:03:55.310
+mas aqui eu quis fazer uma coisa um pouquinho mais robusta para que
+
+71
+00:03:55.310 --> 00:03:58.770
+a gente pudesse brincar um pouco mais com esse nosso ambiente. Legal?
+
+72
+00:03:59.370 --> 00:04:00.810
+Então o que você fez, Guilherme?
+
+73
+00:04:01.530 --> 00:04:05.530
+Vamos lá. Então vamos simular como se a gente tivesse um ingress aqui.
+
+74
+00:04:05.590 --> 00:04:06.870
+Essa é a minha principal intenção.
+
+75
+00:04:06.890 --> 00:04:08.410
+Eu não quero fazer isso via port forward,
+
+76
+00:04:08.670 --> 00:04:10.970
+eu quero fazer simulando como se a gente tivesse um ingress.
+
+77
+00:04:11.330 --> 00:04:12.990
+E como isso seria feito?
+
+78
+00:04:14.140 --> 00:04:15.260
+Então vamos lá.
+
+79
+00:04:16.300 --> 00:04:18.980
+A primeira coisa que nós vamos fazer é o seguinte.
+
+80
+00:04:19.300 --> 00:04:22.200
+A gente vai vir aqui no nosso
+
+81
+00:04:22.200 --> 00:04:28.820
+cluster e rodar kubectl get pods menos -n kube-system.
+
+82
+00:04:31.040 --> 00:04:35.880
+Aqui é justamente a nossa namespace de sistema. E olha que coisa interessante,
+
+83
+00:04:35.940 --> 00:04:37.900
+quando a gente faz o deploy via K3D,
+
+84
+00:04:38.020 --> 00:04:40.980
+ele já faz um deploy automaticamente de um traffic,
+
+85
+00:04:41.140 --> 00:04:43.020
+que é justamente um proxy reverso,
+
+86
+00:04:43.080 --> 00:04:45.820
+que a gente pode estar utilizando aqui com o nosso ingress.
+
+87
+00:04:46.220 --> 00:04:49.180
+Mas tem algumas peculiaridades. Esse traffic,
+
+88
+00:04:49.340 --> 00:04:55.760
+se a gente for checar aqui, kubectl get services menos -n kube-system,
+
+89
+00:04:58.480 --> 00:05:03.960
+Olha só que legal, ele já faz os mapeamentos da porta 80 e da porta 443,
+
+90
+00:05:04.000 --> 00:05:07.980
+que é justamente o que a gente mapeou lá no
+
+91
+00:05:07.980 --> 00:05:10.740
+nosso container docker para que a gente possa utilizar.
+
+92
+00:05:11.420 --> 00:05:14.900
+Olha que legal, só que olha que coisa esquisita,
+
+93
+00:05:14.900 --> 00:05:18.040
+aqui ele está expondo isso no
+
+94
+00:05:18.040 --> 00:05:22.860
+loadport 30.278 e 31.883,
+
+95
+00:05:22.920 --> 00:05:25.120
+são valores aleatórios que ele escolhe durante o deploy.
+
+96
+00:05:26.050 --> 00:05:32.950
+Só que no nosso Docker a gente mapeou as portas, respectivamente, 30.000 e 30.001.
+
+97
+00:05:33.290 --> 00:05:35.910
+Então o intuito para que a gente possa utilizar aquelas
+
+98
+00:05:35.910 --> 00:05:38.590
+portas pré-mapeadas que já foram feitas anteriormente,
+
+99
+00:05:38.610 --> 00:05:43.370
+seria justamente dar um kubectl edit no
+
+100
+00:05:44.130 --> 00:05:47.220
+serviço do traffic, tá bom?
+
+101
+00:05:47.630 --> 00:05:53.020
+No serviço do traffic, na namespace kubesystem.
+
+102
+00:05:56.980 --> 00:06:00.480
+Isso permite que a gente manualmente venha aqui,
+
+103
+00:06:01.230 --> 00:06:04.290
+E mude quais são as node ports que foram mapeadas.
+
+104
+00:06:04.690 --> 00:06:08.370
+A gente pode vir aqui e mudar manualmente para 30.000 e
+
+105
+00:06:09.330 --> 00:06:10.750
+30.001.
+
+106
+00:06:13.670 --> 00:06:15.630
+Feito isso, já foram editadas,
+
+107
+00:06:15.690 --> 00:06:20.290
+Então, se eu der um kubectl get services agora na namespace kubesystem,
+
+108
+00:06:24.210 --> 00:06:30.990
+Nós vamos ver que agora as portas 30.000 e 30.001 estão sendo mapeadas.
+
+109
+00:06:31.610 --> 00:06:32.630
+Então, olha que legal.
+
+110
+00:06:33.170 --> 00:06:35.370
+Vamos ver se a gente consegue entender esse workflow.
+
+111
+00:06:38.640 --> 00:06:41.880
+Pode ir rodando com o serviço do traffic dentro do
+
+112
+00:06:41.880 --> 00:06:45.980
+nosso cluster e ele responde nas portas 80 e 443.
+
+113
+00:06:46.740 --> 00:06:52.300
+Só que para expor isso externamente, ele expõe na porta 30.000 e na porta 30.001.
+
+114
+00:06:54.280 --> 00:06:57.880
+Então, isso a gente está falando dentro da camada do Kubernetes,
+
+115
+00:06:58.160 --> 00:06:59.760
+dentro da networking do Kubernetes.
+
+116
+00:07:00.200 --> 00:07:03.380
+Só que a porta 30.000 seria justamente dos containers,
+
+117
+00:07:03.640 --> 00:07:06.060
+certo? Os nossos containers que estão rodando aqui.
+
+118
+00:07:07.580 --> 00:07:10.140
+Eles que expõem isso na porta 30.000.
+
+119
+00:07:10.160 --> 00:07:14.520
+Cada um desses aqui está expondo na porta 30.000 esse serviço
+
+120
+00:07:14.520 --> 00:07:16.500
+aqui do traffic que está rodando dentro do cluster Kubernetes.
+
+121
+00:07:17.080 --> 00:07:19.360
+E na nossa VM local...
+
+122
+00:07:19.880 --> 00:07:24.120
+a gente está falando que qualquer request que chegue na porta 80,
+
+123
+00:07:24.200 --> 00:07:29.860
+a gente vai redirecionar para a porta 30.000 e qualquer request na porta 443,
+
+124
+00:07:29.940 --> 00:07:32.860
+a gente redireciona para 30.001.
+
+125
+00:07:33.440 --> 00:07:36.540
+Então, a gente está meio que criando uma ponte na qual um client,
+
+126
+00:07:36.660 --> 00:07:40.800
+se ele mandar uma requisição para a nossa VM na porta 80,
+
+127
+00:07:40.940 --> 00:07:44.080
+ele vai ser redirecionado para a porta 30.000 do
+
+128
+00:07:44.080 --> 00:07:46.100
+container que está rodando o nó do Kubernetes.
+
+129
+00:07:46.920 --> 00:07:48.600
+E esse container que está rodando,
+
+130
+00:07:49.850 --> 00:07:53.450
+o nó do Kubernetes na porta 30.000, ele está rodando o serviço do traffic,
+
+131
+00:07:53.730 --> 00:07:57.050
+no qual ele vai redirecionar essa request para a porta
+
+132
+00:07:57.050 --> 00:08:00.990
+80 do traffic que está rodando dentro do meu cluster Kubernetes.
+
+133
+00:08:01.350 --> 00:08:04.410
+Então, eu consigo meio que utilizar o traffic agora como
+
+134
+00:08:04.410 --> 00:08:08.970
+um proxy reverso para qualquer request externo ao cluster que...
+
+135
+00:08:09.310 --> 00:08:10.450
+Tente conectar na porta 80,
+
+136
+00:08:10.650 --> 00:08:13.010
+será redirecionado até o meu serviço do Traffic e
+
+137
+00:08:13.010 --> 00:08:14.610
+com o Traffic eu consigo criar algumas
+
+138
+00:08:14.610 --> 00:08:18.190
+regras de redirecionamento para que ele possa redirecionar esse
+
+139
+00:08:18.190 --> 00:08:19.990
+request para os recursos que eu desejo.
+
+140
+00:08:20.150 --> 00:08:21.790
+Vamos ver como isso funcionaria.
+
+141
+00:08:22.510 --> 00:08:25.030
+Aqui eu tenho um ingress.yaml.
+
+142
+00:08:25.590 --> 00:08:26.870
+Como é que ele vai funcionar?
+
+143
+00:08:27.640 --> 00:08:32.700
+Isso aqui é justamente utilizando o próprio operator do Traffic nesse caso, tá bom?
+
+144
+00:08:33.420 --> 00:08:35.740
+Como que ele vai funcionar? Ele vai funcionar o seguinte,
+
+145
+00:08:36.040 --> 00:08:39.560
+o endpoint do Kibana, ele roda com o HTTPS,
+
+146
+00:08:39.740 --> 00:08:41.860
+só que ele utiliza um certificado auto -assinado.
+
+147
+00:08:42.160 --> 00:08:44.440
+Então aqui primeiro eu vou criar um server transport.
+
+148
+00:08:45.000 --> 00:08:47.300
+Isso aqui eu vou simplesmente indicar que eu quero
+
+149
+00:08:47.300 --> 00:08:50.000
+fazer um skip da verificação do certificado,
+
+150
+00:08:50.060 --> 00:08:53.980
+porque nesse caso, se eu fizesse uma verificação ele falharia,
+
+151
+00:08:53.980 --> 00:08:57.160
+Eu não quero que ele falhe simplesmente por ser um certificado auto-assinado.
+
+152
+00:08:57.380 --> 00:09:01.760
+Então eu vou permitir a conexão mesmo sem a verificação do certificado.
+
+153
+00:09:02.320 --> 00:09:05.180
+Legal, e aqui está justamente a parte mais importante de todas,
+
+154
+00:09:05.240 --> 00:09:07.420
+que é justamente a nossa regra de redirecionamento.
+
+155
+00:09:08.240 --> 00:09:14.120
+Se eu rodar aqui um comando kubectl get services após o deployment do Kibana,
+
+156
+00:09:14.140 --> 00:09:20.360
+vocês vão ver que foi criado um novo serviço chamado Kibana KB HTTP,
+
+157
+00:09:20.680 --> 00:09:25.140
+rodando na porta 5601, que é justamente o nosso endpoint do Kibana.
+
+158
+00:09:25.960 --> 00:09:27.000
+Então, eu estou falando o seguinte,
+
+159
+00:09:27.120 --> 00:09:34.460
+toda vez que eu receber um request indo para o DNS kibana.local, eu
+
+160
+00:09:35.040 --> 00:09:38.340
+quero que ele redirecione, toda vez que ele receber esse DNS,
+
+161
+00:09:38.700 --> 00:09:41.480
+eu quero que ele redirecione o tráfego para o meu
+
+162
+00:09:41.480 --> 00:09:46.440
+serviço Kibana HTTP na porta 5601 e que ele faça aqui,
+
+163
+00:09:46.520 --> 00:09:49.420
+isso aqui é justamente o nome do nosso service transporte aqui embaixo,
+
+164
+00:09:49.700 --> 00:09:53.540
+e que ele não faça a verificação do certificado, permitindo essa comunicação.
+
+165
+00:09:54.460 --> 00:09:56.960
+Legal. Então, deixa eu tentar ver se eu consigo fazer o deploy disso.
+
+166
+00:09:57.200 --> 00:10:02.480
+Se eu der o kubectl apply "-f ingress", eu consegui fazer o deploy.
+
+167
+00:10:03.060 --> 00:10:05.940
+Então, meu ingress foi criado com sucesso. Então, ou seja,
+
+168
+00:10:06.000 --> 00:10:09.120
+qualquer request aqui que chega no kibana.local
+
+169
+00:10:09.120 --> 00:10:13.320
+vai ser redirecionado automaticamente para o meu serviço corretamente.
+
+170
+00:10:14.240 --> 00:10:18.820
+Guilherme, o que é esse Kibana.local? É um DNS qualquer, onde você registrou isso?
+
+171
+00:10:18.980 --> 00:10:24.300
+Aí vem o pulo do gato. Se você estiver fazendo o deploy na sua própria máquina,
+
+172
+00:10:25.320 --> 00:10:28.100
+as nossas máquinas possuem um
+
+173
+00:10:32.420 --> 00:10:35.200
+recurso chamado
+
+174
+00:10:36.360 --> 00:10:41.340
+etchosts, que é um arquivo no qual a
+
+175
+00:10:41.340 --> 00:10:46.000
+gente pode configurar algumas regras de redirecionamento de DNS.
+
+176
+00:10:47.200 --> 00:10:48.260
+Então, deixa eu dar um exemplo.
+
+177
+00:10:48.360 --> 00:10:51.820
+Estou utilizando o meu cluster Kubernetes em uma VM e a
+
+178
+00:10:51.820 --> 00:10:55.780
+minha máquina hospedeira não tem o Kubernetes rodando por si só,
+
+179
+00:10:55.920 --> 00:10:58.620
+tá bom? Mas a maioria de vocês,
+
+180
+00:10:58.660 --> 00:11:02.300
+eu acredito que vão estar rodando na mesma máquina na qual vocês mexem.
+
+181
+00:11:02.300 --> 00:11:04.180
+Vocês não vão estar criando uma VM separada.
+
+182
+00:11:04.180 --> 00:11:06.900
+Vocês podem estar utilizando o WSL com Windows ou
+
+183
+00:11:06.900 --> 00:11:09.000
+na própria máquina Linux de vocês mesmos.
+
+184
+00:11:09.380 --> 00:11:13.500
+Nesse caso, se for isso mesmo, o que vocês podem fazer aqui?
+
+185
+00:11:14.810 --> 00:11:26.480
+Aqui vem o pulo do gato, vocês vão poder fazer isso daqui. O que isso aqui significa?
+
+186
+00:11:28.670 --> 00:11:32.210
+É com isso daqui que você vai poder ter uma regra de
+
+187
+00:11:32.780 --> 00:11:36.360
+redirecionamento falando o seguinte, toda vez que eu jogar no meu browser,
+
+188
+00:11:36.500 --> 00:11:39.120
+toda vez que eu tentar resolver o DNS Kibana.local,
+
+189
+00:11:39.120 --> 00:11:43.280
+eu quero que você redirecione o tráfego para a minha interface localhost.
+
+190
+00:11:43.820 --> 00:11:47.160
+E dependendo do protocolo que você utilizar, se você utilizar o GAT,
+
+191
+00:11:47.530 --> 00:11:49.790
+ele vai ser redirecionado automaticamente para a porta 80,
+
+192
+00:11:50.030 --> 00:11:54.530
+e se você estiver utilizando o HTTPS, ele vai ser utilizando a porta 443,
+
+193
+00:11:54.650 --> 00:11:57.630
+que são justamente as portas nas
+
+194
+00:11:57.630 --> 00:12:01.810
+quais a gente mapeou o nosso Docker.
+
+195
+00:12:02.690 --> 00:12:07.750
+Lembram? Então, aqui qualquer request que chegue na porta 443,
+
+196
+00:12:07.790 --> 00:12:10.290
+eu vou redirecionar para a porta 30000 e 1 dos
+
+197
+00:12:10.290 --> 00:12:12.230
+meus containers que estão rodando o meu Kubernetes.
+
+198
+00:12:12.970 --> 00:12:16.270
+Toda vez que chegar na porta 80, eu vou redirecionar para a porta 30000.
+
+199
+00:12:17.030 --> 00:12:22.070
+Então, ou seja, a partir do momento que eu crio uma rota de DNS falando que
+
+200
+00:12:22.650 --> 00:12:27.570
+qualquer request que tenha esse DNS vai ser redirecionado para localhost.
+
+201
+00:12:27.730 --> 00:12:30.470
+eu estou criando um fluxo que vai, consequentemente,
+
+202
+00:12:30.470 --> 00:12:34.890
+sempre redirecionar esses requests para dentro do meu cluster Kubernetes,
+
+203
+00:12:35.150 --> 00:12:37.690
+para dentro do meu traffic que está lá configurado.
+
+204
+00:12:38.790 --> 00:12:44.330
+Então, aqui, de novo, se você estiver rodando na sua própria máquina,
+
+205
+00:12:44.370 --> 00:12:46.270
+o cluster Kubernetes, utilizando o WSL,
+
+206
+00:12:46.390 --> 00:12:49.790
+você vai fazer essa entrada aqui no seu etc host,
+
+207
+00:12:49.970 --> 00:12:53.490
+então o seu kibana .local .sdns vai começar a
+
+208
+00:12:53.490 --> 00:12:55.390
+resolver para o local host da sua máquina.
+
+209
+00:12:56.030 --> 00:12:59.290
+Porém, no meu caso, eu não estou rodando ele na mesma máquina,
+
+210
+00:12:59.350 --> 00:13:02.690
+então eu preciso especificar o IP da minha VM.
+
+211
+00:13:03.390 --> 00:13:06.110
+como eu estou fazendo aqui. Esse aqui é o IP da minha VM,
+
+212
+00:13:06.310 --> 00:13:08.930
+então toda vez que eu digitar kibana .local,
+
+213
+00:13:08.950 --> 00:13:12.690
+eu vou redirecionar o tráfego para o IP da minha VM que ela está rodando.
+
+214
+00:13:12.990 --> 00:13:16.610
+E eu vou conseguir seguir mais ou menos o mesmo fluxo. Então,
+
+215
+00:13:16.650 --> 00:13:20.590
+feito isso daqui, no meu caso eu não vou adicionar essa entrada.
+
+216
+00:13:23.540 --> 00:13:27.200
+Agora, se eu vier no meu browser, olha que legal.
+
+217
+00:13:28.350 --> 00:13:31.630
+Se eu digitar https kibana
+
+218
+00:13:32.810 --> 00:13:34.630
+.local,
+
+219
+00:13:37.200 --> 00:13:38.900
+Dar uma busca, perdão.
+
+220
+00:13:41.060 --> 00:13:42.420
+Kibana .local.
+
+221
+00:13:46.250 --> 00:13:47.850
+Não, de novo ele fez.
+
+222
+00:13:48.390 --> 00:13:50.170
+Ah, já está tentando redirecionar agora.
+
+223
+00:13:50.390 --> 00:13:53.010
+Ele vai me redirecionar, ele vai dar esse warning,
+
+224
+00:13:53.110 --> 00:13:54.970
+porque como eu mencionei anteriormente,
+
+225
+00:13:54.990 --> 00:13:58.560
+ele está utilizando um certificado auto -assinado,
+
+226
+00:13:58.640 --> 00:14:00.260
+então o browser vai reclamar,
+
+227
+00:14:00.260 --> 00:14:05.200
+isso é esperado. Você clica em Advanced e clica em Proceed. E olha só que legal,
+
+228
+00:14:05.340 --> 00:14:08.080
+ele conseguiu redirecionar meu tráfego para o Kibana que
+
+229
+00:14:08.080 --> 00:14:09.740
+está rodando lá no meu cluster Kubernetes.
+
+230
+00:14:10.930 --> 00:14:14.010
+Então, com essa lógica que nós aplicamos aqui,
+
+231
+00:14:14.130 --> 00:14:16.910
+nós vamos ter um fluxo mais ou menos o seguinte.
+
+232
+00:14:17.960 --> 00:14:22.640
+Nós vamos ter aqui a nossa máquina local.
+
+233
+00:14:25.720 --> 00:14:29.820
+Então, aqui vai ser o nosso host, certo? Nós vamos ter o nosso host aqui.
+
+234
+00:14:31.380 --> 00:14:33.920
+Perdão, deixa eu colocar aqui. A gente vai ter o nosso host aqui.
+
+235
+00:14:35.550 --> 00:14:36.610
+A gente vai ter,
+
+236
+00:14:37.390 --> 00:14:39.510
+eu estou falando no meu caso, tá? De vocês,
+
+237
+00:14:39.670 --> 00:14:42.590
+o host e a VM podem ser a mesma coisa, tá bom?
+
+238
+00:14:44.230 --> 00:14:46.490
+Mas no meu caso aqui eu vou ter a minha VM,
+
+239
+00:14:46.790 --> 00:14:53.750
+onde vai estar efetivamente rodando os meus containers. E dentro da minha VM, eu
+
+240
+00:14:54.710 --> 00:14:56.930
+vou ter aqui alguns containers rodando que vão
+
+241
+00:14:56.930 --> 00:15:00.270
+ser os containers do meu cluster Kubernetes.
+
+242
+00:15:01.010 --> 00:15:03.630
+Legal? Eu vou ter alguns containers aqui rodando.
+
+243
+00:15:06.430 --> 00:15:09.190
+E aqui para esses containers eu vou ter uma regra,
+
+244
+00:15:09.210 --> 00:15:13.970
+certo? Que qualquer tráfego que chegue na porta
+
+245
+00:15:14.580 --> 00:15:16.440
+443...
+
+246
+00:15:17.100 --> 00:15:21.400
+da VM vai ser redirecionado para
+
+247
+00:15:22.900 --> 00:15:24.680
+a porta, opa,
+
+248
+00:15:26.250 --> 00:15:27.530
+perdão, para
+
+249
+00:15:29.230 --> 00:15:32.010
+a porta 30 .000 da
+
+250
+00:15:32.520 --> 00:15:34.040
+minha VM, dos
+
+251
+00:15:35.190 --> 00:15:37.310
+Meus containers, perdão, dos meus containers. Então,
+
+252
+00:15:37.350 --> 00:15:40.270
+qualquer tráfego que chegue na porta 443 da VM
+
+253
+00:15:40.270 --> 00:15:42.530
+vai ser redirecionado para a porta 3001.
+
+254
+00:15:42.690 --> 00:15:46.630
+E qualquer tráfego que chegue na porta 80 da minha VM,
+
+255
+00:15:46.830 --> 00:15:51.240
+ela vai ser redirecionada para a porta, deixa
+
+256
+00:15:52.550 --> 00:15:54.150
+eu ver aqui, perdão,
+
+257
+00:15:58.030 --> 00:15:59.790
+Beleza, está sobrescrevendo, não tem problema.
+
+258
+00:16:00.310 --> 00:16:04.370
+Ele vai ser direcionado na porta 30000 do meu
+
+259
+00:16:04.370 --> 00:16:07.510
+container que está rodando dentro da minha VM. Beleza?
+
+260
+00:16:08.080 --> 00:16:12.920
+Então, esse aqui é o mapeamento. Então, se eu fizer um tráfego aqui,
+
+261
+00:16:14.080 --> 00:16:16.450
+então vamos supor que a minha VM é um cliente
+
+262
+00:16:16.450 --> 00:16:20.030
+e eu faço uma requisição aqui na porta 443,
+
+263
+00:16:20.130 --> 00:16:24.250
+a porta 443 vai redirecionar automaticamente isso para
+
+264
+00:16:24.250 --> 00:16:27.010
+a porta 3001 desse meu container.
+
+265
+00:16:28.500 --> 00:16:30.200
+Só que aí que vem a parte mais interessante.
+
+266
+00:16:30.240 --> 00:16:37.240
+Na porta 30001 desse container aqui, aqui dentro eu vou ter um pod que
+
+267
+00:16:41.080 --> 00:16:43.600
+vai estar rodando o meu traffic. E
+
+268
+00:16:46.700 --> 00:16:51.460
+nesse que vai estar rodando, opa, eu tenho um pod aqui que
+
+269
+00:16:54.530 --> 00:16:55.830
+vai estar rodando o meu traffic.
+
+270
+00:16:57.450 --> 00:17:00.010
+E nele eu vou poder criar algumas lógicas.
+
+271
+00:17:02.450 --> 00:17:07.330
+De redirecionamento. Para que qualquer requisição que chegue com um determinado DNS.
+
+272
+00:17:07.670 --> 00:17:12.150
+Eu consiga redirecionar aquele request para algum serviço específico
+
+273
+00:17:12.150 --> 00:17:13.530
+que está rodando no meu cluster Kubernetes.
+
+274
+00:17:14.210 --> 00:17:18.350
+E o legal aqui de tudo isso é que. Poxa, mas eu não tenho um servidor local DNS.
+
+275
+00:17:18.610 --> 00:17:22.910
+Como é que eu vou fazer isso? E aí que vem o pulo do gato de setar tudo isso daqui.
+
+276
+00:17:24.280 --> 00:17:27.420
+Os DNS no /etc/hosts dessa sua máquina.
+
+277
+00:17:27.840 --> 00:17:31.640
+Então essa VM aqui tem um IP associado.
+
+278
+00:17:32.000 --> 00:17:33.140
+Ela vai ter, por exemplo,
+
+279
+00:17:33.180 --> 00:17:39.100
+o IP 192.168.0.2.
+
+280
+00:17:39.700 --> 00:17:43.460
+E aqui no meu /etc/hosts é onde vai acontecer a mágica,
+
+281
+00:17:43.460 --> 00:17:45.280
+na qual eu posso falar o seguinte.
+
+282
+00:17:45.360 --> 00:17:47.080
+Então, eu quero que qualquer
+
+283
+00:17:47.080 --> 00:17:53.480
+request seja redirecionado para esse IP,
+
+284
+00:17:53.580 --> 00:17:55.940
+caso ele utilize o DNS, por exemplo,
+
+285
+00:17:55.980 --> 00:17:58.050
+kibana.local. Então,
+
+286
+00:17:58.110 --> 00:18:01.910
+a partir do momento agora que eu fizer esse request via kibana.local,
+
+287
+00:18:01.910 --> 00:18:06.330
+ele vai ser redirecionado aqui para esse IP, iniciando esse fluxo,
+
+288
+00:18:06.330 --> 00:18:09.570
+dependendo do protocolo utilizado, se for HTTPS ou HTTP.
+
+289
+00:18:10.310 --> 00:18:13.210
+Ele vai inicializar aqui esse fluxo, vai
+
+290
+00:18:13.760 --> 00:18:16.590
+redirecionar... vai chegar esse fluxo lá no traffic,
+
+291
+00:18:16.810 --> 00:18:19.010
+e lá no traffic eu vou ter alguma regra,
+
+292
+00:18:19.030 --> 00:18:21.550
+no caso aqui, se estivesse Kibana.local,
+
+293
+00:18:21.550 --> 00:18:24.050
+ele redirecionaria para o serviço que está rodando Kibana,
+
+294
+00:18:24.170 --> 00:18:26.530
+e assim redirecionaria para o meu serviço final,
+
+295
+00:18:26.770 --> 00:18:29.290
+simulando mais ou menos como se fosse o fluxo
+
+296
+00:18:29.290 --> 00:18:33.370
+de um cluster Kubernetes rodando em um Cloud Provider. Perfeito?
+
+297
+00:18:33.970 --> 00:18:36.370
+Então aqui nós temos nosso Kibana aqui de pé,
+
+298
+00:18:36.530 --> 00:18:39.070
+a gente pode utilizar o usuário padrão que se chama Elastic,
+
+299
+00:18:39.190 --> 00:18:43.590
+e a senha dele é justamente a senha que nós configuramos
+
+300
+00:18:44.710 --> 00:18:49.670
+na nossa variável de ambiente previamente, que a gente extraiu de uma secret.
+
+301
+00:18:50.250 --> 00:18:55.520
+Então, deixa eu clicar aqui para ver se ele me redireciona aqui de volta. Perfeito.
+
+302
+00:18:56.840 --> 00:19:00.680
+Deixa eu redirecionar para... Por que ele não está abrindo?
+
+303
+00:19:00.860 --> 00:19:02.240
+Ah, perfeito. Abriu aqui novamente.
+
+304
+00:19:02.800 --> 00:19:05.080
+Então, se eu der um echo agora, password,
+
+305
+00:19:05.520 --> 00:19:08.100
+que é justamente a variável onde a gente armazenou esse valor,
+
+306
+00:19:08.260 --> 00:19:10.240
+eu tenho aqui o valor da minha senha.
+
+307
+00:19:11.020 --> 00:19:12.720
+Basta eu copiar esse valor e vir aqui.
+
+308
+00:19:13.650 --> 00:19:16.670
+E consegui me autenticar normalmente aqui no meu Kibana.
+
+309
+00:19:20.020 --> 00:19:23.910
+Perfeito, estou autenticado aqui no meu Kibana e consegui
+
+310
+00:19:23.910 --> 00:19:26.390
+conectar o meu Kibana no meu cluster Elasticsearch.
+
+311
+00:19:26.770 --> 00:19:28.330
+Como a gente pode ver isso,
+
+312
+00:19:28.390 --> 00:19:31.910
+se eu vier aqui em DevTools e executar,
+
+313
+00:19:31.910 --> 00:19:36.050
+por exemplo, um comando de API chamado get cluster
+
+314
+00:19:37.780 --> 00:19:41.360
+health, exatamente o mesmo comando que nós executamos previamente.
+
+315
+00:19:42.220 --> 00:19:46.720
+A gente vai ver exatamente o mesmo resultado, o mesmo nome do cluster, status green,
+
+316
+00:19:46.880 --> 00:19:53.000
+número de nós três, número de data nodes três, e assim por diante. Perfeito? Então,
+
+317
+00:19:53.060 --> 00:19:56.460
+é assim que a gente consegue acessar o nosso Kibana.
+
+318
+00:19:56.740 --> 00:20:00.780
+Caso vocês queiram, vocês podem continuar utilizando o port forward,
+
+319
+00:20:01.020 --> 00:20:04.820
+não tem problema algum nisso, mas eu quis trazer esse outro método aqui.
+
+320
+00:20:05.440 --> 00:20:10.360
+de acesso, porque eu achei interessante trazer um poder de abstração,
+
+321
+00:20:10.540 --> 00:20:12.680
+mesmo não tendo um Cloud Provider aqui,
+
+322
+00:20:12.740 --> 00:20:16.000
+simulando realmente a utilização de um ingress para
+
+323
+00:20:16.000 --> 00:20:18.660
+esse acesso externo aos recursos do cluster.
+
+324
+00:20:18.840 --> 00:20:21.480
+Espero que vocês tenham gostado, vejo vocês na próxima aula.
+

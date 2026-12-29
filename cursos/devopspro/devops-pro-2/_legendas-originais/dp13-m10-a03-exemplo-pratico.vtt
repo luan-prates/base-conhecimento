@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.460
+Bom, então agora a nossa missão vai ser a seguinte.
+
+2
+00:00:02.700 --> 00:00:08.200
+Eu antes fiz a criação de um usuário utilizando o Ansible Playbook.
+
+3
+00:00:08.660 --> 00:00:13.100
+Mas o usuário, o nome do usuário que estava lá fixo, Fabrício Veronese,
+
+4
+00:00:13.180 --> 00:00:21.000
+o diretório que eu pegava a chave pública para colocar em Authorized Keys no servidor também estava fixo.
+
+5
+00:00:21.380 --> 00:00:26.320
+E eu tinha que, antes de executar o comando de criação da senha
+
+6
+00:00:26.320 --> 00:00:34.360
+criptografada para fazer o registro do usuário. Mas agora você sabe como fazer
+
+7
+00:00:34.360 --> 00:00:39.000
+isso de uma forma muito mais eficiente, de uma forma muito mais reaproveitável,
+
+8
+00:00:39.740 --> 00:00:45.120
+de uma forma muito mais parametrizável, utilizando variáveis e também o registro.
+
+9
+00:00:45.440 --> 00:00:50.980
+Então, vamos fazer isso agora de uma forma em que a gente consiga reaproveitar melhor
+
+10
+00:00:50.980 --> 00:00:53.820
+a criação de usuários com o playbook.
+
+11
+00:00:54.240 --> 00:00:56.380
+Então, deixa eu voltar aqui para a tela.
+
+12
+00:00:56.380 --> 00:01:00.820
+Eu tenho aqui o nosso playbook inicial, que eu não vou utilizar mais.
+
+13
+00:01:01.060 --> 00:01:02.640
+Vou remover esse cara.
+
+14
+00:01:03.040 --> 00:01:06.580
+E a gente vai fazer o seguinte, vai fazer aqui do absoluto zero.
+
+15
+00:01:06.880 --> 00:01:15.080
+Primeira coisa que eu vou colocar é o nome do meu playbook, então vai ser criação de usuário,
+
+16
+00:01:16.220 --> 00:01:28.040
+vou botar criação de usuário, certo? Vou botar aqui o acento, certo? Beleza, eu vou utilizar aqui os hosts Vou colocar all, vou trabalhar com todos os hosts
+
+17
+00:01:28.040 --> 00:01:31.760
+Vou utilizar aqui o remote user, o root
+
+18
+00:01:31.760 --> 00:01:34.940
+Vou trabalhar aqui com o usuário root
+
+19
+00:01:34.940 --> 00:01:39.660
+Porque eu tenho que escalar o privilégio na hora de criar o meu usuário
+
+20
+00:01:39.660 --> 00:01:43.680
+E também vou colocar aqui as minhas tasks
+
+21
+00:01:43.680 --> 00:01:44.780
+Certo?
+
+22
+00:01:50.320 --> 00:02:13.440
+e também vou colocar aqui as minhas tasks certo e a primeira task vai ser a instalação do pacote whois para eu poder eu vou utilizar o ansible.builtin.apt
+
+23
+00:02:13.440 --> 00:02:19.000
+que é para justamente fazer instalação de pacote já que eu tô utilizando o
+
+24
+00:02:19.000 --> 00:02:28.220
+ambiente ubuntu utilizando o gerenciador de pacotes apt. Então vem aqui, bota agora aqui o
+
+25
+00:02:28.220 --> 00:02:37.520
+name para botar o nome do pacote, que no caso é o whois, vou botar aqui o state dele, o estado que
+
+26
+00:02:37.520 --> 00:02:49.480
+eu quero desse pacote nas minhas máquinas como present, poderia não colocar aqui, porque é o default, mas eu quero setar, e eu vou também botar o update cache,
+
+27
+00:02:50.400 --> 00:03:06.480
+como true, porque eu quero que ele atualize a lista de repositórios das máquinas antes de fazer a instalação do Ruiz senão ele vai acabar não conseguindo fazer. Beleza então eu tenho já
+
+28
+00:03:06.480 --> 00:03:15.180
+aqui o pacote necessário para executar o mkpassword para gerar ali a senha que eu quero
+
+29
+00:03:15.180 --> 00:03:21.840
+setar direto ali no meu usuário então eu vou fazer o seguinte agora eu vou criar uma outra
+
+30
+00:03:21.840 --> 00:03:26.280
+teste utilizar um outro módulo aqui aqui para agora definir a senha.
+
+31
+00:03:26.400 --> 00:03:29.280
+Eu vou passar a senha que eu quero utilizar
+
+32
+00:03:29.280 --> 00:03:34.000
+e ele vai criptografar para mim utilizando o MK Password.
+
+33
+00:03:34.860 --> 00:03:38.500
+Então, eu vou passar a senha e ele vai criptografar para mim.
+
+34
+00:03:38.840 --> 00:03:40.480
+A senha eu sempre vou definir.
+
+35
+00:03:41.200 --> 00:03:48.400
+E esse comando, antes de criptografia, fazia fora né executava o comando fora copiava
+
+36
+00:03:48.400 --> 00:04:00.280
+e definia aqui direto na hora de criar o usuário então agora eu vou gerar a senha criptografada
+
+37
+00:04:00.280 --> 00:04:08.200
+certo dessa forma aqui então definir aqui o nome no caso deixa eu copiar aqui essa
+
+38
+00:04:08.200 --> 00:04:16.020
+parte o builtin vou colocar aqui e no caso eu vou executar aqui um comando shell e o
+
+39
+00:04:16.020 --> 00:04:27.780
+comando shell vai ser justamente o mkpassword no caso mkpasswd e aí eu vou botar aqui o method
+
+40
+00:04:27.780 --> 00:04:30.760
+que vai ser sh
+
+41
+00:04:30.760 --> 00:04:35.380
+traço 512 e aqui
+
+42
+00:04:35.380 --> 00:04:40.100
+já começa o reaproveitamento, que a senha, eu no caso vou utilizar
+
+43
+00:04:40.100 --> 00:04:43.980
+123456 como senha, mas eu não vou especificar aqui
+
+44
+00:04:43.980 --> 00:04:45.520
+direto, eu vou utilizar a variável quatro cinco seis como senha mas eu não vou especificar aqui direto né
+
+45
+00:04:45.520 --> 00:04:53.200
+eu vou utilizar a variável e a variável vai ser aqui a senha vou especificar minha senha aqui
+
+46
+00:04:53.200 --> 00:05:01.600
+direto beleza então feito isso já tem aqui o meu comando Shell só que eu quero o seguinte eu quero
+
+47
+00:05:01.600 --> 00:05:08.000
+pegar o resultado né do password na a criptografia gerada e utilizar para criar
+
+48
+00:05:08.000 --> 00:05:14.320
+o meu usuário então eu vou utilizar aqui o register para isso eu vou registrar esse
+
+49
+00:05:14.320 --> 00:05:23.800
+cara e vou botar o crypto underscore pwd vai ser a minha senha criptografada aqui que
+
+50
+00:05:23.800 --> 00:05:27.740
+eu vou utilizar como variável em segu seguida, o que eu vou fazer?
+
+51
+00:05:27.960 --> 00:05:47.500
+Eu vou criar o meu usuário, mas antes eu vou fazer oinho então eu vou utilizar aqui novamente o Ansible
+
+52
+00:05:47.500 --> 00:05:55.300
+built-in só que eu vou utilizar o debug e aqui eu quero ver qual vai ser aqui a senha que vai
+
+53
+00:05:55.300 --> 00:06:02.020
+ser gerada criptografada um ponto muito importante é o seguinte quando você vai trabalhar aqui com
+
+54
+00:06:02.020 --> 00:06:05.320
+as variáveis via template, você tem que colocar entre
+
+55
+00:06:05.320 --> 00:06:06.320
+chaves.
+
+56
+00:06:06.320 --> 00:06:08.060
+Se você não colocar, dá erro.
+
+57
+00:06:08.060 --> 00:06:12.320
+Eu vou até colocar aqui para ver que não funciona.
+
+58
+00:06:12.320 --> 00:06:18.620
+Inclusive aqui, você vê que já mudou a cor, inclusive, e não vai funcionar.
+
+59
+00:06:18.620 --> 00:06:21.340
+Então vamos ver aqui.
+
+60
+00:06:21.340 --> 00:06:27.020
+Eu vou executar aqui o comando novamente e olha lá ele já me diz aqui o erro, inclusive ele fala
+
+61
+00:06:27.020 --> 00:06:28.480
+você tem que botar
+
+62
+00:06:28.480 --> 00:06:30.760
+entre aspas, então vamos lá
+
+63
+00:06:30.760 --> 00:06:32.500
+vamos fazer da forma certa
+
+64
+00:06:32.500 --> 00:06:34.520
+faz certo que dá certo
+
+65
+00:06:34.520 --> 00:06:36.560
+vamos ver esse carinha agora
+
+66
+00:06:36.560 --> 00:06:37.680
+rodando
+
+67
+00:06:37.680 --> 00:06:41.160
+deixa eu ver o que aconteceu aqui
+
+68
+00:06:41.160 --> 00:06:43.100
+vou ter aqui coleção
+
+69
+00:06:43.100 --> 00:06:44.960
+teve algum problema
+
+70
+00:06:44.960 --> 00:06:56.820
+de sintaxe, deixa eu ver aqui se foi identação, name, state, update cache, aqui está a principal, ok.
+
+71
+00:06:57.580 --> 00:07:02.460
+Deixa eu ver se não foi a senha aqui, deixa eu já especificar aqui a minha senha.
+
+72
+00:07:02.460 --> 00:07:03.900
+especificar aqui a minha senha vars
+
+73
+00:07:03.900 --> 00:07:05.500
+eu vou colocar aqui
+
+74
+00:07:05.500 --> 00:07:07.780
+senha
+
+75
+00:07:07.780 --> 00:07:10.880
+1, 2, 3, 4, 5, 6
+
+76
+00:07:10.880 --> 00:07:12.100
+certo?
+
+77
+00:07:12.780 --> 00:07:14.280
+deixa eu ver se está certo aqui
+
+78
+00:07:14.280 --> 00:07:16.200
+ah, achei o erro aqui
+
+79
+00:07:16.200 --> 00:07:18.060
+faz certo que dá certo
+
+80
+00:07:18.060 --> 00:07:18.900
+é built
+
+81
+00:07:18.900 --> 00:07:21.320
+in
+
+82
+00:07:21.320 --> 00:07:22.800
+certo?
+
+83
+00:07:24.800 --> 00:07:30.760
+né, build in acerta aqui na putz
+
+84
+00:07:30.760 --> 00:08:06.380
+deixa eu fazer aqui detalhezinho pequeno vamos lá opa não está aqui digitando, deixa eu acertar aqui, agora sim, vamos lá, é ansible traço playbook, Playbook Agora foi
+
+85
+00:08:06.380 --> 00:08:11.080
+Foi o erro realmente de sintaxe aqui
+
+86
+00:08:11.080 --> 00:08:13.140
+Opa, cadê?
+
+87
+00:08:13.300 --> 00:08:14.240
+Tá aqui, ó
+
+88
+00:08:14.240 --> 00:08:18.840
+Tava com o D ao invés do T
+
+89
+00:08:18.840 --> 00:08:23.880
+Agora sim
+
+90
+00:08:23.880 --> 00:08:33.800
+Faz certo que dá certo Tá lá, funcionou aí aqui ó me mostra aqui a senha criptografada
+
+91
+00:08:33.800 --> 00:08:45.240
+no std out e no std outlines ele me mostra aqui então eu já tenho aqui a senha criptografada para poder utilizar.
+
+92
+00:08:45.620 --> 00:08:51.540
+Então, esse cara eu vou tirar, porque eu não vou precisar exibir aqui a senha.
+
+93
+00:08:51.800 --> 00:08:54.160
+Eu só quis realmente verificar.
+
+94
+00:08:54.800 --> 00:08:56.240
+Eu vou adicionar agora.
+
+95
+00:08:57.140 --> 00:09:00.640
+Deixa eu tirar aqui, para ficar melhor de visualizar.
+
+96
+00:09:01.500 --> 00:09:14.820
+Eu vou agora criar o usuário no Linux certo e aí eu vou utilizar o ansible built-in
+
+97
+00:09:14.820 --> 00:09:30.260
+na na building na ponto no caso aqui o user beleza e aqui é importante o seguinte eu vou especificar o name o nome do usuário vai
+
+98
+00:09:30.260 --> 00:09:49.480
+ser também uma variável no caso usuário e aqui eu vou especificar também o usuário é que no caso vai ser Fabrício Veronese. E agora eu consigo também adicionar aqui o shell,
+
+99
+00:09:50.160 --> 00:09:54.020
+qual vai ser o terminal que eu vou utilizar como padrão,
+
+100
+00:09:54.300 --> 00:09:56.100
+barra bin, barra bash.
+
+101
+00:09:56.580 --> 00:10:04.120
+Vou especificar aqui também que eu vou participar do groups sudo.
+
+102
+00:10:09.000 --> 00:10:15.720
+vou participar do grupo na tudo no caso também a penja na que eu tenho que juntar né vou fazer o apêndice desse grupo não vou sobre escrever e aqui o
+
+103
+00:10:15.720 --> 00:10:29.560
+péssimo hoje eu vou especificar na o resultado aqui do CryptoPWD passando o stdout.
+
+104
+00:10:30.020 --> 00:10:40.780
+Lembrando, eu tenho que pegar aqui o stdout, a saída aqui que vai ser justamente a senha.
+
+105
+00:10:40.780 --> 00:10:48.340
+Então agora eu já estou criando o usuário também mas eu vou fazer além
+
+106
+00:10:48.340 --> 00:11:14.640
+eu vou também criar aqui o meu diretório do ssh criar aqui o diretório ssh certo vou colocar aqui o path do meu do home né que vai ser o barra aí eu tenho
+
+107
+00:11:14.640 --> 00:11:23.940
+que também fazer a mesma coisa aqui barra home barra no caso aqui na colocar o usuário
+
+108
+00:11:36.060 --> 00:11:50.800
+aqui colocar o usuário certo colocar o ponto ssh criar o diretório e aí eu vou botar aqui o a faltou também aqui o módulo né vai ter que dar certo já não ia funcionar aqui a brincadeira colocar aqui file aqui no caso fazer
+
+109
+00:11:50.800 --> 00:12:11.880
+a indentação state aqui eu vou botar directory é um diretório vou colocar aqui o group que vai ser no caso o mesmo que o usuário certo vou botar aqui o
+
+110
+00:12:11.880 --> 00:12:26.500
+alunê e também vai ser o meu usuário e eu vou colocar aqui na recursivo igual a Recursivo Igual a Ele vai criar aqui de forma
+
+111
+00:12:26.500 --> 00:12:27.980
+Recursiva
+
+112
+00:12:27.980 --> 00:12:28.920
+Então
+
+113
+00:12:28.920 --> 00:12:31.380
+Eu agora venho aqui
+
+114
+00:12:31.380 --> 00:12:33.680
+Na criação do diretório
+
+115
+00:12:33.680 --> 00:12:34.540
+Em seguida
+
+116
+00:12:34.540 --> 00:12:37.520
+Vou pegar a minha chave SSH
+
+117
+00:12:37.520 --> 00:12:38.500
+Que está aqui local
+
+118
+00:12:38.500 --> 00:12:41.180
+E vou colocar lá no Autorizer de KISS
+
+119
+00:12:41.180 --> 00:12:43.500
+Para eu poder conseguir utilizar
+
+120
+00:12:43.500 --> 00:12:46.060
+Esse usuário que eu estou criando para acessar
+
+121
+00:12:46.060 --> 00:12:47.840
+a máquina remotamente.
+
+122
+00:12:48.020 --> 00:12:56.600
+Então, já coloco aqui, copiando o arquivo, ou melhor, a chave ssh.
+
+123
+00:12:57.600 --> 00:13:31.340
+Opa, a chave ssh e agora eu vou botar o ansible.builtin.copy dessa forma aqui eu vou botar aqui o src no no meu diretório aqui, no meu home local, barra home, Fabrício Veronese, barra ponto
+
+124
+00:13:31.340 --> 00:13:40.020
+ssh, barra aula, aula ponto pub, certo?
+
+125
+00:13:40.320 --> 00:13:45.980
+E aqui eu vou botar o destino, que vai barra, aí eu tenho que botar entre aspas,
+
+126
+00:13:46.120 --> 00:13:57.800
+eu vou utilizar o template, barra, home, opa, home, barra, aí eu vou utilizar o usuário,
+
+127
+00:13:59.340 --> 00:14:04.640
+aqui em seguida, vou botar o ponto, aqui eu posso utilizar, né?
+
+128
+00:14:04.640 --> 00:14:07.260
+Vamos facilitar a vida aqui né
+
+129
+00:14:07.260 --> 00:14:31.580
+posso fazer dessa forma aqui e pegar aqui ó ah no caso vou subir aqui para autorize-adquins aí dessa forma eu consigo
+
+130
+00:14:31.580 --> 00:14:50.800
+trabalhar aqui criando o usuário certo bom beleza então a usuário aqui tá Fabrício certo e agora eu vou colocar aqui o show voltar para o meu terminal
+
+131
+00:14:50.800 --> 00:14:56.820
+eu viro aqui pra ele e vou executar e vamos ver o que vai acontecer a ele não
+
+132
+00:14:56.820 --> 00:15:06.200
+funcionou o pacote o ii deixa eu ver o que aconteceu aqui. Problema de sentar.
+
+133
+00:15:06.340 --> 00:15:07.160
+Ah, olha lá.
+
+134
+00:15:07.420 --> 00:15:10.400
+Olha o nome do pacote que eu fiz besteira de novo.
+
+135
+00:15:12.080 --> 00:15:13.020
+Coloquei aqui.
+
+136
+00:15:13.180 --> 00:15:15.060
+Vamos botar pulando.
+
+137
+00:15:17.560 --> 00:15:18.240
+Beleza.
+
+138
+00:15:19.240 --> 00:15:20.320
+Tudo certo.
+
+139
+00:15:20.320 --> 00:15:21.320
+Vamos ver agora.
+
+140
+00:15:22.980 --> 00:15:24.580
+Faz certo que dá certo.
+
+141
+00:15:24.860 --> 00:15:29.180
+Bom, a princípio está funcionando então recapitulando aqui
+
+142
+00:15:29.180 --> 00:15:39.920
+ele vai pegar a senha que eu defini vai executar ali o comando o MK password né para criptografar
+
+143
+00:15:39.920 --> 00:15:47.680
+a senha que eu passei antes ele vai instalar o pacote ruiz nas máquinas vai gerar aqui ó a senha criptografada
+
+144
+00:15:47.680 --> 00:15:54.760
+vai criar o usuário vai criar o diretório SSH vai copiar a chave SSH da minha máquina local chave
+
+145
+00:15:54.760 --> 00:16:00.580
+pública da minha máquina local e vai adicionar lá no diretório do usuário para poder acessar
+
+146
+00:16:00.580 --> 00:16:08.400
+remotamente e aqui ó foi funcionou então agora se eu pegar um desses IPs aqui e colocar o comando
+
+147
+00:16:08.400 --> 00:16:09.420
+ssh
+
+148
+00:16:09.420 --> 00:16:16.140
+passando aqui, menos i, passando aqui
+
+149
+00:16:16.140 --> 00:16:19.820
+a minha chave pública, botando aqui
+
+150
+00:16:19.820 --> 00:16:24.140
+aula, no caso a chave privada, colocando o usuário
+
+151
+00:16:24.140 --> 00:16:28.900
+opa, o usuário no caso foi o fulano
+
+152
+00:16:28.900 --> 00:16:46.300
+passando aqui o fulano passando aqui né o cadê aqui o meu arroba Tomei uma surra aqui do teclado
+
+153
+00:16:46.300 --> 00:16:47.760
+Executo
+
+154
+00:16:47.760 --> 00:16:50.940
+Opa, permissão negada
+
+155
+00:16:50.940 --> 00:16:51.540
+Vamos
+
+156
+00:16:51.540 --> 00:16:53.860
+Botei aqui, foi a aula
+
+157
+00:16:53.860 --> 00:16:55.980
+SSH
+
+158
+00:16:55.980 --> 00:16:58.740
+Deixa eu ver aqui o que rolou
+
+159
+00:16:59.660 --> 00:17:02.640
+Foi aqui o fulano que eu usei
+
+160
+00:17:02.640 --> 00:17:03.940
+Foi o fulano
+
+161
+00:17:03.940 --> 00:17:27.440
+Beleza Aula pub foi aqui o fulano que eu usei, foi o fulano, beleza, aula pub, Fabrício Veronese, aqui no caso ele pegou o usuário, certo, vamos ver o que aconteceu permissão negada public key
+
+162
+00:17:27.440 --> 00:17:31.940
+vamos ver aqui o que rolou
+
+163
+00:17:31.940 --> 00:17:37.940
+ah aqui ó eu não botei o authorized kid
+
+164
+00:17:37.940 --> 00:17:50.760
+aqui acabou que eu tinha ela fulano acabou que eu fiz errado aqui algum motivo ele tirou autor a
+
+165
+00:17:50.760 --> 00:17:59.620
+invente a underscore certo autor a gente quis então que eu vou fazer executo de
+
+166
+00:17:59.620 --> 00:18:10.980
+novo aqui em esse book book vamos ver aqui ele vai fazer todo o processo de novo só que agora ele vai copiar a chave
+
+167
+00:18:10.980 --> 00:18:25.240
+vai instalar aqui o pacote vai gerar a minha senha gerou vai criar o usuário Olha lá, ele mudou Beleza Copiou
+
+168
+00:18:25.240 --> 00:18:28.680
+Vai copiar a chave lá para o diretório
+
+169
+00:18:28.680 --> 00:18:31.460
+Demora um pouquinho, né?
+
+170
+00:18:31.460 --> 00:18:32.820
+Porque ele está subindo a chave, beleza
+
+171
+00:18:32.820 --> 00:18:34.660
+Aí agora ele tem que funcionar
+
+172
+00:18:34.660 --> 00:18:36.380
+Vamos ver aqui
+
+173
+00:18:36.380 --> 00:18:38.920
+Olha lá, funcionou
+
+174
+00:18:38.920 --> 00:18:40.680
+VM03
+
+175
+00:18:40.680 --> 00:18:42.600
+Faz certo que dá certo
+
+176
+00:18:42.600 --> 00:18:47.140
+Então ele não tinha copiado a chave corretamente e aí não
+
+177
+00:18:47.140 --> 00:18:57.560
+tava funcionando certo se eu botar aqui o é mais lá usuário fulano então eu consegui criar agora de
+
+178
+00:18:57.560 --> 00:19:06.120
+uma forma muito mais reaproveitável posso parametrizar posso distribuir esse playbook e utilizar para criar vários usuários.
+
+179
+00:19:06.280 --> 00:19:07.880
+Inclusive, eu posso fazer o seguinte.
+
+180
+00:19:08.800 --> 00:19:12.420
+Eu posso vir aqui, Fabrício Veronese.
+
+181
+00:19:13.280 --> 00:19:16.700
+E agora, dou um exit aqui.
+
+182
+00:19:18.020 --> 00:19:19.960
+Posso executar aqui de novo.
+
+183
+00:19:20.440 --> 00:19:23.000
+E ele vai criar o usuário Fabrício Veronese.
+
+184
+00:19:24.160 --> 00:19:25.480
+Deixa ele terminar aqui.
+
+185
+00:19:25.780 --> 00:19:26.900
+Vai executar.
+
+186
+00:19:28.160 --> 00:19:30.860
+Instalação do pacote Ruiz.
+
+187
+00:19:31.120 --> 00:19:32.600
+No caso, ele já fez.
+
+188
+00:19:33.060 --> 00:19:35.320
+Vai gerar aqui a senha criptografada.
+
+189
+00:19:35.520 --> 00:19:36.200
+Olha lá, mudou.
+
+190
+00:19:36.680 --> 00:19:38.280
+Criou o usuário no Linux.
+
+191
+00:19:39.120 --> 00:19:39.720
+Beleza.
+
+192
+00:19:40.340 --> 00:19:42.420
+Criou aqui o diretório SSH.
+
+193
+00:19:42.600 --> 00:19:46.380
+Copiou a chave SSH.
+
+194
+00:19:50.800 --> 00:19:58.800
+E agora eu consigo ter os dois usuários. Eu posso autenticar tanto com o fulano, quanto também, vendo aqui, Fabrício Veronese.
+
+195
+00:19:59.640 --> 00:20:00.440
+Executo.
+
+196
+00:20:02.060 --> 00:20:12.660
+Está lá, Fabrício Veronese VM03. que eu executo e tal a luz veronês vm03 então aqui eu consegui criar mudando só aqui o meu
+
+197
+00:20:12.660 --> 00:20:16.760
+parâmetro e se eu quisesse colocar a linha de comando e a funcionar da mesma
+

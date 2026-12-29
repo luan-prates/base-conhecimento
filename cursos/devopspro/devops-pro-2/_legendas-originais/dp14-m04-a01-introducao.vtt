@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.180
+Bom, então agora vamos entender um pouquinho mais sobre um ponto fundamental quando a gente fala de AWS.
+
+2
+00:00:06.860 --> 00:00:12.000
+Nós vamos falar agora sobre criação de usuários, gerenciamento de permissão,
+
+3
+00:00:12.100 --> 00:00:18.260
+nós vamos falar sobre o Identity Access Manager, ou também chamado de IAM.
+
+4
+00:00:18.260 --> 00:00:24.560
+Esse cara aqui é fundamental você entender quando você está começando na AWS.
+
+5
+00:00:24.560 --> 00:00:32.880
+É fundamental você entender quando você está começando na AWS. Se você olhar aqui no meu painel da AWS, se você olhar aqui no console web da AWS,
+
+6
+00:00:33.540 --> 00:00:41.020
+eu criei aqui a minha conta e tenho aqui o meu usuário Fabrício Veronese.
+
+7
+00:00:41.460 --> 00:00:42.440
+Só que o que acontece?
+
+8
+00:00:43.260 --> 00:00:47.840
+Esse usuário aqui é o usuário root, é o usuário raiz da minha conta.
+
+9
+00:00:48.360 --> 00:00:56.240
+E para você conseguir trabalhar com a AWS da maneira correta, não é recomendado que você utilize esse usuário root.
+
+10
+00:00:56.240 --> 00:01:04.660
+Porque esse usuário root tem acesso a todas as informações da sua conta, inclusive dados financeiros.
+
+11
+00:01:04.640 --> 00:01:04.800
+as informações da sua conta, inclusive dados financeiros.
+
+12
+00:01:13.220 --> 00:01:17.320
+Se eu entrar aqui em Big, em Dashboard, eu tenho aqui todos os dados financeiros referentes à minha conta. E normalmente quando você está trabalhando, ou está trabalhando com uma equipe,
+
+13
+00:01:17.400 --> 00:01:24.680
+você não quer que necessariamente a pessoa que está administrando a infraestrutura tenha acesso a dados financeiros.
+
+14
+00:01:24.780 --> 00:01:25.580
+Não faz sentido.
+
+15
+00:01:26.100 --> 00:01:30.600
+Quem tem que ter acesso financeiro é você que é o usuário raiz.
+
+16
+00:01:30.600 --> 00:01:39.000
+Então, por isso que a gente vai aprender primeiro essa parte de gerenciamento de identidade.
+
+17
+00:01:39.340 --> 00:01:46.160
+E eu tenho alguns conceitos chaves quando a gente fala no IAM, que é o Identity e Access Manager.
+
+18
+00:01:46.460 --> 00:01:55.800
+Eu tenho o conceito de User, eu tenho o conceito de Grupo, tenho o conceito de Role e tenho o conceito de Policy.
+
+19
+00:01:56.260 --> 00:02:01.400
+Vamos começar aqui pelo último. Vamos falar primeiro sobre a Policy.
+
+20
+00:02:01.400 --> 00:02:28.200
+A Policy é um objeto que define os acessos e os recursos da AWS. Ou seja, a policy é que vai determinar se o usuário, o grupo ou a role vai ter acesso a um determinado serviço ou a um determinado objeto da AWS. A policy pode ser vinculada a um user, a um grupo ou uma role.
+
+21
+00:02:28.380 --> 00:02:36.480
+Acabei dando um spoiler agora quando estava explicando. E a policy, ela nada mais é do que um
+
+22
+00:02:36.480 --> 00:02:47.080
+arquivo JSON. Então, a construção de uma policy, ela é baseada em arquivos JSON. Você pode utilizar policies que já existem
+
+23
+00:02:47.080 --> 00:02:50.780
+ou você pode utilizar as suas.
+
+24
+00:02:50.860 --> 00:02:53.460
+Você pode criar a sua estrutura de policy.
+
+25
+00:02:53.980 --> 00:02:56.940
+Pô, Fabrício, então já tem policies existentes?
+
+26
+00:02:57.020 --> 00:02:59.600
+Eu já posso utilizar algumas pré-determinadas?
+
+27
+00:03:00.020 --> 00:03:00.400
+Pode.
+
+28
+00:03:01.020 --> 00:03:11.840
+Você pode e você vai ter isso no seu dashboard. Esse cara aqui é a listagem de políticas de policies que você tem disponíveis.
+
+29
+00:03:12.020 --> 00:03:21.300
+Então eu tenho aqui Administrator Access, você tem o Power User Access, Read Only Access.
+
+30
+00:03:21.280 --> 00:03:21.480
+Read-only access.
+
+31
+00:03:21.480 --> 00:03:24.860
+Você tem diversas policies que você pode utilizar.
+
+32
+00:03:24.840 --> 00:03:25.780
+Cara, você tem diversas policies que você pode utilizar.
+
+33
+00:03:29.760 --> 00:03:30.080
+E se você expandir essa policy, cada uma delas,
+
+34
+00:03:32.000 --> 00:03:32.820
+a gente vai fazer isso daqui a pouquinho,
+
+35
+00:03:36.360 --> 00:03:37.140
+você vai ver essa estrutura aqui de JSON.
+
+36
+00:03:39.460 --> 00:03:40.200
+E o que significa essa estrutura?
+
+37
+00:03:44.720 --> 00:03:51.740
+Essa estrutura vai ter ali a versão, o versionamento, vai ter o statement, que é justamente a lista de permissões que você vai dar.
+
+38
+00:03:52.180 --> 00:03:57.000
+E essas permissões, ela tem aqui alguns campos que você vai preencher.
+
+39
+00:03:57.420 --> 00:03:58.940
+Que é, primeiro, o efeito.
+
+40
+00:03:59.240 --> 00:04:06.560
+Você vai dizer se é um efeito de permissão ou de negação. Você pode botar aqui um allow ou deny,
+
+41
+00:04:06.980 --> 00:04:11.740
+que você vai, na verdade, remover ali o acesso
+
+42
+00:04:11.740 --> 00:04:15.240
+a algum determinado objeto ou um conjunto de objetos.
+
+43
+00:04:15.840 --> 00:04:21.360
+Você tem as ações, que é justamente quais ações que você quer dar.
+
+44
+00:04:21.760 --> 00:04:25.640
+Permissão ou você quer dar ali a negação de acesso e
+
+45
+00:04:25.640 --> 00:04:31.280
+aí aqui no caso você pode utilizar é o asterisco pra você generalizar você
+
+46
+00:04:31.280 --> 00:04:39.240
+consegue utilizar aqui de forma wildcard onde você coloca que é esse cara aqui
+
+47
+00:04:39.240 --> 00:04:46.940
+essa policy ela vai ter o efeito de permissão de todas as ações referentes a um S3.
+
+48
+00:04:47.460 --> 00:04:50.000
+E aí você pode também colocar de forma separada,
+
+49
+00:04:50.700 --> 00:04:53.340
+onde você dá aqui a ação de Get,
+
+50
+00:04:53.740 --> 00:04:57.160
+que é para você obter um determinado objeto,
+
+51
+00:04:57.540 --> 00:05:01.460
+para você listar, para você criar e por aí vai.
+
+52
+00:05:01.560 --> 00:05:03.620
+Você pode colocar diversas ações.
+
+53
+00:05:04.040 --> 00:05:07.100
+E o Resource, que no caso é o recurso que você vai
+
+54
+00:05:07.100 --> 00:05:11.900
+dar permissão ou não. Pô, Fabrício, mas como é que eu defino esse
+
+55
+00:05:11.900 --> 00:05:15.840
+recurso? A Amazon, a AWS, ela tem uma
+
+56
+00:05:15.840 --> 00:05:19.780
+estrutura de nomeação que é chamada de Amazon
+
+57
+00:05:19.780 --> 00:05:23.220
+Resource Name, que é a nomeação de recursos
+
+58
+00:05:23.220 --> 00:05:28.420
+na AWS, na Amazon, onde você tem essa estrutura aqui, ó,
+
+59
+00:05:28.420 --> 00:05:47.600
+o ARN, partition, service, região, account ID, resource ID, certo? Esses caras, essa estrutura aqui vai definir qual vai ser o resource name que você vai utilizar.
+
+60
+00:05:49.240 --> 00:05:53.680
+E aí, cada um deles significa um elemento na AWS.
+
+61
+00:05:53.800 --> 00:05:59.920
+O partition representa qual é o grupo de região que a sua conta pertence.
+
+62
+00:05:59.920 --> 00:06:03.800
+Hoje você pode utilizar três tipos diferentes de região.
+
+63
+00:06:04.080 --> 00:06:06.900
+A AWS, que são as regiões da AWS.
+
+64
+00:06:07.140 --> 00:06:11.400
+As regiões da AWS na China, que é o AWS-CN.
+
+65
+00:06:11.900 --> 00:06:17.400
+O AWS-US-GOV, que são regiões governamentais da AWS.
+
+66
+00:06:17.840 --> 00:06:24.940
+Basicamente, se você não está na China, se você não está trabalhando ali para um órgão do governo que tem a região na AWS,
+
+67
+00:06:28.600 --> 00:06:29.180
+você vai utilizar o AWS puro.
+
+68
+00:06:32.340 --> 00:06:36.080
+Depois você tem o service, que é o nome do serviço que identifica o produto na AWS. Depois vai ter a região,
+
+69
+00:06:36.260 --> 00:06:40.060
+que vai ser ali o código da região, o account ID,
+
+70
+00:06:40.280 --> 00:06:44.040
+que vai ser o ID da sua conta na AWS e o
+
+71
+00:06:44.040 --> 00:06:45.700
+resource type, que vai ser o tipo de sua conta na AWS e o resource type, certo?
+
+72
+00:06:45.740 --> 00:06:47.260
+Que vai ser o tipo de recurso.
+
+73
+00:06:47.580 --> 00:06:51.680
+Em seguida, você vai ter o resource ID, que é o nome do recurso.
+
+74
+00:06:51.780 --> 00:06:56.120
+Sendo que alguns recursos, eles incluem também o recurso pai
+
+75
+00:06:56.120 --> 00:07:00.320
+no formato onde você coloca o sub-resource type, né?
+
+76
+00:07:00.420 --> 00:07:06.440
+O sub-tipo de recurso, e depois o recurso em si.
+
+77
+00:07:06.840 --> 00:07:13.440
+Você pode ter outro recurso em seguida, ou você pode colocar ele todo completo.
+
+78
+00:07:13.720 --> 00:07:20.860
+Um exemplo aqui, alguns exemplos na verdade, é esse aqui, onde eu tenho o AWS,
+
+79
+00:07:21.400 --> 00:07:27.900
+eu tenho aqui o tipo que é o IAM eu tenho o meu account ID, eu tenho aqui depois o
+
+80
+00:07:27.900 --> 00:07:32.360
+qual é o resource, que no caso vai ser o user e o nome do usuário
+
+81
+00:07:32.360 --> 00:07:36.040
+aí eu tenho aqui também para VPC, tenho aqui também para
+
+82
+00:07:36.040 --> 00:07:40.420
+usuários e para grupo, e aqui é a mesma coisa, eu posso botar aqui o yield card
+
+83
+00:07:40.420 --> 00:07:43.760
+para representar aqui que eu estou querendo pegar
+
+84
+00:07:43.760 --> 00:07:48.260
+todos os recursos daquele tipo, certo?
+
+85
+00:07:48.840 --> 00:07:56.260
+Depois que eu tenho definido a minha política, a minha policy, eu vou definir também os
+
+86
+00:07:56.260 --> 00:07:58.740
+meus usuários, os meus users.
+
+87
+00:07:59.140 --> 00:08:00.800
+E o que é usuário?
+
+88
+00:08:00.920 --> 00:08:02.180
+Usuário é um usuário.
+
+89
+00:08:02.580 --> 00:08:07.340
+Vai ser você, vai ser alguém da sua equipe, vai ser o profissional DevOps.
+
+90
+00:08:07.860 --> 00:08:12.420
+E aí você pode ter diversos usuários, como eu tenho aqui. Dev1, Dev2,
+
+91
+00:08:12.580 --> 00:08:16.500
+tem o Ops1, tem o Dev3 e tem o Ops2.
+
+92
+00:08:16.500 --> 00:08:20.980
+E aí você vai criar eles individualmente.
+
+93
+00:08:21.080 --> 00:08:24.560
+Chegou uma pessoa nova na sua equipe, você vai lá e vai criar
+
+94
+00:08:24.560 --> 00:08:30.620
+um user, vai criar um usuário para essa pessoa. Não compartilhe usuários quando a
+
+95
+00:08:30.620 --> 00:08:35.420
+gente fala em serviço de nuvem. Isso daí é um dos princípios básicos de
+
+96
+00:08:35.420 --> 00:08:40.940
+segurança. Se você, cara, cria um usuário coringa para todo mundo utilizar, brother,
+
+97
+00:08:40.940 --> 00:08:48.220
+para com esse negócio. Vai lá e cria os usuários individualmente certo e cara
+
+98
+00:08:48.220 --> 00:08:54.500
+quando a gente tem ali é diversas pessoas trabalhando na nossa equipe é muito comum a
+
+99
+00:08:54.500 --> 00:09:00.700
+gente criar também grupos de usuário né então eu vou ter aí diversos profissionais diversos
+
+100
+00:09:00.700 --> 00:09:06.100
+usuários trabalhando como desenvolvedores faz muito sentido agrupar esses profissionais
+
+101
+00:09:06.100 --> 00:09:13.760
+em grupos de desenvolvedores, grupos de operação, grupos de DevOps, grupos de engenheiros de
+
+102
+00:09:13.760 --> 00:09:15.540
+cloud e por aí vai.
+
+103
+00:09:15.680 --> 00:09:19.700
+Então, crie sempre o usuário e depois crie o grupo.
+
+104
+00:09:20.180 --> 00:09:20.840
+Por que isso?
+
+105
+00:09:20.900 --> 00:09:22.840
+Para facilitar a organização.
+
+106
+00:09:22.840 --> 00:09:26.640
+Eu vou mostrar depois isso na prática aqui, certo?
+
+107
+00:09:27.360 --> 00:09:35.560
+E aí, entra um outro elemento do IAM que muita gente tem dúvida, que são as roles.
+
+108
+00:09:36.080 --> 00:09:37.780
+O que é uma role?
+
+109
+00:09:37.780 --> 00:09:43.500
+A role é a permissão que você dá a um serviço da AWS.
+
+110
+00:09:43.740 --> 00:09:47.340
+Mas, Fabrício, o que é um serviço na AWS?
+
+111
+00:09:48.120 --> 00:09:53.700
+Qualquer elemento que você cria na AWS, ele pode ser considerado um serviço.
+
+112
+00:09:53.800 --> 00:09:56.360
+Por exemplo, você criou uma instância EC2,
+
+113
+00:09:56.940 --> 00:10:00.000
+você criou uma máquina virtual na AWS.
+
+114
+00:10:00.000 --> 00:10:04.780
+Ela é um serviço e você pode vincular uma role para esse cara.
+
+115
+00:10:05.040 --> 00:10:07.160
+Mas, Fabrício, por que eu faria isso?
+
+116
+00:10:07.320 --> 00:10:11.580
+Por que eu criaria uma role para vincular a uma máquina virtual?
+
+117
+00:10:11.760 --> 00:10:13.020
+Qual o sentido disso?
+
+118
+00:10:13.500 --> 00:10:15.500
+Vamos lá, imagina o seguinte cenário.
+
+119
+00:10:15.760 --> 00:10:20.320
+Você tem ali uma máquina virtual que está rodando um Jenkins,
+
+120
+00:10:20.620 --> 00:10:26.600
+que está rodando a ferramenta de pipeline CICD da empresa.
+
+121
+00:10:26.980 --> 00:10:32.060
+Se você está trabalhando com Kubernetes, se você está trabalhando com execução de containers,
+
+122
+00:10:32.580 --> 00:10:37.300
+provavelmente essa pipeline CICD, essa ferramenta Jenkins,
+
+123
+00:10:37.300 --> 00:10:42.200
+vai ter que subir imagens de containers para um ECR.
+
+124
+00:10:42.960 --> 00:10:44.940
+Então, o que vai acontecer?
+
+125
+00:10:49.660 --> 00:10:57.940
+containers para um ECR. Então, o que vai acontecer? Essa máquina virtual, ela precisa ter acesso a um serviço ECR, a o seu repositório de imagens de containers da AWS, é uma instância, um serviço
+
+126
+00:10:57.940 --> 00:11:07.620
+específico, certo? É aí que entra a role, por quê? Porque você vai criar uma role, vincular essa máquina EC2 para quê?
+
+127
+00:11:07.960 --> 00:11:15.140
+Para que você pegue uma policy de permissão de acesso ao SR e vincula esse cara.
+
+128
+00:11:15.560 --> 00:11:18.340
+Então, é para isso que serve a role.
+
+129
+00:11:18.340 --> 00:11:25.280
+Para que você comece a dar permissão de acesso de um serviço a outro da AWS.
+
+130
+00:11:25.720 --> 00:11:31.640
+Nesse caso aqui, que a EC2, a máquina virtual que está rodando a sua ferramenta de pipeline,
+
+131
+00:11:31.640 --> 00:11:40.100
+se a ICD tem a permissão de subir uma imagem na sua máquina, ou melhor, no seu repositório SCR,
+
+132
+00:11:40.220 --> 00:11:42.260
+no seu Elastic Container Rage.
+
+133
+00:11:42.360 --> 00:11:50.120
+A gente vai ver muito disso na prática, quando nós trabalharmos lá com a construção de pipelines CICD,
+
+134
+00:11:50.360 --> 00:11:52.380
+subindo no Cluster Kubernetes.
+
+135
+00:11:52.500 --> 00:11:55.740
+O Kubernetes utiliza também esse conceito de role
+
+136
+00:11:55.740 --> 00:11:59.800
+para trabalhar ali com os nós do Cluster Kubernetes.
+
+137
+00:12:00.560 --> 00:12:03.440
+A gente vai ver bastante isso aqui, certo?
+

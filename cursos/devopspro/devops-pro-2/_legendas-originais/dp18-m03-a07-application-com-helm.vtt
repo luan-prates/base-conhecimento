@@ -1,0 +1,706 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+Então agora vamos criar aqui uma application utilizando o tool de Helm,
+
+2
+00:00:06.860 --> 00:00:11.020
+para poder criar ali o deploy de uma aplicação, de uma ferramenta,
+
+3
+00:00:11.180 --> 00:00:14.140
+utilizando o Helm e o Argo CD gerenciando.
+
+4
+00:00:14.580 --> 00:00:18.800
+É importante que você entenda e saiba como funciona o Helm,
+
+5
+00:00:18.960 --> 00:00:21.860
+o principal gerenciador de pacotes para a Kubernetes.
+
+6
+00:00:22.380 --> 00:00:26.320
+Se você não conhece o real me no curso de kubernetes
+
+7
+00:00:26.320 --> 00:00:33.320
+aplicações eu falo mais sobre o real me como ele funciona então confere lá fechado eu não vou entrar
+
+8
+00:00:33.320 --> 00:00:40.700
+aqui em detalhes do real me então vamos aqui direto para prática como exemplo aqui para a
+
+9
+00:00:40.700 --> 00:00:45.840
+nossa para nossa application do argo c CD eu vou utilizar aqui um
+
+10
+00:00:45.840 --> 00:00:47.600
+deploy do Prometheus, então
+
+11
+00:00:47.600 --> 00:00:50.000
+eu vou pegar ali um chart
+
+12
+00:00:50.000 --> 00:00:51.820
+que faz a instalação do
+
+13
+00:00:51.820 --> 00:00:53.740
+Prometheus aqui no meu ambiente e vou
+
+14
+00:00:53.740 --> 00:00:55.960
+utilizar ele, então aqui
+
+15
+00:00:55.960 --> 00:00:57.960
+eu vou fazer o seguinte, eu vou criar
+
+16
+00:00:57.960 --> 00:00:59.580
+um novo manifesto
+
+17
+00:00:59.580 --> 00:01:01.960
+app prometheus.yaml
+
+18
+00:01:02.780 --> 00:01:03.600
+ok
+
+19
+00:01:03.600 --> 00:01:05.840
+e essa parte inicial aqui
+
+20
+00:01:05.840 --> 00:01:07.540
+Eu vou até copiar, tá?
+
+21
+00:01:07.660 --> 00:01:09.980
+O API version, o kind, porque vai ser tudo
+
+22
+00:01:09.980 --> 00:01:11.740
+Bem parecido
+
+23
+00:01:11.740 --> 00:01:14.100
+Tirando aqui o nome, claro
+
+24
+00:01:14.100 --> 00:01:16.400
+Vou botar aqui Prometheus
+
+25
+00:01:16.400 --> 00:01:17.320
+Certo?
+
+26
+00:01:17.920 --> 00:01:19.240
+E aqui no caso
+
+27
+00:01:19.240 --> 00:01:21.900
+O namespace vai ser ArgoCG, beleza
+
+28
+00:01:21.900 --> 00:01:23.860
+E aqui eu vou deixar o spec
+
+29
+00:01:23.860 --> 00:01:26.060
+E a gente vai começar a desenvolver daqui.
+
+30
+00:01:26.540 --> 00:01:28.160
+Como eu vou trabalhar com o Helm,
+
+31
+00:01:28.300 --> 00:01:34.380
+é importante eu saber em qual repositório eu tenho armazenado o meu chart,
+
+32
+00:01:34.520 --> 00:01:38.000
+que é a base para poder trabalhar com o Helm.
+
+33
+00:01:38.160 --> 00:01:39.980
+Tudo que eu vou criar a partir do Helm,
+
+34
+00:01:39.980 --> 00:01:44.300
+eu tenho que utilizar um chart que está armazenado em um repositório.
+
+35
+00:01:44.400 --> 00:01:47.180
+De novo, se você quiser mais detalhes sobre Helm,
+
+36
+00:01:47.180 --> 00:01:50.120
+tem lá no Kubernetes Aplicações.
+
+37
+00:01:50.600 --> 00:01:54.620
+Então, aqui no nosso exemplo, eu já tenho um repositório
+
+38
+00:01:54.620 --> 00:01:58.220
+e o link dele vai estar aí embaixo, tá?
+
+39
+00:01:58.640 --> 00:01:59.640
+No vídeo.
+
+40
+00:02:00.320 --> 00:02:03.020
+E aí eu vou utilizar esse carinha aqui.
+
+41
+00:02:03.220 --> 00:02:08.320
+Ele está no Artifact Hub, que é hoje o principal centralizador,
+
+42
+00:02:08.480 --> 00:02:12.480
+repositório de repositórios e de charts com o Helm.
+
+43
+00:02:12.480 --> 00:02:17.580
+E aqui eu vou utilizar justamente o Prometheus Community,
+
+44
+00:02:17.720 --> 00:02:24.580
+que é um repositório do próprio Prometheus e utilizando o chart do Prometheus Community, certo?
+
+45
+00:02:24.580 --> 00:02:25.060
+Prometheus e utilizando o chart do Prometheus Community, certo?
+
+46
+00:02:31.100 --> 00:02:38.340
+Para saber o endereço exato que eu vou utilizar aqui na definição da minha application, eu tenho aqui no install, eu tenho aqui o endereço completo do
+
+47
+00:02:38.340 --> 00:02:45.980
+repositório. Então, ao invés de eu executar aqui um realm, add o repositório,
+
+48
+00:02:46.220 --> 00:02:49.060
+o add repo, ou melhor, o repo add,
+
+49
+00:02:49.500 --> 00:02:53.180
+eu vou pegar aqui esse cara e vou definir na minha application.
+
+50
+00:02:53.880 --> 00:02:58.620
+Então, para isso, eu já venho aqui e volto no meu manifesto
+
+51
+00:02:58.620 --> 00:03:01.720
+e eu vou fazer aqui toda a criação.
+
+52
+00:03:02.340 --> 00:03:04.520
+Já tem aqui o spec declarado.
+
+53
+00:03:04.520 --> 00:03:09.820
+Vou colocar aqui o project, que eu acabei tirando, certo?
+
+54
+00:03:09.820 --> 00:03:16.300
+E agora eu vou botar aqui o meu source, que é a minha base de verdade.
+
+55
+00:03:16.680 --> 00:03:22.240
+Antes, aqui o meu repo URL, eu utilizei o Git.
+
+56
+00:03:22.640 --> 00:03:24.160
+Eu coloquei um repositório Git.
+
+57
+00:03:24.480 --> 00:03:28.940
+Mas a gente até viu na configuração visual, na interface gráfica,
+
+58
+00:03:29.280 --> 00:03:33.160
+que eu posso utilizar um repositório Helm também.
+
+59
+00:03:33.420 --> 00:03:41.800
+Então aqui no caso o RAPORL entra aqui como sendo exatamente o que eu peguei lá.
+
+60
+00:03:41.800 --> 00:03:45.200
+Eu acho que eu copiei até errado, ou melhor, eu acho que eu não copiei. Eu acho que eu copiei até errado. Eu acho que eu não copiei.
+
+61
+00:03:45.860 --> 00:03:47.660
+Eu estava copiando aqui
+
+62
+00:03:47.660 --> 00:03:49.080
+o original aqui.
+
+63
+00:03:49.820 --> 00:03:51.780
+Então, beleza. Vou pegar aqui.
+
+64
+00:03:52.680 --> 00:03:53.960
+Ok. Agora sim.
+
+65
+00:03:53.960 --> 00:03:55.460
+Então, eu vou colocar
+
+66
+00:03:55.460 --> 00:03:57.600
+o repositório que eu vou
+
+67
+00:03:57.600 --> 00:03:59.760
+utilizar. Depois,
+
+68
+00:04:00.080 --> 00:04:01.880
+aqui em seguida, eu preciso
+
+69
+00:04:01.880 --> 00:04:03.780
+definir qual vai ser
+
+70
+00:04:03.780 --> 00:04:05.460
+o chart, qual
+
+71
+00:04:05.460 --> 00:04:08.100
+o chart que eu vou utilizar
+
+72
+00:04:08.100 --> 00:04:09.980
+aqui pro meu projeto
+
+73
+00:04:09.980 --> 00:04:11.760
+e aí no caso
+
+74
+00:04:11.760 --> 00:04:13.620
+eu vou vir aqui, ó
+
+75
+00:04:13.620 --> 00:04:16.100
+e eu vou pegar o Prometheus
+
+76
+00:04:16.100 --> 00:04:17.700
+ah Fabrício, mas não é o Prometheus
+
+77
+00:04:17.700 --> 00:04:19.940
+Community? Não, Prometheus Community é o
+
+78
+00:04:19.940 --> 00:04:21.580
+nome aqui do repositório
+
+79
+00:04:21.580 --> 00:04:23.580
+no comando, eu vou pegar esse
+
+80
+00:04:23.580 --> 00:04:27.500
+último aqui, depois da barra então vem aqui
+
+81
+00:04:27.500 --> 00:04:36.320
+beleza o chart vai ser esse aqui agora eu preciso definir também qual é o target revision né Qual
+
+82
+00:04:36.320 --> 00:04:45.840
+é a versão que eu tô utilizando aqui desse chart no caso tem aqui ó a versão 25.30.1
+
+83
+00:04:45.840 --> 00:04:48.020
+inclusive aqui no install ele aparece
+
+84
+00:04:48.020 --> 00:04:49.780
+25.30.1
+
+85
+00:04:49.780 --> 00:04:52.100
+então aqui o meu target revision
+
+86
+00:04:52.100 --> 00:04:53.940
+vai ser
+
+87
+00:04:53.940 --> 00:04:54.540
+o
+
+88
+00:04:54.540 --> 00:04:57.740
+25.30.1
+
+89
+00:04:57.740 --> 00:04:59.940
+dependendo do momento que você está usando
+
+90
+00:04:59.940 --> 00:05:01.640
+aqui o vídeo, que você está assistindo
+
+91
+00:05:01.640 --> 00:05:03.520
+pode ter uma versão mais atual
+
+92
+00:05:03.520 --> 00:05:06.340
+então você pode testar a versão mais atual, não tem problema nenhum.
+
+93
+00:05:06.580 --> 00:05:10.360
+Se você quiser utilizar uma versão anterior para manter a compatibilidade
+
+94
+00:05:10.360 --> 00:05:12.280
+com o seu ambiente, não tem problema nenhum.
+
+95
+00:05:12.420 --> 00:05:15.980
+O importante é você colocar aqui uma versão,
+
+96
+00:05:16.140 --> 00:05:19.380
+senão ele vai utilizar a última versão e tal, e tem todos os problemas
+
+97
+00:05:19.380 --> 00:05:23.660
+quando você não define uma versão específica para a imagem,
+
+98
+00:05:24.120 --> 00:05:25.920
+para o chat e tudo mais.
+
+99
+00:05:26.060 --> 00:05:31.060
+Então, especifica aqui o target revision, não importa qual que você vai utilizar.
+
+100
+00:05:31.500 --> 00:05:36.160
+E aí, um outro ponto também importante, e aí eu preciso definir que eu estou utilizando aqui,
+
+101
+00:05:36.160 --> 00:05:43.700
+um ferramental do Helm, eu posso, ou melhor, eu devo colocar o meu release name,
+
+102
+00:05:43.800 --> 00:05:47.760
+que é o nome da minha release, que no caso aqui vou colocar Prometheus.
+
+103
+00:05:48.560 --> 00:05:54.240
+Mas você pode colocar o nome que fizer mais sentido aí para você,
+
+104
+00:05:54.360 --> 00:05:55.060
+não tem problema.
+
+105
+00:05:55.760 --> 00:05:57.900
+E beleza, é só isso, Fabrício.
+
+106
+00:05:58.020 --> 00:05:59.720
+É só isso aqui? É só isso.
+
+107
+00:05:59.720 --> 00:06:03.860
+A configuração básica é exatamente dessa forma.
+
+108
+00:06:04.200 --> 00:06:07.820
+E aí agora eu vou colocar o destino.
+
+109
+00:06:08.040 --> 00:06:09.460
+Opa, botei aqui errado.
+
+110
+00:06:09.740 --> 00:06:10.640
+Eu vou voltar aqui, ó.
+
+111
+00:06:10.940 --> 00:06:14.100
+Eu vou botar aqui o destination, que é o destino.
+
+112
+00:06:14.160 --> 00:06:16.540
+Onde que esse cara vai rodar.
+
+113
+00:06:16.860 --> 00:06:21.120
+E aí, eu vou botar aqui, ó, namespace, que eu quero definir um namespace.
+
+114
+00:06:21.120 --> 00:06:24.280
+Vou botar aqui monitoramento, certo?
+
+115
+00:06:24.360 --> 00:06:26.680
+Para não ficar aqui no webcolor.
+
+116
+00:06:26.840 --> 00:06:30.080
+Lembrando, é uma boa prática você sempre separar os seus ambientes.
+
+117
+00:06:30.300 --> 00:06:32.740
+Então, vou colocar aqui, ó, namespace monitoramento.
+
+118
+00:06:32.740 --> 00:06:36.260
+E, é claro, vou definir aqui o server,
+
+119
+00:06:36.340 --> 00:06:40.660
+que é o endereço lá do cluster Kubernetes que eu vou aplicar.
+
+120
+00:06:40.900 --> 00:06:43.720
+No caso, estou colocando aqui o mesmo cluster Kubernetes
+
+121
+00:06:43.720 --> 00:06:46.080
+que está rodando o Argo CD.
+
+122
+00:06:46.580 --> 00:06:53.220
+Esse setup aqui, ele vai funcionar utilizando toda a configuração padrão,
+
+123
+00:06:53.400 --> 00:06:57.060
+a configuração default desse meu chart.
+
+124
+00:06:57.140 --> 00:06:59.380
+Eu não vou setar o valor aqui, nada disso.
+
+125
+00:07:00.020 --> 00:07:06.060
+Depois a gente vai fazer aqui num outro momento. Mas agora, se eu vir aqui e executar,
+
+126
+00:07:06.300 --> 00:07:12.960
+kubectl apply-f app prometheus.embl
+
+127
+00:07:12.960 --> 00:07:14.560
+Vamos ver o que vai acontecer.
+
+128
+00:07:14.800 --> 00:07:16.900
+Olha lá, ele criou, certo?
+
+129
+00:07:17.540 --> 00:07:19.960
+E aí, se eu vir aqui em applications,
+
+130
+00:07:20.320 --> 00:07:22.660
+olha lá, agora eu tenho o Prometheus também.
+
+131
+00:07:22.660 --> 00:07:24.380
+E ele mostra aqui para mim,
+
+132
+00:07:24.640 --> 00:07:29.360
+eu tenho o Prometheus utilizando aqui um repositório Helm,
+
+133
+00:07:29.460 --> 00:07:35.100
+e eu tenho aqui esse projeto WebColor que usa um repositório Git.
+
+134
+00:07:35.660 --> 00:07:39.400
+Então agora eu vou fazer aqui o sync, e será que vai funcionar?
+
+135
+00:07:39.560 --> 00:07:40.880
+Será que não vai? Vamos ver.
+
+136
+00:07:41.300 --> 00:07:43.780
+Olha lá, deu ruim, deu sync fail. Por quê?
+
+137
+00:07:44.180 --> 00:07:48.340
+Se eu vir aqui, eu não criei o namespace monitoramento.
+
+138
+00:07:48.340 --> 00:07:52.300
+Fiz de propósito, para você ver que também não cria aqui por padrão.
+
+139
+00:07:52.560 --> 00:07:54.860
+A gente vai ver como alterar isso depois.
+
+140
+00:07:55.320 --> 00:08:03.180
+Eu vou vir aqui, kubectl, create namespace, coloco aqui monitoramento.
+
+141
+00:08:03.360 --> 00:08:30.500
+Beleza, ele criou aqui o meu namespace, coloco aqui monitoramento, beleza, ele criou aqui o meu namespace, se eu vir aqui agora, sincronizar de novo, beleza, olha lá, ele fez lá toda a criação, sincronização, se eu olhar aqui, né, no meu serviço, na minha árvore de serviço de acesso, eu tenho aqui ele criando todos os componentes aqui do Prometheus,
+
+142
+00:08:30.620 --> 00:08:33.120
+inclusive expondo aqui o meu serviço.
+
+143
+00:08:33.400 --> 00:08:38.340
+E você vê que como eu não defini um service ainda do tipo load balance,
+
+144
+00:08:38.520 --> 00:08:40.220
+ele não gerou aqui IP nenhum,
+
+145
+00:08:50.040 --> 00:08:50.360
+nenhum, eu estou utilizando a configuração padrão aqui do meu chart com o Prometheus.
+
+146
+00:08:54.720 --> 00:08:55.220
+É claro que daqui a pouco a gente vai alterar e vai ver funcionando direitinho.
+
+147
+00:09:00.960 --> 00:09:05.920
+Ponto importante aqui, eu estou utilizando aqui um cluster Kubernetes na nuvem, estou utilizando aqui o AKS, mas você pode rodar no seu ambiente sem problema nenhum, então
+
+148
+00:09:05.920 --> 00:09:07.980
+aqui ó, a gente já tem tudo sendo
+
+149
+00:09:07.980 --> 00:09:09.460
+criado, se eu vir aqui
+
+150
+00:09:09.460 --> 00:09:12.140
+no meu terminal, beleza
+
+151
+00:09:12.140 --> 00:09:13.740
+kubectl
+
+152
+00:09:13.740 --> 00:09:15.940
+get service
+
+153
+00:09:15.940 --> 00:09:18.240
+opa, tem que botar
+
+154
+00:09:18.240 --> 00:09:19.440
+faz certo que dá certo né
+
+155
+00:09:19.440 --> 00:09:22.020
+monitoramento, botar aqui
+
+156
+00:09:22.020 --> 00:09:24.100
+o namespace, olha lá, eu já tenho
+
+157
+00:09:24.100 --> 00:09:36.140
+tudo criado, eu posso inclusive vir aqui, prometeu e server, kubectl, port forward, certo?
+
+158
+00:09:36.240 --> 00:09:42.840
+Botando aqui o meu service, barra o nome do meu service, 8080, certo?
+
+159
+00:09:43.020 --> 00:09:47.400
+Aqui 80, menos n, monitoramento, certo? Aqui, 80 menos n monitoramento,
+
+160
+00:09:48.160 --> 00:09:48.520
+certo?
+
+161
+00:09:48.820 --> 00:09:50.720
+Olha lá, ele vai executar
+
+162
+00:09:50.720 --> 00:09:53.020
+aqui, se eu vir aqui,
+
+163
+00:09:53.720 --> 00:09:55.320
+localhost
+
+164
+00:09:55.320 --> 00:09:58.880
+aqui, ó, 8080
+
+165
+00:09:58.880 --> 00:10:01.000
+tá lá, funcionando. Então, já consegui
+
+166
+00:10:01.000 --> 00:10:02.340
+fazer aqui o deploy
+
+167
+00:10:02.340 --> 00:10:05.260
+do Prometheus,
+
+168
+00:10:05.700 --> 00:10:09.500
+utilizando aqui o Argo CD e criando a minha application.
+
+169
+00:10:09.960 --> 00:10:14.800
+Mas, de novo, eu estou utilizando aqui a configuração default,
+
+170
+00:10:14.940 --> 00:10:19.160
+utilizando a configuração padrão aqui desse meu chart.
+
+171
+00:10:19.480 --> 00:10:25.920
+Como é que eu faço para definir os meus values aqui no meu chart para poder fazer
+
+172
+00:10:25.920 --> 00:10:27.980
+o deploy refinado ali com
+
+173
+00:10:27.980 --> 00:10:29.280
+todo o setup
+
+174
+00:10:29.280 --> 00:10:32.140
+que eu preciso para o meu ambiente
+
+175
+00:10:32.140 --> 00:10:34.260
+eu vou mostrar para você isso no próximo
+
+176
+00:10:34.260 --> 00:10:34.680
+vídeo
+

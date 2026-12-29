@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:01.970 --> 00:00:06.570
+Fala pessoal, nesta aula abordaremos o tema Elasticsearch Data Tiers.
+
+2
+00:00:06.710 --> 00:00:08.510
+O que significa isso, Guilherme?
+
+3
+00:00:08.770 --> 00:00:10.750
+Nas nossas aulas passadas,
+
+4
+00:00:10.790 --> 00:00:13.850
+a gente abordou bastante sobre a arquitetura do Elasticsearch.
+
+5
+00:00:14.130 --> 00:00:18.370
+Então, a gente entendeu o que são clusters, o que são nodes,
+
+6
+00:00:18.590 --> 00:00:21.490
+entendemos que eles podem assumir diferentes papéis,
+
+7
+00:00:21.490 --> 00:00:24.870
+no caso, roles, e abordamos duas roles principais,
+
+8
+00:00:24.870 --> 00:00:28.770
+que são os masters, responsáveis pelo gerenciamento de metadados do cluster,
+
+9
+00:00:28.930 --> 00:00:29.970
+e os data nodes,
+
+10
+00:00:30.190 --> 00:00:33.450
+que são onde as informações efetivamente estão armazenadas, então,
+
+11
+00:00:33.470 --> 00:00:35.730
+onde as indexações e as buscas ocorrem.
+
+12
+00:00:36.130 --> 00:00:39.380
+Porém, a gente não abordou... muitos detalhes ainda,
+
+13
+00:00:39.560 --> 00:00:42.480
+como esses data nodes funcionam e que tipo de
+
+14
+00:00:42.480 --> 00:00:44.980
+máquinas nós podemos configurar para data nodes.
+
+15
+00:00:45.840 --> 00:00:48.840
+Normalmente, quando a gente fala de uma arquitetura como essa convencional,
+
+16
+00:00:48.960 --> 00:00:52.240
+a gente fala de três data nodes iguais em recursos, então,
+
+17
+00:00:52.320 --> 00:00:55.840
+com as mesmas quantidades de CPU, de memória e de disco,
+
+18
+00:00:55.980 --> 00:00:59.900
+inclusive até mesmo o tipo de disco, magnético ou SSD.
+
+19
+00:01:00.720 --> 00:01:04.380
+Porém, existe uma arquitetura no Elasticsearch onde a gente...
+
+20
+00:01:04.670 --> 00:01:06.930
+tem a possibilidade de quebrar isso aqui em tiers,
+
+21
+00:01:07.090 --> 00:01:09.910
+então não necessariamente esses data nodes vão ter
+
+22
+00:01:09.910 --> 00:01:11.690
+os mesmos perfis e recursos de máquina.
+
+23
+00:01:12.370 --> 00:01:15.450
+Mas Guilherme, onde que esse cenário pode se encaixar?
+
+24
+00:01:15.750 --> 00:01:19.350
+O principal cenário para isso são justamente dados de observabilidade,
+
+25
+00:01:19.350 --> 00:01:22.510
+que tendem a ser dados de séries temporais, onde...
+
+26
+00:01:22.770 --> 00:01:26.310
+O dado que chega é mais relevante para nós,
+
+27
+00:01:26.470 --> 00:01:30.010
+então acontecem mais buscas, acontecem mais insights,
+
+28
+00:01:30.330 --> 00:01:34.470
+mais jobs utilizam esses dados que estão chegando aqui em near real time.
+
+29
+00:01:35.510 --> 00:01:38.130
+Enquanto isso, os dados mais antigos, então por exemplo,
+
+30
+00:01:38.150 --> 00:01:39.590
+dados dos últimos seis meses,
+
+31
+00:01:39.890 --> 00:01:44.010
+tendem a não ser tão procurados, porque são simplesmente dados históricos,
+
+32
+00:01:44.010 --> 00:01:48.330
+que podem ter sim sua utilidade, mas normalmente não vão estar correlacionados,
+
+33
+00:01:48.330 --> 00:01:50.530
+por exemplo, em dashboards ou coisas assim do tipo.
+
+34
+00:01:50.860 --> 00:01:54.180
+Então aqui o Elasticsearch tem a feature de Elastic Data Tiers.
+
+35
+00:01:54.320 --> 00:01:55.540
+Como é que funciona isso?
+
+36
+00:01:55.760 --> 00:02:00.500
+O Elasticsearch permite organizar os dados em Data Tiers de Hot,
+
+37
+00:02:00.700 --> 00:02:05.520
+Warm, Cold e Frozen para equilibrar desempenho, custo e acessibilidade.
+
+38
+00:02:05.600 --> 00:02:07.540
+Então como funcionaria isso na prática?
+
+39
+00:02:08.130 --> 00:02:12.370
+Como eu mencionei anteriormente, os dados hot seriam os dados mais frequentes,
+
+40
+00:02:12.370 --> 00:02:15.690
+onde as buscas e as indexações são muito mais frequentes,
+
+41
+00:02:15.690 --> 00:02:17.550
+são os dados que estão chegando agora no cluster.
+
+42
+00:02:17.890 --> 00:02:21.870
+Ou, por exemplo, vamos tentar determinar uma margem aqui, por exemplo,
+
+43
+00:02:21.930 --> 00:02:26.430
+nos últimos sete dias. Então são dados que vão estar sendo populados em dashboards,
+
+44
+00:02:26.610 --> 00:02:30.010
+populados em alertas, populados em jobs de machine learning,
+
+45
+00:02:30.070 --> 00:02:33.050
+e devido a isso eles demandam mais poder computacional,
+
+46
+00:02:33.050 --> 00:02:36.650
+vão ter mais usuários ao mesmo tempo consultando esses dados,
+
+47
+00:02:36.870 --> 00:02:39.030
+então são máquinas que necessitam de mais CPU,
+
+48
+00:02:39.310 --> 00:02:43.090
+mais memória e de discos de alta performance, como por exemplo discos SSD.
+
+49
+00:02:43.890 --> 00:02:50.070
+Porém, vamos supor que passou-se um tempo e agora... A partir de 7 dias,
+
+50
+00:02:50.190 --> 00:02:51.570
+esse dado aqui, para o meu caso de uso,
+
+51
+00:02:51.670 --> 00:02:54.170
+Ele já não é mais tão consultado assim. Então,
+
+52
+00:02:54.210 --> 00:02:57.590
+A performance em cima dele também não precisa ser das melhores,
+
+53
+00:02:57.630 --> 00:03:00.990
+comparado ao que seria aqui, por exemplo, na camada hot.
+
+54
+00:03:01.150 --> 00:03:04.130
+Aqui é a hora que eu posso migrar esses meus dados para a camada warm,
+
+55
+00:03:04.370 --> 00:03:08.390
+onde eles vão ser menos frequentemente acessados, onde...
+
+56
+00:03:08.670 --> 00:03:13.730
+Não vou ter dados novos sendo escritos de duas semanas atrás, ou seja,
+
+57
+00:03:13.870 --> 00:03:16.410
+todos esses meus dados agora vão ser read-only,
+
+58
+00:03:16.510 --> 00:03:18.710
+vão ser utilizados apenas para consulta.
+
+59
+00:03:18.710 --> 00:03:21.570
+Não vou ter indexação aqui no meu warm tier.
+
+60
+00:03:21.750 --> 00:03:24.650
+Toda indexação para novos dados acontece na camada hot.
+
+61
+00:03:24.950 --> 00:03:27.570
+E aqui, a gente está falando, por exemplo,
+
+62
+00:03:27.630 --> 00:03:32.370
+de um período de retenção de semanas a meses. Então, aqui nesse contexto...
+
+63
+00:03:32.610 --> 00:03:36.370
+eu conseguiria já, por exemplo, utilizar um hardware um pouco mais otimizado.
+
+64
+00:03:36.450 --> 00:03:39.310
+Eu não precisaria da mesma quantidade de CPU e memória
+
+65
+00:03:39.310 --> 00:03:40.830
+que eu tenho aqui na minha camada hot,
+
+66
+00:03:40.970 --> 00:03:45.310
+porque eu não vou ter a mesma frequência de indexação e buscas,
+
+67
+00:03:45.370 --> 00:03:49.170
+e ao mesmo tempo eu não preciso também de um disco tão performático assim.
+
+68
+00:03:49.230 --> 00:03:51.670
+Eu posso estar começando aqui, por exemplo, a utilizar...
+
+69
+00:03:52.860 --> 00:03:57.560
+Discos com menos IOPS podem continuar sendo SSD ou até mesmo já discos magnéticos,
+
+70
+00:03:57.640 --> 00:04:01.460
+onde eu teria aqui uma otimização de custo referente a esse meu disco,
+
+71
+00:04:01.520 --> 00:04:03.980
+por mais que o disco normalmente precisasse ser maior,
+
+72
+00:04:04.080 --> 00:04:06.760
+porque aqui eu estou armazenando uma quantidade maior de dados.
+
+73
+00:04:06.960 --> 00:04:09.260
+Eu estou armazenando mais de semanas de dados,
+
+74
+00:04:09.300 --> 00:04:11.080
+enquanto aqui eu estou armazenando uma única semana.
+
+75
+00:04:11.460 --> 00:04:14.420
+Só que o fato de você conseguir otimizar em recursos...
+
+76
+00:04:14.770 --> 00:04:17.630
+já vai conseguir te salvar um bom dinheiro
+
+77
+00:04:17.630 --> 00:04:20.790
+referente à utilização desse tipo de cenário.
+
+78
+00:04:20.950 --> 00:04:22.670
+O legal disso é que, por exemplo,
+
+79
+00:04:22.770 --> 00:04:26.810
+vamos supor que de 30 dias os dados comecem a ficar ainda menos frequentes,
+
+80
+00:04:26.810 --> 00:04:28.650
+as consultas em cima desses dados.
+
+81
+00:04:28.810 --> 00:04:30.910
+Então eu posso migrar isso para Cold e
+
+82
+00:04:30.910 --> 00:04:34.970
+consequentemente posso migrar isso para Frozen. Como que funciona?
+
+83
+00:04:35.210 --> 00:04:39.340
+Em Cold, são dados que eu... raramente eu vou ter algum tipo de acesso. Então,
+
+84
+00:04:39.360 --> 00:04:43.460
+vamos imaginar que os logs do meu último mês estão na camada Cold.
+
+85
+00:04:43.920 --> 00:04:45.540
+Podem até se estender a anos.
+
+86
+00:04:45.960 --> 00:04:48.740
+Então, aqui eu vou estar utilizando discos magnéticos,
+
+87
+00:04:48.780 --> 00:04:50.720
+eu vou estar utilizando máquinas com bem menos CPU,
+
+88
+00:04:50.980 --> 00:04:53.700
+porque raramente eu vou ter consultas sendo feitas aqui.
+
+89
+00:04:53.880 --> 00:04:56.140
+Então, o número de consultas concorrentes,
+
+90
+00:04:56.140 --> 00:04:59.000
+por exemplo, para estar utilizando uma grande quantidade de CPU,
+
+91
+00:04:59.220 --> 00:05:01.260
+vai ser quase inexistente. Então,
+
+92
+00:05:01.320 --> 00:05:03.220
+aqui eu vou poder conseguir salvar um bom dinheiro.
+
+93
+00:05:03.280 --> 00:05:06.820
+Não preciso estar utilizando o mesmo padrão de máquina para esse tipo de...
+
+94
+00:05:06.640 --> 00:05:08.040
+tipo de dado que é de um mês atrás,
+
+95
+00:05:08.260 --> 00:05:10.080
+que eu estaria utilizando para os dados recentes
+
+96
+00:05:10.080 --> 00:05:11.340
+que estão chegando agora no meu ambiente.
+
+97
+00:05:12.040 --> 00:05:14.520
+E melhor ainda que o Cold, eu tenho a camada Frozen,
+
+98
+00:05:14.780 --> 00:05:16.860
+que seria uma espécie de archive. Então,
+
+99
+00:05:16.900 --> 00:05:19.660
+imagina que os meus dados de seis meses atrás,
+
+100
+00:05:19.860 --> 00:05:23.240
+eu preciso deixar ele em inventário por conta de auditoria, por exemplo.
+
+101
+00:05:23.840 --> 00:05:25.980
+Então, aqui na camada Frozen,
+
+102
+00:05:26.240 --> 00:05:30.280
+ele tem uma feature chamada Searchable Snapshot, onde eu consigo,
+
+103
+00:05:30.280 --> 00:05:31.940
+por exemplo, armazenar esses meus dados,
+
+104
+00:05:31.980 --> 00:05:34.600
+não mais nos discos da máquina, mas no Object Storage.
+
+105
+00:05:35.150 --> 00:05:37.610
+Como, por exemplo, um Amazon S3 ou um Azure Blob Storage.
+
+106
+00:05:38.030 --> 00:05:42.530
+E o disco da máquina aqui vai ser utilizado simplesmente para a questão de cache,
+
+107
+00:05:42.690 --> 00:05:45.350
+das consultas que forem feitas em cima dos dados
+
+108
+00:05:45.350 --> 00:05:47.090
+que estão armazenados lá no nosso bucket.
+
+109
+00:05:47.570 --> 00:05:53.010
+Então, aqui realmente é onde eu mais teria um custo-benefício,
+
+110
+00:05:53.030 --> 00:05:56.470
+pois armazenar dados em objeto de storage é muito barato,
+
+111
+00:05:56.490 --> 00:06:00.190
+e aqui eu estaria simplesmente utilizando o disco da máquina para...
+
+112
+00:06:00.650 --> 00:06:03.090
+Queries que seriam executadas uma vez ou outra,
+
+113
+00:06:03.150 --> 00:06:05.690
+principalmente nesse tipo de caso de uso de auditoria.
+
+114
+00:06:06.050 --> 00:06:09.330
+Então, utilizando o Elasticsearch Data Lifecycle Tiers,
+
+115
+00:06:09.410 --> 00:06:12.790
+com essa feature eu consigo fazer um bom balanceamento nos
+
+116
+00:06:12.790 --> 00:06:15.670
+recursos de hardware que eu preciso para diferentes tipos
+
+117
+00:06:15.670 --> 00:06:20.110
+de dados e conseguir migrar os meus dados automaticamente entre
+
+118
+00:06:20.110 --> 00:06:23.170
+essas fases de acordo com alguns thresholds que eu estabelecer.
+
+119
+00:06:23.230 --> 00:06:27.010
+Por exemplo, a quantidade de dias que ele tem que ficar em cada uma dessas fases.
+
+120
+00:06:27.270 --> 00:06:29.170
+Então, vamos dar um exemplo mais prático.
+
+121
+00:06:29.800 --> 00:06:35.020
+Aqui na direita são todas as roles que um Node do Elasticsearch pode assumir, tá bom?
+
+122
+00:06:35.120 --> 00:06:38.080
+Nós já trabalhamos previamente com Master e Data,
+
+123
+00:06:38.240 --> 00:06:42.220
+e agora estamos abordando essas quatro roles aqui,
+
+124
+00:06:42.360 --> 00:06:45.120
+Data Hot, Warm, Cold e Frozen.
+
+125
+00:06:45.540 --> 00:06:47.640
+Nós também vamos abordar em mais detalhes ainda
+
+126
+00:06:47.640 --> 00:06:49.480
+durante o curso Data Content e Ingest,
+
+127
+00:06:49.780 --> 00:06:53.860
+e em exemplos práticos nós não abordaremos as três últimas,
+
+128
+00:06:53.860 --> 00:06:56.200
+mas só dando um contexto sobre elas.
+
+129
+00:06:56.640 --> 00:07:00.100
+A Role de ML é a Role de Machine Learning e ela é utilizada para
+
+130
+00:07:00.100 --> 00:07:03.200
+jobs de Machine Learning que possam ser criados dentro da Elastic Stack.
+
+131
+00:07:03.620 --> 00:07:07.480
+A Role Remote Cluster Client é utilizada em dois cenários,
+
+132
+00:07:07.480 --> 00:07:10.000
+Cross Cluster Search e Cross Cluster Replication,
+
+133
+00:07:10.040 --> 00:07:13.120
+que são cenários de comunicação entre dois diferentes
+
+134
+00:07:13.120 --> 00:07:14.900
+tipos de clusters do Elasticsearch.
+
+135
+00:07:15.630 --> 00:07:19.230
+para consultas remotas ou até mesmo para cenários de disaster recovery.
+
+136
+00:07:19.770 --> 00:07:21.710
+E por último temos a role de transform,
+
+137
+00:07:22.030 --> 00:07:24.970
+que é uma feature do Elasticsearch para sumarização de dados,
+
+138
+00:07:25.150 --> 00:07:28.170
+que nós não vamos estar abordando em muitos detalhes aqui neste curso,
+
+139
+00:07:28.350 --> 00:07:30.970
+mas gostaria de dar uma visibilidade para vocês sobre o tema.
+
+140
+00:07:31.600 --> 00:07:32.700
+Aqui na esquerda,
+
+141
+00:07:32.700 --> 00:07:34.880
+nós temos uma imagem para ilustrar bem como
+
+142
+00:07:34.880 --> 00:07:36.860
+esse comportamento de data tiers funciona.
+
+143
+00:07:37.320 --> 00:07:39.340
+Então vamos supor que cada uma dessas caixinhas
+
+144
+00:07:39.340 --> 00:07:41.460
+aqui sejam nós individuais do Elasticsearch.
+
+145
+00:07:41.880 --> 00:07:44.860
+Então eu tenho um nó hot, onde eu tenho bastante CPU,
+
+146
+00:07:45.080 --> 00:07:49.380
+bastante memória e discos SSD. Eu tenho o meu nó warm,
+
+147
+00:07:49.520 --> 00:07:51.620
+onde eu posso ou não ter discos SSD,
+
+148
+00:07:51.860 --> 00:07:54.420
+mas vão ser menos recursos do que um nó hot,
+
+149
+00:07:54.520 --> 00:07:56.440
+então eu vou ter menos CPU e menos memória.
+
+150
+00:07:57.370 --> 00:08:01.390
+Assim por diante com a camada Cold e Frozen. No Cold, tendo ainda menos recursos.
+
+151
+00:08:01.670 --> 00:08:05.930
+E aqui eu já estou podendo utilizar discos magnéticos, e na camada Frozen,
+
+152
+00:08:06.150 --> 00:08:08.890
+Eu vou estar utilizando o Object Storage para armazenar meus dados,
+
+153
+00:08:09.050 --> 00:08:12.430
+E o disco aqui do Frozen simplesmente vai ser utilizado para cache,
+
+154
+00:08:12.670 --> 00:08:19.640
+Para as queries que forem frequentemente, ou corta, para
+
+155
+00:08:20.440 --> 00:08:22.500
+As queries que forem executadas em cima dos dados
+
+156
+00:08:22.500 --> 00:08:24.580
+Que estão sendo armazenados nesse Object Storage.
+
+157
+00:08:25.280 --> 00:08:28.790
+Então... Aqui vamos dar um exemplo prático desse fluxo de como funcionaria.
+
+158
+00:08:29.250 --> 00:08:32.130
+Vamos supor que novos dados estão sendo ingeridos aqui no cluster.
+
+159
+00:08:32.370 --> 00:08:33.930
+Novos logs, métricas.
+
+160
+00:08:34.230 --> 00:08:37.690
+Então todos esses novos dados são armazenados na nossa camada hot.
+
+161
+00:08:38.370 --> 00:08:41.650
+E vamos supor que a gente considera que dados hot,
+
+162
+00:08:41.810 --> 00:08:43.450
+Dados que são frequentemente acessados,
+
+163
+00:08:43.530 --> 00:08:46.130
+São dados que foram ingeridos nos últimos sete dias.
+
+164
+00:08:46.530 --> 00:08:52.070
+No Elasticsearch é possível que a gente crie uma policy chamada ILM Policy.
+
+165
+00:08:52.730 --> 00:08:56.570
+ILM vem de Index Lifecycle Management e a partir dessa
+
+166
+00:08:56.570 --> 00:09:01.690
+Policy a gente consegue criar thresholds na qual o Elasticsearch vai identificar
+
+167
+00:09:01.690 --> 00:09:05.090
+Os dados que forem chegando aqui no nosso cluster e vai migrar
+
+168
+00:09:05.090 --> 00:09:08.870
+Ele de fase por fase de acordo com os thresholds pré-estabelecidos.
+
+169
+00:09:09.130 --> 00:09:10.190
+Então, por exemplo,
+
+170
+00:09:10.350 --> 00:09:12.790
+Aqui eu estou falando que o meu threshold é a partir do
+
+171
+00:09:12.790 --> 00:09:15.190
+Momento que eu tenho dados mais velhos do que 7 dias,
+
+172
+00:09:15.390 --> 00:09:19.660
+Eu quero que você migre eles para a camada warm. E aqui...
+
+173
+00:09:20.230 --> 00:09:22.790
+A mesma coisa, a partir do momento que eu tenho 30 dias,
+
+174
+00:09:22.870 --> 00:09:27.290
+Que esse dado já tem 30 dias de idade desde que ele chegou aqui no nosso cluster,
+
+175
+00:09:27.410 --> 00:09:31.230
+Eu quero migrar para a camada cold e a partir de 180 dias para a camada frozen.
+
+176
+00:09:31.670 --> 00:09:34.910
+Tudo isso aqui é gerenciado e feito automaticamente.
+
+177
+00:09:35.410 --> 00:09:39.610
+Então o Elasticsearch vai ter um entendimento sobre a natureza do seu dado.
+
+178
+00:09:40.220 --> 00:09:42.220
+E de quanto em quanto tempo essas migrações
+
+179
+00:09:42.220 --> 00:09:44.540
+Precisam ser feitas para que você continue
+
+180
+00:09:44.540 --> 00:09:47.420
+Utilizando o seu dado e distribuindo ele da
+
+181
+00:09:47.420 --> 00:09:50.000
+Melhor forma possível entre as suas máquinas,
+
+182
+00:09:50.000 --> 00:09:53.940
+Para que você consiga poupar recursos, mas ao mesmo tempo ter uma boa performance,
+
+183
+00:09:54.060 --> 00:09:56.460
+Principalmente para os seus dados mais relevantes.
+
+184
+00:09:56.900 --> 00:10:00.520
+Então, é isso que eu tenho por hoje, pessoal. Aguardo vocês na próxima aula.
+

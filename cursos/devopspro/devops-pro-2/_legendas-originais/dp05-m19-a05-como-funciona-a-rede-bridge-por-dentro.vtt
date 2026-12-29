@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.220
+Show de bola! Então agora você sabe como trabalhar com a rede do tipo Bridge no Docker.
+
+2
+00:00:05.340 --> 00:00:08.720
+Mas como é que esse cara funciona por debaixo dos pânulos?
+
+3
+00:00:08.860 --> 00:00:14.760
+Beleza, a gente conseguiu criar aqui, conectar os containers, mas como é que isso funciona aqui no meu ambiente?
+
+4
+00:00:14.900 --> 00:00:15.920
+Vamos descobrir isso.
+
+5
+00:00:16.220 --> 00:00:17.480
+Mas antes, vamos fazer o seguinte.
+
+6
+00:00:17.820 --> 00:00:21.560
+Eu vou primeiro matar aqui os meus containers.
+
+7
+00:00:21.680 --> 00:00:23.420
+Eu tenho alguns containers aqui rodando.
+
+8
+00:00:23.500 --> 00:00:26.180
+Vou executar aqui o comandinho maroto
+
+9
+00:00:26.180 --> 00:00:37.520
+né o docker container rm menos f passando aqui o docker container rs menos qa para matar aqui
+
+10
+00:00:37.520 --> 00:00:45.040
+todos os containers beleza e eu tenho também aqui as minhas networks né as networks que eu criei.
+
+11
+00:00:45.040 --> 00:00:50.260
+docker network ls eu tenho aqui as minhas duas redes. Eu posso fazer o
+
+12
+00:00:50.260 --> 00:00:57.460
+seguinte, eu posso utilizar aqui o comando docker network rm e aí eu posso
+
+13
+00:00:57.460 --> 00:01:06.260
+passar o id da network ou o nome, vou passar aqui o nome E aí eu removo. Ou eu posso executar também o docker
+
+14
+00:01:06.260 --> 00:01:07.680
+network
+
+15
+00:01:07.680 --> 00:01:09.960
+prune. Esse cara
+
+16
+00:01:09.960 --> 00:01:11.960
+ele vai remover todas as
+
+17
+00:01:11.960 --> 00:01:14.060
+networks que não tem container
+
+18
+00:01:14.060 --> 00:01:16.240
+vinculado. No caso aqui, não tem
+
+19
+00:01:16.240 --> 00:01:18.280
+nenhuma, porque eu deletei todos os containers.
+
+20
+00:01:18.700 --> 00:01:19.840
+Ele vai remover ali
+
+21
+00:01:19.840 --> 00:01:22.080
+tudo. Se eu der um yes, aí beleza.
+
+22
+00:01:22.300 --> 00:01:24.300
+É legal você executar esse comando
+
+23
+00:01:24.300 --> 00:01:26.280
+pra você limpar aí os seus recursos
+
+24
+00:01:26.280 --> 00:01:28.280
+do docker que não estão sendo
+
+25
+00:01:28.280 --> 00:01:30.040
+utilizados, no caso aqui recursos
+
+26
+00:01:30.040 --> 00:01:32.240
+de rede, então agora
+
+27
+00:01:32.240 --> 00:01:34.500
+se eu executar network
+
+28
+00:01:34.500 --> 00:01:36.720
+ls
+
+29
+00:01:36.720 --> 00:01:38.240
+tá lá, eu tenho agora
+
+30
+00:01:38.240 --> 00:01:40.220
+só o default mesmo
+
+31
+00:01:40.220 --> 00:01:42.140
+do docker, show de bola
+
+32
+00:01:42.140 --> 00:01:44.540
+vamos entender agora como é que funciona
+
+33
+00:01:44.540 --> 00:01:45.820
+então o docker show de bola vamos entender agora como é que funciona então a do
+
+34
+00:01:45.820 --> 00:01:51.760
+docker bridge na do melhor a rede bridge do docker network tudo começa na nossa
+
+35
+00:01:51.760 --> 00:01:58.040
+máquina local na tudo como tudo é executado na nossa máquina local e toda
+
+36
+00:01:58.040 --> 00:02:08.940
+vez que eu tenho uma interface de rede dentro do meu ambiente na minha máquina eu vou ter aqui na a representação de uma
+
+37
+00:02:08.940 --> 00:02:14.880
+interface de rede que que vai ser interface de rede uma placa de rede um dispositivo de rede
+
+38
+00:02:14.880 --> 00:02:20.820
+virtual eu tenho também a minha interface de loopback tudo vai entrar aqui como interface
+
+39
+00:02:20.820 --> 00:02:27.560
+de rede no meu ambiente aqui então aqui no meu caso eu vou ter a interface th0 que vai ser
+
+40
+00:02:27.560 --> 00:02:34.940
+a minha placa de rede e vou ter outras também e para visualizar essas interfaces eu tenho o comando
+
+41
+00:02:34.940 --> 00:02:42.200
+aqui ip address onde eu consigo visualizar essas interfaces olha só que legal eu tenho aqui ó a
+
+42
+00:02:42.200 --> 00:02:48.680
+minha interface de loopback eu tenho a minha interface0, que é a minha placa de rede, que eu coloquei aqui.
+
+43
+00:02:48.680 --> 00:02:55.860
+E olha só, eu tenho aqui uma interface virtual, que é a Docker 0.
+
+44
+00:02:56.540 --> 00:03:05.440
+E olha só que interessante, o endereço aqui, a subnet dela, o CIDER block dela dela é 172.17.0.1.
+
+45
+00:03:05.780 --> 00:03:11.540
+Exatamente o mesmo CIDR block da subnet da minha rede bridge.
+
+46
+00:03:11.540 --> 00:03:31.040
+Se eu executar aqui docker network inspect bridge, eu tenho aqui o mesmo bloco de subrede eu tenho aqui o mesmo bloco de subrede então esse dispositivo aqui docker0 é a interface
+
+47
+00:03:31.040 --> 00:03:46.180
+virtual da rede bridge do docker na minha máquina eu viro aqui ó docker0 eu vou ter aqui essas duas interfaces. A de loopback eu não vou colocar aqui, tá?
+
+48
+00:03:46.340 --> 00:03:49.360
+Mas eu vou ter ela também.
+
+49
+00:03:49.620 --> 00:03:53.320
+Então, quando eu crio uma rede bridge,
+
+50
+00:03:53.460 --> 00:03:57.200
+eu estou criando uma interface como essa aqui, né?
+
+51
+00:03:57.300 --> 00:04:00.180
+Onde eu vou ter aqui, como eu disse, né?
+
+52
+00:04:00.180 --> 00:04:03.400
+Eu tenho aqui um switch virtual,
+
+53
+00:04:03.660 --> 00:04:08.180
+onde eu consigo conectar vários containers.
+
+54
+00:04:08.960 --> 00:04:10.580
+Dessa forma aqui.
+
+55
+00:04:11.320 --> 00:04:13.660
+Deixa eu botar aqui uma outra cor.
+
+56
+00:04:14.240 --> 00:04:20.480
+Eu vou ter esse switch virtual, onde eu consigo conectar os meus containers.
+
+57
+00:04:20.480 --> 00:04:29.220
+Então, se eu, por exemplo, depois criar uma outra rede do tipo bridge, ele vai criar um outro dispositivo.
+
+58
+00:04:29.300 --> 00:04:29.580
+Quer ver?
+
+59
+00:04:29.860 --> 00:04:31.520
+Deixa eu fazer isso aqui.
+
+60
+00:04:32.480 --> 00:04:38.020
+Docker, network, create.
+
+61
+00:04:38.520 --> 00:04:41.700
+Deixa eu botar aqui, é aula, Docker.
+
+62
+00:04:42.360 --> 00:04:47.820
+Executo. Se eu executar agora o IP address novamente.
+
+63
+00:04:48.520 --> 00:04:48.920
+Olha lá.
+
+64
+00:04:49.140 --> 00:04:53.240
+Eu tenho aqui uma outra interface de rede.
+
+65
+00:04:53.400 --> 00:04:55.620
+BR20...
+
+66
+00:04:55.620 --> 00:04:58.960
+Eu tenho aqui essa outra interface.
+
+67
+00:04:58.960 --> 00:05:05.700
+Com aqui um ciberblock 17221.0.0
+
+68
+00:05:05.700 --> 00:05:07.480
+Provavelmente se eu vir aqui
+
+69
+00:05:07.480 --> 00:05:11.960
+docker network inspect
+
+70
+00:05:11.960 --> 00:05:16.900
+e colocar aqui aula underscore docker
+
+71
+00:05:16.900 --> 00:05:20.420
+17221.0.0
+
+72
+00:05:20.420 --> 00:05:24.140
+Então toda vez que eu crio uma rede do tipo bridge aqui
+
+73
+00:05:24.140 --> 00:05:29.160
+no meu ambiente, no dock, eu estou fazendo exatamente isso.
+
+74
+00:05:29.220 --> 00:05:32.620
+Deixa eu puxar para cá, botar aqui.
+
+75
+00:05:33.300 --> 00:05:37.980
+Eu estou fazendo exatamente isso, eu estou criando essas interfaces de rede.
+
+76
+00:05:38.100 --> 00:05:43.520
+Deixa eu pegar aqui o nome correto, só para ficar certinho aqui o nome.
+
+77
+00:05:43.900 --> 00:05:48.980
+Eu estou fazendo exatamente isso aqui beleza e aí
+
+78
+00:05:48.980 --> 00:05:59.520
+eu voltei aqui o pa meu suíte também é o meu suíte virtual aqui na nossa rede
+
+79
+00:05:59.520 --> 00:06:05.840
+dessa forma aqui então que vai acontecer Quando eu criar o meu container,
+
+80
+00:06:06.180 --> 00:06:07.460
+como eu vou fazer agora,
+
+81
+00:06:07.920 --> 00:06:09.960
+se eu vir aqui, criar um
+
+82
+00:06:09.960 --> 00:06:11.820
+docker container
+
+83
+00:06:11.820 --> 00:06:12.880
+run
+
+84
+00:06:12.880 --> 00:06:16.120
+menos d, botar aqui
+
+85
+00:06:16.120 --> 00:06:18.020
+o nginx, no caso esse aqui
+
+86
+00:06:18.020 --> 00:06:19.960
+eu vou deixar na rede default mesmo.
+
+87
+00:06:20.060 --> 00:06:22.060
+Se eu executar aqui, o que vai
+
+88
+00:06:22.060 --> 00:06:24.280
+acontecer? Eu vou criar
+
+89
+00:06:24.280 --> 00:06:28.480
+um container aqui, o que vai acontecer? Eu vou criar um container aqui, certo?
+
+90
+00:06:28.620 --> 00:06:32.040
+Esse container vai seguir lá o padrão do CNN,
+
+91
+00:06:32.480 --> 00:06:34.120
+do Container Network Model,
+
+92
+00:06:34.580 --> 00:06:38.160
+com a implementação do LibNetwork lá do projeto MOB,
+
+93
+00:06:38.540 --> 00:06:41.920
+e vai ter o sandbox, a camada de isolamento de rede,
+
+94
+00:06:42.100 --> 00:06:43.420
+que vai ser o nosso container,
+
+95
+00:06:43.900 --> 00:06:50.640
+e junto ele vai ter o endpoint, que vai ser a minha interface de rede,
+
+96
+00:06:50.760 --> 00:06:53.200
+que eu vou até colocar aqui maior.
+
+97
+00:06:53.520 --> 00:07:00.980
+Deixa eu botar aqui um VETH, que vai ser a minha interface virtual de rede.
+
+98
+00:07:01.680 --> 00:07:02.180
+Certo?
+
+99
+00:07:02.440 --> 00:07:04.340
+Vai ter aqui essa interface.
+
+100
+00:07:04.340 --> 00:07:08.760
+E aí, com essa interface de rede no meu container
+
+101
+00:07:08.760 --> 00:07:16.980
+eu vou fazer o que eu vou linkar aqui nesse meu switch virtual que na verdade vai estar linkado
+
+102
+00:07:16.980 --> 00:07:26.720
+lá no meu dispositivo na de rede vai estar linkado lá no lá na minha interface virtual docker 0 na minha máquina.
+
+103
+00:07:27.100 --> 00:07:29.900
+Como é que eu faço para ver isso? Vamos ver isso agora.
+
+104
+00:07:30.260 --> 00:07:34.860
+Primeiro, se eu digitar aqui o IP address, olha só que legal,
+
+105
+00:07:35.060 --> 00:07:40.520
+eu tenho aqui uma interface nova, que vai ser o meu container.
+
+106
+00:07:40.520 --> 00:07:49.820
+Eu tenho aqui a minha interface, que é representando a minha placa de rede virtual no meu container.
+
+107
+00:07:50.060 --> 00:07:58.900
+Então, se eu executar agora o comando grid link, eu consigo ver a conexão entre as interfaces.
+
+108
+00:07:59.140 --> 00:08:06.880
+Eu vejo que a minha interface vnet está conectada ao docker 0, exatamente como eu ilustrei aqui.
+
+109
+00:08:06.880 --> 00:08:15.740
+Se eu criar um outro container e vincular aqui, opa, e vincular aqui, né, nessa minha
+
+110
+00:08:15.740 --> 00:08:24.940
+rede, que no caso aqui, né, é a minha rede aula docker, vai acontecer a mesma coisa.
+
+111
+00:08:29.240 --> 00:08:47.720
+Vamos lá? Deixa eu pegar aqui aqui eu vou fazer até diferente eu vou executar aqui doc container run certo vou pegar aqui e vou executar com menos D, não vou colocar na network, não vou colocar aqui na minha network aula docker,
+
+112
+00:08:48.160 --> 00:08:52.180
+eu vou deixar ele ir para a network padrão, lá para bridge,
+
+113
+00:08:52.820 --> 00:08:57.400
+e vou executar aqui com o Nginx mesmo, vou deixar assim,
+
+114
+00:08:58.160 --> 00:08:59.940
+e vou executar aqui de novo, novamente.
+
+115
+00:09:01.280 --> 00:09:09.240
+Agora eu vou colocar aqui para listar o container, e eu vou fazer o seguinte, eu vou pegar esse container e depois eu vou colocar aqui para listar o container e eu vou fazer o seguinte, vou pegar esse container
+
+116
+00:09:09.240 --> 00:09:17.040
+e depois eu vou mudar, mas antes vamos ver aqui, eu vou novamente listar, eu tenho mais uma interface
+
+117
+00:09:17.040 --> 00:09:30.300
+conectada aqui ao docker 0, tem uns dois aqui ao docker 0 e agora eu vou alterar aqui. Eu vou utilizar o comando docker network connect
+
+118
+00:09:30.300 --> 00:09:35.340
+para conectar na minha rede aula docker.
+
+119
+00:09:35.820 --> 00:09:37.800
+Vou colocar aqui o ID do container.
+
+120
+00:09:38.040 --> 00:09:39.820
+Beleza. O que eu fiz aqui agora?
+
+121
+00:09:40.080 --> 00:09:47.200
+Eu peguei esse container que né? Que estava conectado só aqui ao docker 0.
+
+122
+00:09:47.540 --> 00:09:51.620
+E conectei também aqui ao docker.
+
+123
+00:09:51.800 --> 00:09:53.900
+E está conectado nas duas redes.
+
+124
+00:09:54.440 --> 00:09:56.980
+Então, o que eu vou verificar aqui?
+
+125
+00:09:56.980 --> 00:10:01.380
+Se eu executar o ip address, aqui, ó.
+
+126
+00:10:01.480 --> 00:10:05.340
+Eu tenho agora três interfaces de rede.
+
+127
+00:10:05.540 --> 00:10:06.620
+Faz todo sentido.
+
+128
+00:10:07.120 --> 00:10:08.940
+Na verdade, eu fiz até errado aqui.
+
+129
+00:10:09.520 --> 00:10:10.840
+Fiz até errado.
+
+130
+00:10:11.180 --> 00:10:12.680
+A minha ilustração aqui ficou errada.
+
+131
+00:10:13.140 --> 00:10:17.500
+Eu criei aqui mais uma interface de rede,
+
+132
+00:10:17.620 --> 00:10:22.440
+porque a minha interface de rede vai estar sempre linkada só a uma network.
+
+133
+00:10:23.580 --> 00:10:25.520
+Então, aqui eu fiz até errado.
+
+134
+00:10:26.380 --> 00:10:27.960
+Ficou, na verdade, dessa forma.
+
+135
+00:10:29.380 --> 00:10:30.020
+Perdões.
+
+136
+00:10:30.640 --> 00:10:32.720
+Mas ficou aqui dessa forma.
+
+137
+00:10:33.220 --> 00:10:35.440
+Então, eu vou ter aqui a minha interface.
+
+138
+00:10:36.040 --> 00:10:36.400
+Certo?
+
+139
+00:10:37.240 --> 00:10:41.540
+E agora, se eu executar o grid link,
+
+140
+00:10:41.540 --> 00:10:51.420
+aqui, eu tenho os três linkadosados, mas eu posso agora vir aqui, docker network
+
+141
+00:10:51.420 --> 00:11:05.880
+disconnect our underscore docker, pegar lá o meu container, cadê o id do meu container, cadê o id do meu container? Tá aqui em cima.
+
+142
+00:11:07.660 --> 00:11:08.960
+Vou desconectar no AODOC.
+
+143
+00:11:11.480 --> 00:11:12.180
+Se eu executar aqui de novo,
+
+144
+00:11:14.820 --> 00:11:14.960
+olha lá, só tem os dois, mas na verdade eu fiz errado.
+
+145
+00:11:17.540 --> 00:11:19.300
+Na verdade eu queria conectar na AODOC e desconectar
+
+146
+00:11:19.300 --> 00:11:21.640
+na rede
+
+147
+00:11:21.640 --> 00:11:24.420
+grid.
+
+148
+00:11:32.500 --> 00:11:32.620
+Beleza, sim. Conectei de novo aqui na aula doc e desconectei na bridge.
+
+149
+00:11:38.040 --> 00:11:49.840
+O que vai acontecer quando eu faço isso? Eu vou tirar aqui uma interface de rede, que está conectada aqui ao doc, e vou aqui, agora, pelo ip ip address eu vou ver isso acontecer aqui ó eu só tenho duas
+
+150
+00:11:49.840 --> 00:11:59.920
+interfaces de rede e se eu vir aqui em bridge link eu só tenho aqui duas conexões aqui de um container
+
+151
+00:11:59.920 --> 00:12:06.960
+e aqui do outro então é assim que funciona a rede bridge no docker aqui rodando no
+
+152
+00:12:06.960 --> 00:12:12.880
+nosso ambiente e como é que eu consigo conectar à internet é fácil vai fazer é
+
+153
+00:12:12.880 --> 00:12:18.900
+o percurso de rede container vai ver aqui vai pela minha rede virtual acessar
+
+154
+00:12:18.900 --> 00:12:25.820
+aqui o eth0 e aqui vai acontecer o que a gente chama de NAT, certo?
+
+155
+00:12:27.360 --> 00:12:35.060
+Certo? Vai acontecer aqui um NAT, onde ele vai fazer aqui o percurso direto para a internet.
+
+156
+00:12:36.460 --> 00:12:37.140
+Certo?
+
+157
+00:12:40.680 --> 00:12:48.280
+Ele vai pegar aqui o IP, vai fazer uma tradução de IP para esse ambiente e vai direto para a internet.
+
+158
+00:12:48.620 --> 00:12:55.860
+E aí é assim que funciona a estrutura de rede aqui do dock no nosso ambiente local.
+

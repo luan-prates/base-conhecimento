@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.060
+Agora eu quero falar com você sobre o último recurso aqui de containers do GitHub Actions que a gente vai ver.
+
+2
+00:00:06.180 --> 00:00:15.060
+Mas, cara, é um recurso extremamente poderoso, principalmente quando a gente fala em execução de testes de integração,
+
+3
+00:00:15.060 --> 00:00:21.740
+onde eu tenho serviços externos que eu preciso testar a comunicação do meu código com ele, certo?
+
+4
+00:00:22.120 --> 00:00:24.620
+O que é esse Service Container?
+
+5
+00:00:24.940 --> 00:00:25.040
+Deixa eu compartilhar aqui a tela e mostrar para você aqui no desenho. código com ele, certo? O que que é esse service container? Deixa
+
+6
+00:00:25.040 --> 00:00:27.920
+eu compartilhar aqui a tela e mostrar pra você aqui no
+
+7
+00:00:27.920 --> 00:00:31.640
+desenho. Sempre quando a gente vai executar aqui algo no
+
+8
+00:00:31.640 --> 00:00:37.160
+GitHub Actions, eu tô executando aqui no meu e principalmente
+
+9
+00:00:37.160 --> 00:00:47.300
+quando a gente fala em teste de integração onde eu necessito ter aqui um serviço externo
+
+10
+00:00:47.300 --> 00:00:50.900
+aqui sendo executado e rodando aqui
+
+11
+00:00:50.900 --> 00:00:55.980
+para eu poder fazer a comunicação da minha aplicação com esse serviço,
+
+12
+00:00:56.460 --> 00:01:00.480
+eu teria que pegar aqui um ambiente de nuvem,
+
+13
+00:01:00.940 --> 00:01:03.440
+um ambiente no meu servidor,
+
+14
+00:01:03.700 --> 00:01:06.560
+ou seja, lá onde eu esteja executando aqui esse running,
+
+15
+00:01:06.820 --> 00:01:12.240
+e deixar esse cara disponível para poder fazer o teste, subir um banco de dados,
+
+16
+00:01:12.460 --> 00:01:16.080
+subir um serviço de mensageria e por aí vai.
+
+17
+00:01:16.400 --> 00:01:22.800
+Esse serviço tem guia que está rodando externamente para eu poder fazer esse teste de integração.
+
+18
+00:01:22.820 --> 00:01:23.520
+para poder fazer esse teste de integração.
+
+19
+00:01:26.820 --> 00:01:27.260
+Mas, quando eu utilizo o Service Container,
+
+20
+00:01:31.520 --> 00:01:36.720
+esse serviço aqui externo pode estar dentro de um container Docker aqui junto no GitHub Actions e eu faço essa comunicação diretamente.
+
+21
+00:01:36.720 --> 00:01:42.900
+Então, com o Service Container, eu consigo criar vários containers em execução
+
+22
+00:01:42.900 --> 00:01:48.040
+junto com o meu runner e poder fazer a interação entre
+
+23
+00:01:48.040 --> 00:01:54.220
+eles para fazer teste de integração fazer um teste de carga e qualquer dependência criar qualquer
+
+24
+00:01:54.220 --> 00:02:01.420
+dependência ali que eu precise para testar ou para executar aqui o meu workflow então eu quero
+
+25
+00:02:01.420 --> 00:02:06.300
+mostrar para você como utilizar esse cara e aí pra isso que eu
+
+26
+00:02:06.300 --> 00:02:11.820
+vou fazer eu vou pegar que um projeto já existente certo no repositório do
+
+27
+00:02:11.820 --> 00:02:19.520
+cubedev que é o review de filmes é uma aplicação em dotnet que tem ali um teste
+
+28
+00:02:19.520 --> 00:02:49.360
+de integração então eu vou pegar aqui, vou fazer um fork desse projeto aqui para o FSV Aula e baseado nesse fork aqui, a gente vai fazer esse teste para você ver também. E eu vou fazer o seguinte, eu vou abrir aqui o código fonte, certo?
+
+29
+00:02:49.580 --> 00:02:54.240
+E a gente vai ver aqui que eu tenho como fazer aqui o meu teste.
+
+30
+00:02:54.240 --> 00:02:59.900
+Deixa eu ver aqui, deixa eu ver aqui, pegar aqui o código aberto.
+
+31
+00:03:00.260 --> 00:03:01.340
+Está aqui, beleza?
+
+32
+00:03:01.840 --> 00:03:05.600
+Na minha aplicação em .NET, aqui em C Sharp.
+
+33
+00:03:05.960 --> 00:03:10.260
+E pode ser uma aplicação em Java, pode ser uma aplicação em Node, pode ser uma aplicação em Go, não importa.
+
+34
+00:03:10.360 --> 00:03:12.580
+Qualquer teste de integração que você tenha aí.
+
+35
+00:03:13.020 --> 00:03:16.300
+Aqui eu tenho o filme Repository Test.
+
+36
+00:03:16.780 --> 00:03:18.500
+E o que esse cara está fazendo?
+
+37
+00:03:18.720 --> 00:03:23.620
+Ele está utilizando aqui uma conexão com um banco de dados.
+
+38
+00:03:23.620 --> 00:03:27.340
+Ele está conectando aqui com o banco de dados PostGri
+
+39
+00:03:27.340 --> 00:03:30.860
+e fazendo aqui a inserção de um filme
+
+40
+00:03:30.860 --> 00:03:36.100
+e verificando se esse filme é persistido na base de dados.
+
+41
+00:03:36.260 --> 00:03:39.580
+Depois ele faz aqui, eu faço aqui a inserção
+
+42
+00:03:39.580 --> 00:03:45.440
+e depois eu faço aqui a query verificando se esse filme realmente existe.
+
+43
+00:03:45.540 --> 00:03:48.720
+Depois ele vai lá e derruba o banco de dados.
+
+44
+00:03:48.720 --> 00:03:57.820
+Então esse teste aqui, ele precisa ter uma base de dados, um banco de dados rodando para poder fazer esse teste.
+
+45
+00:03:58.180 --> 00:04:04.520
+Se eu pegar e executar esse teste sem nada, ele vai dar erro. Por quê?
+
+46
+00:04:04.560 --> 00:04:06.560
+Porque eu não tenho o banco de dados.
+
+47
+00:04:06.560 --> 00:04:12.520
+Deixa eu pegar aqui e criar aqui a minha action, certo?
+
+48
+00:04:13.360 --> 00:04:16.140
+Vou criar aqui a action, certo?
+
+49
+00:04:16.560 --> 00:04:20.520
+E eu vou pegar aqui um código que eu já tenho, que eu vou disponibilizar para vocês
+
+50
+00:04:20.520 --> 00:04:31.520
+aí também na plataforma e vou fazer aqui o commit beleza ok deixa eu pegar aqui o código para mostrar para você
+
+51
+00:04:31.520 --> 00:04:46.900
+a gente vê direitinho o que ele faz cadê aqui beleza ah tá aqui beleza e é bom então, o que que eu estou fazendo de teste, eu estou verificando
+
+52
+00:04:46.900 --> 00:04:48.300
+aqui o código
+
+53
+00:04:48.300 --> 00:04:50.460
+eu estou pegando o código, eu estou fazendo
+
+54
+00:04:50.460 --> 00:04:52.640
+o setup do .NET framework
+
+55
+00:04:52.640 --> 00:04:54.180
+colocando aqui a versão
+
+56
+00:04:54.180 --> 00:04:56.400
+8.0 e executando
+
+57
+00:04:56.400 --> 00:04:58.660
+aqui o teste de integração
+
+58
+00:04:58.660 --> 00:05:00.400
+certo, e fazendo
+
+59
+00:05:00.400 --> 00:05:02.240
+é claro, a configuração da
+
+60
+00:05:02.240 --> 00:05:04.400
+connection string, para conectar
+
+61
+00:05:04.400 --> 00:05:05.260
+com o banco de dados
+
+62
+00:05:05.260 --> 00:05:11.440
+Postgre, e aí ele vai fazer aquele teste de integração, fazendo as conexões com
+
+63
+00:05:11.440 --> 00:05:12.300
+o banco de dados.
+
+64
+00:05:12.560 --> 00:05:20.140
+Se eu pegar esse cara agora e executar, vira aqui, teste de integração, e executar esse
+
+65
+00:05:20.140 --> 00:05:21.800
+cara, ele vai dar erro.
+
+66
+00:05:22.020 --> 00:05:22.480
+Por quê?
+
+67
+00:05:22.760 --> 00:05:24.220
+Porque eu não tenho banco de dados.
+
+68
+00:05:24.440 --> 00:05:26.480
+Eu vou tentar conectar um banco de dados que não
+
+69
+00:05:26.480 --> 00:05:32.300
+existe. E aí beleza e vai pegar aqui vai fazer todo o e o teste
+
+70
+00:05:32.300 --> 00:05:36.560
+vai falhar porque eu não tenho o recurso eu não tenho o
+
+71
+00:05:36.560 --> 00:05:42.620
+serviço sendo executado. Ah beleza ok para lá né? Se eu
+
+72
+00:05:42.620 --> 00:05:45.460
+vir aqui no final e tá baixando aqui as dependências
+
+73
+00:05:45.460 --> 00:05:47.940
+Vamos ver qual vai ser o resultado
+
+74
+00:05:47.940 --> 00:05:49.780
+Vamos ver
+
+75
+00:05:49.780 --> 00:05:53.560
+Tá aqui executando aqui ainda
+
+76
+00:05:53.560 --> 00:05:57.280
+Deixa eu baixar aqui
+
+77
+00:05:57.280 --> 00:06:00.380
+Opa, vou chegar lá no final
+
+78
+00:06:00.380 --> 00:06:09.300
+Aqui ainda tá executando as dependências e tudo mais aqui ó deu erro aí não conseguiu
+
+79
+00:06:09.300 --> 00:06:17.700
+conectar com o banco de dados certo deu erro na conexão com o banco de dados beleza então aqui
+
+80
+00:06:17.700 --> 00:06:25.460
+ele vai dar erro porque eu não tenho serviço rodando vamos agora adicionar aqui o service container. Pra
+
+81
+00:06:25.460 --> 00:06:30.680
+isso, eu vou voltar aqui no código fonte, certo? E pra
+
+82
+00:06:30.680 --> 00:06:36.020
+adicionar um service junto aqui na execução do meu job, eu vou
+
+83
+00:06:36.020 --> 00:06:42.380
+fazer o seguinte, junto no eu vou adicionar aqui os aqui o
+
+84
+00:06:42.380 --> 00:06:46.800
+campo e eu vou adicionar aqui cada container que eu
+
+85
+00:06:46.800 --> 00:06:47.680
+quero criar.
+
+86
+00:06:48.000 --> 00:06:51.200
+Eu posso ter um ou mais containers, sem problema nenhum.
+
+87
+00:06:51.280 --> 00:06:57.100
+Se eu tiver um ambiente complexo com vários microserviços, eu posso fazer isso aqui sem
+
+88
+00:06:57.100 --> 00:06:57.560
+problema.
+
+89
+00:06:57.560 --> 00:07:01.320
+Então, aqui no caso, eu vou botar o PostGri, certo?
+
+90
+00:07:01.600 --> 00:07:02.420
+PostGri SQL.
+
+91
+00:07:02.920 --> 00:07:05.380
+Vou utilizar aqui uma imagem.
+
+92
+00:07:05.720 --> 00:07:09.200
+Eu tenho que declarar qual a imagem desse container que eu vou criar.
+
+93
+00:07:09.680 --> 00:07:15.200
+Que no caso, eu vou botar PostGriS, que é a imagem do PostGri, o nome da imagem.
+
+94
+00:07:15.660 --> 00:07:19.860
+Eu posso vir até aqui, em hub.docker.com
+
+95
+00:07:19.860 --> 00:07:24.800
+e pegar o nome específico de uma imagem aqui em PostGri.
+
+96
+00:07:28.880 --> 00:07:38.360
+Beleza. Eu consigo ver aqui aqui deixa eu pegar aqui uma tag não vou pegar beta né a pegar aqui ó vai 16.3 vai vou pegar esse carinha aqui certo
+
+97
+00:07:38.360 --> 00:07:45.080
+vou botar aqui a imagem e agora como eu tô trabalhando com a imagem, com o container do Postgre,
+
+98
+00:07:45.260 --> 00:07:48.920
+eu tenho as variáveis de ambiente que eu preciso configurar também.
+
+99
+00:07:49.300 --> 00:07:53.320
+Se você fez o nosso curso de Docker e de Kubernetes também,
+
+100
+00:07:53.440 --> 00:07:58.480
+eu utilizo vários exemplos com o Postgre e eu tenho que fazer aqui a configuração de ambiente.
+
+101
+00:07:59.080 --> 00:08:09.300
+Então, eu vou pegar aqui o env e vou definir as variáveis de ambiente. Aqui eu posso pegar na própria documentação. Então,
+
+102
+00:08:09.300 --> 00:08:15.660
+deixa eu pegar aqui no caso, ó, password, deixa eu pegar aí
+
+103
+00:08:15.660 --> 00:08:22.740
+aqui, aqui, ó, password, vou botar aqui no caso, qual vai ser
+
+104
+00:08:22.740 --> 00:08:29.560
+o meu vou botar aqui o aquiring que eu coloquei, né?
+
+105
+00:08:29.740 --> 00:08:30.540
+Dessa forma.
+
+106
+00:08:31.060 --> 00:08:35.480
+Agora, eu vou pegar aqui também o PostgreUser.
+
+107
+00:08:36.280 --> 00:08:38.060
+Vamos botar aqui o User.
+
+108
+00:08:38.060 --> 00:08:41.180
+Que no caso aqui, qual é o User?
+
+109
+00:08:41.600 --> 00:08:43.340
+É Review, né?
+
+110
+00:08:43.520 --> 00:08:44.080
+Beleza.
+
+111
+00:08:44.640 --> 00:08:50.620
+Vou botar aqui Review. No caso, eu vou botar aqui o outro que é o database na
+
+112
+00:08:50.620 --> 00:09:00.880
+postgrib DB vou botar aqui o meu database certo que no caso vai ser review também então coloca
+
+113
+00:09:00.880 --> 00:09:05.700
+aqui o review também certo e agora E agora, no caso aqui, ele
+
+114
+00:09:05.700 --> 00:09:09.040
+tá trabalhando com local host, né? Porque ele vai trabalhar
+
+115
+00:09:09.040 --> 00:09:13.240
+com o banco de dados local, mas agora, além das variáveis de
+
+116
+00:09:13.240 --> 00:09:18.360
+ambiente aqui do da utilização do postgri, eu preciso também
+
+117
+00:09:18.360 --> 00:09:28.280
+definir o uso das portas, fazer o de porta ou aqui das portas fazer o Publish de porta ou Port bind aqui das portas porque isso porque como eu fiz
+
+118
+00:09:28.280 --> 00:09:35.660
+aqui no desenho na esse serviço aqui esse container ele tá rodando né como um container aqui no meu
+
+119
+00:09:35.660 --> 00:09:49.360
+runner então eu por padrão eu não tenho acesso ali a porta desse container né o post O post ele tá rodando aqui. Então, eu preciso, assim como eu faço na minha máquina local, fazer aqui
+
+120
+00:09:49.360 --> 00:09:55.840
+também, né? O o de porta, utilizando o menos P, né? Ou
+
+121
+00:09:55.840 --> 00:10:01.120
+aqui declarando aqui o que eu vou utilizar cinco quatro três
+
+122
+00:10:01.120 --> 00:10:10.380
+dois cinco quatro três dois dessa forma aqui beleza na documentação eu tenho muito mais parâmetros
+
+123
+00:10:10.380 --> 00:10:19.120
+aqui que eu posso criar criando inclusive mostra na um exemplo com o próprio é post-gri certo então
+
+124
+00:10:19.120 --> 00:10:26.300
+aqui eu tenho muito mais parâmetros que eu posso colocar ó Tenho aqui a imagem, tenho aqui variável de ambiente, tenho as opções,
+
+125
+00:10:26.500 --> 00:10:27.400
+tenho portas,
+
+126
+00:10:28.000 --> 00:10:29.800
+posso utilizar aqui
+
+127
+00:10:29.800 --> 00:10:32.120
+volume também, caso precise.
+
+128
+00:10:32.560 --> 00:10:34.220
+Você pode fazer da maneira
+
+129
+00:10:34.220 --> 00:10:36.440
+que você precisar.
+
+130
+00:10:36.780 --> 00:10:38.480
+E, putz, ah, eu tenho um microserviço,
+
+131
+00:10:38.600 --> 00:10:39.840
+o que você comunica com o outro?
+
+132
+00:10:39.920 --> 00:10:42.060
+Você tem esse microserviço que é
+
+133
+00:10:42.060 --> 00:10:44.220
+uma dependência da sua aplicação
+
+134
+00:10:44.220 --> 00:10:47.700
+com uma imagem pronta para ser executada?
+
+135
+00:10:48.020 --> 00:10:49.820
+Você pode colocar aqui também.
+
+136
+00:10:50.280 --> 00:10:55.920
+Qualquer dependência que a sua aplicação tenha para você fazer um teste aqui de integração,
+
+137
+00:10:55.920 --> 00:11:00.100
+você pode rodar aqui como um serviço sem problema nenhum.
+
+138
+00:11:00.580 --> 00:11:04.980
+O código inicial vai estar aí embaixo e o link da documentação vai estar aí também.
+
+139
+00:11:05.000 --> 00:11:05.120
+Isso aqui é extremamente poderoso, cara. O código inicial vai estar aí embaixo e o link da documentação vai estar aí também.
+
+140
+00:11:07.820 --> 00:11:07.920
+Isso aqui é extremamente poderoso, cara.
+
+141
+00:11:15.300 --> 00:11:15.500
+Isso aqui é um recurso que poucos profissionais conhecem e utilizam no GitHub Actions.
+
+142
+00:11:28.560 --> 00:11:28.720
+Então, cara, isso aqui vai fazer toda a diferença na hora de você subir o seu ambiente para teste de integração e teste de performance também. Se você quiser fazer um teste de performance específico no seu código,
+
+143
+00:11:31.320 --> 00:11:31.460
+você consegue fazer aqui com esse cara também.
+
+144
+00:11:34.980 --> 00:11:40.980
+Qualquer dependência, você pode utilizar ele sem problemas. Então, agora eu vou vir aqui, vou adicionar e vou botar aqui,
+
+145
+00:11:41.100 --> 00:11:44.260
+service container, beleza?
+
+146
+00:11:43.260 --> 00:11:43.920
+E vou botar aqui, service container.
+
+147
+00:11:44.380 --> 00:11:44.760
+Beleza?
+
+148
+00:11:46.200 --> 00:11:47.160
+Faço aqui um commit e um push.
+
+149
+00:11:51.780 --> 00:11:51.960
+E agora, se a gente rodar esse cara, o teste vai passar.
+
+150
+00:11:52.320 --> 00:11:57.160
+Por quê? Porque o serviço do Postgre vai estar rodando.
+
+151
+00:11:57.380 --> 00:12:00.260
+Então, aqui, teste de integração.
+
+152
+00:12:00.860 --> 00:12:01.860
+Build teste.
+
+153
+00:12:02.360 --> 00:12:08.160
+Ele vai agora executar. E a gente vai ver e passando porque agora eu vou
+
+154
+00:12:08.160 --> 00:12:14.640
+ter um banco de dados aí em execução aí tá fazendo o pulo da imagem aqui ó ele tá inicializando
+
+155
+00:12:14.640 --> 00:12:21.480
+contém ele inicializa logo que começa aqui o meu runner certo então ele tá fazendo o checkout do
+
+156
+00:12:21.480 --> 00:12:27.620
+código e agora ele vai fazer aqui todo o teste ó, ele tá fazendo todo o do dotnet e vai fazer agora o
+
+157
+00:12:27.620 --> 00:12:31.820
+teste de integração e agora como eu tenho um serviço que eu
+
+158
+00:12:31.820 --> 00:12:35.000
+posso testar, né? Eu tenho a comunicação com o banco de
+
+159
+00:12:35.000 --> 00:12:39.440
+dados, ele vai funcionar sem problema nenhum, certo? Então,
+
+160
+00:12:39.440 --> 00:12:44.480
+vamos esperar aqui ele terminar a execução, a gente for lá
+
+161
+00:12:44.480 --> 00:12:47.000
+embaixo, ele ainda está executando,
+
+162
+00:12:47.000 --> 00:12:55.940
+demora um pouquinho, porque ele está fazendo a comunicação com o banco, mas ele vai funcionar
+
+163
+00:12:55.940 --> 00:13:06.020
+sem problemas, vamos ver aqui, descendo aqui, vamos lá, aparentemente funcionou. Olha lá. Beleza.
+
+164
+00:13:07.200 --> 00:13:08.020
+Deixa eu ver aqui.
+
+165
+00:13:09.020 --> 00:13:10.660
+Espera aí. Vamos lá.
+
+166
+00:13:11.060 --> 00:13:11.880
+Aqui, passou.
+
+167
+00:13:12.220 --> 00:13:13.900
+Então, aqui, deu verdinho.
+
+168
+00:13:14.400 --> 00:13:16.240
+Passou aqui de boa.
+
+169
+00:13:16.400 --> 00:13:17.940
+Fiz o teste de integração.
+
+170
+00:13:17.940 --> 00:13:21.540
+Se a gente olhar aqui, passou de boa.
+
+171
+00:13:21.700 --> 00:13:24.980
+Então, qualquer dependência que o seu projeto tenha,
+
+172
+00:13:25.220 --> 00:13:28.640
+você pode utilizar aqui o Service Container.
+
+173
+00:13:28.720 --> 00:13:30.700
+De novo, a documentação vai estar aí embaixo,
+
+174
+00:13:30.860 --> 00:13:32.600
+a estrutura inicial vai estar aí também.
+
+175
+00:13:33.180 --> 00:13:36.580
+Sempre que você precisar criar um serviço externo,
+
+176
+00:13:36.580 --> 00:13:39.180
+não necessariamente você precisa subir uma infraestrutura,
+
+177
+00:13:39.300 --> 00:13:43.320
+rodar na nuvem para gastar ali com o ambiente.
+
+178
+00:13:43.440 --> 00:13:48.280
+Você pode rodar com o Container, caso container, caso tenha já a imagem preparada.
+
+179
+00:13:48.420 --> 00:13:50.020
+É só configurar aqui.
+
+180
+00:13:50.740 --> 00:13:55.120
+Então, dá uma olhada mais na documentação sobre mais detalhes e manda ver.
+
+181
+00:13:55.440 --> 00:14:00.720
+Não tem mais desculpa para você não ter testes de integração no seu ambiente.
+

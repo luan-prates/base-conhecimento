@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.180
+Bom, então agora vamos trabalhar com o pod Affinity.
+
+2
+00:00:03.280 --> 00:00:05.980
+Eu quero criar afinidade entre os meus pods.
+
+3
+00:00:06.060 --> 00:00:08.520
+Eu quero que um pod fique perto de outro.
+
+4
+00:00:08.520 --> 00:00:11.160
+Então agora a gente vai ter dois pods diferentes.
+
+5
+00:00:11.320 --> 00:00:15.300
+Daí a gente simula aqui uma aplicação e uma outra aplicação,
+
+6
+00:00:15.460 --> 00:00:19.400
+um outro microserviço onde eles precisam ter comunicação ou um banco de dados.
+
+7
+00:00:19.820 --> 00:00:22.900
+E eu quero esses caras juntos para diminuir a latência,
+
+8
+00:00:23.480 --> 00:00:27.800
+diminuir o tempo de resposta, fazer com que seja mais rápido e ganhar
+
+9
+00:00:27.800 --> 00:00:32.060
+muito mais eficiência pra minha arquitetura. Então, o que eu
+
+10
+00:00:32.060 --> 00:00:36.500
+vou fazer aqui na verdade agora é isso aqui ó, eu tenho duas
+
+11
+00:00:36.500 --> 00:00:40.820
+aplicações e eu quero colocar elas aqui pertinhos, uma
+
+12
+00:00:40.820 --> 00:00:44.660
+pertinho da outra. Eu não quero, por exemplo, que aconteça
+
+13
+00:00:44.660 --> 00:00:45.880
+isso aqui onde
+
+14
+00:00:45.880 --> 00:00:51.460
+um ataque em um ok no de outra do outro o que a gente vai fazer isso pra o que
+
+15
+00:00:51.460 --> 00:00:55.360
+hoje também para a região para a gente ver isso é com mais detalhes
+
+16
+00:00:55.360 --> 00:01:00.240
+no caso aqui eu agora tenho duas aplicações eu tenho a web com o gol ea
+
+17
+00:01:00.240 --> 00:01:05.660
+web color green e aí cara novamente é vai ser aqui, vamos botar que seja
+
+18
+00:01:05.660 --> 00:01:06.660
+uma aplicação
+
+19
+00:01:06.660 --> 00:01:09.760
+de banco de dados e a sua
+
+20
+00:01:09.760 --> 00:01:11.780
+aplicação web, ou uma aplicação
+
+21
+00:01:11.780 --> 00:01:13.640
+web se comunicando com o microserviço,
+
+22
+00:01:13.740 --> 00:01:16.320
+o que importa aqui é você visualizar
+
+23
+00:01:16.320 --> 00:01:18.080
+a aproximação
+
+24
+00:01:18.080 --> 00:01:20.220
+deles através da afinidade.
+
+25
+00:01:20.220 --> 00:01:21.820
+Eu vou rodar aqui duas
+
+26
+00:01:21.820 --> 00:01:24.200
+réplicas de cada um, e aí
+
+27
+00:01:24.200 --> 00:01:25.940
+vamos executar aqui, réplicas de cada um e aí vamos executar aqui
+
+28
+00:01:25.940 --> 00:01:30.140
+kubectl apply-f deployment
+
+29
+00:01:30.140 --> 00:01:32.080
+ele vai aplicar aqui
+
+30
+00:01:32.080 --> 00:01:35.340
+e eu vou executar o kubectl get nodes
+
+31
+00:01:35.340 --> 00:01:36.680
+para a gente ver aqui o que...
+
+32
+00:01:36.680 --> 00:01:39.720
+ou melhor, kubectl get pods
+
+33
+00:01:39.720 --> 00:01:41.500
+para a gente ver o que vai acontecer
+
+34
+00:01:41.500 --> 00:01:44.520
+botar aqui o "-o wide", né?
+
+35
+00:01:44.600 --> 00:01:46.660
+faz certo que dá certo para a gente ver a distribuição e aqui, olha o que vai acontecer. Vou colocar aqui o "-o wide", faz certo que dá certo pra gente ver a distribuição.
+
+36
+00:01:46.660 --> 00:01:54.700
+E aqui olha o que aconteceu, a gente só pegou um caso que o blue ficou aqui junto com o green no mesmo
+
+37
+00:01:54.700 --> 00:02:01.960
+worker node. Vamos mudar essa parada agora aqui criando a afinidade. Então eu vou utilizar aqui a
+
+38
+00:02:01.960 --> 00:02:08.980
+mesma estrutura que eu fiz antes, só que ao invés de anti-affinity eu vou utilizar o affinity.
+
+39
+00:02:09.460 --> 00:02:11.240
+Então vamos lá, vamos fazer aqui.
+
+40
+00:02:11.880 --> 00:02:15.280
+Mesmo nível aqui do container, porque é a configuração do pod.
+
+41
+00:02:15.280 --> 00:02:18.160
+Vou definir aqui o affinity.
+
+42
+00:02:18.420 --> 00:02:23.380
+Vou definir aqui como pod affinity ao invés de anti-affinity.
+
+43
+00:02:23.880 --> 00:02:27.440
+E eu vou fazer o seguinte seguinte vou colocar aqui como required
+
+44
+00:02:27.440 --> 00:02:36.140
+né porque eu quero que seja obrigatório o topology que eu vou utilizar o deixa eu voltar lá que agora
+
+45
+00:02:36.140 --> 00:02:51.740
+já não lembro mais de cabeça na minha cabecinha de vento cubicetr describe pode describe node certo a gente vai ver aqui qual é o topology do hostname vamos lá
+
+46
+00:02:51.740 --> 00:03:01.120
+é kubernetes.io barra hostname é sempre bom você consultar para confirmar é comum esquecer gente
+
+47
+00:03:01.120 --> 00:03:09.120
+faz parte e eu vou colocar aqui topology que vai ser o hostname e agora eu vou
+
+48
+00:03:09.120 --> 00:03:15.600
+colocar aqui o label selector onde eu vou utilizar o match expressions e aqui vai ser um pouquinho
+
+49
+00:03:15.600 --> 00:03:26.760
+diferente porque aqui eu vou continuar com o app key na da mesma forma eu vou colocar aqui o in também mas o valores vai ser diferente agora porque eu
+
+50
+00:03:26.760 --> 00:03:32.720
+não vou colocar a label do meu próprio pode na porque eu não tô criando uma antes afinidade eu
+
+51
+00:03:32.720 --> 00:03:37.700
+também não quero que um pode da minha aplicação fique perto do outro quero que o da aplicação
+
+52
+00:03:37.700 --> 00:03:47.940
+web green seja próximo do web então vou colocar aqui a regra do app WebGreen. E aí os pods do Blue vão querer ficar perto aqui do Green.
+
+53
+00:03:48.100 --> 00:03:52.000
+E aqui embaixo eu vou fazer a mesma coisa.
+
+54
+00:03:52.860 --> 00:03:56.860
+Vou pegar aqui o Affinity, vou colocar aqui, certo?
+
+55
+00:03:57.060 --> 00:04:01.760
+E agora eu vou mudar do Green, vou botar aqui como Blue, certo?
+
+56
+00:04:02.080 --> 00:04:07.020
+E aí eu vou criar uma afinidade entre esses dois pode lembrando que eu tô
+
+57
+00:04:07.020 --> 00:04:13.720
+trabalhando com o topology de hostname então se eu executar aqui agora deixa eu ver aqui
+
+58
+00:04:13.720 --> 00:04:32.180
+o bictr apply menos f deployment executa lá configurou beleza cubit CTR get pode menos ó o aid vamos ver agora olha só que interessante eles vão
+
+59
+00:04:32.180 --> 00:04:39.200
+ficar aqui próximos aqui ó tenho dois do Green no mesmo worker Node aqui ó do Blue a Fabrício
+
+60
+00:04:39.200 --> 00:04:45.220
+mais putz os dois estão no mesmo então no mesmo worker Node né Eu tenho aqui um problema. Olha só que legal.
+
+61
+00:04:45.600 --> 00:04:51.980
+Eu tenho aqui um problema dos dois worker nodes, ou melhor, dos dois pods estarem aqui
+
+62
+00:04:51.980 --> 00:04:53.520
+no mesmo worker node.
+
+63
+00:04:53.920 --> 00:04:55.000
+Beleza, não tem problema.
+
+64
+00:04:55.000 --> 00:05:00.480
+Eu posso criar uma regra aqui também de anti-afinidade em conjunto para fazer com que eles não
+
+65
+00:05:00.480 --> 00:05:03.660
+fiquem ali no mesmo worker node.
+
+66
+00:05:03.820 --> 00:05:05.920
+Não estava previsto aqui não, mas vamos fazer.
+
+67
+00:05:06.280 --> 00:05:11.120
+Eu não estava prevendo colocar aqui, porque esse cenário, como eu disse, às vezes não acontece.
+
+68
+00:05:11.460 --> 00:05:13.000
+Mas vamos fazer aqui, para ficar legal.
+
+69
+00:05:13.160 --> 00:05:16.300
+Vamos botar aqui nos dois, vamos combinar esses dois.
+
+70
+00:05:16.660 --> 00:05:19.420
+Vamos botar aqui o pod anti-affinity.
+
+71
+00:05:20.320 --> 00:05:24.000
+E aí eu vou colocar, na verdade, aqui o preferred,
+
+72
+00:05:24.380 --> 00:05:27.440
+porque eu não quero que isso seja obrigatório.
+
+73
+00:05:27.880 --> 00:05:31.400
+E aí eu vou colocar aqui, ó, Kubernetes hostname.
+
+74
+00:05:31.600 --> 00:05:33.440
+Vou botar aqui o peso como...
+
+75
+00:05:33.440 --> 00:05:37.440
+Eu posso botar aqui como peso 100, porque isso é muito importante.
+
+76
+00:05:37.820 --> 00:05:41.120
+E aqui eu coloco a mesma estrutura.
+
+77
+00:05:41.580 --> 00:05:49.120
+Deixa eu pegar aqui o o método e o label selector certo e aí a gente vai fazer
+
+78
+00:05:49.120 --> 00:05:57.880
+aqui a mesmíssima coisa certo aqui ó beleza tá aqui ó vou botar aqui o match labels só que aqui
+
+79
+00:05:57.880 --> 00:06:05.700
+no caso diferente do que eu fiz com o afim de eu tenho que botar o Anti-Affinity e aí vai ser aqui a label do meu próprio
+
+80
+00:06:05.700 --> 00:06:07.960
+Pod. Então eu vou colocar aqui
+
+81
+00:06:07.960 --> 00:06:09.360
+Green
+
+82
+00:06:09.360 --> 00:06:11.240
+e aí eu coloco aqui
+
+83
+00:06:11.240 --> 00:06:14.500
+dou um Apply, vou executar
+
+84
+00:06:14.500 --> 00:06:15.960
+ele vai trocar aqui
+
+85
+00:06:15.960 --> 00:06:17.520
+a configuração do Blue
+
+86
+00:06:17.520 --> 00:06:20.040
+posso botar aqui no Green, ou melhor
+
+87
+00:06:20.040 --> 00:06:22.060
+botei aqui no Blue e vai
+
+88
+00:06:22.060 --> 00:06:23.540
+alterar, vou botar aqui no Blue
+
+89
+00:06:23.540 --> 00:06:26.040
+também, certo? cadê aqui?
+
+90
+00:06:26.860 --> 00:06:28.320
+tá aqui
+
+91
+00:06:28.320 --> 00:06:30.460
+opa! faz certo
+
+92
+00:06:30.460 --> 00:06:32.680
+dá certo, então vou colocar aqui
+
+93
+00:06:32.680 --> 00:06:34.500
+beleza, e aí
+
+94
+00:06:34.500 --> 00:06:36.160
+no caso eu vou pegar aqui
+
+95
+00:06:36.160 --> 00:06:38.140
+o web glue, é legal
+
+96
+00:06:38.140 --> 00:06:40.960
+esses exemplos que não estavam previstos
+
+97
+00:06:40.960 --> 00:06:42.300
+mas vamos fazer
+
+98
+00:06:42.300 --> 00:06:44.980
+não vou cortar nada aqui, vai ficar no vídeo
+
+99
+00:06:44.980 --> 00:06:45.640
+eu quero que você veja isso aqui então agora, cubectl não estavam previstos mas vamos fazer vamos fazer eu não vou cortar nada aqui vai ficar no vídeo eu
+
+100
+00:06:45.640 --> 00:06:53.800
+quero ver eu quero que você veja isso aqui então agora a cubicetl get cadê get pode tá aqui ó ele
+
+101
+00:06:53.800 --> 00:07:00.760
+tá rodando vamos ver aqui o menos o wide pode ser que ele esteja mesmo assim ó ele ainda está
+
+102
+00:07:00.760 --> 00:07:05.640
+porque porque como já tinham pode dizer ignorou mas vamos fazer do zero para ficar
+
+103
+00:07:05.640 --> 00:07:14.820
+melhor né clube CTR delete menos f deployment beleza agora eu vou ver aqui ó clube CTR é a
+
+104
+00:07:14.820 --> 00:07:25.720
+pai menos f deployment beleza ele tá aqui ó já criou vou me executar aqui cl kubectl get pod, menos o wide, e aí aqui
+
+105
+00:07:25.720 --> 00:07:27.500
+vamos ver agora o que aconteceu
+
+106
+00:07:27.500 --> 00:07:29.480
+ele está aqui em
+
+107
+00:07:29.480 --> 00:07:31.960
+pending, porque ele está em pending
+
+108
+00:07:31.960 --> 00:07:34.220
+deixa eu ver o que eu coloquei
+
+109
+00:07:34.220 --> 00:07:35.780
+aqui, botei o
+
+110
+00:07:35.780 --> 00:07:37.880
+pre-found, botei o pre-found
+
+111
+00:07:37.880 --> 00:07:39.960
+required que eles estejam juntos
+
+112
+00:07:39.960 --> 00:07:41.780
+deixa eu conferir aqui, que eu fiz
+
+113
+00:07:41.780 --> 00:07:43.440
+posso ter feito uma besteirinha
+
+114
+00:07:43.440 --> 00:07:46.240
+o required que ele esteja perto do green
+
+115
+00:07:46.240 --> 00:07:50.680
+Aqui é que ele esteja isolado do blue, né?
+
+116
+00:07:50.820 --> 00:07:51.480
+O preferred...
+
+117
+00:07:51.480 --> 00:07:54.060
+Ah, o pod anti-affinity pre-fund
+
+118
+00:07:54.060 --> 00:07:55.520
+Required
+
+119
+00:07:55.520 --> 00:07:59.840
+Aqui o required pre-fund
+
+120
+00:07:59.840 --> 00:08:00.520
+Ok
+
+121
+00:08:00.520 --> 00:08:03.160
+Ué, por que que ele ficou aqui em pending?
+
+122
+00:08:03.280 --> 00:08:04.240
+Vamos ver aqui de novo
+
+123
+00:08:04.240 --> 00:08:05.220
+Cubicetr Lilith-f Deployment Beleza, ó Ok, ué, porque que ele ficou aqui Em impending, vamos ver aqui de novo Kubectl
+
+124
+00:08:05.220 --> 00:08:07.200
+Nilit-f
+
+125
+00:08:07.200 --> 00:08:09.560
+Deployment, beleza, ó
+
+126
+00:08:09.560 --> 00:08:10.440
+Matei
+
+127
+00:08:10.440 --> 00:08:12.520
+Kubectl
+
+128
+00:08:12.520 --> 00:08:14.900
+Apply-f
+
+129
+00:08:14.900 --> 00:08:16.880
+Deployment, vamos ver
+
+130
+00:08:16.880 --> 00:08:18.840
+Kubectl get pod
+
+131
+00:08:18.840 --> 00:08:22.200
+Aqui ele está impending, vamos ver aqui o que aconteceu
+
+132
+00:08:22.200 --> 00:08:24.180
+Kubectl
+
+133
+00:08:24.180 --> 00:08:26.460
+Describe Pod Beleza ele está em pente, vamos ver aqui o que aconteceu kubectl describe
+
+134
+00:08:26.460 --> 00:08:27.420
+pod
+
+135
+00:08:27.420 --> 00:08:28.540
+beleza
+
+136
+00:08:28.540 --> 00:08:31.640
+deixa eu ver aqui, 6 nodes
+
+137
+00:08:31.640 --> 00:08:34.380
+que não batem com a pod affinity
+
+138
+00:08:34.380 --> 00:08:35.520
+rules
+
+139
+00:08:35.520 --> 00:08:37.420
+ah, o que acontece
+
+140
+00:08:37.420 --> 00:08:39.800
+eu não tenho ainda
+
+141
+00:08:39.800 --> 00:08:41.900
+o pod do green
+
+142
+00:08:41.900 --> 00:08:43.120
+eu não tenho nenhum
+
+143
+00:08:43.120 --> 00:08:44.520
+eu não tenho pod nenhum
+
+144
+00:08:44.520 --> 00:08:46.180
+então na verdade o que eu vou fazer nenhum de eu não tenho pode nenhum então na verdade que eu vou
+
+145
+00:08:46.180 --> 00:08:55.240
+fazer aqui eu vou criar eu vou tirar a afinidade de um deles é pra ele e pro nó e depois ele agendando
+
+146
+00:08:55.240 --> 00:09:06.080
+ou então é a que eu botei required então vou fazer o seguinte eu vou botar preferred, porque caso não tenha nenhum pod do green em lugar
+
+147
+00:09:06.080 --> 00:09:07.920
+nenhum, ele vai agendar de qualquer
+
+148
+00:09:07.920 --> 00:09:09.840
+forma, né? Esse é o problema
+
+149
+00:09:09.840 --> 00:09:12.000
+tá vendo o problema do required e do
+
+150
+00:09:12.000 --> 00:09:13.880
+preferred? Se eu colocar
+
+151
+00:09:13.880 --> 00:09:15.620
+required, se não tiver
+
+152
+00:09:15.620 --> 00:09:18.000
+o pod do green em lugar
+
+153
+00:09:18.000 --> 00:09:20.060
+nenhum, ele não vai fazer ali
+
+154
+00:09:20.060 --> 00:09:22.060
+o scheduling, então eu vou
+
+155
+00:09:22.060 --> 00:09:23.940
+fazer o seguinte, eu vou botar o
+
+156
+00:09:23.940 --> 00:09:26.140
+preferred em um deles, certo?
+
+157
+00:09:26.240 --> 00:09:32.260
+E o outro eu posso colocar o required, eu posso colocar preferencial e required em um
+
+158
+00:09:32.260 --> 00:09:38.320
+deles, aí a gente vai conseguir fazer uma combinação que eles consigam ser executados,
+
+159
+00:09:38.320 --> 00:09:47.460
+então aqui, por exemplo, eu vou mudar, eu vou alterar esse cara aqui. Vou recortar aqui.
+
+160
+00:09:49.100 --> 00:09:49.700
+Certo?
+
+161
+00:09:50.080 --> 00:09:52.720
+E aí eu vou botar aqui o preferred.
+
+162
+00:09:53.380 --> 00:09:53.700
+Certo?
+
+163
+00:09:54.220 --> 00:09:56.380
+E aí eu coloco aqui o topology.
+
+164
+00:09:56.760 --> 00:09:57.340
+Beleza?
+
+165
+00:09:58.340 --> 00:10:00.760
+Aqui no caso eu coloco dessa forma.
+
+166
+00:10:01.180 --> 00:10:03.600
+O peso eu vou botar como 1.
+
+167
+00:10:03.960 --> 00:10:04.300
+Certo?
+
+168
+00:10:04.300 --> 00:10:08.160
+E aí agora ele vai funcionar porque ele não vai ter
+
+169
+00:10:08.160 --> 00:10:15.660
+beleza e vai colocar em qualquer lugar e aí agora depois ele vai ser agendado não o riquide vai ser
+
+170
+00:10:15.660 --> 00:10:22.020
+agendada lá faz certo que dá certo então é importante ter cuidado em relação ao prefeito
+
+171
+00:10:22.020 --> 00:10:25.280
+de riquide por conta disso como eu botei required nos dois
+
+172
+00:10:25.280 --> 00:10:26.420
+se não tiver
+
+173
+00:10:26.420 --> 00:10:28.220
+o outro pod já
+
+174
+00:10:28.220 --> 00:10:30.620
+agendado no worker node
+
+175
+00:10:30.620 --> 00:10:32.460
+ele não vai ser criado
+
+176
+00:10:32.460 --> 00:10:34.080
+então é importante fazer isso
+
+177
+00:10:34.080 --> 00:10:37.200
+um deles apenas tem que ser o required
+
+178
+00:10:37.200 --> 00:10:38.500
+certo? então agora
+
+179
+00:10:38.500 --> 00:10:40.560
+get pod menos o
+
+180
+00:10:40.560 --> 00:10:41.620
+wide
+
+181
+00:10:41.620 --> 00:10:43.820
+ele vai fazer aqui
+
+182
+00:10:43.820 --> 00:10:49.420
+a troca pra mim vou ter aqui ó ó que bonito eu tenho cada
+
+183
+00:10:49.420 --> 00:10:57.760
+um deles aqui acabou que ele ainda não tá com preferir ainda não colocou aqui no outro né mas
+
+184
+00:10:57.760 --> 00:11:05.100
+enfim deixa eu pegar aqui qual é é o green green deixa eu botar aqui o peso, deixa eu botar aqui
+
+185
+00:11:05.100 --> 00:11:05.800
+o
+
+186
+00:11:05.800 --> 00:11:08.240
+anti-affinity
+
+187
+00:11:08.240 --> 00:11:09.960
+beleza, deixa eu
+
+188
+00:11:09.960 --> 00:11:12.020
+deletar aqui um deles
+
+189
+00:11:12.020 --> 00:11:14.240
+e você vai ver que ele vai
+
+190
+00:11:14.240 --> 00:11:15.400
+mudar, o ctr
+
+191
+00:11:15.400 --> 00:11:17.360
+delete pod
+
+192
+00:11:17.360 --> 00:11:20.340
+beleza, aqui
+
+193
+00:11:20.340 --> 00:11:21.560
+aí se eu der um get
+
+194
+00:11:21.560 --> 00:11:24.100
+menos all wide, agora ele foi
+
+195
+00:11:24.100 --> 00:11:27.740
+para o 1, certo? E eu posso fazer isso também a
+
+196
+00:11:27.740 --> 00:11:34.460
+nível de região, eu posso mudar aqui o topology key para ao invés de fazer por hostname, fazer
+
+197
+00:11:34.460 --> 00:11:42.020
+por região, vai ter aqui o mesmo efeito, certo? Então ficou claro aí o uso do anti-affinity e do affinity.
+

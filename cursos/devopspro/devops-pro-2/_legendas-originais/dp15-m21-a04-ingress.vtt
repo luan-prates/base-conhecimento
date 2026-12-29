@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Bom, agora eu vou começar a criar os meus objetos de Ingress
+
+2
+00:00:03.480 --> 00:00:08.400
+para que o Ingress Controller possa gerenciar essas rotas
+
+3
+00:00:08.400 --> 00:00:10.800
+baseadas nas regras dos Ingress.
+
+4
+00:00:11.220 --> 00:00:15.560
+Eu tenho aqui dois deployments que eu vou utilizar como exemplo,
+
+5
+00:00:15.840 --> 00:00:19.920
+que eu já usei lá atrás, que é o Nginx Color, o Green e o Blue.
+
+6
+00:00:20.640 --> 00:00:24.120
+Eu vou fornecer esses arquivos lá na plataforma
+
+7
+00:00:24.120 --> 00:00:27.440
+para a gente não se preocupar muito nesse nessa
+
+8
+00:00:27.440 --> 00:00:34.100
+criação aqui porque vocês já fizeram isso várias vezes e eu acho que não precisa revisar vamos
+
+9
+00:00:34.100 --> 00:00:42.040
+focar aqui no inglês eu vou pegar esses dois aqui e vou aplicar o bctr apply f
+
+10
+00:00:46.460 --> 00:00:48.240
+Apply, F, botar aqui e criar os objetos.
+
+11
+00:00:48.880 --> 00:00:49.980
+Beleza.
+
+12
+00:00:56.060 --> 00:01:03.040
+Aqui no caso já está como cluster IP, mas deixa eu mudar aqui para load balance. Só para a gente ver aqui o que os dois estão gerando.
+
+13
+00:01:03.700 --> 00:01:06.600
+Só para conferir se está rodando certinho
+
+14
+00:01:11.700 --> 00:01:18.600
+ok, agora vem aqui o kubectl getall
+
+15
+00:01:29.480 --> 00:01:31.580
+E aí eu tenho aqui ó o meu green service deixa eu abrir aqui o Chrome
+
+16
+00:01:36.660 --> 00:01:52.760
+e a green service e agora eu também tenho o meu Blue e ainda não carregou 133 tá certo que que houve com o Blue tá rodando
+
+17
+00:01:54.760 --> 00:02:08.500
+tá rodando aqui deixa eu dar uma olhada appblue appblue ah tava ainda inicializando. Então eu tenho aqui o Green e o Blue também.
+
+18
+00:02:09.600 --> 00:02:09.960
+Certo?
+
+19
+00:02:10.100 --> 00:02:12.980
+Então eles aqui estão utilizando o Load Balancer.
+
+20
+00:02:12.980 --> 00:02:16.120
+Que como eu falei, custa dinheiro.
+
+21
+00:02:16.620 --> 00:02:21.440
+Então não é legal ter uma porrada de Service Load Balancer.
+
+22
+00:02:21.840 --> 00:02:24.860
+Vamos pegar eles agora, criar os Ingress para eles.
+
+23
+00:02:28.040 --> 00:02:37.280
+serve ser o de balance vamos pegar eles agora criar os ingress para eles e acessar utilizando o ingress controller através do meu nome lá no meu domínio certo vamos lá eu vou criar aqui primeiro
+
+24
+00:02:37.280 --> 00:02:49.900
+o meu arquivo eu vou criar aqui primeiro o ingress simples vou mostrar aqui várias formas de fazer esse ingress simples
+
+25
+00:02:49.900 --> 00:02:55.840
+ele só vai ter uma rota ele vai ser default qualquer host que eu colocar aqui ele vai apontar
+
+26
+00:02:55.840 --> 00:03:05.220
+para o mesmo serviço então ele não vai fazer essa distinção vai ser só o default eu vou criar aqui api-version
+
+27
+00:03:05.220 --> 00:03:45.460
+networking.k8s.io barra v1 beta 1 kind ingress, metadata name, eu coloco ingress simples e dou aqui o meu spec. O meu spec vai ter o meu backend,
+
+28
+00:03:46.240 --> 00:03:48.820
+que vai ter o service name,
+
+29
+00:03:51.120 --> 00:03:54.840
+no caso aqui vai ser o blue service,
+
+30
+00:03:56.120 --> 00:03:59.820
+e também vai ter o service port,
+
+31
+00:04:00.440 --> 00:04:03.040
+que vai ser o 80.
+
+32
+00:04:03.580 --> 00:04:04.380
+Beleza?
+
+33
+00:04:26.720 --> 00:04:33.120
+Agora eu vou aplicar aqui, kubectl get ingress olha lá, ele está colocando, qualquer host ele vai jogar para esse cara
+
+34
+00:04:34.000 --> 00:04:39.520
+kubectl describe ingress
+
+35
+00:04:40.720 --> 00:04:44.000
+ingress simples
+
+36
+00:04:44.120 --> 00:04:46.600
+o inglês simples
+
+37
+00:04:55.120 --> 00:05:06.720
+e ela é a mesma coisa mas detalhado só que bota roxo qualquer roxo qualquer pep ele vai direcionar para esse serviço aqui então vamos fazer esse teste fechar esse cara aqui, vou botar aula cubedev.com.br
+
+38
+00:05:06.720 --> 00:05:10.180
+olha lá, está apontando para o blue surface
+
+39
+00:05:10.180 --> 00:05:12.000
+que foi o que eu coloquei
+
+40
+00:05:12.000 --> 00:05:14.020
+se eu colocar lá os subdomínios
+
+41
+00:05:14.020 --> 00:05:15.140
+também, o blue
+
+42
+00:05:15.140 --> 00:05:17.520
+vai apontar também
+
+43
+00:05:17.520 --> 00:05:20.320
+e se eu colocar aqui o green
+
+44
+00:05:20.320 --> 00:05:22.120
+ele
+
+45
+00:05:22.120 --> 00:05:23.060
+aponta
+
+46
+00:05:23.060 --> 00:05:28.400
+também para o blue porque eu coloquei ele como o
+
+47
+00:05:28.400 --> 00:05:33.120
+default, sempre que ele for fazer uma requisição, não
+
+48
+00:05:33.120 --> 00:05:37.560
+importa o domínio, vai jogar pra esse cara. É bom colocar um
+
+49
+00:05:37.560 --> 00:05:41.940
+default porque sei lá, caso você não tenha colocado essa
+
+50
+00:05:41.940 --> 00:05:45.320
+regra específica que Que digitaram.
+
+51
+00:05:45.440 --> 00:05:48.440
+Aí você coloca lá uma página de erro.
+
+52
+00:05:48.540 --> 00:05:50.740
+Uma página de domínio inexistente.
+
+53
+00:05:50.800 --> 00:05:51.700
+Alguma coisa assim.
+
+54
+00:05:52.400 --> 00:05:55.020
+Que vai funcionar de boa.
+
+55
+00:05:55.760 --> 00:05:58.240
+Mas você também pode não colocar esse default.
+
+56
+00:05:58.400 --> 00:05:59.180
+Esse simples.
+
+57
+00:05:59.840 --> 00:06:01.080
+E vai dar erro.
+
+58
+00:06:01.080 --> 00:06:02.620
+Vai dar 404.
+
+59
+00:06:03.000 --> 00:06:06.200
+Como a gente viu quando não tinha regra nenhuma de ingress.
+
+60
+00:06:07.020 --> 00:06:12.500
+Bom, beleza, vou deletar esse cara para ele não conflitar aqui com os outros.
+
+61
+00:06:12.500 --> 00:06:17.140
+Vou colocar aqui, delete.
+
+62
+00:06:18.240 --> 00:06:21.800
+Agora eu vou começar a fazer algo mais complexo.
+
+63
+00:06:22.400 --> 00:06:52.060
+Vou criar até aqui outro arquivo, e criar agora baseado em ingress, baseado em path. eu boto networking.k8s.io barra v1 beta1
+
+64
+00:06:52.060 --> 00:06:57.560
+kind vai ser o ingress
+
+65
+00:06:57.560 --> 00:06:59.060
+opa
+
+66
+00:06:59.060 --> 00:07:00.940
+metadata
+
+67
+00:07:00.940 --> 00:07:03.400
+name
+
+68
+00:07:03.400 --> 00:07:04.860
+opa
+
+69
+00:07:04.860 --> 00:07:10.000
+ingress a supef a meta data name opa o inglês a superf
+
+70
+00:07:12.400 --> 00:07:28.520
+eu vou colocar aqui o spec e agora eu mudo um pouquinho porque eu vou botar aqui as minhas rules e as rules eu vou colocar primeiro aqui o host que vai ser
+
+71
+00:07:28.520 --> 00:07:38.000
+aula.kubedev.com.br que no caso aqui é o meu host é o meu domínio
+
+72
+00:07:38.000 --> 00:07:48.240
+e eu vou colocar http e vou colocar aqui os paths no caso vou criar dois paths
+
+73
+00:07:48.240 --> 00:07:50.380
+vou criar aqui
+
+74
+00:07:50.380 --> 00:07:59.200
+o meu path
+
+75
+00:07:59.200 --> 00:08:03.400
+no caso back-end
+
+76
+00:08:03.400 --> 00:09:15.760
+vou aceitar aqui a orientação, back-end, service name, vou colocar o meu o pf o serviço porte no caso 80 porque eu tô apontando para esse serviço aqui ó porta 80 do blue eu vou copiar aqui é a mesma coisa e vou colocar o green então tô criando aqui o path blue ctr apply f ingress path apliquei criou lá vamos ver kubectl get ingress
+
+77
+00:09:15.760 --> 00:09:26.240
+olha lá ele tá apontando ó agora com host eu tenho o meu rosto configurado se eu colocar aqui um
+
+78
+00:09:26.240 --> 00:09:37.520
+describe.ctr describe ingress colocar aqui o ingress path beleza
+
+79
+00:09:38.420 --> 00:09:50.560
+e levantar um pouco aí já me dá o detalhamento do meu host e do meu path também e apontando aqui quais são os
+
+80
+00:09:50.560 --> 00:10:13.920
+quais são os windows controller que ele tá utilizando numa boa vamos dar uma olhada agora coloco aqui ó já tem aqui meu aula botar aqui barra blue e putz não achou porque isso porque
+
+81
+00:10:13.920 --> 00:10:25.860
+quando eu coloco esse path e bate lá no service o meu enginex ele vai procurar a requisição com esse path aqui.
+
+82
+00:10:30.660 --> 00:10:30.960
+Ele vai procurar lá, resolver a URL utilizando esse path,
+
+83
+00:10:33.480 --> 00:10:34.240
+porque eu estou passando ele lá para o meu Indynex.
+
+84
+00:10:37.540 --> 00:10:41.380
+Para resolver isso, eu tenho que colocar uma notation no meu Ingress, falando, olha, você vai utilizar esse path aqui,
+
+85
+00:10:41.820 --> 00:10:46.360
+só que quando você for redirecionar ele o nginx lá do
+
+86
+00:10:46.360 --> 00:10:52.880
+service pode resolver o endereço você vai mandar sem esse blue como se fosse
+
+87
+00:10:52.880 --> 00:10:59.920
+o aula cubidev.com.br aí ele vai resolver corretamente então tem que ir lá no meu
+
+88
+00:10:59.920 --> 00:11:06.540
+meu manifesto e adicionar aqui uma annotation do meu
+
+89
+00:11:06.540 --> 00:11:08.480
+Nginx, que é o
+
+90
+00:11:08.480 --> 00:11:10.020
+nginx
+
+91
+00:11:10.020 --> 00:11:12.760
+.ingress
+
+92
+00:11:12.760 --> 00:11:14.500
+.kubernet
+
+93
+00:11:15.640 --> 00:11:16.940
+.io
+
+94
+00:11:16.940 --> 00:11:18.500
+barra
+
+95
+00:11:19.160 --> 00:11:20.280
+rewrite
+
+96
+00:11:20.280 --> 00:11:22.500
+rewrite
+
+97
+00:11:23.020 --> 00:11:24.500
+target
+
+98
+00:11:30.980 --> 00:11:53.980
+no caso eu vou botar a barra aqui estamos falando ó dá um rewrite aqui no target botando essa barra aqui aplico e ele vai alterar e se eu rodar agora opa vou botar aqui meu barra blue a lá funcionou de boa se eu colocar
+
+99
+00:11:53.980 --> 00:12:05.220
+aqui o green a mesma coisa então aqui eu consegui configurar com path funcionando numa boa.
+
+100
+00:12:08.220 --> 00:12:13.580
+Então agora eu vou fazer a configuração utilizando o subdomínio
+
+101
+00:12:13.580 --> 00:12:16.420
+para ele funcionar com essa forma aqui.
+
+102
+00:12:16.720 --> 00:12:22.480
+O blue aqui no caso funciona porque ele está lá com o default,
+
+103
+00:12:22.600 --> 00:12:28.040
+mas se eu colocar aqui green, ele também tá apontando lá pro meu blue também.
+
+104
+00:12:28.540 --> 00:12:33.460
+Não tá funcionando, ele tá errado, porque ele não tá resolvendo corretamente.
+
+105
+00:12:33.540 --> 00:12:37.380
+Eu vou colocar ele resolvendo corretamente dessa vez.
+
+106
+00:12:38.380 --> 00:13:08.860
+Vou colocar aqui, ó, o meu ingress traço o host agora eu vou resolver eu vou completo e mesma coisa networking.k8s.io
+
+107
+00:13:08.860 --> 00:13:13.240
+barra v1 beta 1
+
+108
+00:13:13.240 --> 00:13:18.300
+kind ingress
+
+109
+00:13:18.300 --> 00:13:20.540
+metadata
+
+110
+00:13:20.540 --> 00:13:23.760
+name
+
+111
+00:13:23.760 --> 00:13:29.360
+e eu vou colocar aqui ingress
+
+112
+00:13:29.360 --> 00:13:54.460
+ingress host vou colocar aqui o post opa roxo.com.br
+
+113
+00:15:09.320 --> 00:15:12.420
+completa aqui, eu já boto back-end, eu não vou ter resolução por path, só realmente o meu host, esse porte vai ser 80 e agora eu também posso fazer aqui green pronto então agora eu tenho resolvendo ó pelo domínio apply f ingress host tá criado lá, ó kubectl get ingress
+
+114
+00:15:12.420 --> 00:15:16.320
+tem aqui, ó, as duas formas
+
+115
+00:15:16.320 --> 00:15:18.400
+de resolver
+
+116
+00:15:18.400 --> 00:15:22.660
+colocar kubectl
+
+117
+00:15:22.660 --> 00:15:31.760
+describe ingress ele mostra aqui ó os dois holes
+
+118
+00:15:31.760 --> 00:15:46.780
+e para qual back-end ele tá indo você vê que ele monta uma árvore bonitinha aqui certinho é bem tranquilo de entender agora eu vou pegar esse cara e vou testar
+
+119
+00:15:48.880 --> 00:15:51.040
+e a funcionou
+
+120
+00:15:52.960 --> 00:16:05.480
+e aqui ó ponto aula mesma coisa você vê aqui. Aula.cube.dev. Barra.
+
+121
+00:16:05.820 --> 00:16:06.280
+Blue.
+
+122
+00:16:07.980 --> 00:16:09.500
+De boa também.
+
+123
+00:16:10.620 --> 00:16:11.880
+Aula.cube.dev.
+
+124
+00:16:12.240 --> 00:16:12.960
+Barra.green.
+
+125
+00:16:13.820 --> 00:16:14.940
+Também funcionando.
+
+126
+00:16:15.020 --> 00:16:16.360
+Então eu tenho aqui tudo.
+
+127
+00:16:16.940 --> 00:16:17.740
+Resolvendo.
+
+128
+00:16:18.580 --> 00:16:19.740
+Com o host.
+
+129
+00:16:20.120 --> 00:16:21.140
+Ou com path.
+
+130
+00:16:21.140 --> 00:16:22.700
+Aqui com um domínio só.
+
+131
+00:16:23.480 --> 00:16:24.120
+Tudo isso.
+
+132
+00:16:24.740 --> 00:16:29.180
+Configurado. Através. Do meu inglês. ou com path aqui com domínio só tudo isso configurado através do meu Ingress e lembrando
+
+133
+00:16:29.180 --> 00:16:37.100
+que eu posso fazer isso utilizando tanto vários arquivos né como eu fiz aqui quanto eu também
+
+134
+00:16:37.100 --> 00:16:46.960
+posso pegar e colocar tudo em um arquivo só eu normalmente aconselho a colocar em vários arquivos porque cada
+
+135
+00:16:46.960 --> 00:16:52.560
+inglês vai ser para uma aplicação para um serviço que você tá criando ali junto
+
+136
+00:16:52.560 --> 00:17:02.320
+com seu de pó e mente com seu réplica 7 com seu stateful 7 por aí vai ok então é
+
+137
+00:17:02.320 --> 00:17:10.200
+assim que eu trabalho resolvendo nomes aqui com meu inglês controller a um ponto muito
+
+138
+00:17:10.200 --> 00:17:28.760
+importante aqui ó lembra que tava aqui ou de balance eu vou fazer o seguinte eu vou agora no posto não como cluster IP colocar aqui
+
+139
+00:17:30.800 --> 00:17:45.760
+e eu salvar blue e o deployment green
+
+140
+00:17:49.000 --> 00:18:11.500
+aí não deixa eu colocar aqui como cluster ip, eu tenho que deletar, eu vou deletar depoimento novamente não vai me afetar e tá lá ó criando de novo o bctr get services
+
+141
+00:18:12.760 --> 00:18:20.380
+e agora estão como coisa aí eu não tô gastando dinheiro com IP externo eles não estão utilizando
+
+142
+00:18:20.380 --> 00:18:29.880
+o de balance mas se eu for aqui na minha aplicação continua funcionando porque agora
+
+143
+00:18:29.880 --> 00:18:40.340
+quem tá externo é o ingress controller e ele chama aqui ó os serviços pelas regras do ingress e tá
+
+144
+00:18:40.340 --> 00:18:51.780
+dentro do cluster não tem problema ele pode ser IP. Então é assim que eu trabalho com o Ingress Controller e as configurações utilizando o Ingress.
+

@@ -1,0 +1,566 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.660
+Uma outra opção bem interessante na hora de montar um ambiente, principalmente para quem não pode utilizar o computador do trabalho para estudar
+
+2
+00:00:08.660 --> 00:00:19.300
+e precisa viajar muito, está remotamente, muitos alunos já me deram esse feedback que viaja muito, precisa montar um ambiente remoto.
+
+3
+00:00:19.700 --> 00:00:24.740
+Eu vou montar aqui uma solução onde eu vou montar uma máquina remota.
+
+4
+00:00:24.740 --> 00:00:25.380
+vou montar aqui uma solução onde eu vou montar uma máquina remota.
+
+5
+00:00:32.300 --> 00:00:38.820
+Eu vou pegar uma máquina virtual na nuvem e vai ser um ambiente de trabalho com o Cube CTR, com o Docker, com uma parada toda para se trabalhar para que você não utilize a
+
+6
+00:00:38.820 --> 00:00:39.560
+máquina local.
+
+7
+00:00:40.040 --> 00:00:47.980
+E junto com isso a gente vai utilizar um recurso muito foda do Visual Studio Code, onde você consegue abrir o Visual Studio Code na sua máquina,
+
+8
+00:00:48.420 --> 00:00:53.480
+acessando via SSH esse servidor remoto que está na nuvem.
+
+9
+00:00:53.480 --> 00:00:57.820
+Então, nós vamos criar uma máquina virtual aqui, criar um cluster Kubernetes,
+
+10
+00:00:58.520 --> 00:01:06.060
+acessar via SSH essa máquina e depois utilizar o VSode para acessar via SSH
+
+11
+00:01:06.060 --> 00:01:08.380
+e trabalhar aqui do notebook do trabalho
+
+12
+00:01:08.380 --> 00:01:09.760
+do seu notebook lá que
+
+13
+00:01:09.760 --> 00:01:12.000
+tem as restrições de acesso, mas
+
+14
+00:01:12.000 --> 00:01:13.360
+utilizando o SSH
+
+15
+00:01:13.360 --> 00:01:15.780
+a sua máquina virtual, certo?
+
+16
+00:01:16.040 --> 00:01:18.380
+Eu vou utilizar aqui a DigitalOcean
+
+17
+00:01:18.380 --> 00:01:19.980
+Por que que eu vou utilizar
+
+18
+00:01:19.980 --> 00:01:21.500
+aqui a DigitalOcean? Porque
+
+19
+00:01:21.500 --> 00:01:23.920
+tem aquele link com bônus
+
+20
+00:01:23.920 --> 00:01:27.680
+de 100 dólares de crédito mas você pode
+
+21
+00:01:27.680 --> 00:01:33.680
+utilizar onde você quiser só que você tem o cluster kubernetes e uma máquina virtual pode estar rodando
+
+22
+00:01:33.680 --> 00:01:50.080
+no Azure na AWS na Oracle enfim em qualquer lugar certo vamos lá primeiro passo aqui é criar a minha chave SSH certo porque para acessar via SSH no servidor eu preciso ter
+
+23
+00:01:50.080 --> 00:02:16.740
+uma chave privada e a chave pública ea chave privada ele vai
+
+24
+00:02:16.740 --> 00:02:31.540
+falar que onde ele vai salvar beleza não tem problema eu quero, certo? Vou botar aqui uma senha. Sempre que você utilizar SSH, coloque senha nas suas chaves, certo?
+
+25
+00:02:31.980 --> 00:02:32.520
+Beleza?
+
+26
+00:02:33.620 --> 00:02:44.520
+Agora, se eu vir aqui, ls.ssh, está aqui a minha chave pública e a minha chave privada.
+
+27
+00:02:45.040 --> 00:02:50.240
+Agora, o que eu vou fazer eu vou entrar na disto ou chão vou cadastrar essa chave
+
+28
+00:02:50.240 --> 00:02:56.680
+pública certo e vou utilizar a minha chave privada para acessar o servidor
+
+29
+00:02:56.680 --> 00:03:05.640
+então vamos lá pegar aqui ó eu já tô o meu cadastro aqui na DigitalOcean, já estou com o dashboard aqui, vou vir aqui
+
+30
+00:03:05.640 --> 00:03:06.820
+em Settings,
+
+31
+00:03:07.680 --> 00:03:08.520
+Security,
+
+32
+00:03:09.720 --> 00:03:12.100
+vou adicionar aqui, ó, a chave
+
+33
+00:03:12.100 --> 00:03:13.880
+SSH, certo?
+
+34
+00:03:13.920 --> 00:03:15.480
+Eu tenho que botar agora o conteúdo
+
+35
+00:03:15.480 --> 00:03:17.620
+da minha chave pública. Então,
+
+36
+00:03:17.860 --> 00:03:19.540
+vamos lá, vou vir aqui, ó,
+
+37
+00:03:19.920 --> 00:03:20.400
+cat
+
+38
+00:03:20.400 --> 00:03:24.160
+.ssh
+
+39
+00:03:24.160 --> 00:03:38.660
+id pub esse conteúdo aqui eu copio e colo aqui vou botar aqui notebook e adiciono a chave
+
+40
+00:03:40.460 --> 00:03:49.240
+certo aqui vai criar a chave beleza então agora eu vou criar primeiro o cluster kubernetes e demora
+
+41
+00:03:49.240 --> 00:03:59.840
+um pouquinho mais certo cadê cadê tá aqui certinho vou utilizar o latest região Nova York node pool
+
+42
+00:03:59.840 --> 00:04:13.960
+vou utilizar esse aqui mesmo vou utilizar essa configuração aqui padrão. Pode ser qualquer cluster Kubernetes, pode ser o seu on-premise, pode ser serviço de nuvem no AKS, no EKS,
+
+43
+00:04:13.960 --> 00:04:21.840
+tanto faz, certo? Vamos lá, vou botar aqui, cluster, beleza, e vou botar aqui para salvar,
+
+44
+00:04:23.280 --> 00:04:26.220
+beleza, e agora eu vou criar aqui o
+
+45
+00:04:26.220 --> 00:04:28.200
+droplets, que no caso
+
+46
+00:04:28.200 --> 00:04:29.700
+é a minha máquina virtual
+
+47
+00:04:29.700 --> 00:04:32.180
+certo, vou ver aqui
+
+48
+00:04:32.180 --> 00:04:33.420
+o Ubuntu
+
+49
+00:04:33.420 --> 00:04:36.500
+vou pegar aqui um setup baixinho
+
+50
+00:04:36.500 --> 00:04:38.320
+vou botar isso aqui, 2 gigas
+
+51
+00:04:38.320 --> 00:04:39.540
+uma CPU
+
+52
+00:04:39.540 --> 00:04:42.340
+você pode colocar aqui outros, depende do que
+
+53
+00:04:42.340 --> 00:04:44.620
+você for fazer, se você for desenvolver algo
+
+54
+00:04:44.620 --> 00:04:45.040
+mas beleza, vou botar esse cara aqui você pode colocar aqui outros depende do que você for fazer se você for desenvolver algo
+
+55
+00:04:45.040 --> 00:04:54.280
+mas beleza vou botar esse cara aqui ok aqui ó região mesma coisa botar a mesma região vou
+
+56
+00:04:54.280 --> 00:05:11.240
+adicionar aqui ó a chave SSH no caso o notebook já tá vou botar aqui Ubuntu vou botar aqui Labs certo beleza vou criar e agora vou esperar aqui o processo de criação
+
+57
+00:05:11.240 --> 00:05:20.820
+desses dois eles vão estar criando aqui deixa estarem prontos que eu volto aqui vou cortar
+
+58
+00:05:20.820 --> 00:05:27.020
+essa parte aqui e botar ele já no ar. Aí, os dois serviços rodando aqui,
+
+59
+00:05:27.180 --> 00:05:29.700
+tanto o Droplet, que é a minha máquina virtual,
+
+60
+00:05:29.940 --> 00:05:31.400
+quanto o Cluster Kubernetes.
+
+61
+00:05:32.220 --> 00:05:36.260
+Então, agora, aqui, os dois estão rodando,
+
+62
+00:05:36.580 --> 00:05:38.420
+o Droplet, que é a minha máquina virtual,
+
+63
+00:05:38.420 --> 00:05:39.520
+e o Kubernetes.
+
+64
+00:05:40.000 --> 00:05:43.800
+E aqui está o IP da minha máquina virtual,
+
+65
+00:05:44.120 --> 00:05:45.800
+onde eu vou acessar via SSH.
+
+66
+00:05:46.020 --> 00:05:54.720
+Então, volto aqui para o terminal, utilizo aqui o SSH, coloco o usuário, que no caso vai ser o root, colo aqui o IP.
+
+67
+00:05:54.720 --> 00:06:00.120
+E está lá, ele vai pedir para confirmar aqui.
+
+68
+00:06:02.800 --> 00:06:03.920
+Adicionei, beleza.
+
+69
+00:06:04.840 --> 00:06:14.100
+Está aqui. adicionei beleza aqui já estou acessando a minha máquina virtual lá na digitalocean
+
+70
+00:06:14.100 --> 00:06:31.000
+então agora eu posso fazer aqui todo o processo de instalação docker curl-fssl https dois pontos barra barra
+
+71
+00:06:31.000 --> 00:06:42.600
+é isso mesmo dois pontos barra barra https opa que https de novo não get.docker.com
+
+72
+00:06:42.600 --> 00:06:49.720
+botão bash e vai instalar o docker para mim e depois eu posso instalar o kubectl
+
+73
+00:06:49.720 --> 00:06:54.820
+vou fazer a instalação dos dois aqui utilizando o terminal depois a gente vai lá para o vs code
+
+74
+00:06:59.100 --> 00:07:22.000
+certo, vou fazer aqui a instalação
+
+75
+00:07:24.000 --> 00:07:31.340
+aqui ó vou botar o dock já tá aqui ó funcionando agora eu vou fazer a instalação do kubectl
+
+76
+00:07:31.340 --> 00:07:35.480
+pegar aqui os comandos de instalação
+
+77
+00:07:35.480 --> 00:07:42.800
+beleza
+
+78
+00:07:42.800 --> 00:07:45.680
+instalar aqui beleza
+
+79
+00:07:47.680 --> 00:07:59.920
+vou instalar aqui
+
+80
+00:08:06.240 --> 00:08:09.600
+no kubectl, mesma coisa que eu fiz no processo de instalação do kubectl
+
+81
+00:08:12.760 --> 00:08:17.600
+só colando aqui os comandos
+
+82
+00:08:19.000 --> 00:08:27.720
+colo aqui executar aqui
+
+83
+00:08:27.720 --> 00:08:28.860
+kubectl
+
+84
+00:08:28.860 --> 00:08:32.080
+já está com
+
+85
+00:08:32.080 --> 00:08:34.600
+kubectl instalado
+
+86
+00:08:34.600 --> 00:08:36.440
+então agora eu fecho
+
+87
+00:08:36.440 --> 00:08:37.280
+aqui o terminal
+
+88
+00:08:37.280 --> 00:08:40.380
+e vamos fazer lá o lance do uso
+
+89
+00:08:40.380 --> 00:08:42.260
+do Visual Studio Code
+
+90
+00:08:42.260 --> 00:08:44.400
+deixa eu abrir aqui o Visual Studio Code
+
+91
+00:08:44.400 --> 00:08:49.060
+vou abrir aqui o Visual Studio Code. Vou abrir aqui, certo? E agora eu
+
+92
+00:08:49.060 --> 00:08:56.680
+vou utilizar um recurso do Visual Studio Code que é o Remote. O Remote é um plugin que você coloca aqui
+
+93
+00:08:56.680 --> 00:09:08.020
+instalado no seu Visual Studio Code. No meu caso já tá. Aqui tem o remote para containers, tem o remote SSH, que é o que a gente vai utilizar,
+
+94
+00:09:08.940 --> 00:09:15.700
+e tem um outro remote agora que eu não lembro o nome, se não me engano, é o remote do WSL,
+
+95
+00:09:15.920 --> 00:09:31.240
+para quem trabalha com Windows, também consegue utilizar acessando o WSL da sua máquina, certo? Eu vou colocar o link do Remote SSH aí embaixo na plataforma junto com o vídeo.
+
+96
+00:09:31.500 --> 00:09:37.120
+Mas no caso aqui já está instalado o Remote SSH e eu vou utilizar ele vindo aqui, ó.
+
+97
+00:09:37.220 --> 00:09:43.060
+Tem aqui o ícone do Remote Explorer, ele já mostra aqui para mim, ó, Remote Explorer.
+
+98
+00:10:05.000 --> 00:10:07.060
+ele já mostra aqui para mim, remote explorer, aqui no caso já tem uma máquina, certo? Mas eu vou adicionar aqui, eu vou adicionar mais uma e eu coloco aqui dou um enter ele vai aqui botar
+
+99
+00:10:07.060 --> 00:10:08.920
+as configurações de acesso
+
+100
+00:10:08.920 --> 00:10:10.880
+no ponto ssh config
+
+101
+00:10:10.880 --> 00:10:13.060
+certo?
+
+102
+00:10:13.180 --> 00:10:14.280
+Adicionou aqui, ó
+
+103
+00:10:14.280 --> 00:10:15.660
+já adicionou
+
+104
+00:10:15.660 --> 00:10:19.120
+deixa eu ver qual que ele tá utilizando aqui, no caso é o 130
+
+105
+00:10:19.120 --> 00:10:21.060
+eu vou conectar
+
+106
+00:10:21.720 --> 00:10:22.660
+ao meu
+
+107
+00:10:22.660 --> 00:10:27.200
+nessa minha janela aqui, no meu servidor.
+
+108
+00:10:27.560 --> 00:10:34.060
+Ó, tá aqui, ó, conectado, tanto que ele tá aqui com um verdinho, ó, 159, 89, 9230.
+
+109
+00:10:34.440 --> 00:10:37.300
+Se eu olhar aqui, ó, é a minha máquina.
+
+110
+00:10:38.260 --> 00:10:41.620
+E eu vou fazer o seguinte, eu vou abrir aqui o terminal, ó, e o terminal.
+
+111
+00:10:42.380 --> 00:10:47.260
+Aí, esse terminal já vai estar direto ó ó na minha máquina que tá
+
+112
+00:10:47.260 --> 00:10:54.280
+conectada e olhando aqui ó também ó disse aquela SSH IP eu vou fazer o seguinte eu vou entrar aqui
+
+113
+00:10:54.280 --> 00:11:06.320
+no diretório raiz beleza fazer com mkdir barra Labs e a criei aqui o labs
+
+114
+00:11:06.320 --> 00:11:08.740
+meu diretório, e vou fazer o seguinte
+
+115
+00:11:08.740 --> 00:11:10.680
+vou vir aqui na pasta, ó, vou abrir
+
+116
+00:11:10.680 --> 00:11:12.200
+aqui uma pasta
+
+117
+00:11:12.200 --> 00:11:14.660
+e vou colocar aqui, ó
+
+118
+00:11:14.660 --> 00:11:16.500
+vou voltar aqui
+
+119
+00:11:16.500 --> 00:11:18.660
+e se eu olhar aqui pra mim, ó
+
+120
+00:11:18.660 --> 00:11:19.860
+tem aqui, ó, o labs
+
+121
+00:11:19.860 --> 00:11:21.880
+vou abrir aqui a pasta
+
+122
+00:11:21.880 --> 00:11:24.300
+aqui, ó, e já abre
+
+123
+00:11:24.300 --> 00:11:27.560
+a estrutura de pasta aqui pra mim. Então o que eu vou fazer?
+
+124
+00:11:27.560 --> 00:11:34.760
+No kubectl eu preciso baixar o kubconfig, então vou vir aqui no meu cluster
+
+125
+00:11:36.760 --> 00:11:45.800
+aqui eu faço o download aqui do config file, o config file está aqui, Eu venho aqui no meu diretório de downloads
+
+126
+00:11:45.800 --> 00:11:47.900
+Certo?
+
+127
+00:11:48.900 --> 00:11:50.240
+Vou abrir aqui
+
+128
+00:11:50.240 --> 00:11:55.680
+Deixa eu baixar aqui de novo
+
+129
+00:11:55.680 --> 00:11:57.660
+Certo?
+
+130
+00:11:58.500 --> 00:11:59.020
+Aqui, ó
+
+131
+00:11:59.020 --> 00:12:00.760
+Tem o meu diretório aqui
+
+132
+00:12:00.760 --> 00:12:03.800
+Deixa eu abrir aqui o meu VS Code
+
+133
+00:12:03.800 --> 00:12:07.620
+Minha pasta Eu vou fazer aqui a cópia para o meu
+
+134
+00:12:07.620 --> 00:12:15.720
+diretório, e já faz a cópia para mim lá para o meu servidor, se eu abrir aqui o terminal
+
+135
+00:12:15.720 --> 00:12:25.120
+vou abrir aqui novamente o terminal, meu ls, está lá o meu arquivo, então agora eu posso fazer o seguinte, mando um copy aqui
+
+136
+00:12:27.440 --> 00:12:37.040
+o k8s e bota lá para mim no meu .cube barra confilhe
+
+137
+00:12:38.240 --> 00:12:52.500
+não tenho o diretório, vou colocar um mkd, vou criar aqui o diretório, .kube, beleza, agora eu faço aqui a cópia novamente, tá lá.
+
+138
+00:12:52.500 --> 00:13:04.920
+E agora se eu executar aqui, kubectl, get notes, tá lá, meu cruz-cubernete rodando, acessando lá com a minha máquina virtual,
+
+139
+00:13:08.280 --> 00:13:14.340
+o meu Custodio kubernetes rodando acessando lá com a minha máquina virtual e já tem o meu ambiente de trabalho aqui remoto com a máquina virtual e o meu custo kubernetes se quiser instalar o git codificar
+
+140
+00:13:14.340 --> 00:13:22.020
+aqui também eu posso também fazer utilizando o vs code remotamente então na sua máquina de trabalho
+
+141
+00:13:22.020 --> 00:13:29.080
+com todas as restrições se você puder utilizar ssh visual studio code você consegue trabalhar
+

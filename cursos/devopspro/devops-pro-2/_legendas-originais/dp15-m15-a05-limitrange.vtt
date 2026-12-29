@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.420
+Legal, agora você sabe a importância de trabalhar com resource, seja para proteger a sua aplicação em relação ao consumo de recursos,
+
+2
+00:00:08.780 --> 00:00:15.460
+ou até o seu cluster Kubernetes para não ter aí uma fatalidade total de estouro de recursos.
+
+3
+00:00:15.980 --> 00:00:26.900
+Mas o que acontece se o meu desenvolvedor, o meu profissional que está trabalhando, implementando esse manifesto no meu cluster Kubernetes,
+
+4
+00:00:27.160 --> 00:00:29.680
+esquecer de colocar esse resource.
+
+5
+00:00:30.020 --> 00:00:34.760
+Não tiver a definição de resource dentro dos meus objetos,
+
+6
+00:00:35.360 --> 00:00:36.800
+nos arquivos de manifesto.
+
+7
+00:00:37.460 --> 00:00:42.060
+Isso é um problema, porque se você não setar o resource,
+
+8
+00:00:42.060 --> 00:00:44.540
+vai acontecer justamente o que eu falei.
+
+9
+00:00:51.520 --> 00:00:51.920
+O HPA não vai funcionar, eu vou ter o risco de consumir mais do que eu deveria.
+
+10
+00:00:54.480 --> 00:00:54.580
+Então, eu tenho que me blindar disso.
+
+11
+00:00:58.960 --> 00:01:05.440
+Eu tenho que proteger o meu cluster Kubernetes para que isso não aconteça. E uma das formas de fazer isso é utilizar um outro recurso no Kubernetes que é o
+
+12
+00:01:05.440 --> 00:01:07.720
+Limit Range. O Limit Range
+
+13
+00:01:07.720 --> 00:01:09.640
+ele funciona
+
+14
+00:01:09.640 --> 00:01:11.960
+validando o meu
+
+15
+00:01:11.960 --> 00:01:13.900
+manifesto antes de
+
+16
+00:01:13.900 --> 00:01:16.400
+aplicar. Ele faz o processo
+
+17
+00:01:16.400 --> 00:01:18.080
+ele participa do processo
+
+18
+00:01:18.080 --> 00:01:19.760
+de admissão
+
+19
+00:01:19.760 --> 00:01:22.040
+de um objeto no meu cluster Kubernetes.
+
+20
+00:01:22.660 --> 00:01:24.100
+Lembra que eu falei lá atrás
+
+21
+00:01:24.100 --> 00:01:25.700
+que eu tenho um kubescheduler
+
+22
+00:01:25.700 --> 00:01:29.040
+e que o kubescheduler analisa o manifesto
+
+23
+00:01:29.040 --> 00:01:31.860
+para ver onde vai ser aplicado, em qual nó?
+
+24
+00:01:32.300 --> 00:01:37.040
+Pois é, antes disso, também passa por um processo de admissão,
+
+25
+00:01:37.180 --> 00:01:43.880
+onde eu vejo se todo esse manifesto está válido e posso aplicar.
+
+26
+00:01:44.160 --> 00:01:48.160
+O meu objeto limit range passa a fazer parte dessa
+
+27
+00:01:48.160 --> 00:01:55.000
+admissão ele vai olhar especificação do pode e vai analisar se os containers dentro dele ou até
+
+28
+00:01:55.000 --> 00:02:02.620
+o pode seguem essa regra definida no limite range por exemplo máximo de consumo de CPU máximo de
+
+29
+00:02:02.620 --> 00:02:05.760
+memória que eu posso definir tem um mínimo também
+
+30
+00:02:05.760 --> 00:02:07.880
+eu posso colocar lá, olha, cada
+
+31
+00:02:07.880 --> 00:02:09.940
+container tem que ter uma
+
+32
+00:02:09.940 --> 00:02:11.920
+quantidade mínima de recurso para poder
+
+33
+00:02:11.920 --> 00:02:14.060
+ser executado, e eu ainda posso
+
+34
+00:02:14.060 --> 00:02:15.640
+botar valores default
+
+35
+00:02:15.640 --> 00:02:17.740
+porque caso não tenha
+
+36
+00:02:17.740 --> 00:02:20.080
+eu não preciso barrar a criação
+
+37
+00:02:20.080 --> 00:02:21.680
+desse objeto no meu Cushion Kubernetes
+
+38
+00:02:21.680 --> 00:02:23.940
+eu posso falar, olha, se não
+
+39
+00:02:23.940 --> 00:02:25.480
+tiver valor definido,
+
+40
+00:02:26.080 --> 00:02:29.080
+eu vou aplicar esse valor padrão aqui,
+
+41
+00:02:29.300 --> 00:02:32.440
+seja no valor mínimo de request,
+
+42
+00:02:32.780 --> 00:02:35.460
+quanto no valor de limite lá, o meu default.
+
+43
+00:02:35.820 --> 00:02:39.780
+Então, vamos pegar aqui, ó, esse exemplo aqui do Nginx.
+
+44
+00:02:39.940 --> 00:02:42.060
+Você vê que ele não tem ressource nenhum.
+
+45
+00:02:42.060 --> 00:02:47.020
+Se eu pegar agora e aplicar em esse objeto do meu cluster Kubernetes,
+
+46
+00:02:47.020 --> 00:02:53.020
+ele vai entrar sem recurso nenhum, vai estar com request indefinido.
+
+47
+00:02:54.080 --> 00:02:54.880
+Vamos dar uma olhada.
+
+48
+00:02:55.360 --> 00:03:04.620
+CUBCTL, apply, menos F, deployment, nada diferente também que a gente já não viu.
+
+49
+00:03:05.000 --> 00:03:12.000
+deployment nada diferente também que a gente já não viu obctl describe pod nginx
+
+50
+00:03:12.000 --> 00:03:19.000
+vamos ver aqui não tem aqui nada referente a resource
+
+51
+00:03:19.000 --> 00:03:29.600
+porque eu não defini não tem definição então ele não vai aplicar regras de ressurce só que agora eu quero configurar
+
+52
+00:03:29.600 --> 00:03:38.000
+um limite range para justamente definir essas regras padrões aqui esse cara aqui quando for
+
+53
+00:03:38.000 --> 00:03:49.180
+aplicado sem nada eu crie uma regra padrão baseado no meu limite range e também vou colocar aqui o mínimo e o máximo que
+
+54
+00:03:49.180 --> 00:03:57.400
+eu posso colocar em um container dentro de um pod aí assim quando eu aplicar esse meu esse meu
+
+55
+00:03:57.400 --> 00:04:06.440
+manifesto caso eu esteja consumindo mais do que devo ele nem vai ser esquedulado, ele nem vai ser agendado para ser executado no
+
+56
+00:04:06.440 --> 00:04:16.320
+kubernetes. Então vamos criar aqui o nosso limit range, deixa eu acertar aqui que eu fiz besteira,
+
+57
+00:04:16.320 --> 00:04:30.440
+conferir aqui tá certo. Vamos lá, vou criar aqui o meu arquivo manifesto com o meu limit range.yml
+
+58
+00:04:30.440 --> 00:04:40.400
+e aqui mesma coisa api version no caso é o v1
+
+59
+00:04:40.400 --> 00:04:57.340
+o kind é o limit-range, metadata eu vou utilizar aqui name-limit-container
+
+60
+00:04:57.340 --> 00:06:07.180
+e eu vou especificar aqui, o meu SPEC vai ser o LIMITS memory eu vou usar 150 e aqui eu vou setar também o default vou botar aqui o CPU
+
+61
+00:06:07.180 --> 00:06:08.260
+e a memória
+
+62
+00:06:08.260 --> 00:06:13.900
+então o default vai ser
+
+63
+00:06:13.900 --> 00:06:15.040
+250
+
+64
+00:06:15.040 --> 00:06:17.340
+e de memória
+
+65
+00:06:17.340 --> 00:06:18.600
+eu vou colocar
+
+66
+00:06:18.600 --> 00:06:20.480
+64
+
+67
+00:06:20.480 --> 00:06:23.620
+opa, 64 não
+
+68
+00:06:23.620 --> 00:06:24.720
+128
+
+69
+00:06:24.720 --> 00:06:57.280
+se eu colocasse aqui 64, ele já não ia deixar por conta aqui do meu mínimo, então beleza e aqui eu vou botar 150 e aqui o mínimo vou botar 100
+
+70
+00:06:57.280 --> 00:07:29.060
+beleza o que eu fiz aqui? vou botar aqui o type, o type pode ser container, precedente volume, eu posso também limitar recurso de volume e o pod, aqui noranger o pod inteiro, iria pegar todos os recursos dos containers dentro do pod e somar.
+
+71
+00:07:29.880 --> 00:07:37.580
+Mas aqui no caso é container, então eu estou trabalhando de forma individual para cada container dentro do pod.
+
+72
+00:07:38.320 --> 00:07:41.320
+Beleza, criei aqui, está tudo certo.
+
+73
+00:07:42.540 --> 00:07:46.680
+Vou aplicar esse cara, mas antes vamos só dar uma olhada aqui no manifesto.
+
+74
+00:07:47.160 --> 00:07:49.100
+Aqui eu estou definindo o limite.
+
+75
+00:07:50.840 --> 00:07:57.680
+Aqui eu estou definindo o limite e estou falando, olha, o máximo aceitado é 800 e 900.
+
+76
+00:07:58.440 --> 00:08:01.560
+800 de CPU e 900 de memória.
+
+77
+00:08:01.560 --> 00:08:11.640
+O mínimo é 150 de CPU e 99 de memória o mínimo é 150 de CPU e 99 de memória e caso não tenha definição dentro do meu
+
+78
+00:08:11.640 --> 00:08:26.600
+manifesto o default o limite default vai ser 250 memória 128 e o request que é o mínimo vai ser 150 e memória 100
+
+79
+00:08:26.600 --> 00:08:28.320
+então vamos aplicar esse cara
+
+80
+00:08:28.320 --> 00:08:29.820
+kubectl
+
+81
+00:08:29.820 --> 00:08:31.120
+apply
+
+82
+00:08:31.120 --> 00:08:33.080
+menos f
+
+83
+00:08:33.080 --> 00:08:35.160
+emit range
+
+84
+00:08:35.160 --> 00:08:37.080
+apliquei
+
+85
+00:08:37.080 --> 00:08:39.380
+kubectl
+
+86
+00:08:39.380 --> 00:08:41.540
+get pods
+
+87
+00:08:41.540 --> 00:08:44.320
+aqui ó, meu pod não foi alterado
+
+88
+00:08:44.320 --> 00:08:49.960
+vamos dar uma olhada aqui cubo ctr describe pod
+
+89
+00:08:53.000 --> 00:08:53.980
+cadê
+
+90
+00:09:01.060 --> 00:09:02.500
+Vamos dar uma olhada.
+
+91
+00:09:03.060 --> 00:09:04.120
+Resource.
+
+92
+00:09:07.740 --> 00:09:08.240
+Aqui, por enquanto, nada de alteração.
+
+93
+00:09:09.080 --> 00:09:09.400
+Isso por quê?
+
+94
+00:09:11.220 --> 00:09:11.520
+Por que não teve alteração?
+
+95
+00:09:16.600 --> 00:09:16.880
+Porque, como eu falei antes, o Limit Range afeta o processo de admissão.
+
+96
+00:09:18.980 --> 00:09:26.700
+É quando eu estou aplicando o manifesto. Então, esse pod, esse deployment que já foi aplicado, não surte efeito nenhum.
+
+97
+00:09:26.940 --> 00:09:31.080
+Porque esse cara já está rodando, ele já está ali no processo de execução.
+
+98
+00:09:31.080 --> 00:09:37.920
+Então, para poder testar esse cara, vamos deletar o que a gente tem agora.
+
+99
+00:09:38.180 --> 00:10:05.260
+Que é o "-f deployment", beleza, delete, kubectl, apply-f, deployment, agora eu apliquei novamente, vamos dar uma olhada, kubectl, get pods, já está rodando, vamos dar uma olhada aqui, kubectl, describe pod, Vamos lá em cima.
+
+100
+00:10:06.300 --> 00:10:06.840
+Aqui, ó.
+
+101
+00:10:07.020 --> 00:10:11.240
+Agora, eu tenho definido justamente, ó.
+
+102
+00:10:11.540 --> 00:10:14.060
+Meu limite 250, 128.
+
+103
+00:10:14.060 --> 00:10:17.320
+Que é exatamente o que a gente tem aqui.
+
+104
+00:10:17.500 --> 00:10:21.780
+Deixa eu compartilhar aqui, dividir essa tela aqui, ó.
+
+105
+00:10:22.220 --> 00:10:23.060
+Meu default.
+
+106
+00:10:24.520 --> 00:10:32.260
+Opa. Ó, meu default está aqui. De limite. dividir essa tela que o meu de fogo o pa o meu de folta aqui de mim e o meu
+
+107
+00:10:32.260 --> 00:10:38.900
+request 150 e 100 então ele aplicou que o valor padrão
+
+108
+00:10:38.900 --> 00:11:50.000
+agora deixa eu fazer uma alteração aqui no meu deployment, eu vou vir aqui e vou alterar o meu CPU pra, deixa eu ver, quanto que eu botei aqui de máximo, botei 800, deixa eu colocar aqui 900, deixa eu só conferir aqui é o máximo 800 agora eu vou aplicar o bctl e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e aí e o time também colocar aqui igual o problema e agora eu vou deus aí já
+
+109
+00:11:50.000 --> 00:12:27.160
+deleitei o aplicar o setelha prime f range deployment, tá lá, create pubctl, get deployment, olha lá, eu tenho aqui, ready tá 1, 0, Vamos dar uma olhada no meu réplica 7.
+
+110
+00:12:29.560 --> 00:12:30.540
+Ah lá, eu tenho 1 desired.
+
+111
+00:12:33.380 --> 00:12:33.620
+Current eu tenho 0 e read eu tenho 0.
+
+112
+00:12:37.240 --> 00:12:41.600
+Vamos dar uma olhada no que está acontecendo aqui no meu réplica 7. Ctl, get réplica 7.
+
+113
+00:12:43.120 --> 00:12:45.700
+Get não, describe. Describe.
+
+114
+00:12:47.880 --> 00:12:48.740
+Describe.
+
+115
+00:12:50.140 --> 00:12:50.700
+Aqui, ó.
+
+116
+00:12:51.960 --> 00:12:53.820
+Ele está dando o erro de criação.
+
+117
+00:12:54.440 --> 00:12:54.980
+Por quê?
+
+118
+00:12:54.980 --> 00:12:58.440
+O máximo de CPU que eu posso utilizar é 800.
+
+119
+00:12:59.000 --> 00:13:01.740
+E o limite está como 900.
+
+120
+00:13:02.760 --> 00:13:05.380
+Então, eu não posso utilizar esse cara
+
+121
+00:13:05.380 --> 00:13:06.900
+vendo
+
+122
+00:13:06.900 --> 00:13:10.600
+então esse processo
+
+123
+00:13:10.600 --> 00:13:11.740
+de admissão
+
+124
+00:13:11.740 --> 00:13:14.240
+me ajuda a proteger o meu
+
+125
+00:13:14.240 --> 00:13:16.600
+cluster kubernetes limitando os recursos
+
+126
+00:13:16.600 --> 00:13:18.500
+de cada pod
+
+127
+00:13:18.500 --> 00:13:20.620
+é claro que você vai utilizar isso
+
+128
+00:13:20.620 --> 00:13:22.200
+para cada namespace
+
+129
+00:13:22.200 --> 00:13:23.680
+você pode marcar aqui
+
+130
+00:13:23.680 --> 00:13:26.660
+com selectors isso
+
+131
+00:13:26.660 --> 00:13:33.740
+você vai fazer conforme a sua política aí do seu cluster das suas aplicações
+

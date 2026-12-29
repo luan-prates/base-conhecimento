@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.060
+Bom, recapitulando aqui o conteúdo até agora,
+
+2
+00:00:03.520 --> 00:00:08.180
+eu falei sobre o Terraform State Show, o Terraform State List,
+
+3
+00:00:08.180 --> 00:00:13.360
+eu falei sobre comandos para você trabalhar com o estado do Terraform.
+
+4
+00:00:13.540 --> 00:00:17.320
+A gente removeu recursos do Terraform,
+
+5
+00:00:17.480 --> 00:00:21.060
+nós incluímos também utilizando import, utilizando remove,
+
+6
+00:00:21.400 --> 00:00:25.020
+nós trabalhamos de diversas formas com o Terraform State.
+
+7
+00:00:25.500 --> 00:00:29.340
+Mas até aqui a gente tem um problema.
+
+8
+00:00:30.120 --> 00:00:37.260
+Até agora nós trabalhamos com o estado do Terraform localmente na nossa máquina.
+
+9
+00:00:37.520 --> 00:00:42.160
+Lembrando que toda vez que eu aplico um projeto Terraform,
+
+10
+00:00:42.160 --> 00:00:47.380
+que eu aplico uma infraestrutura, o estado do nosso projeto
+
+11
+00:00:47.380 --> 00:00:55.760
+Terraform é armazenado no terraform.tfstate, o arquivo de estado do Terraform localmente na
+
+12
+00:00:55.760 --> 00:01:08.160
+nossa máquina. O que acontece com esse modelo? Quando nós trabalhamos sozinhos, de uma forma isolada, eu tenho aqui eu trabalhando na minha maquininha e o
+
+13
+00:01:08.160 --> 00:01:17.620
+tfstate fica aqui dentro, o tfstate está aqui dentro da minha máquina.
+
+14
+00:01:17.620 --> 00:01:27.740
+Eu tenho problema de que se eu perder esse arquivo já era, então isso já passa a ser um problema porque eu posso perder esse arquivo e o projeto
+
+15
+00:01:27.740 --> 00:01:33.820
+Terraform quando eu executar o Apply ou executar um plan, ele vai entender que eu estou executando
+
+16
+00:01:33.820 --> 00:01:40.280
+pela primeira vez e isso não é verdade, porque eu já tenho algo criado lá no meu Cloud Provider.
+
+17
+00:01:40.960 --> 00:01:47.620
+Mas quando eu trabalho de forma colaborativa, é pior pior porque eu tenho diversas pessoas na minha
+
+18
+00:01:47.620 --> 00:01:55.300
+equipe né aí pode ser desenvolvedores profissionais de infraestrutura e o que acontece com isso cara
+
+19
+00:01:55.300 --> 00:02:08.660
+o todo o estado do projeto está na minha máquina e aí que eu vou fazer? Vou jogar por e-mail esse arquivo, o pessoal aplicar lá na máquina e depois mandar distribuir
+
+20
+00:02:08.660 --> 00:02:10.840
+ou utilizar um versionador de arquivo?
+
+21
+00:02:11.220 --> 00:02:14.960
+Não parece ser algo realmente eficiente, né?
+
+22
+00:02:14.960 --> 00:02:16.100
+Trabalhar dessa forma.
+
+23
+00:02:16.500 --> 00:02:18.800
+Porque pode dar merda, né?
+
+24
+00:02:18.840 --> 00:02:20.200
+Vamos combinar, pode dar merda.
+
+25
+00:02:20.600 --> 00:02:24.260
+Então, a partir de agora, eu quero mostrar para você
+
+26
+00:02:24.260 --> 00:02:29.600
+um recurso chamado Backend Remote no Terraform,
+
+27
+00:02:29.660 --> 00:02:38.940
+onde eu consigo pegar o estado do meu projeto Terraform e persistir em outro lugar, em um local remoto.
+
+28
+00:02:39.380 --> 00:02:48.640
+E assim, eu consigo trabalhar de forma distribuída, onde várias pessoas conseguem alterar o estado do meu projeto Terraform.
+
+29
+00:02:48.640 --> 00:02:51.680
+Conseguem pegar o código do meu projeto Terraform
+
+30
+00:02:51.680 --> 00:02:55.460
+e aí você vai utilizar versionador de arquivo para isso.
+
+31
+00:02:55.560 --> 00:02:58.600
+Você vai colocar, por exemplo, aqui no nosso caso,
+
+32
+00:02:58.920 --> 00:03:03.640
+você vai pegar os arquivos .pf, vai colocar na nuvem,
+
+33
+00:03:04.380 --> 00:03:09.380
+vai colocar isso num repositório aqui git, ok?
+
+34
+00:03:09.860 --> 00:03:16.380
+E o seu estado, o estado do projeto, ele também não vai ficar ali na sua máquina.
+
+35
+00:03:16.520 --> 00:03:21.480
+Você pode colocar em diversos serviços diferentes, que a gente vai ver aqui,
+
+36
+00:03:21.480 --> 00:03:27.680
+mas o estado, ele vai estar aí em outro lugar
+
+37
+00:03:27.680 --> 00:03:33.980
+o estado do projeto vai estar em outro lugar e dessa forma você consegue
+
+38
+00:03:33.980 --> 00:03:40.340
+trabalhar colaborativamente porque diversas pessoas da sua equipe vão poder
+
+39
+00:03:40.340 --> 00:03:48.160
+acessar o código aplicar as alterações e tudo vai ser persistido remotamente hoje eu vou falar
+
+40
+00:03:48.160 --> 00:03:56.620
+com você sobre três serviços diferentes são três formas diferentes de armazenar o estado do seu
+
+41
+00:03:56.620 --> 00:04:07.980
+projeto terraforme nós vamos falar sobre a persistência local a gente vai fazer aqui algumas alterações na persistência eu vou mostrar para você também
+
+42
+00:04:07.980 --> 00:04:15.780
+como persistir o estado do seu projeto num postgri num banco de dados postgri e também no kubernetes
+
+43
+00:04:15.780 --> 00:04:29.240
+tem diversas outras formas de fazer isso deixa eu abrir aqui a documentação do Terraform, compartilhar aqui. E aqui, nessa parte aqui, nesse item da documentação,
+
+44
+00:04:29.380 --> 00:04:31.820
+eu vou colocar o link aí embaixo na plataforma.
+
+45
+00:04:32.260 --> 00:04:35.420
+Você vê a explicação sobre o back-end remote,
+
+46
+00:04:35.420 --> 00:04:37.460
+ou também chamado de back-end.
+
+47
+00:04:37.900 --> 00:04:42.980
+E aqui, ele mostra quais as opções que eu tenho para trabalhar
+
+48
+00:04:42.980 --> 00:04:48.400
+com o meu estado remoto do projeto terraforma tem local tem
+
+49
+00:04:48.400 --> 00:04:58.540
+um remote tem utilizando o Azure Consum GCS HTTP Kubernetes S3 posso utilizar Amazon então hoje eu
+
+50
+00:04:58.540 --> 00:05:07.940
+vou mostrar aqui para você o local no Kubernetes e também o PG que é é o Postgre. Ah, Fabrício, mas eu quero ver como é que trabalha na AWS,
+
+51
+00:05:08.420 --> 00:05:09.820
+como é que trabalha no Azure,
+
+52
+00:05:09.980 --> 00:05:13.400
+quero ver como é que trabalha nos principais cloud providers.
+
+53
+00:05:13.880 --> 00:05:15.660
+Vou chegar até mais perto aqui para te contar.
+
+54
+00:05:17.180 --> 00:05:20.660
+Calma, calma, que como você sabe,
+
+55
+00:05:20.660 --> 00:05:26.840
+esse ano nós teremos os módulos dos três cloud providers hoje do mercado,
+
+56
+00:05:26.960 --> 00:05:29.940
+os três principais, AWS, Azure e Google.
+
+57
+00:05:30.540 --> 00:05:35.100
+E nesses módulos eu vou explicar como utilizar os serviços,
+
+58
+00:05:35.100 --> 00:05:42.380
+porque eu não quero colocar aqui simplesmente o serviço de uma forma aleatória, chutada,
+
+59
+00:05:42.680 --> 00:05:47.140
+porque se você não conhece, se você não tem contato com a AWS com Azure
+
+60
+00:05:47.140 --> 00:05:54.460
+com Google você vai ter problemas para implementar se você já trabalha com os Cloud Providers você
+
+61
+00:05:54.460 --> 00:06:00.460
+já conhece aí você também não vai ter problema nenhum de pegar esse conhecimento aqui e colocar
+
+62
+00:06:00.460 --> 00:06:06.340
+lá no Cloud Provider seguindo aqui a documentação. E qualquer dúvida que você tiver, enquanto não saem os módulos,
+
+63
+00:06:06.720 --> 00:06:12.880
+coloca lá na comunidade que eu e os alunos da formação vamos te ajudar.
+

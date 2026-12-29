@@ -232,3 +232,14 @@ Nenhuma aula com foco neste tema.
 
 - [JSON Web Tokens (JWTs) e bibliotecas de APIs](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a03-json-web-tokens-jwts-e-bibliotecas-de-apis.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 11:13, 3 menções
 - [Autenticação Bearer com tokens de acesso](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a02-autenticacao-bearer-com-tokens-de-acesso.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 13:48, 1 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 4 aulas
+
+**Comece por estas:**
+
+- [Como funciona a IA e o LLM](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m01-introducao/dp20-m01-a03-como-funciona-a-ia-e-o-llm.md) — Inteligência Artificial, 27:05, 51 menções
+- [ChatBot vs Agente de IA](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m01-introducao/dp20-m01-a04-chatbot-vs-agente-de-ia.md) — Inteligência Artificial, 06:49, 10 menções
+- [Full Text Search](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m03-elasticsearch-features/dp23-m03-a08-full-text-search.md) — Observabilidade com Elastic Stack, 21:08, 15 menções
+- [O que é engenharia de Prompt ?](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a02-o-que-e-engenharia-de-prompt.md) — Inteligência Artificial, 16:17, 7 menções

@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Até agora a gente viu como trabalhar com variáveis no Ansible
+
+2
+00:00:03.800 --> 00:00:06.700
+para poder reaproveitar os nossos playbooks,
+
+3
+00:00:06.820 --> 00:00:09.820
+otimizar a configuração do nosso ambiente,
+
+4
+00:00:09.980 --> 00:00:13.060
+conseguir distribuir entre as equipes, parametrizar.
+
+5
+00:00:13.340 --> 00:00:17.660
+Ficou muito mais fácil de reaproveitar os nossos playbooks até agora.
+
+6
+00:00:17.980 --> 00:00:19.640
+Mas tem muito mais coisa para se ver
+
+7
+00:00:19.640 --> 00:00:23.180
+e muitos mais recursos no Ansible que eu posso utilizar.
+
+8
+00:00:23.660 --> 00:00:27.380
+E o próximo que eu quero mostrar para você é o uso de template.
+
+9
+00:00:27.860 --> 00:00:28.700
+Porque o que acontece?
+
+10
+00:00:28.940 --> 00:00:33.200
+No exemplo anterior do Nginx, eu utilizei o nginx.conf
+
+11
+00:00:33.200 --> 00:00:38.880
+para parametrizar o usuário que eu ia utilizar para executar o Nginx
+
+12
+00:00:38.880 --> 00:00:41.900
+para poder expor lá a minha página web.
+
+13
+00:00:42.340 --> 00:00:46.240
+Mas até agora, o uso de variáveis não faz
+
+14
+00:00:46.240 --> 00:00:47.520
+com que eu consiga
+
+15
+00:00:47.520 --> 00:00:50.020
+alterar os valores desse arquivo de
+
+16
+00:00:50.020 --> 00:00:52.220
+configuração. Se você pensar
+
+17
+00:00:52.220 --> 00:00:54.240
+aí, se eu quiser botar lá,
+
+18
+00:00:54.640 --> 00:00:56.320
+tirar o Fabrício Veronese e colocar
+
+19
+00:00:56.320 --> 00:00:58.380
+o fulano, pô, no playbook,
+
+20
+00:00:58.540 --> 00:01:00.260
+beleza, eu consigo criar lá
+
+21
+00:01:00.260 --> 00:01:02.100
+o usuário, consigo colocar uma
+
+22
+00:01:02.100 --> 00:01:04.080
+variável e trocar numa
+
+23
+00:01:04.080 --> 00:01:07.340
+boa. Mas como é que você faria com o arquivo de configuração?
+
+24
+00:01:08.280 --> 00:01:08.880
+Não dá, né?
+
+25
+00:01:08.900 --> 00:01:13.680
+Teria que trocar lá o Fabrício Veronese manualmente.
+
+26
+00:01:14.100 --> 00:01:16.640
+E isso, putz, não é o que eu quero.
+
+27
+00:01:16.640 --> 00:01:20.620
+Eu quero ter um reaproveitamento completo da minha configuração.
+
+28
+00:01:20.700 --> 00:01:26.920
+Não quero me preocupar em alterar arquivo estático do gerenciamento de configuração do meu ambiente.
+
+29
+00:01:27.320 --> 00:01:32.040
+E é por isso que eu vou te mostrar agora como trabalhar com templates no Ansible.
+
+30
+00:01:32.200 --> 00:01:39.780
+Se você nunca trabalhou com templates, basicamente você cria uma estrutura semi-estática de arquivo.
+
+31
+00:01:40.060 --> 00:01:46.180
+Você vai pegar um arquivo de configuração como o do Nginx, ou Prometheus, qualquer outro que você for utilizar,
+
+32
+00:01:46.920 --> 00:01:52.700
+e vai criar parâmetros-chave dentro desse arquivo,
+
+33
+00:01:52.700 --> 00:01:54.500
+que nós vamos chamar de templates.
+
+34
+00:01:54.600 --> 00:01:57.820
+Aí eu tenho caracteres especiais que eu utilizo para isso.
+
+35
+00:01:58.120 --> 00:02:02.180
+Eu posso colocar estrutura de repetição, posso colocar estrutura de decisão,
+
+36
+00:02:02.440 --> 00:02:06.120
+e aí, dependendo dos valores que eu combino com esse template,
+
+37
+00:02:06.580 --> 00:02:11.040
+eu vou ter um output que vai ser o arquivo que vai ser utilizado para configuração.
+
+38
+00:02:11.300 --> 00:02:16.660
+No caso aqui do Ansible, eu vou trabalhar com o Jinja,
+
+39
+00:02:16.860 --> 00:02:23.440
+que é uma ferramenta de template, de criação de template comum e muito utilizada no Python.
+
+40
+00:02:23.860 --> 00:02:27.420
+Já que o Ansible é baseado no Python, é escrito em Python,
+
+41
+00:02:27.640 --> 00:02:34.960
+faz sentido utilizar o Jinja, que é amplamente utilizado no mercado em criações de templates,
+
+42
+00:02:35.140 --> 00:02:41.280
+criações de aplicações web também nesse formato de template. Se você já tem alguma familiaridade com Python,
+
+43
+00:02:41.700 --> 00:02:47.960
+provavelmente você conhece. Se você não tem essa familiaridade, calma que a gente vai fazer aqui do zero.
+
+44
+00:02:48.040 --> 00:02:50.640
+Eu vou te mostrar passo a passo para criar esse cara.
+

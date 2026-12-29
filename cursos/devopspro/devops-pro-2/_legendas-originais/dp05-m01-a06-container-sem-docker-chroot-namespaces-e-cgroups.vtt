@@ -1,0 +1,1310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.560
+Show de bola! Então agora você já sabe os conceitos básicos do Linux, como é que funciona a leitura de processos,
+
+2
+00:00:07.680 --> 00:00:13.020
+o acesso às bibliotecas do Linux, os principais comandos.
+
+3
+00:00:13.020 --> 00:00:18.640
+Vamos agora montar o nosso container do zero só utilizando tecnologia do Linux.
+
+4
+00:00:18.740 --> 00:00:25.660
+Nós vamos utilizar aqui o Namespace, o Cgroup e mais um cara que você vai ver daqui a pouquinho.
+
+5
+00:00:25.920 --> 00:00:28.300
+Então, o nosso objetivo aqui vai ser o seguinte.
+
+6
+00:00:28.540 --> 00:00:32.960
+Eu tenho aqui a minha máquina rodando, minha máquina Linux,
+
+7
+00:00:33.400 --> 00:00:39.000
+e ela tem aqui o Node versão 12.
+
+8
+00:00:39.420 --> 00:00:40.340
+Vamos fazer o seguinte.
+
+9
+00:00:40.720 --> 00:00:46.060
+Eu vou agora criar um container dentro aqui do meu ambiente linux rodando
+
+10
+00:00:46.060 --> 00:00:51.280
+uma outra versão do node diferente da 12 vamos simular aqui que eu preciso rodar
+
+11
+00:00:51.280 --> 00:00:57.280
+várias versões diferentes do node e vou utilizar container puro aqui utilizando
+
+12
+00:00:57.280 --> 00:01:02.520
+só linux pra isso você deve chegar aí agora e pensar você que é de node vai
+
+13
+00:01:02.520 --> 00:01:05.400
+pensar assim pô Fabrício mas eu tenho uma ferramenta
+
+14
+00:01:05.400 --> 00:01:11.460
+que faz isso, Python também tem e tal. Beleza, mas eu quero fazer de uma forma que funcione para tudo,
+
+15
+00:01:11.460 --> 00:01:17.640
+porque o que eu vou fazer aqui funciona para Node, .NET, Python, a parada toda. E nós vamos utilizar
+
+16
+00:01:17.640 --> 00:01:24.560
+aqui o container. A primeira coisa que eu vou mostrar para você aqui é o conceito de namespace.
+
+17
+00:01:24.560 --> 00:01:32.900
+vou mostrar para você aqui, é o conceito de namespace. O namespace serve justamente para executar processos dentro de processos dentro do Linux,
+
+18
+00:01:33.020 --> 00:01:33.320
+certo?
+
+19
+00:01:33.460 --> 00:01:35.940
+E com isso criar um isolamento.
+
+20
+00:01:36.060 --> 00:01:42.560
+E não só isolamento de processo, eu posso ter isolamento de montagem de sistema de arquivo,
+
+21
+00:01:42.900 --> 00:01:50.720
+eu posso ter isolamento de PID, que é de processo, eu posso ter de user, eu posso ter de IPC, de network,
+
+22
+00:01:51.260 --> 00:01:55.400
+diversas formas diferentes de isolamento eu posso ter com o namespace.
+
+23
+00:01:55.500 --> 00:02:00.820
+Mas aqui eu vou focar só no isolamento realmente de processo, beleza?
+
+24
+00:02:01.340 --> 00:02:02.360
+Então, vamos lá.
+
+25
+00:02:02.360 --> 00:02:06.400
+Para fazer o uso aqui do do name space eu vou utilizar o
+
+26
+00:02:06.400 --> 00:02:13.400
+unshare o unshare é utilizado para criar um name space e fazer esse isolamento e eu
+
+27
+00:02:13.400 --> 00:02:19.320
+determino qual vai ser o isolamento que eu vou utilizar no caso aqui eu vou utilizar
+
+28
+00:02:19.320 --> 00:02:36.900
+de pid eu poderia opa tem mais um traço aqui, eu poderia colocar também de network, poderia colocar de user, poderia colocar diversos outros aqui, mas, novamente, como eu disse, eu vou focar só em PID, ok?
+
+29
+00:02:47.200 --> 00:02:55.300
+um drag fork para ir fazer um fork desse processo muito parecido ali com git mesmo eu vou criar ali uma ramificação dentro do meu processo atual criando esse processo filho isolado e aqui eu
+
+30
+00:02:55.300 --> 00:03:08.960
+vou botar o mount proc para ele montar aqui para mim é o diretório barra proc, como você já viu, né? É o que mostra ali as informações dos processos no meu ambiente Linux, certo?
+
+31
+00:03:09.020 --> 00:03:10.980
+E eu vou colocar aqui depois, né?
+
+32
+00:03:11.280 --> 00:03:15.360
+O comando que eu vou utilizar.
+
+33
+00:03:15.860 --> 00:03:18.880
+É claro, tem que estar aqui como root, né?
+
+34
+00:03:18.880 --> 00:03:23.480
+Então, aqui eu estou fazendo o onshare especificando que eu vou utilizar o bash.
+
+35
+00:03:23.880 --> 00:03:25.640
+Vou botar aqui minha senha de
+
+36
+00:03:25.640 --> 00:03:34.100
+root beleza tá lá ó você vê que já mudou aqui eu tô utilizando o root fsv ubuntu meu terminal mudou
+
+37
+00:03:34.100 --> 00:03:46.220
+e se eu vir aqui agora abrir um outro terminal deixa eu fechar aqui eu vou abrir uma outra janela, na verdade. Deixa eu abrir aqui uma nova janela, certo?
+
+38
+00:03:46.620 --> 00:03:47.860
+E se eu vir aqui
+
+39
+00:03:47.860 --> 00:03:50.200
+e executar o comando ps
+
+40
+00:03:50.200 --> 00:03:52.540
+ef, passando
+
+41
+00:03:52.540 --> 00:03:54.600
+aqui também o forest,
+
+42
+00:03:54.800 --> 00:03:56.260
+vem me mostrar a árvore de
+
+43
+00:03:56.260 --> 00:03:58.080
+diretório. Olha só que interessante.
+
+44
+00:03:58.360 --> 00:03:59.600
+Ele me mostra aqui
+
+45
+00:03:59.600 --> 00:04:02.120
+o meu processo rodando,
+
+46
+00:04:02.780 --> 00:04:04.320
+o meu bash aqui
+
+47
+00:04:04.320 --> 00:04:05.240
+rodando. E a partir do bash, o meu bash aqui rodando,
+
+48
+00:04:08.820 --> 00:04:09.180
+e a partir do bash eu usei o comando unshare,
+
+49
+00:04:13.800 --> 00:04:13.940
+e ele criou aqui uma ramificação, um outro processo dentro do processo,
+
+50
+00:04:16.040 --> 00:04:16.400
+que é justamente o namespace.
+
+51
+00:04:21.560 --> 00:04:24.940
+Esse terminal eu estou executando no meu Ubuntu original, aqui no meu sistema original, sem o isolamento.
+
+52
+00:04:24.940 --> 00:04:25.060
+Ubuntu original, aqui no meu sistema original, sem o isolamento.
+
+53
+00:04:30.900 --> 00:04:31.160
+Agora, no outro terminal, eu tenho aqui o processo rodando de forma isolada.
+
+54
+00:04:33.540 --> 00:04:36.720
+Aqui, utilizando o namespace. Se eu executar um PS, olha só que interessante.
+
+55
+00:04:37.660 --> 00:04:43.320
+Eu executo aqui, ele só me mostra o processo atual.
+
+56
+00:04:43.580 --> 00:04:46.620
+O bash que eu estou utilizando aqui que é o meu
+
+57
+00:04:46.620 --> 00:04:52.460
+terminal e o meu comando ps então eu consegui isolar o processo eu consegui
+
+58
+00:04:52.460 --> 00:04:55.420
+utilizar o namespace para isolar o meu processo
+
+59
+00:04:55.420 --> 00:05:00.700
+novamente você pode utilizar para isolar também network você pode utilizar para
+
+60
+00:05:00.700 --> 00:05:05.280
+isolar o usuário tudo isso você pode fazer com o namespace
+
+61
+00:05:05.280 --> 00:05:09.720
+inclusive o container utiliza esses recursos mas aqui eu quero te mostrar
+
+62
+00:05:09.720 --> 00:05:15.000
+realmente só o processo mas a gente consegue fazer esse isolamento só que tem um
+
+63
+00:05:15.000 --> 00:05:20.700
+detalhe muito importante se eu executar aqui pwd beleza eu tô no diretório raiz
+
+64
+00:05:20.700 --> 00:05:28.480
+mas se eu vir aqui e der um ls, eu estou aqui utilizando o meu sistema de arquivo,
+
+65
+00:05:28.820 --> 00:05:32.840
+normalmente, se eu vir aqui em home, ls, Fabrício Veronese,
+
+66
+00:05:32.920 --> 00:05:38.960
+eu tenho acesso a todos os meus diretórios aqui do meu sistema operacional.
+
+67
+00:05:39.620 --> 00:05:47.960
+E quando eu vou executar um container, eu não necessariamente quero ter acesso a meu sistema de arquivo da máquina host também.
+
+68
+00:05:48.060 --> 00:05:50.160
+Ou melhor, eu na verdade não vou querer.
+
+69
+00:05:50.320 --> 00:05:54.540
+Eu quero ter um isolamento completo, isolamento também de file system.
+
+70
+00:05:54.540 --> 00:06:02.960
+E para isso, a gente vai utilizar um outro comando, um outro recurso do kernel do Linux chamado chroot.
+
+71
+00:06:03.140 --> 00:06:07.980
+O chroot me dá isolamento a nível de sistema de arquivo.
+
+72
+00:06:08.320 --> 00:06:10.220
+O que eu faço com o chroot?
+
+73
+00:06:10.620 --> 00:06:14.520
+Eu crio um diretório e eu digo, olha, a partir desse momento,
+
+74
+00:06:14.780 --> 00:06:19.280
+com o comando chroot, eu digo, esse diretório aqui vai ser o diretório raiz.
+
+75
+00:06:19.280 --> 00:06:28.440
+Vai ser o diretório onde eu vou trabalhar aqui com o meu terminal e não vou ter acesso ao diretório,
+
+76
+00:06:28.740 --> 00:06:32.000
+ao sistema de arquivo original do meu sistema operacional.
+
+77
+00:06:32.300 --> 00:06:33.720
+Então, vamos fazer isso.
+
+78
+00:06:33.880 --> 00:06:39.460
+Deixa eu sair aqui, voltar aqui para o meu terminal, sair aqui do namespace.
+
+79
+00:06:40.340 --> 00:06:41.920
+Se eu vir aqui...
+
+80
+00:06:41.920 --> 00:06:43.860
+Opa, deixa eu rodar aqui.
+
+81
+00:06:43.860 --> 00:06:51.780
+Se eu vir aqui, meu namespace já não foi mais criado, já não estou mais utilizando ele aqui, certo?
+
+82
+00:06:52.300 --> 00:07:08.820
+E para isso agora, utilizar o chroot, eu vou fazer o seguinte, eu estou aqui no meu diretório raiz, eu vou no meu diretório home, beleza? Vou criar aqui um diretório mkdir container, vou entrar aqui dentro do container e vou utilizar esse comando,
+
+83
+00:07:08.880 --> 00:07:15.500
+ch root, para criar aqui o meu diretório raiz. Vou passar o diretório atual, que é o diretório do container,
+
+84
+00:07:16.100 --> 00:07:25.760
+executo, beleza? Tem que executar como root, lembre sempre de executar como root. E olha só que detalhe importante.
+
+85
+00:07:27.160 --> 00:07:27.720
+Olha só o que aconteceu.
+
+86
+00:07:29.520 --> 00:07:29.880
+Quando eu executei o chroot,
+
+87
+00:07:33.500 --> 00:07:36.560
+ele automaticamente tentou habilitar aqui o bash, utilizar o terminal para trabalhar aqui
+
+88
+00:07:36.560 --> 00:07:39.620
+nesse meu diretório raiz novo.
+
+89
+00:07:40.100 --> 00:07:41.500
+Só que o que houve aqui?
+
+90
+00:07:42.020 --> 00:07:49.600
+Dessa forma, utilizando aqui o chroot, eu não consigo trabalhar com o diretório raiz.
+
+91
+00:07:49.720 --> 00:07:50.040
+Por quê?
+
+92
+00:07:50.320 --> 00:07:56.160
+Porque assim que eu solicito o uso do chroot aqui, ele vai procurar o bash.
+
+93
+00:07:56.660 --> 00:07:58.120
+E o bash está onde?
+
+94
+00:07:58.260 --> 00:08:11.440
+Ele está no barra bin, que é o diretório onde eu tenho os principais programas do Linux. E quando eu uso o chroot, cara, eu estou jogando ele para um diretório vazio, não tem nada aqui.
+
+95
+00:08:11.440 --> 00:08:17.640
+Então, dessa forma, eu não consigo trabalhar com o chroot aqui,
+
+96
+00:08:17.700 --> 00:08:21.840
+eu não consigo transformar o barra container no meu diretório raiz,
+
+97
+00:08:21.920 --> 00:08:26.240
+porque eu não tenho toda a hierarquia de diretórios e arquivos do Linux.
+
+98
+00:08:26.360 --> 00:08:30.900
+Como eu disse, o Linux é baseado em arquivos e diretórios.
+
+99
+00:08:31.260 --> 00:08:34.700
+Então, para utilizar o chroot, o que eu poderia fazer aqui?
+
+100
+00:08:35.160 --> 00:08:37.040
+Eu poderia fazer algumas coisas,
+
+101
+00:08:37.200 --> 00:08:40.300
+poderia ter algumas etapas aqui diferentes.
+
+102
+00:08:40.300 --> 00:08:44.900
+Eu poderia utilizar o ldd barra bin barra bash
+
+103
+00:08:44.900 --> 00:08:47.920
+e copiar aqui todas as dependências
+
+104
+00:08:47.920 --> 00:08:54.880
+criar essa estrutura de diretório com barra lib com barra bin e copiar tudo
+
+105
+00:08:54.880 --> 00:09:00.820
+lá pra esse diretório aqui container e utilizar o chroot mas eu não vou fazer
+
+106
+00:09:00.820 --> 00:09:07.440
+isso porque trabalhão do cão né fazer essa cópia aqui mas o meu container
+
+107
+00:09:07.440 --> 00:09:15.480
+a minha estrutura de diretório estaria otimizada exatamente porque eu preciso eu colocaria só o
+
+108
+00:09:15.480 --> 00:09:26.600
+necessário aqui para rodar essa solução mas cara eu não vou fazer isso aqui agora a gente vai deixar para fazer isso com o
+
+109
+00:09:26.600 --> 00:09:34.240
+docker eu vou utilizar aqui um recurso que é o debootstrap o debootstrap ele vai baixar todo
+
+110
+00:09:34.240 --> 00:09:42.560
+o sistema de arquivo do ubuntu ou do debian ou de uma distribuição baseada em debian ou ubuntu para
+
+111
+00:09:42.560 --> 00:09:47.320
+esse diretório aqui e aí eu com chroot consigo fazer esse isolamento
+
+112
+00:09:47.320 --> 00:09:54.500
+de diretório porque eu vou ter um outro diretório exatamente de uma distribuição Ubuntu aqui no caso
+
+113
+00:09:54.500 --> 00:10:13.440
+que a gente vai utilizar então eu vou fazer o seguinte sudo apt update e aí eu boto aqui sudo apt install thebootstrap
+
+114
+00:10:13.440 --> 00:10:21.360
+vou fazer aqui a atualização dos repositórios do meu apt depois vou fazer a
+
+115
+00:10:21.360 --> 00:10:25.160
+instalação do thebootstrap, que no caso acho que ele já fez,
+
+116
+00:10:25.160 --> 00:10:31.760
+já fez, beleza? E agora eu vou baixar a estrutura de diretórios do Ubuntu aqui,
+
+117
+00:10:31.760 --> 00:10:39.260
+no caso vou utilizar a versão Jam, que é a 22.04 também, então eu venho aqui,
+
+118
+00:10:39.260 --> 00:10:49.480
+já estou no diretório container, vou utilizar que o comando sudo deboot strap passar aqui o nome da distribuição
+
+119
+00:10:49.480 --> 00:10:55.000
+no caso é o jam e aqui eu vou passar o diretório com o meu diretório corrente executa esse cara
+
+120
+00:10:55.000 --> 00:11:01.840
+ele agora vai baixar todo o sistema de arquivo todo o file system da distribuição ubuntu jam
+
+121
+00:11:01.840 --> 00:11:08.040
+não sei se é assim que fala beleza mas enfim é a versão atual do Ubuntu esse
+
+122
+00:11:08.040 --> 00:11:14.940
+processo demora tá ele vai demorar aqui um tempo para executar esse cara eu vou cortar aqui o vídeo
+
+123
+00:11:14.940 --> 00:11:26.120
+para o ponto onde ele termina aqui ó ele terminou de fazer aqui é o download de copiar todo o file system e agora se eu der um ls lá eu tenho
+
+124
+00:11:26.120 --> 00:11:30.980
+exatamente toda a estrutura do sistema de arquivo de uma distribuição linux
+
+125
+00:11:30.980 --> 00:11:38.180
+inclusive se eu vir aqui ó aqui no bin eu tenho o bash também aqui ó
+
+126
+00:11:38.180 --> 00:11:45.780
+ldd bin bash ele vai mostrar aqui pra mim
+
+127
+00:11:45.780 --> 00:11:46.940
+então agora
+
+128
+00:11:46.940 --> 00:11:49.600
+se eu executar o comando
+
+129
+00:11:49.600 --> 00:11:51.980
+ch root, eu tenho que estar com o sudo
+
+130
+00:11:51.980 --> 00:11:54.100
+ch root
+
+131
+00:11:54.100 --> 00:11:55.860
+passando aqui o diretório
+
+132
+00:11:55.860 --> 00:11:58.080
+atual, ele vai
+
+133
+00:11:58.080 --> 00:12:00.020
+lá, habilitar
+
+134
+00:12:00.020 --> 00:12:01.580
+aqui o terminal
+
+135
+00:12:01.580 --> 00:12:03.980
+pra mim, e aí dessa forma
+
+136
+00:12:03.980 --> 00:12:06.120
+eu estou utilizando
+
+137
+00:12:06.120 --> 00:12:08.420
+agora o sistema de arquivos
+
+138
+00:12:08.420 --> 00:12:10.320
+lá do meu diretório
+
+139
+00:12:10.320 --> 00:12:11.900
+container. Aqui, ó, vim com
+
+140
+00:12:11.900 --> 00:12:14.040
+aqui um ls, se eu botar aqui
+
+141
+00:12:14.040 --> 00:12:15.360
+pwd, opa,
+
+142
+00:12:15.960 --> 00:12:18.140
+pwd, ele me
+
+143
+00:12:18.140 --> 00:12:20.000
+mostra aqui o diretório root, e aí pra
+
+144
+00:12:20.000 --> 00:12:22.040
+gente ter certeza que eu tô
+
+145
+00:12:22.040 --> 00:12:23.260
+aqui no diretório
+
+146
+00:12:23.260 --> 00:12:25.740
+do container, desse diretório do container,
+
+147
+00:12:25.980 --> 00:12:28.180
+desse diretório aqui container,
+
+148
+00:12:28.300 --> 00:12:31.600
+eu estava apontando aqui para a tela, mas aqui do container,
+
+149
+00:12:31.960 --> 00:12:32.940
+eu vou fazer o seguinte.
+
+150
+00:12:32.940 --> 00:12:39.940
+Eu vou entrar aqui em cd barra home, ls.
+
+151
+00:12:40.040 --> 00:12:43.380
+Não tem meu diretório Fabrício Veronese.
+
+152
+00:12:43.480 --> 00:12:46.100
+Não tem a minha pasta Fabrício Veronese do meu usuário.
+
+153
+00:12:46.460 --> 00:12:48.960
+E aí, para ficar mais claro, eu vou fazer o seguinte.
+
+154
+00:12:49.120 --> 00:12:51.980
+Eu vou criar aqui um arquivo teste.
+
+155
+00:12:51.980 --> 00:12:53.740
+Vou botar aqui com eco.
+
+156
+00:12:55.080 --> 00:12:57.560
+Passando aqui teste.
+
+157
+00:12:58.300 --> 00:13:04.080
+E aí eu vou salvar aqui no teste.txt.
+
+158
+00:13:04.420 --> 00:13:12.240
+Dessa forma. Ls está lá lá e agora eu dou um exit e se eu vir aqui no meu
+
+159
+00:13:12.240 --> 00:13:30.020
+diretório root, deixa eu entrar aqui no root, então sudo ls barra root, tá só tá o snap eu não tenho aí o meu arquivo mas se eu entrar aqui
+
+160
+00:13:30.020 --> 00:13:45.860
+melhor se eu está aqui o barra root do diretório atual container eu tenho teste.txt então utilizei esse cara. Mas, se eu executar aqui o chroot, né?
+
+161
+00:13:46.520 --> 00:13:53.880
+E executar aqui um ps, aí vai dizer que eu vou montar aqui o diretório barra proc, né?
+
+162
+00:13:54.940 --> 00:13:58.240
+Vou montar aqui o diretório, certo?
+
+163
+00:13:58.500 --> 00:14:05.000
+Se eu executar um ps, eu vou visualizar aqui todos os processos.
+
+164
+00:14:05.700 --> 00:14:09.500
+Olha lá, eu vejo todos os processos da minha máquina.
+
+165
+00:14:09.740 --> 00:14:15.060
+Eu isolei o sistema de arquivo, mas eu não isolei aqui os processos,
+
+166
+00:14:15.200 --> 00:14:24.000
+porque eu estou ainda na minha árvore de processos aqui do Linux.
+
+167
+00:14:24.720 --> 00:14:27.880
+Eu não estou utilizando o namespace.
+
+168
+00:14:28.200 --> 00:14:30.280
+Então, agora, o que eu vou fazer?
+
+169
+00:14:30.460 --> 00:14:34.280
+Eu vou combinar o unshare junto com o chroot.
+
+170
+00:14:35.140 --> 00:14:38.660
+E aí, dessa forma, eu vou conseguir isolar o processo
+
+171
+00:14:38.660 --> 00:14:40.940
+e também o sistema de arquivo.
+
+172
+00:14:41.080 --> 00:14:42.200
+Então, vamos lá.
+
+173
+00:14:42.200 --> 00:14:45.800
+Eu vou fazer aqui, então, um comando, unshare,
+
+174
+00:14:46.900 --> 00:14:47.440
+opa,
+
+175
+00:14:47.780 --> 00:14:49.600
+faz certo que dá certo, né?
+
+176
+00:14:49.920 --> 00:14:51.680
+Unshare, passando aqui
+
+177
+00:14:51.680 --> 00:14:54.260
+o PIG, né, que eu vou
+
+178
+00:14:54.260 --> 00:14:56.060
+trabalhar com isolamento de
+
+179
+00:14:56.060 --> 00:14:58.040
+processo, fork, e eu vou
+
+180
+00:14:58.040 --> 00:14:59.500
+botar aqui o mount
+
+181
+00:14:59.500 --> 00:15:01.560
+proc, certo?
+
+182
+00:15:02.040 --> 00:15:04.140
+E aí, eu vou botar como
+
+183
+00:15:04.140 --> 00:15:08.060
+comando de inicialização, chroot, diretório atual,
+
+184
+00:15:08.680 --> 00:15:11.920
+barra bin, barra bash.
+
+185
+00:15:12.280 --> 00:15:13.040
+Executo.
+
+186
+00:15:13.820 --> 00:15:16.540
+Ah, eu não estou com o root.
+
+187
+00:15:18.160 --> 00:15:19.920
+Vou botar aqui o sudo.
+
+188
+00:15:21.140 --> 00:15:26.400
+E é lá, beleza Agora eu executo aqui, ó mount-t
+
+189
+00:15:26.400 --> 00:15:27.940
+proc
+
+190
+00:15:27.940 --> 00:15:29.640
+proc
+
+191
+00:15:29.640 --> 00:15:31.600
+barra proc
+
+192
+00:15:31.600 --> 00:15:32.560
+Certo?
+
+193
+00:15:32.640 --> 00:15:33.860
+Vou montar aqui o meu
+
+194
+00:15:33.860 --> 00:15:36.140
+meu diretório proc novamente
+
+195
+00:15:36.140 --> 00:15:38.900
+Executo aqui o ps-aux
+
+196
+00:15:38.900 --> 00:15:40.240
+E olha lá, ó
+
+197
+00:15:40.240 --> 00:15:43.260
+Agora eu tenho isolamento de processo
+
+198
+00:15:43.260 --> 00:15:45.280
+e também de file system
+
+199
+00:15:45.280 --> 00:15:48.240
+Porque se eu vir aqui, dou um ls
+
+200
+00:15:48.240 --> 00:15:51.560
+Novamente se eu dar um ls aqui, home
+
+201
+00:15:51.560 --> 00:15:55.480
+Não está lá, eu não tenho o meu diretório Fabrício Veronesi
+
+202
+00:15:55.480 --> 00:16:00.320
+Eu estou isolado tanto o processo quanto também o file system
+
+203
+00:16:00.320 --> 00:16:03.720
+Se eu vir aqui no outro terminal
+
+204
+00:16:03.720 --> 00:16:51.520
+Deixa eu abrir ele aqui, vir aqui no outro terminal, vou abrir aqui, vir aqui no outro terminal, dar um clear aqui e executar um ps-aux, eu tenho, opa, tem que passar aqui a flag, né, forest, né, eu tenho aqui, deixa eu vou executar aqui uma instrução que vai sobrecarregar minha CPU
+
+205
+00:16:51.520 --> 00:17:05.960
+eu vou utilizar aqui um script while true certo vou botar aqui do echo aula botar aqui
+
+206
+00:17:05.960 --> 00:17:08.060
+done, ele vai executar
+
+207
+00:17:08.060 --> 00:17:09.780
+ele vai ficar printando aula aqui
+
+208
+00:17:09.780 --> 00:17:11.640
+em loop infinito
+
+209
+00:17:11.640 --> 00:17:14.040
+sobrecarregando minha CPU, se eu ver
+
+210
+00:17:14.040 --> 00:17:15.640
+aqui e verificar
+
+211
+00:17:15.640 --> 00:17:17.620
+aqui ó, um htop
+
+212
+00:17:17.620 --> 00:17:20.040
+ah, eu não tenho o htop aqui instalado
+
+213
+00:17:20.040 --> 00:17:20.780
+mas vamos lá
+
+214
+00:17:20.780 --> 00:17:23.000
+apt update
+
+215
+00:17:23.000 --> 00:17:33.000
+né, novamente apt install htop, opa, vai dar certo, né?
+
+216
+00:17:34.100 --> 00:17:49.340
+sudo, beleza, ele vai fazer aqui a instalação do htop, deixa ele terminar aqui, para a gente ver esse processo de cpu, de consumo de cpu, deixa eu botar
+
+217
+00:17:49.340 --> 00:18:00.880
+tudo aqui também né, faz certo que dá certo, beleza, deixa eu terminar aqui, vamos lá ok, agora htop
+
+218
+00:18:00.880 --> 00:18:08.940
+tá lá ó, eu tô tendo um alto consumo do do meu processo 27258 que é o meu processo tá
+
+219
+00:18:08.940 --> 00:18:15.040
+rodando de forma isolada com namespace lá utilizando o one share e o chroot que eu fiz
+
+220
+00:18:15.040 --> 00:18:26.040
+aí o loop infinito aqui ó ele tá consumindo né 97 87 tá batendo ali mais ou menos 100% de CPU. Ou seja, eu estou com o meu processo isolado,
+
+221
+00:18:26.460 --> 00:18:29.100
+eu estou utilizando o File System isolado,
+
+222
+00:18:29.180 --> 00:18:33.400
+mas eu ainda não tenho controle de recurso computacional
+
+223
+00:18:33.400 --> 00:18:36.420
+desse meu container ali, desse meu processo.
+
+224
+00:18:36.420 --> 00:18:40.420
+E para isso, eu vou utilizar o Cgroups.
+
+225
+00:18:41.160 --> 00:18:48.880
+Então, vamos utilizar aqui o Cgroups para limitar o meu processamento aqui desse meu processo
+
+226
+00:18:48.880 --> 00:18:51.420
+e aí ter todo o comportamento de container.
+
+227
+00:18:51.580 --> 00:18:57.520
+Tendo isolamento de processo, isolamento de file system e também o gerenciamento de recurso.
+
+228
+00:18:57.520 --> 00:19:02.040
+Então, para utilizar aqui o se groups, eu vou fazer o seguinte.
+
+229
+00:19:02.180 --> 00:19:04.640
+Eu vou abrir uma nova janela, ok?
+
+230
+00:19:08.680 --> 00:19:29.620
+E eu vou entrar aqui no recurso do cgroups o cgroups ele é definido aqui no diretório é ls barra cis barra fs barra c grupo opa se grupo eu tenho todas as configurações aqui dos meus grupos de recurso
+
+231
+00:19:29.620 --> 00:19:36.260
+aqui no caso é o grupo de recurso principal onde eu tenho limitação aqui de diversos elementos eu
+
+232
+00:19:36.260 --> 00:19:47.180
+posso limitar cpu memória é quantidade de processos em paralelo eu posso posso determinar em qual CPU eu vou executar aquele processo,
+
+233
+00:19:47.180 --> 00:19:53.000
+eu posso especificar uma CPU, inclusive, a gente vai fazer isso, inclusive, aqui,
+
+234
+00:19:53.500 --> 00:19:59.300
+eu vou especificar a CPU, e, cara, para isso, para fazer com que eu consiga
+
+235
+00:19:59.300 --> 00:20:06.840
+ter uma granularidade no gerenciamento dos meus recursos, eu poderia utilizar aqui o C-Group principal,
+
+236
+00:20:06.840 --> 00:20:14.740
+mas eu não vou fazer isso. Eu vou criar um outro C-Group, um sub-C-Group, um sub-grupo de recursos
+
+237
+00:20:14.740 --> 00:20:19.680
+para poder fazer isso e separar corretamente. Mas antes, eu tenho que fazer o seguinte,
+
+238
+00:20:19.820 --> 00:20:27.020
+eu vou habilitar aqui no meu C-Group o uso de cpu e o cpu set que é justamente para
+
+239
+00:20:27.020 --> 00:20:32.600
+gerenciar o consumo de cpu e também gerenciar aonde em qual cpu eu vou
+
+240
+00:20:32.600 --> 00:20:39.200
+executar um processo então pra isso lembrando o linux é baseado em
+
+241
+00:20:39.200 --> 00:20:46.780
+arquivos e diretórios e nada mais é aqui do que manipular arquivos e diretórios para conseguir
+
+242
+00:20:46.780 --> 00:20:53.320
+fazer essa configuração então eu vou fazer isso agora mas é importante eu tá como root então vou
+
+243
+00:20:53.320 --> 00:21:09.880
+utilizar aqui o sul do sul para ficar direto como root e agora eu vou utilizar o comando echo, passando aqui que eu quero habilitar cpu, certo? E eu vou concatenar
+
+244
+00:21:09.880 --> 00:21:31.740
+esse cara no arquivo que gerencia isso no cgroup, que é o barra sys, barra fs, barra cgroup subTreeControl, certo?
+
+245
+00:21:32.300 --> 00:21:33.540
+Executo, beleza.
+
+246
+00:21:34.060 --> 00:21:41.180
+E eu também vou passar o CPU set, para determinar aqui em qual CPU eu vou executar.
+
+247
+00:21:41.580 --> 00:21:42.200
+E aí, beleza.
+
+248
+00:21:42.200 --> 00:21:45.280
+Se eu pegar aqui agora, deixou vir aqui para esse
+
+249
+00:21:45.280 --> 00:21:53.400
+diretório vai ficar mais fácil certo e pra cá
+
+250
+00:21:54.060 --> 00:22:01.160
+sim certo fazer um ls você vai ver que apareceram mais alguns arquivos aqui
+
+251
+00:22:01.160 --> 00:22:06.780
+justamente porque eu habilitei o cpu e o cpu 7 e agora o que
+
+252
+00:22:06.780 --> 00:22:11.340
+eu vou fazer eu vou criar um controlador filho e para isso eu vou criar um
+
+253
+00:22:11.340 --> 00:22:18.420
+diretório dentro aqui do cgroup então mkdir vou criar aqui o subgrupo
+
+254
+00:22:18.420 --> 00:22:25.940
+aula docker e aí beleza se eu der um ls eu criei aqui o diretório, olha lá, aula docker.
+
+255
+00:22:26.260 --> 00:22:40.820
+E se eu entrar aqui no aula docker, ele vai me mostrar aqui, ó, mais arquivos para eu poder imputar os dados, os valores, para poder setar o meu grupo de recursos aqui também.
+
+256
+00:22:41.220 --> 00:22:47.440
+Certo? Então, é só você criar aí e vai acontecer isso com você também então o
+
+257
+00:22:47.440 --> 00:22:54.460
+que que eu vou fazer aqui agora agora eu tenho que habilitar também o cpu e o cpu 7 no meu subgrupo
+
+258
+00:22:54.460 --> 00:23:08.220
+no meu grupo filho e para isso eu vou utilizar o mesmo comando cadê aqui o cpu 7 só que ao invés de colocar aqui no meu Cgroup, eu vou colocar no AulaDocs, né?
+
+259
+00:23:08.300 --> 00:23:13.920
+O AulaDocs Cgroup Sub 7 Control.
+
+260
+00:23:14.080 --> 00:23:21.060
+Executo aqui o 7, coloco aqui o CPU também, certo?
+
+261
+00:23:21.500 --> 00:23:22.320
+Desse jeito.
+
+262
+00:23:22.860 --> 00:23:24.060
+E aí, beleza.
+
+263
+00:23:24.560 --> 00:23:25.460
+Habilitei aqui
+
+264
+00:23:25.460 --> 00:23:27.780
+e agora, o que eu vou fazer aqui?
+
+265
+00:23:28.520 --> 00:23:30.620
+eu vou especificar
+
+266
+00:23:30.620 --> 00:23:32.400
+em qual processador
+
+267
+00:23:32.400 --> 00:23:34.860
+eu quero que o meu processo
+
+268
+00:23:34.860 --> 00:23:36.140
+execute
+
+269
+00:23:36.140 --> 00:23:38.640
+e aí pra isso, eu primeiro tenho que
+
+270
+00:23:38.640 --> 00:23:40.100
+pegar esse PID
+
+271
+00:23:40.100 --> 00:23:42.840
+que é o ID do meu processo
+
+272
+00:23:42.840 --> 00:23:44.560
+e adicionar ele
+
+273
+00:23:44.560 --> 00:23:48.760
+nos processos que o meu subgrupo vai gerenciar
+
+274
+00:23:48.760 --> 00:23:55.760
+que o meu grupo lá aula docker vai gerenciar então agora eu volto lá para o meu terminal
+
+275
+00:23:55.760 --> 00:24:07.140
+certo e eu vou botar aqui ó opa eco o número do meu processo que no caso qual é mesmo?
+
+276
+00:24:33.360 --> 00:24:49.660
+27528, 27528, dessa forma aqui. barra fs barra cgroup aula doc cgroup.prox Aqui eu consigo especificar que esse meu processo vai ser manipulado por esse grupo e agora eu vou colocar o meu processo para processar aqui
+
+277
+00:24:49.660 --> 00:24:59.860
+na CPU vou botar na zero na minha CPU zero onde ele vai ficar ali trabalhando então eu para isso
+
+278
+00:24:59.860 --> 00:25:07.560
+eu vou novamente colocar aqui eco botar o número da minha cpu e eu vou passar isso
+
+279
+00:25:07.560 --> 00:25:25.260
+para o barra sys barra fs barra cgroup barra awadocker cpu 7 opa cpu 7.cpus dessa forma aqui
+
+280
+00:25:25.260 --> 00:25:26.800
+agora se a gente for lá
+
+281
+00:25:26.800 --> 00:25:28.820
+o que vai acontecer lá
+
+282
+00:25:28.820 --> 00:25:31.680
+quem está batendo
+
+283
+00:25:31.680 --> 00:25:33.360
+100% é
+
+284
+00:25:33.360 --> 00:25:35.880
+a minha CPU 0
+
+285
+00:25:35.880 --> 00:25:37.700
+se eu colocar aqui
+
+286
+00:25:37.700 --> 00:25:39.560
+agora
+
+287
+00:25:39.560 --> 00:25:41.520
+vou botar até lado a lado
+
+288
+00:25:41.520 --> 00:25:42.900
+para ficar legal
+
+289
+00:25:42.900 --> 00:25:44.780
+se eu colocar aqui agora
+
+290
+00:25:44.780 --> 00:25:49.220
+que o CPU set vai ser 2,
+
+291
+00:25:49.640 --> 00:25:53.740
+a gente vai ver aqui a coisa mudando lá para 2.
+
+292
+00:25:54.560 --> 00:25:58.840
+Olha lá, ele já jogou o meu processo para CPU 2.
+
+293
+00:25:58.840 --> 00:26:03.380
+E eu posso fazer isso para diversos recursos do meu processo.
+
+294
+00:26:03.560 --> 00:26:07.860
+Eu posso colocar para CPU para memória para vários
+
+295
+00:26:07.860 --> 00:26:14.520
+elementos aqui no caso a gente só tá focando em cgroups ou melhor em CPU mas eu posso fazer
+
+296
+00:26:14.520 --> 00:26:21.180
+diversos recursos aqui com cgroups e eu vou fazer agora um outro ponto muito importante que é limitar
+
+297
+00:26:21.180 --> 00:26:25.020
+o consumo de CPU eu tô batendo ali 100% direto.
+
+298
+00:26:25.200 --> 00:26:29.300
+Mas agora eu vou instruir aqui no meu Cgroups
+
+299
+00:26:29.300 --> 00:26:34.020
+que os processos que estiverem nesse meu grupo de recursos
+
+300
+00:26:34.020 --> 00:26:40.440
+vai poder consumir só 50% de CPU da CPU 2.
+
+301
+00:26:40.700 --> 00:26:42.680
+Então, o que eu vou fazer?
+
+302
+00:26:42.980 --> 00:26:46.440
+Novamente, eu vou setar um outro valor aqui no meu
+
+303
+00:26:46.440 --> 00:26:57.520
+cgroups que é o eco passando aqui o valor de 500 mil certo e passando aqui depois
+
+304
+00:26:57.520 --> 00:27:11.340
+100 mil o que que eu tô falando aqui eu tô dizendo olha para cada 100 mil é é para cada 100 mil deixa eu ver aqui isso não
+
+305
+00:27:11.340 --> 00:27:20.520
+para cada mil mil segundos né o os meus processos vão poder consumir aqui 500 mil então para cada
+
+306
+00:27:20.520 --> 00:27:27.280
+mil mil segundos que dá mais ou menos aí é um segundo de cpu a os meus processos vão conseguir
+
+307
+00:27:27.280 --> 00:27:36.020
+consumir 500 mil milissegundos ou seja eu estou dizendo que eu vou consumir ali 50% de cpu certo
+
+308
+00:27:36.020 --> 00:27:59.360
+e aí eu vou pegar esse valor e vou passar lá pro barra cis barra fs barra se grupos a barra sys, barra fs, barra sigloops, barra aula, opa, aqui no caso está barra aula, docker, barra cpu, opa, barra cpu.max.
+
+309
+00:28:00.000 --> 00:28:01.220
+Dessa forma aqui.
+
+310
+00:28:01.700 --> 00:28:05.300
+Executo, e aí vamos ver lá. O 2 aí vai diminuir.
+
+311
+00:28:05.480 --> 00:28:07.220
+Foi para 36, 64.
+
+312
+00:28:07.760 --> 00:28:11.680
+Vai ficar girando ali em torno de 50%.
+
+313
+00:28:11.680 --> 00:28:18.540
+Se eu voltar aqui lá para o CPU 7, eu posso botar o 2 e jogar aqui o 1.
+
+314
+00:28:19.060 --> 00:28:19.580
+Executo.
+
+315
+00:28:19.760 --> 00:28:22.520
+Ele vai jogar lá o meu processo para o 1.
+
+316
+00:28:22.760 --> 00:28:27.800
+Certo? vai jogar lá o meu processo por um, certo? Então, basicamente, agora a gente criou um container
+
+317
+00:28:27.800 --> 00:28:30.800
+dentro do sistema operacional Linux
+
+318
+00:28:30.800 --> 00:28:33.380
+utilizando os recursos do kernel,
+
+319
+00:28:33.380 --> 00:28:37.380
+que é o namespace, o cgroups e também o chroot.
+
+320
+00:28:38.160 --> 00:28:43.100
+É mais ou menos assim que o Docker e outras ferramentas funcionam.
+
+321
+00:28:43.160 --> 00:28:47.140
+Você vê que, cara, não é não é simples né eu tive que fazer
+
+322
+00:28:47.140 --> 00:28:54.700
+aqui várias etapas mas não é algo que você no dia a dia vai fazer com muita facilidade porque tem
+
+323
+00:28:54.700 --> 00:29:05.700
+muitas etapas aí de pegar o o faro e sim tem que utilizar o ch root o axé trabalhar com cgroups, trabalhar com containers dessa forma não é simples.
+
+324
+00:29:05.900 --> 00:29:07.580
+E aí que surgiu o Docker.
+
+325
+00:29:07.840 --> 00:29:15.840
+Mas antes do Docker, nós tivemos mais duas ferramentas que foram o LXC e o LXD,
+
+326
+00:29:16.160 --> 00:29:20.960
+que eu vou mostrar para você agora, antes da gente falar realmente de Docker
+
+327
+00:29:20.960 --> 00:29:27.460
+e mergulhar nesse mundo de containers, para que você veja realmente como as coisas foram acontecendo.
+

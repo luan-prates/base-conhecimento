@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.840
+Bom, legal. Então agora, antes da gente começar a instrumentar aqui realmente a aplicação,
+
+2
+00:00:06.100 --> 00:00:08.280
+vamos entender o que são métricas.
+
+3
+00:00:08.380 --> 00:00:13.520
+Se você já assistiu a aula de Prometheus, provavelmente você já sabe.
+
+4
+00:00:13.840 --> 00:00:19.120
+Mas se você está primeiro chegando aqui pela aula de OpenTelemetry, por esse módulo aqui,
+
+5
+00:00:19.720 --> 00:00:22.560
+vamos entender um pouquinho melhor sobre métricas.
+
+6
+00:00:23.000 --> 00:00:33.860
+Métricas são dados quantitativos que nós utilizamos para avaliar e monitorar a nossa aplicação e o nosso ambiente, ou seja, a nossa infraestrutura.
+
+7
+00:00:33.860 --> 00:00:42.620
+Então, quando a gente fala em métricas, eu normalmente estou falando sobre dados numéricos, porque são dados quantitativos.
+
+8
+00:00:43.000 --> 00:00:48.160
+E esses dados, eles normalmente também são baseados em uma
+
+9
+00:00:48.160 --> 00:00:57.040
+linha do tempo são agrupados baseados em uma linha do tempo então métrica é um dado de observabilidade
+
+10
+00:00:57.040 --> 00:01:06.780
+que tem como objetivo quantificar algo né então eu vou quantificar algum parâmetro da minha aplicação ou do meu ambiente
+
+11
+00:01:06.780 --> 00:01:13.440
+e aí eu posso quantificar, eu posso metrificar diversos parâmetros diferentes. Por exemplo,
+
+12
+00:01:13.440 --> 00:01:20.100
+quantidade de chamadas em uma API. Se eu tenho ali diversos microserviços, eu tenho ali diversas APIs,
+
+13
+00:01:20.100 --> 00:01:25.240
+eu posso querer metrificar a quantidade de requisições que estão sendo feitas.
+
+14
+00:01:25.400 --> 00:01:33.840
+E aí eu posso ver, eu posso avaliar quais são os endpoints, quais são os endereços que estão sendo mais requisitados.
+
+15
+00:01:34.120 --> 00:01:36.940
+Eu posso querer também medir o tempo de resposta.
+
+16
+00:01:36.940 --> 00:01:46.540
+Eu quero saber quanto tempo leva para essa requisição que eu chamei, ela me retornar ali uma resposta, ela me dar ali um retorno,
+
+17
+00:01:46.540 --> 00:01:52.820
+ela responder ali o meu usuário, e não necessariamente vai ser uma requisição de API,
+
+18
+00:01:53.160 --> 00:01:58.540
+pode ser um tempo de carregamento da página, eu quero saber quanto tempo leva para a minha página carregar,
+
+19
+00:01:59.300 --> 00:02:02.960
+e aí isso é um dado muito importante quando a gente fala em observabilidade,
+
+20
+00:02:03.100 --> 00:02:08.580
+é um dado muito importante quando a gente fala em dar a melhor experiência para o usuário. Então
+
+21
+00:02:08.580 --> 00:02:14.940
+métrica, ele chega justamente para ajudar a mensurar e quantificar essas
+
+22
+00:02:14.940 --> 00:02:20.580
+informações. Outro exemplo, tamanho do body, tamanho do corpo que eu tô enviando
+
+23
+00:02:20.580 --> 00:02:29.480
+para uma requisição. Qual o tamanho dessa requisição? Qual o tamanho dessa chamada que eu estou fazendo? É importante também pra gente
+
+24
+00:02:29.480 --> 00:02:34.940
+ajustar o que? A banda, porque quanto maior o body, quanto maior o corpo das
+
+25
+00:02:34.940 --> 00:02:39.440
+minhas requisições, eu vou ter que ter uma banda maior para poder escalar. Então
+
+26
+00:02:39.440 --> 00:02:47.440
+percebe que métrica está relacionado intimamente também a quantificar performance, a medir
+
+27
+00:02:47.440 --> 00:02:53.720
+ali se a minha infraestrutura está atendendo a minha aplicação corretamente, se está
+
+28
+00:02:53.720 --> 00:02:59.140
+atendendo ali os meus requisitos de negócio, porque métrica também entra aqui, ou melhor,
+
+29
+00:02:59.280 --> 00:03:04.280
+pode entrar também como um requisito de negócio, principalmente quando a gente fala em SRE
+
+30
+00:03:04.280 --> 00:03:05.660
+e tudo mais, beleza?
+
+31
+00:03:06.000 --> 00:03:13.800
+Então, tem vários outros parâmetros que a gente pode medir, taxa de erro, consumo de CPU, consumo de memória e por aí vai.
+
+32
+00:03:14.200 --> 00:03:28.620
+E aí, para isso, eu tenho alguns tipos diferentes de métricas, eu tenho tipos diferentes de dados, de formas eu vou ali quantificar esse parâmetro e aí tudo
+
+33
+00:03:28.620 --> 00:03:35.120
+isso depende da aplicabilidade vamos falar aqui sobre cada um deles e você vai entender onde é
+
+34
+00:03:35.120 --> 00:03:41.660
+que você vai utilizar dependendo do cenário eu tenho quatro tipos basicamente eu tenho o counter
+
+35
+00:03:41.660 --> 00:03:46.900
+eu tenho o gauge eu tenho o histograma que é o histograma, e o sumário, certo?
+
+36
+00:03:47.060 --> 00:03:49.280
+Vamos para cada um desses caras.
+
+37
+00:03:49.440 --> 00:03:54.480
+Deixa eu mudar aqui a minha tela para a gente ver aqui cada um deles.
+
+38
+00:03:54.480 --> 00:03:57.380
+O primeiro deles é o counter.
+
+39
+00:03:57.620 --> 00:04:00.520
+O counter é um contador.
+
+40
+00:04:00.800 --> 00:04:09.000
+Esse tipo de métrica aqui é utilizado para você sempre incrementar um número.
+
+41
+00:04:09.160 --> 00:04:16.220
+Quando a gente fala em counter, eu estou lidando com um dado numérico e eu sempre incremento essa métrica.
+
+42
+00:04:16.780 --> 00:04:21.000
+Então, por exemplo, um exemplo aqui que eu posso utilizar para counter.
+
+43
+00:04:22.040 --> 00:04:27.140
+Eu posso colocar aqui quantidade de requisições sempre que eu tô
+
+44
+00:04:27.140 --> 00:04:34.640
+fazendo uma requisição ali no endpoint eu vou sempre incrementar a requisição que toda vez
+
+45
+00:04:34.640 --> 00:04:42.620
+que eu faço uma chamada eu vou somar ali essa chamada na minha métrica eu não vou diminuir eu
+
+46
+00:04:42.620 --> 00:04:46.660
+não tenho uma redução de chamadas, eu sempre incremento, certo?
+
+47
+00:04:46.780 --> 00:04:50.640
+E aí você pode estar falando, pô Fabrício, mas peraí, quando eu vejo lá um gráfico,
+
+48
+00:04:50.720 --> 00:04:57.720
+quando eu vejo ali um dashboard no Grafana, quando eu vejo ali as informações no Prometheus,
+
+49
+00:04:58.160 --> 00:05:06.420
+eu vejo esse dado oscilando, a quantidade de chamadas, ela vai vai oscilar eu não tenho ali sempre subindo isso
+
+50
+00:05:06.420 --> 00:05:12.420
+acontece porque quando a gente monta um gráfico para saber a média de chamadas de requisições
+
+51
+00:05:12.420 --> 00:05:20.520
+em um endpoint eu pego sempre um intervalo de tempo né eu vejo ali a quantidade de requisições
+
+52
+00:05:20.520 --> 00:05:27.940
+em um intervalo né em um range vector e e aí, por conta disso, eu vou ter essa oscilação,
+
+53
+00:05:28.040 --> 00:05:30.980
+porque eu posso ter, em um intervalo de tempo,
+
+54
+00:05:31.200 --> 00:05:34.880
+um incremento, um aumento de requisições
+
+55
+00:05:34.880 --> 00:05:38.220
+maior do que no intervalo seguinte.
+
+56
+00:05:38.420 --> 00:05:40.740
+Então, é por isso que eu tenho essa oscilação.
+
+57
+00:05:41.260 --> 00:05:44.240
+Mas eu não vou entrar em detalhes em relação a isso,
+
+58
+00:05:44.560 --> 00:05:47.400
+em relação a como consultar essa informação.
+
+59
+00:05:47.700 --> 00:05:56.600
+Aqui o objetivo é instrumentar, é fornecer essa informação na minha aplicação. Se você quiser saber mais sobre isso,
+
+60
+00:05:57.040 --> 00:06:02.540
+módulo de Prometheus com Grafana, você vai ver isso em mais detalhes. Fechado?
+
+61
+00:06:09.600 --> 00:06:16.380
+isso em mais detalhes. Fechado? Então o counter ele é o tipo de métrica que ele sempre incrementa a informação. Ele nunca vai decrementar. Esse dado ele sempre vai aumentar. Essa métrica ela sempre
+
+62
+00:06:16.380 --> 00:06:25.800
+vai aumentar. Então como eu disse eu posso utilizar em total de requisições, eu posso colocar aqui também total de erros, total de mensagens
+
+63
+00:06:25.800 --> 00:06:27.840
+processadas ali com o worker
+
+64
+00:06:27.840 --> 00:06:30.120
+tudo que eu sempre incremento
+
+65
+00:06:30.120 --> 00:06:31.980
+beleza? Então, ok
+
+66
+00:06:31.980 --> 00:06:33.640
+esse aqui é o primeiro, é
+
+67
+00:06:33.640 --> 00:06:35.720
+o counter, eu tenho também
+
+68
+00:06:35.720 --> 00:06:37.900
+o outro tipo que é
+
+69
+00:06:37.900 --> 00:06:39.940
+o gauge, o gauge
+
+70
+00:06:39.940 --> 00:06:41.760
+ele também é um dado
+
+71
+00:06:41.760 --> 00:06:43.880
+numérico único, ele também é
+
+72
+00:06:43.880 --> 00:06:47.360
+um número ali que você vai inserir de métrica.
+
+73
+00:06:47.780 --> 00:06:51.180
+Mas a diferença entre o counter e o gauge
+
+74
+00:06:51.180 --> 00:06:56.920
+é que o gauge mede valores que podem aumentar ou diminuir.
+
+75
+00:06:57.180 --> 00:07:01.900
+Ou seja, esse valor vai variar para cima ou para baixo.
+
+76
+00:07:01.900 --> 00:07:04.740
+Eu posso incrementar ou posso decrementar.
+
+77
+00:07:04.820 --> 00:07:07.780
+Ele pode ser maior ou pode ser menor, e aí
+
+78
+00:07:07.780 --> 00:07:12.020
+um exemplo clássico de engalge é o que? CPU
+
+79
+00:07:12.020 --> 00:07:16.180
+quantidade de CPU sendo utilizada
+
+80
+00:07:16.180 --> 00:07:20.040
+eu não vou sempre incrementar o uso de CPU, eu não vou
+
+81
+00:07:20.040 --> 00:07:23.880
+bater ali, sei lá, 110%, não, eu vou ter uma
+
+82
+00:07:23.880 --> 00:07:27.980
+oscilação de valor entre 0%, quando eu não tenho
+
+83
+00:07:27.980 --> 00:07:35.560
+nenhum consumo de CPU, que não vai acontecer, você sempre tem ali um uso, nem que seja mínimo, e eu
+
+84
+00:07:35.560 --> 00:07:48.340
+vou ter ali também um máximo de 100%. Então isso aqui aumenta e diminui o tempo todo. Ele vai ficar entre 0% e 100% e vai ficar oscilando. Consumo de memória
+
+85
+00:07:48.340 --> 00:07:55.900
+também é um outro parâmetro ali que eu posso utilizar esse tipo de métrica. Então quantidade
+
+86
+00:07:55.900 --> 00:08:07.200
+de conexões ativas. Quantas requisições eu tenho ali? Quantas conexões eu tenho ativas nesse momento eu posso incrementar e eu posso ter também é aí eu posso de incrementar
+
+87
+00:08:07.200 --> 00:08:14.160
+eu posso adicionar e eu posso remover usuários jogados cara todos os dados que numéricos
+
+88
+00:08:14.160 --> 00:08:20.380
+né que vão vai a para cima ou para baixo com somar ou diminuir você vai utilizar aqui
+
+89
+00:08:20.380 --> 00:08:25.980
+o gauja então o counter dado numérico que sempre incrementa, e o gauge aqui
+
+90
+00:08:25.980 --> 00:08:27.760
+ele é um dado que
+
+91
+00:08:27.760 --> 00:08:29.960
+ele aumenta e diminui.
+
+92
+00:08:30.100 --> 00:08:31.700
+Fechado? Agora,
+
+93
+00:08:31.900 --> 00:08:34.100
+a gente vai para aqui os dois próximos tipos
+
+94
+00:08:34.100 --> 00:08:36.100
+de métricas que são um pouco
+
+95
+00:08:36.100 --> 00:08:38.020
+mais confusos da gente
+
+96
+00:08:38.020 --> 00:08:40.340
+entender ali e
+
+97
+00:08:40.340 --> 00:08:41.740
+colocar em
+
+98
+00:08:41.740 --> 00:08:43.840
+aplicabilidade, para a gente colocar
+
+99
+00:08:43.840 --> 00:08:47.300
+para ser implementado. O primeiro
+
+100
+00:08:47.300 --> 00:08:49.140
+ele é o
+
+101
+00:08:49.140 --> 00:08:50.740
+histogram, ou
+
+102
+00:08:50.740 --> 00:08:52.960
+histograma. O que é esse
+
+103
+00:08:52.960 --> 00:08:55.260
+cara? O que é o histogram? O histogram
+
+104
+00:08:55.260 --> 00:08:57.460
+ele não trabalha
+
+105
+00:08:57.460 --> 00:08:58.960
+com valores
+
+106
+00:08:58.960 --> 00:09:01.020
+precisos, como por exemplo
+
+107
+00:09:01.020 --> 00:09:03.100
+o counter e o gauge.
+
+108
+00:09:03.100 --> 00:09:04.380
+Ele vai trabalhar
+
+109
+00:09:04.380 --> 00:09:07.180
+com distribuições de valores,
+
+110
+00:09:07.380 --> 00:09:10.140
+ele vai trabalhar com range de valores.
+
+111
+00:09:10.460 --> 00:09:13.460
+Então, normalmente, quando a gente trabalha com o Instagram,
+
+112
+00:09:14.020 --> 00:09:18.860
+eu vou separar aqui valores que nós vamos chamar aqui de buckets,
+
+113
+00:09:19.140 --> 00:09:29.360
+ou faixas de valores, e quando eu for medir histograma, eu vou medir baseado na faixa de
+
+114
+00:09:29.360 --> 00:09:37.940
+valor e esse cara ele serve para você saber o quanto tá a variação de uma métrica na sua
+
+115
+00:09:37.940 --> 00:09:46.960
+aplicação. E aí onde é que a gente utiliza mais esse cara? A gente utiliza, por exemplo, para medir o tempo de resposta de uma
+
+116
+00:09:46.960 --> 00:09:53.180
+requisição, para saber o tamanho de arquivo que está sendo utilizado para enviar um sistema, o
+
+117
+00:09:53.180 --> 00:09:59.500
+tamanho do body. E por que a gente trabalha com o Instagram? Porque a maioria das vezes, quando a
+
+118
+00:09:59.500 --> 00:10:06.720
+gente trabalha com esse tipo de informação, quando a gente mede esses parâmetros tempo de resposta tamanho do
+
+119
+00:10:06.720 --> 00:10:15.600
+body duração de execução ali de um job por exemplo eu não quero ter ali o número exato eu não quero
+
+120
+00:10:15.600 --> 00:10:25.760
+ter uma precisão ali no valor eu não quero saber exatamente que foram 110 milissegundos ou 123 milissegundos.
+
+121
+00:10:26.080 --> 00:10:29.980
+Não, eu quero saber em qual bucket, em qual faixa,
+
+122
+00:10:30.380 --> 00:10:33.000
+essa minha requisição entrou.
+
+123
+00:10:33.280 --> 00:10:37.000
+Então, por exemplo, ao invés de eu medir aqui,
+
+124
+00:10:37.000 --> 00:10:42.060
+sei lá, o tempo de resposta de 123 milissegundos,
+
+125
+00:10:42.200 --> 00:10:43.060
+o que eu vou fazer?
+
+126
+00:10:43.400 --> 00:10:48.080
+Eu vou ter buckets, eu vou ter faixas de tempo, certo?
+
+127
+00:10:48.340 --> 00:10:51.640
+Opa, minha linha ficou tortíssima aqui.
+
+128
+00:10:52.080 --> 00:10:54.680
+Então, eu vou ter aqui uma faixa, certo?
+
+129
+00:10:54.680 --> 00:10:58.680
+E aí, nessa faixa aqui, eu vou ter valores.
+
+130
+00:10:59.580 --> 00:11:04.640
+Então, por exemplo, aqui eu vou botar, sei lá, 0 milissegundos.
+
+131
+00:11:06.840 --> 00:11:07.140
+0 milissegundos. 0 milissegundos.
+
+132
+00:11:11.500 --> 00:11:11.620
+E aí aqui eu vou botar, sei lá, vamos botar 50 milissegundos.
+
+133
+00:11:14.560 --> 00:11:14.900
+Para ficar mais fácil da gente medir.
+
+134
+00:11:15.160 --> 00:11:15.900
+Certo?
+
+135
+00:11:17.760 --> 00:11:18.340
+Então aqui eu vou ter 50.
+
+136
+00:11:20.740 --> 00:11:21.380
+Aqui eu vou ter 100.
+
+137
+00:11:22.740 --> 00:11:23.080
+Por exemplo, aqui 100.
+
+138
+00:11:25.660 --> 00:11:26.020
+Eu vou ter 100 milissegundos.
+
+139
+00:11:28.060 --> 00:11:29.480
+E aí, aqui eu vou ter um outro
+
+140
+00:11:29.480 --> 00:11:32.240
+bucket de 150
+
+141
+00:11:32.240 --> 00:11:33.920
+milissegundos. Então,
+
+142
+00:11:34.020 --> 00:11:36.380
+eu tenho aqui, 1, 2, 3
+
+143
+00:11:36.380 --> 00:11:37.560
+buckets.
+
+144
+00:11:37.860 --> 00:11:40.220
+Eu tenho 1 aqui, 2, 3
+
+145
+00:11:40.220 --> 00:11:42.080
+buckets. Eu tenho 3 faixas
+
+146
+00:11:42.080 --> 00:11:43.520
+aqui de tempo.
+
+147
+00:11:43.940 --> 00:11:48.900
+E aí, esses 123 milissegundos, ele vai entrar em qual faixa?
+
+148
+00:11:48.960 --> 00:11:50.280
+Ele vai entrar em qual bucket?
+
+149
+00:11:50.680 --> 00:11:53.840
+Ele vai entrar aqui, nessa bucket aqui.
+
+150
+00:11:54.240 --> 00:11:57.320
+Então, quando eu for pegar aqui essa métrica,
+
+151
+00:11:57.420 --> 00:11:59.580
+quando eu for retornar essa métrica,
+
+152
+00:12:00.320 --> 00:12:01.460
+eu vou ter aqui, é o quê?
+
+153
+00:12:01.460 --> 00:12:05.360
+Eu não vou ter essa informação aqui de 123 milissegundos.
+
+154
+00:12:05.800 --> 00:12:16.020
+Eu vou ter aqui que uma requisição entrou nessa faixa de entre 100 a 150 milissegundos.
+
+155
+00:12:16.020 --> 00:12:28.400
+Digamos que eu tenha aqui uma outra requisição, ou uma outra requisição aqui, que no caso teve 12 milissegundos eu não vou ter aqui exatamente
+
+156
+00:12:28.400 --> 00:12:35.120
+esse 12 milissegundos eu vou ter o que eu vou ter o retorno aqui de que aqui eu tenho uma requisição
+
+157
+00:12:35.120 --> 00:12:53.320
+nessa faixa de 0 a 50 milissegundos se eu tiver aqui uma outra chamada não é uma outra requisição que retornou em 110 milissegundos, vai entrar nessa faixa aqui, e aí ao invés de ser 1, eu vou ter aqui o que?
+
+158
+00:12:53.320 --> 00:13:07.500
+Eu vou ter aqui na verdade, deixa eu botar aqui direito, deixa eu botar aqui bonitinho, eu vou ter na verdade 2 requisições nessa faixa, e aqui no caso, deixa eu botar aqui também
+
+159
+00:13:07.500 --> 00:13:14.760
+bonitinho, eu vou ter aqui uma requisição e aí com isso o que eu posso fazer? Eu
+
+160
+00:13:14.760 --> 00:13:22.440
+posso medir por exemplo a porcentagem de requisições que foram feitas na minha
+
+161
+00:13:22.440 --> 00:13:28.200
+aplicação que retornaram aqui por, em menos de 100 mil segundos.
+
+162
+00:13:28.540 --> 00:13:29.240
+O que eu vou fazer?
+
+163
+00:13:29.620 --> 00:13:33.700
+Eu vou pegar o total de requisições aqui, que eu vou ter,
+
+164
+00:13:33.700 --> 00:13:39.780
+e vou dividir, na verdade eu vou ter a quantidade de requisições
+
+165
+00:13:39.780 --> 00:13:41.380
+que vão estar nesse bucket aqui,
+
+166
+00:13:41.920 --> 00:13:43.420
+nesse bucket aqui,
+
+167
+00:13:43.680 --> 00:13:47.260
+e vou dividir pela quantidade total. Eu vou pegar aqui a quantidade nesse bucket aqui, nesse bucket aqui, e vou dividir pela quantidade total.
+
+168
+00:13:47.520 --> 00:13:51.600
+Eu vou pegar aqui a quantidade nesse bucket, dividir pelo total,
+
+169
+00:13:51.920 --> 00:13:58.060
+e aí eu vou ter a porcentagem de requisições que levaram menos de 100 segundos.
+
+170
+00:13:58.580 --> 00:14:02.480
+Então, isso, principalmente quando a gente fala em SLO,
+
+171
+00:14:02.480 --> 00:14:06.780
+para a gente definir os nossos SLOs, é muito utilizado,
+
+172
+00:14:06.840 --> 00:14:15.620
+porque eu vou começar a trabalhar com amostras de medidas, de faixas, e aí eu consigo fazer esse tipo de cálculo.
+
+173
+00:14:15.920 --> 00:14:26.120
+Eu consigo saber a porcentagem que está sendo feita ali com menos de 50 milissegundos, com menos de 100 milissegundos e 150 milissegundos.
+
+174
+00:14:26.520 --> 00:14:28.700
+E aí, qual que eu vou utilizar?
+
+175
+00:14:29.180 --> 00:14:33.920
+Essas buckets aqui, esses intervalos, como é que eu defino isso?
+
+176
+00:14:34.000 --> 00:14:39.600
+Tudo depende do negócio, da regra de negócio, dos requisitos da sua aplicação
+
+177
+00:14:39.600 --> 00:14:43.220
+e das necessidades do seu cliente e da sua equipe.
+
+178
+00:14:43.220 --> 00:14:47.620
+Não tem um valor exato que você vai colocar aqui de bucket
+
+179
+00:14:47.620 --> 00:14:51.520
+e nenhum número exato aqui de bucket que você vai colocar.
+
+180
+00:14:51.680 --> 00:14:54.680
+Tudo isso tem que ser alinhado com a sua equipe,
+
+181
+00:14:54.800 --> 00:14:56.500
+definido no negócio.
+
+182
+00:14:56.500 --> 00:14:57.020
+Beleza?
+
+183
+00:14:57.320 --> 00:15:02.460
+Então, aqui eu trabalho com dados baseados em amostras, em bucket.
+
+184
+00:15:02.880 --> 00:15:07.580
+Agora, quando a gente fala do outro aqui, do último,
+
+185
+00:15:07.880 --> 00:15:11.020
+da última métrica, do último tipo de métrica,
+
+186
+00:15:11.560 --> 00:15:14.700
+que é o Sumari, o que é esse cara?
+
+187
+00:15:14.880 --> 00:15:18.360
+O Sumari, ele parece muito com o Instagram.
+
+188
+00:15:18.360 --> 00:15:29.400
+Só que o Sumari, ele normalmente trabalha com dados percentuais. Ele já trabalha com percent, ele trabalha com porcentagem de tempo.
+
+189
+00:15:29.400 --> 00:15:49.540
+Então, esse cálculo que eu falei para você de pegar ali o número de requisições abaixo de 100 milissegundos para calcular a quantidade de requisições que tiveram esse tempo de espera, esse tempo de retorno, o Sumário ele já
+
+190
+00:15:49.540 --> 00:15:55.240
+vai me entregar calculado. Então é por isso que normalmente a gente vê o Sumário trabalhando com
+
+191
+00:15:55.240 --> 00:16:07.620
+percentuais já. Então o Sumário ele nada mais é do que esse cálculo percentual, já sendo calculado na aplicação e enviado para o Prometheus.
+
+192
+00:16:08.040 --> 00:16:13.060
+Ah, Fabrício, mas eu posso utilizar o Instagram para criar os dados de sumário?
+
+193
+00:16:13.500 --> 00:16:14.780
+Posso, sem problema nenhum.
+
+194
+00:16:14.920 --> 00:16:17.900
+Eu só vou ter que processar isso no Prometheus
+
+195
+00:16:17.900 --> 00:16:22.320
+ou na ferramenta de coleta de métricas e monitoramento.
+
+196
+00:16:22.400 --> 00:16:24.680
+O sumário, ele já traz calculado.
+
+197
+00:16:24.680 --> 00:16:25.000
+Então, quando a gente trabalha com um tempo de resposta baseado em porcentagem, coleta de métricas e monitoramento. O sumário, ele já traz calculado.
+
+198
+00:16:29.720 --> 00:16:33.360
+Então, quando a gente trabalha com um tempo de resposta baseado em porcentagem ou porcentagem do tamanho do bole e tudo mais,
+
+199
+00:16:33.680 --> 00:16:35.580
+você vai trabalhar com o sumário.
+
+200
+00:16:35.840 --> 00:16:38.160
+Mas é um ponto aqui muito importante, tá?
+
+201
+00:16:38.680 --> 00:16:42.880
+O Open Telemetry, ele não tem o sumário.
+
+202
+00:16:42.880 --> 00:16:46.320
+Ele não tem aqui esse tipo de métrica.
+
+203
+00:16:46.720 --> 00:16:48.200
+Ele trabalha só com
+
+204
+00:16:48.200 --> 00:16:50.000
+o counter, o gauge
+
+205
+00:16:50.000 --> 00:16:52.180
+e o histogram. Até porque
+
+206
+00:16:52.180 --> 00:16:54.160
+o sumário eu consigo
+
+207
+00:16:54.160 --> 00:16:55.760
+calcular depois.
+
+208
+00:16:56.000 --> 00:16:57.920
+Então, é muito fácil fazer isso
+
+209
+00:16:57.920 --> 00:17:00.080
+depois no Prometheus,
+
+210
+00:17:00.400 --> 00:17:01.640
+no Dynatrace,
+
+211
+00:17:01.960 --> 00:17:03.920
+no Datadog e por aí vai.
+
+212
+00:17:04.280 --> 00:17:10.480
+Então, realmente não faz, acaba que não faz tanta falta assim, certo?
+
+213
+00:17:11.080 --> 00:17:21.860
+Bom, mas esses são os tipos de métricas que nós podemos trabalhar. O Counter, o Gauge, o Histogram e o Sumari.
+
+214
+00:17:21.960 --> 00:17:25.640
+Então, é importante você entender como é que funciona cada um deles,
+
+215
+00:17:25.760 --> 00:17:27.340
+qual é o formato de cada um deles
+
+216
+00:17:27.340 --> 00:17:29.200
+e aonde você vai utilizar,
+
+217
+00:17:29.380 --> 00:17:31.680
+para que você consiga instrumentar
+
+218
+00:17:31.680 --> 00:17:33.980
+corretamente a sua aplicação
+
+219
+00:17:33.980 --> 00:17:36.880
+e também para você montar melhor
+
+220
+00:17:36.880 --> 00:17:40.480
+a consulta e a exibição desses dados.
+
+221
+00:17:40.640 --> 00:17:41.080
+Fechado?
+
+222
+00:17:41.080 --> 00:17:43.880
+Então, revisa depois mais sobre
+
+223
+00:17:43.880 --> 00:17:47.240
+esses tipos de métricas, volta o vídeo aqui depois também
+
+224
+00:17:47.240 --> 00:17:54.560
+para você entender melhor. Treina isso com o Prometheus ou qualquer outra ferramenta de visualização
+
+225
+00:17:54.560 --> 00:18:02.500
+e coleta de métrica para você dominar ainda mais, beleza? Então agora vamos entender como fazer essa
+
+226
+00:18:02.500 --> 00:18:07.700
+configuração, como fazer essa instrumentação utilizando o OpenTelemetry.
+

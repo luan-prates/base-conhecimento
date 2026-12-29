@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.560
+Então agora a gente vai falar sobre o artifact.
+
+2
+00:00:04.200 --> 00:00:04.920
+O que acontece?
+
+3
+00:00:05.320 --> 00:00:11.760
+Até agora a gente já viu que o job por si só é executado individualmente.
+
+4
+00:00:11.760 --> 00:00:18.040
+Um job é executado no runner e o outro job vai ser executado no outro runner.
+
+5
+00:00:18.280 --> 00:00:22.760
+Você pode até ter dependência entre jobs, mas eles são executados individualmente.
+
+6
+00:00:23.380 --> 00:00:27.700
+entre jobs, mas eles são executados individualmente. E você já viu como passar valores entre eles
+
+7
+00:00:27.700 --> 00:00:31.740
+para poder fazer com que tenha compartilhamento de informação
+
+8
+00:00:31.740 --> 00:00:35.260
+e eles sejam executados da maneira correta.
+
+9
+00:00:35.620 --> 00:00:39.800
+Mas e se eu quiser transitar entre eles?
+
+10
+00:00:39.880 --> 00:00:43.400
+Se eu quiser passar para um outro job arquivos?
+
+11
+00:00:43.800 --> 00:00:47.020
+Eu não consigo fazer isso via output é
+
+12
+00:00:47.020 --> 00:00:55.180
+aí que entra o artifact o artifact ele é utilizado para você transitar arquivos
+
+13
+00:00:55.180 --> 00:01:01.060
+entre os seus jobs é claro que você pode utilizar o artifact também para pegar
+
+14
+00:01:01.060 --> 00:01:10.580
+esse arquivo depois no resultado da execução. Ele fica disponível para você, mas ele tem um tempo de retenção para isso.
+
+15
+00:01:10.880 --> 00:01:19.580
+A retenção de um artifact é de 90 dias para um repositório público e 400 dias para
+
+16
+00:01:19.580 --> 00:01:21.260
+um repositório privado.
+
+17
+00:01:21.640 --> 00:01:23.280
+Fabrício, você sabe isso de cabeça?
+
+18
+00:01:23.280 --> 00:01:46.600
+Não, eu anotei aqui porque isso pode variar. Nesse momento que a gente gravou aqui o vídeo, eu tenho aqui que ele tem 90 dias de retenção em um repositório público e no privado 400. Fabrício, eu quero diminuir esse tempo de retenção. Você pode configurar, mas o máximo é 90 para público e 400 para
+
+19
+00:01:46.600 --> 00:01:53.380
+privado beleza e aí como é que eu faço pra pegar um arquivo e subir para o
+
+20
+00:01:53.380 --> 00:01:59.080
+artifact fazer essa transição entre jobs eu tenho duas actions específicas para
+
+21
+00:01:59.080 --> 00:02:06.060
+isso eu vou mostrar aqui pra você agora. Eu tenho o Upload Build Artifact, certo?
+
+22
+00:02:06.180 --> 00:02:14.160
+Que é a action onde eu vou enviar o meu arquivo, onde eu vou subir o meu arquivo para o Artifact.
+
+23
+00:02:14.160 --> 00:02:23.160
+E eu tenho também o Download Build Artifact, que vai fazer o download de um artefato.
+
+24
+00:02:27.920 --> 00:02:34.220
+para fazer ali o download de um artefato então é importante você depois de dar uma olhada na documentação de cada um deles e entender o que que você pode parametrizar a gente vai fazer isso aqui
+
+25
+00:02:34.220 --> 00:02:41.180
+agora também mas depois vale a pena você dá uma olhadinha para você entender todas as possibilidades
+
+26
+00:02:41.180 --> 00:02:45.840
+que o upload e o download tem aqui para trabalhar com artefatos.
+
+27
+00:02:46.060 --> 00:02:53.780
+É importante também você entender o seguinte, o artifact é utilizado para transitar arquivos
+
+28
+00:02:53.780 --> 00:03:10.460
+entre jobs e disponibilizar ali por um certo tempo de vida, 90 dias para repositório público e 400 para repositório privado, mas ele é diferente do GitHub Package,
+
+29
+00:03:10.700 --> 00:03:18.440
+que é utilizado para você armazenar pacotes das suas aplicações, das suas soluções, como por exemplo,
+
+30
+00:03:19.080 --> 00:03:30.140
+pacote NPM, pacote Nuget, pacote de imagens de containers tá certo os objetivos são diferentes
+
+31
+00:03:30.140 --> 00:03:37.400
+o artefato ele é utilizado para você transitar basicamente arquivos entre jobs e oferecer eles
+
+32
+00:03:37.400 --> 00:03:47.320
+por um tempo limitado é diferente do package fechado então agora que você sabe qual é a utilização do artifact
+
+33
+00:03:47.320 --> 00:03:52.600
+a diferença dele com o package vamos fazer aqui a criação de um exemplo então
+
+34
+00:03:52.600 --> 00:03:58.660
+eu vou voltar aqui no meu código no meu repositório ea gente vai fazer a
+
+35
+00:03:58.660 --> 00:04:06.540
+alteração aqui no nosso workflow eu vou vir aqui vou botar aqui exemplo
+
+36
+00:04:06.540 --> 00:04:07.440
+artifact
+
+37
+00:04:07.440 --> 00:04:09.060
+certo?
+
+38
+00:04:09.820 --> 00:04:12.100
+vou botar aqui também
+
+39
+00:04:12.100 --> 00:04:14.420
+aqui, ah, botei aqui
+
+40
+00:04:14.420 --> 00:04:15.560
+artifact
+
+41
+00:04:15.560 --> 00:04:18.640
+vamos botar aqui também artifact
+
+42
+00:04:18.640 --> 00:04:20.720
+e vamos agora
+
+43
+00:04:20.720 --> 00:04:22.000
+aqui criar
+
+44
+00:04:22.000 --> 00:04:24.400
+o nosso exemplo
+
+45
+00:04:24.400 --> 00:04:27.620
+primeiro eu vou fazer o seguinte eu vou
+
+46
+00:04:27.620 --> 00:04:35.600
+primeiro criar aqui é os meus arquivos eu vou fazer um job que vai criar um
+
+47
+00:04:35.600 --> 00:04:41.260
+conjunto de arquivos enviar o artefacto eu vou criar um outro job para fazer esse
+
+48
+00:04:41.260 --> 00:04:47.740
+download a gente vai ver esse cara funcionando então aqui eu vou gerar
+
+49
+00:04:47.740 --> 00:05:00.160
+o artefato botar aqui upload artifact certo vai ser aqui o runzone também o ubuntu latest vou tirar
+
+50
+00:05:00.160 --> 00:05:07.140
+esse cara aqui e eu vou fazer aqui o seguinte eu vou deletar aqui tudo tá
+
+51
+00:05:07.140 --> 00:05:13.140
+a gente começar aqui do zero e eu vou fazer o seguinte vou botar aqui o name
+
+52
+00:05:13.140 --> 00:05:20.340
+listagem de arquivos para a gente ver que não tem arquivo nenhum aqui nesse
+
+53
+00:05:20.340 --> 00:05:29.420
+momento então eu vou executar aqui o run ls vou colocar aqui o name gerar alguns
+
+54
+00:05:29.420 --> 00:05:37.520
+arquivos a gente gerar aqui os arquivos certo e aí eu vou executar aqui o
+
+55
+00:05:37.520 --> 00:05:51.100
+comando run pra gente fazer aqui o output dessa forma aqui eu vou criar aqui com o mkdir um
+
+56
+00:05:51.100 --> 00:06:14.180
+diretório vou botar aqui artefatos e aqui eu vou colocar aqui, eu vou colocar aqui para barra artefatos, colocar aqui primeiro
+
+57
+00:06:14.180 --> 00:06:30.620
+underscore arquivo arquivo.txt, e aí deixa eu recolher isso aqui e aí eu vou colocar aqui eco arquivo teste 01 botar aqui
+
+58
+00:06:30.620 --> 00:06:54.940
+102 vou botar aqui 103 vou botar aqui 104 e aqui eu vou botar segundo arquivo vou botar aqui também terceiro arquivo, vou botar aqui quarto arquivo,
+
+59
+00:06:54.940 --> 00:06:59.240
+e tá bom, quatro arquivos está de bom tamanho aqui.
+
+60
+00:06:59.580 --> 00:07:20.300
+Então, beleza, eu criei aqui o meu arquivo, agora eu vou fazer o seguinte, eu vou aqui nesse momento, eu vou subir esses arquivos para o meu artifact, vou subir lá para o meu repositório de artefatos, para depois eu pegar aqui no próximo job.
+
+61
+00:07:20.300 --> 00:07:28.100
+E aí para isso eu vou utilizar a action de envio de artefatos que vai ser aqui o upload
+
+62
+00:07:28.100 --> 00:07:36.140
+build artefacts ficou meio ruim né o meu inglês mas tudo bem então aqui ó eu tenho os parâmetros
+
+63
+00:07:36.140 --> 00:07:51.040
+que são usados e aqui ó eu tenho o input na que no caso aqui cadê pegar aqui o meu input cadê cadê cadê cadê os parâmetros cadê cadê
+
+64
+00:07:51.040 --> 00:07:59.500
+cadê tá aqui ó eu tenho os meus inputs onde eu posso colocar o nome tá do meu artefato eu posso
+
+65
+00:07:59.500 --> 00:08:05.840
+colocar aqui o arquivo ou os arquivos que vão ser enviados para o Artifact.
+
+66
+00:08:06.240 --> 00:08:08.980
+Eu posso colocar aqui um comportamento,
+
+67
+00:08:09.140 --> 00:08:11.860
+caso o meu arquivo não seja encontrado,
+
+68
+00:08:11.860 --> 00:08:13.520
+ou seja, eu posso gerar um erro,
+
+69
+00:08:13.620 --> 00:08:16.580
+caso o arquivo não seja encontrado para enviar.
+
+70
+00:08:16.860 --> 00:08:20.180
+Eu posso botar aqui o tempo de retenção,
+
+71
+00:08:20.340 --> 00:08:22.300
+por quanto tempo eu vou reter esse arquivo.
+
+72
+00:08:22.580 --> 00:08:27.580
+Eu posso botar o mínimo de um dia e o máximo para 90,
+
+73
+00:08:27.760 --> 00:08:33.580
+a não ser que o meu repositório seja privado, e aí eu posso colocar lá 400 dias.
+
+74
+00:08:34.020 --> 00:08:50.740
+Eu posso botar o nível de compressão e se ele deve sobrescrever ou não. que eu posso colocar aqui no meu no meu na minha declaração aqui no meu action
+
+75
+00:08:50.740 --> 00:08:56.180
+de upload artifact quase travou aqui para sair
+
+76
+00:08:56.180 --> 00:09:11.700
+bom então aqui eu vou declarar eu não vou declarar todos esses parâmetros aqui não certo eu vou ver aqui e vou colocar name envio dois arquivos certo dessa
+
+77
+00:09:11.700 --> 00:09:32.360
+forma aqui e aí eu vou utilizar a minha action deixa eu o meu uses certo vou passar aqui o meu if e aí eu vou botar o nome do
+
+78
+00:09:32.360 --> 00:09:53.500
+meu artefato é que no caso vai ser é deixa eu botar aqui teste artefato beleza e aí eu vou colocar aqui o path que no caso vai ser aqui a pasta artefatos que
+
+79
+00:09:53.500 --> 00:10:00.760
+eu acabei de criar aqui então coloca aqui beleza esses dois aqui são suficientes certo poderia
+
+80
+00:10:00.760 --> 00:10:07.020
+colocar retenção poderia lá colocar o if not exist, mas eu não vou colocar aqui, certo?
+
+81
+00:10:07.020 --> 00:10:10.400
+Eu vou trabalhar com os valores defaults aqui.
+
+82
+00:10:10.920 --> 00:10:16.900
+Então, vou depois executar aqui também uma listagem de arquivos,
+
+83
+00:10:17.440 --> 00:10:23.040
+listagem de arquivos, para a gente ver os arquivos gerados, certo?
+
+84
+00:10:23.540 --> 00:10:32.360
+Run lsados certo? e eu vou fazer o seguinte aqui se a gente olhar na documentação eu tenho o
+
+85
+00:10:32.360 --> 00:10:49.960
+input tá e eu tenho também aqui os outputs o output pode ser o meu artifact id que é o id do meu artefato certo e eu tenho também olha só que legal tem um artifact url
+
+86
+00:10:49.960 --> 00:10:57.760
+que é o url que ele gera para eu poder fazer o download desses artefatos para poder pegar esses
+
+87
+00:10:57.760 --> 00:11:07.260
+artefatos caso eu queira então putz eu vou fazer isso aqui porque não vou colocar aqui então vamos lá vou
+
+88
+00:11:07.260 --> 00:11:35.900
+gerar esse output aqui vou botar aqui é endereço no caso aqui é claro eu tenho que colocar
+
+89
+00:11:35.900 --> 00:11:46.700
+um id aqui na minha action de envio de artefatos a gente acabou de ver o output, então vou pegar aqui e vou botar
+
+90
+00:11:46.700 --> 00:11:54.180
+um upload artifact, certo?
+
+91
+00:11:54.180 --> 00:12:11.120
+E aqui eu vou pegar aqui o meus steps, ponto upload artifact, ponto output, opa, outputs,
+
+92
+00:12:11.740 --> 00:12:15.340
+e aí eu vou colocar aqui, qual é que é o nome lá do parâmetro?
+
+93
+00:12:17.180 --> 00:12:19.220
+Artifact URL.
+
+94
+00:12:20.840 --> 00:12:21.800
+Show?
+
+95
+00:12:22.460 --> 00:12:23.580
+Dessa forma aqui.
+
+96
+00:12:23.580 --> 00:12:31.820
+Então aqui eu já subi o meu artefato aqui eu gerei um artefact e subir
+
+97
+00:12:31.820 --> 00:12:55.360
+lá o meu arquivo e agora eu vou fazer o seguinte eu vou criar a ação que vai fazer aqui é o download download do artefato do artefato e aí mesma coisa runs on botar aqui o Ubuntu Ubuntu latest
+
+98
+00:12:55.360 --> 00:13:09.200
+vou colocar aqui claro também que ele depende da unir aqui do upload artifact, que eu preciso que ele envie o arquivo antes, os arquivos.
+
+99
+00:13:09.880 --> 00:13:20.180
+E agora eu vou fazer o seguinte, eu vou listar, vou pegar aqui a listagem de arquivos e vou colocar aqui para a gente ver os resultados.
+
+100
+00:13:20.180 --> 00:13:27.680
+Vou botar aqui os steps e aí eu vou colocar aqui dessa forma
+
+101
+00:13:27.680 --> 00:13:48.760
+certo dessa forma aqui certo e agorafex utilizando aqui a action de download
+
+102
+00:13:48.760 --> 00:13:57.340
+cadê o pa que o outro que dá um olho arte fact e aqui eu tenho um input também
+
+103
+00:13:57.340 --> 00:14:07.100
+que eu posso utilizar e aqui também me dá o output. E tem aqui, inclusive, um exemplo que eu posso usar.
+
+104
+00:14:07.100 --> 00:14:09.740
+Que, inclusive, é o que eu vou usar aqui.
+
+105
+00:14:10.620 --> 00:14:13.960
+Onde eu passo aqui o nome do artefato.
+
+106
+00:14:14.120 --> 00:14:24.920
+Então, é importante que o nome do artefato aqui no download seja igual o nome aqui do upload.
+
+107
+00:14:25.540 --> 00:14:28.280
+Aqui, o name., teste artefato.
+
+108
+00:14:28.400 --> 00:14:31.560
+Então, aqui eu vou trabalhar com o mesmo nome.
+
+109
+00:14:32.080 --> 00:14:36.080
+Vou definir aqui o uses, o if, name.
+
+110
+00:14:37.260 --> 00:14:41.220
+Vou colocar aqui o mesmo nome, teste artefato.
+
+111
+00:14:42.020 --> 00:14:46.360
+Mas, vamos pensar aqui, Vamos melhorar esse código aqui.
+
+112
+00:14:46.820 --> 00:14:48.600
+Eu estou usando aqui
+
+113
+00:14:48.600 --> 00:14:50.620
+o mesmo nome aqui
+
+114
+00:14:50.620 --> 00:14:52.680
+no upload e também
+
+115
+00:14:52.680 --> 00:14:55.000
+no download. Cara, imagina
+
+116
+00:14:55.000 --> 00:14:56.620
+que eu digito
+
+117
+00:14:56.620 --> 00:14:58.560
+aqui errado e esses nomes não
+
+118
+00:14:58.560 --> 00:15:00.600
+batem. Altero aqui
+
+119
+00:15:00.600 --> 00:15:02.740
+o nome por algum motivo e esse nome
+
+120
+00:15:02.740 --> 00:15:04.580
+não bate. Pô, não seria
+
+121
+00:15:04.580 --> 00:15:06.340
+legal isso acontecer, né?
+
+122
+00:15:06.420 --> 00:15:07.520
+Então, vamos fazer o seguinte.
+
+123
+00:15:08.220 --> 00:15:11.380
+Eu vou pegar esse nome, vou tirar daqui,
+
+124
+00:15:11.380 --> 00:15:18.480
+e eu vou tratar esse nome como uma variável de ambiente.
+
+125
+00:15:18.740 --> 00:15:21.380
+E eu boto aqui, ó, nome artefato.
+
+126
+00:15:22.940 --> 00:15:25.100
+Que nem a gente já viu, né?
+
+127
+00:15:25.500 --> 00:15:30.060
+Como trabalhar com variáveis de ambiente no capítulo anterior.
+
+128
+00:15:30.520 --> 00:15:32.760
+Então, isso aqui é um exemplo do que eu posso fazer.
+
+129
+00:15:33.060 --> 00:15:34.560
+Trabalhar com variável de ambiente.
+
+130
+00:15:34.560 --> 00:15:36.280
+Posso colocar o valor aqui.
+
+131
+00:15:36.980 --> 00:15:42.500
+E aí, aqui, no nome, eu boto dessa forma.
+
+132
+00:15:42.720 --> 00:15:43.980
+Pensando sempre em quê?
+
+133
+00:15:44.940 --> 00:15:45.660
+Reaproveitamento
+
+134
+00:15:45.660 --> 00:15:48.140
+e garantir que os valores
+
+135
+00:15:48.140 --> 00:15:49.420
+serão iguais
+
+136
+00:15:49.420 --> 00:15:52.480
+se eu simplesmente copiar e colar o nome
+
+137
+00:15:52.480 --> 00:15:54.060
+pode dar ruim
+
+138
+00:15:54.060 --> 00:15:55.180
+pode dar ruim
+
+139
+00:15:55.180 --> 00:15:58.040
+colocar o nome errado e dar problema
+
+140
+00:15:58.040 --> 00:16:00.480
+então aqui eu vou fazer isso
+
+141
+00:16:00.480 --> 00:16:02.020
+aqui no caso
+
+142
+00:16:02.020 --> 00:16:03.260
+vai ter feito o download
+
+143
+00:16:03.260 --> 00:16:04.940
+e eu vou fazer aqui
+
+144
+00:16:04.940 --> 00:16:06.480
+executar aqui um executar
+
+145
+00:16:06.480 --> 00:16:15.180
+aqui um ls pra gente ver esse cara funcionando e aí salvei aqui o meu
+
+146
+00:16:15.180 --> 00:16:35.940
+arquivo vamos subir esse cara eu vou botar aqui exemplo arte fact certo subo aqui beleza e agora a gente vai executar aqui
+
+147
+00:16:35.940 --> 00:16:54.760
+novamente e ver o que que vai acontecer vamos ver aqui aqui vou botar aqui um new workflow cadê opa não tá aqui uai cadê meu tá aqui exemplo artifact
+
+148
+00:16:54.760 --> 00:17:05.420
+quase que eu faço um outro workflow vem aqui ó run workflow executo vamos lá vamos ver aqui
+
+149
+00:17:05.420 --> 00:17:07.780
+exemplo workflow
+
+150
+00:17:07.780 --> 00:17:08.880
+o artifact
+
+151
+00:17:08.880 --> 00:17:11.340
+vou fazer aqui o upload
+
+152
+00:17:11.340 --> 00:17:13.960
+e aí vamos nessa
+
+153
+00:17:13.960 --> 00:17:15.140
+ele vai
+
+154
+00:17:15.140 --> 00:17:17.640
+gerar aqui pra mim
+
+155
+00:17:17.640 --> 00:17:20.300
+vamos ver
+
+156
+00:17:20.300 --> 00:17:24.820
+envio aqui dos arquivos
+
+157
+00:17:24.820 --> 00:17:28.100
+download aqui do meu artefato
+
+158
+00:17:28.100 --> 00:17:30.540
+Já está executando aqui o outro job
+
+159
+00:17:30.540 --> 00:17:33.080
+Aqui ele fez o upload
+
+160
+00:17:33.080 --> 00:17:34.680
+Aqui ele fez o download
+
+161
+00:17:34.680 --> 00:17:37.460
+E aí, olha só que legal
+
+162
+00:17:37.460 --> 00:17:39.980
+Se eu vir aqui e já terminou
+
+163
+00:17:39.980 --> 00:17:41.340
+Vamos dar uma olhada
+
+164
+00:17:41.340 --> 00:17:44.240
+Aqui eu tenho o upload
+
+165
+00:17:44.240 --> 00:17:47.280
+Ele vai estar aqui o arquivo para mim.
+
+166
+00:17:48.020 --> 00:17:48.920
+Aqui não tem nada.
+
+167
+00:17:49.560 --> 00:17:51.000
+Não tem nada aqui.
+
+168
+00:17:52.080 --> 00:17:52.520
+Certo?
+
+169
+00:17:53.260 --> 00:17:58.000
+E aqui, no gerar arquivo, ele vai criar os meus arquivos.
+
+170
+00:17:59.040 --> 00:18:00.980
+Ele vai enviar os arquivos.
+
+171
+00:18:01.240 --> 00:18:01.740
+Beleza?
+
+172
+00:18:01.900 --> 00:18:09.840
+Ele inclusive me dá aqui o URL de de download aqui no caso ele lista e aí eu
+
+173
+00:18:09.840 --> 00:18:18.900
+tenho aqui o diretório artefatos Oi e aqui eu tenho a geração da URL para fazer o download
+
+174
+00:18:18.900 --> 00:18:28.220
+aqui do artefato se eu pegar essa URL e clicar nela, ele me dá aqui os meus artefatos.
+
+175
+00:18:28.220 --> 00:18:33.020
+Aqui, ele me dá os meus arquivos.
+
+176
+00:18:33.960 --> 00:18:37.320
+Terceiro arquivo, txt e por aí vai.
+
+177
+00:18:37.820 --> 00:18:42.900
+Então aqui, ele gerou o artefato para mim, gerou o artifact.
+
+178
+00:18:43.540 --> 00:18:46.360
+E aqui eu tenho o download, ele vai listar
+
+179
+00:18:46.360 --> 00:18:48.500
+está vazio, não tem nada
+
+180
+00:18:48.500 --> 00:18:50.980
+fez aqui o download, beleza
+
+181
+00:18:50.980 --> 00:18:54.660
+e aqui na listagem, está aqui os meus arquivos
+
+182
+00:18:54.660 --> 00:18:58.940
+primeiro arquivo, ponto txt, quarto arquivo, segundo e por aí vai
+
+183
+00:18:58.940 --> 00:19:09.060
+então dessa forma eu consigo transitar arquivos entre os meus jobs além disso além disso você vê que
+
+184
+00:19:09.060 --> 00:19:18.120
+eu tenho aqui a URL gerada e eu posso pegar esses arquivos caso eu queira mas se eu não gerar aqui
+
+185
+00:19:18.120 --> 00:19:26.300
+o arquivo diretório não gerar URL eu posso pegar aqui ó no Sumário aqui embaixo, ó, olha só que legal
+
+186
+00:19:26.300 --> 00:19:28.160
+no resultado aqui
+
+187
+00:19:28.160 --> 00:19:30.240
+da execução, se eu descer aqui
+
+188
+00:19:30.240 --> 00:19:32.140
+um pouquinho, ó
+
+189
+00:19:32.140 --> 00:19:34.440
+eu tenho os artefatos
+
+190
+00:19:34.440 --> 00:19:36.100
+gerados, e aí se eu tiver
+
+191
+00:19:36.100 --> 00:19:38.260
+mais artefatos, ele vai ter aqui
+
+192
+00:19:38.260 --> 00:19:40.180
+também, eu consigo, ó, fazer
+
+193
+00:19:40.180 --> 00:19:41.920
+o download desse artefato aqui
+
+194
+00:19:41.920 --> 00:19:44.360
+também, ó, de novo eu consigo fazer o download
+
+195
+00:19:44.360 --> 00:19:53.680
+lembrando, é importante você entender que esses artefatos tem uma duração de retenção 90 dias
+
+196
+00:19:53.680 --> 00:20:01.840
+para repositório público e 400 para repositório repositório privado que que você pode colocar ali
+
+197
+00:20:01.840 --> 00:20:08.080
+o que você quiser se você quiser colocar print tela, no caso de um teste automatizado.
+
+198
+00:20:08.460 --> 00:20:12.820
+Se você quiser colocar ali um arquivo com resultado de execução de teste de unidade,
+
+199
+00:20:13.160 --> 00:20:20.420
+arquivos de vulnerabilidade, listagem de artefatos numa imagem de container.
+
+200
+00:20:20.420 --> 00:20:22.720
+Você pode fazer o que você quiser aqui.
+
+201
+00:20:23.100 --> 00:20:25.940
+E com o output, que você viu aqui nesse
+
+202
+00:20:25.940 --> 00:20:27.920
+capítulo também, você pode pegar
+
+203
+00:20:27.920 --> 00:20:29.780
+o URL, pode armazenar
+
+204
+00:20:29.780 --> 00:20:31.880
+num S3 o conteúdo desses
+
+205
+00:20:31.880 --> 00:20:34.000
+artefatos, pode fazer também o que
+
+206
+00:20:34.000 --> 00:20:36.040
+você quiser, certo? Então, é dessa
+
+207
+00:20:36.040 --> 00:20:38.000
+forma que você vai gerenciar
+
+208
+00:20:38.620 --> 00:20:39.340
+os dados
+
+209
+00:20:39.340 --> 00:20:41.840
+no GitHub Edge, utilizando
+
+210
+00:20:41.840 --> 00:20:43.780
+input, output e o
+
+211
+00:20:43.780 --> 00:20:48.460
+artifact. Então, agora que você entendeu como trabalhar com esses dados,
+
+212
+00:20:48.900 --> 00:20:50.160
+vamos para o próximo capítulo.
+

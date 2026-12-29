@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:03.630 --> 00:00:07.770
+Fala pessoal, bem-vindos a mais uma aula e nesta aula abordaremos a
+
+2
+00:00:07.770 --> 00:00:12.590
+arquitetura de ingestão de dados quando nós falamos de dados de APM. Então,
+
+3
+00:00:13.210 --> 00:00:17.130
+até agora a gente trabalhou bastante com Fleet Server e Elastic Agents,
+
+4
+00:00:17.130 --> 00:00:19.150
+mas quando a gente fala de APM,
+
+5
+00:00:19.190 --> 00:00:23.250
+a gente vai falar de alguns componentes a mais aqui nesta arquitetura.
+
+6
+00:00:23.310 --> 00:00:28.510
+Então, principalmente a gente vai falar do Elastic APM Server e dos APM Agents,
+
+7
+00:00:28.510 --> 00:00:30.350
+que não são Elastic Agents.
+
+8
+00:00:30.370 --> 00:00:35.390
+Isso é importante deixar claro. Aqui no APM Server, o que seria esse APM Server?
+
+9
+00:00:35.800 --> 00:00:38.560
+Só para a gente entender a arquitetura no final das contas,
+
+10
+00:00:38.560 --> 00:00:42.960
+a gente vai ter aqui os APM Agents que vão rodar ali nas nossas aplicações.
+
+11
+00:00:43.020 --> 00:00:45.020
+Eu vou explicar isso em mais detalhes mais à frente.
+
+12
+00:00:45.640 --> 00:00:50.020
+Eles vão ingerir esses dados para o nosso APM Server e
+
+13
+00:00:50.020 --> 00:00:53.060
+o APM Server que vai fazer a ingestão final no Elasticsearch.
+
+14
+00:00:53.680 --> 00:01:01.620
+Vocês podem notar aqui esse FLEET na hora do APM Server e FLEET Integration. O que isso aqui significa? Então,
+
+15
+00:01:02.420 --> 00:01:04.180
+o APM Server, primeiramente,
+
+16
+00:01:04.200 --> 00:01:07.740
+ele é um componente que é o nosso gateway de ingestão de observabilidade,
+
+17
+00:01:07.760 --> 00:01:09.360
+aqui quando a gente fala da Elastic Stack.
+
+18
+00:01:09.740 --> 00:01:14.680
+Ele recebe todos os dados que os agentes coletam, transforma em documentos,
+
+19
+00:01:14.680 --> 00:01:16.820
+então esses dados que são coletados aqui,
+
+20
+00:01:16.880 --> 00:01:19.180
+eles não vêm estruturados na forma de um documento
+
+21
+00:01:19.180 --> 00:01:21.500
+que já pode ser ingerido diretamente no Elasticsearch,
+
+22
+00:01:21.660 --> 00:01:25.280
+e é justamente por isso... que tem esse componente intermediário aqui,
+
+23
+00:01:25.340 --> 00:01:29.880
+que é o APM Server, ele que faz essa transformação desses dados em documentos,
+
+24
+00:01:29.880 --> 00:01:33.720
+então ele que vai aplicar o ECS, que é o Elastic Common Schema,
+
+25
+00:01:33.820 --> 00:01:36.980
+ele que vai entender qual que é o data stream
+
+26
+00:01:36.980 --> 00:01:39.580
+de destino para aquela informação de forma correta,
+
+27
+00:01:39.640 --> 00:01:42.560
+então ele que vai fazer todo esse roteamento e particionamento
+
+28
+00:01:42.560 --> 00:01:46.960
+dos dados para só depois mandar essa requisição para o Elasticsearch.
+
+29
+00:01:47.970 --> 00:01:50.470
+Beleza? Então essa é a função principal do APM Server.
+
+30
+00:01:50.730 --> 00:01:53.670
+Tem algumas features a mais que podem ser feitas no APM Server,
+
+31
+00:01:53.790 --> 00:01:55.870
+mas isso a gente vai abordar mais à frente.
+
+32
+00:01:56.210 --> 00:02:00.570
+Os APM Agents são bibliotecas de instrumentação que você instala na sua
+
+33
+00:02:00.570 --> 00:02:05.370
+aplicação para coletar dados de performance e enviar para o APM Server. Olha que interessante.
+
+34
+00:02:06.070 --> 00:02:08.150
+A gente não está mais falando de um agente
+
+35
+00:02:08.150 --> 00:02:11.650
+como um binário a mais simplesmente rodando ali,
+
+36
+00:02:13.370 --> 00:02:15.930
+do lado, no servidor que a sua aplicação está rodando.
+
+37
+00:02:15.950 --> 00:02:19.690
+A gente está falando de uma biblioteca que vai ser instalada
+
+38
+00:02:19.690 --> 00:02:23.690
+na sua própria aplicação para fazer a coleta desses dados. Então, Guilherme,
+
+39
+00:02:23.710 --> 00:02:25.690
+você está me dizendo que eu vou ter que adicionar pedaços
+
+40
+00:02:25.690 --> 00:02:27.990
+de código na minha aplicação para fazer essa coleta?
+
+41
+00:02:28.250 --> 00:02:30.990
+Exatamente. Para a gente poder fazer a coleta de
+
+42
+00:02:30.990 --> 00:02:34.770
+métricas de aplicações Python no quesito APM,
+
+43
+00:02:34.850 --> 00:02:38.610
+a gente precisa fazer a instalação de uma biblioteca do nosso APM,
+
+44
+00:02:38.610 --> 00:02:40.230
+do nosso APM Agent da Elastic,
+
+45
+00:02:40.370 --> 00:02:41.870
+na sua aplicação Python.
+
+46
+00:02:42.300 --> 00:02:46.720
+E a partir dessa lib que vai ser feita a coleta de todos esses dados. Mas, Guilherme,
+
+47
+00:02:47.240 --> 00:02:51.740
+é possível fazer essa coleta sem ter necessidade de mudar código?
+
+48
+00:02:52.080 --> 00:02:55.320
+Então, em alguns cenários, para algumas linguagens de programação,
+
+49
+00:02:55.360 --> 00:02:57.120
+é possível. Então, por exemplo, para Java,
+
+50
+00:02:57.380 --> 00:03:00.160
+a gente tem um client que não necessariamente
+
+51
+00:03:00.160 --> 00:03:01.800
+Precisa fazer uma modificação do código,
+
+52
+00:03:01.880 --> 00:03:06.200
+porque ele vai ser atachado na JVM que a sua aplicação Java vai rodar.
+
+53
+00:03:06.280 --> 00:03:08.660
+E a partir do momento que ele está atachado na JVM,
+
+54
+00:03:08.740 --> 00:03:11.200
+ele consegue coletar todas essas métricas necessárias.
+
+55
+00:03:12.270 --> 00:03:13.390
+A resposta é depende,
+
+56
+00:03:13.730 --> 00:03:17.450
+mas nesse cenário aqui será necessária a introdução de uma
+
+57
+00:03:17.450 --> 00:03:20.230
+biblioteca na aplicação Python para fazer essa coleta.
+
+58
+00:03:20.390 --> 00:03:23.210
+Mas nada de outro mundo, é algo bem simples na verdade,
+
+59
+00:03:23.410 --> 00:03:26.930
+e eu vou mostrar em detalhes para você como isso funciona nas próximas aulas.
+
+60
+00:03:27.680 --> 00:03:30.560
+Mas hoje o foco é entender essa arquitetura,
+
+61
+00:03:30.620 --> 00:03:34.480
+hoje nós temos os APM Agents que vão enviar dados para o nosso APM Server,
+
+62
+00:03:34.700 --> 00:03:37.580
+que vai enviar os dados para o Elasticsearch. Perfeito,
+
+63
+00:03:37.600 --> 00:03:40.010
+agora a gente pode entender aqui o Fleet.
+
+64
+00:03:40.230 --> 00:03:41.610
+O que o Fleet tem a ver com isso?
+
+65
+00:03:42.190 --> 00:03:44.190
+O APM Server, antigamente,
+
+66
+00:03:44.270 --> 00:03:48.530
+ele era um binário apartado que era instalado num servidor dedicado, tá bom?
+
+67
+00:03:49.250 --> 00:03:52.650
+Tem como fazer a instalação desse método? Ainda tem como instalar esse binário,
+
+68
+00:03:52.730 --> 00:03:56.290
+só que, ultimamente, a recomendação é não utilizar esse approach,
+
+69
+00:03:56.450 --> 00:03:59.810
+mas sim fazer a instalação do APM Server da mesma forma
+
+70
+00:03:59.810 --> 00:04:01.570
+como a gente faz a instalação do Fleet Server.
+
+71
+00:04:01.990 --> 00:04:07.250
+Ele é um Elastic Agent e ele vai ser configurado com uma integração de APM Server.
+
+72
+00:04:07.490 --> 00:04:09.350
+É exatamente isso que a gente vai fazer aqui,
+
+73
+00:04:09.510 --> 00:04:11.770
+perfeito? Então vamos lá, mão na massa agora.
+
+74
+00:04:12.830 --> 00:04:14.910
+Quais são as melhores formas de fazer o deploy disso?
+
+75
+00:04:15.730 --> 00:04:18.030
+Então, quando a gente fala de um ambiente Kubernetes,
+
+76
+00:04:18.570 --> 00:04:23.150
+a gente fala de automação, correto, sem ter necessidade de intervenção manual,
+
+77
+00:04:23.350 --> 00:04:27.210
+da mesma forma como eu mencionei anteriormente sobre o Fleet Server. Então, o que acontece?
+
+78
+00:04:27.730 --> 00:04:33.290
+A gente tem uma forma de fazer o deploy de uma policy já com o APM Server instalado.
+
+79
+00:04:33.410 --> 00:04:35.870
+Vamos voltar aqui para o nosso manifesto aqui do Fleet Server,
+
+80
+00:04:35.990 --> 00:04:38.050
+por exemplo. Na verdade, o do Kibana.
+
+81
+00:04:38.890 --> 00:04:40.990
+que é justamente onde a gente definiu nossa policy,
+
+82
+00:04:41.190 --> 00:04:43.330
+correto? Então, aqui no arquivo do Kibana,
+
+83
+00:04:43.450 --> 00:04:46.190
+nós previamente definimos uma policy que ela já seria
+
+84
+00:04:46.190 --> 00:04:50.510
+criada automaticamente durante a inicialização do serviço do Kibana.
+
+85
+00:04:51.170 --> 00:04:53.370
+Perfeito. E aqui a gente falou que nessa policy,
+
+86
+00:04:53.550 --> 00:04:56.450
+a gente teria o nosso Fleet Server já configurado,
+
+87
+00:04:56.470 --> 00:04:59.270
+a integração do Fleet Server já configurada nessa policy.
+
+88
+00:04:59.670 --> 00:05:03.110
+E é justamente o mesmo approach que a gente poderia fazer para o APM. Mas,
+
+89
+00:05:03.150 --> 00:05:06.670
+Guilherme, tem alguma documentação de referência? Tem sim. Se a gente vier aqui...
+
+90
+00:05:07.590 --> 00:05:09.050
+A própria documentação da Elastic,
+
+91
+00:05:09.150 --> 00:05:13.070
+ela tem uma receita já pronta de um Fleet Server
+
+92
+00:05:13.070 --> 00:05:16.650
+que vai ser instalado com a APM Integration já configurada.
+
+93
+00:05:16.930 --> 00:05:20.110
+A gente não vai fazer a instalação dela, mas eu gostaria de mostrar para vocês,
+
+94
+00:05:20.150 --> 00:05:25.120
+só para vocês terem uma referência de como seria. Tá bom? Então vamos vir aqui.
+
+95
+00:05:26.210 --> 00:05:29.770
+Vou fazer o download desse arquivo. Então vou dar um Wget aqui nesse arquivo.
+
+96
+00:05:32.140 --> 00:05:34.140
+Fleet APM Integration.
+
+97
+00:05:34.680 --> 00:05:37.240
+E se a gente vier aqui na policy desse arquivo,
+
+98
+00:05:37.280 --> 00:05:40.080
+a gente vai notar que aqui vai ser instalado o APM.
+
+99
+00:05:40.580 --> 00:05:44.810
+No nosso arquivo atual, a gente só tem a instalação do pacote...
+
+100
+00:05:44.810 --> 00:05:47.310
+Opa, do Kibana, perdão.
+
+101
+00:05:50.510 --> 00:05:55.580
+A gente só tem a instalação do pacote do System, Elastic Agent e Fleet Server.
+
+102
+00:05:55.740 --> 00:05:57.280
+A gente não tem a instalação do IPM,
+
+103
+00:05:57.280 --> 00:05:59.520
+que é justamente a principal diferença aqui, tá bom?
+
+104
+00:06:00.260 --> 00:06:04.120
+Então a gente vai ter a instalação aqui adicional da integração do IPM já,
+
+105
+00:06:04.240 --> 00:06:05.240
+por default.
+
+106
+00:06:05.780 --> 00:06:09.440
+E a gente vai taxar esse IPM da policy, como a gente pode ver aqui.
+
+107
+00:06:10.590 --> 00:06:12.730
+Ele vai criar esse bloco de configuração.
+
+108
+00:06:13.070 --> 00:06:15.850
+onde ele vai fazer a definição da policy de IPM e assim
+
+109
+00:06:15.850 --> 00:06:19.510
+a integração do IPM já vai ser configurada de forma automática.
+
+110
+00:06:19.650 --> 00:06:21.370
+Tá bom? Então esse seria o approach.
+
+111
+00:06:22.280 --> 00:06:25.900
+A gente vai utilizar um approach um pouquinho diferente desse cenário. Por quê?
+
+112
+00:06:26.300 --> 00:06:28.060
+Por conta que no nosso ambiente atual,
+
+113
+00:06:28.280 --> 00:06:30.400
+o nosso Fleet Server não está utilizando essa policy.
+
+114
+00:06:30.980 --> 00:06:34.340
+Ele não está utilizando a policy que a gente definiu um minutinho aqui no Kibana.
+
+115
+00:06:34.440 --> 00:06:35.820
+A gente está utilizando uma policy.
+
+116
+00:06:36.760 --> 00:06:38.580
+Chamada Deployment Agent, correto?
+
+117
+00:06:38.580 --> 00:06:40.840
+Na qual a gente configura o nosso Kafka e o nosso Postgres.
+
+118
+00:06:41.380 --> 00:06:44.020
+Então, o nosso intuito vai ser instalar o APM Server
+
+119
+00:06:44.020 --> 00:06:46.880
+justamente nessa policy que está sendo utilizada atualmente.
+
+120
+00:06:47.480 --> 00:06:50.840
+Porém, a gente pode fazer umas mudanças aqui no nosso IAM
+
+121
+00:06:50.840 --> 00:06:54.520
+atual para ver como isso ficaria de maneira automatizada no ambiente produtivo,
+
+122
+00:06:54.580 --> 00:06:56.360
+por exemplo, tá bom? Então vamos lá.
+
+123
+00:06:57.120 --> 00:07:01.120
+Então, a gente vai pegar aqui as configurações que foram baixadas nesse arquivo.
+
+124
+00:07:01.120 --> 00:07:03.180
+Primeira coisa é adicionar aqui.
+
+125
+00:07:04.430 --> 00:07:05.950
+A nossa integração do APM,
+
+126
+00:07:06.030 --> 00:07:08.370
+então a gente vai no nosso Kibana Quickstart e adicionar.
+
+127
+00:07:19.720 --> 00:07:23.280
+Perfeito. O segundo passo aqui é a gente ver em qual
+
+128
+00:07:23.280 --> 00:07:26.240
+policy a gente gostaria de adicionar essa nossa integração.
+
+129
+00:07:26.840 --> 00:07:29.600
+Na teoria aqui a gente gostaria de adicionar na policy
+
+130
+00:07:29.600 --> 00:07:31.380
+que já está rodando com o SK Fleet Server.
+
+131
+00:07:31.600 --> 00:07:36.560
+Então a gente pode pegar aqui a configuração do APM, do pacote do APM, e
+
+132
+00:07:38.770 --> 00:07:41.610
+adicionar aqui na nossa policy do Fleet Server. Então vamos lá.
+
+133
+00:07:44.570 --> 00:07:48.140
+Na verdade é assim. Perfeito. Arrumada a indentação,
+
+134
+00:07:48.240 --> 00:07:51.420
+tudo certo pra gente fazer aqui o nosso deploy da nossa policy do...
+
+135
+00:07:51.420 --> 00:07:55.940
+A nossa integração do APM já de forma automática. Então se a gente fizer aqui...
+
+136
+00:07:56.040 --> 00:07:59.140
+Isso aqui lembrando que essa modificação é feita no Kibana,
+
+137
+00:07:59.280 --> 00:08:01.800
+tá bom? No manifesto do Kibana.
+
+138
+00:08:01.840 --> 00:08:06.880
+Então se a gente der um kubectl apply -f no Kibana, ele vai aparecer configured.
+
+139
+00:08:07.300 --> 00:08:10.380
+Ele vai demorar aqui um tempinho pra fazer o
+
+140
+00:08:10.610 --> 00:08:13.010
+deploy novamente dessas mudanças que foram feitas.
+
+141
+00:08:13.030 --> 00:08:15.070
+Vamos ver aqui quanto tempo isso leva.
+
+142
+00:08:17.230 --> 00:08:22.090
+Faltou uma indentação aqui no nosso package. Isso causou um erro aqui no deploy.
+
+143
+00:08:22.470 --> 00:08:27.150
+Então vamos fazer um kubectl apply novamente após ter arrumado a indentação. Pronto,
+
+144
+00:08:32.550 --> 00:08:35.970
+o Kibana já vai estar em execução novamente. Vamos esperar só mais um pouquinho.
+
+145
+00:08:55.690 --> 00:08:58.410
+Perfeito, nosso Kibana já está em execução com sucesso.
+
+146
+00:08:59.200 --> 00:09:01.560
+Então se a gente vier aqui no nosso UI do Kibana novamente.
+
+147
+00:09:02.460 --> 00:09:05.380
+A gente clica em Fleet. Perfeito, depois do restart aqui,
+
+148
+00:09:05.480 --> 00:09:09.600
+se a gente vier agora em Agent Policies e checar a nossa policy do Fleet Server,
+
+149
+00:09:09.900 --> 00:09:13.180
+que é deployada por default, olha que interessante,
+
+150
+00:09:13.480 --> 00:09:15.080
+ela já contém uma integração a mais.
+
+151
+00:09:15.140 --> 00:09:19.600
+Justamente a nossa integração do APM Server, configurada aqui com sucesso.
+
+152
+00:09:20.160 --> 00:09:24.260
+Legal. Então a gente conseguiu fazer o deploy do APM Server nessa pólice,
+
+153
+00:09:24.340 --> 00:09:26.600
+só que nós não estamos utilizando essa pólice.
+
+154
+00:09:27.040 --> 00:09:28.680
+Então como que a gente pode fazer o deploy
+
+155
+00:09:28.680 --> 00:09:31.950
+dela aqui na pólice que nós estamos utilizando? No nosso caso.
+
+156
+00:09:32.070 --> 00:09:33.610
+Isso aqui já seria o suficiente, tá bom?
+
+157
+00:09:34.090 --> 00:09:35.910
+Caso você estivesse subindo um ambiente do zero,
+
+158
+00:09:35.990 --> 00:09:38.630
+com o APM Server. Só que no nosso caso,
+
+159
+00:09:38.710 --> 00:09:40.610
+como a gente tem as nossas integrações de Kafka
+
+160
+00:09:40.610 --> 00:09:42.890
+e Postgres que foram definidas manualmente aqui,
+
+161
+00:09:43.050 --> 00:09:46.170
+a gente vai utilizar aquela policy para não ter nenhum conflito, tá bom?
+
+162
+00:09:46.470 --> 00:09:49.870
+Então a gente vai fazer o seguinte. A gente poderia vir aqui em
+
+163
+00:09:50.480 --> 00:09:54.340
+Applications, que é justamente a UI do Kibana onde a
+
+164
+00:09:54.340 --> 00:09:57.000
+gente veria os nossos serviços monitorados via APM.
+
+165
+00:09:57.360 --> 00:09:59.820
+E eu posso clicar aqui em Edge Data, tá bom?
+
+166
+00:10:00.350 --> 00:10:04.170
+Então a primeira coisa que eu vou fazer é, como que eu quero coletar essas métricas?
+
+167
+00:10:04.370 --> 00:10:06.710
+É importante mencionar que o Elastic Stack,
+
+168
+00:10:06.770 --> 00:10:08.910
+ela possui integração nativa com o Telemetry.
+
+169
+00:10:09.150 --> 00:10:11.330
+Então a gente poderia estar utilizando o Telemetry aqui
+
+170
+00:10:11.330 --> 00:10:13.010
+facilmente nesse tipo de caso de uso,
+
+171
+00:10:13.090 --> 00:10:15.870
+tá? Mas no nosso caso a gente vai utilizar o Elastic APM.
+
+172
+00:10:17.240 --> 00:10:21.740
+Então a primeira coisa que a gente vai fazer é adicionar o APM Server. Então eu vou clicar aqui.
+
+173
+00:10:23.210 --> 00:10:25.270
+Vou vir aqui e adicionar o Elastic APM.
+
+174
+00:10:25.350 --> 00:10:28.870
+Vou adicionar uma nova integração, uma nova integração à policy.
+
+175
+00:10:29.470 --> 00:10:30.650
+Então a gente pode clicar aqui.
+
+176
+00:10:31.690 --> 00:10:35.490
+No host a gente vai colocar 0.0.0.0, já que ele tá rodando como um pod.
+
+177
+00:10:35.950 --> 00:10:38.670
+A gente quer que ele rode em qualquer interface de rede.
+
+178
+00:10:38.910 --> 00:10:45.010
+E o nosso URL vai ser justamente a URL do nosso service que vai ser criado pra isso, tá?
+
+179
+00:10:45.050 --> 00:10:48.230
+Porque a gente vai ter que criar um service no Kubernetes pra
+
+180
+00:10:48.230 --> 00:10:51.250
+que a gente possa habilitar o acesso a esse recurso, correto?
+
+181
+00:10:51.250 --> 00:10:56.010
+Porque hoje essa porta não tá mapeada em nenhum service que a gente tem atualmente.
+
+182
+00:10:56.130 --> 00:10:57.490
+Então a gente teria que fazer aqui.
+
+183
+00:10:58.250 --> 00:11:01.270
+A gente vai criar um service, tá bom? Vai ser chamado apm-server,
+
+184
+00:11:03.520 --> 00:11:07.860
+.eck.svc, perfeito? Vai ser essa URL que nós utilizaremos para conectar nele.
+
+185
+00:11:08.780 --> 00:11:10.260
+Legal, eu vou habilitar o run.
+
+186
+00:11:10.480 --> 00:11:13.240
+Essas configurações aqui vocês não precisam se preocupar no momento,
+
+187
+00:11:13.400 --> 00:11:17.140
+eu vou estar explicando mais para frente como é que isso aqui funciona, tá bom?
+
+188
+00:11:18.730 --> 00:11:20.190
+Dito isso daqui, legal,
+
+189
+00:11:20.310 --> 00:11:25.570
+eu vou adicionar a uma policy existente e eu vou adicionar o meu deployment agent.
+
+190
+00:11:27.070 --> 00:11:28.290
+Vou dar um save e continue.
+
+191
+00:11:43.950 --> 00:11:46.710
+Perfeito. Nossa integração foi adicionada com sucesso.
+
+192
+00:11:46.750 --> 00:11:49.070
+Se eu vier aqui na nossa policy deployment agent,
+
+193
+00:11:49.330 --> 00:11:50.870
+a gente vai ver ela aqui.
+
+194
+00:11:51.610 --> 00:11:54.750
+E se eu vier aqui no meu fleet server, ele
+
+195
+00:11:56.700 --> 00:11:59.280
+vai estar deployando aqui agora essa
+
+196
+00:12:00.530 --> 00:12:03.930
+minha nova integração. Ele vai estar configurando aqui o meu APM Server.
+
+197
+00:12:05.330 --> 00:12:08.550
+E a gente vai poder ver que ele vai ter sido deployado com sucesso.
+
+198
+00:12:08.890 --> 00:12:10.470
+E o que vai estar faltando, Guilherme,
+
+199
+00:12:10.550 --> 00:12:13.350
+que eu mencionei anteriormente? A gente não tem nenhum service.
+
+200
+00:12:13.430 --> 00:12:16.890
+Se a gente der um kubectl get services aqui.
+
+201
+00:12:19.410 --> 00:12:24.230
+A gente não tem nenhum serviço que vai estar respondendo aqui na porta 8200.
+
+202
+00:12:24.830 --> 00:12:26.570
+Quando a gente aponta para o nosso Fleet Server.
+
+203
+00:12:27.840 --> 00:12:32.240
+Correto? E por conta disso, a gente ainda não tem uma forma de acessar esse recurso.
+
+204
+00:12:32.800 --> 00:12:33.880
+Então o que a gente vai fazer?
+
+205
+00:12:34.500 --> 00:12:36.340
+A gente vai criar um serviço para isso.
+
+206
+00:12:39.120 --> 00:12:41.960
+Então a gente vai vir aqui no nosso arquivo do Fleet Server.
+
+207
+00:12:47.640 --> 00:12:50.300
+E a gente vai criar um novo recurso. A gente vai criar um service.
+
+208
+00:12:50.460 --> 00:12:55.940
+Esse é o nosso service. O que ele vai ser? O nome dele vai ser APM Server.
+
+209
+00:12:58.380 --> 00:13:01.240
+E aqui a gente vai colocar um selector para essa label
+
+210
+00:13:01.240 --> 00:13:03.620
+específica que vai dar match com o nosso Fleet Server,
+
+211
+00:13:03.800 --> 00:13:06.120
+que é justamente onde a gente quer vincular esse
+
+212
+00:13:06.120 --> 00:13:08.520
+service para liberar a conectividade da porta 8200.
+
+213
+00:13:09.620 --> 00:13:12.880
+Perfeito. Feito isso daqui, a gente pode fazer o deploy do nosso arquivo.
+
+214
+00:13:16.220 --> 00:13:17.500
+Legal. Feito.
+
+215
+00:13:19.350 --> 00:13:21.450
+Se a gente der um kubectl get services agora,
+
+216
+00:13:21.530 --> 00:13:25.930
+a gente vai ver que o novo service foi criado, chamado APM Server,
+
+217
+00:13:26.720 --> 00:13:28.540
+rodando na porta 8200.
+
+218
+00:13:29.290 --> 00:13:32.910
+Então, agora a gente já tem o nosso Fleet Server, que é o nosso Elastic Agent,
+
+219
+00:13:33.110 --> 00:13:35.670
+já configurado como o APM Server também.
+
+220
+00:13:35.770 --> 00:13:39.710
+E isso nos permite agora dar os próximos passos,
+
+221
+00:13:39.710 --> 00:13:42.750
+que seriam fazer as instalações dos nossos APM Agents e
+
+222
+00:13:42.750 --> 00:13:44.650
+já começar a mandar dado para a nossa stack.
+
+223
+00:13:44.950 --> 00:13:47.210
+Perfeito, pessoal? Aguardo vocês na próxima aula.
+

@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:02.260 --> 00:00:04.560
+Fala pessoal, bem-vindos a mais uma aula.
+
+2
+00:00:04.700 --> 00:00:07.700
+Na aula passada nós falamos sobre index mappings e
+
+3
+00:00:07.700 --> 00:00:09.780
+agora nós vamos falar sobre index settings.
+
+4
+00:00:10.180 --> 00:00:12.200
+O que seriam nossos index settings?
+
+5
+00:00:12.560 --> 00:00:15.620
+Os index settings na Elastic Search são as configurações de
+
+6
+00:00:15.620 --> 00:00:18.480
+um índice que controlam como ele funciona internamente.
+
+7
+00:00:18.700 --> 00:00:19.740
+Então, por exemplo,
+
+8
+00:00:19.860 --> 00:00:21.560
+a quantidade de shards primários,
+
+9
+00:00:21.600 --> 00:00:24.920
+a quantidade de réplicas que ele terá, políticas de refresh,
+
+10
+00:00:25.280 --> 00:00:29.440
+merge, cache e até mesmo a localização de shards. Essas opções...
+
+11
+00:00:29.900 --> 00:00:33.700
+Diferentemente do mapping, ela não descreve os campos dos documentos,
+
+12
+00:00:33.700 --> 00:00:36.920
+mas sim o comportamento e as características operacionais de
+
+13
+00:00:36.920 --> 00:00:38.680
+como o índice vai funcionar no cluster.
+
+14
+00:00:39.480 --> 00:00:41.100
+Então, de uma forma clara,
+
+15
+00:00:41.180 --> 00:00:44.760
+ela vai definir como o nosso índice vai se comportar aqui no nosso cluster.
+
+16
+00:00:45.100 --> 00:00:46.100
+Mas, Guilherme,
+
+17
+00:00:46.160 --> 00:00:49.400
+tem como dar algum exemplo para deixar isso de uma maneira mais clara? Tenho sim.
+
+18
+00:00:49.940 --> 00:00:52.540
+Então, quando a gente cria um índice...
+
+19
+00:00:53.070 --> 00:00:55.170
+A gente já viu que a gente pode colocar put,
+
+20
+00:00:55.390 --> 00:00:58.230
+o nome do índice, e definir um campo chamado mappings,
+
+21
+00:00:58.370 --> 00:01:02.630
+onde a gente conseguiu definir o mapping do nosso índice, o nosso esquema,
+
+22
+00:01:02.670 --> 00:01:08.430
+por assim dizer, de maneira otimizada antes da inserção de algum documento.
+
+23
+00:01:08.510 --> 00:01:10.870
+A gente pode fazer o mesmo com os nossos settings,
+
+24
+00:01:11.050 --> 00:01:13.270
+tá bom? Então a gente pode definir tanto os mappings,
+
+25
+00:01:13.410 --> 00:01:16.330
+tanto os settings, durante o momento da criação do nosso índice,
+
+26
+00:01:16.390 --> 00:01:20.430
+sem a inserção de um documento vinculado no primeiro request.
+
+27
+00:01:21.380 --> 00:01:24.060
+Então, a gente vai ter um parâmetro chamado settings e é
+
+28
+00:01:24.060 --> 00:01:26.580
+justamente onde a gente vai conseguir definir as nossas settings.
+
+29
+00:01:27.000 --> 00:01:28.460
+Legal. Por padrão,
+
+30
+00:01:28.460 --> 00:01:31.100
+no Elasticsearch, quando eu crio um índice,
+
+31
+00:01:31.240 --> 00:01:36.500
+o valor padrão dele para o número de shards e o número de réplicas é 1 e 1. Ou seja,
+
+32
+00:01:36.620 --> 00:01:40.380
+ele vai criar um shard e uma réplica para
+
+33
+00:01:40.380 --> 00:01:42.720
+aquele shard para que você mantenha alta disponibilidade.
+
+34
+00:01:43.000 --> 00:01:44.100
+Em outras palavras,
+
+35
+00:01:44.340 --> 00:01:47.600
+se eu tenho dois nós, que é o nosso caso de hot no momento,
+
+36
+00:01:47.800 --> 00:01:49.860
+eu tenho o hot 1 e o hot 2,
+
+37
+00:01:50.400 --> 00:01:54.300
+Isso significa que ele vai criar o shard primário, por exemplo, no hot 1,
+
+38
+00:01:54.420 --> 00:01:59.220
+e vai criar uma réplica desse shard primário no hot 2.
+
+39
+00:01:59.540 --> 00:02:01.580
+Ou seja, então quando eu fizer uma consulta,
+
+40
+00:02:01.580 --> 00:02:05.080
+o meu dado vai estar disponível em ambos os nós, perfeito?
+
+41
+00:02:05.380 --> 00:02:07.880
+Só que a gente vai mudar um pouquinho esse comportamento
+
+42
+00:02:07.880 --> 00:02:11.600
+para a gente entender como isso aqui funciona, tá bom? Então...
+
+43
+00:02:12.110 --> 00:02:17.150
+A intenção é criar um índice com apenas um shard primário e nenhuma réplica e
+
+44
+00:02:17.150 --> 00:02:19.770
+depois fazer uma atualização dessa setting do índice
+
+45
+00:02:19.770 --> 00:02:21.350
+para ver como ele vai se comportar.
+
+46
+00:02:21.410 --> 00:02:23.490
+Se ele realmente vai fazer, por exemplo,
+
+47
+00:02:23.550 --> 00:02:24.550
+que nem eu espero,
+
+48
+00:02:24.590 --> 00:02:28.290
+fazer o balanceamento automático desses shards e criar essa réplica
+
+49
+00:02:28.290 --> 00:02:31.050
+no meu nó 2 para manter alta disponibilidade.
+
+50
+00:02:31.310 --> 00:02:34.450
+Perfeito? Então vamos lá na prática e ver como isso funciona.
+
+51
+00:02:34.670 --> 00:02:36.470
+Vamos de novo ao nosso DevTools.
+
+52
+00:02:37.380 --> 00:02:41.290
+Vamos apagar o que está aqui e vamos começar. Então, primeira coisa,
+
+53
+00:02:41.390 --> 00:02:43.090
+vamos tentar criar o nosso index.
+
+54
+00:02:43.270 --> 00:02:45.470
+A gente vai criar o nosso index ingredients, tá bom?
+
+55
+00:02:46.950 --> 00:02:48.030
+Vamos criar aqui.
+
+56
+00:02:48.970 --> 00:02:52.730
+A gente vai criar com um mapeamento, tá? A gente vai criar com um mapeamento,
+
+57
+00:02:52.770 --> 00:02:53.830
+a gente vai definir aqui properties.
+
+58
+00:02:54.210 --> 00:02:57.930
+A gente vai definir simplesmente um único campo chamado nome, tá?
+
+59
+00:02:59.600 --> 00:03:02.680
+E o tipo dele vai ser keyword.
+
+60
+00:03:04.360 --> 00:03:08.320
+Legal. Só que agora, adicionalmente a isso,
+
+61
+00:03:08.440 --> 00:03:11.060
+nós vamos adicionar um parâmetro chamado settings.
+
+62
+00:03:11.950 --> 00:03:13.250
+E aqui a gente vai falar o seguinte,
+
+63
+00:03:13.550 --> 00:03:21.340
+number of shards 1, só que index, vamos
+
+64
+00:03:24.510 --> 00:03:29.590
+esperar o autocomplete, number of replicas 0, que não é o comportamento padrão,
+
+65
+00:03:29.610 --> 00:03:32.470
+mas vamos setar isso aqui para os nossos testes. Legal,
+
+66
+00:03:32.610 --> 00:03:34.330
+a partir do momento que eu executar esse comando,
+
+67
+00:03:34.700 --> 00:03:38.060
+perdão, meu index aqui já existe no momento,
+
+68
+00:03:38.180 --> 00:03:42.150
+então vamos deletar esse índice ingredients, e agora vamos executar novamente.
+
+69
+00:03:42.750 --> 00:03:43.990
+Legal, ele criou o meu index.
+
+70
+00:03:44.410 --> 00:03:50.350
+Como a gente pode confirmar que essas configurações foram aplicadas no nosso index?
+
+71
+00:03:50.610 --> 00:03:53.210
+A gente pode vir aqui e executar getMapping.
+
+72
+00:03:53.790 --> 00:03:55.830
+Basicamente isso, ele já vai mostrar.
+
+73
+00:03:56.350 --> 00:04:00.330
+todos os mapeamentos que foram definidos e todas as configurações que foram definidas.
+
+74
+00:04:00.710 --> 00:04:02.790
+Algumas delas são aplicadas automaticamente,
+
+75
+00:04:02.870 --> 00:04:04.910
+a gente vai passar por esses pontos aqui depois
+
+76
+00:04:04.910 --> 00:04:07.170
+quando a gente for explicar mais sobre ILM,
+
+77
+00:04:07.310 --> 00:04:09.950
+mas a gente pode ver aqui que o número de shards está
+
+78
+00:04:09.950 --> 00:04:12.210
+como 1 e o número de réplicas está como 0,
+
+79
+00:04:12.370 --> 00:04:14.730
+o que não é o comportamento padrão, tá bom?
+
+80
+00:04:14.750 --> 00:04:17.690
+Então, se eu viesse aqui e criasse um index chamado test,
+
+81
+00:04:18.340 --> 00:04:21.420
+sem nenhuma configuração, só criando ele dessa maneira,
+
+82
+00:04:21.580 --> 00:04:23.940
+vocês vão ver aqui que o comportamento padrão é ter
+
+83
+00:04:24.520 --> 00:04:26.940
+um shard primário e uma réplica. Perfeito?
+
+84
+00:04:27.730 --> 00:04:29.630
+Então, vamos voltar aqui ao nosso index ingredients.
+
+85
+00:04:31.510 --> 00:04:34.870
+E aqui a gente também vai ver que o nosso mapeamento foi aplicado com sucesso. Legal?
+
+86
+00:04:34.890 --> 00:04:36.530
+Então, nós já temos um mapeamento pré-definido,
+
+87
+00:04:36.530 --> 00:04:39.890
+mesmo sem ter tido a inserção de nenhum documento. Legal.
+
+88
+00:04:40.430 --> 00:04:43.070
+Mas Guilherme, como é que isso aqui funciona? Então,
+
+89
+00:04:43.070 --> 00:04:45.190
+como é que esse comportamento de um shard e
+
+90
+00:04:45.190 --> 00:04:47.650
+nenhuma réplica funciona no final das contas?
+
+91
+00:04:47.830 --> 00:04:53.020
+Se você for ver aqui, atualmente a gente tem quatro nodes no nosso cluster.
+
+92
+00:04:53.060 --> 00:04:54.400
+Se a gente der um cluster nodes,
+
+93
+00:04:55.790 --> 00:04:58.270
+Você vai ver que a gente tem quatro nodes no nosso cluster.
+
+94
+00:04:58.470 --> 00:05:00.170
+A gente tem os nossos dois hot,
+
+95
+00:05:00.390 --> 00:05:03.270
+a gente tem o nosso warm e a gente tem o nosso voting only.
+
+96
+00:05:03.690 --> 00:05:06.550
+E se você for reparar em uma coisa bem interessante aqui,
+
+97
+00:05:06.650 --> 00:05:09.450
+a gente vai ver aqui o nosso master ativo e os
+
+98
+00:05:09.450 --> 00:05:11.830
+nossos dados que a gente está armazenando no momento,
+
+99
+00:05:12.030 --> 00:05:16.550
+eles só podem ser armazenados nos nós hot 0 e hot 1,
+
+100
+00:05:16.650 --> 00:05:20.030
+porque eles são os nossos data nodes. O warm, ele só vai ser...
+
+101
+00:05:21.190 --> 00:05:23.650
+armazenado quando nós definirmos uma política,
+
+102
+00:05:23.790 --> 00:05:25.170
+isso a gente vai ver mais à frente no curso,
+
+103
+00:05:25.310 --> 00:05:27.450
+na qual a gente vai tratar aquele dado como warm,
+
+104
+00:05:27.650 --> 00:05:29.510
+perfeito? Como a gente pode checar isso,
+
+105
+00:05:29.690 --> 00:05:32.330
+a gente tem uma outra API chamada catch allocation.
+
+106
+00:05:37.440 --> 00:05:40.660
+Então no catch allocation a gente vai conseguir ver isso em mais detalhes, tá bom?
+
+107
+00:05:40.780 --> 00:05:44.700
+Deixa eu ver se aqui é o máximo que eu consigo expandir para o lado. Perfeito.
+
+108
+00:05:46.130 --> 00:05:50.450
+Aqui é a quantidade de shards que eu tenho alocado em cada um dos meus nós.
+
+109
+00:05:50.650 --> 00:05:53.010
+Eu tenho 41 no hot1,
+
+110
+00:05:53.150 --> 00:05:56.770
+eu tenho 40 no hot0 e não tenho nenhum no warm,
+
+111
+00:05:56.850 --> 00:06:01.610
+o que é esperado nessa fase inicial. E por que eu tenho só um aqui?
+
+112
+00:06:02.140 --> 00:06:04.180
+Há mais do que eu tenho aqui. Porque, no geral,
+
+113
+00:06:04.260 --> 00:06:08.820
+todos os meus índices têm tanto um shard primário quanto uma réplica.
+
+114
+00:06:08.840 --> 00:06:13.960
+Ou seja, é esperado que eles sejam tanto alocados no hot 1 quanto no hot 0. Porém,
+
+115
+00:06:13.960 --> 00:06:17.980
+eu acabei de criar esse meu índice com apenas um shard primário e nenhuma réplica.
+
+116
+00:06:18.260 --> 00:06:20.000
+Então, vamos ver o que é isso na prática.
+
+117
+00:06:20.080 --> 00:06:22.960
+Se a gente der um get shard,
+
+118
+00:06:23.310 --> 00:06:28.710
+que são efetivamente os fragmentos onde os meus dados são armazenados.
+
+119
+00:06:28.930 --> 00:06:30.370
+E se eu pesquisar aqui,
+
+120
+00:06:30.910 --> 00:06:34.630
+por ingredients, eu vou achar apenas um shard,
+
+121
+00:06:34.830 --> 00:06:37.270
+que ele é primário, esse IP aqui é de primário,
+
+122
+00:06:37.330 --> 00:06:40.610
+e ele está atualmente alocado no meu hot1,
+
+123
+00:06:40.730 --> 00:06:44.310
+exatamente o que a gente viu ali na nossa API do catch allocation.
+
+124
+00:06:44.790 --> 00:06:49.370
+Legal? Então, eu tenho simplesmente um shard primário para esse meu dado.
+
+125
+00:06:49.550 --> 00:06:51.770
+O que isso significa no final das contas?
+
+126
+00:06:51.870 --> 00:06:57.850
+Isso significa que se porventura o meu hot1 cair,
+
+127
+00:06:58.240 --> 00:06:59.980
+ele ficar offline por qualquer razão,
+
+128
+00:07:00.060 --> 00:07:03.780
+eu não vou conseguir fazer nenhuma operação mais no meu índice ingredients,
+
+129
+00:07:04.200 --> 00:07:09.180
+porque eu não tenho uma réplica dele acessível para ser utilizada no meu hot 0,
+
+130
+00:07:09.320 --> 00:07:14.040
+ou seja, eu ficaria completamente indisponível. Então, esse é o maior problema.
+
+131
+00:07:14.260 --> 00:07:16.900
+Quando você tem um shard primário e não tem nenhuma réplica,
+
+132
+00:07:16.960 --> 00:07:19.640
+você tem risco de perda de dados. Então,
+
+133
+00:07:19.680 --> 00:07:23.700
+esse é o principal ponto do porquê é importante a gente definir réplicas. Poxa,
+
+134
+00:07:23.700 --> 00:07:25.980
+Guilherme, legal, mas como é que eu posso fazer a atualização disso?
+
+135
+00:07:26.640 --> 00:07:29.940
+Eu posso vir aqui e executar uma API, assim como descrito aqui.
+
+136
+00:07:30.710 --> 00:07:34.250
+Para a gente, o nosso put ingredients underscore settings.
+
+137
+00:07:34.610 --> 00:07:36.930
+Isso serve para atualizar configurações,
+
+138
+00:07:37.070 --> 00:07:38.530
+então para um índice que já existe.
+
+139
+00:07:38.890 --> 00:07:42.070
+Quando a gente quer definir configurações no momento da criação do índice,
+
+140
+00:07:42.250 --> 00:07:45.230
+essas configurações são passadas no corpo da requisição, perfeito?
+
+141
+00:07:45.410 --> 00:07:47.410
+Mas aqui, nesse caso, como nós estamos atualizando,
+
+142
+00:07:47.490 --> 00:07:49.210
+nós temos uma API específica para isso.
+
+143
+00:07:49.470 --> 00:07:53.830
+Vamos lá? Então vamos executar put ingredients settings.
+
+144
+00:07:55.840 --> 00:07:57.860
+E aqui a gente vai passar o que a gente quer atualizar.
+
+145
+00:07:57.940 --> 00:08:01.280
+No caso, é o número de réplicas que a gente quer mudar para 1.
+
+146
+00:08:01.780 --> 00:08:04.380
+Vamos executar esse comando. E olha que legal.
+
+147
+00:08:04.500 --> 00:08:05.700
+Se a gente for aqui no nosso catch allocation,
+
+148
+00:08:06.120 --> 00:08:10.080
+a gente já vai ver que ambos os nós têm 41 shards.
+
+149
+00:08:10.700 --> 00:08:13.240
+Antigamente, a gente estava vendo 41 e 40 aqui.
+
+150
+00:08:13.620 --> 00:08:16.940
+E se a gente pesquisar aqui no catch shards e pesquisar por ingredients,
+
+151
+00:08:17.440 --> 00:08:22.280
+A gente vai ver que agora nós temos dois shards, um primário e uma réplica.
+
+152
+00:08:22.960 --> 00:08:27.320
+Ambos alocados nas duas máquinas hot que nós temos, hot1 e hot0.
+
+153
+00:08:27.880 --> 00:08:30.360
+Existem outras settings que podem ser aplicadas,
+
+154
+00:08:30.420 --> 00:08:34.840
+mas o intuito dessa aula foi justamente exemplificar para vocês como,
+
+155
+00:08:34.940 --> 00:08:37.100
+a partir desse bloco de configuração de settings,
+
+156
+00:08:37.200 --> 00:08:41.940
+a gente pode definir o comportamento do nosso índice no nosso cluster. Perfeito?
+
+157
+00:08:42.220 --> 00:08:44.920
+Era isso que eu tinha para hoje, pessoal. Aguardo vocês na próxima aula.
+

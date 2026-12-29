@@ -1,0 +1,1698 @@
+WEBVTT
+
+1
+00:00:01.740 --> 00:00:05.340
+Fala pessoal, bem-vindos a mais uma aula. Na nossa aula anterior,
+
+2
+00:00:05.580 --> 00:00:08.280
+nós criamos um cluster de Elasticsearch com 3 nodes,
+
+3
+00:00:08.620 --> 00:00:11.660
+cada um deles assumindo todas as roles possíveis,
+
+4
+00:00:11.700 --> 00:00:15.580
+e nós colocamos um PVC customizado com valor de 5 GB,
+
+5
+00:00:15.920 --> 00:00:19.180
+já que por default é criado apenas um PVC com 1 GB.
+
+6
+00:00:19.620 --> 00:00:21.340
+Já temos um cluster legal aqui para começar,
+
+7
+00:00:21.520 --> 00:00:25.880
+porém ainda gostaria de adicionar algumas outras modificações para que nós possamos
+
+8
+00:00:25.880 --> 00:00:29.040
+utilizar esse cluster da melhor forma possível no decorrer do nosso curso.
+
+9
+00:00:29.430 --> 00:00:32.270
+Então, a primeira coisa que eu gostaria de mostrar aqui para vocês,
+
+10
+00:00:32.350 --> 00:00:34.650
+voltando aqui na nossa apresentação,
+
+11
+00:00:34.710 --> 00:00:36.890
+aqui em Elasticsearch Configuration,
+
+12
+00:00:36.950 --> 00:00:40.190
+a gente tem um tópico que eu gostaria muito de abordar com vocês,
+
+13
+00:00:40.230 --> 00:00:43.890
+que é justamente Advanced Elasticsearch Node Scheduling.
+
+14
+00:00:44.150 --> 00:00:48.610
+Vamos ver aqui em mais detalhes. E vamos ver aqui Hot-Warm Topology.
+
+15
+00:00:49.670 --> 00:00:51.310
+Em algumas aulas anteriores,
+
+16
+00:00:51.310 --> 00:00:56.030
+eu mencionei para vocês a importância da feature do Elasticsearch Data Tiers.
+
+17
+00:00:56.760 --> 00:00:58.060
+Com essa funcionalidade,
+
+18
+00:00:58.080 --> 00:01:01.560
+a gente consegue ter diferentes tipos de nodes
+
+19
+00:01:01.560 --> 00:01:05.180
+e classificar os nossos dados de diferentes formas,
+
+20
+00:01:05.340 --> 00:01:09.040
+com diferentes classificações, como Hot, Warm, Cold, Frozen.
+
+21
+00:01:09.140 --> 00:01:11.640
+Sendo o Hot o mais relevante, o mais buscado,
+
+22
+00:01:11.680 --> 00:01:16.100
+e Frozen o menos relevante no caso de menor quantidade de buscas,
+
+23
+00:01:16.140 --> 00:01:17.540
+ou seja, que não demandam hardware.
+
+24
+00:01:18.230 --> 00:01:21.850
+Tão parrudo e também não demandam tantas queries concorrentes.
+
+25
+00:01:21.890 --> 00:01:23.890
+Então a performance também pode ser menor,
+
+26
+00:01:23.990 --> 00:01:26.910
+já que seriam dados que seriam raramente buscados.
+
+27
+00:01:28.010 --> 00:01:31.170
+Perfeito. Mas como a gente pode aplicar tudo isso que nós
+
+28
+00:01:31.170 --> 00:01:34.230
+tínhamos aprendido anteriormente agora na prática no nosso cluster?
+
+29
+00:01:34.330 --> 00:01:36.350
+E é justamente isso que abordaremos nesta aula.
+
+30
+00:01:37.010 --> 00:01:40.050
+Perfeito. Então a primeira coisa que a gente tem que entender...
+
+31
+00:01:40.390 --> 00:01:43.650
+é que o Elasticsearch, de novo, ele possui roles, ou seja,
+
+32
+00:01:43.690 --> 00:01:47.870
+eu consigo determinar o papel que cada um dos meus nodes terá no meu cluster.
+
+33
+00:01:48.110 --> 00:01:51.850
+E por default, na nossa configuração atual, nós não especificamos nenhum.
+
+34
+00:01:52.090 --> 00:01:55.530
+A gente simplesmente deu um nome para esse conjunto de nodes chamado default,
+
+35
+00:01:55.750 --> 00:02:00.350
+mas a gente não especificou quais roles eles irão assumir aqui nesse caso.
+
+36
+00:02:00.550 --> 00:02:02.290
+E é justamente isso que vamos fazer agora.
+
+37
+00:02:02.630 --> 00:02:05.130
+Olhando esse template que a gente tem aqui na nossa documentação,
+
+38
+00:02:05.830 --> 00:02:09.690
+tem alguns pontos muito importantes. O primeiro deles é a questão,
+
+39
+00:02:09.750 --> 00:02:11.830
+essa config chamada node.roles,
+
+40
+00:02:11.970 --> 00:02:15.250
+que é justamente o que vai definir quais são as
+
+41
+00:02:15.250 --> 00:02:17.470
+roles assumidas para aqueles meus conjuntos de nós.
+
+42
+00:02:17.670 --> 00:02:23.210
+Então vamos lá, eu vou copiar isso daqui, eu coloco aqui embaixo de config, e
+
+43
+00:02:25.450 --> 00:02:27.210
+aqui vamos supor o seguinte,
+
+44
+00:02:27.290 --> 00:02:34.170
+vamos supor que eu quero ter dois nodes que sejam tanto masters,
+
+45
+00:02:34.370 --> 00:02:35.550
+tanto...
+
+46
+00:02:36.000 --> 00:02:38.540
+Hot Nodes. Então o que eu posso fazer aqui?
+
+47
+00:02:39.000 --> 00:02:42.200
+Eu posso modificar quais seriam as roles aqui utilizadas.
+
+48
+00:02:42.300 --> 00:02:45.740
+Eu manterei o Transform Remote Client aqui, tá bom?
+
+49
+00:02:45.820 --> 00:02:49.180
+Manterei essas duas roles. Mais pra frente eu explico o porquê disso.
+
+50
+00:02:49.460 --> 00:02:52.300
+Mas então vamos mudar aqui. Eu quero que o meu nó...
+
+51
+00:02:52.300 --> 00:02:54.640
+Eu também vou manter o Ingest, tá bom?
+
+52
+00:02:57.240 --> 00:03:01.940
+Eu quero que o meu nó seja Data Hot. Eu quero que ele seja Master.
+
+53
+00:03:03.370 --> 00:03:05.850
+Mas eu também quero adicionar Data Content.
+
+54
+00:03:06.590 --> 00:03:09.690
+O que seria essa role do Data Content?
+
+55
+00:03:10.210 --> 00:03:14.490
+A gente abordou aqui alguns casos de uso nos quais
+
+56
+00:03:14.490 --> 00:03:16.270
+a gente vai trabalhar com dados de séries temporais,
+
+57
+00:03:16.490 --> 00:03:18.550
+principalmente focado em observabilidade.
+
+58
+00:03:18.830 --> 00:03:21.470
+Mas algumas vezes nós também podemos ter alguns
+
+59
+00:03:21.470 --> 00:03:24.090
+dados armazenados no nosso Elasticsearch que
+
+60
+00:03:24.090 --> 00:03:27.750
+não necessariamente têm todo esse fluxo que um dado de séries temporais vai ter,
+
+61
+00:03:27.790 --> 00:03:30.810
+onde o dado mais antigo vai se tornar menos buscável.
+
+62
+00:03:31.440 --> 00:03:35.140
+Podemos ter alguns dados estáticos, como, por exemplo, às vezes uma lista de hosts,
+
+63
+00:03:35.360 --> 00:03:37.900
+uma lista de inventário que nós gostaríamos de adicionar,
+
+64
+00:03:37.920 --> 00:03:42.000
+e não necessariamente o nó que foi adicionado primeiro, por exemplo,
+
+65
+00:03:42.200 --> 00:03:44.040
+que já faz muito tempo que foi adicionado,
+
+66
+00:03:44.060 --> 00:03:47.960
+que vai receber menos requests vinculados a ele, menos agregações.
+
+67
+00:03:48.260 --> 00:03:52.140
+Isso não é necessariamente verdade. Então, para esses dados estáticos,
+
+68
+00:03:52.140 --> 00:03:55.560
+na qual um dado antigo não necessariamente vai ser menos buscado,
+
+69
+00:03:55.920 --> 00:03:57.960
+a gente tem essa role de Data Content,
+
+70
+00:03:58.200 --> 00:04:00.160
+que é justamente para armazenar esse tipo de informação.
+
+71
+00:04:00.670 --> 00:04:07.270
+Perfeito? Então aqui, vamos mudar aqui. Eu vou chamar de Master Hot.
+
+72
+00:04:07.790 --> 00:04:11.510
+Perfeito? Então, eu estou falando agora que eu gostaria
+
+73
+00:04:11.510 --> 00:04:13.970
+de que dois nós do meu cluster,
+
+74
+00:04:14.090 --> 00:04:15.470
+que eles teriam...
+
+75
+00:04:15.470 --> 00:04:17.850
+Eu já vou adicionar esse template aqui também e já vou
+
+76
+00:04:17.850 --> 00:04:20.590
+mostrar para vocês em mais detalhes o porquê disso. Legal.
+
+77
+00:04:21.250 --> 00:04:24.550
+Então, eu já tenho dois nós que seriam Master e Hot ao mesmo tempo.
+
+78
+00:04:25.190 --> 00:04:28.410
+Legal. Então, vamos fazer... a adição de mais nós.
+
+79
+00:04:28.630 --> 00:04:31.370
+E se eu quisesse agora ter um Master dedicado?
+
+80
+00:04:31.510 --> 00:04:33.210
+Isso aqui também é um ponto bem importante.
+
+81
+00:04:33.750 --> 00:04:39.010
+O Master, que é justamente esse nó, possui uma peculiaridade.
+
+82
+00:04:39.390 --> 00:04:42.730
+Ele faz a eleição do Master via quorum.
+
+83
+00:04:42.930 --> 00:04:46.910
+Ou seja, ele precisa de um número ímpar para fazer uma votação.
+
+84
+00:04:47.190 --> 00:04:48.410
+E nessa votação,
+
+85
+00:04:48.530 --> 00:04:51.370
+ele tem que sempre ter certeza de que vai ter uma maioria
+
+86
+00:04:51.370 --> 00:04:54.130
+para que possamos eleger um novo Master Node.
+
+87
+00:04:54.350 --> 00:04:56.270
+Porque, só recapitulando,
+
+88
+00:04:57.050 --> 00:05:01.150
+se eu tiver três Master Nodes, eles não vão estar ativos ao mesmo tempo.
+
+89
+00:05:01.210 --> 00:05:04.910
+Vai ser um Master ativo e os outros dois vão estar de standby.
+
+90
+00:05:05.230 --> 00:05:09.550
+Então, caso um desses Masters caia, ainda restam dois de três.
+
+91
+00:05:10.310 --> 00:05:13.470
+Funcionando, correto? Dois de três é uma maioria. Então,
+
+92
+00:05:13.530 --> 00:05:15.690
+ainda consigo fazer uma eleição de um novo Master.
+
+93
+00:05:16.070 --> 00:05:17.670
+Então, esse é um ponto importante.
+
+94
+00:05:18.050 --> 00:05:22.370
+A gente sempre precisa ter certeza de que teríamos três Master Nodes
+
+95
+00:05:22.370 --> 00:05:25.890
+configurados para qualquer cenário onde seja demandada
+
+96
+00:05:25.890 --> 00:05:28.450
+a questão de alta disponibilidade. Tá bom?
+
+97
+00:05:29.050 --> 00:05:32.010
+Então, vamos lá. Como que a gente pode seguir aqui, então?
+
+98
+00:05:32.560 --> 00:05:35.580
+Eu vou simplesmente copiar esse bloco inteiro.
+
+99
+00:05:39.200 --> 00:05:40.700
+Perdão, vou copiar esse bloco inteiro.
+
+100
+00:05:45.180 --> 00:05:48.040
+Inclusive, aqui o Volume Client Template nós adicionamos na
+
+101
+00:05:48.040 --> 00:05:49.800
+Última etapa e vou adicionar aqui embaixo.
+
+102
+00:05:53.210 --> 00:05:56.750
+Legal, adicionei aqui. E agora qual que vai ser o procedimento?
+
+103
+00:05:57.170 --> 00:06:04.000
+A gente vai mudar isso aqui apenas para Master Voting. O
+
+104
+00:06:06.720 --> 00:06:14.680
+O que significa isso? Eu vou mudar aqui as roles dele para Voting Only.
+
+105
+00:06:17.210 --> 00:06:19.650
+Aqui precisa ser uma máquina bem pequena mesmo.
+
+106
+00:06:20.330 --> 00:06:25.510
+Essas especificações aqui estão ótimas. E aqui eu vou colocar apenas 2 GB de disco.
+
+107
+00:06:26.650 --> 00:07:12.280
+Guilherme, mas o que é isso que você está colocando aqui agora? O que isso aqui significa? Vamos lá. Corta. Retome daqui.
+
+108
+00:07:15.440 --> 00:07:18.580
+Perfeito. O que seria esse Master Voting Only?
+
+109
+00:07:19.160 --> 00:07:22.600
+Quando a gente vem aqui na nossa documentação oficial do Elastic Search...
+
+110
+00:07:22.960 --> 00:07:26.700
+a gente consegue ver que existem diferentes tipos de master, tá bom?
+
+111
+00:07:26.820 --> 00:07:32.420
+O que a gente configurou até agora seria o nosso Dedicated Master Legible Node. Ou seja,
+
+112
+00:07:32.540 --> 00:07:34.300
+esse master node por si só,
+
+113
+00:07:34.380 --> 00:07:38.960
+ele está apto a assumir a função de master caso o
+
+114
+00:07:38.960 --> 00:07:43.640
+master que está atualmente em funcionamento pare de funcionar por qualquer razão.
+
+115
+00:07:43.780 --> 00:07:46.460
+Então, vamos supor que eu tenho três masters dedicated.
+
+116
+00:07:47.310 --> 00:07:50.610
+Master Eligible Node. Então isso significa que eu tenho o Master 1,
+
+117
+00:07:50.650 --> 00:07:53.610
+Master 2 e Master 3 e o Master 1 no momento é um ativo.
+
+118
+00:07:53.730 --> 00:07:56.170
+Se o Master 1 cair, tanto o Master 2,
+
+119
+00:07:56.270 --> 00:07:58.510
+quanto o Master 3 vão poder assumir essa posição.
+
+120
+00:07:59.170 --> 00:08:03.710
+Perfeito? E lembrando que teria a votação de 2 de 3, uma maioria,
+
+121
+00:08:03.850 --> 00:08:07.110
+então a gente consegue eleger um novo Master. Porém...
+
+122
+00:08:07.750 --> 00:08:10.890
+Existem cenários nos quais você gostaria de estar trabalhando, por exemplo,
+
+123
+00:08:10.890 --> 00:08:14.990
+apenas com duas zonas de disponibilidade para efetivamente armazenar seus dados.
+
+124
+00:08:15.610 --> 00:08:17.290
+Então o que pode acontecer aqui?
+
+125
+00:08:17.410 --> 00:08:21.510
+A gente tem uma outra função chamada VotingOnlyMasterEligibleNode.
+
+126
+00:08:21.710 --> 00:08:23.630
+E qual é a função desse master?
+
+127
+00:08:23.850 --> 00:08:28.950
+Esse master simplesmente vai participar nas eleições de um master novo,
+
+128
+00:08:29.050 --> 00:08:31.930
+mas ele por si só não pode assumir o papel de master.
+
+129
+00:08:32.450 --> 00:08:36.410
+Por que isso acontece, Guilherme? Se a gente tiver só dois master nodes,
+
+130
+00:08:37.270 --> 00:08:41.550
+em algum momento, por alguma disrupção, por exemplo, de conectividade entre eles,
+
+131
+00:08:41.670 --> 00:08:48.170
+pode acontecer que em algum momento cada um se identifique como um master ativo.
+
+132
+00:08:48.510 --> 00:08:50.270
+Porque, caso um deles caia,
+
+133
+00:08:50.370 --> 00:08:53.350
+você só tem um de dois, ou seja, você não tem a maioria,
+
+134
+00:08:53.450 --> 00:08:55.590
+você tem a metade para fazer uma nova eleição.
+
+135
+00:08:55.590 --> 00:08:57.930
+E você não consegue fazer uma nova eleição de master.
+
+136
+00:08:58.460 --> 00:09:02.180
+E o seu cluster só vai voltar a se tornar ativo caso o master que
+
+137
+00:09:02.180 --> 00:09:05.140
+caiu volte a funcionar e você tenha os dois em funcionamento de novo.
+
+138
+00:09:05.240 --> 00:09:08.960
+Então, dois master nodes, eles não dão alta disponibilidade.
+
+139
+00:09:08.980 --> 00:09:11.860
+Se um deles cair, o cluster vai parar de funcionar.
+
+140
+00:09:12.560 --> 00:09:16.040
+Então, dito isso, ele tem um outro risco que é o split brain,
+
+141
+00:09:16.260 --> 00:09:19.460
+que é justamente quando acontecer um problema, por exemplo,
+
+142
+00:09:19.460 --> 00:09:23.380
+de conectividade, cada master entender que ele é o ativo.
+
+143
+00:09:23.940 --> 00:09:27.420
+E criar clusters separados nos quais ele seja um master ativo.
+
+144
+00:09:27.420 --> 00:09:29.200
+Pode acontecer esse problema também,
+
+145
+00:09:29.280 --> 00:09:32.500
+caso você não tenha um número ímpar para fazer essa eleição.
+
+146
+00:09:33.080 --> 00:09:35.960
+Aqui no nosso caso, nós já temos dois masters configurados,
+
+147
+00:09:36.020 --> 00:09:38.140
+correto? Eles são tanto masters quanto data hot.
+
+148
+00:09:39.020 --> 00:09:42.540
+Porém, ainda está faltando esse terceiro nó, simplesmente para que a gente...
+
+149
+00:09:43.000 --> 00:09:46.980
+não tenha esses problemas de alta disponibilidade e de eleição.
+
+150
+00:09:47.260 --> 00:09:48.940
+Então, nesse tipo de cenário,
+
+151
+00:09:48.960 --> 00:09:51.860
+A gente pode criar uma terceira instância, muito menor,
+
+152
+00:09:51.880 --> 00:09:53.800
+porque ela nunca vai estar assumindo o papel de master,
+
+153
+00:09:53.880 --> 00:09:57.000
+que vai simplesmente funcionar para esse momento de votação.
+
+154
+00:09:57.420 --> 00:10:00.620
+E é justamente aqui que entra o Voting Only Master Eligible Node.
+
+155
+00:10:00.840 --> 00:10:02.320
+A gente pode configurar ele.
+
+156
+00:10:03.140 --> 00:10:07.940
+Especificando essas roles aqui para ele, com uma quantidade de memória bem pequena,
+
+157
+00:10:07.940 --> 00:10:09.400
+já que ele nunca vai assumir a função de master,
+
+158
+00:10:09.540 --> 00:10:14.480
+e ele simplesmente vai servir para que a gente evite esse cenário de split brain e
+
+159
+00:10:14.480 --> 00:10:17.280
+também para que nós tenhamos efetivamente alta disponibilidade em
+
+160
+00:10:17.280 --> 00:10:19.380
+caso um dos masters venha a falhar.
+
+161
+00:10:19.500 --> 00:10:22.660
+Então esse aqui é o motivo do porquê a gente
+
+162
+00:10:22.660 --> 00:10:26.240
+está utilizando esse master Voting Only aqui nesse cenário.
+
+163
+00:10:26.530 --> 00:10:28.010
+Legal. Se vocês forem ver,
+
+164
+00:10:28.170 --> 00:10:31.990
+isso também é muito utilizado no próprio Elastic Cloud, tá bom? Então,
+
+165
+00:10:32.030 --> 00:10:34.630
+quando você tem o Elastic Cloud e você escolhe fazer o
+
+166
+00:10:34.630 --> 00:10:37.410
+deploy do seu cluster em duas zonas de disponibilidade,
+
+167
+00:10:37.490 --> 00:10:40.830
+uma terceira zona é criada automaticamente justamente com
+
+168
+00:10:40.830 --> 00:10:42.610
+essa instância do Voting Only Master,
+
+169
+00:10:42.750 --> 00:10:45.050
+justamente para que a gente tenha alta disponibilidade.
+
+170
+00:10:45.940 --> 00:10:47.980
+Perfeito. Então, como é que eu faço isso, Guilherme?
+
+171
+00:10:48.180 --> 00:10:52.110
+Aqui em Node Sets... a gente definiu um conjunto de nodes, correto?
+
+172
+00:10:52.130 --> 00:10:55.070
+Então a gente definiu que aqui a gente vai ter dois master
+
+173
+00:10:55.070 --> 00:10:58.150
+nodes que também vão assumir como data content e data hot,
+
+174
+00:10:58.370 --> 00:11:02.350
+perfeito? Então se eu quiser criar um outro conjunto de máquinas aqui,
+
+175
+00:11:02.450 --> 00:11:05.570
+um outro conjunto de nodes com uma especificação diferente,
+
+176
+00:11:05.950 --> 00:11:08.410
+eu crio simplesmente um outro elemento aqui no YAML,
+
+177
+00:11:08.470 --> 00:11:12.750
+no caso, Voting Only, e especifico quais vão ser as roles que ele vai utilizar.
+
+178
+00:11:12.930 --> 00:11:14.370
+Aqui eu só preciso de apenas um.
+
+179
+00:11:14.750 --> 00:11:17.190
+Porque assim eu terei três masters ativos no meu cluster,
+
+180
+00:11:17.230 --> 00:11:19.930
+um número ímpar, que vai me permitir que eu tenha essa votação.
+
+181
+00:11:20.830 --> 00:11:23.350
+Perfeito. Aqui eu vou especificar apenas um giga,
+
+182
+00:11:23.350 --> 00:11:27.130
+que é o suficiente para esse tipo de cenário,
+
+183
+00:11:27.130 --> 00:11:29.770
+porque como eu... Mencionei anteriormente, ele não vai participar,
+
+184
+00:11:30.130 --> 00:11:32.890
+ele não vai ser exatamente um master eleito em momento algum,
+
+185
+00:11:33.030 --> 00:11:34.950
+ele simplesmente vai participar das votações.
+
+186
+00:11:35.190 --> 00:11:38.650
+E aqui em disco eu também simplesmente adicionei dois gigas aqui para ele, tá bom?
+
+187
+00:11:39.030 --> 00:11:41.870
+Então aqui nós já temos um cenário onde a gente
+
+188
+00:11:41.870 --> 00:11:44.970
+já está conseguindo construir uma arquitetura ligeiramente diferente,
+
+189
+00:11:45.390 --> 00:11:49.470
+o que é legal mostrando a flexibilidade aqui de como o nosso operador funciona.
+
+190
+00:11:50.050 --> 00:11:52.720
+Mas, Guilherme... A gente falou sobre hot, warm,
+
+191
+00:11:52.780 --> 00:11:55.360
+cold. Onde isso entra aqui agora? Legal.
+
+192
+00:11:55.460 --> 00:11:59.620
+A gente vai adicionar mais um conjunto de máquinas aqui. Então, vamos copiar isso.
+
+193
+00:12:01.460 --> 00:12:04.160
+Que vai ser justamente o
+
+194
+00:12:05.920 --> 00:12:06.920
+nosso warm tier.
+
+195
+00:12:08.610 --> 00:12:09.670
+Opa, perdão.
+
+196
+00:12:10.730 --> 00:12:11.970
+Não é aqui.
+
+197
+00:12:13.640 --> 00:12:15.540
+Deixei aqui no final para ficar mais fácil.
+
+198
+00:12:17.820 --> 00:12:23.720
+Vamos adicionar o nosso warm tier agora. Então, a gente vai colocar warm. Perfeito?
+
+199
+00:12:24.720 --> 00:12:27.020
+Vamos chamar só de warm.
+
+200
+00:12:29.030 --> 00:12:34.250
+Legal. Quais vão ser os roles dele? Ele vai ser simplesmente aqui o nosso data,
+
+201
+00:12:34.390 --> 00:12:40.330
+O warm, e eu também vou adicionar o remote cluster aqui, só nesse caso. Tá bom? Legal.
+
+202
+00:12:42.050 --> 00:12:43.650
+Aqui em questão de memória,
+
+203
+00:12:43.650 --> 00:12:48.130
+Vamos ser coerentes sobre o que foi mencionado anteriormente. O node warm,
+
+204
+00:12:48.290 --> 00:12:52.170
+ele necessita de menos recursos computacionais. Então, atualmente,
+
+205
+00:12:52.170 --> 00:12:54.450
+a gente deu para o nosso master hot aqui.
+
+206
+00:12:55.700 --> 00:12:59.220
+A gente deu apenas 1 GB. Vamos aumentar isso para o nosso master hot,
+
+207
+00:12:59.360 --> 00:13:02.480
+porque vai ser justamente onde vão acontecer as queries e indexações.
+
+208
+00:13:03.000 --> 00:13:05.440
+Então, vamos aumentar isso aqui para 4 GB.
+
+209
+00:13:07.260 --> 00:13:09.540
+Vale a pena mencionar uma coisa muito importante.
+
+210
+00:13:09.780 --> 00:13:12.320
+O Elasticsearch tem uma recomendação,
+
+211
+00:13:12.340 --> 00:13:15.400
+se você for ver na própria documentação das configurações,
+
+212
+00:13:15.500 --> 00:13:21.100
+Manage Computer Resources, de a gente setar o valor de...
+
+213
+00:13:22.380 --> 00:13:26.520
+limites e requests o mesmo valor. Deixa eu mostrar aqui,
+
+214
+00:13:26.560 --> 00:13:28.220
+isso aqui é um outro exemplo aqui, perfeito.
+
+215
+00:13:29.100 --> 00:13:34.960
+Para a gente ter uma garantia para evitar pod evictions, tá bom? Então,
+
+216
+00:13:34.980 --> 00:13:38.080
+setar requests e limites para o mesmo valor é recomendado
+
+217
+00:13:38.080 --> 00:13:40.260
+quando a gente utiliza o Elastic Search Operator,
+
+218
+00:13:40.360 --> 00:13:44.760
+tá bom? O ECK. Então, vamos fazer isso aqui. A gente vai setar o mesmo valor.
+
+219
+00:13:46.140 --> 00:13:49.420
+CPU, eu nem vou setar um valor de requests no momento, só de memória.
+
+220
+00:13:49.620 --> 00:13:52.980
+Aqui eu vou setar um limite de... duas CPUs, perfeito?
+
+221
+00:13:53.220 --> 00:13:55.740
+Então esse daqui vai ser o nosso master hot.
+
+222
+00:13:56.380 --> 00:14:00.640
+Como eu mencionei anteriormente, no caso do nosso tier warm,
+
+223
+00:14:00.820 --> 00:14:02.360
+é recomendado setar um valor menor,
+
+224
+00:14:02.440 --> 00:14:05.360
+porque a gente não vai ter tantos recursos computacionais sendo utilizados.
+
+225
+00:14:05.380 --> 00:14:08.600
+Então vamos setar 2 GB, vão ser queries menos frequentes,
+
+226
+00:14:08.700 --> 00:14:10.540
+e vamos setar apenas uma CPU.
+
+227
+00:14:12.350 --> 00:14:14.890
+Perfeito, então temos uma CPU setada.
+
+228
+00:14:15.400 --> 00:14:18.320
+Como limite e 2 GB de memória. Só que em Storage,
+
+229
+00:14:18.380 --> 00:14:20.860
+Guilherme, aqui que vem o pulo do gato.
+
+230
+00:14:21.120 --> 00:14:22.300
+Aqui no nosso caso,
+
+231
+00:14:22.320 --> 00:14:24.260
+a gente não vai fazer nenhuma mudança porque a gente
+
+232
+00:14:24.260 --> 00:14:27.200
+tem apenas um Storage Account aqui em funcionamento.
+
+233
+00:14:27.800 --> 00:14:29.980
+Porém, se a gente estivesse rodando aqui em Cloud,
+
+234
+00:14:30.220 --> 00:14:34.880
+aqui seria a hora perfeita na qual a gente especificaria um Storage Class diferente.
+
+235
+00:14:37.800 --> 00:14:39.260
+do utilizado no Master Hot,
+
+236
+00:14:39.420 --> 00:14:43.040
+porque no Master Hot é justamente onde a performance vai importar mais,
+
+237
+00:14:43.220 --> 00:14:47.620
+os recursos computacionais serão utilizados em maior escala, então, por exemplo,
+
+238
+00:14:47.660 --> 00:14:52.860
+seria recomendado o uso de um storage SSD com alto I/O. Porém,
+
+239
+00:14:52.860 --> 00:14:58.290
+agora, no Warm Tier... O SSD não necessariamente precisa ser a melhor opção.
+
+240
+00:14:58.350 --> 00:15:02.350
+Aqui a gente precisa de mais espaço em disco disponível,
+
+241
+00:15:02.370 --> 00:15:03.390
+porque terão mais dados,
+
+242
+00:15:03.490 --> 00:15:07.850
+terão mais time ranges que serão cobertos pelos dados que estarão nessa fase.
+
+243
+00:15:08.460 --> 00:15:11.160
+Só que não necessariamente eu vou demandar o mesmo número de performance,
+
+244
+00:15:11.260 --> 00:15:14.680
+porque aqui as queries serão executadas em menor frequência.
+
+245
+00:15:14.780 --> 00:15:19.180
+Então aqui o intuito seria você ter um storage class para o seu hot com SSD,
+
+246
+00:15:19.520 --> 00:15:22.780
+e você especificaria aqui um outro storage class com discos,
+
+247
+00:15:22.780 --> 00:15:25.120
+por exemplo, magnéticos, para o seu warm tier.
+
+248
+00:15:25.320 --> 00:15:29.260
+Aqui no caso eu vou setar um valor maior, eu vou setar 30 GB aqui de memória.
+
+249
+00:15:29.810 --> 00:15:33.600
+Tá bom? Então... Isso aqui é um ponto muito importante para a gente entender.
+
+250
+00:15:33.880 --> 00:15:38.840
+Mas beleza, Guilherme, você conseguiu me mostrar aqui a questão da separação de
+
+251
+00:15:39.800 --> 00:15:46.520
+Storage, mas aqui eles ainda estão utilizando os mesmos nodes Kubernetes. Então,
+
+252
+00:15:46.540 --> 00:15:51.360
+isso significa que o meu kube-scheduler pode fazer o schedule desses pods.
+
+253
+00:15:52.210 --> 00:15:55.910
+Para nós, com muitos recursos computacionais, com muita memória, com muita CPU,
+
+254
+00:15:56.190 --> 00:15:59.330
+qual é a vantagem de eu estar citando isso como worm nesse caso?
+
+255
+00:15:59.470 --> 00:16:00.870
+Eu não teria uma economia real,
+
+256
+00:16:00.990 --> 00:16:04.290
+eu só teria uma economia teórica por debaixo dos panos. Correto?
+
+257
+00:16:04.290 --> 00:16:08.650
+Porque no final das contas, tanto o pod worm, quanto o pod de hot,
+
+258
+00:16:08.750 --> 00:16:11.610
+eles estariam utilizando o mesmo hardware por debaixo dos panos.
+
+259
+00:16:11.710 --> 00:16:16.210
+E não faz tanto sentido mais essa mudança. Como que a gente pode consertar isso?
+
+260
+00:16:16.690 --> 00:16:20.670
+E aqui vem o conceito que eu quero abordar com vocês, que é o de Node Affinity.
+
+261
+00:16:21.030 --> 00:16:25.250
+Então, se a gente vem aqui nas configurações novamente do Elasticsearch, e
+
+262
+00:16:25.820 --> 00:16:27.260
+a gente vem aqui em Node Scheduling,
+
+263
+00:16:27.320 --> 00:16:30.580
+a gente consegue utilizar a feature do Kubernetes de Node
+
+264
+00:16:30.580 --> 00:16:34.380
+Affinity para que a gente schedule cada um desses Node Sets,
+
+265
+00:16:34.400 --> 00:16:35.820
+cada um desses conjuntos de nós,
+
+266
+00:16:35.980 --> 00:16:39.060
+nos nós correspondentes com os hardwares que são
+
+267
+00:16:39.060 --> 00:16:41.820
+requeridos para aquele tipo específico de nó.
+
+268
+00:16:42.020 --> 00:16:44.800
+Isso é muito legal. Então, aqui tem um exemplo claro de...
+
+269
+00:16:45.800 --> 00:16:49.640
+Quando eu tiver nó hot, eu vou fazer o scheduler desses nós,
+
+270
+00:16:49.800 --> 00:16:53.140
+desses pods, perdão, simplesmente nos nós de Kubernetes,
+
+271
+00:16:53.180 --> 00:16:57.400
+nos quais eu tenho uma label onde o instance type é high IO,
+
+272
+00:16:57.580 --> 00:17:00.580
+ou seja, eu vou ter um throughput alto. Então, eu tenho mais recursos,
+
+273
+00:17:00.940 --> 00:17:04.140
+eu tenho mais recursos de banda, eu tenho mais recursos de memória. Então,
+
+274
+00:17:04.180 --> 00:17:07.220
+esse conjunto de nós aqui no meu Kubernetes vai ter essa label específica
+
+275
+00:17:07.220 --> 00:17:10.100
+e eu vou fazer o scheduler desses pods apenas nesses nós.
+
+276
+00:17:10.540 --> 00:17:12.300
+Legal, o mesmo vale aqui para o worm.
+
+277
+00:17:13.030 --> 00:17:16.850
+Aqui, no caso, eu teria um instance type chamado high storage,
+
+278
+00:17:17.130 --> 00:17:20.730
+que seria justamente uma máquina com menos recursos computacionais,
+
+279
+00:17:20.730 --> 00:17:22.430
+mas com storage maior. Então,
+
+280
+00:17:22.490 --> 00:17:25.170
+é justamente com esse recurso de affinity que a gente vai
+
+281
+00:17:25.170 --> 00:17:29.770
+poder especificar exatamente onde nós queremos que os nossos nós sejam alocados,
+
+282
+00:17:29.790 --> 00:17:30.970
+para que, efetivamente,
+
+283
+00:17:31.150 --> 00:17:34.790
+essa lógica de data tiers na Elasticsearch reflita também para a
+
+284
+00:17:34.790 --> 00:17:38.590
+realidade nos hardwares que estão sendo utilizados nos nodes do Kubernetes,
+
+285
+00:17:38.730 --> 00:17:42.760
+onde esses pods vão ser alocados. Perfeito? Então, vamos lá,
+
+286
+00:17:42.800 --> 00:17:45.260
+vamos copiar aqui esse bloco, só
+
+287
+00:17:45.940 --> 00:17:47.720
+que a gente vai fazer algumas mudanças, tá bom?
+
+288
+00:17:47.780 --> 00:17:50.540
+Então, eu vou adicionar já esse daqui no meu tier,
+
+289
+00:17:50.740 --> 00:17:53.920
+só deixa eu ver aqui certinho, perfeito, na mesma linha de containers,
+
+290
+00:17:57.880 --> 00:18:02.100
+adicionado aqui o affinity, só que aqui ele está com instance type high storage,
+
+291
+00:18:02.220 --> 00:18:05.160
+a gente não tem essa label especificamente no nosso cluster,
+
+292
+00:18:05.300 --> 00:18:09.760
+mas se a gente der um comando chamado kubectl get nodes --show-labels,
+
+293
+00:18:10.080 --> 00:18:13.620
+vocês vão se lembrar que lá no início do nosso curso...
+
+294
+00:18:13.800 --> 00:18:18.140
+A gente criou algumas labels específicas para determinados nós, o node type.
+
+295
+00:18:18.580 --> 00:18:22.040
+E é justamente aqui nesse caso de uso onde ele será aplicado.
+
+296
+00:18:22.160 --> 00:18:26.840
+Então, para o meu lado warm, eu vou selecionar onde a minha key,
+
+297
+00:18:26.940 --> 00:18:29.860
+a minha label vai se chamar node type e
+
+298
+00:18:30.540 --> 00:18:36.120
+o valor dela vai ser warm. Perfeito?
+
+299
+00:18:36.720 --> 00:18:42.340
+Então, eu simplesmente vou falar que esses pods só podem ser agendados no meu nó,
+
+300
+00:18:42.710 --> 00:18:45.350
+no meu node Kubernetes onde eu tenho essa label setada.
+
+301
+00:18:45.530 --> 00:18:49.270
+Eu vou fazer a mesma coisa aqui para os meus nós, hot,
+
+302
+00:18:50.530 --> 00:18:51.550
+então
+
+303
+00:18:52.920 --> 00:18:54.060
+vamos vir aqui em containers,
+
+304
+00:18:58.810 --> 00:19:02.070
+perdão, aqui, node type hot,
+
+305
+00:19:02.290 --> 00:19:06.390
+e eu vou fazer a mesma coisa aqui para o meu voting only,
+
+306
+00:19:06.470 --> 00:19:10.070
+porque apesar dele simplesmente participar das eleições...
+
+307
+00:19:10.560 --> 00:19:13.920
+Esse node também é responsável por ficar atualizando o cluster state,
+
+308
+00:19:14.200 --> 00:19:16.800
+para ele saber sempre qual é o estado mais recente do cluster.
+
+309
+00:19:17.180 --> 00:19:18.740
+Então, de certa forma,
+
+310
+00:19:18.800 --> 00:19:21.820
+entre colocar ele num node warm e colocar ele num node hot,
+
+311
+00:19:21.900 --> 00:19:24.640
+é preferível que ele fique alocado num node hot também.
+
+312
+00:19:24.940 --> 00:19:27.240
+Tá bom? Então a gente adiciona aqui e
+
+313
+00:19:28.230 --> 00:19:29.750
+vai colocar aqui no node hot.
+
+314
+00:19:30.530 --> 00:19:33.570
+Perfeito? Então agora a gente já tem uma
+
+315
+00:19:33.570 --> 00:19:35.710
+arquitetura muito mais sólida de um ambiente.
+
+316
+00:19:37.190 --> 00:19:38.810
+Obviamente, num cenário produtivo,
+
+317
+00:19:38.810 --> 00:19:41.710
+seria interessante que a gente tivesse mais de um node WARM,
+
+318
+00:19:41.790 --> 00:19:44.290
+mas a gente vai ver aqui nesse nosso lab,
+
+319
+00:19:44.470 --> 00:19:46.390
+nessa nossa demonstração no decorrer das aulas,
+
+320
+00:19:46.490 --> 00:19:47.950
+que um node WARM, por enquanto,
+
+321
+00:19:47.970 --> 00:19:50.750
+vai ser o suficiente para a gente demonstrar os principais
+
+322
+00:19:50.750 --> 00:19:53.750
+fundamentos de como trabalhar com observabilidade na Elastic Stack.
+
+323
+00:19:53.990 --> 00:19:56.410
+Legal? Então, esse daqui é o nosso cluster.
+
+324
+00:19:57.080 --> 00:19:59.780
+Com todas as modificações, então, só recapitulando,
+
+325
+00:19:59.880 --> 00:20:02.680
+a gente focou bastante na questão do gerenciamento de recursos,
+
+326
+00:20:02.860 --> 00:20:06.800
+onde a gente adicionou a quantidade de memória que cada um desses pods irá utilizar.
+
+327
+00:20:07.140 --> 00:20:10.560
+E aqui a gente também fez um conceito de Node Affinity para que a gente
+
+328
+00:20:10.560 --> 00:20:14.180
+pudesse dar um match com o conceito de Data Tiers que nós temos no Elasticsearch,
+
+329
+00:20:14.340 --> 00:20:16.280
+entre Hot, Warm, Cold e Frozen,
+
+330
+00:20:16.420 --> 00:20:19.460
+para que a gente possa alocar esses nós nos
+
+331
+00:20:19.460 --> 00:20:22.920
+hardwares específicos que nós gostaríamos de utilizar.
+
+332
+00:20:23.480 --> 00:20:24.840
+no cluster Kubernetes. Então,
+
+333
+00:20:24.880 --> 00:20:29.120
+a gente utiliza o conceito de Node Affinity para ter um Node WARM do Elasticsearch,
+
+334
+00:20:29.300 --> 00:20:33.400
+um pod, no caso, alocado no recurso computacional, no hardware,
+
+335
+00:20:33.460 --> 00:20:37.260
+na VM, que seja correspondente com esses recursos, que tenha menos CPU,
+
+336
+00:20:37.540 --> 00:20:39.320
+que tenha menos memória e assim por diante.
+
+337
+00:20:39.720 --> 00:20:41.360
+Isso era o que eu tinha para hoje, pessoal.
+
+338
+00:20:42.120 --> 00:20:46.000
+Aguardo vocês na próxima aula. Corta.
+
+339
+00:20:48.910 --> 00:20:51.850
+Então, agora vamos fazer o deploy dessa versão final do nosso cluster.
+
+340
+00:20:52.130 --> 00:20:53.450
+Se a gente vier aqui...
+
+341
+00:20:55.210 --> 00:20:57.490
+A gente vai dar um kubectl.
+
+342
+00:20:58.350 --> 00:21:00.090
+Na verdade, no
+
+343
+00:21:03.380 --> 00:21:06.580
+meu caso, eu já tinha um cluster rodando, certo? Perfeito,
+
+344
+00:21:06.620 --> 00:21:09.260
+é isso mesmo. Eu vou dar um kubectl, apply,
+
+345
+00:21:10.260 --> 00:21:12.140
+"-f", quickstart.
+
+346
+00:21:13.900 --> 00:21:16.180
+Configurou, vamos ver como isso aqui vai acontecer agora.
+
+347
+00:21:22.350 --> 00:21:27.150
+Ele vai estar criando os novos nodes agora. Isso é bem legal também no ECK,
+
+348
+00:21:27.210 --> 00:21:30.270
+porque ele gerencia toda essa questão de rolling upgrade,
+
+349
+00:21:31.230 --> 00:21:33.810
+que você vai fazer no seu cluster. Então, como você pode ver aqui,
+
+350
+00:21:33.870 --> 00:21:36.190
+os outros três nós ainda estão rodando. Por quê?
+
+351
+00:21:36.650 --> 00:21:41.470
+Porque ele precisa ter os novos nodes disponíveis para fazer a migração dos
+
+352
+00:21:41.470 --> 00:21:43.850
+dados que estão atualmente nesses nodes antigos que
+
+353
+00:21:43.850 --> 00:21:45.650
+serão deletados para esses novos nós.
+
+354
+00:21:45.930 --> 00:21:48.270
+A partir do momento que essa migração é feita e
+
+355
+00:21:48.270 --> 00:21:50.190
+o cluster está no estado health de novo,
+
+356
+00:21:50.370 --> 00:21:53.970
+aí sim ele vai fazer o termination dos nodes antigos. Então,
+
+357
+00:21:54.010 --> 00:21:56.050
+ele sempre faz essa garantia para que você não
+
+358
+00:21:56.050 --> 00:21:59.190
+tenha data loss durante um rolling update.
+
+359
+00:21:59.950 --> 00:22:02.750
+Perfeito? Então vamos aguardar um certo tempo aqui para que ele
+
+360
+00:22:02.750 --> 00:22:05.590
+possa finalizar essa task e subir o nosso novo cluster.
+
+361
+00:22:05.950 --> 00:22:09.290
+Mas nesse meio tempo, eu gostaria de abordar uma coisa com vocês.
+
+362
+00:22:09.890 --> 00:22:13.010
+A gente definiu memória aqui para o Elasticsearch,
+
+363
+00:22:13.130 --> 00:22:15.710
+mas a gente também pode definir memória para o Kibana,
+
+364
+00:22:15.790 --> 00:22:19.050
+porque por padrão o Kibana, ele sobe apenas com 1GB de RAM,
+
+365
+00:22:19.130 --> 00:22:21.150
+tá bom? Se a gente vier aqui no
+
+366
+00:22:21.820 --> 00:22:23.760
+nosso Kibana, que está aqui, ó.
+
+367
+00:22:24.560 --> 00:22:26.680
+Ele sobe apenas com 1GB por padrão, tá?
+
+368
+00:22:26.760 --> 00:22:29.340
+Então a gente pode também mudar aqui a questão da memória.
+
+369
+00:22:29.380 --> 00:22:31.240
+O Kibana é desenvolvido em Node.js,
+
+370
+00:22:31.320 --> 00:22:34.080
+então os recursos para que a gente possa mudar a
+
+371
+00:22:34.080 --> 00:22:37.280
+memória dele são justamente utilizando essas specs aqui,
+
+372
+00:22:37.500 --> 00:22:42.320
+tá bom? Então a gente pode copiar esse spec, vir
+
+373
+00:22:43.350 --> 00:22:44.970
+aqui no nosso YAML do Kibana.
+
+374
+00:22:45.710 --> 00:22:47.690
+Opa, perdão, é o Kibana Quick Start.
+
+375
+00:22:50.040 --> 00:22:51.360
+Vamos esperar carregar.
+
+376
+00:22:56.220 --> 00:22:58.270
+Perfeito. Tá aqui o nosso que manda o Quick Start.
+
+377
+00:22:58.450 --> 00:23:01.730
+A gente pode adicionar aqui todo aquele trecho de código que nós copiamos.
+
+378
+00:23:01.910 --> 00:23:08.430
+A gente poderia simplesmente aumentar esse valor se a gente quisesse ir para 4096, por exemplo.
+
+379
+00:23:09.070 --> 00:23:13.490
+Tá bom? Eu não vou fazer isso aqui no caso porque eu já...
+
+380
+00:23:13.740 --> 00:23:15.940
+Eu já estou rodando no limite, vamos dizer assim,
+
+381
+00:23:15.960 --> 00:23:18.840
+dos recursos aqui da máquina, tá bom? Então vamos seguir com 2048.
+
+382
+00:23:19.280 --> 00:23:22.800
+Mas você poderia aumentar aqui de 1 GB para 2 GB.
+
+383
+00:23:22.860 --> 00:23:27.880
+No caso aqui, o nosso limits agora é de 2 GB. Por padrão, o limits é 1 GB, tá bom?
+
+384
+00:23:28.160 --> 00:23:30.500
+Então a gente pode fazer aqui essa modificação e
+
+385
+00:23:30.500 --> 00:23:32.020
+fazer também o deploy do nosso Kibana.
+
+386
+00:23:32.340 --> 00:23:33.640
+Legal? Então vamos vir aqui.
+
+387
+00:23:35.990 --> 00:23:37.210
+A gente pode dar um
+
+388
+00:23:37.910 --> 00:23:39.470
+minutinho.
+
+389
+00:23:40.220 --> 00:23:42.940
+A gente pode dar um kubectl apply.
+
+390
+00:23:44.060 --> 00:23:45.860
+Menos F, Kibana Quick Start.
+
+391
+00:24:10.460 --> 00:24:11.980
+Perfeito, o Kibana foi configurado.
+
+392
+00:24:12.000 --> 00:24:14.400
+Vamos ver aqui os nossos pods que nós temos em execução.
+
+393
+00:24:17.620 --> 00:24:23.160
+O Elasticsearch está finalizando a migração dos nodes Default 1
+
+394
+00:24:23.160 --> 00:24:26.560
+e Default 0 para os nodes Hot 0 e Hot 1.
+
+395
+00:24:27.020 --> 00:24:30.280
+Como vocês podem ver, a partir do momento que ele finalizou a migração do Default 1,
+
+396
+00:24:30.380 --> 00:24:32.040
+ele já está em estado de Termination,
+
+397
+00:24:32.040 --> 00:24:35.640
+mas ele ainda vai aguardar pelo Default 0 para que ele
+
+398
+00:24:35.640 --> 00:24:38.160
+também finalize a migração antes de fazer o Termination dele.
+
+399
+00:24:38.510 --> 00:24:40.510
+Então a gente pode aguardar mais um pouco até
+
+400
+00:24:40.510 --> 00:24:43.550
+que esses nós sejam completamente removidos do cluster.
+
+401
+00:24:45.030 --> 00:24:48.510
+Mas o Kibana por si só já executou a operação dele,
+
+402
+00:24:48.610 --> 00:24:53.230
+então estamos apenas aguardando agora a finalização do processo do Elasticsearch.
+
+403
+00:25:10.010 --> 00:25:14.070
+Agora estamos prosseguindo para o default 0, ele também já está finalizando.
+
+404
+00:25:14.430 --> 00:25:18.330
+No caso, o terminate desse pod definitivamente,
+
+405
+00:25:18.550 --> 00:25:22.030
+para que nós tenhamos nossa nova arquitetura funcionando
+
+406
+00:25:22.030 --> 00:25:24.010
+adequadamente com os nossos três masters,
+
+407
+00:25:24.270 --> 00:25:30.130
+sendo um deles apenas voting only, e os nossos dois nodes hot e o nosso node warm.
+
+408
+00:25:30.310 --> 00:25:32.410
+Então vamos aguardar essa finalização.
+
+409
+00:25:33.420 --> 00:25:34.920
+Isso pode levar algum tempo,
+
+410
+00:25:35.020 --> 00:25:39.240
+principalmente dependendo da quantidade de índices que vocês tenham, tá bom? Então,
+
+411
+00:25:39.260 --> 00:25:42.580
+aqui a gente está começando com o cluster Vanilla e mesmo assim ele leva um certo
+
+412
+00:25:42.580 --> 00:25:45.220
+tempo porque exige diversas validações internamente que o
+
+413
+00:25:45.220 --> 00:25:49.940
+Elasticsearch precisa fazer antes de definitivamente terminar um pod,
+
+414
+00:25:50.160 --> 00:25:54.460
+tá bom? Mas se você tiver mais shards, mais índices já criados,
+
+415
+00:25:54.560 --> 00:25:57.540
+uma mudança dessa pode levar um pouco mais de tempo também,
+
+416
+00:25:57.660 --> 00:26:02.950
+tá bom? Por conta da migração desses dados entre um nó e outro. Então aqui,
+
+417
+00:26:03.480 --> 00:26:06.240
+foi realizada com sucesso. Vamos tentar acessar o nosso Kibana.
+
+418
+00:26:07.150 --> 00:26:11.390
+Aqui a gente pode ver que o nosso Kibana já está rodando. Perfeito.
+
+419
+00:26:11.970 --> 00:26:14.630
+Vamos ir aqui em DevTools. Vamos só checar uma coisa.
+
+420
+00:26:14.670 --> 00:26:16.270
+Vamos rodar esse comando cat nodes.
+
+421
+00:26:16.910 --> 00:26:20.190
+Aqui a gente pode ver quais são os nós que estão no nosso cluster agora,
+
+422
+00:26:20.410 --> 00:26:22.830
+que é justamente os nós da nossa nova arquitetura.
+
+423
+00:26:22.830 --> 00:26:25.410
+Então funcionou como esperado. Perfeito?
+
+424
+00:26:26.130 --> 00:26:27.850
+Pessoal, aguardo vocês na próxima aula.
+

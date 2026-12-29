@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Para a gente rodar na prática o Network Policy, ver como é que ele funciona,
+
+2
+00:00:05.120 --> 00:00:07.600
+é importante alguns detalhes aqui.
+
+3
+00:00:08.180 --> 00:00:13.980
+Nem todos os softwares que implementam CNI, o Container Network Interface,
+
+4
+00:00:14.480 --> 00:00:17.460
+eles funcionam com o Network Policy.
+
+5
+00:00:17.460 --> 00:00:24.080
+Por exemplo, o Flannel, que é do K3D, ele não aplica, não trabalha com o Network Policy.
+
+6
+00:00:24.200 --> 00:00:26.480
+Tem diversos softwares que não vão funcionar.
+
+7
+00:00:26.820 --> 00:00:31.140
+Então é importante você verificar se o software que você está utilizando de CNI,
+
+8
+00:00:31.540 --> 00:00:33.640
+ele implementa network policy.
+
+9
+00:00:34.020 --> 00:00:40.060
+O WaveNet, Calico, esses caras implementam e você pode utilizar tranquilamente.
+
+10
+00:00:40.160 --> 00:00:41.560
+Mas é importante você sempre ver.
+
+11
+00:00:41.560 --> 00:00:46.280
+Para a gente trabalhar aqui na prática com o Network Policy,
+
+12
+00:00:46.700 --> 00:00:51.300
+a gente vai montar aqui um ambiente utilizando o Kind e o Calico,
+
+13
+00:00:51.640 --> 00:00:59.040
+mas você pode utilizar qualquer cluster Kubernetes que tenha um CNI que implemente o Network Policy.
+
+14
+00:00:59.220 --> 00:01:04.160
+O K3D não vai implementar, então não adianta utilizar ele aqui,
+
+15
+00:01:04.360 --> 00:01:06.720
+mas dá para utilizar o Kind numa boa.
+
+16
+00:01:06.880 --> 00:01:13.060
+Mas para utilizar o Kind, tem aqui alguns pulos do gato que eu vou mostrar aqui para você.
+
+17
+00:01:13.200 --> 00:01:15.400
+Tem algumas configurações que tem que ser feita, tá?
+
+18
+00:01:15.800 --> 00:01:17.140
+Então, eu vou fazer o seguinte.
+
+19
+00:01:17.420 --> 00:01:20.580
+Eu vou abrir aqui o meu VS Code, certo?
+
+20
+00:01:20.580 --> 00:01:26.560
+E aqui eu não tenho nenhum cluster Kubernetes ainda, porque eu vou criar do zero com o kind.
+
+21
+00:01:26.840 --> 00:01:32.840
+Mas para fazer a configuração correta, eu preciso criar o arquivo de configuração do kind,
+
+22
+00:01:32.980 --> 00:01:38.400
+porque por padrão ele utiliza um CNI que não implementa o network policy.
+
+23
+00:01:38.560 --> 00:01:47.240
+Então a gente vai ter que criar o cluster Kubernetes com o kind, sem utilizar o CNI padrão e instalar o Calico.
+
+24
+00:01:47.660 --> 00:01:55.420
+Então, eu vou fazer o seguinte, eu vou criar aqui o Kind config para fazer essa configuração, certo?
+
+25
+00:01:56.140 --> 00:02:00.720
+Eu já tenho aqui um IAMO pronto, que vai estar aí embaixo na plataforma.
+
+26
+00:02:00.720 --> 00:02:08.280
+E basicamente eu estou criando aqui um Cl cluster Kubernetes com o mapeamento de porta com três control planes
+
+27
+00:02:08.280 --> 00:02:12.900
+e três certo? E aqui eu tô fazendo a configuração que
+
+28
+00:02:12.900 --> 00:02:16.740
+justamente vai desabilitar o CNI e eu vou botar aqui uma
+
+29
+00:02:16.740 --> 00:02:21.360
+subnet pra os meus então é essa configuração aqui que você
+
+30
+00:02:21.360 --> 00:02:26.360
+precisa fazer então eu vou ver aqui vou criar agora o
+
+31
+00:02:26.360 --> 00:02:34.280
+cluster com o kind create cluster certo passando aqui o config que vai ser o meu
+
+32
+00:02:34.280 --> 00:02:41.240
+arquivo kind config.yml e ele vai fazer a criação pra mim quando terminar a
+
+33
+00:02:41.240 --> 00:02:52.720
+gente vai seguir aqui bom aqui terminou então sobre aqui agora cubectl get nodes eu tenho aqui todos os nós do meu cluster criados mas aqui
+
+34
+00:02:52.720 --> 00:02:58.120
+estão como not ready eles não estão prontos para serem utilizados porque
+
+35
+00:02:58.120 --> 00:03:03.340
+está faltando o CNI então agora a gente vai executar aqui o comando os dois
+
+36
+00:03:03.340 --> 00:03:06.700
+comandos para fazer a instalação do cálico.
+
+37
+00:03:06.820 --> 00:03:09.940
+Os comandos vão estar aí embaixo também, então não precisa se preocupar.
+
+38
+00:03:10.200 --> 00:03:12.120
+Eu só vou copiar aqui e colar.
+
+39
+00:03:12.980 --> 00:03:16.320
+Certo? A gente vai fazer aqui toda a instalação.
+
+40
+00:03:16.560 --> 00:03:30.620
+E aí agora eu vou executar aqui o watch kubectl get nodes. para a gente ver aqui eles vão ficar aqui assim que terminar todo o processo
+
+41
+00:03:30.620 --> 00:03:38.480
+de instalação do CNI com o Carico ele processar e fazer todas as configurações iniciais ele vai
+
+42
+00:03:38.480 --> 00:03:45.100
+entrar aqui como ready eles vão ficar aqui com status ready e a gente vai conseguir já trabalhar vamos lá deixei
+
+43
+00:03:45.100 --> 00:03:51.160
+terminar aqui aqui olha já começou a ficar com o ready em alguns aqui dos nós
+
+44
+00:03:51.160 --> 00:03:54.580
+daqui a pouco vai estar aqui com todos e aí a gente vai conseguir trabalhar
+
+45
+00:03:54.580 --> 00:03:59.920
+beleza já está aumentando e aí tá tudo certo agora eu vou fazer o seguinte eu
+
+46
+00:03:59.920 --> 00:04:05.880
+vou também mostrar pra você o nosso manifesto aqui que a gente vai utilizar
+
+47
+00:04:05.880 --> 00:04:12.120
+que a gente vai fazer aqui de exemplo já vou criar aqui o meu depoimento ponto e
+
+48
+00:04:12.120 --> 00:04:17.620
+amo certo vou colocar aqui vai estar aí na plataforma também e o que eu vou
+
+49
+00:04:17.620 --> 00:04:23.400
+fazer aqui eu vou criar é um namespace chamado aqui o web colo
+
+50
+00:04:23.400 --> 00:04:26.420
+vou criar aqui o nem o uma aplicação chamada web colo nesse namespace chamado aqui WebColor, vou criar aqui uma aplicação chamada
+
+51
+00:04:26.420 --> 00:04:28.360
+WebColor nesse namespace
+
+52
+00:04:28.360 --> 00:04:29.760
+aqui WebColor
+
+53
+00:04:29.760 --> 00:04:31.860
+e vou criar também o service
+
+54
+00:04:31.860 --> 00:04:34.160
+WebColor, para expor aqui
+
+55
+00:04:34.160 --> 00:04:35.740
+essa aplicação
+
+56
+00:04:35.740 --> 00:04:38.100
+tudo isso vai estar no namespace WebColor
+
+57
+00:04:38.100 --> 00:04:39.460
+e eu vou criar aqui também
+
+58
+00:04:39.460 --> 00:04:42.100
+um deploy do Nginx
+
+59
+00:04:42.740 --> 00:04:44.220
+no namespace
+
+60
+00:04:44.220 --> 00:04:48.820
+default, a gente vai trabalhar com esses caras aqui inicialmente
+
+61
+00:04:48.820 --> 00:04:55.000
+certo então eu já vou fazer aqui o deploy deles se eu executar aqui kubectl get nodes
+
+62
+00:04:55.000 --> 00:05:10.320
+eu já vou estar aqui com todos prontos vou executar aqui kubectl kub ctr apply menos f deployment beleza vou criar aqui clube ctr get all já vai estar aqui
+
+63
+00:05:10.320 --> 00:05:15.240
+rodando o nginx eu não preciso me preocupar aqui com o node port nada disso que a gente não vai
+
+64
+00:05:15.240 --> 00:05:31.200
+utilizar a gente não vai acessar externamente eu executo aqui o clube ctr get ns de namespace, botei aqui o get duas vezes, faz certo que dá certo, beleza, a gente vai ter aqui o namespace default,
+
+65
+00:05:31.200 --> 00:05:42.420
+tem aqui o do calico, que ele criou, e também tem o webcolor, então agora, com o ambiente montado, a gente pode já começar a trabalhar com o network policy,
+
+66
+00:05:45.560 --> 00:05:52.180
+começar a trabalhar com o Network Policy. Lembrando, você pode utilizar qualquer cluster Kubernetes que tenha um CNI que implemente o Network Policy, mas aqui você pode utilizar esse ambiente como base.
+

@@ -1,0 +1,654 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.680
+Você já viu então como trabalhar com o Sync Phases, criando os hooks para executar qualquer ação,
+
+2
+00:00:07.060 --> 00:00:11.100
+dependendo da fase que você está, no Pre-Sync, no Sync ou no Post-Sync.
+
+3
+00:00:11.520 --> 00:00:16.540
+Agora, eu quero mostrar para você na prática como trabalhar com o Sync Wave,
+
+4
+00:00:16.720 --> 00:00:27.960
+onde eu vou ter, na verdade, um controle sobre a ordem de criação dos meus recursos. E muitas vezes isso é extremamente necessário,
+
+5
+00:00:28.060 --> 00:00:33.780
+porque você precisa que alguns objetos sejam criados antes de outros.
+
+6
+00:00:34.320 --> 00:00:37.120
+E eu mostrei na introdução, no vídeo anterior,
+
+7
+00:00:37.120 --> 00:00:43.460
+sobre as ordens de criações que o Argo CD faz por padrão.
+
+8
+00:00:43.700 --> 00:00:47.020
+Está lá na documentação, está lá no link que eu deixei disponível.
+
+9
+00:00:47.380 --> 00:00:52.280
+Mas, muitas vezes eu quero sincronizar, ter um controle dessa sincronização
+
+10
+00:00:52.280 --> 00:00:56.000
+com elementos que são iguais e aquilo ali não vai me atender.
+
+11
+00:00:56.340 --> 00:01:01.020
+E aí, como é que eu faço para ter esse controle de sincronização?
+
+12
+00:01:01.500 --> 00:01:02.920
+Eu vou mostrar aqui para você.
+
+13
+00:01:03.440 --> 00:01:06.180
+Mas, para a gente ver na prática isso funcionando
+
+14
+00:01:06.180 --> 00:01:08.400
+eu vou utilizar aqui uma outra
+
+15
+00:01:08.400 --> 00:01:10.040
+aplicação. Porque aqui
+
+16
+00:01:10.040 --> 00:01:12.220
+seria simplesmente, beleza
+
+17
+00:01:12.220 --> 00:01:14.420
+criar aqui o webcolor, o service
+
+18
+00:01:14.420 --> 00:01:15.980
+e tudo mais. Mas
+
+19
+00:01:15.980 --> 00:01:18.140
+não seria tão prático. Eu vou mostrar aqui um
+
+20
+00:01:18.140 --> 00:01:20.180
+outro cenário. Então o que
+
+21
+00:01:20.180 --> 00:01:22.120
+a gente vai fazer aqui? A gente
+
+22
+00:01:22.120 --> 00:01:24.040
+vai, na verdade
+
+23
+00:01:24.040 --> 00:01:26.760
+trabalhar com uma outra application. Vou criar uma outra application aqui para a gente vai fazer aqui? A gente vai, na verdade, trabalhar com uma outra application.
+
+24
+00:01:26.900 --> 00:01:32.820
+Vou criar uma outra application aqui para a gente utilizar e também um outro projeto.
+
+25
+00:01:33.300 --> 00:01:36.680
+Então, vamos criar aqui a outra application.
+
+26
+00:01:36.680 --> 00:01:41.080
+Eu vou copiar aqui essa estrutura, porque vai ser praticamente igual.
+
+27
+00:01:41.560 --> 00:01:49.720
+E eu vou botar aqui, app-ço web só pra gente ter aqui eles diferentes
+
+28
+00:01:49.720 --> 00:01:57.980
+e aí eu vou colar aqui eu vou utilizar o mesmo project eu vou botar aqui o nome da
+
+29
+00:01:57.980 --> 00:02:07.860
+application como review de filmes que aí eu vou utilizar aqui uma aplicação que é um review de filmes e aqui eu vou
+
+30
+00:02:07.860 --> 00:02:16.380
+utilizar o mesmo repositório eu só vou mudar aqui de o path de K8s para review vou colocar aqui
+
+31
+00:02:16.380 --> 00:02:28.340
+review e eu vou mudar aqui também o namespace vou botar review então você pode pegar a mesma application certo e só fazer essas alterações aqui ok e aí
+
+32
+00:02:28.340 --> 00:02:35.000
+agora eu vou ter que alterar também o meu repositório colocando aqui na o
+
+33
+00:02:35.000 --> 00:02:40.880
+diretório com o manifesto de depoia que da aplicação
+
+34
+00:02:40.880 --> 00:02:47.260
+então eu vou colocar aqui botar aqui rev tem que ser o mesmo nome lá do path vou
+
+35
+00:02:47.260 --> 00:03:07.740
+criar aqui o arquivo Opa fiz besteira botar aqui ó review certo agora eu vou colar aqui o conteúdo.
+
+36
+00:03:08.140 --> 00:03:12.020
+E aí vamos entender aqui quais são os componentes que eu vou fazer de deploy.
+
+37
+00:03:12.320 --> 00:03:15.760
+O primeiro é o deployment do MongoDB.
+
+38
+00:03:16.240 --> 00:03:19.180
+Então eu vou rodar aqui o MongoDB no cluster Kubernetes.
+
+39
+00:03:19.880 --> 00:03:22.760
+O segundo vai ser o service do meu MongoDB.
+
+40
+00:03:22.760 --> 00:03:26.060
+Eu vou expor o MongoDB aqui para ser utilizado.
+
+41
+00:03:26.740 --> 00:03:29.660
+O terceiro componente, o terceiro objeto,
+
+42
+00:03:29.800 --> 00:03:32.640
+vai ser o deployment da minha aplicação web.
+
+43
+00:03:32.900 --> 00:03:33.360
+Beleza?
+
+44
+00:03:33.640 --> 00:03:37.760
+E aqui eu vou ter o service da minha aplicação web.
+
+45
+00:03:38.060 --> 00:03:40.820
+Então, eu estou agora fazendo o deployment
+
+46
+00:03:40.820 --> 00:03:42.800
+de um banco de dados MongoDB
+
+47
+00:03:42.800 --> 00:03:45.240
+e também da aplicação que vai consumir ele.
+
+48
+00:03:45.780 --> 00:03:49.920
+Fazendo dessa forma aqui, do jeito que está o deployment,
+
+49
+00:03:50.200 --> 00:03:55.260
+eu não tenho controle sobre a criação desses objetos.
+
+50
+00:03:55.600 --> 00:03:56.960
+E aí eu posso ter um problema.
+
+51
+00:03:56.960 --> 00:03:57.460
+Por quê?
+
+52
+00:03:57.840 --> 00:04:02.340
+O MongoDB pode ser criado antes da aplicação web.
+
+53
+00:04:02.740 --> 00:04:05.880
+E aí como é que a aplicação vai popular e consultar
+
+54
+00:04:05.880 --> 00:04:08.200
+as informações? Não dá certo,
+
+55
+00:04:08.300 --> 00:04:10.020
+né? Então, eu preciso
+
+56
+00:04:10.020 --> 00:04:12.400
+garantir que o MongoDB
+
+57
+00:04:12.400 --> 00:04:14.000
+e o service aqui do
+
+58
+00:04:14.000 --> 00:04:16.020
+MongoDB, eles vão ser criados
+
+59
+00:04:16.020 --> 00:04:18.420
+antes. É aí que entra o
+
+60
+00:04:18.420 --> 00:04:20.520
+SyncWave, porque aí eu consigo
+
+61
+00:04:20.520 --> 00:04:22.260
+controlar a ordem
+
+62
+00:04:22.260 --> 00:04:23.960
+dessas execuções.
+
+63
+00:04:24.240 --> 00:04:27.560
+E aí como é que eu faço isso da mesma forma que
+
+64
+00:04:27.560 --> 00:04:37.640
+eu fiz com o Hulk eu vou ter aqui uma a notation para adicionar aqui no meu objeto Então vamos lá
+
+65
+00:04:37.640 --> 00:04:55.120
+vou botar aqui a notations certo e a notícia é claro que vai ser diferente, não vai ser a mesma. Eu vou colocar aqui, argo cd.argo proj.io barra syncwave.
+
+66
+00:04:55.440 --> 00:04:57.220
+Dessa forma aqui.
+
+67
+00:04:57.220 --> 00:04:59.500
+Opa, faz certo que dá certo.
+
+68
+00:05:00.140 --> 00:05:03.660
+Barra, io barra syncwave.
+
+69
+00:05:04.000 --> 00:05:04.960
+Dessa forma aqui.
+
+70
+00:05:05.520 --> 00:05:06.980
+E aí, dois pontos.
+
+71
+00:05:07.300 --> 00:05:11.080
+Eu vou colocar aqui agora a ordem que eu quero que ele execute.
+
+72
+00:05:11.640 --> 00:05:14.280
+E como é que eu consigo controlar essa ordem?
+
+73
+00:05:14.400 --> 00:05:18.080
+Eu vou colocar aqui um número, vou botar aqui, por exemplo, menos um,
+
+74
+00:05:18.080 --> 00:05:22.800
+e quando o ArgoCd vai criar os meus objetos,
+
+75
+00:05:23.260 --> 00:05:25.660
+ele pega aqui essa annotation,
+
+76
+00:05:25.960 --> 00:05:27.200
+pega aqui os valores,
+
+77
+00:05:27.780 --> 00:05:31.340
+e ele vai executando do menor para o maior.
+
+78
+00:05:31.880 --> 00:05:32.300
+Certo?
+
+79
+00:05:32.560 --> 00:05:35.940
+Então, ele sempre vai fazer a execução dessa forma,
+
+80
+00:05:36.080 --> 00:05:38.700
+pegando do menor e indo para o maior.
+
+81
+00:05:39.040 --> 00:05:41.200
+Então, se eu botar aqui "-1",
+
+82
+00:05:41.200 --> 00:05:43.780
+e colocar aqui "-1",
+
+83
+00:05:50.600 --> 00:05:56.140
+aqui menos um e colocar aqui menos um aqui na no meu service aqui do MongoDB que eu também tem que garantir que ele execute primeiro eu sei que esses dois vão ser criados primeiro
+
+84
+00:05:56.140 --> 00:06:06.240
+a eu quero agora que a aplicação web e o service da aplicação web sejam criados depois que eu vou fazer eu vou botar um valor maior
+
+85
+00:06:06.240 --> 00:06:14.040
+do que menos um posso botar aqui 0 fabrício posso colocar aqui é 0 e 1 na no
+
+86
+00:06:14.040 --> 00:06:19.120
+mongol db posso botar no mundo de b0 e depois botar um aqui pode não tem
+
+87
+00:06:19.120 --> 00:06:25.800
+problema o que você tem que fazer é garantir que a ordem vai ser executada do menor para o maior.
+
+88
+00:06:26.060 --> 00:06:32.180
+Sabendo disso, você consegue ter o controle total sobre a criação dos seus objetos.
+
+89
+00:06:32.180 --> 00:06:37.820
+Então eu venho aqui, Annotation, aqui a mesma coisa, certo?
+
+90
+00:06:38.280 --> 00:06:42.300
+E aí eu vou vir aqui e vou subir esse cara.
+
+91
+00:06:42.900 --> 00:06:45.960
+Vou adicionar aqui. Cube CTR.
+
+92
+00:06:46.720 --> 00:06:47.320
+Apply.
+
+93
+00:06:47.940 --> 00:06:48.900
+Ih, que Cube CTR?
+
+94
+00:06:49.740 --> 00:06:51.520
+Vou fazer aqui o commit.
+
+95
+00:06:51.700 --> 00:06:53.320
+Olha a minha cabeça doida.
+
+96
+00:06:53.800 --> 00:06:54.440
+Vou vir aqui.
+
+97
+00:06:55.440 --> 00:06:58.080
+Review de filmes.
+
+98
+00:06:59.840 --> 00:07:01.320
+Aí eu vou subir.
+
+99
+00:07:01.500 --> 00:07:02.600
+Olha a cabeça doida.
+
+100
+00:07:03.240 --> 00:07:03.720
+Vamos lá.
+
+101
+00:07:04.000 --> 00:07:05.440
+Agora sim, subir aqui.
+
+102
+00:07:06.000 --> 00:07:08.120
+E aí agora sim, eu vou...
+
+103
+00:07:08.120 --> 00:07:09.860
+Deixa eu vir aqui para a tela inicial.
+
+104
+00:07:10.440 --> 00:07:14.460
+Eu vou vir aqui e vou executar.
+
+105
+00:07:14.460 --> 00:07:15.460
+Cube CTL.
+
+106
+00:07:16.340 --> 00:07:17.020
+Apply.
+
+107
+00:07:17.500 --> 00:07:18.480
+Menos F.
+
+108
+00:07:19.580 --> 00:07:20.380
+App.
+
+109
+00:07:21.540 --> 00:07:22.060
+Review.
+
+110
+00:07:22.260 --> 00:07:22.480
+Opa.
+
+111
+00:07:24.260 --> 00:07:26.200
+Web. Web App.
+
+112
+00:07:26.780 --> 00:07:27.140
+Certo?
+
+113
+00:07:27.520 --> 00:07:28.580
+Executo aqui.
+
+114
+00:07:29.320 --> 00:07:29.560
+Olha lá.
+
+115
+00:07:29.660 --> 00:07:30.240
+Beleza.
+
+116
+00:07:30.560 --> 00:07:30.800
+Olha lá.
+
+117
+00:07:30.960 --> 00:07:31.640
+Ele vai...
+
+118
+00:07:31.640 --> 00:07:31.980
+Opa.
+
+119
+00:07:32.800 --> 00:07:33.480
+Caramba.
+
+120
+00:07:33.860 --> 00:07:34.060
+Aqui.
+
+121
+00:07:34.180 --> 00:07:36.720
+Ele vai começar a fazer a sincronização.
+
+122
+00:07:37.340 --> 00:07:38.080
+Vamos ver aqui.
+
+123
+00:07:38.580 --> 00:07:39.640
+Ele fazendo.
+
+124
+00:07:40.360 --> 00:07:41.220
+Deixa eu ver aqui.
+
+125
+00:07:41.800 --> 00:07:42.260
+Opa.
+
+126
+00:07:42.580 --> 00:07:43.140
+Deu ruim.
+
+127
+00:07:43.140 --> 00:07:46.060
+Deixa eu ver aqui o que aconteceu
+
+128
+00:07:46.060 --> 00:07:52.660
+a a putz faz certo que dá certo né eu tenho que colocar aqui na verdade eu
+
+129
+00:07:52.660 --> 00:07:58.720
+botei aqui o eu estou trabalhando com um número na mas na verdade aqui eu tenho
+
+130
+00:07:58.720 --> 00:08:07.020
+que colocar é string certo então eu deletar aqui de novo.
+
+131
+00:08:09.360 --> 00:08:10.160
+Deixa eu deletar aqui, delete.
+
+132
+00:08:10.740 --> 00:08:11.140
+Beleza.
+
+133
+00:08:12.720 --> 00:08:12.880
+Não vou cortar isso aqui do vídeo,
+
+134
+00:08:15.660 --> 00:08:16.140
+porque, cara, é importante vocês verem esses erros.
+
+135
+00:08:18.300 --> 00:08:18.500
+Aqui, vou botar aqui, na verdade,
+
+136
+00:08:21.160 --> 00:08:22.740
+eu tenho que botar aspas porque é string.
+
+137
+00:08:24.840 --> 00:08:28.340
+Ah, mas você está botando o número, beleza, mas aqui no YAML ele vai trabalhar
+
+138
+00:08:28.340 --> 00:08:47.960
+com string. Então vem aqui, beleza, vou botar aqui, faz certo que dá certo, regra de ouro vamos lá aqui ó fiz o comitê e agora eu vou executar de
+
+139
+00:08:47.960 --> 00:08:51.440
+novo deixou só voltar aqui pra tela de
+
+140
+00:08:51.440 --> 00:08:58.100
+applications ok agora eu venho aqui executo e agora eu
+
+141
+00:08:58.100 --> 00:09:05.160
+venho pra cá vamos ver aqui ó a lá ele cria primeiro o MongoDB Service. Olha lá.
+
+142
+00:09:05.420 --> 00:09:08.360
+Está criando aqui o deploy.
+
+143
+00:09:08.620 --> 00:09:11.860
+E você vê que ele espera o deploy estar pronto.
+
+144
+00:09:12.180 --> 00:09:18.320
+Então, ele só vai criar a minha aplicação web quando o MongoDB estiver funcionando.
+
+145
+00:09:18.320 --> 00:09:28.300
+E aí, eu consigo consultar o MongoDB, popular o MongoDB e utilizar a aplicação da forma correta.
+
+146
+00:09:28.300 --> 00:09:32.680
+Então, com um pequeno ajuste, você vê que é um ajuste muito simples,
+
+147
+00:09:33.280 --> 00:09:37.560
+especificando aqui o seu 5-Wave, colocando na ordem correta,
+
+148
+00:09:38.060 --> 00:09:43.300
+você consegue fazer o deploy correto, eficiente da sua aplicação.
+
+149
+00:09:44.040 --> 00:09:46.060
+Você não vai ter problema em
+
+150
+00:09:46.060 --> 00:09:53.560
+relação ao uso da aplicação na e os estágios que são necessários para criar
+
+151
+00:09:53.560 --> 00:09:57.580
+os objetos então aqui ó ele vai aqui já está
+
+152
+00:09:57.580 --> 00:10:02.520
+populando que já está o hotend potatoes aí ó já tá aqui a minha aplicação
+
+153
+00:10:02.520 --> 00:10:09.580
+funcionando garantindo que o banco de dados dados foi criado antes de rodar a aplicação.
+
+154
+00:10:09.800 --> 00:10:14.020
+E aí eu sei que a aplicação não vai ter problema na hora de inicializar.
+
+155
+00:10:14.500 --> 00:10:21.160
+Então é muito importante você entender o conceito do Sync Phase e do Sync Wave,
+
+156
+00:10:21.160 --> 00:10:29.620
+que você vê que são pequenos ajustes, pequenas diferenças que você faz na hora de configurar o Argo CD,
+
+157
+00:10:29.920 --> 00:10:33.280
+as suas applications, mas que vão fazer toda a diferença
+
+158
+00:10:33.280 --> 00:10:37.560
+para a sua aplicação funcionar e se comportar da maneira correta.
+
+159
+00:10:37.920 --> 00:10:41.140
+Então, pega esse capítulo, exercita, revisa,
+
+160
+00:10:41.420 --> 00:10:44.160
+pega a sua aplicação, coloca para ser executada,
+
+161
+00:10:44.320 --> 00:10:45.340
+troca as ordens,
+
+162
+00:10:45.740 --> 00:10:48.800
+bota uma ordem que vai ter problema para você ver acontecendo,
+
+163
+00:10:48.940 --> 00:10:51.360
+para você dominar esses conceitos.
+

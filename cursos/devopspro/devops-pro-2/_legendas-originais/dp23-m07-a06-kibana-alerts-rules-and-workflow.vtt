@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:01.680 --> 00:00:05.700
+Fala pessoal, bem -vindos a mais uma aula e nessa aula falaremos sobre
+
+2
+00:00:05.700 --> 00:00:08.540
+o nosso sistema de notificação dentro do Elastic Stack,
+
+3
+00:00:08.740 --> 00:00:11.540
+vulgo Kibana Alerts, tá bom?
+
+4
+00:00:11.680 --> 00:00:14.940
+O Kibana Alerts é justamente agora a nossa feature que
+
+5
+00:00:14.940 --> 00:00:16.960
+a gente vai utilizar no Kibana para poder fazer
+
+6
+00:00:16.960 --> 00:00:21.360
+o envio de notificações para sistemas externos quando determinados
+
+7
+00:00:21.360 --> 00:00:24.860
+alertas forem criados a partir de alguns determinados free shows.
+
+8
+00:00:25.600 --> 00:00:31.140
+Então... Para que a gente comece a entender o que são os Kibana Alerts, como é que eles funcionam,
+
+9
+00:00:31.180 --> 00:00:33.600
+a gente primeiro precisa entender o que são as Rules,
+
+10
+00:00:33.920 --> 00:00:35.820
+que são justamente as nossas regras,
+
+11
+00:00:35.840 --> 00:00:40.640
+elas que vão criar os alertas, elas que vão ter uma ação configurada,
+
+12
+00:00:40.680 --> 00:00:41.980
+elas que vão ser esqueduladas,
+
+13
+00:00:42.020 --> 00:00:46.060
+elas são os objetos principais que nós vamos utilizar aqui dentro desse contexto.
+
+14
+00:00:46.620 --> 00:00:56.730
+Então vamos lá, primeiramente vamos entender o que são essas Rules. E ações.
+
+15
+00:00:57.510 --> 00:01:02.350
+Condições. O que precisa ser detectado? É justamente o nosso threshold, tá bom?
+
+16
+00:01:02.590 --> 00:01:05.670
+Aqui a agenda é quando ou com que frequência
+
+17
+00:01:05.670 --> 00:01:08.350
+as verificações de detecção devem ser executadas.
+
+18
+00:01:08.690 --> 00:01:13.210
+E as ações é o que acontece quando uma condição é detectada com sucesso.
+
+19
+00:01:13.350 --> 00:01:16.870
+Tá bom? Então, esse é o... Corta.
+
+20
+00:01:18.990 --> 00:01:21.450
+Essa é a premissa de como uma rule funciona,
+
+21
+00:01:21.670 --> 00:01:25.710
+ela precisa desses três componentes principais. Então vamos lá,
+
+22
+00:01:25.770 --> 00:01:28.210
+vamos tentar utilizar um exemplo para tentar identificar
+
+23
+00:01:28.210 --> 00:01:32.350
+como funciona o comportamento dessas rules. Então vamos lá,
+
+24
+00:01:32.450 --> 00:01:36.710
+quando a gente está monitorando os servidores, essa questão... Por exemplo,
+
+25
+00:01:36.750 --> 00:01:39.710
+a gente precisa verificar se o uso médio de CPU está ou
+
+26
+00:01:39.710 --> 00:01:44.090
+não acima de 90 % em cada servidor nos últimos dois minutos.
+
+27
+00:01:44.570 --> 00:01:48.170
+Então, essa daqui é a nossa condição. Então,
+
+28
+00:01:48.250 --> 00:01:51.630
+aqui é que a gente vai definir exatamente qual é a regra que vai ter que
+
+29
+00:01:51.630 --> 00:01:54.230
+ser verificada de tempos em tempos para que a
+
+30
+00:01:54.230 --> 00:01:56.750
+gente tenha uma visibilidade maior do nosso ambiente.
+
+31
+00:01:56.990 --> 00:02:00.050
+Nesse caso aqui, a gente está fazendo monitoramento do uso de CPU.
+
+32
+00:02:00.870 --> 00:02:03.970
+Então... Agora vem a questão da agenda, que é o schedule,
+
+33
+00:02:04.290 --> 00:02:08.250
+que é justamente de quanto em quanto tempo que isso vai ser verificado.
+
+34
+00:02:08.530 --> 00:02:11.190
+Então aqui eu quero verificar a cada minuto.
+
+35
+00:02:11.270 --> 00:02:14.830
+Então a cada minuto, essa rule vai executar uma checagem,
+
+36
+00:02:14.850 --> 00:02:16.670
+ela vai executar por debaixo dos planos uma query
+
+37
+00:02:16.670 --> 00:02:18.710
+nos dados que estão sendo armazenados no Elasticsearch,
+
+38
+00:02:18.850 --> 00:02:21.350
+para verificar se existem documentos,
+
+39
+00:02:21.350 --> 00:02:24.670
+se existem eventos que estão batendo esse threshold definido,
+
+40
+00:02:24.670 --> 00:02:26.610
+essa condição que foi definida na rule.
+
+41
+00:02:27.210 --> 00:02:31.510
+Caso esteja, a gente precisa tomar alguma ação. Nesse caso aqui, nesse exemplo,
+
+42
+00:02:31.650 --> 00:02:34.770
+a ação é o envio de uma mensagem de e
+
+43
+00:02:34.770 --> 00:02:41.390
+-mail via SMTP com o assunto CPU em aquele mustache variable,
+
+44
+00:02:41.670 --> 00:02:45.110
+justamente onde vai ser substituído o nome do servidor que está com alto uso
+
+45
+00:02:45.110 --> 00:02:48.210
+de CPU e qual que é o uso de CPU atual dele.
+
+46
+00:02:48.730 --> 00:02:52.010
+Então, é assim que funciona a lógica por detrás de uma rule.
+
+47
+00:02:52.130 --> 00:02:54.610
+Essa é a lógica básica, mas agora vamos fazer o seguinte.
+
+48
+00:02:55.570 --> 00:02:58.410
+Melhor do que entender simplesmente o funcionamento básico da rule,
+
+49
+00:02:58.530 --> 00:03:02.010
+é tentar entender qual é o fluxo que o Kibana segue aqui,
+
+50
+00:03:02.050 --> 00:03:06.930
+de ponta a ponta, até que essa ação seja disparada. Então vamos lá.
+
+51
+00:03:07.500 --> 00:03:11.700
+Vamos tentar analisar melhor aqui esse nosso caso de uso. Então vamos lá,
+
+52
+00:03:11.700 --> 00:03:14.300
+o primeiro passo é que a gente tem os dados sendo ingeridos no Logstash.
+
+53
+00:03:14.680 --> 00:03:18.380
+Aqui no nosso exemplo, no decorrer das aulas que nós seguimos,
+
+54
+00:03:18.500 --> 00:03:21.320
+seriam, por exemplo, os nossos logs que estão sendo ingeridos,
+
+55
+00:03:21.380 --> 00:03:23.820
+as nossas métricas de servidor ou de Kubernetes,
+
+56
+00:03:24.200 --> 00:03:26.240
+ou até mesmo os nossos traces de APM,
+
+57
+00:03:26.260 --> 00:03:28.960
+tá bom? Então, aqui são os dados ingeridos. Legal.
+
+58
+00:03:29.800 --> 00:03:32.400
+Outra coisa, eu vou precisar criar uma definição de uma rule,
+
+59
+00:03:32.520 --> 00:03:35.420
+que é justamente onde eu vou definir esses pontos que eu mencionei acima,
+
+60
+00:03:35.480 --> 00:03:37.540
+que são as nossas conditions, schedule,
+
+61
+00:03:37.900 --> 00:03:42.120
+aqui o index que vai ser utilizado como origem, e também as nossas actions,
+
+62
+00:03:42.260 --> 00:03:44.460
+as nossas ações que vão ser tomadas a partir do momento
+
+63
+00:03:44.460 --> 00:03:50.120
+que alguma dessas rules mede com a condição que foi definida. Legal.
+
+64
+00:03:51.040 --> 00:03:52.340
+Terceira coisa, schedule,
+
+65
+00:03:52.580 --> 00:03:57.410
+que é de quanto em quanto tempo essa rule vai ser executada para... pegar esses dados,
+
+66
+00:03:57.490 --> 00:03:59.850
+analisar esses dados que estão sendo armazenados no Elasticsearch
+
+67
+00:03:59.850 --> 00:04:02.350
+e tomar alguma ação por cima disso.
+
+68
+00:04:03.030 --> 00:04:05.230
+Legal. Aqui vai ser a query execution,
+
+69
+00:04:05.430 --> 00:04:10.190
+que é justamente qual vai ser a condição que nós vamos definir. Por debaixo dos panos,
+
+70
+00:04:10.190 --> 00:04:13.530
+nada mais vai ser do que uma query que vai ser executada no Elasticsearch.
+
+71
+00:04:13.870 --> 00:04:17.570
+Aí a gente tem algumas rules que vão abstrair a query que vai ser executada,
+
+72
+00:04:17.630 --> 00:04:21.530
+enquanto outras vão nos permitir ter a flexibilidade de nós mesmos definirmos
+
+73
+00:04:21.530 --> 00:04:27.500
+qual é a query que nós queremos executar para dar match naquela rule. Tá bom? Vamos lá.
+
+74
+00:04:28.280 --> 00:04:30.340
+Tenho minha condição, tenho meu schedule,
+
+75
+00:04:30.760 --> 00:04:32.960
+tenho minha definição da minha rule, tenho tudo isso.
+
+76
+00:04:33.040 --> 00:04:36.480
+O que vai ser feito agora? A partir do momento que essa rule executa,
+
+77
+00:04:36.480 --> 00:04:41.600
+ela vai dar uma dessas três condições aqui. Ela vai dar no alert,
+
+78
+00:04:41.820 --> 00:04:45.900
+ou seja, não deu match, não bateu o threshold definido na rule.
+
+79
+00:04:47.260 --> 00:04:48.980
+Active alert, ou seja,
+
+80
+00:04:49.040 --> 00:04:53.100
+nesse caso ele deu match com o que foi definido na rule. E recovered,
+
+81
+00:04:53.980 --> 00:04:58.380
+que é justamente um alerta que estava ativo e que agora não está mais ativo.
+
+82
+00:04:58.460 --> 00:05:00.120
+Legal, ele se recuperou.
+
+83
+00:05:00.460 --> 00:05:03.740
+E a partir disso, para cada um desses estados aqui de alert,
+
+84
+00:05:03.960 --> 00:05:05.540
+eu posso tomar alguma ação.
+
+85
+00:05:05.800 --> 00:05:07.860
+E essas ações são diversas,
+
+86
+00:05:07.860 --> 00:05:12.120
+porque dependem muito de qual conector eu vou estar utilizando para fazer uma ação.
+
+87
+00:05:12.160 --> 00:05:14.980
+Eu posso, por exemplo, enviar um e-mail. Caso,
+
+88
+00:05:14.980 --> 00:05:18.300
+por exemplo, um alerta seja ativo ou seja recuperado,
+
+89
+00:05:18.380 --> 00:05:20.540
+eu posso mandar uma mensagem no canal no Slack.
+
+90
+00:05:20.800 --> 00:05:24.860
+Eu posso conectar com um webhook para qualquer aplicação externa. Então, por exemplo,
+
+91
+00:05:24.900 --> 00:05:29.320
+é muito comum a gente ver situações de integrar isso daqui com um serviço Sinal.
+
+92
+00:05:29.380 --> 00:05:32.180
+Então, utilizar o webhook do serviço Sinal para criar um ticket
+
+93
+00:05:32.180 --> 00:05:35.700
+lá para que o time responsável atue no chamado.
+
+94
+00:05:36.180 --> 00:05:42.420
+Ou, por exemplo, outros sistemas de tickets, como, por exemplo, a questão de...
+
+95
+00:05:43.890 --> 00:05:45.610
+Salesforce, Zendesk, então a gente pode...
+
+96
+00:05:45.610 --> 00:05:48.570
+PagerDuty também pode ser muito utilizado nesse tipo de situação.
+
+97
+00:05:48.950 --> 00:05:51.050
+Então existem diversas aplicações,
+
+98
+00:05:51.050 --> 00:05:54.950
+diversas ações que podem ser tomadas aqui por acaso
+
+99
+00:05:54.950 --> 00:05:57.310
+uma alerta seja ativa ou até mesmo recuperada.
+
+100
+00:05:57.570 --> 00:05:58.630
+E por último,
+
+101
+00:05:58.730 --> 00:06:02.770
+A gente pode ver também toda a história de alertas que foram executados.
+
+102
+00:06:02.890 --> 00:06:06.410
+Então, todos esses alertas que foram recuperados,
+
+103
+00:06:06.430 --> 00:06:09.090
+que foram criados por si só, que foram disparados,
+
+104
+00:06:09.210 --> 00:06:13.330
+todos eles vão ser armazenados... E índices no Elasticsearch,
+
+105
+00:06:13.430 --> 00:06:17.770
+então eles são consultáveis para que a gente possa fazer um tracking de toda
+
+106
+00:06:17.770 --> 00:06:21.090
+a história e de como o nosso ambiente tem se comportado no decorrer do tempo.
+
+107
+00:06:21.410 --> 00:06:22.850
+Beleza? Pessoal,
+
+108
+00:06:22.850 --> 00:06:25.310
+essa aqui é a explicação sobre o Kibana Workflow aqui
+
+109
+00:06:25.310 --> 00:06:28.490
+referente aos Alerts e também sobre o que
+
+110
+00:06:28.490 --> 00:06:31.250
+são as Kibana Rules e como a gente vai entender
+
+111
+00:06:31.250 --> 00:06:34.270
+melhor o seu funcionamento no decorrer desse módulo.
+
+112
+00:06:34.630 --> 00:06:36.910
+Beleza, pessoal? Aguardo vocês na próxima aula.
+

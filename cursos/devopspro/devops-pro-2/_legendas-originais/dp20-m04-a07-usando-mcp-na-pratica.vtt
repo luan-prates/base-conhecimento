@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:20.910
+Bom, então agora que você já viu onde buscar os seus MCPs, vamos ver como fazer isso na prática. Eu vou mostrar aqui como configurar em algumas ferramentas, mas eu vou depois fazer aqui um exemplo prático utilizando o Cloud Code.
+
+2
+00:00:20.910 --> 00:00:48.190
+Ah, Fabrício, não utilizo o CodeCode, utilizo, sei lá, o Cursor, o Gemini CLI, utilizo outra ferramenta. Não tem problema. O importante aqui é que você veja como fazer a configuração do MCPServer aqui nas principais ferramentas. Caso a ferramenta que você use não esteja aqui, cara, eu tenho certeza que a documentação da ferramenta vai mostrar como configurar o MCP
+
+3
+00:00:48.190 --> 00:01:05.220
+E o prompt que eu vou mostrar aqui no final, ele pode ser utilizado em qualquer ferramenta. Vai ter ali sempre o mesmo resultado? Provavelmente não, porque tem também as questões da ferramenta, depende do modelo que você tá utilizando,
+
+4
+00:01:05.220 --> 00:01:21.170
+mas você vai ter ali exemplos bem parecidos. Inclusive, fica uma dica pra você testar as ferramentas de A, as ferramentas que você quer utilizar, cria um prompt, testa o mesmo prompt com os mesmos recursos
+
+5
+00:01:21.170 --> 00:01:39.370
+com os mesmos MCPs em todas as ferramentas e ver qual vai retornar o melhor resultado. Dessa forma, você consegue ver qual ferramenta vai te atender melhor. Fechado? Beleza! Então, antes da gente começar a ver as ferramentas, eu falei aqui pra vocês o que?
+
+6
+00:01:39.370 --> 00:02:00.450
+que o mcp ele roda deixa eu voltar aqui no gráfico o mcp ele roda com o mcp host que vai ser a minha aplicação dentro dela vai ser criado o client mcp e eu vou ter aqui o servidor mcp que vai conectar no kubernetes no prometheus no
+
+7
+00:02:00.450 --> 00:02:17.680
+Enfim, em qualquer coisa. E eu falei também que esse servidor MCP, ele é um processo, ele é uma nada mais, nada menos do que uma aplicação, que vai ser executada de forma remota, que você vai acessar via HTTP,
+
+8
+00:02:17.680 --> 00:02:44.970
+ou de forma local que você vai utilizar o STDIO, comunicando via input e output. Aqui, nessa aula, a gente vai utilizar o STDIO, certo? Pô, Fabrício, legal, mas se a gente vai rodar local, se a gente vai rodar esse cara via STDIO, eu tenho que me preocupar com o meu ambiente de execução.
+
+9
+00:02:44.970 --> 00:03:05.230
+pô vamos ver aqui um exemplo um dos que a gente vai utilizar vai ser o kubernetes então vamos ver aqui ó deixa eu até pegar aqui o kubernetes se a gente olhar aqui o repositório o kubernetes ele é desenvolvido vamos ver aqui ó em typescript então eu preciso ter o
+
+10
+00:03:05.230 --> 00:03:21.670
+O Node instalado, eu preciso ter aqui o TypeScript instalado para fazer a transpiração e depois executar. Ou seja, eu tenho que me preocupar com o gerenciamento dos recursos para rodar esse MCP Server.
+
+11
+00:03:21.670 --> 00:03:39.760
+É verdade, você teria que cuidar desse gerenciamento, mas qual é a tecnologia utilizada para executar processos de uma forma isolada que eu posso utilizar aqui para executar
+
+12
+00:03:40.000 --> 00:04:02.580
+esse esse meu mcp server esse meu processo eu vou utilizar o docker então aqui se você reparar no projeto eu tenho aqui ó um docker file então eu poderia pegar esse projeto construir uma imagem subir para o meu repositório e consumir sem problema nenhum
+
+13
+00:04:02.580 --> 00:04:21.160
+ou eu posso utilizar ele já disponível no Docker Hub. Se eu vir aqui, hub.docker.com, eu já tenho esse projeto lá no Docker Hub. Então, por exemplo, se eu vir aqui, mcp kubernetes, olha lá.
+
+14
+00:04:21.590 --> 00:04:39.180
+esse mcp kubernetes aqui é o mesmo projeto que a gente viu ali no repositório então eu posso utilizar esse cara aqui eu posso já utilizar essa imagem aqui beleza para fazer a criação
+
+15
+00:04:39.180 --> 00:05:01.320
+do mcp server local, de forma isolada, independente da ferramenta que eu vou estar utilizando aqui. Cloud Code, Gemini CLI, Code Desktop e por aí vai. Eu posso utilizar esse cara. Nos próximos vídeos, nas próximas aulas, eu vou mostrar como utilizar isso conectado com o Docker Desktop, ok? Legal.
+
+16
+00:05:01.990 --> 00:05:22.040
+Vamos fazer aqui a configuração primeiro do meu MCP server do Kubernetes. Eu vou começar aqui utilizando a ferramenta que eu mais utilizo hoje, no momento que eu estou gravando aqui esse vídeo, que é o Cloud Code. O Cloud Code é uma ferramenta
+
+17
+00:05:22.040 --> 00:05:49.770
+criado pela Antropic, pela mesma empresa que tem o Cloud AI, que criou o Cloud SONET, Cloud OPUS e por aí vai, que inclusive criou o MCP. Então, o Cloud Code é uma ferramenta voltada para desenvolvimento e uso de inteligência artificial, ou seja, ele é uma ferramenta que eu vou utilizar um agente de IA para me ajudar a criação
+
+18
+00:05:49.770 --> 00:06:10.390
+de código, mas não é só a criação de código. Eu posso utilizar também o Cloud Code para me auxiliar no fluxo DevOps, criando uma conexão com o cluster Kubernetes, fazendo análise, executando comandos. Eu posso utilizar o Cloud Code também para gerar Pipeline, que Pipeline também é código,
+
+19
+00:06:10.390 --> 00:06:40.370
+Mas não é só isso. Você pode utilizar o Cloud Code, cara, para diversas operações diferentes. Eu utilizo o Cloud Code também para criar resumo de conteúdo, para fazer análise de texto e por aí vai, cara. É uma ferramenta de IA que você conecta ao MCP. Ela é mais focada em desenvolvimento, mas, cara, você tendo aqui a manha, usando aqui os Paranalways, você consegue utilizar para várias outras coisas, beleza? E eu vou utilizar ele aqui primeiro.
+
+20
+00:06:40.370 --> 00:06:55.440
+Então primeiro, o que eu vou fazer aqui para configurar o meu MCP Server? Eu vou acessar o arquivo de configuração do Cloud Code. Então eu vou abrir aqui o meu terminal, certo?
+
+21
+00:06:55.440 --> 00:07:16.710
+aqui. No meu caso, eu estou utilizando o WSL dentro do Windows, que é na verdade uma distribuição Ubuntu. E é claro, eu já tenho o Cloud Code instalado na minha máquina. Eu não vou entrar aqui na configuração do Cloud Code e por aí vai, mas
+
+22
+00:07:16.710 --> 00:07:35.690
+é só você seguir aqui ó a documentação e fazer a instalação basicamente você vai executar um comando npm install para fazer a instalação e um outro ponto importante você precisa ter aqui um plano do cloud pra você utilizar
+
+23
+00:07:35.690 --> 00:07:57.580
+certo você olhar aqui ó em pricing você vai ter um overview aqui do valor certo você tem aqui uma camada gratuita que você pode utilizar mas eu não tenho certeza se essa camada que gratuita ela dá acesso ao cloud code olha aqui nesse momento se você olhar não dá certo
+
+24
+00:07:57.580 --> 00:08:26.690
+em alguns momentos a Antropic libera esse acesso ao Cloud Code na camada gratuita. Tem alguns momentos que ela vai lá e fala que quer uma degustação, ela coloca aqui, mas fica de olho se você quiser testar no gratuito, mas aqui com essa conta pró de 17 dólares você consegue já ter acesso ao Cloud Code. Fabrício,
+
+25
+00:08:26.690 --> 00:08:43.410
+Essa conta Pro, ela atende as necessidades de uso do Cloud Code? De uma forma geral sim. Você vai poder utilizar aqui de uma forma bem eficiente, você vai conseguir utilizar bastante sem estourar a cota.
+
+26
+00:08:43.410 --> 00:09:07.780
+E também se estourar a cota, você consegue esperar ali algumas horas e eles vão lá e liberam de novo pra você utilizar. Caso seja necessário, você pode utilizar também a conta de 100 dólares, tá? Que é o max aqui de 100 dólares e depois tem um outro que é um valor acima também, tá? De uma forma geral, o PRO vai te atender, certo? Então, beleza.
+
+27
+00:09:07.780 --> 00:09:35.000
+Tem aqui instalado, já tem ali a sua conta, autenticou, tudo certo. Agora, como é que eu faço para adicionar um MCPServer? Para fazer a adição do MCPServer, o que eu vou ter que fazer? Eu vou ter que fazer aqui a abertura do arquivo de configuração. Para isso, eu vou fazer o seguinte, eu vou abrir aqui em code, barra, aqui o meu diretório home,
+
+28
+00:09:35.000 --> 00:09:50.100
+E eu vou acessar aqui o arquivo cloud.json. Esse é o arquivo de configuração do Cloud Code, certo? E aí ele abriu aqui num outro diretório, certo?
+
+29
+00:09:50.490 --> 00:10:19.560
+beleza deixa eu abrir aqui melhor no outro diretório não no outro terminal aqui na minha outra janela e aí esse cara aqui é o meu arquivo de configuração se a gente olhar aqui embaixo cadê ó aqui embaixo cadê cadê cadê cadê ó aqui embaixo eu tenho uma sessão que é a sessão deixa eu botar aqui um ctrl f mcp servers aqui ó
+
+30
+00:10:19.900 --> 00:10:44.540
+Mas não é esse aqui não. É lá no final. Deixa eu ver aqui ó. Cadê? Aqui. Cadê? Cadê? Cadê? Lá no final. Cadê? Tá aqui ó. MCP Servers. Aqui ó. Eu tenho os servidores MCPs aqui configurados. Se você reparar ó. Eu já tenho alguns aqui configurados no meu Cloud Code.
+
+31
+00:10:44.540 --> 00:11:11.150
+E aí, olha como é que é feita a configuração. Dentro aqui do MCPServers, eu vou ter uma lista de vários MCPs. E aí, o MCP vai ter o nome, que no caso aqui eu botei Kubernetes, e aí dentro dele eu vou ter o comando, que é o comando de inicialização, e os argumentos que eu vou utilizar. Então, todo o MCPServer é um processo,
+
+32
+00:11:11.560 --> 00:11:21.530
+Toda vez que eu for utilizar um MCP Server na minha ferramenta, eu vou dizer pra minha ferramenta como inicializar esse MCP Server.
+
+33
+00:11:21.750 --> 00:11:42.550
+Então aqui ó, o que que eu tô fazendo? Eu tô dizendo que esse mcpserver é um comando doc, por isso que eu vou executar ele em containers, mas se eu quiser rodar local utilizando lá o npm ou o comando node pra poder executar, poderia, mas aqui no caso eu vou utilizar o doc.
+
+34
+00:11:42.550 --> 00:11:58.160
+E aí eu vou colocar aqui o comando de inicialização, que vai ser o docker, run, porque eu vou executar aqui a execução de um container, e aí é que eu vou passar os parâmetros. Toda vez que você for utilizar um MCP server com um docker,
+
+35
+00:11:58.160 --> 00:12:21.670
+você tem que passar aqui essa flag "-i", para ele ser executado em modo interativo, para que eu consiga interagir com o I.O. do meu container docker, ok? Aqui eu estou colocando esse "-rm", para quê? Para que toda vez que eu terminar de executar o meu Cloud Code, ele mata ali o meu container.
+
+36
+00:12:21.670 --> 00:12:47.250
+E aí, aqui é um ponto muito importante no caso do Kubernetes. Como o MCP Server de Kubernetes vai precisar do kubectl para poder executar a interação com o Kubernetes, eu preciso que, dentro do meu container, eu tenha o kubectl. E aí, para isso, o que eu vou fazer? Eu vou utilizar aqui o volume.
+
+37
+00:12:47.680 --> 00:13:17.360
+Certo? Então, eu estou mapeando aqui o volume da minha máquina local. Se a gente olhar aqui no terminal, o que tem? Deixa eu ver aqui. O que tem aqui? Ls. Eu tenho ali o meu arquivo de configuração, o meu kubeconfig. E aí, o que eu vou fazer? Eu vou mapear o meu kubeconfig para dentro do meu container. Certo? E aí, dessa forma, o mcpserver
+
+38
+00:13:17.360 --> 00:13:44.360
+ele vai ter acesso aqui ao meu cluster Kubernetes. Aqui embaixo eu tenho o Prometheus também configurado, sendo executado em containers, e aí aqui no caso eu tenho a variável de ambiente Prometheus URL, que é a URL do Prometheus. Esse cara nem tá funcionando porque eu não tô utilizando nesse momento. Agora, olha só que legal, depois eu já vi que eu vou ter que mudar aqui, mas não tem problema.
+
+39
+00:13:44.360 --> 00:14:06.770
+Olha só que legal. Aqui eu tenho o Context 7 configurado já. O Context 7, aquele MCP Server que consulta a documentação de diversas bibliotecas e diversas ferramentas. Só que você percebe que aqui eu estou utilizando o STD.IO. Eu estou executando a minha aplicação, ou melhor, o meu MCP Server,
+
+40
+00:14:06.770 --> 00:14:22.830
+local o do kubernetes aqui o do context 7 eu tô executando remotamente eu tô acessando remotamente lá o mcp do context 7 e aí esse caso aqui você vê que eu boto o type
+
+41
+00:14:22.830 --> 00:14:40.100
+que é http, estou dizendo o acesso é via http, a url e aqui no caso eu tenho que passar esse api key, como é que eu faço para pegar esse api key? se você entrar aqui em context7.com
+
+42
+00:14:40.550 --> 00:15:09.660
+você vai ver que tem aqui ó pra você logar aqui ó sign in e aí você coloca aqui seu usuário e tudo mais você consegue criar essa chave de API lá pra você pra você acessar eu vou deixar esse arquivo JSON sem o Prometheus disponível aí pra você acessar e fazer a configuração certo então você vai poder pegar aqui copiar e colar essa estrutura aqui dentro certo
+
+43
+00:15:09.660 --> 00:15:32.160
+Fabrício, é só isso? É só mudar um arquivo de configuração? É exatamente isso. O que vai diferenciar é de ferramenta para ferramenta. Onde cada ferramenta vai ter essa configuração. E aí, se você reparar, deixa eu abrir aqui o meu docker desktop, e aí você vai ver
+
+44
+00:15:33.000 --> 00:15:45.790
+que quando eu executar o meu Cloud Code, ele vai abrir ali os containers dos meus MCPs, fora o do Context Seven que ele vai acessar.
+
+45
+00:15:46.210 --> 00:16:08.500
+remotamente então eu venho aqui ó cria e aí eu vou botar o cloud ele vai inicializar beleza era aqui ó ele já inicializou certo e aí se a gente vir aqui ó contêineres ele vai começar a criar que os contêineres ver aqui para ele
+
+46
+00:16:09.300 --> 00:16:39.120
+aí tá aqui carregando ainda provavelmente mas eu posso ver aqui também ó aqui no cloud code eu posso vir aqui botar o mcp certo e aí eu vou ver aqui os mcps ah ele tá conectando ó o context-7 ele já conectou aqui ó no prometheus ele já conectou também no kubernetes ele não conectou porque ele não conectou vamos ver aqui ó você vê que ele tem aqui ó o container criado
+
+47
+00:16:39.120 --> 00:17:04.070
+certo aqui ó no caso o Prometheus beleza e aí no caso aqui o Kubernetes ele não foi porque vamos ver aqui vamos dar um reconect ele vai restartar vamos ver aqui o que que ele vai fazer é bom que vocês veem isso aqui na prática comigo vamos ver aí tá restartando vamos lá deixa eu ver aqui
+
+48
+00:17:04.330 --> 00:17:29.150
+E aí tá aqui restartando, vamos ver o que que houve. Pera aí... Ah lá! Aqui conectou e... Deu ruim de novo. Vamos fazer o seguinte. Eu vou tirar aí aqui, ó, troubleshoot. Eu vou tirar aqui o RM. E aí eu vou conectar aqui de novo. Vamos ver o que que tá acontecendo pra gente ver o erro.
+
+49
+00:17:30.480 --> 00:17:58.070
+Certo? Vamos lá. Falhou aqui em conectar. Opa! Opa! Vamos ver aqui, ó. Kubernetes, vamos ver o que aconteceu. Opa! Cadê aqui o container? Aqui no caso, A. Cadê aqui? Aqui no caso, vamos ver o ID. Ah! Container não está aqui, vamos ver.
+
+50
+00:17:59.490 --> 00:18:26.640
+docker container ls ls menos a ai não leu, eu acho que ele não leu deixa eu botar aqui que ele não leu o arquivo de configuração que eu atualizei né tirei aqui o rm vamos botar aqui de novo beleza vamos ver aqui ó ele conectou ele não matou lá o meu container vamos ver o que que houve aqui beleza a
+
+51
+00:18:26.950 --> 00:18:54.180
+deu aqui ó permissão negada aqui que acontece como eu fiz o mapeamento de volume provavelmente não tem permissão lá de acesso ao meu arquivo e aí é um ponto aqui importante né como eu tô trabalhando aqui com volume isso pode acontecer com vocês aí também eu nem vou cortar aqui do vídeo para vocês verem e resolverem aí caso aconteça como eu tô trabalhando aqui
+
+52
+00:18:54.180 --> 00:19:13.980
+com o Cloud Code conectando a ele via container, esse usuário aqui do container não tem acesso ao meu KubeConfig. O que eu vou fazer aqui? Eu vou voltar aqui com o rm e eu vou fazer aqui o seguinte, eu vou botar aqui um chmod, certo?
+
+53
+00:19:13.980 --> 00:19:43.150
+e vou dar aqui um acesso total ao meu arquivo kubeconfig. Certo? Ah, Fabrício, mas putz, isso é uma brecha de segurança e tal. Sim, é uma brecha de segurança. É um dos problemas que a gente tem quando trabalha com MCP, como eu falei antes. Algumas brechas acabam sendo abertas. Eu tenho que ter um controle disso. Aqui, no caso, eu vou dar acesso. Estou rodando local. Isso, para mim, não vai ser um problema.
+
+54
+00:19:43.150 --> 00:20:03.690
+Certo? Mas vamos lá. Close. Vamos lá. Vamos ver aqui. Agora ele vai funcionar. Vamos lá. Vamos ver se ele vai funcionar. Vou vir aqui em containers. Agora ele executou. Se eu vir aqui, barra mcp, ele
+
+55
+00:20:04.270 --> 00:20:22.170
+agora tá conectado. Então agora eu posso utilizar aqui com o Cloud Code, certo? Vou dar um CREATE e aí agora que eu configurei no Cloud Code, vamos fazer a configuração no Gemini CLI. O Gemini CLI
+
+56
+00:20:22.910 --> 00:20:52.040
+Ele é uma outra ferramenta de desenvolvimento conectado à inteligência artificial, um agente de codificação muito parecido com o Cloud Code. Só que o Gemini CLI foi criado pelo Google. E ele é um projeto open source diferente do Cloud Code. E no momento que eu estou gravando aqui, ele tem menos recursos que o Cloud Code. Então, o Cloud Code é mais completo.
+
+57
+00:20:52.040 --> 00:21:21.600
+Mas qual é a vantagem nesse momento aqui do Gemini CLI? Ele tem uma camada gratuita que permite aqui 60 requests por minutos e 100 requests por dia utilizando a sua conta pessoal do Google. Ele tem uma janela de contexto aqui de 1 milhão de tokens, certo? E você tem aqui suporte a MCP, ok? Aqui também tem todo o processo de instalação utilizando o npm install.
+
+58
+00:21:21.940 --> 00:21:49.380
+E aí, para utilizar o Gemini, é só executar aqui, Gemini, e aí ele vai abrir aqui o Gemini CLI. Vamos lá. Olha lá. Beleza. Ele conectou. Inclusive, ele está conectando aqui ao MCPServer. Como é que eu faço para configurar o MCPServer? Eu vou vir aqui também, vou abrir o VSCode, e vou abrir o diretório
+
+59
+00:21:49.620 --> 00:22:12.530
+Gemini, certo? E aí eu vou ter aqui o diretório de configuração do Gemini, certo? Deixa eu aumentar aqui. E aí aqui ó, eu tenho o settings.json e aí aqui ó, de cara, a gente tem o arquivo de configuração do Gemini CLI.
+
+60
+00:22:12.530 --> 00:22:41.570
+certo e aí você vê que é igualzinho a mcp servers, kubernetes, eu tenho aqui o comando docker, mesma coisa, o context7, mesma coisa, então basicamente a configuração é sempre muito parecida, depende da ferramenta e aonde é o arquivo de configuração, beleza? E aí a gente consegue ver aqui ó, se eu botar aqui Gemini, eu consigo visualizar também aqui os mcps, barra
+
+61
+00:22:41.690 --> 00:23:05.520
+MCP, olha lá, eu tenho aqui a lista, ele vai listar aqui para mim os MCPs, olha lá. E aí aqui, olha só que legal, aqui já me dá mais detalhes, olha, ele fala as ferramentas que eu tenho, então, por exemplo, o BCTL Apply, o BCTL Create, tudo ele me mostra aqui, olha, todos os recursos que eu tenho aqui de cada MCP, certo?
+
+62
+00:23:05.790 --> 00:23:18.880
+Legal, então deixa eu sair aqui e aí agora vamos ver a próxima ferramenta. A próxima ferramenta que eu quero mostrar para você é o Cloud Desktop. O Cloud Desktop
+
+63
+00:23:19.410 --> 00:23:42.560
+Ele é uma ferramenta de IA também. Ele tem ali os seus recursos de IA. Só que o Cloud Desktop, ele é a ferramenta da Antropic para utilizar os modelos da Antropic diretamente numa interface parecida com o chat GPT. A interface é essa aqui. Vou pegar aqui, ó.
+
+64
+00:23:44.520 --> 00:24:12.330
+aqui ó esse carinha aqui ó o cloud desktop ele tem essa interface parecida com o chat gpt só que ele é executado aqui local instalado na minha máquina eu posso acessar também o cloud dessa forma que o cloud ai direto pela interface web aqui ó em cloud.ai
+
+65
+00:24:13.310 --> 00:24:34.910
+Aqui ó, eu tenho acesso a esse carinha também. Qual é a diferença? A diferença é que o MCP, ele só pode ser utilizado no Cloud AI Desktop. Então você precisa ter o Cloud Desktop instalado na sua máquina. E aí tem um problema.
+
+66
+00:24:34.910 --> 00:24:59.930
+O Cloud Desktop, no momento que eu tô gravando, ele só tem suporte a Windows e a Mac. Ele não tem hoje suporte a Linux. Então, se você quiser utilizar o Cloud AI no Linux, você não vai conseguir utilizar o MCP diretamente, porque ele não tem esse recurso disponível. E aí, beleza. Não tem jeito a limitação.
+
+67
+00:24:59.930 --> 00:25:29.180
+para fazer a configuração dos MCPs no Cloud AI você vai vir aqui ó no menu aqui em cima e aí aqui ó em ajuda deixa eu ver aqui peraí arquivo configurações e aí eu tenho aqui ó desenvolvedor e aí aqui ó eu tenho os meus MCPs que eu posso utilizar se eu vir aqui ó em editar configurações eu tenho aqui ó Cloud Desktop Config
+
+68
+00:25:29.530 --> 00:25:44.630
+e aí eu tenho aqui ó os mcps que eu posso configurar você vê que é a mesma coisa lá de configuração do arquivo mcpserver aqui ó você vai ver
+
+69
+00:25:44.700 --> 00:26:00.130
+que é o mesmo arquivo json que eu vou deixar disponível aí para vocês beleza então basicamente é arquivo json ok e aqui para gente encerrar a última ferramenta eu vou mostrar para vocês aqui
+
+70
+00:26:00.130 --> 00:26:27.580
+o cursor. O cursor, ele é uma ferramenta de codificação também. Ele tem uma diferença aqui em relação às outras que eu mostrei, porque ele não é uma ferramenta de terminal. Ele tem também uma versão de terminal, mas esse cara aqui, ele é um fork do VS Code. Então, o cursor, ele nada mais é do que um fork do VS Code com um agente de IA.
+
+71
+00:26:27.580 --> 00:26:55.680
+E aí para fazer a configuração dele também é tranquilo. Vem aqui em Code, certo? Vou vir aqui. Ou melhor, botei Code, né? Vir aqui, cursor. Vou abrir aqui. E aí a configuração dele, deixei ele abrir aqui. Cadê? Não abriu. Espera aí. Ah, abriu aqui na outra janela. Aqui, ó. O cursor, ele tem essa cara bem parecida com o VS Code.
+
+72
+00:26:57.350 --> 00:27:17.830
+aqui ó beleza aqui no caso eu tô utilizando a versão gratuita inclusive aqui ó a gente pode dar uma olhada ó em pricing ele tem uma versão gratuita que é bem limitada tá eu tô utilizando essa versão gratuita ele tem o pro tem o pro mais e tem aqui o ultra
+
+73
+00:27:17.830 --> 00:27:37.600
+Certo? Como eu falei, cara, eu hoje estou utilizando a versão gratuita porque eu estou utilizando mais o Cloud Code. Mas a versão Pro, ela atende de boa, dependendo do que você vai fazer. Para fazer a configuração, você vai vir aqui em File, aqui em Preferences,
+
+74
+00:27:38.250 --> 00:28:03.330
+e aí tem aqui ó cursor settings e aí aqui ó cadê cadê cadê deixa eu diminuir aqui um pouquinho aqui ó eu tenho tools e mcp e aí aqui eu faço as configurações dos mcps certo eu posso adicionar um novo mcp e aí mesma coisa lá mcp server
+
+75
+00:28:03.330 --> 00:28:19.480
+vou colocar aqui a configuração do meu mcp como eu disse eu vou deixar o json aí disponível para vocês certo o legal aqui é que eu posso nessa interface aqui ó
+
+76
+00:28:19.480 --> 00:28:42.780
+eu posso habilitar e desabilitar MCPs. E isso é importante porque, dependendo do que você estiver utilizando de IA, os recursos que você estiver utilizando, muitos MCPs podem confundir o agente de IA. E aí ele começa a alucinar, começa a utilizar a ferramenta de uma forma
+
+77
+00:28:42.780 --> 00:29:02.710
+inadequada e aí é legal você ter aqui essas flags para habilitar e desabilitar aqui os mcps beleza bom basicamente é assim que eu faço as configurações do meu mcp beleza em diversas ferramentas aqui que a gente tá vendo
+
+78
+00:29:02.710 --> 00:29:19.810
+Agora, eu quero mostrar para vocês aqui o MCP realmente conectado num agente de IA e entregando valor, gerando código, fazendo análise aqui de um serviço no Kubernetes e tudo mais. Então, vamos fazer isso agora em seguida.
+

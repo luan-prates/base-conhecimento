@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.980
+Beleza, o Limit Range, ele me dá uma limitação, ele me dá uma proteção no processo de admissão
+
+2
+00:00:06.980 --> 00:00:10.880
+a nível de pod, de container ou de volume.
+
+3
+00:00:11.280 --> 00:00:14.920
+Como a gente viu lá que tem como definir esses três tipos.
+
+4
+00:00:15.780 --> 00:00:21.200
+Mas, e o caso em que eu estou trabalhando com vários namespaces,
+
+5
+00:00:21.500 --> 00:00:24.880
+separando o meu CRUSHED BRS em vários ambientes,
+
+6
+00:00:24.880 --> 00:00:27.980
+e eu quero limitar os
+
+7
+00:00:27.980 --> 00:00:35.420
+recursos a nível de namespace eu não quero simplesmente limitar só a nível de pod eu quero
+
+8
+00:00:35.420 --> 00:00:46.060
+limitar também a nível de namespace esse namespace aqui ele pode consumir x de c, X de memória, tudo isso limitando a nível do
+
+9
+00:00:46.060 --> 00:00:47.980
+namespace. Porque se eu
+
+10
+00:00:47.980 --> 00:00:49.940
+limitar apenas um pod, beleza,
+
+11
+00:00:50.120 --> 00:00:51.500
+eu estou limitando aquele pod.
+
+12
+00:00:52.160 --> 00:00:54.200
+Mas dependendo da quantidade de réplicas
+
+13
+00:00:54.200 --> 00:00:55.660
+que eu tiver de cada pod,
+
+14
+00:00:56.140 --> 00:00:58.000
+eu também posso estourar a quantidade de
+
+15
+00:00:58.000 --> 00:01:00.140
+recursos, ou melhor, roubar
+
+16
+00:01:00.140 --> 00:01:01.880
+recursos de um ambiente
+
+17
+00:01:01.880 --> 00:01:03.840
+para o outro. Então,
+
+18
+00:01:04.460 --> 00:01:08.220
+isso daí não é legal, porque digamos que eu tô em
+
+19
+00:01:08.220 --> 00:01:15.180
+um cluster Kubernetes que tem um ambiente de teste e de homologação, de desenvolvimento e de
+
+20
+00:01:15.180 --> 00:01:27.360
+homologação. Cara, eu quero limitar os recursos de cada namespace para que, sei lá, o desenvolvedor está lá consumindo muito recurso no meu ambiente de desenvolvimento
+
+21
+00:01:27.360 --> 00:01:33.160
+e começou a puxar recurso do meu ambiente de homologação.
+
+22
+00:01:33.280 --> 00:01:40.640
+Isso não pode acontecer, porque a quantidade de recursos em cada namespace tem que estar muito bem definida,
+
+23
+00:01:41.180 --> 00:01:47.920
+porque senão eu posso acabar roubando recurso de um ambiente para o outro isso não é
+
+24
+00:01:47.920 --> 00:01:55.060
+legal então para isso eu vou utilizar um outro objeto no cluster kubernetes que é o resource
+
+25
+00:01:55.060 --> 00:02:10.680
+cota com resource cota eu especifico para cada namespace quanto que vai ter de consumo nele. Então eu tenho aqui o meu deployment com o nginx, aquele padrãozão,
+
+26
+00:02:10.680 --> 00:02:33.080
+vou aplicar esse cara, kubectl apply-f deployment-yaml, beleza, tá lá funcionando já, kubectl get pods tá lá criando sem problema mas eu consigo aqui ó
+
+27
+00:02:33.080 --> 00:02:50.000
+criar uma porrada de réplicas kubectl deixa eu alterar aqui deixa eu colocar aqui réplicas, sei lá, 20 e aplicar aqui no meu cluster.
+
+28
+00:02:50.700 --> 00:02:52.380
+mctl get pods.
+
+29
+00:02:52.580 --> 00:02:56.000
+Olha lá, ele vai criar lá as minhas 20 réplicas.
+
+30
+00:02:56.800 --> 00:02:57.380
+Por quê?
+
+31
+00:02:57.700 --> 00:03:00.220
+Porque eu não estou limitando o recurso desse namespace.
+
+32
+00:03:00.560 --> 00:03:07.120
+Então agora eu vou criar o resource quota para poder limitar o meu namespace.
+
+33
+00:03:11.400 --> 00:03:19.060
+Vou criar aqui o meu objeto e aqui a estrutura mesma que a gente utiliza.
+
+34
+00:03:19.060 --> 00:03:20.540
+API version.
+
+35
+00:03:23.120 --> 00:03:24.600
+Kind.
+
+36
+00:03:51.820 --> 00:04:17.580
+Resource quota. payvolution kind resource quota metadata vou colocar aqui o name compute resource e agora aqui eu vou botar o meu spec, a mesma estrutura payvirtual, kind, metadata e spec e agora eu vou colocar minha especificação eu vou definir que o meu request de cpu vai ser de 2 o meu request de memória vai ser de 4 gigas então eu vou ter aqui
+
+37
+00:04:17.580 --> 00:04:26.340
+um mínimo de request eu posso definir como mínimo de request em cada pod ou melhor, eu posso definir
+
+38
+00:04:26.340 --> 00:04:27.720
+que o total
+
+39
+00:04:27.720 --> 00:04:29.280
+de valores
+
+40
+00:04:29.280 --> 00:04:31.960
+definidos em resource de request
+
+41
+00:04:31.960 --> 00:04:34.060
+no meu pod vai ser
+
+42
+00:04:34.060 --> 00:04:35.720
+2 CPU
+
+43
+00:04:35.720 --> 00:04:38.180
+e 4 GB de memória
+
+44
+00:04:38.180 --> 00:04:39.840
+então eu posso ter
+
+45
+00:04:39.840 --> 00:04:42.260
+uma soma de resources
+
+46
+00:04:42.260 --> 00:04:43.620
+mínimos
+
+47
+00:04:43.620 --> 00:04:48.200
+no meu pod, nos meus containers, de 4 GB.
+
+48
+00:04:48.200 --> 00:05:03.520
+E agora, então, eu vou colocar aqui o limit de CPU como 3.
+
+49
+00:05:15.760 --> 00:05:27.800
+como opa 3 e aqui o meu limite de memória opa memory eu vou colocar aqui como 6 gigas colocar aqui cachos beleza então vamos lá estou definindo aqui que a soma de resources limit de containers nos meus pods
+
+50
+00:05:27.800 --> 00:05:31.040
+vai ter que ser de 3.
+
+51
+00:05:31.440 --> 00:05:36.160
+E aqui, no caso CPU e de memória, vai ser de 6.
+
+52
+00:05:36.320 --> 00:05:52.240
+Vou aplicar esse cara, kubectl, apply, nosf, resource quota. Beleza. a pai é um exército e só se corta beleza o bict é e get pode ainda tem aqui porque
+
+53
+00:05:52.240 --> 00:06:13.080
+eu apliquei isso depois mas vamos diminuir aqui a quantidade de réplicas dois eu vou aplicar cubctl apply-f deployment beleza lá alterou e yeti podes está terminando
+
+54
+00:06:13.080 --> 00:06:28.040
+aqui ó tem dois rodando deixar encerrar encerrando vamos ver aqui tá já tem dois rodando agora deixa eu colocar aqui uma forma que ele vai bloquear eu
+
+55
+00:06:28.040 --> 00:06:45.560
+coloquei o mínimo aqui dia dois e aqui eu botei no caso request como sem deixa eu alterar esse cara 200, que aí eu consigo botar aqui, eu vou conseguir
+
+56
+00:06:45.560 --> 00:06:47.900
+colocar no máximo 10
+
+57
+00:06:47.900 --> 00:06:49.480
+deixa eu aplicar
+
+58
+00:06:49.480 --> 00:06:51.320
+esse cara, beleza
+
+59
+00:06:51.320 --> 00:06:54.000
+e agora eu vou fazer esse teste
+
+60
+00:06:54.000 --> 00:06:55.240
+se eu colocar aqui
+
+61
+00:06:55.240 --> 00:06:57.660
+10, ele vai
+
+62
+00:06:57.660 --> 00:06:58.060
+deixar
+
+63
+00:06:58.060 --> 00:07:01.720
+por quê? porque está dentro ali
+
+64
+00:07:01.720 --> 00:07:02.600
+da minha
+
+65
+00:07:02.600 --> 00:07:04.760
+cota de recursos
+
+66
+00:07:04.760 --> 00:07:08.100
+cubctl, get pods por quê Porque tá dentro ali da minha da minha cota de recursos o bictl jetpod
+
+67
+00:07:08.100 --> 00:07:28.160
+a ver aqui um dois três quatro cinco seis sete oito nove dez beleza tá aqui no total de boa e vai aplicar uma boa porque o meu máximo aqui é dois e aqui no caso seria
+
+68
+00:07:28.160 --> 00:07:56.380
+dois mil não dois é a mesma coisa que dois mil m e agora eu vou aumentar esse número vou botar aqui e é tipo pode falar e não deixa criar ainda tem aqui os meus 10 se eu dar uma olhada no meu réplica
+
+69
+00:07:56.380 --> 00:08:08.760
+7 e aqui eu tenho o número de quantidades desejadas quantidade de corrente e quanto tem então se eu olhar aqui
+
+70
+00:08:08.760 --> 00:08:29.120
+describe replica set e olhar aqui ó ele diz ó não tô conseguindo aplicar por conta do limite então eu consigo limitar a quantidade de recursos do meu
+
+71
+00:08:29.120 --> 00:08:37.760
+namespace se eu aumentar esse cara aqui para sei lá 3000 e aplicar ele vai deixar
+
+72
+00:08:37.760 --> 00:08:49.560
+eu aplicar mais apliquei deixa eu aplicar novamente vamos dar uma olhada
+
+73
+00:08:49.560 --> 00:08:57.820
+eu tenho que alterar aqui o valor deixa eu botar aqui 15 vou botar 16 só para ele
+
+74
+00:08:57.820 --> 00:09:01.380
+tentar aplicar novamente
+
+75
+00:09:02.060 --> 00:09:48.000
+e vai aumentar o número de pos cadê cadê aqui deixa eu deletar ele aqui, cpl, init, deployment, opa, Ah lá!
+
+76
+00:09:50.000 --> 00:09:52.000
+Eu salvei?
+
+77
+00:09:54.000 --> 00:09:56.000
+Meu mínimo... Ah rapaz! Deve ser aqui outra
+
+78
+00:09:56.000 --> 00:09:58.000
+kubectl
+
+79
+00:10:00.000 --> 00:10:02.000
+get replica set
+
+80
+00:10:02.000 --> 00:10:04.000
+Deve estar batendo em alguma outra
+
+81
+00:10:04.000 --> 00:10:06.720
+regra. vamos ver aqui
+
+82
+00:10:06.720 --> 00:10:08.720
+kubectl
+
+83
+00:10:08.720 --> 00:10:12.720
+describe replica sete
+
+84
+00:10:12.720 --> 00:10:16.720
+vamos ver aqui
+
+85
+00:10:16.720 --> 00:10:20.720
+limite de cpu
+
+86
+00:10:24.720 --> 00:10:38.300
+limite de cpu a tá aqui ó meu limite também é a cadeira o papo meu limite de cpu a 3.000
+
+87
+00:10:38.300 --> 00:10:48.520
+eu tô botando aqui a troca o meu limite e também não vai deixar deixou aumentar que também cpu 6
+
+88
+00:10:48.520 --> 00:11:07.580
+só ficar agora beleza vou aplicar aqui pode ser que caia em alguma regra que Get pods Deixa eu
+
+89
+00:11:07.580 --> 00:11:10.880
+Botar aqui 15
+
+90
+00:11:10.880 --> 00:11:18.640
+Configurou novamente
+
+91
+00:11:18.640 --> 00:11:22.180
+Olha lá, já permitiu aumentar o número
+
+92
+00:11:22.180 --> 00:11:29.080
+Então eu consigo limitar tanto o limite quanto o request.
+
+93
+00:11:29.660 --> 00:11:34.240
+Mas eu também posso fazer o seguinte, eu posso limitar por quantidade de objetos.
+
+94
+00:11:34.240 --> 00:11:41.900
+Quer ver? Eu tenho aqui 15 objetos, então ele está deixando eu rodar aqui 15 objetos.
+
+95
+00:11:42.380 --> 00:11:46.960
+Mas se eu criar um outro resource quotaota deixa eu copiar aqui só para
+
+96
+00:11:46.960 --> 00:11:58.840
+aproveitar a estrutura e colocar aqui o meu resource de objetos deixa eu botar aqui obj
+
+97
+00:12:12.840 --> 00:12:48.680
+botar aqui obj e eu vou trocar esse cara aqui ao invés de colocar por recursos eu vou botar aqui ó pode vou falar eu só quero no máximo 12 pode nesse nem me fez vou aplicar e ctr oua a pai f o bj beleza pode estar funcionando porque eu acabei de fazer isso mas eu vou botar aqui ó 10 e vou aplicar
+
+98
+00:12:48.680 --> 00:12:57.040
+apliquei aqui beleza tá matando aí os meus poses
+
+99
+00:12:57.040 --> 00:13:05.120
+ok tem aqui 1 2 3 4 5 6, 9, 10 Agora eu vou aplicar aqui
+
+100
+00:13:05.120 --> 00:13:06.400
+Kubectl
+
+101
+00:13:06.400 --> 00:13:07.480
+Apply
+
+102
+00:13:07.480 --> 00:13:09.440
+Anus F
+
+103
+00:13:09.440 --> 00:13:11.760
+O deployment de novo
+
+104
+00:13:11.760 --> 00:13:14.960
+Só que agora eu vou botar 15 novamente
+
+105
+00:13:14.960 --> 00:13:16.560
+Aplico
+
+106
+00:13:16.560 --> 00:13:19.640
+Get pods
+
+107
+00:13:19.640 --> 00:13:20.760
+Olha lá, ele criou
+
+108
+00:13:20.760 --> 00:13:22.660
+Só que ele só criou mais dois
+
+109
+00:13:22.660 --> 00:13:24.440
+Vou vir aqui
+
+110
+00:13:24.440 --> 00:13:27.100
+Kubectl get replica 7
+
+111
+00:13:27.100 --> 00:13:28.120
+olha lá
+
+112
+00:13:28.120 --> 00:13:29.640
+meu design é 15
+
+113
+00:13:29.640 --> 00:13:32.020
+current é 12 e ready é 12
+
+114
+00:13:32.020 --> 00:13:34.160
+se eu pegar a descrição dele
+
+115
+00:13:34.160 --> 00:13:38.000
+describe
+
+116
+00:13:38.000 --> 00:13:40.500
+olha lá
+
+117
+00:13:40.500 --> 00:13:41.980
+ele bate
+
+118
+00:13:41.980 --> 00:13:43.260
+novamente
+
+119
+00:13:43.260 --> 00:13:47.660
+na minha no meu resource quota.
+
+120
+00:13:47.660 --> 00:13:54.840
+Ele diz, não posso criar mais porque excedeu o resource quota.
+
+121
+00:13:55.320 --> 00:14:00.140
+Então assim eu consigo não só restringir a nível de pod,
+
+122
+00:14:00.860 --> 00:14:02.920
+de container com o limit range,
+
+123
+00:14:03.320 --> 00:14:09.000
+mas também consigo com o resource quota limitar a nível de namespace.
+

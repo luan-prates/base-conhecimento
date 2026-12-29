@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.220
+Agora vamos falar sobre um recurso irado no Docker Compose, que é o Profile.
+
+2
+00:00:05.460 --> 00:00:09.680
+Onde é que eu vou utilizar o Profile, para que ele serve e em que ele me ajuda?
+
+3
+00:00:10.100 --> 00:00:13.080
+Vamos imaginar o seguinte, eu estou utilizando esse cara aqui
+
+4
+00:00:13.080 --> 00:00:17.300
+no ambiente de desenvolvimento e homologação,
+
+5
+00:00:17.480 --> 00:00:22.220
+criando aqui o Kubinios como serviço, como container,
+
+6
+00:00:22.520 --> 00:00:24.580
+conectando com o serviço do PostGlick,
+
+7
+00:00:24.820 --> 00:00:27.520
+criando o banco de dados aqui em container, beleza.
+
+8
+00:00:27.860 --> 00:00:30.640
+Desenvolvimento, homologação, tudo rodando, show de bola.
+
+9
+00:00:30.920 --> 00:00:36.640
+Mas, putz, produção, eu não utilizo aqui o serviço do PostGrid.
+
+10
+00:00:36.720 --> 00:00:39.240
+Eu não vou rodar o container do meu banco de dados,
+
+11
+00:00:39.840 --> 00:00:42.340
+eu não vou rodar o meu banco de dados em um container.
+
+12
+00:00:42.440 --> 00:00:45.280
+Vou utilizar um RDS, vou utilizar um outro serviço, enfim.
+
+13
+00:00:45.420 --> 00:00:50.060
+Esse cara aqui, ele não tem que ser criado no ambiente de homologação.
+
+14
+00:00:50.480 --> 00:00:52.500
+É aí que entra o profile.
+
+15
+00:00:52.820 --> 00:00:56.780
+O profile, eu consigo criar perfis de execução,
+
+16
+00:00:56.780 --> 00:01:02.580
+onde eu garanto que alguns serviços ou elementos aqui do Docker Compose
+
+17
+00:01:02.580 --> 00:01:07.000
+só vão ser criados caso eu esteja utilizando esse profile,
+
+18
+00:01:07.180 --> 00:01:13.220
+esse perfil. Por exemplo, deixa eu refatorar aqui um pouquinho esse Compose, né? Voltar aqui para o
+
+19
+00:01:13.220 --> 00:01:18.820
+Compose original, deixa eu matar aqui esse volume, matar esse cara aqui também. Na verdade, eu vou
+
+20
+00:01:18.820 --> 00:01:29.240
+copiar aqui o Kubinios, tirar aqui esse include aqui, colocar mesmo nível beleza esse cubnews com pose aqui
+
+21
+00:01:29.240 --> 00:01:36.680
+morre né eu vou salvar esse carinha beleza vamos rodar aqui só para garantir ver se tá tudo certo
+
+22
+00:01:36.680 --> 00:01:49.660
+opa docker com pose up-d tá lá beleza e táriando aqui, então já tem aqui o meu perfil original, né, minha configuração original,
+
+23
+00:01:49.660 --> 00:02:02.660
+e aí, vamos utilizar aqui o profile, né, nesse compose, eu quero garantir que o post-grey só vai ser criado em ambiente de desenvolvimento e homologação,
+
+24
+00:02:03.240 --> 00:02:03.500
+em ambiente de desenvolvimento e homologação.
+
+25
+00:02:04.480 --> 00:02:04.700
+O que eu vou fazer aqui?
+
+26
+00:02:05.380 --> 00:02:05.540
+É muito fácil.
+
+27
+00:02:07.980 --> 00:02:08.240
+Eu venho aqui e crio aqui, ó,
+
+28
+00:02:11.140 --> 00:02:11.460
+profiles no meu compose,
+
+29
+00:02:13.980 --> 00:02:14.180
+no meu serviço do Postgre,
+
+30
+00:02:14.980 --> 00:02:15.380
+e digo, olha,
+
+31
+00:02:18.700 --> 00:02:19.020
+esse container aqui, esse serviço,
+
+32
+00:02:21.380 --> 00:02:25.240
+ele só vai ser executado em ambiente de dev ou de homolog.
+
+33
+00:02:25.560 --> 00:02:30.780
+Eu defino aqui que eu só vou criar esse serviço do Postgre
+
+34
+00:02:30.780 --> 00:02:34.140
+em ambiente de desenvolvimento ou homologação.
+
+35
+00:02:34.540 --> 00:02:40.100
+E com isso, eu tenho que passar o profile na hora de executar o compose
+
+36
+00:02:40.100 --> 00:02:43.660
+para falar, olha, eu estou criando nesse ambiente aqui.
+
+37
+00:02:44.200 --> 00:02:46.980
+Dessa forma aqui. Se eu executar dessa forma,
+
+38
+00:02:47.780 --> 00:02:51.200
+docker-compose-up, ele já dá até erro,
+
+39
+00:02:51.480 --> 00:02:57.100
+que ele diz que o post-gri é requisito para o kubenews,
+
+40
+00:02:57.180 --> 00:03:00.840
+mas está desabilitado porque eu estou rodando em dev-homolog,
+
+41
+00:03:00.840 --> 00:03:01.680
+por que isso?
+
+42
+00:03:02.140 --> 00:03:05.540
+Porque aqui eu botei o depend depend on, então eu tenho que tirar
+
+43
+00:03:05.540 --> 00:03:07.800
+aí que entra a parada
+
+44
+00:03:07.800 --> 00:03:09.840
+eu tenho que tirar o depend
+
+45
+00:03:09.840 --> 00:03:11.860
+on, porque nem
+
+46
+00:03:11.860 --> 00:03:14.040
+sempre eu vou ter esse container
+
+47
+00:03:14.040 --> 00:03:16.120
+sendo criado, então tem que tomar cuidado
+
+48
+00:03:16.120 --> 00:03:18.040
+com isso, então, beleza
+
+49
+00:03:18.040 --> 00:03:19.880
+dou um up, ele
+
+50
+00:03:19.880 --> 00:03:21.560
+só vai criar
+
+51
+00:03:21.560 --> 00:03:23.640
+o kubenews, o
+
+52
+00:03:23.640 --> 00:03:29.060
+postgreSQL já não vai executar e não vai criar aqui no ambiente porque
+
+53
+00:03:29.060 --> 00:03:34.580
+eu tô rodando no ambiente de produção eu tô simulando aqui produção inclusive deu erro aqui
+
+54
+00:03:34.580 --> 00:03:42.740
+eu executei sem o "-d", mas não tem problema eu saio aqui e aí para criar o meu container do
+
+55
+00:03:42.740 --> 00:03:47.620
+postgree eu tenho que passar o profile de dev ou de homolog e aí eu
+
+56
+00:03:47.620 --> 00:03:57.580
+faço dessa forma utiliza aqui docker-compose e aí eu passo aqui ó profile como dev né E aí eu boto
+
+57
+00:03:57.580 --> 00:04:05.960
+aqui o up-d--build e aí ele vai criar os dois ó cria post.g e cria também o kubenews.
+
+58
+00:04:06.020 --> 00:04:07.440
+Então eu tenho que passar tanto
+
+59
+00:04:07.440 --> 00:04:10.240
+o dev aqui ou homolog.
+
+60
+00:04:12.020 --> 00:04:12.580
+Homolog.
+
+61
+00:04:12.740 --> 00:04:14.400
+Homolog também vai funcionar.
+
+62
+00:04:14.920 --> 00:04:15.480
+Opa.
+
+63
+00:04:16.100 --> 00:04:17.800
+Botei aqui alguma coisa
+
+64
+00:04:17.800 --> 00:04:20.360
+errada. Profile. Ah não.
+
+65
+00:04:20.900 --> 00:04:22.020
+Vou ter aqui homolog.
+
+66
+00:04:23.640 --> 00:04:25.040
+Faz certo, dá certo.
+
+67
+00:04:25.640 --> 00:04:26.460
+Executo aqui.
+
+68
+00:04:26.860 --> 00:04:28.300
+Aí agora ele vai criar os dois.
+
+69
+00:04:28.300 --> 00:04:35.000
+Então o profile ajuda na hora de criar os meus perfis de execução
+
+70
+00:04:35.000 --> 00:04:38.300
+e garantir que certos containers e serviços
+
+71
+00:04:38.900 --> 00:04:42.580
+só vão ser executados se eu estiver naquele profile.
+
+72
+00:04:42.820 --> 00:04:46.140
+Mas é importante também tomar cuidado com o que a gente
+
+73
+00:04:46.140 --> 00:04:48.500
+viu antes, com depend-on.
+
+74
+00:04:48.640 --> 00:04:49.940
+Se você tem um container
+
+75
+00:04:49.940 --> 00:04:52.020
+que depende de outro
+
+76
+00:04:52.020 --> 00:04:53.680
+e esse container que
+
+77
+00:04:53.680 --> 00:04:55.680
+é ali uma dependência
+
+78
+00:04:55.680 --> 00:04:57.780
+de um serviço seu, está
+
+79
+00:04:57.780 --> 00:05:00.000
+apenas em um profile, cara, não
+
+80
+00:05:00.000 --> 00:05:02.120
+vai funcionar. Ele vai estar
+
+81
+00:05:02.120 --> 00:05:04.280
+ali precisando de um serviço
+
+82
+00:05:04.280 --> 00:05:05.860
+de um container que não vai estar ali precisando de um serviço de um container que não
+
+83
+00:05:05.860 --> 00:05:07.900
+vai ser ali
+
+84
+00:05:07.900 --> 00:05:09.960
+criado de
+
+85
+00:05:09.960 --> 00:05:11.940
+forma garantida em todos os
+
+86
+00:05:11.940 --> 00:05:13.980
+perfis. Então, você tem que tomar cuidado com
+
+87
+00:05:13.980 --> 00:05:16.240
+isso, certo? Mas, definindo
+
+88
+00:05:16.240 --> 00:05:18.320
+aqui os profiles, definindo
+
+89
+00:05:18.320 --> 00:05:19.720
+aqui os múltiplos
+
+90
+00:05:19.720 --> 00:05:22.120
+composes, tudo isso vai te ajudar
+
+91
+00:05:22.120 --> 00:05:23.860
+a ter um setup muito
+
+92
+00:05:23.860 --> 00:05:28.000
+mais otimizado, reaproveitável e também parametrizável.
+
+93
+00:05:28.840 --> 00:05:36.160
+Então, cara, revisa aqui esses recursos do Docker Compose que eu tenho certeza que vai te ajudar no seu dia a dia
+
+94
+00:05:36.160 --> 00:05:39.100
+desenvolvendo e trabalhando com o Docker.
+

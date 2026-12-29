@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Agora eu quero falar com você sobre a arquitetura do Argo CD,
+
+2
+00:00:03.740 --> 00:00:09.900
+mas não dá para falar de arquitetura sem a gente desenhar aqui para visualizar melhor.
+
+3
+00:00:10.360 --> 00:00:12.420
+Então vamos aqui para o dashboard.
+
+4
+00:00:13.280 --> 00:00:18.980
+E o primeiro componente do Argo CD é o API Server.
+
+5
+00:00:19.400 --> 00:00:28.760
+Ah, Fabrício, mas o Kubernetes tem um API Server. Sim, o API Server do Kubernetes serve como ponto de comunicação
+
+6
+00:00:28.760 --> 00:00:31.520
+com o cluster Kubernetes.
+
+7
+00:00:31.700 --> 00:00:38.120
+O API Server do Argo CD é utilizado como ponto de comunicação com o Argo CD.
+
+8
+00:00:38.660 --> 00:00:42.700
+Então, se você executar uma linha de comando para se comunicar com o Argo CD,
+
+9
+00:00:42.700 --> 00:00:48.500
+a interface web do Argo CD utiliza aqui o API server dele
+
+10
+00:00:48.500 --> 00:00:52.740
+para fazer toda a comunicação com o Argo CD, certo?
+
+11
+00:00:53.200 --> 00:00:58.180
+Depois do API server, eu tenho o repository server.
+
+12
+00:00:58.480 --> 00:01:00.900
+Aqui, repository server.
+
+13
+00:01:01.320 --> 00:01:29.360
+E o que é esse cara? É o serviço que vai obter os dados do repositório Git, vai fazer, tudo que você definir para ser utilizado como base de verdade,
+
+14
+00:01:29.800 --> 00:01:36.740
+obter esses dados do repositório e transformar em um deploy.
+
+15
+00:01:37.040 --> 00:01:40.280
+Pô, Fabício, mas como assim transformar em um deploy?
+
+16
+00:01:40.760 --> 00:01:42.800
+Que transformação é essa?
+
+17
+00:01:43.160 --> 00:01:44.940
+Quando eu trabalho com Argo CD,
+
+18
+00:01:46.340 --> 00:01:48.380
+eu posso utilizar diversas formas que eu falei.
+
+19
+00:01:48.880 --> 00:01:50.000
+O manifesto
+
+20
+00:01:50.780 --> 00:01:51.740
+em YAML,
+
+21
+00:01:52.060 --> 00:01:52.940
+JSONet,
+
+22
+00:01:53.740 --> 00:01:55.720
+Helm e também o Customize.
+
+23
+00:01:55.900 --> 00:01:58.280
+Então, o Repository Server
+
+24
+00:01:58.280 --> 00:02:00.060
+ele vai pegar ali o Helm,
+
+25
+00:02:00.120 --> 00:02:01.840
+vai pegar o Customize e por aí vai
+
+26
+00:02:01.840 --> 00:02:04.060
+e fazer essa transformação.
+
+27
+00:02:04.180 --> 00:02:10.760
+Vai transformar esse cara no manifesto puro e armazenar essas informações em cache.
+
+28
+00:02:11.120 --> 00:02:16.840
+E quando a gente fala em cache, eu tenho também aqui um outro componente
+
+29
+00:02:16.840 --> 00:02:20.700
+que vai fazer parte aqui da solução, que é o Redis,
+
+30
+00:02:21.040 --> 00:02:26.140
+que é um banco em memory, amplamente utilizado no mercado para
+
+31
+00:02:26.140 --> 00:02:28.260
+manter esses caches
+
+32
+00:02:28.260 --> 00:02:29.860
+dos manifestos
+
+33
+00:02:29.860 --> 00:02:32.000
+e ter cada vez mais
+
+34
+00:02:32.000 --> 00:02:34.220
+performance. Então, eu vou
+
+35
+00:02:34.220 --> 00:02:35.800
+bater aqui no API Server,
+
+36
+00:02:36.160 --> 00:02:38.400
+o Repository Server vai estar pegando
+
+37
+00:02:38.400 --> 00:02:40.160
+as informações do repositório
+
+38
+00:02:40.160 --> 00:02:42.620
+Git e vai armazenar
+
+39
+00:02:42.620 --> 00:02:44.540
+aqui no Redis para ter
+
+40
+00:02:44.540 --> 00:02:47.820
+esses manifestos gerados.
+
+41
+00:02:48.240 --> 00:02:56.720
+E eu tenho também aqui um outro componente que é o Application Controller.
+
+42
+00:02:56.720 --> 00:03:04.720
+Esse cara vai pegar os manifestos que o Repository Server criou e vai aplicar.
+
+43
+00:03:05.400 --> 00:03:05.540
+que o Repository Server criou e vai aplicar.
+
+44
+00:03:12.000 --> 00:03:12.860
+Ele que vai ser o responsável por consolidar esses manifestos com o meu ambiente.
+
+45
+00:03:20.000 --> 00:03:22.960
+Então, quem aplica realmente as informações que estão lá no meu repositório é o Application Controller.
+
+46
+00:03:23.160 --> 00:03:27.420
+E eu tenho aqui um outro componente que é o DEX.
+
+47
+00:03:27.860 --> 00:03:34.300
+O DEX é um componente para gerar a autenticação com elementos externos.
+
+48
+00:03:34.300 --> 00:03:42.560
+Por exemplo, OpenID, o IDC, o LDAP e por aí vai.
+
+49
+00:03:42.680 --> 00:03:46.380
+Então o DEX é mais utilizado para autenticação.
+
+50
+00:03:46.880 --> 00:03:52.320
+Esses caras aqui é que vão fazer realmente o trabalho do Argo CD.
+
+51
+00:03:52.320 --> 00:03:54.240
+Quer dizer que ele é menos importante?
+
+52
+00:03:54.660 --> 00:03:58.500
+Não, mas ele é específico para autenticação.
+
+53
+00:03:59.020 --> 00:04:01.720
+Então, eu tenho o API server que vai fazer a comunicação,
+
+54
+00:04:02.180 --> 00:04:06.260
+eu tenho o repository server que vai pegar as informações do repositório
+
+55
+00:04:06.260 --> 00:04:08.400
+e armazenar
+
+56
+00:04:08.400 --> 00:04:09.880
+para mim, fazer a transformação
+
+57
+00:04:09.880 --> 00:04:11.880
+e armazenar para mim, eu tenho
+
+58
+00:04:11.880 --> 00:04:13.580
+o Redis que vai fazer o cache
+
+59
+00:04:13.580 --> 00:04:16.420
+dessas informações do repositório
+
+60
+00:04:16.420 --> 00:04:17.980
+e eu tenho o application
+
+61
+00:04:17.980 --> 00:04:19.900
+controller que vai
+
+62
+00:04:19.900 --> 00:04:22.600
+realmente aplicar esses manifestos
+
+63
+00:04:22.600 --> 00:04:23.900
+no meu ambiente.
+
+64
+00:04:24.180 --> 00:04:26.560
+Entendido então aqui a arquitetura,
+
+65
+00:04:27.040 --> 00:04:31.160
+vamos ver como fazer a instalação desses componentes aqui
+
+66
+00:04:31.160 --> 00:04:33.360
+no meu cluster Kubernetes.
+

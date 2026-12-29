@@ -1,0 +1,1198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.160
+Então agora mais um passo foi dado, nós conseguimos instalar o Azure CLI na nossa máquina
+
+2
+00:00:07.160 --> 00:00:12.580
+e agora para a gente começar a criar os nossos recursos no Azure,
+
+3
+00:00:13.080 --> 00:00:19.160
+eu preciso conseguir configurar também o Terraform, começar a utilizar aqui o Terraform,
+
+4
+00:00:19.160 --> 00:00:27.220
+porque você já viu aqui no DevOps Pro que é a melhor forma de você criar e gerenciar os seus recursos na nuvem.
+
+5
+00:00:27.600 --> 00:00:35.980
+Então é importante você ter assistido as aulas de Terraform para poder criar e vamos lá fazer isso agora.
+
+6
+00:00:36.700 --> 00:00:41.920
+Então eu vou compartilhar aqui a minha tela e para a gente começar a trabalhar com o Terraform,
+
+7
+00:00:41.920 --> 00:00:47.800
+a primeira coisa que a gente tem que fazer é definir o provider que nós vamos utilizar.
+
+8
+00:00:48.420 --> 00:01:02.080
+Então, para isso, eu vou entrar em registry.terraform.io, certo? E a gente vai ter aqui os providers disponíveis no Terraform.
+
+9
+00:01:08.760 --> 00:01:18.120
+disponíveis no terraform aqui direto se a gente descer aqui já tem aqui ó o provider do égio e que é um dos principais junto com o Oracle Cloud AWS Google Cloud Alibaba e o kubernetes então eu posso
+
+10
+00:01:18.120 --> 00:01:25.480
+vir aqui direto ou vir aqui em cima e procurar botando aqui Azure, e aí vai aparecer Azure RM
+
+11
+00:01:25.480 --> 00:01:28.340
+é esse cara aqui que a gente vai utilizar
+
+12
+00:01:28.340 --> 00:01:29.300
+então
+
+13
+00:01:29.300 --> 00:01:32.240
+o próximo passo, depois que eu defino
+
+14
+00:01:32.240 --> 00:01:34.220
+o provider, é fazer
+
+15
+00:01:34.220 --> 00:01:36.200
+a autenticação, autenticar
+
+16
+00:01:36.200 --> 00:01:38.340
+aqui o meu provider
+
+17
+00:01:38.340 --> 00:01:40.460
+com a minha conta do Azure
+
+18
+00:01:40.460 --> 00:01:42.080
+então a gente vai começar
+
+19
+00:01:42.080 --> 00:01:43.860
+já a fazer isso aqui
+
+20
+00:01:43.860 --> 00:01:47.540
+e eu tenho duas formas de fazer essa autenticação.
+
+21
+00:01:47.800 --> 00:01:53.020
+Na verdade eu tenho até mais, mas eu quero mostrar aqui para você as duas principais.
+
+22
+00:01:53.320 --> 00:01:59.420
+Se a gente vir aqui na documentação, na parte de autenticação, ele vai mostrar essas formas de autenticação.
+
+23
+00:01:59.900 --> 00:02:06.780
+E eu quero falar com você as duas principais que são, através do Azure CLI, por isso
+
+24
+00:02:06.780 --> 00:02:14.720
+que é importante ter o Azure CLI configurado na sua máquina, ou utilizando o Service Principal.
+
+25
+00:02:14.940 --> 00:02:15.640
+Então, entendeu?
+
+26
+00:02:15.780 --> 00:02:21.460
+Porque eu falei lá atrás como funciona e tudo mais, para você aqui saber qual utilizar.
+
+27
+00:02:21.980 --> 00:02:25.700
+E aí, qual que você vai utilizar no seu dia a dia?
+
+28
+00:02:25.840 --> 00:02:27.980
+Qual você vai dar preferência?
+
+29
+00:02:28.460 --> 00:02:32.220
+Depende de como você vai trabalhar com o Terraform.
+
+30
+00:02:32.400 --> 00:02:35.860
+Se você estiver trabalhando com o Terraform na sua máquina,
+
+31
+00:02:35.860 --> 00:02:40.460
+no ambiente de estudo, aqui fazendo a formação DevOps Pro,
+
+32
+00:02:40.940 --> 00:02:44.940
+você pode utilizar o Azure SRI sem problema nenhum,
+
+33
+00:03:06.340 --> 00:03:08.220
+você pode utilizar o Azure SRI sem problema nenhum, porque aí o Terraform vai pegar a configuração do Azure SRI e vai executar a infraestrutura por aí vai, não é no seu ambiente de trabalho, você
+
+34
+00:03:08.220 --> 00:03:10.080
+utiliza o service principal
+
+35
+00:03:10.080 --> 00:03:12.440
+porque na pipeline, por exemplo
+
+36
+00:03:12.440 --> 00:03:14.280
+você vai criar um service
+
+37
+00:03:14.280 --> 00:03:15.860
+principal para a sua pipeline
+
+38
+00:03:15.860 --> 00:03:18.540
+vai colocar ali armazenado
+
+39
+00:03:18.540 --> 00:03:20.400
+num gerenciador de secret
+
+40
+00:03:20.400 --> 00:03:21.980
+num gerenciador de segredos
+
+41
+00:03:21.980 --> 00:03:24.520
+e vai executar na sua pipeline
+
+42
+00:03:24.520 --> 00:03:25.340
+diretamente, você não precisa configurar de segredos, e vai executar na sua pipeline diretamente.
+
+43
+00:03:25.440 --> 00:03:28.480
+Você não precisa configurar o Azure CLI, sacou?
+
+44
+00:03:28.700 --> 00:03:32.700
+Então, se você estiver no seu dia a dia, quiser executar na sua máquina,
+
+45
+00:03:33.060 --> 00:03:36.880
+Azure CLI, se você quiser automatizar, eu recomendo o Service Principal, certo?
+
+46
+00:03:36.960 --> 00:03:37.500
+Então, vamos lá.
+
+47
+00:03:37.600 --> 00:03:42.640
+Vamos começar aqui pela autenticação com o Azure CLI, que é a mais fácil.
+
+48
+00:03:42.640 --> 00:03:49.060
+Para fazer aqui a configuração, a primeira coisa é pegar aqui essa estrutura inicial
+
+49
+00:03:49.060 --> 00:03:56.080
+do provider aqui do Terraform e a gente vai começar a criar aqui o projeto.
+
+50
+00:03:56.380 --> 00:04:02.020
+Eu vou pegar aqui o meu terminal, vou abrir aqui no VS Code e aí você precisa ter todo
+
+51
+00:04:02.020 --> 00:04:07.080
+o setup já Terraform e code tudo configurado por isso que
+
+52
+00:04:07.080 --> 00:04:17.100
+é importante você assistir as aulas de terraform e aqui eu vou colocar homem. TF e colocar aqui o
+
+53
+00:04:17.100 --> 00:04:29.960
+conteúdo beleza já tem aqui o meu terraform configurado e também o provider se eu for utilizar o edge série eu só
+
+54
+00:04:29.960 --> 00:04:38.600
+vou adicionar aqui a parte de features vou deixar aqui vazio e beleza já tá aqui configurado para
+
+55
+00:04:38.600 --> 00:04:46.060
+utilizar o edge série ou Fabrício é tão simples quanto, é tão simples quanto isso? É tão simples quanto isso. Então eu vou
+
+56
+00:04:46.060 --> 00:04:48.100
+ver aqui até e já vou te
+
+57
+00:04:48.100 --> 00:04:49.880
+mostrar. Vou ver aqui
+
+58
+00:04:49.880 --> 00:04:51.020
+Terraform
+
+59
+00:04:51.020 --> 00:04:54.380
+init e aí vou fazer
+
+60
+00:04:54.380 --> 00:04:55.840
+aqui a
+
+61
+00:04:55.840 --> 00:04:57.960
+inicialização para ele baixar os plugins
+
+62
+00:04:57.960 --> 00:05:00.180
+ok? E para a gente
+
+63
+00:05:00.180 --> 00:05:02.020
+testar, vamos fazer o seguinte. Eu
+
+64
+00:05:02.020 --> 00:05:03.660
+vou pegar aqui
+
+65
+00:05:03.660 --> 00:05:06.940
+na documentação do terraforme
+
+66
+00:05:06.940 --> 00:05:14.240
+e vamos criar um resource group certo vamos botar aqui o resource group
+
+67
+00:05:14.240 --> 00:05:22.400
+beleza aqui ó é isso aqui mesmo é isso aqui mesmo pegar aqui ó um
+
+68
+00:05:22.400 --> 00:05:25.600
+resource group e vamos criar esse
+
+69
+00:05:25.600 --> 00:05:28.160
+resource group, certo? Eu vou
+
+70
+00:05:28.160 --> 00:05:29.700
+seguir aqui o próprio exemplo
+
+71
+00:05:29.700 --> 00:05:32.320
+e a gente vai colocar
+
+72
+00:05:32.320 --> 00:05:34.160
+esse carinha aqui
+
+73
+00:05:34.160 --> 00:05:36.600
+certo? Beleza
+
+74
+00:05:36.600 --> 00:05:38.100
+vamos botar aqui
+
+75
+00:05:38.100 --> 00:05:40.440
+a aula, certo?
+
+76
+00:05:40.840 --> 00:05:42.200
+e aqui vamos botar
+
+77
+00:05:42.200 --> 00:05:43.620
+a aula também
+
+78
+00:05:43.620 --> 00:05:47.780
+e aqui a localização a gente pode alterar.
+
+79
+00:05:47.900 --> 00:05:50.540
+Não preciso trabalhar aqui com a Europa.
+
+80
+00:05:50.540 --> 00:05:55.460
+Para visualizar as localizações que eu tenho disponível,
+
+81
+00:05:55.780 --> 00:06:01.420
+eu tenho aqui um outro comando que eu consigo fazer essa listagem.
+
+82
+00:06:01.560 --> 00:06:13.260
+Eu posso utilizar aqui o az account list locations certo E aí eu coloco aqui ó output
+
+83
+00:06:13.260 --> 00:06:21.720
+table esse comando do Azure série ele vai estar as localizações que eu tenho disponíveis aqui ó
+
+84
+00:06:21.720 --> 00:06:26.020
+eu consigo ver todas as localizações. Você pode trabalhar
+
+85
+00:06:26.020 --> 00:06:28.280
+com o Brasil, você pode trabalhar
+
+86
+00:06:28.280 --> 00:06:29.800
+com qualquer uma delas,
+
+87
+00:06:30.140 --> 00:06:31.800
+mas assim como na AWS,
+
+88
+00:06:32.320 --> 00:06:34.400
+eu tenho regiões
+
+89
+00:06:34.400 --> 00:06:35.220
+que
+
+90
+00:06:35.220 --> 00:06:38.160
+são mais baratas para se
+
+91
+00:06:38.160 --> 00:06:40.020
+trabalhar, que no Azure é a mesma
+
+92
+00:06:40.020 --> 00:06:42.080
+coisa. O Brasil é uma das mais
+
+93
+00:06:42.080 --> 00:06:44.180
+caras, por conta de cotação,
+
+94
+00:06:44.360 --> 00:06:47.140
+tributos e tudo mais então no
+
+95
+00:06:47.140 --> 00:06:54.640
+seu ambiente de estudo eu recomendo que você usa aqui ó o ist us que é o que a gente vai usar aqui
+
+96
+00:06:54.640 --> 00:07:10.800
+também então eu vou ver aqui ó ist us e a gente vai executar Então vamos lá terraform apply executo aqui e aí ele vai fazer a criação para mim vamos
+
+97
+00:07:10.800 --> 00:07:17.380
+ver o que que vai acontecer né se ele vai autenticar tá tudo certo opa aqui que acontece
+
+98
+00:07:17.380 --> 00:07:28.180
+aqui como eu tenho mais de uma subscription eu tenho aqui duas subscriptos na minha conta eu preciso passar aqui também é o
+
+99
+00:07:28.180 --> 00:07:50.560
+subscription ID então aqui eu além das features eu vou adicion pegar aqui beleza subscription ID E aí eu vou colocar a minha
+
+100
+00:07:50.560 --> 00:07:57.400
+subscript subscription ID mas como é que eu faço para saber o ID dessa minha subscription eu tenho
+
+101
+00:07:57.400 --> 00:08:08.520
+duas formas eu posso via linha de comando ou via interface se eu quiser via interface eu posso vir aqui ó no painel do Edge vir aqui em
+
+102
+00:08:08.520 --> 00:08:18.120
+subscript vir aqui em subscriptions e pegar aqui ó o subscription ID E aí eu pego aqui e já colo
+
+103
+00:08:18.120 --> 00:08:29.180
+aqui a minha subscription ID E aí feito isso eu venho aqui terraform apply novamente vamos ver o que que vai acontecer ele já
+
+104
+00:08:29.180 --> 00:08:37.040
+vai mudar é claro aqui eu tô mostrando para você o passo a passo inicial é importante e a gente vai
+
+105
+00:08:37.040 --> 00:08:49.720
+fazer isso nas próximas aulas ter configurado aqui uma variable colocar colocar aqui esse valor numa variável de ambiente, porque, pô, bem ou mal,
+
+106
+00:08:49.720 --> 00:09:01.880
+é um dado relativamente sensível, minha subscription ID, então é importante proteger aqui esse ID e não ficar expondo ali de qualquer forma.
+
+107
+00:09:01.880 --> 00:09:03.600
+Não ficar expondo ali de qualquer forma Então eu venho aqui
+
+108
+00:09:03.600 --> 00:09:06.200
+Dou um yes e aí ele vai criar pra mim
+
+109
+00:09:06.200 --> 00:09:08.140
+Ele já achou aqui
+
+110
+00:09:08.140 --> 00:09:10.540
+A localização que no caso é a região
+
+111
+00:09:10.540 --> 00:09:12.000
+E aí beleza
+
+112
+00:09:12.000 --> 00:09:14.200
+Tá criando e a gente vai ter
+
+113
+00:09:14.200 --> 00:09:16.640
+Aqui o resource group
+
+114
+00:09:16.640 --> 00:09:17.300
+Criado
+
+115
+00:09:17.300 --> 00:09:19.660
+Se a gente voltar aqui na home
+
+116
+00:09:19.660 --> 00:09:21.120
+Resource group
+
+117
+00:09:21.120 --> 00:09:24.200
+Aqui tem que filtrar pela minha assinatura
+
+118
+00:09:24.860 --> 00:09:47.800
+Ainda não foi mas já apareceu, então eu já criei aqui o meu resource group, beleza, então eu consegui autenticar o meu provider do terraform direto aqui pelo AZ-SRI, se eu quiser eu posso vir aqui e executar um terraform destrói ele vai dele tá
+
+119
+00:09:47.800 --> 00:09:56.740
+aqui o resource group E aí beleza vamos fazer isso aqui a gente depois ir para a próxima autenticação
+
+120
+00:09:57.820 --> 00:10:06.200
+e a laís já tá aqui beleza e as que ele vai dele tá aqui aí, vamos dar uma olhada
+
+121
+00:10:06.200 --> 00:10:08.000
+Vou dar um refresh aqui
+
+122
+00:10:08.000 --> 00:10:10.280
+Vamos lá
+
+123
+00:10:10.280 --> 00:10:11.440
+Opa
+
+124
+00:10:11.440 --> 00:10:13.340
+Tá aqui destruindo
+
+125
+00:10:13.340 --> 00:10:16.000
+Ah lá, já foi
+
+126
+00:10:16.000 --> 00:10:17.760
+Não, ainda não foi não
+
+127
+00:10:17.760 --> 00:10:20.180
+Vamos lá, deixa ele terminar
+
+128
+00:10:20.180 --> 00:10:23.380
+Vamos ver aqui
+
+129
+00:10:23.380 --> 00:10:25.200
+Eu vou cortar aqui Ah, já foi
+
+130
+00:10:25.200 --> 00:10:26.420
+Então, beleza
+
+131
+00:10:26.420 --> 00:10:29.080
+Olha lá, se eu vir aqui, já sumiu
+
+132
+00:10:29.080 --> 00:10:29.700
+Ok
+
+133
+00:10:29.700 --> 00:10:35.080
+Essa é a autenticação via SGCII
+
+134
+00:10:35.080 --> 00:10:37.460
+Eu vou executar ali o apply
+
+135
+00:10:37.460 --> 00:10:41.780
+O provider vai pegar as credenciais da minha ferramenta de linha de comando
+
+136
+00:10:41.780 --> 00:10:43.560
+Vai executar e tudo certo
+
+137
+00:10:43.560 --> 00:10:47.140
+Bom, então agora você viu aqui funcionando com o Azure
+
+138
+00:10:47.140 --> 00:10:51.680
+CI direto a autenticação do provider do Azure com Terraform.
+
+139
+00:10:52.080 --> 00:10:55.440
+Vamos agora alterar e trabalhar com o Service Principal.
+
+140
+00:10:55.840 --> 00:10:59.220
+Então a alteração aqui é relativamente pequena
+
+141
+00:10:59.220 --> 00:11:02.600
+você só vai ter que criar o Service Principal também.
+
+142
+00:11:03.020 --> 00:11:05.020
+Mas para fazer essa configuração,
+
+143
+00:11:05.100 --> 00:11:07.800
+a gente vai vir aqui em Authentication to Azure,
+
+144
+00:11:07.980 --> 00:11:09.600
+Authenticating to Azure,
+
+145
+00:11:10.200 --> 00:11:13.080
+e eu vou escolher essa autenticação aqui,
+
+146
+00:11:13.260 --> 00:11:15.560
+Service Principal e Client Secret.
+
+147
+00:11:15.880 --> 00:11:19.300
+Então eu vou clicar aqui e ver todos os parâmetros
+
+148
+00:11:19.300 --> 00:11:21.740
+que eu vou ter que definir.
+
+149
+00:11:21.740 --> 00:11:24.740
+Aqui me mostra todo o passo a passo com o comando,
+
+150
+00:11:28.140 --> 00:11:30.460
+e aí o AZ Login e tudo mais mas a gente vai fazer isso daqui a pouquinho
+
+151
+00:11:30.460 --> 00:11:32.120
+então eu vou ver
+
+152
+00:11:32.120 --> 00:11:33.720
+aqui embaixo só para ver
+
+153
+00:11:33.720 --> 00:11:36.220
+quais parâmetros que eu tenho que definir
+
+154
+00:11:36.220 --> 00:11:37.760
+aqui no terraform
+
+155
+00:11:37.760 --> 00:11:39.820
+eu posso passar isso
+
+156
+00:11:39.820 --> 00:11:42.300
+via variável de ambiente
+
+157
+00:11:42.300 --> 00:11:43.500
+utilizando aqui
+
+158
+00:11:43.500 --> 00:11:45.760
+essas variáveis de ambiente,
+
+159
+00:11:46.040 --> 00:11:48.680
+que eu recomendo que você faça dessa forma,
+
+160
+00:11:49.060 --> 00:11:53.340
+ou eu posso colocar aqui direto no provider.
+
+161
+00:11:53.660 --> 00:11:57.020
+Qualquer um desses dois vai funcionar, certo?
+
+162
+00:11:57.740 --> 00:11:59.520
+Então é só você escolher.
+
+163
+00:11:59.660 --> 00:12:01.840
+Eu vou aqui no exemplo, eu vou seguir dessa forma,
+
+164
+00:12:01.980 --> 00:12:06.520
+mas você deve testar também com variáveis de ambiente.
+
+165
+00:12:06.960 --> 00:12:15.800
+Mas como a gente precisa aqui do Service Principle, eu tenho que criar esse Service Principle para poder utilizar aqui no meu projeto Terraform.
+
+166
+00:12:15.800 --> 00:12:18.620
+Então, primeiro passo, eu tenho que estar autenticado.
+
+167
+00:12:18.800 --> 00:12:22.460
+Eu já tenho que ter autenticado aqui o AZ-Série I.
+
+168
+00:12:31.940 --> 00:12:40.520
+eu tenho indicado aqui o az-serie depois disso eu posso executar aqui o comando az-account-list passando aqui um output table para poder visualizar melhor esse comando ele vai opa
+
+169
+00:12:40.520 --> 00:12:46.500
+deixa que eu botei aqui errado Ah, dá certo Output table
+
+170
+00:12:46.500 --> 00:12:48.580
+E aí ele vai listar
+
+171
+00:12:48.580 --> 00:12:50.940
+Para mim todas as subscriptions
+
+172
+00:12:50.940 --> 00:12:52.320
+Que eu tenho
+
+173
+00:12:52.320 --> 00:12:53.940
+Definido na minha conta
+
+174
+00:12:53.940 --> 00:12:56.480
+Eu vou até fazer melhor, eu vou diminuir aqui
+
+175
+00:12:56.480 --> 00:12:58.940
+Vou diminuir aqui bastante
+
+176
+00:12:58.940 --> 00:13:00.820
+O zoom
+
+177
+00:13:00.820 --> 00:13:02.820
+E vou executar
+
+178
+00:13:02.820 --> 00:13:03.580
+Aqui de novo
+
+179
+00:13:03.580 --> 00:13:09.500
+Ele consegue me mostrar aqui todas as informações da minha conta.
+
+180
+00:13:09.600 --> 00:13:10.880
+Deixa eu listar aqui de novo.
+
+181
+00:13:11.340 --> 00:13:18.300
+E aí eu tenho aqui, eu tenho o nome das duas subscriptions que eu tenho.
+
+182
+00:13:18.420 --> 00:13:21.760
+Eu tenho o uso pessoal e a assinatura do Visual Studio Enterprise,
+
+183
+00:13:22.200 --> 00:13:27.380
+que foi o que eu mostrei antes lá na interface. Aqui o
+
+184
+00:13:27.380 --> 00:13:34.100
+Cloud Name que é Azure Cloud, eu tenho o Subscription ID, certo? Tem aqui ó a minha
+
+185
+00:13:34.100 --> 00:13:45.060
+Subscription ID que foi o que eu utilizei também no Azure CLI e peguei lá da interface web, aqui eu posso pegar via linha de comando.
+
+186
+00:13:45.460 --> 00:13:50.040
+Eu tenho aqui o meu tenant ID, deixa eu voltar aqui.
+
+187
+00:13:50.300 --> 00:13:57.280
+Eu tenho o meu tenant ID, que é ali como se fosse a minha empresa, a minha organização.
+
+188
+00:13:57.700 --> 00:14:07.920
+E aí no caso você vê que as duas subscriptions fazem parte da mesma organização, tem ali o mesmo tenente então eu tenho o mesmo
+
+189
+00:14:07.920 --> 00:14:15.680
+talento com várias subscript eu poderia ter outros talentos com outras subscript também é aqui o
+
+190
+00:14:15.680 --> 00:14:28.340
+state que no caso aqui ó que é enable os dois estão habilitados e eu tenho aqui qual é o default, que no caso aqui o default é o enterprise, certo?
+
+191
+00:14:29.080 --> 00:14:35.080
+Então, ou não, na verdade aqui, é isso mesmo, é o enterprise, certo?
+
+192
+00:14:35.200 --> 00:14:36.720
+É o meu default.
+
+193
+00:14:37.280 --> 00:14:41.580
+Então, beleza, já tem aqui a lista de subscriptions
+
+194
+00:14:41.580 --> 00:15:06.060
+e eu tenho que pegar essa subscription aqui, o subscription id, e definir que eu vou utilizar ele nesse momento, que eu vou utilizar os meus próximos comandos nessa subscription id, eu já tinha feito isso no azlogin, defini lá o default, mas aqui eu quero mostrar para você como fazer isso caso você queira utilizar uma outra
+
+195
+00:15:06.060 --> 00:15:17.520
+subscription então eu vou executar aqui ó a z account set e definir aqui a subscription opa
+
+196
+00:15:17.520 --> 00:15:26.540
+subscription passando aqui o ID E aí já defini que eu estou utilizando essa subscription e aí definida a subscription
+
+197
+00:15:26.540 --> 00:15:28.000
+eu vou criar o service
+
+198
+00:15:28.000 --> 00:15:30.320
+principal, que vai ser o usuário
+
+199
+00:15:30.320 --> 00:15:32.100
+de aplicação que eu vou utilizar
+
+200
+00:15:32.100 --> 00:15:33.940
+aqui para o terraform
+
+201
+00:15:33.940 --> 00:15:35.960
+para ele autenticar, e aí
+
+202
+00:15:35.960 --> 00:15:37.720
+eu vou executar aqui então
+
+203
+00:15:37.720 --> 00:15:39.380
+az ad
+
+204
+00:15:39.380 --> 00:15:41.020
+create
+
+205
+00:15:41.020 --> 00:15:43.940
+for rbac, esse comando
+
+206
+00:15:43.940 --> 00:15:49.540
+eu vou colocar aí embaixo, na plataforma na plataforma botar aqui ó for RBAC
+
+207
+00:15:49.540 --> 00:15:57.400
+passando aqui ó o name e aí eu tenho que definir um nome para essa esse serve-se principal eu vou
+
+208
+00:15:57.400 --> 00:16:11.760
+botar aqui ó ele como aula DevOps certo E aí eu vou passar aqui é a role que ele vai utilizar no caso aqui com o tributo e eu
+
+209
+00:16:11.760 --> 00:16:19.440
+preciso passar também aqui o scope Qual é o escopo de permissão que esse serve esse principal vai ter
+
+210
+00:16:19.440 --> 00:16:27.760
+E aí você pode colocar o escopo baseado no resource group que já exista, você pode colocar vinculado a subscription,
+
+211
+00:16:27.760 --> 00:16:36.080
+aí quanto menor o escopo melhor. Como aqui eu vou criar do zero, vou criar resource group,
+
+212
+00:16:36.080 --> 00:16:45.980
+vou criar tudo, eu vou botar o escopo a minha subscription inteira. Então eu venho aqui o escopo é as minhas subscriptions
+
+213
+00:16:45.980 --> 00:16:48.160
+subscriptions
+
+214
+00:16:48.160 --> 00:16:49.640
+e aí eu coloco
+
+215
+00:16:49.640 --> 00:16:51.520
+o id aqui da subscription
+
+216
+00:16:51.520 --> 00:16:53.760
+executo esse comando
+
+217
+00:16:53.760 --> 00:16:55.760
+e ele vai me retornar aqui
+
+218
+00:16:55.760 --> 00:16:57.500
+as credenciais
+
+219
+00:16:57.500 --> 00:17:00.500
+deixa eu ver aqui o que eu fiz
+
+220
+00:17:00.500 --> 00:17:02.380
+deixa eu ver aqui
+
+221
+00:17:02.380 --> 00:17:04.940
+create
+
+222
+00:17:04.940 --> 00:17:06.600
+for rbac ah deixa eu ver aqui create for
+
+223
+00:17:06.600 --> 00:17:07.960
+rbac
+
+224
+00:17:07.960 --> 00:17:09.720
+ah
+
+225
+00:17:09.720 --> 00:17:11.600
+faltou aqui
+
+226
+00:17:11.600 --> 00:17:15.140
+o adsp
+
+227
+00:17:15.140 --> 00:17:15.940
+né
+
+228
+00:17:15.940 --> 00:17:18.580
+sp que é o
+
+229
+00:17:18.580 --> 00:17:20.600
+service principal, então eu vou executar aqui
+
+230
+00:17:20.600 --> 00:17:22.720
+azadsp
+
+231
+00:17:22.720 --> 00:17:33.200
+create for rbac executo de novo faz certo que dá certo né beleza é como eu
+
+232
+00:17:33.200 --> 00:17:40.240
+disse comando vai estar aí embaixo e aí ok ele pegou aqui a gerou pra mim aqui as credenciais
+
+233
+00:17:40.240 --> 00:17:45.180
+e eu tenho aqui ó quatro campos que ele vai me fornecer.
+
+234
+00:17:45.460 --> 00:17:53.200
+Ele vai me fornecer aqui o app ID, que no caso aqui eu vou utilizar como o client ID.
+
+235
+00:17:53.680 --> 00:17:59.360
+E o que é esse cara? Ele é o identificador do meu service principal, o ID do meu service principal.
+
+236
+00:17:59.820 --> 00:18:05.660
+Ele vai me mostrar aqui o display name, beleza? Que é o aula DevOps, foi o que eu utilizei,
+
+237
+00:18:05.940 --> 00:18:12.880
+ele vai me passar também a senha do meu service principal para eu autenticar, e aí no caso
+
+238
+00:18:12.880 --> 00:18:19.340
+aqui vai ser o meu client secret, ele vai passar também aqui o meu tenant, que é a
+
+239
+00:18:19.340 --> 00:18:26.960
+minha organização, e no caso aqui já tem o tenantente ID e ele também pede a minha subscription então eu
+
+240
+00:18:26.960 --> 00:18:35.000
+pego aqui essas informações que eu vou colocar aqui até no notepad certo deixa eu pegar ele aqui
+
+241
+00:18:35.000 --> 00:18:50.680
+ó vou colar aqui no notepad certo para gente pegar essas informações e eu vou agora alterar aqui no meu projeto terraform deixa eu abrir aqui certo
+
+242
+00:18:51.640 --> 00:18:59.360
+Oi e aí agora eu vou o subscription aí dia eu vou manter naquele pede aqui também e agora eu
+
+243
+00:18:59.360 --> 00:19:09.260
+vou passar esses parâmetros aqui tão bem de novo tô colocando aqui hard code, vou colocar aqui dessa forma, mas testa também com as
+
+244
+00:19:09.260 --> 00:19:16.800
+variáveis de ambiente e também você pode colocar aqui as variables. A gente vai fazer isso outras vezes aqui
+
+245
+00:19:16.800 --> 00:19:31.060
+no decorrer das aulas. Então, eu vou pegar aqui as informações, o meu App ID vai ser aqui o meu Client ID,
+
+246
+00:19:31.060 --> 00:19:32.060
+aqui certo?
+
+247
+00:19:32.060 --> 00:19:39.240
+O meu Password eu já vou pegar aqui também dessa forma, certo?
+
+248
+00:19:39.240 --> 00:19:52.800
+Vou pegar aqui o meu tenente ID eu vou pegar aqui também certo aí de beleza aqui a subscript
+
+249
+00:19:52.800 --> 00:19:58.660
+on tratar então dessa forma que ele já vai funcionar para mim você é só isso é só isso
+
+250
+00:19:58.660 --> 00:20:09.240
+tão simples quanto isso você vê que é tranquilo aqui de utilizar também com o service principal eu vou executar aqui o apply e aí vamos
+
+251
+00:20:09.240 --> 00:20:20.700
+ver se ele vai criar aqui como ele fez lá com o az série então vamos lá beleza lá foi vem aqui e elas
+
+252
+00:20:20.700 --> 00:20:25.180
+ele vai lá e cria para mim, olha lá, também tá criando
+
+253
+00:20:25.180 --> 00:20:29.100
+vamos dar uma olhada aqui, ó, ele já vai começar
+
+254
+00:20:29.100 --> 00:20:32.980
+a criar aqui pra mim, vamos lá
+
+255
+00:20:32.980 --> 00:20:36.880
+deixa ele terminar, ele tá aqui criando, beleza
+
+256
+00:20:36.880 --> 00:20:40.980
+ó lá, criou, e aí, se eu der um refresh, ok
+
+257
+00:20:40.980 --> 00:20:44.620
+ele já criou o meu resource group
+
+258
+00:20:44.620 --> 00:20:47.880
+e aqui eu posso deletar também
+
+259
+00:20:47.880 --> 00:20:50.640
+Terraform destroy
+
+260
+00:20:50.640 --> 00:20:54.960
+E aí, vamos pegar aqui
+
+261
+00:20:54.960 --> 00:20:58.000
+Olha lá, foi
+
+262
+00:20:58.000 --> 00:21:00.120
+Yes, beleza
+
+263
+00:21:00.120 --> 00:21:03.340
+Ele vai deletar também
+
+264
+00:21:03.340 --> 00:21:07.680
+Legal, então mostrei aqui para você como autenticar
+
+265
+00:21:07.680 --> 00:21:09.720
+Só que tem um lance aqui, tem um problema
+
+266
+00:21:09.720 --> 00:21:14.220
+Aqui eu mostrei para você como criar o Service Principal
+
+267
+00:21:14.220 --> 00:21:16.240
+E beleza, você vai criar o Service Principal
+
+268
+00:21:16.240 --> 00:21:19.000
+Ele vai ser o usuário da sua aplicação
+
+269
+00:21:19.000 --> 00:21:20.380
+No caso aqui o Terraform
+
+270
+00:21:20.380 --> 00:21:22.580
+Você pode criar a Pipeline e tudo mais
+
+271
+00:21:22.580 --> 00:21:25.940
+Mas com esses dados aqui
+
+272
+00:21:25.940 --> 00:21:27.140
+com essas informações
+
+273
+00:21:27.140 --> 00:21:29.460
+se essa informação aqui
+
+274
+00:21:29.460 --> 00:21:31.760
+vazar, qualquer pessoa pode
+
+275
+00:21:31.760 --> 00:21:33.680
+pegar esses dados aqui
+
+276
+00:21:33.680 --> 00:21:35.500
+de autenticação e cara
+
+277
+00:21:35.500 --> 00:21:37.780
+fazer uma bagunça aí
+
+278
+00:21:37.780 --> 00:21:39.540
+na sua conta do Azure
+
+279
+00:21:39.540 --> 00:21:41.180
+então é importante também
+
+280
+00:21:41.180 --> 00:21:43.420
+você saber como excluir
+
+281
+00:21:43.420 --> 00:21:46.600
+um service principal, que caso a informação
+
+282
+00:21:46.600 --> 00:21:53.080
+vaze ou você não está mais utilizando, consiga deletar esse service principal.
+
+283
+00:21:53.080 --> 00:21:58.480
+E aí para isso você vai executar dois comandos que eu também vou colocar aí embaixo, que
+
+284
+00:21:58.480 --> 00:22:08.940
+é o azadsp list, para pegar aqui primeiro as informações do service principal e aí eu vou buscar aqui pelo meu
+
+285
+00:22:08.940 --> 00:22:25.300
+display name que no caso aqui é o aula devops pro devops pro não aula dev. Tá aqui. Deixa eu botar aqui, ó. Aula DevOps.
+
+286
+00:22:31.760 --> 00:22:32.060
+E eu vou passar aqui também o output como table, certo?
+
+287
+00:22:32.960 --> 00:22:33.440
+Executei aqui.
+
+288
+00:22:34.100 --> 00:22:34.320
+E aí, beleza.
+
+289
+00:22:37.640 --> 00:22:37.900
+Ele vai me passar aqui o ID.
+
+290
+00:22:39.380 --> 00:22:39.760
+Deixa eu até diminuir aqui de novo.
+
+291
+00:22:41.680 --> 00:22:44.020
+Trazer a informação melhor. Nossa, ficou aqui bem zoado.
+
+292
+00:22:44.520 --> 00:22:48.400
+Pegar aqui, ó. Bele pegar aqui ó beleza aqui ó eu tenho o
+
+293
+00:22:48.400 --> 00:23:13.140
+display name tem o ID o app ID e a quanto quando que ele foi criado né então aqui eu vou pegar passando aqui depois o azadsp.lit passando aqui o id do meu service principal e aí beleza ele
+
+294
+00:23:13.140 --> 00:23:20.460
+deletou para mim se eu está aqui de novo lá já não tenho mais o meu service principal criado bom
+
+295
+00:23:20.460 --> 00:23:29.700
+então agora você já aprendeu aqui os fundamentos de Azure, a estrutura básica do Azure, como criar os seus service principles,
+
+296
+00:23:29.860 --> 00:23:35.280
+a autenticação, sabe como funciona a estrutura regional do Azure.
+
+297
+00:23:35.580 --> 00:23:40.280
+Agora, vamos avançar aqui no curso e criar os nossos recursos,
+
+298
+00:23:40.280 --> 00:23:45.200
+os nossos serviços no Azure, utilizando aqui o Terraform
+
+299
+00:23:45.200 --> 00:23:48.200
+e colocar para rodar as aplicações.
+

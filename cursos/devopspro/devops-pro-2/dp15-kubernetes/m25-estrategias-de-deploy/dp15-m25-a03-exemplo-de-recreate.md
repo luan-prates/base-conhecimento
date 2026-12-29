@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Kubernetes"
+modulo: "Estratégias de Deploy"
+aula: 3
+titulo: "Exemplo de Recreate"
+duracao: "10:50"
+status: transcrita
+conteudo_id: 189
+video_id: "6a812e8a-caee-4567-be3e-8c03b6e91050"
+temas: []
+---
+
+# Exemplo de Recreate
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Kubernetes](../dp15-kubernetes.md) › [Estratégias de Deploy](dp15-m25-estrategias-de-deploy.md)
+
+← [Recreate](../m25-estrategias-de-deploy/dp15-m25-a02-recreate.md) · [Ramped](../m25-estrategias-de-deploy/dp15-m25-a04-ramped.md) →
+
+## Transcrição
+
+**[00:00]** Vamos partir aqui para o exemplo de uso do recreate. Eu tenho aqui o deployment, o service e o ingress. Eu já coloquei aqui de exemplo que vocês já estão acostumados a fazer todo esse processo de criação do deployment, criação do ingress, do service. Então, eu deixei aqui já pronto a versão inicial com a versão 1. Só aplicar e está de boa. Vou colocar isso também compactado lá na plataforma. Aqui a única diferença que a gente tem é essa annotation aqui que faz com que o Prometheus colete as métricas dessa aplicação desse pod. as métricas dessa aplicação desse pod. Quanto a isso, não se preocupa porque você vai ver sobre Prometheus nos próximos módulos e vai ver essa parte aqui também. Então, só se atenta a ter isso aqui no seu manifesto. Aí eu tenho aqui o API versão v1. O resource eu não coloquei nada aqui porque como eu estou trabalhando com o ambiente local, eu não tenho muito recurso, então eu não vou colocar recurso aqui porque eu vou acabar travando a criação dos meus pods, mas isso é um ambiente produtivo, coloca porque é muito importante, a gente já viu sobre isso. Eu tenho o ingress, que vai apontar aqui para o API aula.kubedev.io, tem que estar cadastrado isso no seu arquivo de host, ou você coloca aqui o domínio que pertence a você. E aqui o service também, nada muito diferente do que a gente já viu. Deixa eu até tirar esse load balance porque não faz sentido utilizar como load balance porque ele vai ser direcionado pelo ingress, eu posso
+
+**[01:49]** utilizar o cluster ip, então vou executar aqui o kubectl, opa caixa alta não, kubectl apply f vou botar aqui o diretório inteiro, olha lá criado cubctl get pods tá lá criando os meus containers aqui numa boa tá lá criando os meus pods com os meus containers deixa só ele concluir aqui a execução a gente poder trabalhar de boa beleza que ela já tá tudo rodando certinho já está com todos eles aqui executando de boa vamos dar uma conferida aqui no meu domínio deixa eu pegar aqui abrir um browser api aula cubi 10 a versão 1 numa boa já tá aqui no ar funcionando de boa vamos dar uma olhada no grafana pra gente ver aquele gráfico do deploy já tô aqui com ele rodando vou dar uma olhada aqui no meu monitoramento por enquanto ele não pegou nada aqui vamos dar uma conferida deixa eu botar aqui cinco minutos a não já tá mostrando aqui ó no caso não tem nenhuma requisição eu vou fazer agora o seguinte eu vou colocar aqui uma rotina em loop no meu bash para ele ficar ali fazendo uma porrada de requisições em loop para a gente testar esse cara botar aqui ó while true do curl connect connect timeout botar um que aí eu vou dar um time out aqui de um segundo e vou colocar aqui
+
+**[03:51]** http://api.aula.kubedev.io botar um sleep aqui de meio segundo ele dá um intervalo de meio segundo entre um disparo e outro eu vou colocar aqui done beleza ele vai começar a fazer essas requisições em loop com intervalo aí de meio segundo então daqui a pouco esse gráfico aqui vai estar mostrando aqui mais detalhes deixa eu colocar aqui e a já tá já tá aqui em barra beleza e já vai começar a mostrar aqui os meus dados de requisição você vê que ele tem um intervalo aqui de 10 segundos. Deixa eu só botar aqui, deixa eu só editar e colocar aqui 30 segundos. O que eu estou fazendo aqui?
+
+**[04:52]** Eu estou aumentando o intervalo da minha query. Deixa eu ver, cadê? Está aqui. Eu estou pegando todas as requisições, estou pegando todo o count de requisições no intervalo aqui de 5 segundos. Eu estou pegando todo o count de requisições no intervalo de 5 segundos. Eu estou pegando a soma das requisições no intervalo de 5 segundos. Eu vou aumentar aqui um pouquinho para ele ficar mais linear. Deixa eu colocar aqui 30 segundos. Já está ficando aqui mais linear. Se eu colocar aqui 1 minuto, por exemplo, ele vai ficar mais linear se eu colocar aqui um minuto por exemplo ele vai ficar mais linear aqui a chamada vou deixar um minuto e a gente vai brincando com esse intervalo e vendo as diferenças ali as mudanças certo vamos lá apliquei aqui deixa só passar aqui mais um tempinho para esse gráfico ficar linear ter mais amostragem de chamadas e eu vou fazer a troca.
+
+**[05:48]** Enquanto isso, eu vou já preparando aqui o meu manifesto para fazer essa troca. Deixa eu vir aqui, fechar, ir aqui no deployment e já trabalhar aqui no arquivo. Como eu vou utilizar o recreate, o recreate vai deletar todos os pods que estão rodando agora, antes de começar a criação dos pods novos. Então, eu tenho que configurar isso aqui na especificação do meu deployment. Eu vou vir aqui e vou colocar o strategy. No strategy, eu vou setar que o tipo de estratégia que eu vou utilizar é o recreate. Fabrício, tem outros modos de fazer de estratégia aqui que eu posso configurar?
+
+**[06:37]** Tem. A gente vai ver lá no Rempede, no Rempede deployment. Calma que a gente vai ver isso futuramente. Foca aqui no Recreate beleza, então aqui já setei ele para trabalhar com Recreate vou colocar já aqui a versão 2 e vamos esperar aqui ele terminar de dar uma estabilizada aqui no gráfico eu acho que já está legal já tá aqui com um espaço bacana vamos aplicar esse cara beleza Kubectl apply-f deployment então eu vou mudar aqui para minha versão 2 cara vai fazer a troca utilizando o recreate lembrando ele vai deletar todos os pods e vai criar outros depois que matar todos os antigos aplico aqui beleza kubectl get pods olha lá ele tá no processo de encerrar os meus pods, ainda está encerrando, encerrando, encerrando, ainda está encerrando, e se eu der uma olhada aqui no bash, ele está tomando not found, por quê? Porque todos eles caíram estou tendo um downtime meu cliente está lá querendo fazer requisição e não está conseguindo olha aqui, terminando terminando tudo pendente, agora ele começou
+
+**[08:18]** a criar os novos está criando começou a ter alguns rodando. Aí ele deixa de ter o downtime. Começa a ter a versão 2 rodando. Mas aí eu tive uma janela de queda e eu tive um tempo que eu não tive ninguém cuidando dessas requisições. Eu comecei a ter downtime da minha aplicação aqui ó aqui mostra claramente esse período e se a gente mudar um pouquinho esse gráfico botar aqui ó eu tô pegando a mostragem de um minuto pegando a média de um minuto se eu colocar aqui um tempo menor aí a gente vai ver essa janela mais significativa que ó eu não tenho nada porque que eu coloco aqui é cinco segundos eu não coloco aqui cinco segundos que oscila muito tá vendo por conta de chamar das chamadas eu não tenho uniformidade é mas eu posso colocar também não tem problema mas isso aqui vai ficar oscilando mais porque tem latência tem tempo de resposta tudo isso influencia aqui com um minuto eu vejo algo mais linear tá vendo colocar aqui 30 segundos eu também vou ter aqui algo mais linear mas aqui olha em 30 segundos a gente já consegue ver que tem esse downtime aí por um tempinho vou colocar aqui 5 ó te ver mais claramente o tempo aí que levou entre a troca das minhas versões e com isso downtime da minha aplicação então essa, essa estratégia só é interessante em ambientes
+
+**[10:06]** que você não tem que se preocupar com esse downtime, como ambiente de desenvolvimento, ambiente de homologação, talvez. Pode ser que não tenha essa necessidade de downtime zero. Aí vale a pena porque você também tem aí um baixo consumo de recurso do seu cluster Kubernetes quando está fazendo essa abordagem você vê que ele matou todos os pods da versão anterior antes de subir os novos e tudo isso muito simples, só mudei aqui o strategy para type recreate, então ele vai lá e faz essa estratégia de entrega
+
+---
+
+← [Recreate](../m25-estrategias-de-deploy/dp15-m25-a02-recreate.md) · [Ramped](../m25-estrategias-de-deploy/dp15-m25-a04-ramped.md) →

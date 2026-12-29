@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:20.100
+Vamos lá, então antes da gente começar aqui a falar sobre os elementos do issue, sobre virtual service, sobre destination rule e tudo mais, eu quero comparar com você aqui como é que é o gerenciamento de tráfego sem a utilização do issue, sem a utilização de um service mesh, de forma nativa no Kubernetes.
+
+2
+00:00:20.100 --> 00:00:41.340
+Gerenciamento de tráfego, nada mais é do que fazer a comunicação de rede dos meus serviços, dos meus workloads e dos meus pods. Quais são os elementos nativos que eu tenho ali no Kubernetes para poder fazer esse gerenciamento, para poder garantir essa comunicação? Eu tenho aqui, basicamente, três elementos.
+
+3
+00:00:41.340 --> 00:01:11.260
+Eu tenho o Service, que vai tornar possível a criação de um ponto único de comunicação com um grupo de pods. Ele vai fazer o Service Discovery dos meus processos no Kubernetes. E o Service pode ser utilizado de forma interna ou externa. Eu tenho alguns tipos diferentes de Service. Eu não vou entrar a fundo aqui, mas eu tenho como fazer essa comunicação interna e externa.
+
+4
+00:01:11.260 --> 00:01:41.250
+mas externamente não é uma boa prática utilizar o serviço diretamente. Por conta do custo de IP público, utilização de load balancer na nuvem, até por questão de gestão e lidar com resolução de domínios, TLS para comunicação segura, utilizar só o serviço não é uma boa prática. Você já está aqui, provavelmente conhece já de Kubernetes e sabe disso. E aí entra um segundo componente que na verdade já está sendo substituído
+
+5
+00:01:41.250 --> 00:02:07.080
+que é o Ingress Controller e o Gateway API. Esses dois caras tornam possível a comunicação externa com o cluster Kubernetes. Eu consigo definir um domínio, um subdomínio, colocar um certificado, colocar uma chave para garantir a segurança e tudo mais. Então, isso é a forma nativa no Kubernetes.
+
+6
+00:02:07.080 --> 00:02:23.320
+mais ou menos como está esse desenho aqui. Eu tenho os meus pods aqui rodando dentro do cluster Kubernetes, gerenciados pelos meus deployments, e o service vai fazer aqui esse ponto de comunicação.
+
+7
+00:02:23.600 --> 00:02:43.820
+Certo? E o Ingress Controller, ou o API Gateway, eles vão ser um componente que vão cuidar dessa comunicação externa. Então, o Web App, uma aplicação mobile ou uma chamada de API, vai passar aqui pelo Ingress Controller, onde eu vou ter TLS, onde eu vou ter gerenciamento de rota,
+
+8
+00:02:43.820 --> 00:03:07.580
+gerenciamento ali baseado em domínio, baseado em path e tudo mais, ou o Gateway API, que eu vou ter ali as separações de papéis, mas eu vou ter também esse gerenciamento baseado em rota e domínio. Esse cara vai bater aqui no service, o service vai fazer esse balanceamento de carga entre os meus pods.
+
+9
+00:03:07.580 --> 00:03:23.050
+Certo? Só que o Service, por mais que eu tenha esse recurso no Cluster Kubernetes para fazer esse balanceamento de carga, o Service não permite fazer um balanceamento, um gerenciamento de rota
+
+10
+00:03:23.050 --> 00:03:51.340
+com controle, eu não tenho nenhuma granularidade na hora de controlar aqui as minhas rotas, então qualquer chamada feita aqui pelo service basicamente ele vai fazer um round robin, ele vai executar o redirecionamento baseado na ordem dos pods, ele vai balancear para o primeiro, depois para o segundo, terceiro, quarto, depois volta para o primeiro, segundo, terceiro, quarto e por aí vai, então isso aqui é feito sem controle, e aí quando eu lido
+
+11
+00:03:51.340 --> 00:04:15.770
+com gerenciamento de versões do meu processo, da minha aplicação, principalmente quando a gente está fazendo uma nova atualização, utilizando uma estratégia de deploy como um Canary Deployment, um Blue Green Deployment, fazer isso fica complexo, porque para ter essa mudança de versão, eu acabo tendo que fazer,
+
+12
+00:04:15.770 --> 00:04:41.620
+gambiarra mas eu acabo tendo que fazer de uma forma muito mais complexa esse gerenciamento aqui de deploy esse gerenciamento de rota não é uma forma eficiente porque eu não tenho aqui um controle direto utilizando o serviço e quando eu vou chamar serviços externos é a mesma coisa quando o meu pod vai fazer uma chamada externa para um
+
+13
+00:04:41.620 --> 00:05:01.550
+serviço externo que eu tenho ali contratado por um SAAS ou até por um banco de dados que esteja rodando ali externamente como um RDS da vida, eu também faço isso de forma direta e sem controle. Eu posso até colocar aqui um serviço do tipo External Name para fazer o redirecionamento.
+
+14
+00:05:01.550 --> 00:05:22.530
+Mas tanto o service internamente quanto externamente, ele não me dá esse controle direto. Então, eu não tenho aqui com o Kubernetes uma troca de tráfego, um traffic splitting direto. Eu não tenho esse controle para troca de tráfego, gerenciamento de tráfego.
+
+15
+00:05:22.530 --> 00:05:51.230
+Eu não tenho alguns padrões de resiliência como, por exemplo, Circuit Breaking. O que seria esse Circuit Breaking ou um Retry Pattern? Como é que eu faço para tratar caso eu faça uma chamada aqui e esse meu serviço não está disponível? Qual o padrão de resiliência que eu uso para isso? O Circuit Breaking e o Retry Pattern, eles fazem um padrão que faz uma tratativa em relação a isso. Eu não tenho isso implementado por padrão.
+
+16
+00:05:51.230 --> 00:06:06.290
+Eu não tenho também observabilidade, eu não consigo ter uma visão do meu tráfego que está acontecendo aqui. Eu até tenho como coletar algumas informações, mas uma observabilidade avançada não acontece.
+
+17
+00:06:06.290 --> 00:06:27.180
+Além disso, eu não tenho aqui questões de segurança como um MTLS, um Mutual TLS. Fabrício, o que é isso? Eu não consigo garantir uma comunicação segura entre um POD e outro aqui dentro do meu cluster Kubernetes. Pô, Fabrício, espera aí, mas você falou que aqui no Ingress Controller
+
+18
+00:06:27.180 --> 00:06:45.050
+Aqui no Gateway API eu tenho o TLS, sim, mas aqui no English Controller eu tenho o TLS garantindo uma comunicação segura da minha aplicação externa, da chamada externa, com essa comunicação aqui na primeira borda.
+
+19
+00:06:45.050 --> 00:07:10.210
+Essa parte aqui eu consigo garantir criptografia, eu consigo garantir aqui o HTTPS. Internamente, cara, não consigo fazer isso utilizando aqui a forma nativa do Kubernetes. Enfim, tem várias questões que eu não consigo tratar com o Kubernetes aqui de forma nativa. É aí que entra os componentes aqui do isho para
+
+20
+00:07:10.210 --> 00:07:34.630
+gerenciamento de tráfego. Esse próximo passo, esse degrau que eu subo para ter muito mais controle aqui do meu tráfego, para ter esse Traffic Splitting, para ter aqui o Circuit Breaking, o Retry Pattern para garantir esses padrões de resiliência, eu ter aqui a observabilidade, MTLS e tudo mais. Mas como é que funciona aqui?
+
+21
+00:07:34.630 --> 00:07:54.620
+Se você comparar aqui, eu só tenho o Service e o Ingress. Quando a gente vai aqui para uma rede que é gerenciada aqui com o Service Mesh utilizando o Issue, você vê que eu tenho aqui esses objetos de gerenciamento de tráfego do Issue.
+
+22
+00:07:54.620 --> 00:08:14.550
+Principalmente aqui, o Traffic Manager, que é o Virtual Service e o Destination Rule. Então, o fluxo, você vê que muda bastante. A minha aplicação web, o meu mobile app, o meu API Client, a minha chamada de API, vai tudo bater aqui no Ingress Gateway.
+
+23
+00:08:14.550 --> 00:08:43.900
+que funciona ali como um Ingress Controller ou um Gateway API, vai receber essa requisição, redirecionar para o Virtual Service, que vai cuidar ali do gerenciamento e fazer a coordenação das rotas baseado nas regras definidas para ele. Então eu posso ter ali gerenciamento de rota baseado em PEF, baseado em header HTTP e por aí vai, a gente vai ver isso na prática.
+
+24
+00:08:43.900 --> 00:09:09.230
+Então eu vou pegar essas regras e vou direcionar para um Destination Rule, que vai ser um agregado de rotas onde eu vou redirecionar aqui para os meus services. Então você percebe que o service não vai morrer aqui no isho. Ele vai ter objetos que vão fazer o complemento dessa rota que é feita no Kubernetes. E aí sim,
+
+25
+00:09:09.230 --> 00:09:27.030
+eu vou redirecionar aqui para os meus pods que vão ser gerenciados aqui pelo meu deployment. Então aqui, por exemplo, utilizando o virtual service, utilizando o destination rule, eu consigo, por exemplo, definir que 80% do meu tráfego vai bater aqui ó
+
+26
+00:09:27.030 --> 00:09:50.030
+para o meu deploy com a versão 1 da aplicação, para os pods que estão rodando a versão 1 da aplicação. Eu consigo definir que 20% vai aqui para o meu deploy, para os meus pods com a versão 2 da minha aplicação. Então, fazer um canary deployment, fazer um bluegreen deployment, você vê que fica muito
+
+27
+00:09:50.030 --> 00:10:06.050
+mais fácil, porque eu tenho esses objetos que vão definir as regras de rota e redirecionamento, que é o Virtual Service, e o Destination Rule que vai agrupar esses destinos. Pô Fabrício, legal, mas isso aí é pra entrada e o tráfego interno.
+
+28
+00:10:06.050 --> 00:10:33.420
+E a saída? Eu tenho também aqui o Egress Gateway que vai interceptar e gerenciar essas requisições, essas chamadas que vão ser feitas de forma externa. Então, uma chamada para o banco, uma chamada para um serviço externo, vai ter um controle muito maior por conta também desses componentes. Então, vamos entender aqui cada um deles de uma forma melhor e mais profunda. Depois a gente volta lá para esse diagrama.
+
+29
+00:10:33.420 --> 00:10:59.420
+Vamos começar aqui com o Destination Rule. O Destination Rule vai definir as minhas políticas de gerenciamento de rota depois do roteamento. O Destination Rule, na verdade, a principal função dele é agrupar, é criar grupos de destino, que nós chamamos aqui de subsets. O que são os subsets?
+
+30
+00:10:59.420 --> 00:11:22.590
+São grupos de versão da minha aplicação, são grupos de destino de rota. Então, cara, Destination U, ele define os meus destinos. E aí, além disso, ele também coloca aqui algumas políticas depois que eu chego ali no meu destino. Algumas políticas de tráfego após o meu destino.
+
+31
+00:11:22.590 --> 00:11:41.020
+Fabrício, o que seriam essas políticas que eu vou tratar depois que a minha rota chega no destino? Algoritmos de load balancer, por exemplo. Então, aqui no caso, como é que eu vou fazer para depois que a requisição chega aqui no destination rule,
+
+32
+00:11:41.020 --> 00:12:00.140
+Como é que eu vou fazer a tratativa para balancear a carga, por exemplo, aqui entre os pods da versão 1? Cara, no Destination Rule, eu vou ter definido esse grupo aqui e esse grupo aqui, versão 1 e versão 2. Mas como é que é feito o balanceamento de carga aqui entre os meus pods? Eu posso trabalhar?
+
+33
+00:12:00.140 --> 00:12:24.250
+de diversas formas diferentes definindo aqui no Destination Rule. Olha, eu posso trabalhar com Route Robin, posso trabalhar com Random, posso trabalhar com List Request e por aí vai. A gente vai ver isso na prática. Eu tenho também a definição dos subsets, que vão ser os meus grupos de destino, que eu falei aí antes, onde eu vou agrupar aqui baseado nas labels aqui dos meus pods,
+
+34
+00:12:24.250 --> 00:12:52.160
+E eu tenho aqui também como definir o pool de conexões e também os padrões de resiliência como o Circuit Breaker, também o Retry Pattern, além de configurações de TLS e MTLS. Então, cara, qual é o papel do Destination Rule? Definir os grupos de destino, agrupar os destinos que eu vou definir ali depois de criar as minhas regras de tráfego.
+
+35
+00:12:52.160 --> 00:13:16.700
+Cara, eu quero criar um destino com a versão 1, com a versão 1.2 da minha aplicação, com uma versão 3 da minha aplicação. Você vai definir isso tudo no Destination Lua. E aí, quando você estiver refinando o Destination Lua, você vai também definir algoritmos de Load Balancing, Connection Pools, políticas de resiliência como o Circuit Breaker e o Retry Patterns e por aí vai.
+
+36
+00:13:16.700 --> 00:13:46.690
+Então tudo começa definindo aqui o Destination Rule, certo? Você vai pegar as versões que você quer definir da sua aplicação e vai criar um Destination Rule para isso. Legal! Criado aqui os meus destinos, como é que eu faço para gerenciar o tráfego? Para qual vai ser o destino de cada requisição? Você vai utilizar o Virtual Service. O Virtual Service
+
+37
+00:13:46.690 --> 00:14:13.920
+é o principal objeto para regras de roteamento. Então, todas as regras de roteamento, das requisições, para onde vai, para qual destination rule vai, você vai definir com o Virtual Service. Então, com o Virtual Service, você define a distribuição de rotas baseado em headers, baseadas em paths, baseada em query parameters. Você pode colocar ali, baseado também em informações de cookie,
+
+38
+00:14:13.920 --> 00:14:40.430
+E aí dessa forma você consegue criar estratégias de deploy baseada em pesos, baseada em porcentagens de tráfego utilizando um Canary Deployment, utilizando um Bullring, fazendo ali também um Feature Flags. Digamos que você queira garantir que só usuários que tenham determinada informação na requisição vá para a versão 2 de uma interface.
+
+39
+00:14:40.430 --> 00:14:58.630
+de uma API ou qualquer serviço que você tenha. Você pode definir esse tipo de regra no Virtual Service para você testar uma nova versão, para testar uma nova funcionalidade. Você consegue fazendo isso definindo essas distribuições de rota.
+
+40
+00:14:58.630 --> 00:15:24.360
+Além disso, ele também tem regras para lidar com timeout de requisições, retries, testes de fault injection ou testes de caos para você trabalhar com Chaos Engineering, a engenharia do caos, você consegue também com o Virtual Service. Ele vai ser um dos principais componentes responsáveis por isso. Além disso, espelhamento de tráfego. Digamos que você queira
+
+41
+00:15:24.360 --> 00:15:48.200
+receber as requisições de produção e tratar normalmente em produção, redirecionando para a produção, mas ao mesmo tempo você quer redirecionar essas requisições para um ambiente de staging, fazer algo como isso aqui. Eu tenho aqui o meu virtual service e você batendo aqui a requisição, batendo aqui uma chamada,
+
+42
+00:15:48.200 --> 00:16:07.050
+tem outros componentes aqui o ingress e tudo mais tá galera mas digamos que essa mesma requisição aqui você queira redirecionar aqui para a prod você quer bater aqui para prod e também ao mesmo tempo você quer rodar para homologue ou para o ambiente de staging para você ter ali um
+
+43
+00:16:07.050 --> 00:16:33.780
+um ambiente para você testar o comportamento, para você debugar a aplicação, para você conseguir ter uma análise melhor do que está acontecendo em produção, você pode fazer isso. Ou até testar uma nova versão. Como é que vai ser essa versão que eu estou homologando recebendo dados reais de produção? Você consegue fazendo aqui esse Traffic Mirroring, esse espelhamento de tráfego.
+
+44
+00:16:33.780 --> 00:16:50.880
+Além disso, ele também tem tratativas de rewrite de URL e redirecionamentos avançados. Cara, esse cara, o virtual service, ele é o principal objeto para você definir as regras de roteamento, ok? Destination rule a gente já viu.
+
+45
+00:16:50.880 --> 00:17:06.280
+E aí eu tenho aqui o Gateway. O Gateway, que é esse cara aqui do diagrama, é esse cara aqui e também esse carinha aqui, o Ingress e o Egress Gateway, eles vão ser responsáveis
+
+46
+00:17:06.280 --> 00:17:26.860
+por ser o ponto de entrada e de saída para tráfego externo na sua malha de serviço. Fabrício, o que é isso? O Gateway vai processar as requisições que entram na sua malha de serviço, no caso aqui o cluster Kubernetes, e também que vão sair do cluster Kubernetes.
+
+47
+00:17:26.860 --> 00:17:51.810
+Então ele vai gerenciar uma requisição da aplicação web, da aplicação mobile, da chamada de API do usuário e também as comunicações externas que a sua aplicação vai fazer. Uma API, um banco de dados e por aí vai. Então com ele você vai configurar as portas e os protocolos que você vai tratar e aí eu posso trabalhar aqui com HTTP, HTTPS, TCP, TLS e por aí vai.
+
+48
+00:17:51.810 --> 00:18:10.240
+E você consegue definir regras que vão garantir que alguns hosts sejam aceitos, alguns domínios sejam aceitos. Você vai ter segurança utilizando o TLS. Ele vai cuidar de toda a parte de borda de comunicação da sua malha e do seu cluster.
+
+49
+00:18:10.240 --> 00:18:37.530
+gateway que eu gosto de botar aqui essa anotação para deixar bem claro o gateway ele abre as portas e abre as portas de comunicação o virtual service ele define as rotas então a Fabrício eu vou escolher entre o gateway e virtual service não você vai utilizar o gateway para abrir a sua comunicação e o virtual service para definir as rotas esses dois vão sempre trabalhar em conjunto e é claro
+
+50
+00:18:37.530 --> 00:19:04.410
+com o Destination Rule definindo lá os seus subsets. E eu tenho aqui também o Service Entry, que vai registrar esse comportamento externo ali do meu Service Mesh. Então, quando a gente for trabalhar com o Egress Gateway, que não vai ser aqui nesse capítulo aqui, nós vamos fazer isso num outro capítulo, nós vamos também registrar esses serviços externos utilizando o Service Entry.
+
+51
+00:19:04.410 --> 00:19:26.530
+E aí com isso você vai ter uma visibilidade maior das chamadas externas, você vai ter um controle maior em relação a essas chamadas externas, você vai aplicar as políticas de chamadas, você vai garantir que só aquele serviço ou aquele microserviço que deve realmente se comunicar com aquela API, com aquele SaaS, vai realmente fazer a comunicação.
+
+52
+00:19:26.530 --> 00:19:48.030
+E você vai fazer tudo isso definindo os endpoints externos, certo? Ele tem também controle de resolução utilizando o DNS e arquivos estáticos, mas a gente vai ver isso tudo na prática nos próximos capítulos quando a gente falar sobre serviços externos, quando a gente falar sobre gerenciamento de tráfego de forma avançada.
+
+53
+00:19:48.030 --> 00:20:16.040
+Basicamente, quando eu faço uma requisição utilizando o service mesh, o fluxo funciona da seguinte forma. Eu vou ter uma chamada do cliente externo. O meu cliente vai chamar pela aplicação mobile, pela API, pela página web. Esse cara vai bater no meu gateway, que no caso vai ser o Ingress Gateway, que eu vou ter definido as portas, os protocolos, certificados,
+
+54
+00:20:16.040 --> 00:20:31.110
+os hosts que são aceitos, os domínios que são aceitos, ele vai validar o certificado, vai bater no virtual surface que tem essas regras de redirecionamento baseada em path, baseada em header, baseada em
+
+55
+00:20:31.110 --> 00:21:01.080
+cookie, enfim, e você vai conseguir fazer essas regras de redirecionamento se estiver utilizando um canary, se estiver utilizando o boolean, ou se estiver ali trabalhando com feature flag para definir em qual versão que essa requisição vai ser direcionada. Com a regra do virtual service definida e o redirecionamento, você vai bater ali no destination rule, que vai saber qual é o subset, o grupo de pods que fazem parte daquele subset, daquele agrupamento,
+
+56
+00:21:01.080 --> 00:21:18.800
+E aqui você pode ter também uma regra de balanceamento de carga ou não. E aí esse cara vai ser direcionado aqui para o meu serviço, certo? Esse meu serviço aqui. E aí eu vou direcionar aqui para os meus pods.
+
+57
+00:21:18.800 --> 00:21:39.710
+Certo? Aqui para o pod da versão 1 ou para o pod da versão 2, ok? E aí, é claro que ele pode bater ali num fluxo pelo Egress para chamar ali um serviço externo, para uma API externa e ser redirecionado lá, chamar para outro serviço, ok? Então, é assim que funciona.
+
+58
+00:21:39.710 --> 00:22:06.830
+É claro que essa requisição aqui é uma requisição externa, certo? Aqui no caso do cliente. Mas eu posso ter também um fluxo interno, onde a minha aplicação chama também o Virtual Service. Então, eu posso ter uma chamada de forma externa, certo? Aqui pelo meu cliente, que vai bater aqui no Gateway, ou eu posso ter uma chamada
+
+59
+00:22:06.830 --> 00:22:33.540
+interna aqui sem utilizar o Gateway, ele vai direto ali para o meu Virtual Service e aí do Virtual Service em diante é a mesma coisa, ele vai fazer aqui o roteamento, vai consultar o Subset, vai bater aqui no Service e ele pode fazer a chamada externa aqui ou não e aí o Pod aqui mesma coisa, ele pode fazer aqui a chamada externa batendo no Service Entry, indo para o Egress Gateway e aqui a API externa
+
+60
+00:22:33.540 --> 00:23:00.000
+Essa parte aqui a gente não vai ver agora nesse capítulo. Nós vamos focar aqui nesse princípio básico aqui, que já é muita coisa. Nós vamos focar no Gateway, no Virtual Surface, no Destination Rule, e depois a gente vai evoluindo, certo? Então, no próximo vídeo, eu já vou mostrar aqui para você a aplicação que nós vamos utilizar aqui de exemplo.
+
+61
+00:23:00.000 --> 00:23:07.240
+em todo esse capítulo e também em boa parte das aulas aqui do nosso curso de Self Smash de Ishu. Então, vamos lá!
+

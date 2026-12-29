@@ -1,0 +1,986 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.480
+Bom, a gente parou aqui nesse momento, onde eu consegui sincronizar a minha application,
+
+2
+00:00:05.480 --> 00:00:14.360
+eu tenho todos os recursos aqui criados e tem aqui também os jobs que dispararam ali os hooks,
+
+3
+00:00:14.760 --> 00:00:21.400
+mas conforme eu vou atualizando aqui, ele vai mantendo esses jobs.
+
+4
+00:00:21.900 --> 00:00:26.620
+E, putz, vai chegar em algum momento que vai ficar uma quantidade enorme de jobs.
+
+5
+00:00:26.780 --> 00:00:27.000
+Quer ver?
+
+6
+00:00:27.400 --> 00:00:29.280
+Eu vou mostrar para você aqui.
+
+7
+00:00:30.280 --> 00:00:33.100
+Kubectl get jobs
+
+8
+00:00:33.100 --> 00:00:37.060
+menos n web color.
+
+9
+00:00:37.580 --> 00:00:39.920
+E aí, olha lá, ele vai mostrar aqui tudo
+
+10
+00:00:39.920 --> 00:00:42.420
+e vai acumulando cada vez mais.
+
+11
+00:00:42.420 --> 00:00:45.640
+Tem como eu deletar aqui esses jobs,
+
+12
+00:00:45.880 --> 00:00:47.440
+vindo aqui e deletando um a um?
+
+13
+00:00:47.800 --> 00:00:50.060
+Tem, eu posso fazer isso a qualquer momento,
+
+14
+00:00:50.200 --> 00:00:51.700
+mas, putz, não é eficiente.
+
+15
+00:00:51.900 --> 00:00:54.980
+Toda vez que eu for fazer aqui a sincronização,
+
+16
+00:00:55.140 --> 00:00:56.640
+vou ter que deletar esse cara?
+
+17
+00:00:56.940 --> 00:00:57.600
+Não é legal.
+
+18
+00:00:57.600 --> 00:01:00.600
+Eu queria algo que fizesse automaticamente.
+
+19
+00:01:01.500 --> 00:01:02.620
+Tem como fazer isso?
+
+20
+00:01:03.140 --> 00:01:03.360
+Tem.
+
+21
+00:01:03.580 --> 00:01:10.580
+Eu preciso adicionar aqui nos meus jobs, que vão executar aqui os hooks,
+
+22
+00:01:10.580 --> 00:01:22.020
+eu preciso adicionar aqui o deletion policy, a política de exclusão. Então, a gente vai colocar aqui e ver o comportamento delas.
+
+23
+00:01:22.340 --> 00:01:25.640
+Então, eu vou fazer o seguinte, para facilitar, para a gente ver aqui do zero o comport Então, eu vou fazer o seguinte, para facilitar,
+
+24
+00:01:28.760 --> 00:01:29.120
+para a gente ver aqui do zero o comportamento,
+
+25
+00:01:31.420 --> 00:01:31.960
+eu vou fazer o seguinte, eu vou, de novo,
+
+26
+00:01:34.360 --> 00:01:35.020
+deletar aqui a minha application,
+
+27
+00:01:38.820 --> 00:01:43.260
+vou botar aqui o app e vou deletar esse cara, beleza? E eu vou deletar aqui também o namespace, certo?
+
+28
+00:01:43.620 --> 00:01:46.040
+Vou botar aqui a web namespace certo? botar aqui a webcolor
+
+29
+00:01:46.040 --> 00:01:48.060
+certo? e enquanto ele está
+
+30
+00:01:48.060 --> 00:01:50.580
+excluindo aqui, a gente vai fazer a alteração
+
+31
+00:01:50.580 --> 00:01:52.020
+no repositório
+
+32
+00:01:52.020 --> 00:01:54.320
+como eu tenho aqui os três
+
+33
+00:01:54.320 --> 00:01:55.980
+os três hooks
+
+34
+00:01:55.980 --> 00:01:58.340
+os três jobs, eu posso
+
+35
+00:01:58.340 --> 00:01:59.840
+adicionar aqui
+
+36
+00:01:59.840 --> 00:02:02.080
+a política de exclusão
+
+37
+00:02:02.080 --> 00:02:04.420
+junto da annotation
+
+38
+00:02:04.420 --> 00:02:06.360
+toda a configuração aqui
+
+39
+00:02:06.360 --> 00:02:07.140
+de
+
+40
+00:02:07.140 --> 00:02:10.220
+de hook e deletion policy
+
+41
+00:02:10.220 --> 00:02:12.080
+são feitas aqui
+
+42
+00:02:12.080 --> 00:02:14.160
+na annotation, nada mais é do que
+
+43
+00:02:14.160 --> 00:02:15.680
+uma annotation aqui a mais
+
+44
+00:02:15.680 --> 00:02:18.220
+então eu vou copiar essa parte
+
+45
+00:02:18.220 --> 00:02:19.760
+aqui inicial, tá?
+
+46
+00:02:19.860 --> 00:02:20.880
+que é praticamente
+
+47
+00:02:20.880 --> 00:02:23.560
+o início é o mesmo, é
+
+48
+00:02:23.560 --> 00:02:53.820
+argocd.argoproj.io.hook e eu vou definir dessa forma, não, opa, suksided, pronto, aqui ó, faz certo que dá certo, né?
+
+49
+00:02:53.820 --> 00:03:08.000
+Então, o que é o hook suksed? Ele é executado, aqui o meu hook, e a exclusão aqui vai acontecer logo depois que ele é executado com sucesso ou seja quando eu
+
+50
+00:03:08.000 --> 00:03:17.240
+determino aqui que eu vou utilizar o delete policy como hook success ele vai deletar logo que
+
+51
+00:03:17.240 --> 00:03:28.700
+acontecer a execução com sucesso então eu vou colocar aqui em todos eles certo vamos botar aqui em todos a gente vê acontecendo
+
+52
+00:03:28.700 --> 00:03:47.060
+aqui em todos eles beleza ok vou botar aqui agora o delete policy certo e vou adicionar aqui e fazer o commit. E aí agora que eu tenho aqui, já tenho aqui o meu application
+
+53
+00:03:47.060 --> 00:03:58.640
+zerada, eu vou executar o kubectl apply menos f app-color. Mas antes eu vou fazer até o seguinte,
+
+54
+00:03:58.640 --> 00:04:08.080
+vamos lá no webhook, no webhook site e vamos deletar aqui tudo pra gente ver aqui
+
+55
+00:04:08.080 --> 00:04:09.580
+a execução
+
+56
+00:04:09.580 --> 00:04:10.900
+criei aqui
+
+57
+00:04:10.900 --> 00:04:13.720
+ele vai começar a criar
+
+58
+00:04:13.720 --> 00:04:15.080
+a minha application
+
+59
+00:04:15.080 --> 00:04:17.740
+ele executou aqui o
+
+60
+00:04:17.740 --> 00:04:19.900
+pressync, ele executou
+
+61
+00:04:19.900 --> 00:04:22.060
+aqui o webcaller
+
+62
+00:04:22.060 --> 00:04:23.740
+executou aqui
+
+63
+00:04:23.740 --> 00:04:25.000
+a sincronização execut aqui a sincronização.
+
+64
+00:04:25.560 --> 00:04:28.120
+Está aqui executando a sincronização.
+
+65
+00:04:28.740 --> 00:04:31.240
+Vai fazer aqui o post sync.
+
+66
+00:04:31.900 --> 00:04:32.500
+Beleza.
+
+67
+00:04:33.880 --> 00:04:34.420
+Foi.
+
+68
+00:04:34.960 --> 00:04:36.920
+E aí excluiu tudo.
+
+69
+00:04:37.380 --> 00:04:39.620
+Então você vê que ele não ficou com nada.
+
+70
+00:04:40.000 --> 00:04:41.760
+Executou tudo com sucesso.
+
+71
+00:04:42.120 --> 00:04:42.860
+Cara, acabou.
+
+72
+00:04:43.100 --> 00:04:44.800
+Ele vai ser excluído.
+
+73
+00:04:44.800 --> 00:04:47.800
+Mas os eventos foram disparados.
+
+74
+00:04:47.800 --> 00:04:56.120
+Eu tenho aqui o pré-sync, eu tenho aqui o entro em sync e eu tenho aqui o entro em post-sync.
+
+75
+00:04:56.540 --> 00:05:05.540
+Então, se eu executar aqui também, clubectl get job- n webcolor
+
+76
+00:05:05.540 --> 00:05:08.460
+a gente vai ver que não tem nenhum job
+
+77
+00:05:08.460 --> 00:05:10.200
+e o que acontece se eu
+
+78
+00:05:10.200 --> 00:05:12.320
+atualizar aqui o
+
+79
+00:05:12.320 --> 00:05:14.380
+repositório, alterar
+
+80
+00:05:14.380 --> 00:05:16.280
+aqui a imagem e sincronizar
+
+81
+00:05:16.280 --> 00:05:17.720
+de novo, vamos ver
+
+82
+00:05:17.720 --> 00:05:19.920
+se eu vir aqui, vou botar blue
+
+83
+00:05:19.920 --> 00:05:22.280
+vamos fazer aqui o commit
+
+84
+00:05:22.280 --> 00:05:24.260
+de novo, vou botar
+
+85
+00:05:24.260 --> 00:05:26.160
+aqui, imagem blue vamos fazer aqui o commit de novo vou botar aqui imagem
+
+86
+00:05:26.160 --> 00:05:27.400
+blue
+
+87
+00:05:27.400 --> 00:05:30.740
+certo? vou fazer aqui
+
+88
+00:05:30.740 --> 00:05:32.620
+o commit e aí
+
+89
+00:05:32.620 --> 00:05:35.100
+vamos lá fazer o refresh
+
+90
+00:05:35.100 --> 00:05:37.040
+faço aqui o refresh
+
+91
+00:05:37.040 --> 00:05:38.920
+olha lá, ele vai fazer aqui
+
+92
+00:05:38.920 --> 00:05:40.400
+de novo o pre-sync
+
+93
+00:05:40.400 --> 00:05:42.460
+vai executar o pre-sync
+
+94
+00:05:42.460 --> 00:05:44.960
+depois ele vai fazer o sync
+
+95
+00:05:44.960 --> 00:05:47.600
+e executar aqui o hook sync também,
+
+96
+00:05:48.240 --> 00:05:58.560
+e depois que ele sincronizou, ele vai executar o post sync também, e aí terminou tudo, sincronizou com sucesso,
+
+97
+00:05:58.840 --> 00:06:45.120
+vai lá e deleta, de novo, não tenho nada aqui, não tenho nada aqui mapeado, não tenho nada aqui, opa, aqui, não tenho nada, mas o evento, ele foi disparado, eu tenho os três aqui, agora, vamos imaginar o seguinte, legal, eu consegui aqui excluir, eu tenho aqui o job, excluir, está tudo certo, ele exclui, beleza, mas pô Fabrício, eu quero aqui um meio termo, eu não quero que ele acumule, uma porrada de jobs ali, mas ao mesmo tempo, eu queria que ele continuasse, que ele mantivesse o job,
+
+98
+00:06:48.040 --> 00:06:48.260
+pelo menos depois, para eu dar uma olhada no que aconteceu,
+
+99
+00:06:49.900 --> 00:06:50.020
+se aconteceu com sucesso e tal,
+
+100
+00:06:51.820 --> 00:06:52.240
+debugar, vlog e tudo mais,
+
+101
+00:06:54.520 --> 00:06:54.960
+só que sem acumular vários jobs.
+
+102
+00:06:57.400 --> 00:07:03.160
+Dá para fazer isso? Dá para fazer isso. Você pode alterar aqui o delete policy
+
+103
+00:07:03.160 --> 00:07:11.440
+para outro tipo de política que é o before hook creation.
+
+104
+00:07:11.440 --> 00:07:17.060
+O que vai acontecer aqui com o before hook creation?
+
+105
+00:07:17.380 --> 00:07:28.920
+Quando eu utilizo essa policy, ele vai manter aqui o job ou qualquer objeto que faça parte aqui do meu hook
+
+106
+00:07:28.920 --> 00:07:34.760
+e ele vai deletar somente quando eu for executar o próximo.
+
+107
+00:07:35.020 --> 00:07:40.680
+Antes de criar o próximo hook de sincronização, ele vai lá e deleta.
+
+108
+00:07:40.940 --> 00:07:45.700
+Então eu sempre vou ter ali a última execução, os objetos
+
+109
+00:07:45.700 --> 00:07:47.820
+da última execução
+
+110
+00:07:47.820 --> 00:07:49.900
+do meu hook. Vamos ver aqui.
+
+111
+00:07:50.840 --> 00:07:51.980
+Vou adicionar
+
+112
+00:07:51.980 --> 00:07:53.680
+aqui, alterando
+
+113
+00:07:53.680 --> 00:07:56.240
+o
+
+114
+00:07:56.240 --> 00:07:57.840
+job, certo?
+
+115
+00:07:58.540 --> 00:07:59.940
+E aí eu vou
+
+116
+00:07:59.940 --> 00:08:01.940
+vir aqui, vou dar um
+
+117
+00:08:01.940 --> 00:08:04.180
+commit. Ah, tem um ponto importante
+
+118
+00:08:04.180 --> 00:08:05.100
+aqui que a gente tem que
+
+119
+00:08:05.100 --> 00:08:12.120
+alterar aqui no biforco que creation é até agora eu utilizei aqui o generate
+
+120
+00:08:12.120 --> 00:08:19.020
+name porque porque como eu empilhava aí os jobs não adicionava vários jobs no
+
+121
+00:08:19.020 --> 00:08:27.340
+como rux na eu tinha que utilizar que oate Name para poder sempre criar novos jobs.
+
+122
+00:08:27.560 --> 00:08:32.500
+Aqui, como eu estou trabalhando com o Before Rook Creation, eu não preciso mais.
+
+123
+00:08:32.760 --> 00:08:37.980
+Eu posso alterar aqui para simplesmente Name.
+
+124
+00:08:41.580 --> 00:08:52.000
+E aqui, Name também. Coloco aqui ó name também e aí na como eu estou utilizando
+
+125
+00:08:52.000 --> 00:08:57.820
+before hook creation ele vai funcionar e eu posso manter aqui o meu nome fixo
+
+126
+00:08:57.820 --> 00:09:08.680
+então eu vou adicionar aqui o meu hook.yml, vou fazer aqui um novo commit, vou botando aqui ajuste de nome, certo?
+
+127
+00:09:08.740 --> 00:09:12.580
+Vou botar aqui essa mensagem e aí vou dar um commit e um push.
+
+128
+00:09:12.580 --> 00:09:33.740
+E aí agora sim, colocando aqui o before hook creation e o name, eu vou executar o cubictl delete-f app cubictl delete ns webcolor
+
+129
+00:09:33.740 --> 00:09:37.760
+pra que? pra gente ver ele funcionando do zero
+
+130
+00:09:37.760 --> 00:09:45.540
+então se eu vir aqui agora eu não vou ter mais aqui a application certo deixa ele terminar aqui de
+
+131
+00:09:46.840 --> 00:09:54.440
+deletar o web color e aí a gente vai dar o apply e ver o comportamento do zero fazendo alteração e vendo como ele vai se
+
+132
+00:09:54.580 --> 00:09:57.000
+comportar aqui ó ele já deletou
+
+133
+00:09:57.580 --> 00:10:00.780
+agora vamos executar aqui o cubit ctr
+
+134
+00:10:01.840 --> 00:10:02.760
+apply
+
+135
+00:10:02.760 --> 00:10:04.760
+menos f
+
+136
+00:10:10.440 --> 00:10:17.240
+o cubit ctr apply-f app-color.yml e aí ele criou vamos ver o que vai acontecer lá ele criou aqui novamente ela começou o processo de pressin que ela ele fez o
+
+137
+00:10:17.240 --> 00:10:28.340
+sim que sincronizou tudo não sincronizou aqui os meus objetos aqui sincronizou aqui os meus objetos, está aqui sincronizando, beleza, sincronizou, vai disparar aqui o post sync também,
+
+138
+00:10:28.340 --> 00:10:40.900
+vamos ver, cadê, cadê o post sync, vamos lá, aqui ele já deletou o sync, ou melhor, ele deletou aqui o pré sync,
+
+139
+00:10:40.900 --> 00:10:42.160
+o pré-sync.
+
+140
+00:10:44.280 --> 00:10:45.800
+Vamos lá. Deixa eu ver aqui o que aconteceu.
+
+141
+00:10:47.000 --> 00:10:48.320
+Vamos ver.
+
+142
+00:10:49.940 --> 00:10:50.080
+Aqui está dizendo que é inválido.
+
+143
+00:10:51.800 --> 00:10:53.020
+Ah, faz certo que dá certo.
+
+144
+00:10:54.480 --> 00:10:54.560
+Faz certo que dá certo.
+
+145
+00:10:55.200 --> 00:10:57.280
+O que aconteceu? Eu não tirei aqui
+
+146
+00:10:57.280 --> 00:10:58.620
+o nome,
+
+147
+00:10:59.220 --> 00:11:01.640
+o traço aqui do post-sync.
+
+148
+00:11:02.140 --> 00:11:03.520
+Faz certo que dá certo.
+
+149
+00:11:04.100 --> 00:11:05.160
+Vamos lá. de novo.
+
+150
+00:11:06.720 --> 00:11:08.000
+Ajuste no
+
+151
+00:11:08.000 --> 00:11:09.960
+nome. Beleza?
+
+152
+00:11:10.420 --> 00:11:11.040
+Vamos lá.
+
+153
+00:11:11.600 --> 00:11:12.440
+Do um commit.
+
+154
+00:11:13.920 --> 00:11:15.840
+Vamos lá. Beleza?
+
+155
+00:11:15.880 --> 00:11:17.980
+Vamos fazer aqui todo o processo de novo.
+
+156
+00:11:18.820 --> 00:11:19.500
+Kubectl
+
+157
+00:11:19.500 --> 00:11:21.960
+delete, menos f, pra gente
+
+158
+00:11:21.960 --> 00:11:24.280
+ver tudo acontecendo do zero.
+
+159
+00:11:25.640 --> 00:11:27.260
+Eu não vou cortar essa parte aqui.
+
+160
+00:11:27.400 --> 00:11:32.960
+Para vocês verem que é importante manter a nomenclatura correta nesse caso.
+
+161
+00:11:33.440 --> 00:11:33.920
+Certo?
+
+162
+00:11:34.260 --> 00:11:36.300
+Não posso ter o traço aqui no final.
+
+163
+00:11:37.240 --> 00:11:39.320
+E aí deixa ele terminar aqui de novo.
+
+164
+00:11:39.440 --> 00:11:40.780
+E aí a gente executa.
+
+165
+00:11:42.140 --> 00:11:43.720
+Enquanto isso deixa eu acertar aqui.
+
+166
+00:11:43.720 --> 00:11:45.820
+Porque provavelmente o webhook foi dispar deixa eu acertar aqui, né? Porque provavelmente, aqui,
+
+167
+00:11:46.340 --> 00:11:48.340
+o webhook foi disparado.
+
+168
+00:11:48.400 --> 00:11:49.620
+Vamos zerar aqui tudo
+
+169
+00:11:49.620 --> 00:11:51.240
+e ver acontecer.
+
+170
+00:11:53.080 --> 00:11:53.680
+Beleza.
+
+171
+00:11:54.720 --> 00:11:56.020
+Ok, aqui terminou.
+
+172
+00:11:56.340 --> 00:11:58.140
+E agora sim, kubectl
+
+173
+00:11:58.140 --> 00:12:00.580
+apply, menos f,
+
+174
+00:12:00.580 --> 00:12:01.840
+app, colo.
+
+175
+00:12:02.360 --> 00:12:04.300
+Executo, e aí, vamos ver.
+
+176
+00:12:04.620 --> 00:12:05.700
+Agora aí tem que funcionar.
+
+177
+00:12:06.720 --> 00:12:07.580
+Executei aqui.
+
+178
+00:12:07.580 --> 00:12:09.440
+Olha lá. Beleza.
+
+179
+00:12:10.380 --> 00:12:11.900
+Olha lá. Ele executou
+
+180
+00:12:11.900 --> 00:12:13.800
+o pre-sync. Executou
+
+181
+00:12:13.800 --> 00:12:14.440
+o sync.
+
+182
+00:12:15.580 --> 00:12:17.780
+Executou ali a sincronização.
+
+183
+00:12:18.460 --> 00:12:19.800
+Olha lá. Ele está executando aqui
+
+184
+00:12:19.800 --> 00:12:21.060
+a sincronização.
+
+185
+00:12:21.760 --> 00:12:23.640
+Executou o post-sync.
+
+186
+00:12:24.480 --> 00:12:26.580
+Olha lá. Executou o post sync olha lá, executou o post sync
+
+187
+00:12:26.580 --> 00:12:28.640
+tudo com sucesso
+
+188
+00:12:28.640 --> 00:12:30.840
+beleza, tudo sincronizado
+
+189
+00:12:30.840 --> 00:12:32.820
+eventos disparados
+
+190
+00:12:32.820 --> 00:12:34.620
+então deu tudo certo, agora
+
+191
+00:12:34.620 --> 00:12:36.480
+vamos alterar
+
+192
+00:12:36.480 --> 00:12:38.180
+aqui o meu
+
+193
+00:12:38.180 --> 00:12:40.000
+manifesto do deploy
+
+194
+00:12:40.000 --> 00:12:42.520
+onde era green
+
+195
+00:12:42.520 --> 00:12:44.040
+agora eu vou botar aqui
+
+196
+00:12:44.040 --> 00:12:48.360
+o blue e aí eu vou
+
+197
+00:12:48.360 --> 00:12:52.140
+adicionar aqui, vou botar aqui blue
+
+198
+00:12:52.140 --> 00:12:55.900
+commit, e aí agora
+
+199
+00:12:55.900 --> 00:13:00.220
+a gente vai fazer aqui um refresh, e aí, por enquanto
+
+200
+00:13:00.220 --> 00:13:04.680
+do jeito que está aqui, eu estou com os meus jobs ainda, kubectl
+
+201
+00:13:04.680 --> 00:13:06.160
+get job
+
+202
+00:13:06.160 --> 00:13:09.200
+menos n web color
+
+203
+00:13:09.200 --> 00:13:12.500
+está aqui. E aí, vamos ver
+
+204
+00:13:12.500 --> 00:13:14.740
+agora como é que vai ficar.
+
+205
+00:13:15.240 --> 00:13:18.260
+Dou um refresh, olha lá, out of sync, ele começa
+
+206
+00:13:18.260 --> 00:13:21.360
+a sincronizar. E olha lá, ele deletou o pré-sync,
+
+207
+00:13:22.080 --> 00:13:23.840
+executou o pré-sync,
+
+208
+00:13:24.280 --> 00:13:26.040
+agora ele vai deletar o sync,
+
+209
+00:13:26.560 --> 00:13:28.340
+vai executar a sincronização,
+
+210
+00:13:29.160 --> 00:13:29.480
+certo?
+
+211
+00:13:30.400 --> 00:13:31.680
+Terminou a sincronização,
+
+212
+00:13:31.960 --> 00:13:33.840
+ele vai executar o post-sync,
+
+213
+00:13:34.200 --> 00:13:36.180
+mas antes, deletando aqui
+
+214
+00:13:36.180 --> 00:13:38.340
+o post-sync que já existia.
+
+215
+00:13:38.760 --> 00:13:40.440
+Então, se atenta
+
+216
+00:13:40.440 --> 00:13:42.180
+a essas características aqui
+
+217
+00:13:42.180 --> 00:13:44.160
+também do before-hook creation,
+
+218
+00:13:44.340 --> 00:13:44.700
+que eu
+
+219
+00:13:44.700 --> 00:13:49.500
+quase errei aqui na hora de fazer o commit.
+
+220
+00:13:49.500 --> 00:13:56.240
+Quando você for trabalhar aqui com o Rook em BeforeRookCreation,
+
+221
+00:13:56.440 --> 00:14:00.420
+aqui no RookDeletePolice, você tem que colocar o name.
+
+222
+00:14:00.620 --> 00:14:03.500
+Você não pode colocar o GenerateName, certo?
+
+223
+00:14:03.760 --> 00:14:06.120
+E tem que seguir o padrão de nomenclatura,
+
+224
+00:14:06.260 --> 00:14:07.840
+não colocando aqui
+
+225
+00:14:07.840 --> 00:14:10.080
+o traço no final.
+
+226
+00:14:10.400 --> 00:14:12.080
+E aí, se a gente vir aqui
+
+227
+00:14:12.080 --> 00:14:13.860
+agora, olha lá, eu tenho
+
+228
+00:14:13.860 --> 00:14:15.960
+a execução que aconteceu
+
+229
+00:14:15.960 --> 00:14:18.020
+agora em pouco, olha lá, tudo
+
+230
+00:14:18.020 --> 00:14:19.980
+na ordem certinho, beleza?
+
+231
+00:14:20.420 --> 00:14:21.980
+Então, essa é a forma
+
+232
+00:14:21.980 --> 00:14:23.960
+que você tem de
+
+233
+00:14:23.960 --> 00:14:31.360
+trabalhar com os hooks para você executar as fases de sincronização.
+
+234
+00:14:31.700 --> 00:14:40.120
+Outro ponto importante, esses eventos aqui são os mais utilizados e você tem também o hook failed, certo?
+
+235
+00:14:40.460 --> 00:14:45.460
+Que ele só vai deletar depois que o Hulk falha.
+
+236
+00:14:45.640 --> 00:14:48.780
+Se o Hulk falhar, ele vai lá e deleta.
+
+237
+00:14:49.080 --> 00:14:50.740
+Você pode testar também.
+
+238
+00:14:51.100 --> 00:14:54.360
+Eu não recomendo muito utilizar ele, porque se o Hulk falhou,
+
+239
+00:14:54.920 --> 00:14:58.720
+é bom você investigar o que aconteceu.
+
+240
+00:14:58.920 --> 00:15:00.700
+Mas você pode testar ele também.
+
+241
+00:15:00.700 --> 00:15:01.300
+Certo?
+
+242
+00:15:01.820 --> 00:15:05.760
+Bom, agora que você entendeu como utilizar o Hulk,
+
+243
+00:15:05.880 --> 00:15:07.780
+como disparar ele em cada
+
+244
+00:15:07.780 --> 00:15:09.500
+fase, vamos entender
+
+245
+00:15:09.500 --> 00:15:12.020
+na prática como funciona
+
+246
+00:15:12.020 --> 00:15:13.100
+o Sink Wave.
+

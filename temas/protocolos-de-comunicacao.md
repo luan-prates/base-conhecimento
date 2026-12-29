@@ -152,3 +152,17 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 7 aulas
+
+**Comece por estas:**
+
+- [Reconciliation Loop por WebHook](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m04-gerenciamento-de-sincronizacao/dp18-m04-a08-reconciliation-loop-por-webhook.md) — GitOps com ArgoCD, 08:49, 12 menções
+- [Receivers — Slack e Webhook](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a08-receivers-slack-e-webhook.md) — Prometheus & Grafana, 09:11, 8 menções
+- [Configuração de Rotas e Agrupamento](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a09-configuracao-de-rotas-e-agrupamento.md) — Prometheus & Grafana, 09:59, 7 menções
+- [Worflow_call com secrets](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m09-reaproveitamento-de-workflows/dp07-m09-a04-worflow-call-com-secrets.md) — GitHub e GitHub Actions, 16:22, 9 menções
+- [Instalação do Alertmanager com Docker Compose](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a07-instalacao-do-alertmanager-com-docker-compose.md) — Prometheus & Grafana, 15:08, 8 menções
+- [Silences e Inhibition Rules](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a10-silences-e-inhibition-rules.md) — Prometheus & Grafana, 11:33, 5 menções
+- [Alert Manager](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m04-alertmanager/dp09-m04-a03-alert-manager.md) — Métricas e monitoramento com Prometheus, 24:14, 6 menções

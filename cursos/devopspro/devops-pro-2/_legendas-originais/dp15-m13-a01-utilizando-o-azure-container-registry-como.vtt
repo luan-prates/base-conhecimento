@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Agora que você sabe como trabalhar com gerenciamento de configuração,
+
+2
+00:00:03.920 --> 00:00:07.160
+vamos aprender como trabalhar com repositórios privados.
+
+3
+00:00:07.500 --> 00:00:10.340
+A gente fez isso lá no vídeo de imagem Docker,
+
+4
+00:00:10.700 --> 00:00:16.360
+só que utilizamos o Docker Login e utilizamos a criação de container direto com o Kubectl.
+
+5
+00:00:16.640 --> 00:00:21.660
+Vamos ver agora como fazer isso utilizando o Kubernetes.
+
+6
+00:00:21.920 --> 00:00:26.040
+A primeira coisa que eu tenho que fazer é criar o meu repositório privado.
+
+7
+00:00:26.280 --> 00:00:31.660
+No caso aqui eu vou utilizar o Azure Container Registry, que eu já falei para vocês sobre ele
+
+8
+00:00:31.660 --> 00:00:36.980
+lá na parte em que eu falei sobre imagem em Docker. Mas aqui a gente vai criar do zero de novo.
+
+9
+00:00:38.000 --> 00:00:42.200
+Container Registry, eu crio aqui o Container Registry.
+
+10
+00:00:47.680 --> 00:01:11.280
+Eu crio aqui o container registry, vou criar um resource group para ele, vou colocar aqui o kubedev, ok, registry name vou colocar também kub básico, review create, vou criar aqui
+
+11
+00:01:16.860 --> 00:01:28.400
+já foi criado, vou aqui pro resource, beleza aqui é o meu dashboard do Azure Container Registry, põe access key e abrito o admin user
+
+12
+00:01:29.900 --> 00:01:36.320
+e aí aqui eu tenho usuário e senha para poder utilizar vou subir agora a imagem para o Azure
+
+13
+00:01:36.320 --> 00:01:47.800
+Container Registry como eu já criei a minha imagem docker ela bem possível que esteja aqui docker image ls tá aqui ó a minha imagem eu vou fazer um
+
+14
+00:01:47.800 --> 00:01:53.560
+pulo dessa imagem direto lá para o Azure Container Registry mas para fazer isso eu
+
+15
+00:01:53.560 --> 00:02:32.680
+tenho que mudar a tag dela para isso eu uso o docker tag vou criar aqui a minha tag atual e vou colocar agora do Azure Container Regis, pede logo catálogo v1.0.0 vamos ver se criou
+
+16
+00:02:32.680 --> 00:02:49.960
+tá aqui ó minha imagem já com o namespace o repositório e a tag já pronta para o Azure Container Reg. Vou limpar aqui e vou agora autenticar com docker login
+
+17
+00:02:52.500 --> 00:02:54.820
+a usuária é kubedev
+
+18
+00:02:58.120 --> 00:03:04.780
+a senha eu vou copiar aqui no access key, copio aqui e colo
+
+19
+00:03:12.060 --> 00:03:13.900
+aqui, access key, copio aqui e colo, autenticou e agora eu vou subir essa imagem, docker push,
+
+20
+00:03:42.000 --> 00:04:05.520
+coloco aqui, pede logo catálogo, v1.0.0 subiu, agora vamos dar uma olhada lá está aqui aqui ó, a minha imagem já está mostrando o dashboard, se eu vier em repositórios, está aqui ó, minha imagem certinha, a tag v1, beleza, vamos agora trocar o manifesto do Kubernetes lá da minha API para poder pegar a imagem do meu Azure Container Registry. Vamos abrir aqui.
+
+21
+00:04:06.640 --> 00:04:07.060
+Meu deployment.
+
+22
+00:04:08.560 --> 00:04:09.060
+E eu tenho que mudar agora.
+
+23
+00:04:10.200 --> 00:04:10.300
+Deixa eu só colocar aqui.
+
+24
+00:04:15.140 --> 00:04:16.440
+É só pegar o meu namespace e trocar.
+
+25
+00:04:18.120 --> 00:04:18.320
+Só que se eu fizer dessa forma,
+
+26
+00:04:38.080 --> 00:04:47.260
+vamos aqui dar uma olh agora, kubectl get pods, ele vai tentar criar, só que não vai conseguir autenticar porque tá privado vou ver aqui
+
+27
+00:04:47.260 --> 00:04:51.880
+cubctl describe pod
+
+28
+00:04:55.100 --> 00:05:02.860
+e ele não tá conseguindo puxar imagem porque porque eu não consigo autenticar lá no Azure
+
+29
+00:05:02.860 --> 00:05:05.940
+container hash eu não tenho as credenciais. Então agora
+
+30
+00:05:05.940 --> 00:05:13.440
+eu vou criar o secret com as credenciais lá do meu Azure Container REST e vou alterar aqui o meu
+
+31
+00:05:13.440 --> 00:05:33.020
+deployment para colocar aqui de forma que eu consiga fazer autenticação. Então primeiro eu vou criar meu secret aqui, kubectl create secret docker registry, vou colocar aqui
+
+32
+00:05:33.020 --> 00:05:48.520
+o nome acr kubedev e vou colocar aqui os valores docker server, colocar aqui o meu servidor se você tiver utilizando o doc hub que é o
+
+33
+00:05:48.520 --> 00:05:54.100
+default você não precisa colocar o doc server é opcional só se você não estiver
+
+34
+00:05:54.100 --> 00:05:58.760
+utilizando o doc hub como eu estou utilizando o acr aqui eu tenho que
+
+35
+00:05:58.760 --> 00:06:16.000
+colocar aqui também docker username vou pegar aqui kubedev docker password
+
+36
+00:06:53.040 --> 00:07:12.880
+e agora vou colocar também meu docker registro agora que tá criado aqui eu vou adicionar aqui no final deixa eu só ver o alinhamento aqui tá certinho nós está certinho e meio de por si que está ok e coloca aqui nem o nome da
+
+37
+00:07:12.880 --> 00:07:27.720
+ciclo de que eu vou utilizar no caso aqui é o acr o bidev beleza e agora eu dou um outro apply aqui kubectl apply fk8s
+
+38
+00:07:27.720 --> 00:07:29.980
+api deployment
+
+39
+00:07:29.980 --> 00:07:34.180
+criei aqui
+
+40
+00:07:34.180 --> 00:07:36.000
+vamos dar uma olhada
+
+41
+00:07:36.000 --> 00:07:38.160
+kubectl get pods
+
+42
+00:07:38.160 --> 00:07:40.420
+a lá
+
+43
+00:07:40.420 --> 00:07:43.960
+dessa vez está rodando
+
+44
+00:07:43.960 --> 00:07:45.540
+vamos conferir?
+
+45
+00:07:47.320 --> 00:07:48.060
+Coloco aqui o IP do servidor.
+
+46
+00:07:49.980 --> 00:07:51.740
+32.335.
+
+47
+00:07:55.220 --> 00:07:55.700
+Está aqui a minha API funcionando.
+
+48
+00:07:56.560 --> 00:07:57.060
+De boa.
+
+49
+00:08:01.120 --> 00:08:07.140
+Inclusive, retornando lá o valor que eu inseri no vídeo anterior. Então, agora, já estou conseguindo trabalhar com a minha imagem privada,
+
+50
+00:08:07.140 --> 00:08:12.840
+lá com o meu Azure Container Registry. Você consegue utilizar qualquer Docker Registry
+
+51
+00:08:12.840 --> 00:08:19.620
+seguindo esses passos. Pode utilizar o Azure Container Registry, consegue usar o da AWS,
+
+52
+00:08:19.620 --> 00:08:24.360
+que é o Elastic Container Registry e também o Docker Hub da forma privada.
+

@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+Com a intenção de melhorar o tratamento do ciclo de vida dos containers, o Kubernetes possui dois
+
+2
+00:00:05.920 --> 00:00:11.840
+recursos que são uma tremenda mão na roda e podemos configurar no manifesto do nosso pod,
+
+3
+00:00:11.840 --> 00:00:16.560
+o POST START e o PRE STOP HOOK. O POST START é disparado em paralelo,
+
+4
+00:00:16.560 --> 00:00:23.200
+após o processo de inicialização do container. Mas mesmo sendo disparado em paralelo,
+
+5
+00:00:23.200 --> 00:00:28.240
+é preciso um retorno positivo do POST START para o container sair do estágio WAITING.
+
+6
+00:00:28.600 --> 00:00:32.200
+E tem mais, se retornar um erro, o container é encerrado.
+
+7
+00:00:32.360 --> 00:00:41.560
+Você pode usar o POST START para postergar o início do container ou verificar se está tudo certo antes de mudar o estado do container para RUNNING.
+
+8
+00:00:41.720 --> 00:00:43.780
+Ele é muito útil na inicialização.
+
+9
+00:00:43.780 --> 00:00:45.820
+É possível disparar o post-start
+
+10
+00:00:45.820 --> 00:00:47.540
+de duas formas diferentes.
+
+11
+00:00:47.980 --> 00:00:50.080
+Com o exec, que ele executa um comando
+
+12
+00:00:50.080 --> 00:00:51.360
+no container, ou
+
+13
+00:00:51.360 --> 00:00:53.640
+http-get, que vai fazer uma chamada
+
+14
+00:00:53.640 --> 00:00:55.160
+get em alguma URL.
+
+15
+00:00:55.580 --> 00:00:57.160
+Já com o pré-stop,
+
+16
+00:00:57.160 --> 00:00:59.060
+é disparado no momento
+
+17
+00:00:59.060 --> 00:01:00.620
+antes do siterm.
+
+18
+00:01:00.940 --> 00:01:03.180
+Você pode usar ele caso você
+
+19
+00:01:03.180 --> 00:01:07.200
+não tenha acesso ao siterm term mas também é possível usar
+
+20
+00:01:07.200 --> 00:01:14.520
+o exec e o http get para disparar bora dar uma olhada nesses dois como exemplo vamos lá a nossa
+
+21
+00:01:14.520 --> 00:01:22.440
+API especificamente ela não tem nenhum comportamento para o post start ou pré-stop então eu vou pegar
+
+22
+00:01:22.440 --> 00:01:27.620
+aqui um exemplo de uma aplicação nginx e vou colocar um life cycle aqui e
+
+23
+00:01:27.620 --> 00:01:36.560
+ver o comportamento dele conforme eu vou criando e deletando novos pods aqui já tenho o arquivo né
+
+24
+00:01:36.560 --> 00:01:42.800
+vocês já estão cansados de ver essa estrutura então não há necessidade de fazer do zero novamente
+
+25
+00:01:42.800 --> 00:01:49.760
+peguei aqui esse cara aqui de exemplo vou colocar também lá na plataforma e vocês podem utilizar como base
+
+26
+00:01:49.760 --> 00:02:11.040
+botar aqui ó life cycle e vou colocar aqui o comando no caso vou fazer um call
+
+27
+00:02:11.040 --> 00:02:45.840
+com um serviço aqui que recebe o webhooks de um amigo meu vocês podem utilizar também e aqui ó tá aqui poxa de boa http://pro.herokuapp.com .com Barra dump Opa
+
+28
+00:02:45.840 --> 00:02:46.800
+Barra
+
+29
+00:02:46.800 --> 00:02:48.660
+Life
+
+30
+00:02:48.660 --> 00:02:51.380
+Cycle
+
+31
+00:02:51.380 --> 00:02:54.180
+Start
+
+32
+00:02:54.180 --> 00:02:58.540
+Beleza, agora vou copiar esse cara
+
+33
+00:02:58.540 --> 00:03:01.440
+Vou copiar esse montinho aqui
+
+34
+00:03:01.440 --> 00:03:04.740
+Vou colocar o pré-stop
+
+35
+00:03:04.740 --> 00:03:13.860
+E vou simplesmente Colar aqui e mudar para stop beleza tá aqui criado o
+
+36
+00:03:13.860 --> 00:03:34.820
+meu life cycle e eu vou executar kubectl apply f enginex criou aqui vamos dar uma olhada cubctl get pods tá lá ó rodando uma boa vamos entrar aqui
+
+37
+00:03:34.820 --> 00:03:48.280
+no life cycle aqui ó tá aqui a requisição que eu fiz no meu aqui de post-start. Agora,
+
+38
+00:03:48.280 --> 00:03:51.640
+eu vou fazer o seguinte, eu vou deletar esse pod e o que que
+
+39
+00:03:51.640 --> 00:03:58.420
+vai acontecer? Ele vai entrar com uma requisição no que ele
+
+40
+00:03:58.420 --> 00:04:03.340
+vai executar o lá no porque eu vou tá matando um pod e vai
+
+41
+00:04:03.340 --> 00:04:13.020
+entrar outro no porque ele vai tá criando um outro pode vir aqui ó pode
+
+42
+00:04:13.020 --> 00:04:26.120
+executo aqui ó deletor vou dar uma olhada aqui e só tá com o stop, vamos abrir o stop, olha lá, tá com o
+
+43
+00:04:26.120 --> 00:04:33.560
+stop aqui, o stop aconteceu, ó, vinte e um e cinquenta e sete
+
+44
+00:04:33.560 --> 00:04:39.240
+segundos. Ah, deixa eu fazer um refresh.
+
+45
+00:04:40.500 --> 00:04:54.460
+Aqui ó, aqui ó, tem dois e no caso ó5010 então foi logo em seguida certinho como esperado agora
+
+46
+00:04:54.460 --> 00:05:05.240
+eu vou limpar esse cara vou limpar ele aqui também vou deletar esse deployment deixa eu deletar esse deployment
+
+47
+00:05:05.240 --> 00:05:14.040
+aqui ó bota aqui delete ele vai no stop ter mais um lá vamos dar uma conferida
+
+48
+00:05:14.040 --> 00:05:30.380
+novamente ok eu vou criar aqui com duas réplicas colocar dois vou aplicar ele vai ter que ter dois no start
+
+49
+00:05:32.560 --> 00:05:47.200
+vamos lá, está com dois no start certinho no stop não tem nada se eu vier aqui ó colocar por exemplo 3 ele vai entrar mais um no start
+
+50
+00:05:48.100 --> 00:06:00.640
+aqui beleza aqui no start mais um e aqui ó kubectl get pods
+
+51
+00:06:14.940 --> 00:06:32.120
+tem 3, se eu colocar aqui 2, colocar aqui 1 na verdade e aplicar ele vai baixar aqui vai matar os containers e vai ficar com 2 lá no stop, aqui ó certinho de boa, Então é assim que funciona o Lifecycle com o post start e o pré-stop. É bem
+
+52
+00:06:32.120 --> 00:06:39.120
+simples realmente trabalhar, mas que dependendo da sua aplicação te dá um ganho violento aí em
+
+53
+00:06:39.120 --> 00:06:45.400
+gestão de comportamento da sua aplicação. Você pode no caso criar uma aplicação que fecha
+
+54
+00:06:45.400 --> 00:06:51.700
+conexões que libere recursos tudo isso de forma bastante controlada
+

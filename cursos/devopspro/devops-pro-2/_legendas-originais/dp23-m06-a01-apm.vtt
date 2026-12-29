@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.320
+Fala pessoal, bem-vindos a mais uma aula e nesta aula falaremos o que de fato é o APM,
+
+2
+00:00:06.340 --> 00:00:08.520
+Application Performance Monitoring.
+
+3
+00:00:09.280 --> 00:00:12.640
+APM é a prática de acompanhar métricas de aplicações de software,
+
+4
+00:00:12.820 --> 00:00:13.840
+como tempo de resposta,
+
+5
+00:00:14.100 --> 00:00:15.600
+taxa de erro e saúde dos servidores,
+
+6
+00:00:15.820 --> 00:00:19.600
+para garantir alta disponibilidade e experiência ideal para o usuário.
+
+7
+00:00:19.940 --> 00:00:23.060
+Usar ferramentas para fornecer insights acionáveis,
+
+8
+00:00:23.160 --> 00:00:25.040
+permitindo que as equipes detectem problemas,
+
+9
+00:00:25.300 --> 00:00:29.820
+encontrem causais e otimizem o desempenho, muitas vezes aproveitando a IA. Legal!
+
+10
+00:00:30.380 --> 00:00:33.940
+Vamos tentar utilizar exemplos claros aqui para tentar
+
+11
+00:00:33.940 --> 00:00:36.100
+exemplificar o que seria o APM.
+
+12
+00:00:36.300 --> 00:00:40.000
+Então vamos voltar para o nosso exemplo onde a gente tem a nossa aplicação,
+
+13
+00:00:40.100 --> 00:00:43.560
+que são dois microserviços Python ali rodando,
+
+14
+00:00:43.560 --> 00:00:46.000
+um worker e uma aplicação rodando o Flask,
+
+15
+00:00:46.120 --> 00:00:50.480
+que elas interagem com dois outros serviços, Kafka e Postgres nesse caso.
+
+16
+00:00:51.120 --> 00:00:55.920
+Legal. Nas nossas métricas, quando a gente fez a coleta de métricas de aplicação,
+
+17
+00:00:56.140 --> 00:00:59.400
+a gente conseguiu coletar métricas do Postgres e do Kafka.
+
+18
+00:01:00.000 --> 00:01:01.320
+A mais baixo nível, ou seja,
+
+19
+00:01:01.400 --> 00:01:05.100
+o que é feito dentro da aplicação para entender como
+
+20
+00:01:05.100 --> 00:01:07.940
+ela se comporta para depois conseguir entender os sintomas,
+
+21
+00:01:08.000 --> 00:01:11.260
+que podem ser, por exemplo, o uso de CPU ou o uso de memória.
+
+22
+00:01:12.100 --> 00:01:16.260
+Aqui nesse caso... Vamos tentar ser melhor para esse tipo de cenário,
+
+23
+00:01:16.360 --> 00:01:19.080
+porque hoje a gente não tem visibilidade do
+
+24
+00:01:19.080 --> 00:01:22.080
+que está acontecendo dentro dessas aplicações. No nosso caso,
+
+25
+00:01:22.080 --> 00:01:24.520
+da nossa e-commerce web e da nossa e-commerce worker.
+
+26
+00:01:24.660 --> 00:01:27.400
+A gente não entende o que está sendo processado,
+
+27
+00:01:27.420 --> 00:01:30.440
+qual é o tempo que está sendo levado para o processamento de uma requisição.
+
+28
+00:01:30.740 --> 00:01:33.400
+Nada disso está claro para a gente, qual é a taxa de erro,
+
+29
+00:01:33.480 --> 00:01:37.560
+caso tenha tido algum erro durante essas requisições. A gente tem os nossos logs,
+
+30
+00:01:37.680 --> 00:01:40.740
+mas eles por si só não respondem todas essas perguntas.
+
+31
+00:01:40.740 --> 00:01:42.540
+Qual é a latência, por exemplo,
+
+32
+00:01:42.540 --> 00:01:44.280
+quando eu faço um... request ali para o meu endpoint,
+
+33
+00:01:44.500 --> 00:01:45.940
+quando eu faço uma compra, um pedido,
+
+34
+00:01:46.000 --> 00:01:48.980
+qual que é o tempo que isso está levando para efetivamente ser completo,
+
+35
+00:01:49.260 --> 00:01:50.680
+qual que é a latência desses meus requests,
+
+36
+00:01:50.960 --> 00:01:53.140
+qual que é o meu throughput. Todas essas informações,
+
+37
+00:01:53.380 --> 00:01:57.860
+elas não estão hoje disponíveis para que a gente possa analisar.
+
+38
+00:01:58.060 --> 00:02:01.950
+E utilizando aplicações... que conseguem utilizar a APM,
+
+39
+00:02:02.070 --> 00:02:04.330
+é justamente esse o nosso objetivo,
+
+40
+00:02:04.570 --> 00:02:07.770
+poder ter mais visibilidade sobre a nossa aplicação como um todo,
+
+41
+00:02:07.910 --> 00:02:13.190
+não só sobre a infraestrutura como onde ela está alocada. Então, por exemplo,
+
+42
+00:02:13.390 --> 00:02:17.050
+o APM vai nos permitir ver justamente esses pontos que eu acabei de mencionar.
+
+43
+00:02:17.390 --> 00:02:19.150
+A gente vai ter visibilidade sobre a latência das
+
+44
+00:02:19.150 --> 00:02:21.030
+requisições que estão sendo feitas na nossa aplicação,
+
+45
+00:02:21.250 --> 00:02:22.370
+taxas de erro,
+
+46
+00:02:22.570 --> 00:02:24.870
+throughput, e até mesmo, isso é bem interessante,
+
+47
+00:02:24.910 --> 00:02:29.030
+a dependência entre serviços. Então, se a minha aplicação,
+
+48
+00:02:29.720 --> 00:02:34.200
+em uma transação, em uma API, ela chama outro microserviço,
+
+49
+00:02:34.240 --> 00:02:37.920
+ou ela depende de rodar uma query no banco de dados externo,
+
+50
+00:02:37.980 --> 00:02:39.780
+ou ela faz chamada para uma API externa.
+
+51
+00:02:39.780 --> 00:02:45.730
+Tudo isso... é possível conseguir ver e mapear dentro do Elasticsearch. Então,
+
+52
+00:02:45.770 --> 00:02:49.030
+a gente vai conseguir ver toda a cadeia de dependências entre esses microserviços,
+
+53
+00:02:49.090 --> 00:02:51.930
+porque às vezes a gente tem um problema de,
+
+54
+00:02:51.950 --> 00:02:53.990
+por exemplo, um response time muito alto,
+
+55
+00:02:54.130 --> 00:02:56.910
+só que vai ver que o problema não é na aplicação em si,
+
+56
+00:02:56.970 --> 00:03:00.030
+mas em alguma dependência dessa aplicação que está demorando mais do que devia.
+
+57
+00:03:00.290 --> 00:03:02.530
+Então, a gente conseguiria identificar exatamente o...
+
+58
+00:03:02.760 --> 00:03:06.460
+Quais são as dependências daquela aplicação para que a gente foque a nossa
+
+59
+00:03:06.460 --> 00:03:10.400
+análise de causa raiz justamente nos pontos que devem ser analisados. Então,
+
+60
+00:03:10.520 --> 00:03:14.540
+o APM justamente vai nos permitir ter essa visibilidade maior sobre
+
+61
+00:03:14.540 --> 00:03:17.040
+como a nossa aplicação de fato está se comportando.
+
+62
+00:03:17.260 --> 00:03:19.180
+Legal. Mas para entender APM,
+
+63
+00:03:19.220 --> 00:03:21.300
+a gente precisa entender alguns conceitos fundamentais,
+
+64
+00:03:21.300 --> 00:03:24.600
+que seriam traces e spans. Legal? Então,
+
+65
+00:03:24.640 --> 00:03:28.420
+vamos tentar entender o que são esses conceitos de traces e spans. Traces.
+
+66
+00:03:28.970 --> 00:03:33.310
+Seriam os fluxos completos de uma requisição ou uma transação end-to-end.
+
+67
+00:03:33.590 --> 00:03:37.710
+Então, representa a história inteira de uma operação distribuída. Legal? Então,
+
+68
+00:03:37.770 --> 00:03:41.370
+por exemplo, eu estou fazendo... A gente vai ter um exemplo mais claro aqui agora,
+
+69
+00:03:41.430 --> 00:03:43.450
+onde eu vou exemplificar os dois. Então,
+
+70
+00:03:43.630 --> 00:03:48.350
+os spans são cada passo dentro desse fluxo. Uma chamada HTTP, uma query,
+
+71
+00:03:48.570 --> 00:03:52.990
+um job, representa um capítulo dessa história. Então, vamos para um exemplo prático.
+
+72
+00:03:53.290 --> 00:03:57.440
+Aqui... a gente tem um usuário que está fazendo o checkout no e-commerce,
+
+73
+00:03:57.560 --> 00:03:58.900
+por exemplo, ele está fazendo a compra dele.
+
+74
+00:03:59.600 --> 00:04:04.860
+Então, o endpoint de checkout, o fluxo de checkout, é o nosso trace. Então,
+
+75
+00:04:04.880 --> 00:04:07.100
+a partir do momento que o usuário clica no botão, por exemplo,
+
+76
+00:04:07.120 --> 00:04:09.080
+pagar, ele vai...
+
+77
+00:04:09.550 --> 00:04:12.450
+Efetuar uma transação que no final vai ser respondida para o
+
+78
+00:04:12.450 --> 00:04:14.970
+cliente se aquela transação foi efetuada com sucesso ou não.
+
+79
+00:04:15.090 --> 00:04:20.050
+Só que dentro dessa transação vão acontecer diversas outras operações
+
+80
+00:04:20.050 --> 00:04:24.250
+que precisam ser feitas para que efetivamente no final aquele checkout,
+
+81
+00:04:24.430 --> 00:04:26.450
+aquele endpoint te responda com sucesso.
+
+82
+00:04:26.610 --> 00:04:29.130
+E é justamente cada uma dessas tarefas,
+
+83
+00:04:29.130 --> 00:04:32.950
+cada uma dessas interações e operações aqui dentro que seriam esses nossos spans.
+
+84
+00:04:33.190 --> 00:04:36.370
+Então, nesse nosso exemplo de checkout... A gente vai ter, por exemplo,
+
+85
+00:04:36.510 --> 00:04:40.890
+esse endpoint vai chamar um outro microserviço, por exemplo,
+
+86
+00:04:40.910 --> 00:04:41.990
+chamado validar carrinho,
+
+87
+00:04:42.070 --> 00:04:45.290
+que por sua vez vai chamar um outro microserviço chamado pagamento,
+
+88
+00:04:45.430 --> 00:04:46.810
+que vai fazer, por exemplo,
+
+89
+00:04:46.870 --> 00:04:50.350
+uma chamada externa para o API Gateway de pagamento e que por
+
+90
+00:04:50.350 --> 00:04:53.390
+final vai armazenar essa transação inteira num banco de dados.
+
+91
+00:04:54.860 --> 00:04:57.880
+Todo esse passo a passo aqui foi justamente o
+
+92
+00:04:57.880 --> 00:05:00.200
+que foi feito até chegar aqui no final,
+
+93
+00:05:00.280 --> 00:05:03.080
+essa transação como a resposta final para o usuário. Por exemplo,
+
+94
+00:05:03.120 --> 00:05:06.240
+talvez um status 200 que o checkout foi feito com sucesso.
+
+95
+00:05:06.840 --> 00:05:11.040
+Então, essa forma de analisar aqui os dados com traces e spans é o que
+
+96
+00:05:11.040 --> 00:05:13.360
+justamente nos dá uma visão mais granular de tudo
+
+97
+00:05:13.360 --> 00:05:14.760
+o que está acontecendo na nossa aplicação.
+
+98
+00:05:14.960 --> 00:05:20.380
+Porque às vezes você dá com o response time alto aqui na sua aplicação, no seu endpoint.
+
+99
+00:05:21.420 --> 00:05:23.560
+mas agora você vai conseguir entender exatamente em qual
+
+100
+00:05:23.560 --> 00:05:25.880
+desses espaços aqui que está acontecendo o gargalo.
+
+101
+00:05:26.040 --> 00:05:28.820
+Então isso é muito útil para fazer troubleshooting justamente até
+
+102
+00:05:28.820 --> 00:05:31.880
+mesmo antes de você subir uma aplicação para produção.
+
+103
+00:05:32.380 --> 00:05:36.360
+Então você pode fazer alguma modificação do seu código e mesmo no ambiente de
+
+104
+00:05:36.360 --> 00:05:39.100
+desenvolvimento você já consegue ir validando se o
+
+105
+00:05:39.100 --> 00:05:40.560
+seu endpoint começou a ficar mais lento,
+
+106
+00:05:40.620 --> 00:05:43.380
+se começou a ficar mais rápido, onde você tem espaço para otimização,
+
+107
+00:05:43.520 --> 00:05:46.100
+não só para fazer troubleshooting de ambientes produtivos,
+
+108
+00:05:46.120 --> 00:05:48.520
+mas justamente para evitar que esses problemas...
+
+109
+00:05:48.780 --> 00:05:50.800
+efetivamente cheguem em produção. Então,
+
+110
+00:05:50.840 --> 00:05:53.840
+isso acaba sendo muito útil para esse cenário, perfeito? Então,
+
+111
+00:05:53.860 --> 00:05:57.420
+pessoal, era isso que eu queria explicar na aula de vocês hoje, tá bom?
+
+112
+00:05:57.580 --> 00:06:01.220
+A gente vai ter nas próximas aulas alguns exemplos práticos de como
+
+113
+00:06:01.220 --> 00:06:05.080
+ver isso e de como fazer isso dentro da Elastic Stack e também
+
+114
+00:06:05.080 --> 00:06:08.240
+vamos entender o nosso fluxo de ingestão aqui de dados de APM da
+
+115
+00:06:08.240 --> 00:06:11.380
+nossa aplicação e todos os passos que precisam ser feitos para isso.
+
+116
+00:06:11.660 --> 00:06:12.960
+Aguardo vocês na próxima aula.
+

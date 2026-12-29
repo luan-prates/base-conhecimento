@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:28.870
+Bom, show de bola, então agora vamos dar aqui o próximo passo adicionando o Alert Manager aqui na nossa solução. De novo, vamos focar aqui em Docker, vamos utilizar aqui o Docker Compose, depois nós vamos para o Kubernetes e vamos configurar tudo aqui, criar as rules, criar os alertes, configurar o Alert Manager, depois a gente migra para lá, beleza? Então, seguindo aqui o passo a passo, a primeira coisa que eu vou ter que fazer aqui é configurar
+
+2
+00:00:28.870 --> 00:00:45.070
+o meu Alert Manager, criar o meu arquivo de configuração. Primeiro, porque assim, eu poderia também adicionar no Compose, mas vamos adicionar primeiro o meu arquivo de configuração. Então aqui, eu vou criar o arquivo alert-manager.
+
+3
+00:00:45.070 --> 00:01:10.790
+YAML, que vai ser o meu arquivo YAML de configuração da mesma forma que você viu lá quando eu mostrei no Scalidrol e tudo mais, certo? E aí, aqui eu tenho já o arquivo pronto com todas as configurações básicas, porque aqui eu vou criar uma configuração básica, depois a gente vai evoluindo, certo? E aí, eu vou colocar aqui a minha configuração, beleza? Legal!
+
+4
+00:01:10.790 --> 00:01:31.120
+o que que eu fiz aqui o que que é cada um desses carinhas aqui que eu defini o primeiro aqui esse cara que esse route é a minha configuração padrão de rota aqui dos meus alertas certo e aí eu defino aqui caramba agora tá um monte de coisa aparecendo
+
+5
+00:01:31.120 --> 00:01:50.330
+Aqui ó, eu vou definir na minha rota padrão o meu Receiver padrão aqui também, que no caso aqui é o Log Receiver, mas a gente ainda vai chegar aqui, só estou definindo aqui o meu Receiver, quem é que vai, qual vai ser a notificação, qual vai ser o canal de notificação que vai ser utilizado.
+
+6
+00:01:50.330 --> 00:02:18.000
+Legal. E aí, depois aqui, eu vou definir também o meu groupby, qual vai ser a minha regra de agrupamento. No caso aqui, eu estou agrupando pelo nome do meu alerta e também pelo nome do meu serviço. No caso aqui, digamos o seguinte, o alert name, eu posso ver aqui, sei lá, o nome do alerta, sei lá, é e-commerce s-a-r-e-o-v-e-r-a-b-i-t-u-a-r-n-e, é o nome de um alerta.
+
+7
+00:02:18.000 --> 00:02:46.150
+depois aqui, e-commerce srio availability violation, então ele vai agrupar pelos nomes aqui e também pelo meu serviço, no caso aqui o meu service eu poderia colocar só pelo service, que aí ele vai agrupar e vai mandar ali tudo junto, mas aí cara, é você que vai definir isso aqui, beleza? legal, então aqui agrupamento, vou botar aqui os dois pelo alert name e também pelo service
+
+8
+00:02:46.150 --> 00:03:01.490
+O Group Wait vai ser o tempo que o Alert Manager espera para acumular alertas do mesmo grupo.
+
+9
+00:03:01.490 --> 00:03:24.150
+ele vai aguardar esses 30 segundos para fazer um buffer para ele acumular os alertas para ele poder fazer esse agrupamento para poder enviar beleza então óbvio que isso aqui impacta o tempo que leva para disparar o alerta porque ele vai aguardar aqui para agrupar beleza legal e aí eu tenho também
+
+10
+00:03:24.150 --> 00:03:48.180
+o Group Interval. O Group Interval é o intervalo mínimo entre as notificações de um mesmo grupo, ou seja, quando novos alertas chegarem aqui, ele vai dar um intervalo mínimo entre as notificações do mesmo agrupamento aqui, certo? É o intervalo mínimo. E aí eu tenho o Repeat Interval.
+
+11
+00:03:48.180 --> 00:04:13.240
+que vai ser o intervalo para reenviar notificações de alertas que continuam em Firing, né? Aquele lance que eu falei, cara, eu recebi um alerta, pô, beleza, banco de dados tá fora, aí, putz, eu vou lá resolver, pô, cinco minutos depois, recebo de novo, ah, o banco de dados tá fora, igual o burrinho do Shrek, já chegou, já chegou, já chegou, já chegou, tempo todo, pois é,
+
+12
+00:04:13.240 --> 00:04:29.780
+Esse repeat interval faz com que o alerta não seja um spam, então depois de 4 horas ele vai mandar de novo. Cara, 4 horas é o ideal? Depende, você pode colocar 30 minutos, pode colocar 1 hora, pode botar
+
+13
+00:04:29.780 --> 00:04:51.940
+5 minutos aqui no caso eu vou até fazer o seguinte eu vou botar aqui 5 minutos para a gente receber de 5 em 5 minutos a gente vê aqui o exemplo beleza isso aqui é a configuração global default eu posso quando eu criar as minhas outras rotas mudar isso colocando para cada rota em uma regra diferente beleza mas aqui eu vou deixar dessa forma
+
+14
+00:04:51.940 --> 00:05:06.940
+Aqui eu vou definir agora os meus Receivers, que vão ser as notificações, ou melhor, os canais de notificação que eu vou utilizar. Aqui no caso eu botei Log Receiver, mas posso botar aqui, sei lá, Default Receiver, enfim, não tem problema.
+
+15
+00:05:06.940 --> 00:05:25.420
+eu estou utilizando aqui o webhook config cara é só esse que eu posso utilizar de forma nenhuma eu posso vir aqui por exemplo em prometheus.io e você pode ver aqui na documentação do alert manager aqui em configuration você vai ver
+
+16
+00:05:25.420 --> 00:05:41.060
+que cara, tem diversos receivers que você pode colocar, tem discord, e-mail, gira, page.duty, pushover, cara tem uma porrada, tem telegram, tem um monte tá, então depende aqui do que você vai usar
+
+17
+00:05:41.060 --> 00:06:02.880
+no caso aqui vou botar o webhook. Pô Fabrício, mas isso aqui eu tenho que disparar para algum lugar, né? É verdade, você precisa ter um endpoint que suporte isso e aí você pode usar um n8n, você pode utilizar uma API que você tenha criado, você pode colocar aí a forma que você achar melhor. Para a gente testar aqui, eu vou fazer o seguinte, eu vou entrar aqui
+
+18
+00:06:02.950 --> 00:06:31.730
+em webhook, vou botar aqui webhook, vou procurar aqui no google, aqui ó webhook.site tá, esse site aqui ele ajuda muito na hora que eu preciso ter um endpoint para receber uma requisição webhook só para testar, o que que acontece quando você entra aqui ele gera um id único e aí você pode utilizar aqui ó essa url aqui única esse carinha aqui tá, pode pegar o conteúdo desse cara aqui
+
+19
+00:06:31.730 --> 00:06:54.410
+e colar lá na sua configuração porque ele vai disparar para esse endereço e aí ele captura vai ficar aqui nessa lista aqui de recebimentos ok então vamos lá beleza coloquei aqui configurei o meu alert manager depois a gente vai evoluir esse cara a gente ainda vai mudar aqui bastante
+
+20
+00:06:54.410 --> 00:07:22.930
+Mas agora eu vou adicionar aqui o Alert Manager, certo? Eu tenho aqui também o meu bloco do Compose com Alert Manager que eu já vou utilizar aqui na minha configuração. De novo, cara, isso aqui vai estar disponível para você. Não precisa se preocupar em copiar e colar, beleza? Colei aqui. E aí, cara, nada diferente do que a gente já não fez aqui. Eu tenho o Alert Manager, meu serviço, a imagem,
+
+21
+00:07:22.930 --> 00:07:38.640
+docker, a porta que ele utiliza que é a 9093, a mesma rede para conectar aqui todos os meus containers, o volume eu vou mapear aqui o arquivo, inclusive eu vou colocar aqui correto, certo?
+
+22
+00:07:38.640 --> 00:08:01.640
+Beleza. E aí ele vai mapear aqui para o arquivo de configuração. Eu tenho aqui o config file apontando para o arquivo de configuração, o caminho dele aqui no Alert Manager. E eu tenho aqui o log level debug. Aí aqui é só para visualizar os logs a nível de debug. Posso botar info, posso botar aqui. Posso até tirar esse cara. Vou deixar ele sem.
+
+23
+00:08:01.640 --> 00:08:22.180
+Ok? Legal! Então agora a gente pode rodar aqui e ver esse carinha funcionando. Vamos executar ele aqui, docker compose up-d. Eu vou até fazer o seguinte, antes eu vou parar aqui esse refresh da aplicação, certo? E eu vou...
+
+24
+00:08:22.180 --> 00:08:42.990
+subir aqui tudo e depois eu vou restartar o Prometheus, ele vai pegar aqui a imagem, foi rapidinho e aí eu vou dar um restart aqui no Prometheus, só pra gente ter a base aqui zerada, porque eu matei aqui o volume, eu não tô mapeando aqui e aí beleza, restartei, ele perdeu as informações. E aí, vamos ver agora como é que ficou.
+
+25
+00:08:42.990 --> 00:09:06.710
+aqui o Prometheus tá lá tudo igual né aqui no caso ele já fica aqui em Penguin será que é por conta das minhas métricas lá matar esse carinha aqui botar aqui dock compose down aqui o Prometheus beleza lá ele tá removendo aí eu vou dar aqui um up de novo beleza
+
+26
+00:09:07.520 --> 00:09:36.550
+Ok, vamos ver aqui. Anou, beleza. E aí vamos dar uma olhada agora no Alert Manager. Localhost 9093, beleza. Aqui eu tenho o meu Alert Manager. Aqui eu vou configurar para silenciar e tal, mas a gente vai ver isso depois. Aqui as configurações. Aqui no caso já está refletindo as configurações. Ok. Settings, beleza. E aí vamos ver agora esse cara funcionando.
+
+27
+00:09:36.550 --> 00:09:55.230
+Vamos rodar aqui de novo. Vamos ver os alertas. Aqui, beleza. Agora, vamos botar aqui a aplicação para rodar. Vou atualizar. Vou ver aqui. E a gente vai acompanhar. Agora, eu fazendo aqui as consultas, e vai começar aqui a coletar as métricas.
+
+28
+00:09:55.230 --> 00:10:21.500
+tá com um monte de erro aqui ó inclusive a renderização tá horrível mas beleza o objetivo é esse eu vou aguardar agora ele bater aqui as métricas da minha aplicação aqui para que ele dispare esses alertas e aí agora quando entrar aqui em firing ele precisa mandar lá para o alert manager deixa eu ver aqui vamos lá
+
+29
+00:10:21.500 --> 00:10:50.560
+só que ele não agora que eu me toquei que ele não vai fazer porque porque eu coloquei aqui a aplicação coloquei aqui tudo só que eu inclusive não vou cortar eu não coloquei aqui eu coloquei a configuração aqui do alert manager adicionei aqui o alert manager só que cara eu não configurei no meu arquivo de configuração aqui do Prometheus
+
+30
+00:10:50.560 --> 00:11:09.680
+O Prometheus.yml não tem nenhuma configuração para o Alert Manager. Eu preciso adicionar a configuração do Alert Manager para ele enviar os alertas. Então, eu tenho que vir na configuração do Prometheus e colocar essa configuração.
+
+31
+00:11:09.680 --> 00:11:37.120
+aqui no caso vou botar aqui ó alertin alertmanager static configs aqui no caso é uma configuração estática eu botei aqui o mesmo endereço aqui do alertmanager 9093 né falha minha vou deixar porque cara eu quero que vocês vejam os meus erros e aí eu vou fazer a mesma coisa vou dar um down que no prometheus beleza vou executar aqui um up
+
+32
+00:11:37.640 --> 00:12:07.610
+Ok. E aí, vamos ver aqui agora. Vou atualizar. Olha lá, a mesma coisa. Beleza. Agora eu tenho aqui minha aplicação rodando. Está lá. Ok. Vamos ver agora na prática. Agora sim, ele vai ficar aqui nativo. Quando ele está em Fire, ele vai identificar que tem o Alert Manager configurado e vai disparar. Vamos ver aqui. Leva um tempinho. Então, vamos aguardar. Vamos lá. Eu não vou cortar aqui, porque eu quero que você acompanhe junto comigo.
+
+33
+00:12:07.610 --> 00:12:26.550
+Ok? Vamos lá. Deixa eu só ver aqui como é que está a métrica. Eu quero que você veja aqui todo o passo a passo. Aqui, beleza. Vamos ver aqui novamente. Eu botei a aplicação para retornar a taxa de erro. Deixa eu até confirmar aqui. Vamos lá. Deixa eu botar. Está aqui.
+
+34
+00:12:26.750 --> 00:12:53.330
+Ok, vamos lá. Ah lá, e agora está em impending. E aí, aqui está em 25 segundos. Beleza? Quando der um minuto, ele vai disparar. Deixa eu continuar aqui. Ok, vamos lá. Sem corte aqui, porque eu quero que vocês vejam caso dê erro. Se der erro, eu vou corrigir, como eu fiz antes. Eu quero que vocês tenham aqui a experiência de implementação real.
+
+35
+00:12:53.330 --> 00:13:22.200
+é o mais próximo do real possível. Então, aqui em Pending, beleza. Ok, olha lá. Pending, Pending, Pending. Em algum momento, cadê aqui? Já até foi, vamos ver. Daqui a pouquinho vai entrar em Fire. Vamos lá. Ok. Vamos lá, meu filho. Olha lá, foi. Agora ele entrou em Fire. Se a gente vir aqui agora no Alert Manager, olha lá, ele mostra aqui os alertas que ele recebeu. E aí,
+
+36
+00:13:22.200 --> 00:13:36.110
+Se tudo deu certo, a gente vai ver aqui em webhook, cadê o endereço lá do webhook, e a gente em algum momento vai ter aqui os registros aqui de notificação. Vamos ver.
+
+37
+00:13:37.030 --> 00:13:54.230
+vamos ver aqui aquele fez o alerta lá foi eu tenho aqui ó os três registros e aí se a gente olhar aqui ó eu tenho status firing eu tenho aqui o nome eu tenho o environment eu tenho aqui o job tem aqui
+
+38
+00:13:54.230 --> 00:14:20.200
+monitor tem algumas labels que o próprio wallet manager inclui mas aqui ó você vê a notation aqui ó latência p95 está em 482 milissegundos próxima do SLO e aí aqui eu tenho também o aqui no tem dois de warning né eu tenho aqui do meu e-commerce e aí me mostra que os valores certo
+
+39
+00:14:20.200 --> 00:14:48.030
+Então, cara, esse aqui já é o alerta sendo recebido lá pelo meu canal de comunicação, certo? Olha lá. Tanto aqui, ó, o SRO, o SRO de warning, aqui o de violation, no caso porque ele disparou os dois, né? Foi tão baixo que ele já disparou aqui os dois, e aqui o de latência. Então, assim, eu consigo já começar
+
+40
+00:14:48.030 --> 00:15:08.230
+até uma configuração básica do Alert Manager, onde todos os alertas vão ser enviados para o mesmo canal. Agora a gente vai refinar isso aqui para utilizar outros canais de envio e depois nós vamos criar aqui a rota, certo? Então vamos lá!
+

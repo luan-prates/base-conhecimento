@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.220
+Bom, show de bola. Então, você viu aí os tipos de variáveis que podem ser utilizados no Terraform,
+
+2
+00:00:06.500 --> 00:00:08.900
+mas tem um ponto muito importante também.
+
+3
+00:00:09.280 --> 00:00:17.200
+Até agora, eu utilizei o arquivo terraform.tfvars para definir os valores das variáveis.
+
+4
+00:00:17.200 --> 00:00:23.020
+E nem sempre essa é a melhor forma, principalmente quando a gente fala em dados sensíveis, né?
+
+5
+00:00:23.060 --> 00:00:28.660
+Porque, pô, a chave do token lá da DigitalOcean, por exemplo, ficou dentro do arquivo.
+
+6
+00:00:29.120 --> 00:00:32.080
+Então, isso não vai lá para o meu repositório,
+
+7
+00:00:32.220 --> 00:00:36.260
+isso não pode ficar aqui localmente, porque é um dado muito sensível,
+
+8
+00:00:36.380 --> 00:00:40.480
+um dado que pode vazar e trazer algumas complicações.
+
+9
+00:00:40.800 --> 00:00:50.300
+Então, eu vou mostrar outras formas também de setar essas variáveis, e aí você vai escolher qual a forma que é mais adequada ali para o que você precisa.
+
+10
+00:00:50.400 --> 00:00:54.640
+Você pode, inclusive, fazer uma combinação de todas as formas.
+
+11
+00:00:55.240 --> 00:00:59.620
+E para mostrar isso, eu vou utilizar aqui um projeto bem simples.
+
+12
+00:00:59.740 --> 00:01:02.000
+Não vou nem utilizar a Digital Ocean para isso.
+
+13
+00:01:02.780 --> 00:01:07.980
+Eu vou colocar aqui main.ts. O importante é você entender aqui
+
+14
+00:01:07.980 --> 00:01:13.260
+como funciona. Depois a gente vai colocar isso para rodar em exemplo prático. Fica tranquilo.
+
+15
+00:01:13.260 --> 00:01:21.160
+Mas eu vou utilizar aqui esse projeto aqui. Eu vou colocar o código aí embaixo na plataforma.
+
+16
+00:01:21.500 --> 00:01:29.140
+E aqui eu estou fazendo nada mais nada menos do que criar dois arquivos utilizando um resource de local file
+
+17
+00:01:29.140 --> 00:01:37.220
+para pegar aqui o conteúdo de uma variável do tipo string e colocar aqui, no caso esse aqui de baixo,
+
+18
+00:01:37.680 --> 00:01:45.000
+e também passando aqui uma lista de strings e utilizando aqui para também criar um outro arquivo.
+
+19
+00:01:49.420 --> 00:01:49.500
+Aqui eu estou utilizando uma função, eu ainda não expliquei sobre isso,
+
+20
+00:01:55.820 --> 00:01:56.080
+mas basicamente ele junta aqui o conteúdo da lista e forma uma string só.
+
+21
+00:02:01.160 --> 00:02:01.480
+Mas calma, a gente vai ver mais sobre funções e expressões lá na frente.
+
+22
+00:02:04.300 --> 00:02:04.820
+Aqui é só realmente para servir de exemplo.
+
+23
+00:02:07.320 --> 00:02:14.240
+Então aqui ele vai simplesmente criar os dois arquivos com esse conteúdo. Vamos rodar aqui, vou executar terraform init, ele vai
+
+24
+00:02:14.240 --> 00:02:25.180
+baixar aqui os plugins, certo? No caso o plugin do local file e executar aqui o terraform apply para ver se vai funcionar. Vai criar aqui.
+
+25
+00:02:25.860 --> 00:02:27.980
+Criou a string
+
+26
+00:02:27.980 --> 00:02:29.540
+e a lista.
+
+27
+00:02:29.880 --> 00:02:31.080
+E aqui a string.
+
+28
+00:02:31.600 --> 00:02:33.900
+Então, beleza. Funcionou numa boa.
+
+29
+00:02:34.320 --> 00:02:36.200
+Mas aqui eu utilizei os valores
+
+30
+00:02:36.200 --> 00:02:38.260
+default. Deixa eu tirar aqui
+
+31
+00:02:38.260 --> 00:02:39.920
+para não utilizar
+
+32
+00:02:39.920 --> 00:02:41.520
+o default e a gente vê
+
+33
+00:02:41.520 --> 00:02:43.680
+como fazer aqui
+
+34
+00:02:43.680 --> 00:02:49.260
+o uso da passagem de variáveis.
+
+35
+00:02:49.580 --> 00:02:55.800
+A primeira forma que eu quero te mostrar aqui é utilizando variáveis de ambiente.
+
+36
+00:02:56.280 --> 00:03:02.060
+Eu posso pegar uma variável e colocar como variável de ambiente aqui para passar para
+
+37
+00:03:02.060 --> 00:03:02.880
+o meu projeto.
+
+38
+00:03:02.880 --> 00:03:06.260
+E para isso eu vou utilizar o export,
+
+39
+00:03:06.660 --> 00:03:09.920
+que define variáveis de ambiente no ambiente Linux.
+
+40
+00:03:10.040 --> 00:03:13.500
+Vou utilizar aqui, tf, underscore, var.
+
+41
+00:03:13.980 --> 00:03:15.580
+Já ia botar var.
+
+42
+00:03:15.900 --> 00:03:20.020
+E aí, eu pego aqui o nome dessa variable.
+
+43
+00:03:20.560 --> 00:03:22.920
+No caso, então, é muito simples.
+
+44
+00:03:23.020 --> 00:03:31.580
+Você vai pegar tf, underscore, var, underscore e vai juntar aqui com o nome e vai colocar aqui, igual, certo?
+
+45
+00:03:32.020 --> 00:03:38.820
+Opa, deixa eu botar aqui, teste de variável de ambiente.
+
+46
+00:03:39.300 --> 00:03:48.500
+Dessa forma aqui, definir aqui esse conteúdo na minha variável de ambiente, tf var conteúdo string,
+
+47
+00:03:48.500 --> 00:03:56.200
+vou definir aqui o outro também, vou até copiar aqui esse conteúdo inicial e vou colocar aqui
+
+48
+00:03:56.200 --> 00:04:08.840
+lista nomes, mesma coisa, a única coisa que vai ser diferente aqui é que agora eu vou definir uma lista e aí eu boto a máquina01,
+
+49
+00:04:08.840 --> 00:04:20.700
+aí vírgula, máquina02, certo? Fecha aqui, beleza. Agora eu aplico esse cara e eu tenho
+
+50
+00:04:20.700 --> 00:04:25.380
+definido aqui os valores das minhas variables, das minhas variáveis.
+
+51
+00:04:25.860 --> 00:04:32.240
+Pô, Fabrício, então eu posso definir string, number, object, pod, map, pod, numa boa.
+
+52
+00:04:32.400 --> 00:04:36.840
+Tudo isso vai funcionar utilizando aqui variáveis de ambiente.
+
+53
+00:04:36.840 --> 00:04:43.780
+Então, só para a gente ver aqui, eu vou instar as minhas variáveis, certo?
+
+54
+00:04:43.860 --> 00:04:47.040
+Vai vir tudo, mas vamos facilitar aqui a vida.
+
+55
+00:04:47.540 --> 00:04:49.660
+Vou botar aqui um env com um grep.
+
+56
+00:04:50.200 --> 00:04:52.520
+E aí eu consigo ver, ó, underscore var.
+
+57
+00:04:53.380 --> 00:04:55.680
+Ah, eu consigo ver tudo que está definido
+
+58
+00:04:55.680 --> 00:04:58.400
+como variables e variáveis de ambiente.
+
+59
+00:04:58.720 --> 00:05:00.260
+Então isso aqui ajuda bastante também,
+
+60
+00:05:00.360 --> 00:05:03.300
+você fazer esse grep sempre para ver os valores.
+
+61
+00:05:03.300 --> 00:05:06.760
+E agora, se eu executar terraform
+
+62
+00:05:06.760 --> 00:05:12.760
+apply ele me mostra vai fazer aqui o replace
+
+63
+00:05:12.760 --> 00:05:18.600
+desses valores na que eu já tinha aplicado antes utilizando default e aqui
+
+64
+00:05:18.600 --> 00:05:23.680
+ó yes beleza ele fez aqui o replace pra mim
+
+65
+00:05:23.680 --> 00:05:27.100
+então quando você está trabalhando com dados sensíveis,
+
+66
+00:05:27.500 --> 00:05:29.000
+já é uma abordagem legal.
+
+67
+00:05:29.240 --> 00:05:34.640
+Você pode colocar na sua pipeline para executar esse export antes,
+
+68
+00:05:34.640 --> 00:05:41.580
+com um dado sensível, pegando de um local que tenha isso armazenado de forma segura,
+
+69
+00:05:41.860 --> 00:05:43.640
+não colocando em arquivo texto.
+
+70
+00:05:43.780 --> 00:05:46.040
+Isso aqui já é uma forma bem legal.
+
+71
+00:05:46.460 --> 00:05:49.460
+E em casos de ambiente local,
+
+72
+00:05:49.680 --> 00:05:51.480
+se é uma máquina de desenvolvimento
+
+73
+00:05:51.480 --> 00:05:53.400
+que você está trabalhando constantemente,
+
+74
+00:05:53.740 --> 00:05:55.420
+você pode colocar, inclusive,
+
+75
+00:05:56.060 --> 00:05:59.660
+o token definido lá direto na sua variável de ambiente.
+
+76
+00:06:00.400 --> 00:06:02.280
+Eu, normalmente, não faço isso,
+
+77
+00:06:02.420 --> 00:06:06.760
+porque deixar lá direto no ambiente eu não curto muito,
+
+78
+00:06:06.880 --> 00:06:08.560
+porque pode acabar dando problema.
+
+79
+00:06:09.100 --> 00:06:13.560
+Mas você pode fazer isso também para não ter que ficar definindo o tempo inteiro.
+
+80
+00:06:14.740 --> 00:06:16.240
+Mas evita.
+
+81
+00:06:16.840 --> 00:06:21.320
+A outra forma que eu posso fazer também é com arquivos de variáveis.
+
+82
+00:06:21.460 --> 00:06:26.740
+Eu mostrei lá o padrão, o terraformtfvars, mas você pode criar um outro
+
+83
+00:06:26.740 --> 00:06:36.040
+tipo de arquivo também. Você pode vir aqui e criar, sei lá, um arquivo traço valores.
+
+84
+00:06:36.660 --> 00:06:45.500
+Sei lá, arquivo traço valores .tfvars, certo? Por padrão, ele sempre vai pegar o terraform.tfvars certo?
+
+85
+00:06:47.520 --> 00:06:49.100
+por padrão ele sempre vai pegar o terraform tfvars
+
+86
+00:06:49.100 --> 00:06:51.420
+mas você pode criar aqui um outro
+
+87
+00:06:51.420 --> 00:06:53.200
+nome de arquivo também
+
+88
+00:06:53.200 --> 00:06:54.920
+certo? e aí
+
+89
+00:06:54.920 --> 00:06:57.560
+mesma coisa do terraform
+
+90
+00:06:57.560 --> 00:06:58.880
+tfvars
+
+91
+00:06:58.880 --> 00:07:00.880
+você vai colocar aqui
+
+92
+00:07:00.880 --> 00:07:03.220
+certo? vai pegar aqui
+
+93
+00:07:03.220 --> 00:07:04.320
+também
+
+94
+00:07:04.320 --> 00:07:13.260
+ok e vai definir aqui como se estivesse utilizando o testvice,
+
+95
+00:07:13.260 --> 00:07:33.040
+teste de variável com arquivo, certo, e aqui, vou botar aqui, máquina 01, vou botar diferente, vou botar aqui máquina 05, certo?
+
+96
+00:07:34.220 --> 00:07:40.300
+E aqui, máquina 06, ok.
+
+97
+00:07:42.120 --> 00:07:43.440
+Definir aqui.
+
+98
+00:07:44.260 --> 00:07:49.720
+Ah, tem um ponto muito importante, eu tenho que tirar as variáveis de ambiente,
+
+99
+00:07:49.720 --> 00:08:02.500
+então vou colocar aqui um anset tf underscore var, deixa eu pegar aqui o nome, senão ele
+
+100
+00:08:02.500 --> 00:08:05.280
+vai pegar e vai tratar a variável de ambiente
+
+101
+00:08:05.280 --> 00:08:07.360
+também, então tem que tirar esse cara
+
+102
+00:08:07.360 --> 00:08:08.680
+beleza
+
+103
+00:08:08.680 --> 00:08:11.180
+e aqui eu também vou
+
+104
+00:08:11.180 --> 00:08:12.340
+tirar
+
+105
+00:08:12.340 --> 00:08:14.460
+a variável
+
+106
+00:08:14.460 --> 00:08:15.620
+daqui
+
+107
+00:08:15.620 --> 00:08:21.780
+e agora eu vou aplicar novamente
+
+108
+00:08:21.780 --> 00:08:23.260
+terraform
+
+109
+00:08:23.260 --> 00:08:24.640
+apply
+
+110
+00:08:24.640 --> 00:08:35.480
+só que agora eu vou passar aqui uma flag var file igual ao meu arquivo.
+
+111
+00:08:35.480 --> 00:08:41.040
+Deixa eu pegar aqui o arquivo, arquivo, qual é o nome do arquivo mesmo?
+
+112
+00:08:41.720 --> 00:08:48.340
+Arquivo valores, deixa eu copiar aqui para não fazer cagada, beleza,
+
+113
+00:08:48.340 --> 00:09:15.120
+executo, cadê, deu algum problema de carácter, deixa eu ver o que aconteceu, ah, aqui no caso não tem, beleza aplico aqui, conteúdo string, faz certo e dá certo né
+
+114
+00:09:15.120 --> 00:09:31.760
+eu troquei aqui as bolas, botei aqui o que era string na lista e o que era lista coloquei string. Troca aqui. Agora vamos ver.
+
+115
+00:09:31.760 --> 00:09:41.180
+Beleza, faz certo que dá certo. Don't yes. Funcionou. Se eu vir aqui, ele foi lá,
+
+116
+00:09:41.180 --> 00:09:50.520
+trocou aqui para mim também. E a outra forma que eu também tenho é utilizando direto na linha de comando.
+
+117
+00:09:50.620 --> 00:09:55.280
+Quando eu vou executar o Terraform Apply, eu passo as variáveis ali junto no comando.
+
+118
+00:09:55.280 --> 00:10:01.040
+Também é uma forma segura de você passar variáveis que têm dados sensíveis.
+
+119
+00:10:01.340 --> 00:10:05.680
+Ao invés de você colocar em variável de ambiente, você pode passar aqui também.
+
+120
+00:10:06.240 --> 00:10:07.880
+Então, vamos fazer isso aqui.
+
+121
+00:10:08.820 --> 00:10:11.620
+Para isso, eu vou deletar aqui o arquivo.
+
+122
+00:10:13.120 --> 00:10:18.540
+Já que eu não vou passar aí, não vai pegar, mas vou deletar aqui também, para ficar mais claro.
+
+123
+00:10:18.540 --> 00:10:53.620
+E eu posso passar aqui, terraform, apply, e passar aqui, varconteudo__string", e agora eu tenho que passar certo, aqui no vou botar aspas simples. teste de variável com passagem por comando.
+
+124
+00:10:53.620 --> 00:11:06.420
+Os valores assim, eu tenho imaginação zero para essas coisas, mas vai funcionar. O importante é que você entenda como fazer isso.
+
+125
+00:11:06.640 --> 00:11:08.320
+Aqui, var, igual.
+
+126
+00:11:08.980 --> 00:11:14.160
+Aí eu vou botar aspas simples, lista de nomes.
+
+127
+00:11:14.160 --> 00:11:16.360
+E aí aqui eu boto, ó.
+
+128
+00:11:19.100 --> 00:11:26.300
+Máquina 10, vírgula máquina
+
+129
+00:11:26.300 --> 00:11:27.680
+11.
+
+130
+00:11:28.600 --> 00:11:30.300
+Ok, fecho aqui.
+
+131
+00:11:31.140 --> 00:11:32.220
+Aspas simples.
+
+132
+00:11:32.740 --> 00:11:33.520
+Executo.
+
+133
+00:11:34.140 --> 00:11:36.340
+Opa, o que que houve aqui?
+
+134
+00:11:37.360 --> 00:11:37.880
+Ah,
+
+135
+00:11:38.200 --> 00:11:40.260
+olha aqui. Aqui no caso
+
+136
+00:11:40.260 --> 00:11:41.300
+é aspas duplas.
+
+137
+00:11:42.560 --> 00:11:44.000
+Ah lá, agora foi.
+
+138
+00:11:44.000 --> 00:11:53.380
+Bem aqui, né, faz certo, dá certo. No caso eu
+
+139
+00:11:53.380 --> 00:12:25.560
+tinha colocado aspas simples no final, no caso eram aspas duplas. Vem agora e vou ver aqui, 10, 11 beleza, aqui ó, fiz errado, ele foi com aspas simples, botei aqui na string, não precisava, vamos lá, vai dar certo, yes, aí meu erro.
+
+140
+00:12:25.840 --> 00:12:26.280
+Beleza.
+
+141
+00:12:27.940 --> 00:12:28.220
+Show?
+
+142
+00:12:28.720 --> 00:12:33.340
+Então, passo aqui dessas três formas.
+
+143
+00:12:33.640 --> 00:12:34.200
+Pô, beleza.
+
+144
+00:12:34.500 --> 00:12:38.640
+Então, você tem aí mais opções para passar esses parâmetros.
+
+145
+00:12:38.640 --> 00:12:41.500
+Mas é importante você ter em mente o seguinte.
+
+146
+00:12:42.240 --> 00:12:45.920
+A ordem de prioridade, o peso que esses caras têm
+
+147
+00:12:45.920 --> 00:12:48.620
+na hora de você executar o projeto.
+
+148
+00:12:48.740 --> 00:12:52.420
+Pode ser que você coloque a mesma variável
+
+149
+00:12:52.420 --> 00:12:54.420
+em várias formas diferentes.
+
+150
+00:12:54.700 --> 00:12:58.020
+E aí, cara, uma forma sobrescreve a outra.
+
+151
+00:12:58.800 --> 00:13:00.120
+E a ordem é a seguinte,
+
+152
+00:13:00.700 --> 00:13:03.140
+o que tem o peso mais leve,
+
+153
+00:13:03.300 --> 00:13:07.260
+o que é desprezado primeiro, é a variável de ambiente.
+
+154
+00:13:07.420 --> 00:13:13.720
+Se você colocar lá TF underscore var underscore o nome do valor e depois você colocar de outra forma,
+
+155
+00:13:13.720 --> 00:13:21.580
+ele vai ser ignorado logo de cara. A segunda forma é com o arquivo terraform tf var. Se você colocar
+
+156
+00:13:21.580 --> 00:13:27.380
+lá o arquivo terraform tf var, ele vai ter um peso maior sobre as variáveis de ambiente.
+
+157
+00:13:27.780 --> 00:13:31.420
+Mas, em compensação, o que tem peso maior
+
+158
+00:13:31.420 --> 00:13:35.460
+é quando você passa ali o valor na linha de comando
+
+159
+00:13:35.460 --> 00:13:38.400
+ou define ali um arquivo varfiles.
+
+160
+00:13:39.100 --> 00:13:41.180
+Então, tenha isso muito claro
+
+161
+00:13:41.180 --> 00:13:47.300
+quando você for executar ali um comando passando essas variáveis,
+
+162
+00:13:47.440 --> 00:13:55.020
+para que você não coloque ali valores iguais, ou melhor, variáveis iguais com valores diferentes
+
+163
+00:13:55.020 --> 00:14:00.940
+e acabe ali passando, seja aplicado ali o valor que você não esperava.
+
+164
+00:14:00.940 --> 00:14:06.220
+Então, a prioridade é, o peso, é o seguinte, mais leve
+
+165
+00:14:06.220 --> 00:14:07.880
+variável de ambiente, TF
+
+166
+00:14:07.880 --> 00:14:10.180
+e depois por linha de comando.
+
+167
+00:14:10.240 --> 00:14:12.380
+Linha de comando vai sobrescrever
+
+168
+00:14:12.380 --> 00:14:13.120
+geral.
+

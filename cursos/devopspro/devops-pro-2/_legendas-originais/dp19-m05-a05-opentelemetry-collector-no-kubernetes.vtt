@@ -1,0 +1,2118 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.540
+Bom, então depois da gente colocar para rodar o OpenTelemetry Collector no Docker
+
+2
+00:00:05.540 --> 00:00:09.100
+e entender como funciona toda a parte de configuração,
+
+3
+00:00:09.520 --> 00:00:15.100
+como colocar os recebidos, os processos, as pipelines e também os exporters,
+
+4
+00:00:15.520 --> 00:00:18.240
+vamos colocar agora para rodar no cluster Kubernetes,
+
+5
+00:00:18.560 --> 00:00:22.540
+porque você não vai colocar o Docker Compose em produção.
+
+6
+00:00:22.540 --> 00:00:28.460
+Agora, vamos ver como utilizar aqui no cluster kubernetes no
+
+7
+00:00:28.460 --> 00:00:35.900
+nosso caso aqui no projeto que está disponível aí para vocês já tem aqui alguns manifestos que
+
+8
+00:00:35.900 --> 00:00:48.880
+vão ajudar a gente nesse processo deixa eu mostrar aqui para você é aqui ó eu tenho uma pasta chamada K8S esse projeto tá disponível aí embaixo para você tá
+
+9
+00:00:48.880 --> 00:00:57.220
+aqui ó K8S e aí eu tenho aqui ó um diretório app e o outro tools no diretório app eu tenho as
+
+10
+00:00:57.220 --> 00:01:08.440
+aplicações o app A o app B o app C assim como a gente já executou aqui outras vezes. Bem parecido aqui com o diagrama da aplicação,
+
+11
+00:01:08.700 --> 00:01:11.720
+da solução que a gente fez com o Docker.
+
+12
+00:01:11.720 --> 00:01:14.640
+Então, aqui, essa parte aqui,
+
+13
+00:01:15.040 --> 00:01:20.420
+ela está aqui nesse arquivo, deploy.yaml.
+
+14
+00:01:20.640 --> 00:01:22.360
+Eu só tenho aqui, depois que subir,
+
+15
+00:01:22.660 --> 00:01:28.960
+essa imagem aqui da aplicação que a gente tem aqui no repositório o código.
+
+16
+00:01:28.960 --> 00:01:40.120
+E essa parte aqui de Tools, eu tenho os manifestos das ferramentas que eu vou utilizar para enviar os dados de telemetria do Open Telemetry Collector.
+
+17
+00:01:40.460 --> 00:01:48.140
+Certo? Então, esses caras aqui também vão já ficar prontos. Eu já vou entregar aí um manifesto para você ter isso disponível.
+
+18
+00:01:48.580 --> 00:01:51.840
+Mas, ponto muito importante, deixa eu até voltar aqui a câmera,
+
+19
+00:01:52.320 --> 00:01:55.700
+não usa esse cara em produção. Por quê?
+
+20
+00:01:56.020 --> 00:01:59.620
+Porque eu fiz aqui um setup bem simples, didático,
+
+21
+00:02:00.080 --> 00:02:03.140
+só para rodar os componentes e enviar esses dados.
+
+22
+00:02:03.240 --> 00:02:05.460
+Eles não estão com alta disponibilidade,
+
+23
+00:02:05.800 --> 00:02:08.140
+não estão persistindo as informações,
+
+24
+00:02:08.880 --> 00:02:12.780
+não é um manifesto, não é um setup para a produção.
+
+25
+00:02:13.380 --> 00:02:16.760
+Para bem nisso, quero colocar o Jäger em produção,
+
+26
+00:02:17.000 --> 00:02:18.780
+quero colocar o Prometheus em produção.
+
+27
+00:02:18.780 --> 00:02:21.960
+No módulo de cada uma dessas ferramentas,
+
+28
+00:02:22.300 --> 00:02:25.400
+tem lá disponível um setup pronto para produção,
+
+29
+00:02:25.640 --> 00:02:27.880
+utilizando o Helm, assim como a gente vai fazer aqui,
+
+30
+00:02:28.020 --> 00:02:30.960
+tudo bonitinho, da forma correta.
+
+31
+00:02:31.200 --> 00:02:33.240
+Fabrício, isso vai impactar aqui a demonstração?
+
+32
+00:02:33.560 --> 00:02:35.540
+Não, porque no final das contas,
+
+33
+00:02:35.680 --> 00:02:38.480
+o que importa aqui para mim é ter um service
+
+34
+00:02:38.480 --> 00:02:42.440
+que eu consiga acessar aqui cada um deles
+
+35
+00:02:42.440 --> 00:02:44.560
+pelo Open Telemetry Collector.
+
+36
+00:02:44.560 --> 00:02:46.180
+Então, cara cara você tá fazendo
+
+37
+00:02:46.180 --> 00:02:51.760
+aí o seu crosta Kubernetes ele tem aí um prometeu que já tá pronto para produção falta de
+
+38
+00:02:51.760 --> 00:02:59.080
+disponibilidade e tudo mais você vai precisar só do service na configuração ali do Open telemetry
+
+39
+00:02:59.080 --> 00:03:05.560
+collector que vai ser lá o export que a gente vai configurar. Os mesmos princípios que a gente utilizou no Docker,
+
+40
+00:03:05.840 --> 00:03:08.960
+nós vamos utilizar aqui, só que com um setup diferente.
+
+41
+00:03:09.120 --> 00:03:11.500
+Mas, tendo ali o endpoint, tendo ali o service,
+
+42
+00:03:11.820 --> 00:03:13.900
+chamando, vai funcionar numa boa.
+
+43
+00:03:14.060 --> 00:03:18.040
+Utilizando esse setup aqui, ou já um pronto para a produção.
+
+44
+00:03:18.380 --> 00:03:21.960
+Então, se você for utilizar esses manifestos aqui,
+
+45
+00:03:22.380 --> 00:03:23.760
+não está pronto para a produção.
+
+46
+00:03:24.400 --> 00:03:26.280
+Então, legal. Outro detalhe
+
+47
+00:03:26.280 --> 00:03:28.100
+importante. Aqui, eu estou
+
+48
+00:03:28.100 --> 00:03:29.960
+utilizando um cluster Kubernetes na
+
+49
+00:03:29.960 --> 00:03:32.200
+DigitalOcean, que é o que eu sempre
+
+50
+00:03:32.200 --> 00:03:34.020
+recomendo para laboratórios
+
+51
+00:03:34.020 --> 00:03:35.880
+mais baratos. Tem, inclusive,
+
+52
+00:03:35.980 --> 00:03:38.040
+o link com cupom onde você
+
+53
+00:03:38.040 --> 00:03:39.740
+ganha lá 100, 200 dólares.
+
+54
+00:03:39.860 --> 00:03:41.820
+Depende do momento. Se for um
+
+55
+00:03:41.820 --> 00:03:44.140
+cadastro novo, vai estar o link aí embaixo também.
+
+56
+00:03:44.780 --> 00:03:48.000
+E isso é independente aqui do momento. Se for um cadastro novo, vai estar o link aí embaixo também. E isso é independente aqui do curso.
+
+57
+00:03:48.340 --> 00:03:50.560
+É algo que a DigitalOcean fornece.
+
+58
+00:03:50.680 --> 00:03:53.100
+Pode ser que nem tenha no momento que você está assistindo,
+
+59
+00:03:53.200 --> 00:03:54.440
+mas o link vai estar aí.
+
+60
+00:03:54.600 --> 00:03:55.620
+Confere, dá uma olhada.
+
+61
+00:03:55.620 --> 00:03:58.980
+Mas você pode ter aqui um cluster Kubernetes,
+
+62
+00:03:59.160 --> 00:04:01.800
+não importa aonde ele esteja.
+
+63
+00:04:02.180 --> 00:04:05.700
+Pode ser na DigitalOcean, pode ser na AWS,
+
+64
+00:04:05.940 --> 00:04:07.960
+pode ser no Azure, pode ser no Google,
+
+65
+00:04:08.240 --> 00:04:09.880
+não importa. Pode ser no seu
+
+66
+00:04:09.880 --> 00:04:11.720
+datacenter, pode ser local com
+
+67
+00:04:11.720 --> 00:04:13.780
+K3D, não tem problema nenhum.
+
+68
+00:04:14.160 --> 00:04:15.860
+Desde que você tenha aqui o cluster
+
+69
+00:04:15.860 --> 00:04:17.860
+Kubernetes. Ponto importante,
+
+70
+00:04:18.000 --> 00:04:20.060
+o que pode variar aqui no setup?
+
+71
+00:04:20.960 --> 00:04:21.900
+No caso aqui,
+
+72
+00:04:21.900 --> 00:04:24.280
+os meus services, eles
+
+73
+00:04:24.280 --> 00:04:26.740
+estão aqui com um tipo load balance.
+
+74
+00:04:26.980 --> 00:04:28.780
+Se você estiver no seu data center,
+
+75
+00:04:28.900 --> 00:04:30.480
+se você estiver no seu ambiente
+
+76
+00:04:30.480 --> 00:04:32.420
+local com K, K3D
+
+77
+00:04:32.420 --> 00:04:34.820
+e tudo mais, você vai ter que adaptar
+
+78
+00:04:34.820 --> 00:04:36.340
+aqui para trabalhar com o
+
+79
+00:04:36.340 --> 00:04:37.740
+NodePort. E aí,
+
+80
+00:04:38.120 --> 00:04:40.220
+assiste as aulas de
+
+81
+00:04:40.220 --> 00:04:42.300
+Kubernetes, onde eu
+
+82
+00:04:42.300 --> 00:04:44.360
+explico isso no detalhe. Eu não
+
+83
+00:04:44.360 --> 00:04:46.800
+vou entrar a fundo aqui em relação a isso.
+
+84
+00:04:46.940 --> 00:04:50.560
+Eu estou partindo do princípio que você já conhece o Kubernetes.
+
+85
+00:04:50.720 --> 00:04:53.560
+É um pré-requisito aqui para essa aula.
+
+86
+00:04:53.780 --> 00:04:57.420
+Bom, legal. Então eu tenho aqui meu cluster Kubernetes criado
+
+87
+00:04:57.420 --> 00:05:00.400
+e agora eu vou subir a aplicação inicial.
+
+88
+00:05:00.660 --> 00:05:02.800
+Vou subir aqui o que eu já tenho.
+
+89
+00:05:03.300 --> 00:05:06.360
+E aí, para isso isso eu preciso ter a imagem
+
+90
+00:05:06.360 --> 00:05:07.900
+da aplicação
+
+91
+00:05:07.900 --> 00:05:10.120
+eu já coloquei
+
+92
+00:05:10.120 --> 00:05:11.340
+aqui no setup
+
+93
+00:05:11.340 --> 00:05:14.240
+a imagem aqui no deployment
+
+94
+00:05:14.240 --> 00:05:16.000
+igualzinho com o mesmo
+
+95
+00:05:16.000 --> 00:05:17.840
+nome aqui no compose
+
+96
+00:05:17.840 --> 00:05:19.900
+então eu posso executar aqui
+
+97
+00:05:19.900 --> 00:05:21.680
+o comando do compose para ele criar
+
+98
+00:05:21.680 --> 00:05:23.360
+a imagem e subir
+
+99
+00:05:23.360 --> 00:05:25.860
+a única coisa que você vai ter que fazer é
+
+100
+00:05:25.860 --> 00:05:28.380
+trocar aqui o namespace
+
+101
+00:05:28.380 --> 00:05:29.900
+tanto no Compose quanto
+
+102
+00:05:29.900 --> 00:05:32.080
+no deployment, para você subir
+
+103
+00:05:32.080 --> 00:05:33.860
+aí com o seu usuário,
+
+104
+00:05:34.000 --> 00:05:35.140
+com o seu namespace.
+
+105
+00:05:35.880 --> 00:05:38.000
+Então, aqui no meu caso, eu já estou
+
+106
+00:05:38.000 --> 00:05:39.380
+com o meu, está tudo certo.
+
+107
+00:05:39.840 --> 00:05:41.500
+Então, eu vou executar aqui,
+
+108
+00:05:41.860 --> 00:05:43.200
+docker compose
+
+109
+00:05:43.200 --> 00:05:45.540
+build, e aí vai construir aqui, no caso eu tenhoar aqui, docker-compose-build,
+
+110
+00:05:46.880 --> 00:05:47.120
+e aí vai construir aqui.
+
+111
+00:05:49.280 --> 00:05:49.520
+No caso, eu tenho que ter o docker executando.
+
+112
+00:05:52.480 --> 00:05:52.940
+Sempre esqueço aqui do docker, não é verdade?
+
+113
+00:05:55.440 --> 00:05:55.980
+Então, aqui no caso, ele já está rodando.
+
+114
+00:05:58.660 --> 00:05:58.860
+Eu vou agora executar aqui o docker-build.
+
+115
+00:06:00.880 --> 00:06:03.660
+Ele vai fazer todo o processo de construção. Já fez, porque eu tinha feito aqui um cache,
+
+116
+00:06:03.880 --> 00:06:05.220
+para não demorar muito
+
+117
+00:06:05.220 --> 00:06:14.040
+e aí agora eu vou executar aqui um docker-compose push para subir essa imagem e aí ele vai subir
+
+118
+00:06:14.040 --> 00:06:20.460
+ali rapidinho eu já tinha subido ali para fazer um cache para ser mais rápido e aí beleza já tem
+
+119
+00:06:20.460 --> 00:06:26.220
+aqui tudo criado já tá lá no meu do Docker Hub. Então, agora, eu posso executar
+
+120
+00:06:26.220 --> 00:06:27.780
+aqui todos esses
+
+121
+00:06:27.780 --> 00:06:29.880
+manifestos, para a gente já ter
+
+122
+00:06:29.880 --> 00:06:31.380
+aqui exatamente
+
+123
+00:06:31.380 --> 00:06:33.840
+esse ambiente, assim como a gente
+
+124
+00:06:33.840 --> 00:06:35.460
+fez lá com o Docker.
+
+125
+00:06:35.980 --> 00:06:37.900
+Então, eu vou executar aqui
+
+126
+00:06:37.900 --> 00:06:39.240
+kubectl
+
+127
+00:06:39.240 --> 00:06:42.100
+apply-f
+
+128
+00:06:42.100 --> 00:06:44.000
+k8s
+
+129
+00:06:44.000 --> 00:06:45.260
+que vai ser o diretório.
+
+130
+00:06:45.660 --> 00:06:49.040
+E aí, ao invés de eu colocar aqui cada um dos arquivos em YAML,
+
+131
+00:06:49.220 --> 00:06:52.560
+eu posso colocar aqui o k8s, botar aqui um menos r,
+
+132
+00:06:52.660 --> 00:06:54.960
+que ele vai fazer um apply recursivo.
+
+133
+00:06:55.060 --> 00:06:58.120
+Ele vai ali em todos os diretórios e subdiretórios,
+
+134
+00:06:58.120 --> 00:07:00.880
+onde tiver um YAML, ele vai executar lá.
+
+135
+00:07:06.160 --> 00:07:06.360
+Executou o app A, o app B, o app C, o Grafana, o Jager e tudo mais.
+
+136
+00:07:08.320 --> 00:07:09.340
+Então, beleza. Fez aqui.
+
+137
+00:07:09.800 --> 00:07:11.120
+Agora eu vou
+
+138
+00:07:11.120 --> 00:07:14.140
+dar um clear e vou executar
+
+139
+00:07:14.140 --> 00:07:16.080
+kubectl get
+
+140
+00:07:16.080 --> 00:07:17.540
+nodes. Ou melhor,
+
+141
+00:07:18.080 --> 00:07:20.220
+kubectl get all.
+
+142
+00:07:20.500 --> 00:07:22.020
+E aí ele vai listar
+
+143
+00:07:22.020 --> 00:07:23.880
+tudo ali pra mim. Beleza.
+
+144
+00:07:24.180 --> 00:07:26.580
+Já tem aqui tudo sendo executado.
+
+145
+00:07:26.980 --> 00:07:29.280
+Eu não vou nem entrar para conferir aqui tudo mais,
+
+146
+00:07:29.440 --> 00:07:34.440
+porque eu vou primeiro focar na criação do OpenTelemetry Collector.
+
+147
+00:07:35.120 --> 00:07:39.720
+Legal, então agora como é que eu vou fazer esse setup?
+
+148
+00:07:39.860 --> 00:07:45.020
+Como é que eu vou criar aqui o meu OpenTelemetry Collector no Cluster Kubernetes.
+
+149
+00:07:48.820 --> 00:07:51.900
+Eu vou utilizar a melhor forma para fazer a instalação e o gerenciamento de aplicações no Kubernetes,
+
+150
+00:07:52.120 --> 00:07:54.120
+que é utilizando o Helm.
+
+151
+00:07:54.260 --> 00:07:55.720
+Se você não conhece o Helm,
+
+152
+00:07:56.020 --> 00:07:59.400
+o Helm é um gerenciador de pacotes para o Kubernetes.
+
+153
+00:07:59.940 --> 00:08:02.140
+Assim como o Apt, o I1,
+
+154
+00:08:03.000 --> 00:08:06.180
+eles são gerenciadores de pacotes para o Linux,
+
+155
+00:08:06.360 --> 00:08:08.380
+eu tenho o Helm para o Kubernetes.
+
+156
+00:08:09.000 --> 00:08:12.620
+Se você não conhece o Helm, se você nunca trabalhou com o Helm,
+
+157
+00:08:12.920 --> 00:08:15.720
+eu vou mostrar aqui passo a passo, não vou entrar em detalhes,
+
+158
+00:08:15.780 --> 00:08:17.500
+você vai conseguir acompanhar.
+
+159
+00:08:17.700 --> 00:08:21.380
+Caso você não consiga acompanhar, caso você tenha alguma dúvida,
+
+160
+00:08:21.380 --> 00:08:24.540
+tem lá no curso de Kubernetes falando sobre Helm,
+
+161
+00:08:24.840 --> 00:08:26.040
+é só acessar lá
+
+162
+00:08:26.040 --> 00:08:27.740
+e conferir, fechado?
+
+163
+00:08:28.040 --> 00:08:30.360
+Bom, então só para você entender
+
+164
+00:08:30.360 --> 00:08:32.140
+como funciona o Helm e quais
+
+165
+00:08:32.140 --> 00:08:34.220
+são os pré-requisitos. Primeira coisa
+
+166
+00:08:34.220 --> 00:08:36.020
+que você vai ter que fazer é
+
+167
+00:08:36.020 --> 00:08:38.140
+ter o Helm instalado, porque ele é
+
+168
+00:08:38.140 --> 00:08:40.100
+uma ferramenta à parte
+
+169
+00:08:40.100 --> 00:08:42.060
+do Kubernetes, então
+
+170
+00:08:42.060 --> 00:08:44.100
+você vai ter que fazer essa instalação na
+
+171
+00:08:44.100 --> 00:08:46.440
+sua máquina. Eu, no caso aqui,
+
+172
+00:08:46.700 --> 00:08:48.380
+eu já tenho o Helm.
+
+173
+00:08:48.460 --> 00:08:49.920
+Se eu vir aqui, Helm,
+
+174
+00:08:50.260 --> 00:08:52.580
+já tenho aqui o Helm e está tudo certo.
+
+175
+00:08:53.000 --> 00:08:54.280
+Para você fazer a instalação,
+
+176
+00:08:54.380 --> 00:08:56.360
+caso você não tenha, você
+
+177
+00:08:56.360 --> 00:08:58.720
+precisa entrar aqui no site
+
+178
+00:08:58.720 --> 00:09:00.220
+do Helm, que é
+
+179
+00:09:00.220 --> 00:09:02.380
+helm.sh
+
+180
+00:09:02.380 --> 00:09:04.300
+tem aqui, deixa eu
+
+181
+00:09:04.300 --> 00:09:06.440
+entrar aqui, helm.sh, tem aqui, deixa eu entrar aqui, ó, helm.sh,
+
+182
+00:09:06.860 --> 00:09:12.600
+tem aqui a parte de docs, tem aqui introdução, tem aqui, ó, instalação do Helm.
+
+183
+00:09:12.960 --> 00:09:17.240
+Aqui você vai conseguir fazer a instalação completa do Helm.
+
+184
+00:09:17.240 --> 00:09:22.860
+Você pode fazer via script, pode fazer via gerenciador de pacote no macOS,
+
+185
+00:09:23.260 --> 00:09:26.060
+chocolatei no Windows e aqui com o Debian também, gerenciador de pacote no macOS, chocolatei no Windows e aqui com o
+
+186
+00:09:26.060 --> 00:09:28.180
+Debian também gerenciador de pacote.
+
+187
+00:09:28.520 --> 00:09:29.880
+Com o Debian, Ubuntu ou
+
+188
+00:09:29.880 --> 00:09:31.540
+com o Fedora. É só você seguir aqui
+
+189
+00:09:31.540 --> 00:09:34.020
+a documentação do sistema operacional
+
+190
+00:09:34.020 --> 00:09:36.060
+que você estiver utilizando e aí você vai
+
+191
+00:09:36.060 --> 00:09:37.960
+conseguir fazer a instalação. No meu
+
+192
+00:09:37.960 --> 00:09:39.780
+caso aqui, eu já tenho
+
+193
+00:09:39.780 --> 00:09:42.400
+o Helm já está aqui instalado.
+
+194
+00:09:42.600 --> 00:09:46.000
+Legal. Agora, como é que eu faço para trabalhar com o Helm?
+
+195
+00:09:46.140 --> 00:09:49.880
+O Helm tem dois conceitos que são importantes
+
+196
+00:09:49.880 --> 00:09:53.320
+para você conseguir instalar a sua aplicação,
+
+197
+00:09:53.640 --> 00:09:57.040
+ou melhor, instalar a sua ferramenta que você quiser instalar
+
+198
+00:09:57.040 --> 00:10:00.620
+e até para você gerenciar as suas aplicações com o Helm também.
+
+199
+00:10:01.280 --> 00:10:08.520
+O Helm tem aqui o conceito de repo, que é o repositório, que é um endereço
+
+200
+00:10:08.520 --> 00:10:16.500
+remoto que vai ter ali os pacotes que você pode instalar no Kubernetes. E aí como é que são esses
+
+201
+00:10:16.500 --> 00:10:29.780
+pacotes do Helm? Nós chamamos ele aqui de chart. Então o repo, o repositório ele vai ter ele um ou mais charts disponíveis você pode
+
+202
+00:10:29.780 --> 00:10:36.620
+criar chaves e tudo mais pode cara dá para fazer muita coisa é bem flexível vale a pena ou melhor
+
+203
+00:10:36.620 --> 00:10:46.920
+eu diria que é essencial você saber utilizar o real então o primeiro passo aqui para a gente fazer a instalação é definir qual chart a gente vai utilizar
+
+204
+00:10:46.920 --> 00:10:51.140
+e fazer aqui a configuração do repositório para poder utilizar.
+
+205
+00:10:51.560 --> 00:10:52.800
+Como é que eu acho isso?
+
+206
+00:10:52.920 --> 00:10:55.920
+Como é que eu faço para achar esse repositório?
+
+207
+00:10:56.460 --> 00:11:00.080
+Existe um cara chamado Artifact Hub,
+
+208
+00:11:00.080 --> 00:11:06.000
+que é um serviço aberto onde você consegue hospedar os seus charts
+
+209
+00:11:06.520 --> 00:11:11.220
+e você consegue buscar charts aqui disponíveis para diversas ferramentas.
+
+210
+00:11:11.640 --> 00:11:16.480
+Então, no nosso caso aqui, o que eu quero instalar no meu ambiente Kubernetes?
+
+211
+00:11:16.600 --> 00:11:19.000
+Eu quero instalar o OpenTelemetry Collector.
+
+212
+00:11:19.680 --> 00:11:23.700
+Então, eu vou vir aqui, OpenTelemetry, e vou buscar.
+
+213
+00:11:24.120 --> 00:11:24.920
+Vou procurar aqui.
+
+214
+00:11:24.920 --> 00:11:25.180
+Ele, inclusive, já mostrou ali, OpenTe Telemetry, e vou buscar. Vou procurar aqui.
+
+215
+00:11:29.120 --> 00:11:29.420
+Ele, inclusive, já mostrou ali, Open Telemetry Collecto,
+
+216
+00:11:31.780 --> 00:11:31.880
+e aí ele tem aqui, da própria Open Telemetry.
+
+217
+00:11:34.120 --> 00:11:34.660
+Então, é esse aqui que eu vou utilizar.
+
+218
+00:11:38.400 --> 00:11:38.800
+Eu vou, inclusive, deixar disponível aí embaixo,
+
+219
+00:11:40.500 --> 00:11:40.840
+esse link para esse site,
+
+220
+00:11:43.360 --> 00:11:48.940
+para você acessar e ver todas as informações, porque aqui ele tem toda a documentação que você precisa ler
+
+221
+00:11:48.940 --> 00:11:51.100
+para você entender como fazer a instalação,
+
+222
+00:11:51.240 --> 00:11:54.180
+fazer aqui o gerenciamento de setup, mudar os parâmetros.
+
+223
+00:11:54.560 --> 00:11:56.140
+Então, eu vou mostrar aqui o passo a passo,
+
+224
+00:11:56.320 --> 00:11:57.980
+mas é bom você ver aqui também.
+
+225
+00:11:58.400 --> 00:11:59.820
+Um ponto muito importante.
+
+226
+00:12:00.280 --> 00:12:04.160
+Quando a gente trabalha aqui com o OpenTelemetry Collector no Kubernetes,
+
+227
+00:12:04.260 --> 00:12:06.720
+eu tenho duas configurações diferentes.
+
+228
+00:12:06.900 --> 00:12:08.760
+Eu tenho utilizando deployment,
+
+229
+00:12:09.080 --> 00:12:12.260
+onde ele vai criar o deployment para o OpenTelemetry Collector,
+
+230
+00:12:12.760 --> 00:12:15.300
+ou utilizando aqui o da mon set,
+
+231
+00:12:15.420 --> 00:12:20.720
+onde ele vai, na verdade, criar um collector para cada nó do cluster Kubernetes.
+
+232
+00:12:21.160 --> 00:12:23.420
+A configuração via da mon set,
+
+233
+00:12:23.840 --> 00:12:26.060
+ela é feita principalmente quando a gente está
+
+234
+00:12:26.060 --> 00:12:28.020
+trabalhando com o OpenTelemetry
+
+235
+00:12:28.020 --> 00:12:30.360
+Collector em modo agente, coletando
+
+236
+00:12:30.360 --> 00:12:32.300
+as informações do Kubernetes
+
+237
+00:12:32.300 --> 00:12:33.940
+também. Não é o caso
+
+238
+00:12:33.940 --> 00:12:36.320
+aqui. Aqui no meu caso, eu quero
+
+239
+00:12:36.320 --> 00:12:37.940
+criar o Collector
+
+240
+00:12:37.940 --> 00:12:39.960
+para ser o ponto central
+
+241
+00:12:39.960 --> 00:12:42.380
+de comunicação com as aplicações.
+
+242
+00:12:42.480 --> 00:12:44.400
+As aplicações vão mandar as informações
+
+243
+00:12:44.400 --> 00:12:45.700
+para o collector.
+
+244
+00:12:46.000 --> 00:12:49.980
+Então, aqui a gente vai trabalhar em modo deployment, ok?
+
+245
+00:12:50.640 --> 00:12:52.860
+Legal. Então, primeiro passo.
+
+246
+00:12:53.160 --> 00:12:55.300
+Entendido tudo isso, o que eu vou fazer?
+
+247
+00:12:55.800 --> 00:13:01.320
+Eu vou pegar aqui o comando para adicionar o repositório aqui
+
+248
+00:13:01.320 --> 00:13:03.340
+no Helm da minha máquina.
+
+249
+00:13:03.740 --> 00:13:05.680
+Então, eu vou executar aqui, ó, Helm
+
+250
+00:13:05.680 --> 00:13:07.880
+repo add, vou colocar o nome de
+
+251
+00:13:07.880 --> 00:13:10.060
+OpenTelemetry e vou utilizar aqui
+
+252
+00:13:10.060 --> 00:13:11.940
+esse endereço, que está
+
+253
+00:13:11.940 --> 00:13:13.780
+lá no GitHub. Então,
+
+254
+00:13:13.780 --> 00:13:15.500
+eu vou pegar aqui e vou
+
+255
+00:13:15.500 --> 00:13:17.500
+executar esse comando.
+
+256
+00:13:17.820 --> 00:13:19.420
+Então, vamos lá, vamos executar aqui
+
+257
+00:13:19.420 --> 00:13:21.920
+o comando para adicionar.
+
+258
+00:13:22.020 --> 00:13:23.560
+Deixa eu colocar
+
+259
+00:13:23.560 --> 00:13:29.360
+aqui, vou colar. E aí e aí eu executando aqui no meu caso ele já diz que
+
+260
+00:13:29.360 --> 00:13:38.060
+já existe esse cara para mim porque eu já realmente já utilizei aqui então ele já existe e agora no
+
+261
+00:13:38.060 --> 00:13:45.760
+seu caso aí provavelmente ele adicionou foi de boa e aí para você atualizar os repositórios você tem que executar aqui o comando
+
+262
+00:13:45.760 --> 00:13:54.540
+helm repo update, ele vai atualizar a lista de repositórios, aqui no meu caso ele atualizou
+
+263
+00:13:54.540 --> 00:14:08.700
+e você pode utilizar aqui o helm repo list para listar aqui os repositórios que você tem disponível. Então agora eu vou utilizar o chart.
+
+264
+00:14:09.040 --> 00:14:11.940
+Para poder fazer aqui a instalação.
+
+265
+00:14:12.440 --> 00:14:16.520
+Fazer a criação aqui do meu OpenTelementCollector.
+
+266
+00:14:16.520 --> 00:14:20.820
+Então o comando para fazer isso é o realm install aqui.
+
+267
+00:14:21.920 --> 00:14:22.680
+OpenTelementCollector.
+
+268
+00:14:22.880 --> 00:14:26.400
+Definindo aqui o chart que eu vou utilizar
+
+269
+00:14:26.400 --> 00:14:28.320
+e passando aqui os valores.
+
+270
+00:14:28.940 --> 00:14:30.580
+Mas o que acontece?
+
+271
+00:14:31.040 --> 00:14:34.040
+Eu não vou fazer aqui a configuração padrão.
+
+272
+00:14:34.240 --> 00:14:36.900
+Eu preciso definir alguns elementos.
+
+273
+00:14:37.040 --> 00:14:38.700
+Eu preciso definir aqui os recursos,
+
+274
+00:14:38.700 --> 00:14:41.420
+como, por exemplo, definir a configuração lá
+
+275
+00:14:41.420 --> 00:14:45.380
+do meu CollectorCon config e tudo mais.
+
+276
+00:14:45.540 --> 00:14:50.200
+E aí, para isso, no Helm, eu posso utilizar aqui o set,
+
+277
+00:14:50.520 --> 00:14:53.540
+utilizando direto aqui, setando o parâmetro,
+
+278
+00:14:53.940 --> 00:14:56.180
+ou eu posso criar um arquivo em emul,
+
+279
+00:14:56.220 --> 00:14:58.540
+que vai ser o meu values.emul,
+
+280
+00:14:58.540 --> 00:15:03.380
+para fazer toda a configuração otimizada do OpenTelemetryCollector.
+
+281
+00:15:03.600 --> 00:15:08.580
+No caso, eu vou utilizar o values.yml. Aqui no
+
+282
+00:15:08.580 --> 00:15:15.660
+nosso caso eu poderia fazer aqui todo o passo a passo digitando aqui com você no editor de código
+
+283
+00:15:15.660 --> 00:15:21.780
+abrindo aqui o VS Code, mas eu teria que provavelmente ia dar algum problema aqui em
+
+284
+00:15:21.780 --> 00:15:25.100
+relação a copy and paste,ocar aqui a digitação.
+
+285
+00:15:25.940 --> 00:15:26.120
+O que eu fiz?
+
+286
+00:15:30.720 --> 00:15:31.020
+Eu tenho aqui já um values.yaml disponível,
+
+287
+00:15:35.500 --> 00:15:36.000
+que eu vou, inclusive, deixar disponível aí para vocês também.
+
+288
+00:15:37.200 --> 00:15:38.000
+Deixa eu pegar ele aqui.
+
+289
+00:15:42.320 --> 00:15:49.240
+Vai estar aqui junto com o repositório no final da aula, ok? Então, eu vou colocar aqui, junto no K8S, eu vou colocar aqui ó junto no k8s eu vou colocar aqui o vários.
+
+290
+00:15:49.240 --> 00:15:56.620
+E amor Ok então eu vou colar aqui e a gente vai verificar aqui os principais pontos deixa eu subir
+
+291
+00:15:56.620 --> 00:16:08.640
+aqui e a gente vai aqui uma um então o primeiro ponto eu tô trabalhando aqui com o mode deployment. Eu estou colocando aqui apenas uma réplica para evitar dados duplicados.
+
+292
+00:16:09.200 --> 00:16:11.600
+Nesse modo de deploy é uma boa prática.
+
+293
+00:16:11.940 --> 00:16:20.060
+Aqui no caso eu estou deixando aqui o preset para ele pegar aqui as métricas do cluster.
+
+294
+00:16:20.200 --> 00:16:22.300
+Pegar aqui os eventos do cluster também.
+
+295
+00:16:22.300 --> 00:16:27.580
+E aqui no caso eu estou definindo a imagem que eu vou utilizar.
+
+296
+00:16:28.020 --> 00:16:33.480
+Eu vou utilizar aqui o OpenTelemetryCollectorContrib e aqui eu vou botar a tag latest.
+
+297
+00:16:33.660 --> 00:16:37.900
+De novo, eu posso vir aqui e pegar a imagem aqui.
+
+298
+00:16:38.900 --> 00:16:39.340
+Cadê?
+
+299
+00:16:40.320 --> 00:16:47.640
+Eu posso pegar aqui a imagem com a tag mais recente, 0.128.0.
+
+300
+00:16:47.780 --> 00:16:51.540
+Então, dependendo do momento que você vai estar fazendo aqui o vídeo,
+
+301
+00:16:51.680 --> 00:16:55.700
+você pode ter uma versão mais atual e aí você pode colocar aqui também.
+
+302
+00:16:56.160 --> 00:16:58.100
+Aqui eu estou definindo o pool policy.
+
+303
+00:16:58.480 --> 00:17:03.300
+Tudo isso aqui é configuração mais do deployment, a imagem e tudo mais.
+
+304
+00:17:03.300 --> 00:17:07.580
+Aqui embaixo eu tenho a parte de config,
+
+305
+00:17:07.740 --> 00:17:10.880
+onde eu vou definir aqui os meus receivers,
+
+306
+00:17:11.140 --> 00:17:12.920
+aqui igualzinho eu fiz antes,
+
+307
+00:17:13.060 --> 00:17:15.340
+o ATLP com protocolo HTTP,
+
+308
+00:17:16.000 --> 00:17:18.380
+o endpoint aqui, o 4318,
+
+309
+00:17:19.160 --> 00:17:22.300
+aqui o GRPC, o 4317,
+
+310
+00:17:23.000 --> 00:17:30.900
+vou definir aqui também o processo como batch, vou definir aqui o exporter como debug,
+
+311
+00:17:31.480 --> 00:17:38.620
+para poder debugar e verificar caso tenha algum problema, vou definir aqui também o endpoint do Prometheus,
+
+312
+00:17:39.060 --> 00:17:47.680
+vou definir aqui também o IEG, assim como eu fiz antes antes e aí um ponto importante aqui no meu caso aqui do prometeu
+
+313
+00:17:47.680 --> 00:17:54.280
+eu vou deixar dessa forma que o prometeu vai capturar as informações no nosso caso aqui com
+
+314
+00:17:54.280 --> 00:18:05.800
+Jager e o rock eu preciso verificar o nome do service que eu coloquei no cluster Kubernetes. Então, eu vou procurar aqui, ó, kubectl get svc
+
+315
+00:18:05.800 --> 00:18:08.100
+vamos pegar aqui o nome do
+
+316
+00:18:08.100 --> 00:18:09.740
+service. No caso aqui, ó,
+
+317
+00:18:09.900 --> 00:18:12.280
+ier, beleza, tudo certo.
+
+318
+00:18:12.580 --> 00:18:14.280
+Aqui, lock, beleza,
+
+319
+00:18:14.580 --> 00:18:16.540
+tudo certo. Então, vai funcionar
+
+320
+00:18:16.540 --> 00:18:17.820
+de boa aqui
+
+321
+00:18:17.820 --> 00:18:19.520
+no nosso cenário.
+
+322
+00:18:19.980 --> 00:18:22.040
+Então, aqui está tudo certo também.
+
+323
+00:18:22.340 --> 00:18:23.560
+Botei o insecure,
+
+324
+00:18:23.560 --> 00:18:27.540
+né, porque eu tinha esquecido lá no Docker Compose.
+
+325
+00:18:27.840 --> 00:18:32.700
+E aqui o lock também está tudo certo, colocando aqui o endpoint.
+
+326
+00:18:32.700 --> 00:18:36.700
+Deixa eu até conferir aqui se o endpoint está correto.
+
+327
+00:18:37.640 --> 00:18:42.640
+Mas aqui, no caso, ele está como OTLP, mas não tem problema.
+
+328
+00:18:42.820 --> 00:18:46.720
+Vamos manter esse aqui para a gente ver ele funcionando via HTTP,
+
+329
+00:18:47.180 --> 00:18:50.820
+recebendo pelo endpoint de push das métricas.
+
+330
+00:18:50.940 --> 00:18:54.260
+Posso botar aqui o OTLP ou posso botar esse aqui.
+
+331
+00:18:54.260 --> 00:18:59.840
+Depois você faz o teste, muda o endpoint para você ver o funcionamento.
+
+332
+00:19:00.960 --> 00:19:03.180
+Legal. Então aqui eu vou ter o service,
+
+333
+00:19:03.460 --> 00:19:15.860
+aí eu vou ajustar aqui as pipelines, e aí eu vou colocar aqui o trace, vou botar o receiver, o otlp, batendo aqui com o que a gente colocou aqui em cima.
+
+334
+00:19:16.420 --> 00:19:25.460
+Vou botar aqui o processo como batch e aqui o export com ir. E aí no caso aqui eu tenho que botar também o batch,
+
+335
+00:19:25.760 --> 00:19:31.700
+tenho que botar aqui para ele exibir lá no terminal, e aí aqui a mesma coisa,
+
+336
+00:19:31.940 --> 00:19:35.480
+tudo aqui fazendo aqui o mesmo processo, ok?
+
+337
+00:19:35.480 --> 00:19:41.500
+E aí depois aqui são outras configurações que eu vou definir aqui,
+
+338
+00:19:41.660 --> 00:19:46.260
+eu não vou entrar aqui nesses detalhes, aqui no caso eu posso definir aqui, eu não vou entrar aqui nesses detalhes aqui no caso eu posso definir
+
+339
+00:19:46.260 --> 00:19:48.560
+aqui o service, o resource limit
+
+340
+00:19:48.560 --> 00:19:49.820
+e o request
+
+341
+00:19:49.820 --> 00:19:52.560
+aqui é mais configuração padrão
+
+342
+00:19:52.560 --> 00:19:54.520
+isso aqui é mais configuração padrão
+
+343
+00:19:54.520 --> 00:19:56.700
+que você pode verificar
+
+344
+00:19:56.700 --> 00:19:58.540
+depois na documentação
+
+345
+00:19:58.540 --> 00:20:00.120
+beleza, então
+
+346
+00:20:00.120 --> 00:20:02.220
+agora eu
+
+347
+00:20:02.220 --> 00:20:04.540
+tenho aqui o meu collector
+
+348
+00:20:04.540 --> 00:20:08.680
+configurar o meu values por collector e agora eu faço aqui o meu coletor configurar o meu véu expulso coletor agora eu faço aqui a
+
+349
+00:20:08.680 --> 00:20:17.940
+instalação então vamos lá eu vou executar aqui o réu me aí eu posso fazer dessa forma que eu posso
+
+350
+00:20:17.940 --> 00:20:27.540
+botar o install ou eu posso colocar aqui o up grade passando aqui o OpenTelemetry, Collector,
+
+351
+00:20:27.540 --> 00:20:35.260
+e aí eu passo aqui, cadê, o nome lá do meu chart, né?
+
+352
+00:20:35.300 --> 00:20:42.380
+Eu pego aqui o chart que eu vou utilizar aqui, e aí eu vou definir o values,
+
+353
+00:20:53.400 --> 00:20:53.540
+E aí eu vou definir o values, definindo aqui o values, opa, values.ah, está aqui em K8S, values.yaml, e aí aqui eu executo.
+
+354
+00:20:55.960 --> 00:20:56.180
+E vai fazer todo o setup para mim.
+
+355
+00:21:06.100 --> 00:21:06.220
+Opa, ah, aqui no caso eu botei o upgrade, como eu estou instalando pela primeira vez, eu preciso colocar aqui a flag install,
+
+356
+00:21:09.200 --> 00:21:09.700
+que caso ele não exista, ele vai fazer a instalação.
+
+357
+00:21:12.140 --> 00:21:12.260
+Beleza, ele vai fazer a instalação.
+
+358
+00:21:14.820 --> 00:21:15.160
+Ou eu poderia fazer pelo install, sem problema nenhum.
+
+359
+00:21:17.000 --> 00:21:17.160
+Então, agora, vamos dar uma olhada.
+
+360
+00:21:21.100 --> 00:21:22.280
+Cube CTR, get all, certo?
+
+361
+00:21:31.520 --> 00:21:39.860
+Aqui, ele foi aqui. Cad cadê cadê aqui ó o OpenTelemetryCollector se eu olhar aqui agora CTR get service eu vou pegar o nome aqui do service deixei em instar então eu vou pegar
+
+362
+00:21:39.860 --> 00:21:48.160
+aqui o nome desse service aqui e vou colocar nos manifestos da aplicação eu poder definir aqui
+
+363
+00:21:48.160 --> 00:21:58.900
+o endereço que eu vou enviar então cadê cadê cadê cadê e vamos lá aqui em app vamos lá aqui no caso
+
+364
+00:21:58.900 --> 00:22:09.240
+eu acho que é esse mesmo ela já tinha colocado esse beleza então vai funcionar vamos só esperar ele terminar aqui com CTR get
+
+365
+00:22:09.240 --> 00:22:17.340
+all vamos ver aqui beleza lá e estou aqui já tudo agora o que que eu vou fazer deixa eu só diminuir
+
+366
+00:22:17.340 --> 00:22:27.560
+aqui um pouquinho para pegar aqueles endereço agora que que eu vou fazer eu vou pegar aqui o ip da aplicação do app a e vamos
+
+367
+00:22:27.560 --> 00:22:35.420
+testar esse cara desse ele vai funcionar botar aqui vamos ver aqui se deixa eu
+
+368
+00:22:35.420 --> 00:22:40.280
+ver aqui se ele está na porta correta no caso aqui eu botei a porta 8 mil né
+
+369
+00:22:40.280 --> 00:23:05.460
+então o que eu tenho que colocar 8 mil, ou mudar lá no service, deixa eu mudar lá no service, vamos fazer direito, pegar aqui, no service, cadê, cadê, cadê, tá aqui, service, vou botar aqui um apply. CUBICTR. Apply menos F.
+
+370
+00:23:06.320 --> 00:23:07.160
+K8S.
+
+371
+00:23:09.400 --> 00:23:10.480
+Qual é?
+
+372
+00:23:10.660 --> 00:23:12.840
+Deixa eu pegar aqui o app.
+
+373
+00:23:14.200 --> 00:23:15.480
+Vou executar aqui.
+
+374
+00:23:20.000 --> 00:23:20.820
+CUBICTR.
+
+375
+00:23:21.100 --> 00:23:21.620
+Apply.
+
+376
+00:23:22.820 --> 00:23:23.460
+Beleza.
+
+377
+00:23:24.500 --> 00:23:25.580
+Aí configurou
+
+378
+00:23:25.580 --> 00:23:27.400
+vou mudar aqui agora
+
+379
+00:23:27.400 --> 00:23:30.480
+olha lá, beleza, funcionou
+
+380
+00:23:30.480 --> 00:23:32.400
+se eu botar aqui o barra metrics
+
+381
+00:23:32.400 --> 00:23:34.640
+ele vai estar funcionando
+
+382
+00:23:34.640 --> 00:23:36.620
+também, olha lá, beleza
+
+383
+00:23:36.620 --> 00:23:38.520
+e aí agora
+
+384
+00:23:38.520 --> 00:23:40.700
+aqui eu posso
+
+385
+00:23:40.700 --> 00:23:42.580
+fazer o teste, né, pra ele pegar
+
+386
+00:23:42.580 --> 00:23:44.060
+o fluxo todinho, então
+
+387
+00:23:44.060 --> 00:23:47.440
+só vou mudar aqui, vou colocar o endereço e vou testar.
+
+388
+00:23:47.840 --> 00:23:48.900
+Olha lá, executei.
+
+389
+00:23:49.400 --> 00:23:54.020
+Eu vou gerar aqui alguns logs, botar aqui alguns 3, simétricas e tudo mais.
+
+390
+00:23:54.360 --> 00:23:55.640
+Beleza, aqui, vários.
+
+391
+00:23:55.640 --> 00:23:59.900
+E aí, agora, vamos testar aqui no Grafana.
+
+392
+00:24:00.420 --> 00:24:03.400
+Eu vou pegar aqui, cadê?
+
+393
+00:24:03.620 --> 00:24:04.360
+Grafana.
+
+394
+00:24:05.200 --> 00:24:07.200
+Vamos pegar aqui o endereço do Grafana.
+
+395
+00:24:07.680 --> 00:24:11.300
+PubCTR, GetService.
+
+396
+00:24:11.820 --> 00:24:13.880
+Pegar aqui o endereço, cadê o Grafana?
+
+397
+00:24:14.240 --> 00:24:15.240
+Está aqui.
+
+398
+00:24:16.100 --> 00:24:21.720
+E aí, deixa eu colocar aqui o endereço do Grafana.
+
+399
+00:24:24.060 --> 00:24:26.340
+Vamos lá, deixaei ele carregar.
+
+400
+00:24:27.740 --> 00:24:29.460
+Deixa eu ver se o endereço é esse mesmo.
+
+401
+00:24:30.360 --> 00:24:33.940
+Está aqui. Ah, no caso aqui, está com 3 mil.
+
+402
+00:24:34.080 --> 00:24:36.460
+Eu tenho que botar a porta 3 mil.
+
+403
+00:24:37.260 --> 00:24:38.800
+Faz certo que dá certo.
+
+404
+00:24:39.880 --> 00:24:40.860
+Não botei ali 80.
+
+405
+00:24:41.360 --> 00:24:43.300
+Beleza, já entrei aqui.
+
+406
+00:24:43.920 --> 00:24:48.940
+Se eu olhar aqui em conexões, deixa eu ver aqui em DataSense.
+
+407
+00:24:49.120 --> 00:24:49.220
+Olha lá.
+
+408
+00:24:49.380 --> 00:24:55.600
+Ele já tem configurado aqui o DataSense por conta das configurações que eu fiz.
+
+409
+00:24:56.100 --> 00:25:00.760
+E aí a gente pode vir aqui em Explore e verificar aqui as métricas.
+
+410
+00:25:00.860 --> 00:25:01.480
+Então vamos lá.
+
+411
+00:25:01.860 --> 00:25:02.420
+Barra.
+
+412
+00:25:02.840 --> 00:25:03.440
+Matrix.
+
+413
+00:25:06.200 --> 00:25:08.320
+De novo, se você quiser ver mais sobre o setup do Prometheus
+
+414
+00:25:08.320 --> 00:25:10.140
+do Grafana e tudo mais, tem
+
+415
+00:25:10.140 --> 00:25:12.060
+nos nossos módulos
+
+416
+00:25:12.060 --> 00:25:14.440
+aqui o objetivo é
+
+417
+00:25:14.440 --> 00:25:16.560
+o OpenTelemetryCollector
+
+418
+00:25:16.560 --> 00:25:18.600
+então aqui, dou um refresh
+
+419
+00:25:18.600 --> 00:25:19.720
+deixa eu ver aqui
+
+420
+00:25:19.720 --> 00:25:21.200
+a informação
+
+421
+00:25:21.200 --> 00:25:23.540
+aqui ele pegou
+
+422
+00:25:23.540 --> 00:25:28.500
+não pegou chover aqui
+
+423
+00:25:28.500 --> 00:25:38.040
+e a deixa eu ver como é que tá e a princípio aqui para eu vou dar aqui de
+
+424
+00:25:38.040 --> 00:25:54.620
+novo e pegar aqui o count e aí deixou rodar aqui ok vamos lá aqui o count ok aqui no caso ele não tem
+
+425
+00:25:54.620 --> 00:26:05.940
+aqui ainda bom então aqui as métricas a princípio ele não pegou vamos ver se aqui os outros ele pegou. Deixa eu ver aqui o Jäger. Vamos ver
+
+426
+00:26:05.940 --> 00:26:07.400
+se aqui o Jäger aparece.
+
+427
+00:26:08.080 --> 00:26:09.240
+Também não apareceu.
+
+428
+00:26:11.240 --> 00:26:11.940
+Não apareceu.
+
+429
+00:26:13.240 --> 00:26:14.060
+E aí vamos ver
+
+430
+00:26:14.060 --> 00:26:15.920
+aqui o Locke. Ver aqui
+
+431
+00:26:15.920 --> 00:26:17.520
+se ele apareceu.
+
+432
+00:26:18.620 --> 00:26:19.880
+Vamos lá. Ver aqui também
+
+433
+00:26:19.880 --> 00:26:22.000
+não apareceu. Deixa eu ver
+
+434
+00:26:22.000 --> 00:26:23.780
+se esse DataSource ele está bem
+
+435
+00:26:23.780 --> 00:26:25.500
+configurado também corretamente. Deixa eu ver aqui esse DataSource está bem configurado também
+
+436
+00:26:25.500 --> 00:26:28.260
+corretamente. Deixa eu ver aqui se eu estou acessando
+
+437
+00:26:28.260 --> 00:26:29.340
+correto. Ok.
+
+438
+00:26:29.980 --> 00:26:31.700
+Deixa eu só conferir aqui
+
+439
+00:26:31.700 --> 00:26:33.480
+os endpoints.
+
+440
+00:26:34.220 --> 00:26:36.560
+Prometheus, aqui no caso 9090,
+
+441
+00:26:37.020 --> 00:26:38.400
+aqui o Lock100,
+
+442
+00:26:38.680 --> 00:26:39.860
+o Kubernetes está ok,
+
+443
+00:26:40.460 --> 00:26:42.060
+o Jager também. Bom, então
+
+444
+00:26:42.060 --> 00:26:43.980
+os DataSources, a
+
+445
+00:26:43.980 --> 00:26:46.300
+princípio, eles parecem estar
+
+446
+00:26:46.300 --> 00:26:48.100
+funcionando
+
+447
+00:26:48.100 --> 00:26:49.360
+corretamente.
+
+448
+00:26:50.380 --> 00:26:51.440
+Deixa eu testar aqui.
+
+449
+00:26:51.860 --> 00:26:54.020
+Aqui está funcionando. Então, aqui o
+
+450
+00:26:54.020 --> 00:26:56.040
+Locke, ele também está
+
+451
+00:26:56.040 --> 00:26:58.420
+funcionando. E aí, o Prometheus,
+
+452
+00:26:58.920 --> 00:27:00.260
+ele também
+
+453
+00:27:00.260 --> 00:27:01.880
+está funcionando.
+
+454
+00:27:02.000 --> 00:27:04.260
+Então, bom, a princípio está tudo funcionando.
+
+455
+00:27:04.380 --> 00:27:06.760
+Então, o problema tá no
+
+456
+00:27:06.760 --> 00:27:13.140
+colector vamos dar uma olhada e aí de novo eu não vou tirar essa parte porque eu quero que
+
+457
+00:27:13.140 --> 00:27:29.240
+você veja eu resolvendo o problema também get all vamos pegar aqui o log e ver aqui o que aconteceu aqui no caso é o colector opa aqui ó já tá aqui de cara
+
+458
+00:27:29.240 --> 00:27:53.140
+de algum problema vamos ver o que aconteceu o b é certo que dá certo vamos ver aqui a legal e baixou que a imagem aqui a imagem aconteceu com
+
+459
+00:27:53.140 --> 00:28:13.800
+sucesso vamos dar uma olhada no clube c o exporter bete é que aconteceu aqui vamos ver aqui o que
+
+460
+00:28:13.800 --> 00:28:32.000
+rolou pode ser que eu tenha colocado errado pode ser que eu tenha colocado ali cadê o Bet aqui ah eu botei Bet o CD bug putz faz certo que dá certo né putz na olha eu comendo
+
+461
+00:28:32.000 --> 00:28:39.760
+mosca aqui vamos lá beleza de bug faz certo que dá certo tá vendo gente faz parte galera eu quero
+
+462
+00:28:39.760 --> 00:28:47.800
+deixar isso aqui para vocês para vocês verem que eu erro é normal errar só acontece às vezes a gente confunde
+
+463
+00:28:47.800 --> 00:28:54.640
+tá tudo certo só conferindo aqui ó ela é a mesma coisa aqui ó no caso debug acabei pegando o bet
+
+464
+00:28:54.640 --> 00:29:05.380
+aqui né putz viajei mas enfim não tem problema é bom que cara vocês vem aí o erro e vem que faz parte, brother. Faz parte errada. Vou deixar aqui.
+
+465
+00:29:06.200 --> 00:29:07.360
+É isso aí. Vamos lá.
+
+466
+00:29:07.660 --> 00:29:08.200
+Install.
+
+467
+00:29:10.160 --> 00:29:11.140
+Vamos lá.
+
+468
+00:29:11.760 --> 00:29:13.400
+Values.yml
+
+469
+00:29:13.400 --> 00:29:15.800
+Aqui, install. E aí, aqui,
+
+470
+00:29:15.940 --> 00:29:17.860
+beleza. Aqui no
+
+471
+00:29:17.860 --> 00:29:20.040
+caso, 2. Agora vamos testar
+
+472
+00:29:20.040 --> 00:29:22.060
+o CTL get all.
+
+473
+00:29:23.140 --> 00:29:24.080
+Vamos ver aqui.
+
+474
+00:29:26.860 --> 00:29:28.720
+Vamos lá. Aqui, ó, agora ele está criando
+
+475
+00:29:28.720 --> 00:29:30.360
+agora eu acho que vai
+
+476
+00:29:30.360 --> 00:29:32.980
+agora eu acho que vai
+
+477
+00:29:32.980 --> 00:29:36.120
+pera aí
+
+478
+00:29:36.120 --> 00:29:38.240
+vamos lá, opa
+
+479
+00:29:38.240 --> 00:29:40.720
+deu ruim, vamos ver aqui de novo
+
+480
+00:29:40.720 --> 00:29:41.760
+o que aconteceu
+
+481
+00:29:41.760 --> 00:29:44.180
+vamos lá
+
+482
+00:29:44.180 --> 00:29:49.620
+Kubectl, get pod, a gente vê aqui os dois
+
+483
+00:29:49.620 --> 00:30:10.540
+pods, aqui no caso a gente tem esse aqui, vamos ver o que foi, kubectl, plots, executo, e aí ele fala que o exporter debug não foi configurado deixa eu ver aqui a
+
+484
+00:30:10.540 --> 00:30:16.680
+vou fazer o seguinte eu vou adicionar aqui no debug a verbosidade dele
+
+485
+00:30:16.680 --> 00:30:23.160
+desconfio que o problema seja porque como eu tô utilizando aqui o
+
+486
+00:30:23.160 --> 00:30:28.740
+values.yml ele não tá aceitando o debug sem parâmetro nenhum.
+
+487
+00:30:28.880 --> 00:30:45.600
+Então, eu vou adicionar aqui o verbosity, vou deixar aqui a verbosidade dele detalhada para adicionar esse parâmetro e acredito que esse seja o problema. Então, vamos lá. Eu vou executar aqui o Helm.
+
+488
+00:30:45.820 --> 00:30:47.380
+Deixa eu botar aqui.
+
+489
+00:30:47.940 --> 00:30:50.420
+Aqui o upgrade, hotel collector,
+
+490
+00:30:51.040 --> 00:30:51.820
+do install.
+
+491
+00:30:52.840 --> 00:30:53.940
+E aí, de novo, eu vou deixar
+
+492
+00:30:53.940 --> 00:30:55.500
+aqui o erro para vocês verem
+
+493
+00:30:55.500 --> 00:30:57.260
+tudo mais, que faz parte.
+
+494
+00:30:57.800 --> 00:30:59.420
+Então, legal aqui, ele
+
+495
+00:30:59.420 --> 00:31:01.960
+executou. E aí, eu vou executar
+
+496
+00:31:01.960 --> 00:31:03.460
+aqui agora, com o bctr,
+
+497
+00:31:03.920 --> 00:31:04.780
+get pods.
+
+498
+00:31:09.900 --> 00:31:21.960
+E aí, agora lá lá ele aparentemente tá tudo certo Beleza então vamos lá vamos testar aqui agora deixa eu ver aqui deixa eu atualizar aqui na
+
+499
+00:31:21.960 --> 00:31:29.000
+o explore e agora eu tenho que rodar aqui ver se ele vai capturar beleza deixa eu ver aqui
+
+500
+00:31:29.000 --> 00:31:38.120
+deixa eu conferir ver se vai tá tudo certo como você tem a get all vamos lá aqui bom a princípio
+
+501
+00:31:38.120 --> 00:31:49.000
+agora tá tudo realmente sendo executado então vamos voltar aqui no curso ver aqui em teste request vou mandar aqui os request
+
+502
+00:31:49.000 --> 00:31:56.020
+beleza vou rodar aqui vários beleza show de bola então agora vamos verificar agora tem que
+
+503
+00:31:56.020 --> 00:32:08.640
+tá funcionando vamos ver agora agora eu fiz certo bom aparentemente eu fiz né então vamos pegar aqui eu vou pegar aqui a métrica deixa eu colocar aqui
+
+504
+00:32:08.640 --> 00:32:19.680
+beleza vamos lá ok vamos ver aqui agora foi ela pegou aqui a label o app a beleza a lá ele tem
+
+505
+00:32:19.680 --> 00:32:25.280
+aqui as métricas né então prometeu funcion. Vamos ver aqui agora o IEG.
+
+506
+00:32:25.740 --> 00:32:27.920
+Vou dar um search aqui, select
+
+507
+00:32:27.920 --> 00:32:29.900
+service, então ele funcionou também.
+
+508
+00:32:30.220 --> 00:32:31.980
+Vamos ver aqui, olha lá. Tenho
+
+509
+00:32:31.980 --> 00:32:33.660
+aqui também os meus dados
+
+510
+00:32:33.660 --> 00:32:35.620
+de trace. E aí,
+
+511
+00:32:35.960 --> 00:32:38.060
+agora vamos ver por último o lock.
+
+512
+00:32:38.520 --> 00:32:39.640
+Deixa eu fechar aqui.
+
+513
+00:32:40.720 --> 00:32:42.180
+Pera aí. Fechar aqui.
+
+514
+00:32:42.780 --> 00:32:44.160
+E aí, aqui eu tenho
+
+515
+00:32:44.160 --> 00:32:45.280
+o service name, aqui eu tenho o service name,
+
+516
+00:32:45.600 --> 00:32:48.780
+aqui eu tenho o API, executo, beleza.
+
+517
+00:32:49.180 --> 00:32:51.360
+Tenho aqui os meus dados de log.
+
+518
+00:32:51.680 --> 00:32:55.240
+Então, agora, a gente conseguiu também fazer rodar
+
+519
+00:32:55.240 --> 00:32:58.740
+o OpenTelemetry Collector no cluster Kubernetes.
+
+520
+00:32:59.380 --> 00:33:03.140
+Esse projeto, ele vai ficar disponível para vocês aí embaixo,
+
+521
+00:33:03.260 --> 00:33:05.440
+para vocês olharem o projeto,
+
+522
+00:33:05.680 --> 00:33:06.940
+olharem as configurações,
+
+523
+00:33:07.160 --> 00:33:08.660
+terem ele como um guia.
+
+524
+00:33:08.980 --> 00:33:10.780
+Mas, de novo, tem muito mais coisa,
+
+525
+00:33:10.880 --> 00:33:14.380
+tem muito mais otimizações que você pode ter no Collector.
+
+526
+00:33:14.540 --> 00:33:16.240
+Então, além desse conteúdo,
+
+527
+00:33:16.520 --> 00:33:18.040
+dá uma olhada na documentação,
+
+528
+00:33:18.420 --> 00:33:21.900
+verifique os parâmetros para você otimizar para a sua necessidade.
+
+529
+00:33:22.080 --> 00:33:23.900
+Fechou? Então, beleza. Valeu!
+

@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Bom, show de bola. Então agora que eu tenho as três máquinas conectadas, vou começar a instalação.
+
+2
+00:00:04.940 --> 00:00:07.700
+O primeiro passo é instalar o Container Runtime.
+
+3
+00:00:07.840 --> 00:00:13.660
+É a ferramenta que vai criar e executar containers em cada máquina aqui do meu cluster Kubernetes.
+
+4
+00:00:14.380 --> 00:00:18.400
+Eu posso utilizar diversas soluções no mercado, como eu já disse antes.
+
+5
+00:00:18.400 --> 00:00:22.160
+As duas principais são o ContainerD e o Cryo.
+
+6
+00:00:22.320 --> 00:00:27.320
+No caso, eu vou utilizar aqui o container de ok o ponto muito importante
+
+7
+00:00:27.320 --> 00:00:33.980
+aqui um recurso que vai ajudar bastante aqui na hora de fazer essa instalação já que eu tenho que
+
+8
+00:00:33.980 --> 00:00:40.040
+fazer a instalação disso nas três máquinas é habilitar aqui ó o multi exec então eu venho
+
+9
+00:00:40.040 --> 00:00:48.000
+aqui ó na barra aqui de opções e eu tenho multi exec então ele vai colocar aqui para executar o
+
+10
+00:00:48.000 --> 00:00:55.240
+mesmo comando em todas as máquinas que tiverem aqui com a aba ativa e você habilitou aqui o
+
+11
+00:00:55.240 --> 00:01:01.420
+multi exec deixa eu até fazer um zoom aqui ó se eu vir aqui ó cria ele vai fazer em todas como
+
+12
+00:01:01.420 --> 00:01:10.360
+eu disse tem diversas soluções hoje para Linux para mac que fazem isso também é só você adotar uma e fazer a fabrício não conseguiu então
+
+13
+00:01:10.360 --> 00:01:14.700
+porque não quero caso eu tenho que executar todo esse passo a passo que a
+
+14
+00:01:14.700 --> 00:01:19.200
+gente vai fazer aqui nesse vídeo em cada uma das máquinas mas utiliza uma
+
+15
+00:01:19.200 --> 00:01:22.660
+ferramenta como essa que vai te ajudar bastante
+
+16
+00:01:22.660 --> 00:01:25.740
+bom então vamos lá a gente vai fazer aqui a instalação.
+
+17
+00:01:25.840 --> 00:01:30.800
+O primeiro passo é habilitar alguns módulos do kernel do Linux.
+
+18
+00:01:31.240 --> 00:01:33.240
+Eu vou ter que habilitar o overlay,
+
+19
+00:01:33.720 --> 00:01:38.140
+que vai fazer ali o gerenciamento das camadas do file system
+
+20
+00:01:38.140 --> 00:01:43.360
+e o br-netfilter, que é um módulo de rede
+
+21
+00:01:43.360 --> 00:01:48.160
+usado para garantir a comunicação de rede do kubernetes dos
+
+22
+00:01:48.160 --> 00:01:55.120
+containers certo então eu vou pegar aqui o comando que vai tá aí no material complementar que o link
+
+23
+00:01:55.120 --> 00:02:10.940
+vai estar aí embaixo e vou colar aqui ó vou colar esse comando onde eu executo aqui uma alteração no arquivo de container de config, eu vou criar esse arquivo para carregar os módulos do kernel,
+
+24
+00:02:10.940 --> 00:02:21.900
+e vou criar esse arquivo container de config, e vou habilitar aqui os módulos, executo, beleza, ele já fez aqui para mim,
+
+25
+00:02:22.280 --> 00:02:29.300
+e agora eu vou fazer aqui as configurações num arquivo em relação ao
+
+26
+00:02:29.300 --> 00:02:37.100
+br-netfilter então eu vou colar aqui que que eu tô fazendo aqui eu tô é habilitando as redes bridge
+
+27
+00:02:37.100 --> 00:02:47.320
+né no caso pelo IP tables e tô habilitando aqui os pacotes tanto do ipv4 quanto do ipv6 certo utilizando esses dois
+
+28
+00:02:47.320 --> 00:02:56.080
+encaminhamento de pacote tanto por ipv4 quanto o ip é versão 6 certo então vou executar aqui
+
+29
+00:02:56.080 --> 00:03:09.900
+certo ok eu não queria aqui certo então feito isso que que eu vou fazer eu vou fazer agora a instalação do container de
+
+30
+00:03:09.900 --> 00:03:17.940
+exatamente vou pegar e os pacotes fazer instalação e tudo mais certo a primeiro também tem que
+
+31
+00:03:17.940 --> 00:03:27.260
+executar aqui o comando para carregar na as configurações que eu acabei de fazer beleza e já fez aqui e agora a gente vai fazer
+
+32
+00:03:27.260 --> 00:03:34.580
+a instalação do containerd um ponto muito importante aqui é o seguinte a partir da versão 1.26 do
+
+33
+00:03:34.580 --> 00:03:46.020
+kubernetes o CRI o container runtime interface ele mudou para a versão final antes era a versão Alpha, o protocolo de comunicação com o container runtime.
+
+34
+00:03:46.020 --> 00:03:56.920
+Então, é importante do 1.26 para cima do Kubernetes, você utilizar o container de 1.6 em diante, certo?
+
+35
+00:03:56.960 --> 00:03:59.980
+Você não utilizar o 1.5.
+
+36
+00:04:00.180 --> 00:04:02.540
+Se for anterior, não tem problema, certo?
+
+37
+00:04:02.540 --> 00:04:03.000
+Se for anterior, não tem problema, certo?
+
+38
+00:04:02.920 --> 00:04:04.520
+Então, vamos fazer isso.
+
+39
+00:04:04.540 --> 00:04:04.660
+Então, vamos fazer isso.
+
+40
+00:04:12.220 --> 00:04:12.560
+E para fazer a instalação do 1.6 para cima, eu preciso adicionar aqui o repositório de pacotes do Docker.
+
+41
+00:04:17.580 --> 00:04:26.000
+Pô, Fabrício, mas eu vou adicionar o repositório de pacotes do Docker para instalar o container de... Vai, lembra que o Docker, ele por dentro, ele também tem um container de... Se de você não sabe disso vê lá na nossa aula de
+
+42
+00:04:26.000 --> 00:04:31.820
+docker onde eu falo sobre o container de a fundo então o que que eu vou fazer eu vou pegar aqui os
+
+43
+00:04:31.820 --> 00:04:39.860
+comandos né que basicamente é adicionar aqui pacote adicionar a chave atualizar repositório
+
+44
+00:04:39.860 --> 00:04:47.740
+adicionar repositório por aí vai novamente tá aí no material complementar executo aqui ele vai fazer
+
+45
+00:04:47.740 --> 00:04:55.780
+aqui todo todo o processo de adicionar certificado atualizar pacote adicionar o repositório e fazer
+
+46
+00:04:55.780 --> 00:05:01.180
+a instalação esse processo aqui demora um pouquinho mas vamos esperar ele terminar aqui
+
+47
+00:05:10.320 --> 00:05:16.740
+terminar aqui a beleza vamos ver deixa eu dar um enter aqui a deixa eu ver aqui no caso qualquer que restart aqui tanto faz beleza ele vai
+
+48
+00:05:16.740 --> 00:05:20.000
+fazer aqui o processo
+
+49
+00:05:23.240 --> 00:05:24.580
+Deixe ele terminar aqui de instalar.
+
+50
+00:05:26.160 --> 00:05:28.780
+Vamos lá.
+
+51
+00:05:30.180 --> 00:05:33.820
+Beleza.
+
+52
+00:05:37.580 --> 00:05:50.380
+Ele está terminando de fazer a instalação. Aqui eu tenho que restart tá esse serviço beleza
+
+53
+00:05:50.380 --> 00:06:09.400
+foi então agora eu tenho o contêiner de rodando seu ver aqui é e executar o systemctl status container-g.
+
+54
+00:06:10.280 --> 00:06:13.280
+Olha lá, eu tenho o container-g rodando, certo?
+
+55
+00:06:13.600 --> 00:06:17.460
+Então, aqui a gente conseguiu instalar o container-g.
+
+56
+00:06:17.880 --> 00:06:25.340
+Mas, eu tenho que fazer algumas alterações aqui e definir algumas configurações do container de e aí para
+
+57
+00:06:25.340 --> 00:06:30.620
+isso eu vou executar o próximo comando que vai carregar as configurações
+
+58
+00:06:30.620 --> 00:06:37.460
+padrões na do container de e vai definir aqui no arquivo etc container de config
+
+59
+00:06:37.460 --> 00:06:43.220
+ponto t o ml executo ele vai mostrar aqui as configurações então toda
+
+60
+00:06:43.220 --> 00:06:46.000
+configuração básica do container de já é
+
+61
+00:06:46.000 --> 00:06:50.560
+feita aqui mas eu tenho que fazer o seguinte também eu tenho que fazer algumas alterações
+
+62
+00:06:50.560 --> 00:06:59.740
+na verdade é uma alteração só eu tenho que alterar aqui é o sistema o se estende para ele trabalhar
+
+63
+00:06:59.740 --> 00:07:06.020
+com o cgroup driver né que é justamente o driver para gerenciar os recursos dos meus containers.
+
+64
+00:07:06.700 --> 00:07:12.380
+E para isso, eu tenho aqui um comando seed que troca esse parâmetro para mim.
+
+65
+00:07:12.380 --> 00:07:18.160
+Eu vou trocar aqui o systemdc group de falso para verdadeiro.
+
+66
+00:07:18.440 --> 00:07:25.880
+Eu vou habilitar o systemdc group, novamente, para ele conseguir gerenciar os recursos do
+
+67
+00:07:25.880 --> 00:07:33.320
+container caso você não faça isso ele vai dar erro lá na instalação do kubernetes então se você tiver
+
+68
+00:07:33.320 --> 00:07:39.380
+erro lá na frente pode ser isso aqui então é muito importante você executar tá aí no nosso material
+
+69
+00:07:39.380 --> 00:07:46.480
+complementar certo e aí depois disso eu vou vir aqui e vou restartar aqui o container de.
+
+70
+00:07:46.780 --> 00:07:48.020
+Certo? Ele já restartou.
+
+71
+00:07:48.500 --> 00:07:57.460
+Agora eu verifico aqui de novo com o systemctl status container de.
+
+72
+00:07:58.240 --> 00:07:58.740
+Aqui, ó.
+
+73
+00:07:59.120 --> 00:08:01.420
+Se o container de estiver rodando, beleza.
+
+74
+00:08:01.420 --> 00:08:08.660
+Vamos passar para o próximo passo que é a instalação do kubedm, do kubelet e do kubectl.
+

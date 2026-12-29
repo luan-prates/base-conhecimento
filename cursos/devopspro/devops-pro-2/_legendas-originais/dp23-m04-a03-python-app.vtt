@@ -1,0 +1,998 @@
+WEBVTT
+
+1
+00:00:06.190 --> 00:00:10.310
+Fala pessoal, bem-vindos a mais uma aula e nessa aula nós faremos
+
+2
+00:00:10.310 --> 00:00:13.310
+o deploy da nossa aplicação Python no nosso ambiente Kubernetes.
+
+3
+00:00:13.890 --> 00:00:16.370
+Na nossa última aula nós fizemos o deploy do Fleet Server,
+
+4
+00:00:16.610 --> 00:00:19.590
+o que já deixou o nosso ambiente pronto para a instalação do Elastic Agent.
+
+5
+00:00:20.190 --> 00:00:22.490
+Porém, antes de fazer o deploy do Elastic Agent,
+
+6
+00:00:22.790 --> 00:00:26.430
+seria interessante a gente ter alguma aplicação rodando no cluster para que a
+
+7
+00:00:26.430 --> 00:00:29.570
+gente possa enxergar os logs após a instalação
+
+8
+00:00:29.570 --> 00:00:31.550
+do Elastic Agent nessa aplicação também,
+
+9
+00:00:31.630 --> 00:00:32.790
+de forma prática.
+
+10
+00:00:33.210 --> 00:00:37.130
+E operacional aqui para que a gente tenha mais visibilidade dessa coleta
+
+11
+00:00:37.130 --> 00:00:39.210
+de logs e como a gente pode analisar eles no Kibana.
+
+12
+00:00:39.390 --> 00:00:40.930
+Perfeito? Então vamos lá.
+
+13
+00:00:41.030 --> 00:00:43.290
+Vamos tentar entender o que a gente vai construir
+
+14
+00:00:43.290 --> 00:00:45.410
+aqui como aplicação para que a gente
+
+15
+00:00:45.410 --> 00:00:47.530
+possa se basear para as próximas aulas e para
+
+16
+00:00:47.530 --> 00:00:51.430
+ter um entendimento melhor de toda essa arquitetura. Legal. Então...
+
+17
+00:00:52.080 --> 00:00:54.800
+Inicialmente, a gente vai ter uma aplicação Python aqui rodando, tá bom?
+
+18
+00:00:54.840 --> 00:00:58.560
+Que ela vai simular aqui um e-commerce. Então, ela vai ter alguns produtos,
+
+19
+00:00:58.560 --> 00:00:59.860
+ela vai ter um catálogo de produtos,
+
+20
+00:00:59.920 --> 00:01:03.180
+que vai nos permitir que a gente possa fazer algumas ordens de compra,
+
+21
+00:01:03.320 --> 00:01:05.940
+tá bom? A gente não tem aqui a abstração de usuários,
+
+22
+00:01:05.980 --> 00:01:06.980
+é uma aplicação bem simples,
+
+23
+00:01:07.060 --> 00:01:11.080
+mas o intuito dela é que a gente possa fazer ordens de compra e definir,
+
+24
+00:01:11.080 --> 00:01:13.100
+por exemplo, a quantidade que a gente quer de determinado produto.
+
+25
+00:01:13.520 --> 00:01:15.820
+E a partir do momento que a gente emite uma ordem de compra,
+
+26
+00:01:16.000 --> 00:01:19.060
+ela vai inserir essa ordem aqui no banco de dados Postgres.
+
+27
+00:01:19.780 --> 00:01:22.580
+Só que o status dessa compra, do pagamento dessa compra,
+
+28
+00:01:22.620 --> 00:01:25.240
+vai estar como pending, perfeito? Por quê?
+
+29
+00:01:25.320 --> 00:01:28.980
+A partir do momento que essa ordem de compra também for realizada,
+
+30
+00:01:29.020 --> 00:01:32.640
+vai ser lançado um evento para um tópico Kafka, tá bom?
+
+31
+00:01:33.500 --> 00:01:37.240
+Então, esse tópico Kafka aqui vai armazenar esse evento que
+
+32
+00:01:37.240 --> 00:01:42.120
+está como pending e depois vamos ter uma outra aplicação, que não é uma API,
+
+33
+00:01:42.280 --> 00:01:43.860
+é uma aplicação worker, tá bom?
+
+34
+00:01:43.980 --> 00:01:48.360
+Que o único papel dela vai ser consumir esses eventos que estão chegando do Kafka.
+
+35
+00:01:48.660 --> 00:01:52.400
+Então, ela vai ler esses eventos e ela, na teoria,
+
+36
+00:01:52.500 --> 00:01:56.660
+efetuaria o pagamento. Então, aqui é essa aplicação que se, por exemplo,
+
+37
+00:01:56.680 --> 00:02:00.280
+comunicaria com o gateway de pagamento e faria efetivamente
+
+38
+00:02:00.280 --> 00:02:02.140
+o pagamento ali daquela ordem de compra.
+
+39
+00:02:02.730 --> 00:02:04.990
+Após o pagamento ter sido realizado,
+
+40
+00:02:05.030 --> 00:02:08.330
+ele vai atualizar essa informação nessa ordem de
+
+41
+00:02:08.330 --> 00:02:10.390
+compra que foi criada lá no Postgres,
+
+42
+00:02:10.490 --> 00:02:14.790
+indicando que agora o pagamento daquela ordem de compra foi finalizado com sucesso.
+
+43
+00:02:15.050 --> 00:02:17.410
+Perfeito? Esse aqui é o fluxo da nossa aplicação,
+
+44
+00:02:17.510 --> 00:02:19.190
+é bem simples e direto ao ponto,
+
+45
+00:02:19.330 --> 00:02:23.050
+porém ela vai ser extremamente útil para que a gente possa utilizar logs,
+
+46
+00:02:23.290 --> 00:02:26.190
+métricas e principalmente o conceito de traces aqui,
+
+47
+00:02:26.330 --> 00:02:29.450
+principalmente nessa questão de traces distribuídos. Perfeito?
+
+48
+00:02:30.110 --> 00:02:32.170
+Então vamos lá, vamos fazer o deploy dela.
+
+49
+00:02:32.330 --> 00:02:34.450
+O código dela vai ser disponibilizado para vocês,
+
+50
+00:02:34.570 --> 00:02:38.610
+para que vocês possam também fazer no laptop de vocês, mas vamos lá.
+
+51
+00:02:38.630 --> 00:02:41.330
+Por enquanto, para a gente ver como é que ela vai funcionar. Legal.
+
+52
+00:02:41.570 --> 00:02:45.390
+Aqui no nosso app, só começando, a gente vai ter a nossa aplicação web,
+
+53
+00:02:45.590 --> 00:02:48.230
+Tá bom? A gente vai ter um Dockerfile para ela,
+
+54
+00:02:48.310 --> 00:02:50.650
+A gente vai ter um Dockerfile para a nossa aplicação worker,
+
+55
+00:02:50.850 --> 00:02:53.550
+E a gente vai ter uma outra aplicação aqui que não está na
+
+56
+00:02:53.550 --> 00:02:56.650
+infraestrutura porque ela não é tão relevante para a nossa infraestrutura,
+
+57
+00:02:56.650 --> 00:02:59.050
+Que é o LoadGen. Então,
+
+58
+00:02:59.670 --> 00:03:01.930
+Ao invés de eu ter que ir lá manualmente,
+
+59
+00:03:01.930 --> 00:03:05.710
+Ter que fazer várias ordens de compra para que a gente tenha dados para se basear,
+
+60
+00:03:05.950 --> 00:03:08.150
+Eu criei essa aplicação aqui, LoadJank,
+
+61
+00:03:08.150 --> 00:03:10.290
+E ela simplesmente vai fazer ordens de compra automáticas
+
+62
+00:03:10.290 --> 00:03:11.930
+Para mim em um intervalo pré-definido.
+
+63
+00:03:11.990 --> 00:03:14.510
+No caso, esse intervalo aqui vai ser 5 segundos. Então,
+
+64
+00:03:14.510 --> 00:03:17.090
+A cada 5 segundos, ele vai emitir uma ordem de compra.
+
+65
+00:03:17.230 --> 00:03:19.130
+Então, simplesmente para que a gente possa gerar
+
+66
+00:03:19.130 --> 00:03:21.590
+Dados de maneira prática e objetiva. Legal.
+
+67
+00:03:22.310 --> 00:03:23.390
+Primeira coisa que a gente vai fazer.
+
+68
+00:03:23.990 --> 00:03:27.970
+Poxa, eu preciso aqui de ter essas imagens buildadas, certo? Então,
+
+69
+00:03:28.010 --> 00:03:29.990
+O que é esperado aqui nesse contexto, tá?
+
+70
+00:03:30.290 --> 00:03:34.170
+Nesse cenário específico, nos YAMLs do Kubernetes,
+
+71
+00:03:34.470 --> 00:03:39.330
+Eu já defini alguns nomes de imagens pré-configurados, tá? Então,
+
+72
+00:03:39.410 --> 00:03:41.970
+Eu chamei a imagem web de e-commerce web.
+
+73
+00:03:42.330 --> 00:03:45.690
+Eu chamei a imagem do worker de e-commerce worker.
+
+74
+00:03:46.620 --> 00:03:51.600
+Eu chamei a imagem do LoadGen, do gerador de workloads,
+
+75
+00:03:51.960 --> 00:03:54.280
+Aqui como e-commerce LoadGen, perfeito?
+
+76
+00:03:54.700 --> 00:03:57.480
+Isso aqui está por padrão lá no YAML, está chumbado,
+
+77
+00:03:57.540 --> 00:04:00.380
+Mas caso vocês tenham o próprio registry de vocês,
+
+78
+00:04:00.520 --> 00:04:03.140
+Caso vocês queiram subir essa imagem para o Docker Hub
+
+79
+00:04:03.140 --> 00:04:06.300
+Ou para algum outro registry pessoal de vocês, ou até mesmo profissional,
+
+80
+00:04:06.500 --> 00:04:10.120
+Sintam-se à vontade para fazer isso e modificar depois a referência dessa
+
+81
+00:04:10.120 --> 00:04:12.980
+Imagem no YAML que a gente vai estar mostrando mais à frente.
+
+82
+00:04:13.580 --> 00:04:15.440
+Porém, aqui a gente vai utilizar uma abordagem diferente.
+
+83
+00:04:15.960 --> 00:04:18.940
+A gente não vai ter a necessidade de utilizar um Docker Registry.
+
+84
+00:04:19.200 --> 00:04:23.820
+Com essa abordagem, fazendo o Docker Build local e utilizando o K3D,
+
+85
+00:04:23.960 --> 00:04:26.320
+A gente vai ter uma flexibilidade de não necessitar
+
+86
+00:04:26.320 --> 00:04:28.620
+Desse Registry externo para conseguir utilizar essa imagem.
+
+87
+00:04:28.960 --> 00:04:30.840
+Então, vamos lá. Primeira coisa que a gente tem que fazer,
+
+88
+00:04:30.880 --> 00:04:32.140
+Aqui eu estou fazendo das três imagens,
+
+89
+00:04:32.180 --> 00:04:38.050
+Mas vamos aqui otimizar isso, opa, vamos aqui otimizar isso,
+
+90
+00:04:41.300 --> 00:04:44.240
+Simplesmente para entender algumas coisas aqui.
+
+91
+00:04:44.820 --> 00:04:46.040
+Beleza? Então, primeira coisa.
+
+92
+00:04:46.990 --> 00:04:50.270
+Esse aqui é o primeiro comando que está sendo executado. O que ele significa?
+
+93
+00:04:51.050 --> 00:04:54.090
+Significa que a gente vai utilizar o que está escrito,
+
+94
+00:04:54.290 --> 00:04:56.030
+O que está definido aqui nesse Dockerfile,
+
+95
+00:04:56.030 --> 00:04:57.810
+Que é o Dockerfile web da aplicação web,
+
+96
+00:04:57.970 --> 00:05:01.450
+E a gente vai criar uma imagem com essa tag aqui, com esse nome,
+
+97
+00:05:01.590 --> 00:05:07.050
+Utilizando por padrão o contexto do que está escrito no nosso diretório atual,
+
+98
+00:05:07.350 --> 00:05:09.610
+Perfeito? Então, que está no nosso diretório atual.
+
+99
+00:05:09.670 --> 00:05:12.130
+Mas dentro desse arquivo aqui do Dockerfile,
+
+100
+00:05:12.210 --> 00:05:14.890
+Se você for ver aqui na hora de copiar os arquivos que
+
+101
+00:05:14.890 --> 00:05:17.450
+São necessários para fazer o build e rodar a aplicação,
+
+102
+00:05:17.550 --> 00:05:19.330
+Você vai ver que ele vai referenciar justamente
+
+103
+00:05:19.330 --> 00:05:21.090
+O conteúdo que está no diretório web.
+
+104
+00:05:21.410 --> 00:05:22.590
+Perfeito? Então,
+
+105
+00:05:22.630 --> 00:05:26.470
+É no Dockerfile que está a lógica de quais diretórios aqui da aplicação
+
+106
+00:05:26.470 --> 00:05:30.850
+Que serão utilizados na hora de fazer o build da imagem. Legal? Então, perfeito. Assim,
+
+107
+00:05:30.990 --> 00:05:33.730
+A gente pode rodar esse comando e fazer o build na nossa primeira imagem.
+
+108
+00:05:35.270 --> 00:05:38.910
+E a gente pode rodar todos os comandos de uma vez também, que também é possível,
+
+109
+00:05:39.150 --> 00:05:43.440
+Para fazer o Docker build de todas as imagens de uma vez só. Tá bom?
+
+110
+00:05:44.260 --> 00:05:47.020
+Legal. Tenho o build das minhas imagens. Então,
+
+111
+00:05:47.080 --> 00:05:51.280
+Se eu der um docker image ls | grep e-commerce,
+
+112
+00:05:51.520 --> 00:05:54.690
+Eu vou ver aqui as minhas imagens que foram criadas.
+
+113
+00:05:54.750 --> 00:05:56.550
+Perfeito? Eu vou ter essas três imagens aqui.
+
+114
+00:05:57.450 --> 00:06:01.010
+Legal. Só que o K3D, por padrão...
+
+115
+00:06:01.440 --> 00:06:04.860
+Ele não vai conseguir enxergar essas imagens que foram definidas aqui.
+
+116
+00:06:05.340 --> 00:06:10.000
+Elas precisam estar disponíveis para o K3D, para os nodes Kubernetes do K3D,
+
+117
+00:06:10.060 --> 00:06:13.260
+Para que ele possa utilizar essas imagens. Do contrário,
+
+118
+00:06:13.300 --> 00:06:16.300
+Se elas não estiverem localmente instaladas nos nodes do K3D,
+
+119
+00:06:16.360 --> 00:06:17.880
+Apesar de ele estar rodando no Docker,
+
+120
+00:06:18.080 --> 00:06:20.920
+Ele vai tentar bater no registry público, no caso,
+
+121
+00:06:20.940 --> 00:06:23.000
+O Docker Hub por padrão, e normalmente,
+
+122
+00:06:23.360 --> 00:06:25.800
+Como essa imagem provavelmente não irá existir lá,
+
+123
+00:06:25.900 --> 00:06:27.580
+Ele irá falhar na hora de fazer...
+
+124
+00:06:27.980 --> 00:06:30.560
+O pull dessa imagem na hora de fazer o deploy do pod no Kubernetes.
+
+125
+00:06:30.900 --> 00:06:32.680
+Então, como que a gente pode resolver esse problema?
+
+126
+00:06:33.320 --> 00:06:38.540
+Simples. O K3D possui um comando chamado K3DImageImport. Olha que legal.
+
+127
+00:06:39.690 --> 00:06:42.790
+Então, ele permite que a gente faça um import de uma imagem
+
+128
+00:06:42.790 --> 00:06:47.430
+Que esteja localmente no nosso Docker para dentro dos nodes Kubernetes no K3D,
+
+129
+00:06:47.510 --> 00:06:50.030
+Tá bom? Então, eu vou pegar aqui o comando como referência.
+
+130
+00:06:51.340 --> 00:06:53.940
+É esse comando aqui. Então, o que a gente vai fazer?
+
+131
+00:06:54.260 --> 00:06:56.280
+A gente vai fazer K3DImageImport.
+
+132
+00:06:56.670 --> 00:06:59.190
+O nome das nossas três imagens, como vocês podem ver aqui,
+
+133
+00:06:59.310 --> 00:07:03.050
+Web, Worker e LoadGen, perfeito? E "-c",
+
+134
+00:07:03.050 --> 00:07:04.950
+Para especificar em qual cluster do meu K3D que
+
+135
+00:07:04.950 --> 00:07:06.810
+Eu quero fazer a instalação dessa imagem.
+
+136
+00:07:07.270 --> 00:07:12.970
+Se você tem dúvidas do nome do seu cluster, você pode rodar K3D cluster list.
+
+137
+00:07:13.510 --> 00:07:15.590
+Ele vai mostrar os clusters que você tem em execução.
+
+138
+00:07:15.890 --> 00:07:20.110
+Caso você não tenha definido o nome por padrão na hora da criação do cluster, assim como eu não fiz,
+
+139
+00:07:20.290 --> 00:07:22.770
+Eu não defini o nome padrão, por padrão,
+
+140
+00:07:22.790 --> 00:07:25.880
+Esse cluster é criado com o nome K3SDefault. Perfeito?
+
+141
+00:07:25.980 --> 00:07:28.660
+Então só pra deixar isso claro pra vocês. Mas, então,
+
+142
+00:07:28.740 --> 00:07:30.300
+Nessa caso a gente vai usar o K3D.
+
+143
+00:07:32.130 --> 00:07:35.730
+O K3D import. Opa.
+
+144
+00:07:36.290 --> 00:07:42.470
+Então a gente vai fazer o K3D import image. Import.
+
+145
+00:07:43.820 --> 00:07:48.860
+No cluster K3S. Perfeito? Então, o K3S já vai cuidar disso para a gente.
+
+146
+00:07:48.900 --> 00:07:51.000
+Ele vai pegar essas três imagens locais que estão no nosso
+
+147
+00:07:51.000 --> 00:07:53.980
+Docker e vai fazer esse import nos nossos Kubernetes.
+
+148
+00:07:54.280 --> 00:07:56.960
+Perfeito? Isso aqui já foi feito com sucesso. Então,
+
+149
+00:07:57.020 --> 00:08:00.540
+Aquelas imagens agora já estão disponíveis para uso nos
+
+150
+00:08:00.540 --> 00:08:04.220
+Nossos nodes Kubernetes que estão sendo executados pelo K3D.
+
+151
+00:08:04.660 --> 00:08:06.880
+Perfeito? Se eu vier aqui no K8S,
+
+152
+00:08:06.920 --> 00:08:10.800
+eu vou ter um arquivo chamado stack.yaml. E aqui eu vou ter a definição de tudo,
+
+153
+00:08:10.880 --> 00:08:13.100
+tá bom? A gente ainda não vai passar
+
+154
+00:08:13.690 --> 00:08:15.330
+por todos os detalhes que estão aqui,
+
+155
+00:08:15.370 --> 00:08:17.630
+porque alguns deles vão ser abordados mais à frente no curso,
+
+156
+00:08:17.770 --> 00:08:20.410
+mas eu quero que vocês tenham como referência o seguinte,
+
+157
+00:08:20.490 --> 00:08:22.470
+a gente vai criar uma nova namespace chamada e-commerce,
+
+158
+00:08:22.690 --> 00:08:26.290
+a gente vai ter um config map, onde a gente vai ter aqui, por exemplo,
+
+159
+00:08:26.490 --> 00:08:28.350
+o endpoint do Kafka que vai ser utilizado,
+
+160
+00:08:28.370 --> 00:08:31.390
+vocês podem ignorar esse eletricapm por enquanto, tá bom?
+
+161
+00:08:32.650 --> 00:08:35.770
+A gente vai ter aqui o nosso serviço do Postgres, que vai ser statefulset.
+
+162
+00:08:36.360 --> 00:08:38.160
+Então aqui a gente vai ter um Postgres rodando,
+
+163
+00:08:38.200 --> 00:08:39.760
+a gente vai definir quais são as senhas dele,
+
+164
+00:08:39.920 --> 00:08:41.460
+a gente vai ter um volume mount para o dado,
+
+165
+00:08:41.580 --> 00:08:44.720
+para que o Postgres possa persistir os dados dele aqui.
+
+166
+00:08:45.670 --> 00:08:48.030
+E aqui a gente também vai ter o nosso service,
+
+167
+00:08:48.070 --> 00:08:50.010
+para que a gente possa acessar essa porta do Postgres,
+
+168
+00:08:50.210 --> 00:08:51.930
+no caso vai se chamar Postgres.
+
+169
+00:08:52.150 --> 00:08:55.410
+E a gente vai ter mais ou menos o mesmo padrão para todas as outras aplicações aqui.
+
+170
+00:08:55.610 --> 00:08:58.530
+Então a gente vai ter um service aqui para o Kafka e a gente vai ter aqui o deploy.
+
+171
+00:08:58.770 --> 00:09:00.590
+A gente vai ter também um service para o Jolokia,
+
+172
+00:09:00.630 --> 00:09:02.770
+que é um outro tópico que a gente vai abordar mais à frente.
+
+173
+00:09:03.490 --> 00:09:05.350
+Mas aqui a gente vai ter o nosso deployment do Kafka.
+
+174
+00:09:05.900 --> 00:09:08.240
+Perfeito. Aqui a gente vai ter o nosso deploy do Kafka,
+
+175
+00:09:08.320 --> 00:09:10.040
+a gente está utilizando a imagem Apache dele,
+
+176
+00:09:10.180 --> 00:09:12.000
+a mais simples possível nesse contexto.
+
+177
+00:09:12.660 --> 00:09:15.740
+Poderíamos também utilizar o operator,
+
+178
+00:09:16.020 --> 00:09:18.740
+mas aqui no caso a gente utilizou a imagem Apache dele default.
+
+179
+00:09:20.740 --> 00:09:23.100
+Aqui a gente vai ter um service para a nossa aplicação web,
+
+180
+00:09:23.280 --> 00:09:25.380
+a gente vai ter aqui o deployment da nossa aplicação web,
+
+181
+00:09:25.460 --> 00:09:29.540
+que vai justamente utilizar o nome, cadê aqui, em containers.
+
+182
+00:09:30.570 --> 00:09:34.370
+E-commerce web, tá bom? É aqui justamente onde vocês teriam que modificar,
+
+183
+00:09:34.450 --> 00:09:37.130
+caso vocês estivessem utilizando, por exemplo,
+
+184
+00:09:37.170 --> 00:09:39.250
+o Docker Hub e vocês tiverem feito o upload
+
+185
+00:09:39.250 --> 00:09:42.850
+dessa imagem para um registry do seu domínio,
+
+186
+00:09:42.870 --> 00:09:44.870
+perfeito? Então, é aqui que você teria que modificar,
+
+187
+00:09:44.910 --> 00:09:46.070
+principalmente aqui no e-commerce web.
+
+188
+00:09:46.250 --> 00:09:50.970
+E a mesma coisa é válida para o e-commerce worker e para o loadjain,
+
+189
+00:09:51.030 --> 00:09:55.310
+que é justamente o que vai fazer a execução do nosso load de forma automática.
+
+190
+00:09:55.660 --> 00:09:57.700
+E o legal é que eu também adicionei aqui um ingress,
+
+191
+00:09:57.800 --> 00:10:03.260
+tá bom? Esse ingress é muito semelhante à lógica que foi aplicada no Kibana,
+
+192
+00:10:03.400 --> 00:10:07.500
+tá bom? Aqui, de novo, não é necessário a utilização desse ingress.
+
+193
+00:10:07.560 --> 00:10:10.940
+Aqui é só um approach um pouquinho mais robusto que eu quis utilizar,
+
+194
+00:10:11.120 --> 00:10:13.180
+mesmo a gente utilizando um ambiente local.
+
+195
+00:10:13.640 --> 00:10:16.140
+Então, lembrando que a gente vai ter aqui esse ingress,
+
+196
+00:10:16.240 --> 00:10:18.440
+a gente tem uma regra lá de forward de
+
+197
+00:10:18.440 --> 00:10:20.620
+portas ali de Docker para dentro do Kubernetes,
+
+198
+00:10:20.900 --> 00:10:23.880
+utilizando o traffic, a gente já mapeou isso nas aulas anteriores.
+
+199
+00:10:24.450 --> 00:10:26.670
+E esse DNS aqui nada mais é do que uma entrada
+
+200
+00:10:26.670 --> 00:10:29.930
+no /etc/hosts na máquina que eu já defini previamente. Então, no caso,
+
+201
+00:10:29.930 --> 00:10:31.630
+Se vocês querem também utilizar isso,
+
+202
+00:10:31.770 --> 00:10:34.130
+Vocês podem definir uma entrada no /etc/hosts da
+
+203
+00:10:34.130 --> 00:10:37.130
+Mesma forma como foi feita no Kibana .local, tá bom?
+
+204
+00:10:37.290 --> 00:10:39.210
+A única diferença é que aqui nessa regra,
+
+205
+00:10:39.250 --> 00:10:43.370
+A gente vai estar redirecionando o tráfego para o nosso serviço web na porta 5000,
+
+206
+00:10:43.490 --> 00:10:47.570
+Que é justamente onde a nossa aplicação web vai estar sendo executada. Então,
+
+207
+00:10:47.570 --> 00:10:53.530
+Legal. Feito isso, eu posso vir aqui, kubectl apply -f,
+
+208
+00:10:54.050 --> 00:10:59.980
+E aqui eu vou colocar k8s-stack. Perfeito.
+
+209
+00:11:00.800 --> 00:11:01.920
+Então vamos ver aqui.
+
+210
+00:11:03.590 --> 00:11:08.110
+Eu vou dar um kubens -e -commerce,
+
+211
+00:11:08.310 --> 00:11:12.130
+Que é justamente para mudar o contexto. Opa, kubectl.
+
+212
+00:11:14.570 --> 00:11:15.810
+Como a gente pode ver aqui,
+
+213
+00:11:15.910 --> 00:11:20.110
+Todas as nossas aplicações foram deployadas com sucesso, todas estão rodando.
+
+214
+00:11:20.450 --> 00:11:23.150
+Então vamos tentar acessar aqui nossa aplicação só para a
+
+215
+00:11:23.150 --> 00:11:24.610
+Gente ter uma ideia de como que ela é.
+
+216
+00:11:25.310 --> 00:11:27.450
+Perfeito? Então, de acordo com o nosso ingress,
+
+217
+00:11:27.490 --> 00:11:29.170
+A gente pode acessar ela aqui no nosso browser.
+
+218
+00:11:30.530 --> 00:11:32.850
+Se a gente acessar aqui no browser a nossa aba aqui,
+
+219
+00:11:32.850 --> 00:11:34.490
+Pesquisar por e-commerce .local,
+
+220
+00:11:34.490 --> 00:11:37.570
+Que é justamente o DNS que foi definido no nosso /etc/hosts,
+
+221
+00:11:37.630 --> 00:11:40.350
+A gente vai conseguir acessar aqui a página da nossa aplicação.
+
+222
+00:11:40.910 --> 00:11:43.590
+Aqui na nossa aplicação a gente pode ver, é uma aplicação simples,
+
+223
+00:11:43.710 --> 00:11:47.930
+Mas ela tem todos os produtos catalogados aqui no nosso site.
+
+224
+00:11:48.570 --> 00:11:51.930
+E a gente pode fazer, por exemplo, a compra de um desses produtos.
+
+225
+00:11:51.970 --> 00:11:53.410
+Então se a gente clicar aqui em quantidade 2,
+
+226
+00:11:53.610 --> 00:11:57.390
+A gente pode clicar em comprar duas águas. E olha que legal, pedido criado,
+
+227
+00:11:57.390 --> 00:12:01.630
+O pagamento será processado em instantes. Então aqui a gente tem o nosso pending. Por quê?
+
+228
+00:12:01.670 --> 00:12:04.870
+Porque agora esse evento foi enviado ao nosso Kafka e
+
+229
+00:12:04.870 --> 00:12:07.510
+Ele vai esperar que o nosso worker processe.
+
+230
+00:12:07.720 --> 00:12:09.140
+Essa compra processa esse evento,
+
+231
+00:12:09.220 --> 00:12:13.760
+Ele consuma do tópico do Kafka e deu o pagamento como concluído. Então,
+
+232
+00:12:13.800 --> 00:12:15.660
+Se a gente fizer um refresh aqui na nossa página de novo,
+
+233
+00:12:15.800 --> 00:12:18.000
+A gente vai ver que foi concluído com sucesso.
+
+234
+00:12:18.280 --> 00:12:21.880
+E aqui a gente consegue ver o histórico de todos os pedidos que estão sendo feitos,
+
+235
+00:12:21.900 --> 00:12:24.260
+Tá bom? Mas, Guilherme, eu não fiz todos esses pedidos.
+
+236
+00:12:24.440 --> 00:12:26.020
+Justamente aqui vem o nosso LoadGen.
+
+237
+00:12:26.300 --> 00:12:29.500
+Ele está fazendo isso de forma automática para a gente. Se a gente der um refresh,
+
+238
+00:12:29.640 --> 00:12:31.360
+A gente vai ver que já teve mais dois pedidos aqui.
+
+239
+00:12:31.620 --> 00:12:34.100
+Esse aqui estava em pending. Se a gente der um refresh de novo,
+
+240
+00:12:34.240 --> 00:12:35.720
+Vamos ver que ele já foi pago.
+
+241
+00:12:36.850 --> 00:12:38.970
+Então é justamente o LoadGen que vai vir
+
+242
+00:12:38.970 --> 00:12:41.850
+Aqui para fazer várias simulações de compras,
+
+243
+00:12:41.850 --> 00:12:43.750
+Como se fossem usuários comprando na nossa plataforma,
+
+244
+00:12:44.050 --> 00:12:46.890
+E isso vai nos ajudar a gerar bastante logs, métricas,
+
+245
+00:12:46.930 --> 00:12:50.090
+E o mais importante que a gente vai ver na aula de APM, traces.
+
+246
+00:12:50.610 --> 00:12:53.070
+Perfeito? A gente tem uma aba aqui chamada simulação,
+
+247
+00:12:53.110 --> 00:12:54.750
+A gente não vai abordar ela no momento,
+
+248
+00:12:54.970 --> 00:12:57.350
+Mas ela também vai ser muito útil quando a gente for tratar de traces.
+
+249
+00:12:57.790 --> 00:13:00.690
+Era isso que eu tinha por hoje, pessoal. Vejo vocês na próxima aula.
+

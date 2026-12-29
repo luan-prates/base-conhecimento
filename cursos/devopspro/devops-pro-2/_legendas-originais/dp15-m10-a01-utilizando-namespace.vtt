@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.880
+O Namespace torna possível que eu crie vários clusters Kubernetes lógicos dentro do meu cluster físico do Kubernetes.
+
+2
+00:00:08.200 --> 00:00:13.000
+Ou seja, eu tenho vários mini clusters dentro do meu cluster Kubernetes.
+
+3
+00:00:13.400 --> 00:00:20.300
+Isso me dá uma flexibilidade gigante quando eu preciso separar os meus ambientes dentro do Kubernetes.
+
+4
+00:00:20.300 --> 00:00:27.980
+Eu posso ter a mesma aplicação em ambiente produção homologação e desenvolvimento
+
+5
+00:00:27.980 --> 00:00:34.100
+o ideal é que produção não esteja junto que esteja realmente num cluster separado mas além
+
+6
+00:00:34.100 --> 00:00:40.160
+da separação de ambiente eu também posso criar separação por aplicação onde eu coloco cada
+
+7
+00:00:40.160 --> 00:00:47.280
+usuário acessando exatamente aquilo que cabe a ele. Fora que eu consigo limitar a quantidade de
+
+8
+00:00:47.280 --> 00:00:54.580
+recursos para cada namespace. Assim, eu garanto que um setor de desenvolvimento não vai consumir
+
+9
+00:00:54.580 --> 00:01:00.660
+mais recursos do que deveria dentro do meu cluster Kubernetes. Bora ver na prática como é que
+
+10
+00:01:00.660 --> 00:01:10.620
+namespace funciona. Antes de começarmos a trabalhar com namespace, eu vou te mostrar os namespaces que já fazem parte do cluster kubernetes.
+
+11
+00:01:10.620 --> 00:01:21.760
+kubectl get namespaces. Aqui eu tenho os quatro namespaces que já fazem parte de um cluster
+
+12
+00:01:21.760 --> 00:01:25.640
+kubernetes. Eu tenho o default, que é um namespace padrão para os objetos
+
+13
+00:01:25.640 --> 00:01:31.880
+que não tem namespace definido o kubesystem que é um namespace para objetos de sistema do cluster
+
+14
+00:01:31.880 --> 00:01:38.540
+kubernetes o kubepublic que é um namespace criado para acesso público ou seja qualquer um pode
+
+15
+00:01:38.540 --> 00:01:45.780
+acessar o kubepublic e o kubenodeleave que são objetos associados a cada nó do Cluster Kubernetes
+
+16
+00:01:45.780 --> 00:01:50.340
+para verificar o status dele, verificar a saúde de cada nó.
+
+17
+00:01:50.520 --> 00:01:54.300
+Então agora, sabendo dos namespaces que já fazem parte do Cluster Kubernetes,
+
+18
+00:01:55.200 --> 00:01:57.820
+bora criar os nossos namespaces.
+
+19
+00:01:58.000 --> 00:02:02.260
+Mas antes eu vou criar aqui os objetos que eu vou trabalhar aqui nesse vídeo.
+
+20
+00:02:02.480 --> 00:02:06.640
+Eu vou criar aqui dois deployments, usando aquela imagem que a gente já trabalhou,
+
+21
+00:02:06.760 --> 00:02:09.540
+que é o Nginx com o fundo azul e o fundo verde.
+
+22
+00:02:09.880 --> 00:02:12.980
+Eu vou começar aqui criando no padrão, no default,
+
+23
+00:02:13.240 --> 00:02:14.240
+no namespace default,
+
+24
+00:02:14.460 --> 00:02:18.280
+e a gente vai depois mexer isso para cada namespace
+
+25
+00:02:18.280 --> 00:02:21.340
+para separar eles em ambientes diferentes.
+
+26
+00:02:21.680 --> 00:02:22.140
+Então vamos lá.
+
+27
+00:02:22.260 --> 00:02:24.500
+Primeira coisa aqui, criar um arquivo.
+
+28
+00:02:24.500 --> 00:02:31.940
+Deploy. Opa. Deploy blue em ambientes diferentes. Então vamos lá, primeira coisa aqui, criar um arquivo deploy blue.yml
+
+29
+00:02:32.540 --> 00:02:39.560
+e eu vou criar aqui o meu deploy com o Nginx com fundo azul. API version
+
+30
+00:02:50.000 --> 00:03:08.000
+apps v1 kind deploy deployment metadata name deploy do deploy blue spec
+
+31
+00:03:08.000 --> 00:03:12.000
+selector, vou colocar aqui o selector
+
+32
+00:03:12.000 --> 00:03:16.000
+já um app
+
+33
+00:03:16.000 --> 00:03:20.000
+blue, ai já copio aqui para colocar
+
+34
+00:03:20.000 --> 00:03:22.000
+na label do pod
+
+35
+00:03:22.000 --> 00:04:25.320
+tem, op template, metadata, labels, falta aqui em cima o match label match label beleza tá certo e aqui eu vou no meu pod. Ele já coloca aqui o nome, blue app, image, pubdev, io, barra index, color, blue. Ok, aqui nada de novo
+
+36
+00:04:25.320 --> 00:04:27.040
+Para criar o deploy green
+
+37
+00:04:27.040 --> 00:04:28.520
+Como vai ser muito parecido
+
+38
+00:04:28.520 --> 00:04:30.660
+Só vou trocar o blue por green
+
+39
+00:04:30.660 --> 00:04:32.760
+Eu vou copiar esse cara aqui
+
+40
+00:04:32.760 --> 00:04:34.280
+Para não ter que digitar novamente
+
+41
+00:04:34.280 --> 00:04:36.340
+E vou criar aqui o green
+
+42
+00:04:36.340 --> 00:04:37.840
+Deploy
+
+43
+00:04:37.840 --> 00:04:40.380
+Green
+
+44
+00:04:40.380 --> 00:04:42.500
+.yaml
+
+45
+00:04:42.500 --> 00:04:44.320
+Ok
+
+46
+00:04:44.320 --> 00:04:48.580
+Vou mudar aqui
+
+47
+00:04:48.580 --> 00:04:50.980
+utilizando o Visual Studio Code
+
+48
+00:04:50.980 --> 00:04:52.700
+se eu marcar aqui
+
+49
+00:04:52.700 --> 00:04:54.720
+o blue e segurar o
+
+50
+00:04:54.720 --> 00:04:56.300
+ctrl B várias vezes
+
+51
+00:04:56.300 --> 00:04:58.520
+ele vai marcando onde tem
+
+52
+00:04:58.520 --> 00:04:59.480
+ocorrência do blue
+
+53
+00:04:59.480 --> 00:05:02.440
+eu já tenho todas as ocorrências aqui e eu vou botar
+
+54
+00:05:02.440 --> 00:05:03.320
+win
+
+55
+00:05:03.320 --> 00:05:10.860
+ok, essa alteração que eu preciso fazer aqui para utilizar o meu manifesto.
+
+56
+00:05:10.940 --> 00:05:14.700
+Agora eu vou executar esse cara novamente no name space default,
+
+57
+00:05:14.880 --> 00:05:16.720
+como fizemos nas outras vezes.
+
+58
+00:05:17.460 --> 00:05:24.860
+Kubectl, apply, f, vou colocar aqui cada um separado,
+
+59
+00:05:24.860 --> 00:05:29.400
+deploy blue e o deploy green. I F vou colocar aqui cada um separado depois do e depois do
+
+60
+00:05:29.400 --> 00:05:41.960
+Ok agora eu vou ver como é que ficou aqui CTR get the plan aqui ó fazendo depois dos dois objetos
+
+61
+00:05:41.960 --> 00:05:45.900
+depois do depois aqui eu tive que dar nomes diferentes
+
+62
+00:05:45.900 --> 00:05:52.240
+deploy green e deploy blue porque se eu colocasse igual nome igual ele ia interpretar como
+
+63
+00:05:52.240 --> 00:05:57.440
+uma atualização e ia simplesmente mudar não ia conseguir ter os dois a gente vai
+
+64
+00:05:57.440 --> 00:06:03.520
+ver quando trabalha com namespace dá para utilizar o mesmo nome porque eu estou mudando
+
+65
+00:06:03.520 --> 00:06:07.080
+o ambiente então é de boa a gente vai ver isso lá
+
+66
+00:06:07.080 --> 00:06:49.340
+na frente agora eu vou ver aqui ó cubctl get pods a coloco aqui local roxo 8080, está aqui ó meu blue O green que vai ter o mesmo resultado.
+
+67
+00:06:50.080 --> 00:06:51.120
+Olha lá.
+
+68
+00:06:51.760 --> 00:06:51.840
+Agora é o green.
+
+69
+00:06:52.140 --> 00:06:52.260
+Beleza.
+
+70
+00:06:54.240 --> 00:06:54.860
+Então, os deployments estão funcionando.
+
+71
+00:06:58.160 --> 00:06:58.360
+Só que eles estão no namespace default.
+
+72
+00:07:00.240 --> 00:07:00.360
+Porque eu não especifiquei namespace.
+
+73
+00:07:01.000 --> 00:07:02.060
+Eu não criei namespace.
+
+74
+00:07:06.260 --> 00:07:06.440
+Agora eu quero criar namespaces separados, porque eu quero isolar isso.
+
+75
+00:07:12.100 --> 00:07:12.460
+Vamos imaginar que isso é um ambiente homologação e produção, ou até aplicações diferentes.
+
+76
+00:07:13.060 --> 00:07:14.200
+Então vamos lá.
+
+77
+00:07:23.160 --> 00:07:23.860
+kubectl create namespace blue. Já criei aqui o blue.
+
+78
+00:07:28.400 --> 00:07:35.060
+Vou utilizar o mesmo comando e só mudar aqui ó o green beleza já criei os dois namespaces deixa eu deletar aqui o que eu tenho no default
+
+79
+00:07:35.060 --> 00:07:41.060
+e eu posso utilizar aqui mesma coisa ó passando os manifestos vou passar a
+
+80
+00:07:41.060 --> 00:07:45.760
+pasta inteira que ele vai pegar os dois arqu arquivos e já vai deletar para mim.
+
+81
+00:07:45.760 --> 00:07:53.320
+Clico em Ctr, Get Deployment, não tem mais nada.
+
+82
+00:07:53.320 --> 00:07:56.620
+Eu já criei também os dois namespaces.
+
+83
+00:07:56.620 --> 00:08:13.560
+Clico em Ctr, Get Namespaces, está lá. os três aqui padrões aqui tem o default e aqui tem o green e o blue que eu acabei de criar
+
+84
+00:08:13.560 --> 00:08:18.780
+beleza agora já tem os namespaces vou fazer o deploy desse cara só que agora eu vou alterar
+
+85
+00:08:18.780 --> 00:08:27.140
+um pouquinho os dois manifestos porque agora eu posso utilizar o mesmo nome de depoimento que aí estão em ambientes
+
+86
+00:08:27.140 --> 00:08:39.000
+separados não vai fazer diferença para mim eu faço aqui ó deploy oi opa depois de nex color
+
+87
+00:08:49.760 --> 00:08:56.620
+vou colocar aqui agora o app vai ser enginexcolor esse cara aqui também vai ser enginexcolor e aqui o green eu vou manter no blue a mesma coisa
+
+88
+00:08:56.620 --> 00:09:14.500
+vou utilizar aqui o control D também mudar aqui no caso aqui tem mais um traço, e agora aqui eu coloco Indie Next Color também,
+
+89
+00:09:14.500 --> 00:09:28.640
+aqui eu vou manter. E para fazer agora o deploy, eu vou limpar aqui, kubectl apply f, vou escolher aqui o deploy blue,
+
+90
+00:09:28.640 --> 00:09:33.680
+e agora eu vou setar aqui qual o namespace que eu vou utilizar,
+
+91
+00:09:33.780 --> 00:09:37.900
+no caso, o namespace vai ser o blue.
+
+92
+00:09:41.800 --> 00:09:45.240
+Foi lá, fez o deploy para mim Deixa eu ver aqui, ó
+
+93
+00:09:45.240 --> 00:09:48.780
+Pubctl get deployments
+
+94
+00:09:48.780 --> 00:09:51.440
+Não tá aparecendo pra mim
+
+95
+00:09:51.440 --> 00:09:52.100
+Por quê?
+
+96
+00:09:52.380 --> 00:09:53.580
+Porque eu não setei namespace
+
+97
+00:09:53.580 --> 00:09:56.060
+Então ele vai lá e considera o namespace padrão
+
+98
+00:09:56.060 --> 00:10:00.080
+Se eu mudar agora pra namespace blue
+
+99
+00:10:00.080 --> 00:10:01.360
+Tá lá
+
+100
+00:10:01.360 --> 00:10:05.140
+O meu Nginx Caller rodando de boa.
+
+101
+00:10:06.000 --> 00:10:12.700
+Aqui então eu tenho que setar o meu namespace através da flag n.
+
+102
+00:10:13.280 --> 00:10:17.200
+Tem outra forma também de fazer o deploy setando o namespace.
+
+103
+00:10:17.580 --> 00:10:23.720
+Essa forma eu não gosto muito porque eu acabo não podendo reaproveitar muito os arquivos yaml.
+
+104
+00:10:23.720 --> 00:10:26.060
+Que é colocar aqui
+
+105
+00:10:26.060 --> 00:10:32.760
+junto no metadata namespace green
+
+106
+00:10:32.760 --> 00:10:38.840
+aí se eu aplicar agora kubectl apply deixa eu aproveitar aqui o arquivo
+
+107
+00:10:38.840 --> 00:10:47.960
+comando no caso aqui green não tô configurando aqui o namespace no comando, executo, está lá,
+
+108
+00:10:47.960 --> 00:10:56.780
+criou para mim, ver aqui, kubectl get deployments, não está no namespace default,
+
+109
+00:10:57.120 --> 00:11:01.900
+porque o namespace está setado direto no arquivo yaml.
+
+110
+00:11:02.160 --> 00:11:06.960
+Como falei, não gosto muito de utilizar essa forma porque eu acabo não
+
+111
+00:11:06.960 --> 00:11:14.040
+podendo reaproveitar o YAML, prefiro setar o namespace no comando do apply, mas funciona
+
+112
+00:11:14.040 --> 00:11:20.640
+também se for útil para você pode usar de boa. Essa recomendação de não utilizar é minha por
+
+113
+00:11:20.640 --> 00:11:25.780
+conta de só reaproveitamento, mas não é errado.
+
+114
+00:11:27.640 --> 00:11:27.660
+Então vamos dar uma olhada aqui no green, ó.
+
+115
+00:11:35.280 --> 00:11:35.840
+Cube CTR, get deployments, green.
+
+116
+00:11:37.380 --> 00:11:37.660
+Olha lá, rodando.
+
+117
+00:11:42.180 --> 00:11:42.960
+Então agora eu tenho os dois aqui separados em ambientes diferentes.
+
+118
+00:11:45.940 --> 00:11:58.720
+Se eu quiser ver os dois no mesmo comando eu posso botar aqui kubectl get deployments all namespace. Eu vou ver os dois deployments aqui porque eu botei para pegar
+
+119
+00:11:58.720 --> 00:12:08.080
+de todos os namespaces. Então eu vejo tudo. Inclusive ele me mostra aqui. Qual o namespace que cada um está rodando.
+
+120
+00:12:08.340 --> 00:12:12.140
+Agora que a gente viu como criar os objetos em namespaces separados.
+
+121
+00:12:12.620 --> 00:12:16.460
+Vamos ver como é que fica isso em relação a comunicação entre eles.
+
+122
+00:12:16.460 --> 00:12:17.700
+No próximo vídeo.
+

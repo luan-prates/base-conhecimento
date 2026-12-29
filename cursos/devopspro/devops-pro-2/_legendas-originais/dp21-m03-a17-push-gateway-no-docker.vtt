@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:17.950
+Se você reparar aqui, vamos lá, vamos colocar agora o processo em batch para fazer o envio das métricas para o Postgator. Se você olhar aqui no meu projeto, no meu Docker Compose,
+
+2
+00:00:17.950 --> 00:00:35.940
+Você vai ver que eu tenho a minha aplicação, eu tenho aqui também o Postgre, eu tenho aqui o PostgreExporter, que foi o que a gente implementou, e aí agora eu tenho dois passos para executar aqui.
+
+3
+00:00:36.080 --> 00:01:01.000
+eu tenho que criar aqui o meu processo em batch, para ele criar o relatório, e eu tenho que adicionar aqui também o meu PostGateway, certo? Para fazer isso, para colocar esse cara aqui na minha solução, eu vou rodar eles como containers individuais. Eu tenho aqui,
+
+4
+00:01:01.000 --> 00:01:29.050
+no meu projeto, essa solução aqui sendo executada. Eu tenho aqui a minha aplicação web, eu tenho aqui o banco de dados e eu tenho aqui o exporter. Eu preciso adicionar aqui agora a minha rotina em batch, que vai também se comunicar aqui com o Postgre, certo? E eu preciso ter aqui também o meu PostGateway.
+
+5
+00:01:29.380 --> 00:01:48.390
+que vai receber as métricas aqui do processo em batch. Eu vou registrar aqui as métricas no processo em batch e vou enviar aqui para o Postgate. E aí depois o Prometheus vai coletar esse cara. Então o primeiro passo aqui vai ser fazer o que? Vai ser criar
+
+6
+00:01:48.390 --> 00:02:17.780
+aqui o PushGateway, certo? E aí, para isso, eu vou colocar aqui no meu Compose, eu vou colocar aqui o PushGateway. E aí, para isso, deixa eu botar aqui, eu vou adicionar aqui mais um service. Eu vou adicionar aqui o PushGateway. Deixa eu pegar ele aqui. Espera aí. Aqui. Vou botar aqui, ó.
+
+7
+00:02:17.980 --> 00:02:46.600
+Push Gateway e aí eu vou colocar aqui a imagem que é justamente a imagem também do Push Gateway. Fabrício, onde é que tem essa imagem? No próprio Docker Hub, eu vou ter essa imagem. Se eu vir aqui, hub.docker.com, se eu vir aqui e colocar Push Gateway,
+
+8
+00:02:47.280 --> 00:03:06.080
+Eu vou ter aqui a imagem também do PostGator, desse componente aqui do Prometheus. Então, vou utilizar essa imagem. No caso aqui, eu estou botando o latest, mas vai. Vamos colocar aqui seguindo as boas práticas do Docker. Eu vou vir aqui.
+
+9
+00:03:07.110 --> 00:03:35.660
+e vou colocar a última versão que é aqui a versão 1.11.1 certo vou trabalhar com essa tag aqui e aí vamos lá colocar ela aqui a beleza e aí agora eu vou colocar aqui as outras configurações aqui eu tô declarando a porta 9091 que é a porta que eu utilizo para
+
+10
+00:03:36.300 --> 00:03:52.690
+acessar o endpoint do Push Gateway. Aqui eu adicionei a network que eu preciso para poder deixar ele disponível para a minha aplicação em batch acessar ele também. E aí aqui
+
+11
+00:03:52.690 --> 00:04:12.840
+Eu tenho os comandos que eu vou utilizar aqui para configurar. O instance address que eu vou botar aqui 9091. Eu vou deixar aqui o persistent file para ele armazenar as informações dele. Para ele armazenar as informações de métrica que ele está fazendo o cache.
+
+12
+00:04:12.840 --> 00:04:23.260
+E aqui o persistent interval, que é de quanto em quanto tempo ele vai pegar as métricas que ele recebeu e vai persistir ali temporariamente, certo? E aí aqui...
+
+13
+00:04:23.920 --> 00:04:49.840
+eu crio um volume, mapeio aqui um volume para ele armazenar aqui as métricas temporárias, certo? Tão simples quanto isso, ok? Beleza, agora eu vou rodar a minha aplicação aqui em batch, certo? Esse meu código aqui, batch, que eu desenvolvi em Python. Esse projeto aqui, ele também vai estar disponível aí para vocês, certo?
+
+14
+00:04:50.480 --> 00:05:04.150
+E é uma aplicação em Python que vai se comunicar com o banco de dados aqui da aplicação, vai gerar o PDF e enviar aqui as métricas. Esse cara é necessário realmente?
+
+15
+00:05:04.680 --> 00:05:23.610
+nesse cenário aqui não poderia criar que um relatório web tal né mas para demonstração aqui é um exemplo perfeito que vai rodar vai executar e temporariamente e depois eu vou precisar enviar aqui as métricas ok então eu vou adicionar aqui mais
+
+16
+00:05:23.610 --> 00:05:49.970
+Para trabalhar aqui com o processo em batch, eu vou fazer o seguinte, eu vou utilizar aqui um conceito no Docker, que é o conceito de profile, onde eu só vou executar esse elemento, esse serviço, quando eu solicitar ali no Docker Compose. Eu vou mostrar para vocês aqui na prática que vai ficar melhor de visualizar.
+
+17
+00:05:50.780 --> 00:06:18.840
+Eu vou botar aqui a criação do meu processo em batch, e aí aqui eu vou adicionar toda a criação como eu fiz antes. Vou botar aqui o build, botando aqui o contexto, que no caso aqui vai ser o diretório batch, certo? Aqui o Dockerfile. Vou definir aqui o environment, as variáveis de ambiente,
+
+18
+00:06:18.840 --> 00:06:44.320
+e aí eu vou colocar aqui todas as variáveis de ambiente eu vou copiar tá isso aqui para eu vou copiar daqui do exemplo para não colocar nada errado depois eu vou disponibilizar aí para vocês darem uma olhada ok aqui e aí aqui eu vou colocar todas as configurações do banco de dados aqui ó o postgri
+
+19
+00:06:45.250 --> 00:06:57.010
+Aqui no caso o DB user a senha o nome do banco aqui a porta tudo igualzinho. O que vai mudar aqui é o seguinte.
+
+20
+00:06:57.940 --> 00:07:19.370
+aqui em PUSHGATORY URL eu preciso colocar o endereço do PUSHGATORY e aí eu vou botar o nome aqui do service PUSHGATORY e vou colocar aqui a porta 9091 tão simples quanto isso e aí aqui para a gente visualizar melhor
+
+21
+00:07:20.060 --> 00:07:31.170
+eu vou fazer o seguinte eu vou definir aqui um volume e aí eu vou chamar ele aqui de docker volumes pegar aqui ó docker volumes
+
+22
+00:07:32.080 --> 00:08:01.910
+Barra e Portes. Certo? E aí, vou mapear aqui pra gente visualizar o PDF. Ok? E aí, aqui, eu vou definir também um profiles aqui pra gente poder invocar esse cara. No caso aqui, eu vou chamar de batch. Ok? E aí, vamos executar agora esse carinha. Se eu vir aqui agora, vamos lá. Aqui no caso,
+
+23
+00:08:02.830 --> 00:08:22.160
+eu estou no 3, a pasta 3, então vamos lá, vamos ver aqui, PushGateway, vamos lá, docker compose, up, menos D, aqui no caso o build, e aí ele vai criar o PushGateway, vai criar aqui o PushGateway,
+
+24
+00:08:22.960 --> 00:08:49.500
+Deixa eu deletar aqui todos os containers, docker-container-rm-f, que a gente tinha lá o outro em execução também, docker-container-rs-qa, matei, beleza. E aí agora eu vou executar docker-compose-up-d-build, certo? Beleza. Aí está criando aqui, criou tudo.
+
+25
+00:08:49.960 --> 00:09:18.530
+docker compose docker container ls aqui ó eu tenho aqui o exporter rodando eu tenho aqui o postgri e eu tenho o postgator e se eu vir aqui deixa eu dar uma olhada aqui docker container ls menos a deixa eu ver se a aplicação também tá rodando a aplicação não tá rodando vamos ver aqui porque eu acho que a aplicação a aplicação tá com profiles aqui eu não quero
+
+26
+00:09:19.660 --> 00:09:43.720
+Quero que a aplicação rode aqui e build. Vamos lá. Beleza, a aplicação agora vai estar rodando. Docker container ls. Agora sim, tem a aplicação rodando. Se eu acessar aqui agora, local host 5000. Beleza.
+
+27
+00:09:45.100 --> 00:10:12.860
+Aqui é o gato Stream Deck, adicionei, beleza. Vou adicionar aqui, vou fechar o pedido. Fabrício, parará. Nome, Fabrício Veronês. Número, parará. Vou botar aqui 1225. E aqui 123, efetuar pagamento, beleza. Agora, eu tenho aqui
+
+28
+00:10:13.070 --> 00:10:39.910
+um dado persistido, eu tenho lá um pedido armazenado. Agora, o que eu vou fazer aqui? Eu vou executar o nosso processo em batch. Só que, como o processo em batch, ele é executado e ele morre instantaneamente, se eu executar ele e deixar ele em execução, não vai rolar. Por isso que eu coloquei esse recurso aqui no Docker Compose, onde eu vou
+
+29
+00:10:39.910 --> 00:10:44.760
+executar aqui ó o docker compose novamente e
+
+30
+00:10:45.720 --> 00:11:15.710
+Ao invés dele executar tudo novamente, todos os meus componentes e o batch ele parar e tentar executar constantemente, eu vou botar aqui, profiles, batch. E aí agora ele vai executar o batch também. Ele vai criar o container, só que ele vai criar e ele vai ser encerrado. Antes da gente executar o batch, vamos fazer o seguinte, vamos acessar o nosso PostGateway. Vamos vir aqui.
+
+31
+00:11:17.010 --> 00:11:32.360
+e aí eu vou colocar localhost 9091 tá aqui ó eu tenho o push gate aqui rodando se eu vir aqui barra matrix eu tenho as métricas aqui
+
+32
+00:11:33.160 --> 00:11:48.900
+do próprio postgator, mas se eu vir aqui agora procurar aqui o bet, pegar uma métrica aqui do meu bet, por exemplo, Day6 revenue total.
+
+33
+00:11:49.290 --> 00:12:19.190
+faturamento aqui em reais. Se eu vir aqui ó eu não tenho aqui ainda porque eu ainda não executei o meu processo em batch. Agora o que eu vou fazer. Eu vou vir aqui e agora eu vou executar esse meu processo em batch. Executo. Opa. Botar aqui profiles. E aí. Ele vai executar uma vez o meu processo em batch. Vamos lá. Ele vai rodar.
+
+34
+00:12:19.660 --> 00:12:49.570
+Certo? Beleza. Aí tá recriando aqui a minha aplicação web também. Certo? Se eu vir aqui, ó, docker container ls. Ah lá, eu não tenho o meu processo em batch aqui. Por quê? Porque ele já executou, e ó lá, entrou em modo exited. Se eu pegar aqui o ID do container e executar aqui, ó, docker logs e colocar aqui, ó, ele mostra aqui, ó,
+
+35
+00:12:51.220 --> 00:13:15.970
+o que que aconteceu inclusive deu erro aqui ó ele deu erro na hora de conectar com o banco de dados tá vendo ele não conseguiu resolver aqui esse post deixa eu ver o que que aconteceu aqui pra gente visualizar ele conseguindo realmente acessar aqui no caso de Behrouche aqui o post deixa eu ver o que aconteceu
+
+36
+00:13:16.700 --> 00:13:37.560
+faz certo dá certo né eu não coloquei a network aqui no meu processo em bete a beleza ela é bom que a gente vê aqui o log e ajusta eu nem vou cortar isso aqui no vídeo para vocês verem que dá problema que dá erro certo então vai ficar aí para vocês verem cara eu
+
+37
+00:13:38.150 --> 00:14:03.730
+vai ficar aqui ó, profile, batch, vamos executar aqui de novo, ele vai recriar, vamos lá, criou, beleza, lá, estartou, se eu vir aqui agora, docker, compose, logs, que eu posso acessar aqui dessa forma também, ele criou o meu arquivo, se a gente olhar aqui agora, em
+
+38
+00:14:04.340 --> 00:14:32.100
+docker volumes reports eu tenho aqui ó o meu arquivo pdf deixa eu ver aqui ó tem aqui o meu arquivo eu posso abrir e aqui ó eu tenho o meu arquivo meu relatório ela tá meio safado né mas como exemplo tá de bom tamanho então aqui eu consegui ter o relatório vamos agora ver o meu post gateway
+
+39
+00:14:32.740 --> 00:15:02.510
+Vamos lá. Vira aqui, ó. Matrix. Beleza. Vamos ver aqui aquela métrica que a gente viu no código. Vamos lá. Vamos ver aqui a implementação. No código. Definição. Pegar aqui, ó. Se a gente vir aqui agora, vamos lá. Olha lá, ó. Eu tenho aqui a minha métrica. Ele enviou aqui a minha métrica. Deixa eu pegar aqui uma métrica
+
+40
+00:15:03.860 --> 00:15:28.650
+que ele também pode pegar eu tenho aqui o tamanho pdf que cadê a cadê cadê cadê aqui cadê cadê cadê cadê cadê cadê aqui o tempo total para gerar o relatório aqui ó report generation para ver a duração aqui ó o tempo alá ele mostra quanto tempo levou para ele gerar o relatório certo então essas métricas
+
+41
+00:15:28.650 --> 00:15:52.980
+Agora eu consigo coletar com Prometheus. Você configura lá o Prometheus, no prometheus.yml, coloca ele como um job e aí você consegue coletar tranquilamente, certo? Mas expor aqui a métrica, a gente conseguiu fazer aqui com o PostGateway, certo? Agora vamos ver como fazer isso com o Kubernetes.
+

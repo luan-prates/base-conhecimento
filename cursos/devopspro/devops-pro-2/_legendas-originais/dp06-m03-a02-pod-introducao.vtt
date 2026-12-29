@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+O primeiro elemento que a gente vai falar aqui do Kubernetes é o pod.
+
+2
+00:00:04.200 --> 00:00:07.480
+O pod é o menor objeto do cluster Kubernetes.
+
+3
+00:00:07.620 --> 00:00:11.620
+É nele que você vai executar os seus containers.
+
+4
+00:00:11.980 --> 00:00:19.240
+E quando eu digo os seus containers, é que você pode ter um ou mais containers sendo executados dentro do pod.
+
+5
+00:00:19.500 --> 00:00:21.280
+Fica mais ou menos nesse esquema aqui.
+
+6
+00:00:21.380 --> 00:00:22.460
+Deixa eu mostrar para você.
+
+7
+00:00:23.180 --> 00:00:29.780
+Aqui eu tenho o pode o pode ele vai ser criado ali quando você define isso no
+
+8
+00:00:29.780 --> 00:00:36.180
+kubernetes e dentro dele você pode ter aqui é mais de um contêiner sendo
+
+9
+00:00:36.180 --> 00:00:42.740
+executado eu posso ter aqui um container posso ter aqui é um outro container e
+
+10
+00:00:42.740 --> 00:00:45.360
+posso ter aqui mais um container
+
+11
+00:00:45.360 --> 00:00:47.260
+e o legal do pod
+
+12
+00:00:47.260 --> 00:00:48.300
+é o que acontece
+
+13
+00:00:48.300 --> 00:00:50.120
+tudo que está dentro aqui do pod
+
+14
+00:00:50.120 --> 00:00:52.720
+vai compartilhar o mesmo endereço IP
+
+15
+00:00:52.720 --> 00:00:54.680
+dentro do seu cluster
+
+16
+00:00:54.680 --> 00:00:57.200
+então se eu criar um pod
+
+17
+00:00:57.200 --> 00:00:58.700
+eu vou estar utilizando aqui
+
+18
+00:00:58.700 --> 00:01:00.160
+um IP dentro dele
+
+19
+00:01:00.160 --> 00:01:03.160
+10.0.0.1
+
+20
+00:01:03.160 --> 00:01:04.580
+isso aqui é só um exemplo
+
+21
+00:01:04.580 --> 00:01:06.260
+depende do range de IP
+
+22
+00:01:06.260 --> 00:01:07.720
+do seu cluster
+
+23
+00:01:07.720 --> 00:01:10.060
+mas todos esses containers
+
+24
+00:01:10.060 --> 00:01:12.280
+que vão estar executando
+
+25
+00:01:12.280 --> 00:01:13.120
+dentro do pod
+
+26
+00:01:13.120 --> 00:01:15.300
+eles vão ser acessíveis
+
+27
+00:01:15.300 --> 00:01:17.100
+eles vão ter o endereço IP
+
+28
+00:01:17.100 --> 00:01:18.980
+desse pod aqui
+
+29
+00:01:18.980 --> 00:01:21.960
+e todos eles podem se comunicar
+
+30
+00:01:21.960 --> 00:01:23.780
+localmente via
+
+31
+00:01:23.780 --> 00:01:29.240
+localhost, como se eles estivessem todos eles sendo executados numa única máquina.
+
+32
+00:01:29.240 --> 00:01:36.720
+E eu posso também, caso eu queira, compartilhar entre os containers sistema de arquivos.
+
+33
+00:01:36.800 --> 00:01:41.820
+Então, eu posso pegar um diretório aqui e compartilhar entre os containers do pod.
+
+34
+00:01:42.140 --> 00:01:48.960
+Ele funciona mais ou menos, vou fazer uma comparação que não é exatamente assim,
+
+35
+00:01:49.160 --> 00:01:55.780
+mas ele é como se fosse uma máquina virtual rodando todos os processos dentro dele, certo?
+
+36
+00:01:56.180 --> 00:01:59.160
+Como se fosse, não é exatamente assim.
+
+37
+00:01:59.160 --> 00:02:05.400
+Mas em questão de compartilhamento de recurso, IP, File System, é mais ou menos dessa forma.
+
+38
+00:02:05.800 --> 00:02:13.680
+E aí, legal, você deve estar pensando assim, pô, um pod, então, vai ser onde eu vou colocar todos os containers ali da minha aplicação
+
+39
+00:02:13.680 --> 00:02:15.880
+para poder executar no Kubernetes.
+
+40
+00:02:15.880 --> 00:02:27.900
+Vou colocar aqui o container da minha API, aqui eu vou botar a minha interface web, eu posso colocar aqui o meu banco de dados e por aí vai.
+
+41
+00:02:28.000 --> 00:02:30.960
+Vou colocar tudo dentro do pod e rodar a minha solução.
+
+42
+00:02:31.580 --> 00:02:35.100
+Só que não é dessa forma que você vai trabalhar, porque o que acontece?
+
+43
+00:02:35.480 --> 00:02:41.600
+Quando a gente utiliza o pod no Kubernetes e nós queremos escalar a nossa aplicação,
+
+44
+00:02:41.600 --> 00:02:47.980
+queremos escalar os nossos containers, escalar nossos microserviços o que eu
+
+45
+00:02:47.980 --> 00:02:55.760
+escalo não que eu crio de réplica no kubernetes é o pode então se eu fizer dessa forma eu vou
+
+46
+00:02:55.760 --> 00:03:08.820
+estar aqui ó criando várias réplicas da minha solução completa na claro cada um vai estar aqui né com um IP diferente botar aqui o dois botar
+
+47
+00:03:08.820 --> 00:03:18.300
+aqui sei lá né o três na cada um deles vai ter ele é um IP diferente para cada pode e eles vão
+
+48
+00:03:18.300 --> 00:03:26.880
+estar isolados dentro do pode só que eu tô escalando eles é completo. E eu não quero isso. Quando eu vou escalar a minha aplicação,
+
+49
+00:03:27.120 --> 00:03:28.660
+quando eu vou escalar o meu processo,
+
+50
+00:03:29.040 --> 00:03:30.920
+eu quero escalar individualmente.
+
+51
+00:03:31.000 --> 00:03:32.720
+Eu quero escalar a minha API,
+
+52
+00:03:33.060 --> 00:03:36.160
+eu quero ser capaz de escalar aqui a minha interface,
+
+53
+00:03:36.540 --> 00:03:37.880
+escalar o meu banco de dados.
+
+54
+00:03:37.880 --> 00:03:39.880
+Sim, é possível fazer isso também,
+
+55
+00:03:40.180 --> 00:03:42.360
+mas de maneira individualmente.
+
+56
+00:03:42.540 --> 00:03:46.680
+Então, seria mais ou menos dessa forma aqui.
+
+57
+00:03:47.220 --> 00:03:50.720
+Eu teria que rodar cada parte da minha aplicação,
+
+58
+00:03:50.900 --> 00:03:52.320
+cada parte da minha solução,
+
+59
+00:03:52.440 --> 00:03:55.260
+cada processo em pods diferentes.
+
+60
+00:03:55.260 --> 00:03:58.700
+Porque aí, dessa forma, o que aconteceria aqui?
+
+61
+00:03:59.040 --> 00:04:02.620
+Ah, eu quero escalar aqui, sei lá, minha API.
+
+62
+00:04:03.020 --> 00:04:05.640
+Pô, beleza, eu consigo criar aqui um outro pod e aí eu consigo escalar aqui, sei lá, minha API. Pô, beleza, eu consigo criar aqui um outro pod,
+
+63
+00:04:06.000 --> 00:04:09.000
+e aí eu consigo escalar individualmente,
+
+64
+00:04:09.140 --> 00:04:12.640
+criando aqui outras réplicas e por aí vai, né?
+
+65
+00:04:12.640 --> 00:04:14.560
+Conseguiria fazer dessa forma.
+
+66
+00:04:14.640 --> 00:04:17.580
+Então, quando você for executar a sua aplicação,
+
+67
+00:04:17.760 --> 00:04:19.860
+for executar seus containers dentro do pod,
+
+68
+00:04:20.220 --> 00:04:25.780
+você normalmente vai colocar um container dentro de cada pod.
+
+69
+00:04:25.940 --> 00:04:28.640
+Para cada pod você vai ter um container.
+
+70
+00:04:28.880 --> 00:04:30.360
+E aí você deve estar se perguntando,
+
+71
+00:04:30.460 --> 00:04:35.580
+pô Fabrício, mas cara, legal, por que eu posso então colocar um pod
+
+72
+00:04:35.580 --> 00:04:40.760
+para rodar vários containers se, cara, eu vou acabar botando ali,
+
+73
+00:04:40.860 --> 00:04:43.120
+mais ou menos, a regra vai ser de um para um?
+
+74
+00:04:43.120 --> 00:04:44.180
+Por que isso?
+
+75
+00:04:44.300 --> 00:04:49.960
+Porque existem alguns recursos, algumas ferramentas alguns design patterns que
+
+76
+00:04:49.960 --> 00:04:57.820
+fazem com que você consiga facilitar ou reaproveitar os recursos os containers o
+
+77
+00:04:57.820 --> 00:05:07.860
+seu código colocando comportamentos adicionais aqui dentro do pod como por exemplo o sidecar o sidecar ele é um padrão
+
+78
+00:05:07.860 --> 00:05:17.280
+muito utilizado no kubernetes que você consegue criar aqui o seu pod colocar aqui o seu container
+
+79
+00:05:17.280 --> 00:05:25.160
+principal no caso aqui a sua api e adicionar aqui dentro do seu pod um container auxiliar.
+
+80
+00:05:32.160 --> 00:05:40.640
+Ele vai ser um container auxiliar que vai estar exercendo algum requisito não funcional da sua aplicação, como, por exemplo, redirecionamento de rede, coleta de logs e outras coisas que você pode fazer aqui.
+
+81
+00:05:40.860 --> 00:05:44.680
+Então, por exemplo, se eu quiser coletar os logs aqui da minha API,
+
+82
+00:05:44.920 --> 00:05:53.740
+fazer aqui então por exemplo se eu quiser coletar os jogos aqui da minha api eu posso ter aqui um container rodando um cara chamado fluente de aqui
+
+83
+00:05:53.740 --> 00:05:59.260
+é uma ferramenta para coleta de olhos e esse container com fluente de vai
+
+84
+00:05:59.260 --> 00:06:04.480
+coletar aqui os jogos da minha api aí pode ser pelo faz isso enfim ele pode
+
+85
+00:06:04.480 --> 00:06:06.960
+fazer de diversas formas e colocar
+
+86
+00:06:06.960 --> 00:06:14.160
+lá numa ferramenta de centralização de loges a funcionalidade de coleta de loges ela não precisa
+
+87
+00:06:14.160 --> 00:06:20.060
+ser implementada na pele eu tenho um container auxiliar e aí eu faço essa coleta então tem
+
+88
+00:06:20.060 --> 00:06:30.020
+reaproveitamento de código eu tenho aproveitamento de ferramentas esse padrão aqui ajuda bastante eu tenho outros padrões também como ambassador tem uma porrada de formas que de
+
+89
+00:06:30.020 --> 00:06:36.200
+trabalhar com vários containers dentro do meu pódio ali para mim auxiliar mas o objetivo é esse
+
+90
+00:06:36.200 --> 00:06:47.560
+não é pegar toda a sua solução e colocar para rodar em um único pode dessa forma você tá fazendo da maneira errada você vai colocar o container principal
+
+91
+00:06:47.560 --> 00:06:53.140
+rodando no pode você pode criar containers auxiliares caso você precisa mas aqui no
+
+92
+00:06:53.140 --> 00:06:59.620
+início você vai utilizar realmente um container para cada pode certo bom legal então criei aqui
+
+93
+00:06:59.620 --> 00:07:08.020
+né entendi a definição do pode é nele que eu vou executar aqui os meus containers e está tudo certo.
+
+94
+00:07:08.200 --> 00:07:12.320
+Pô, eu vou conseguir rodar tudo, sempre que eu quiser fazer o deploy de uma aplicação,
+
+95
+00:07:12.440 --> 00:07:14.580
+eu crio um pod e vai funcionar de boa?
+
+96
+00:07:15.300 --> 00:07:18.160
+Não, também não é assim que funciona, porque o que acontece?
+
+97
+00:07:18.160 --> 00:07:25.900
+O pod, ele é o objeto que executa os containers, o papel dele é esse, pegar o container
+
+98
+00:07:25.900 --> 00:07:28.000
+e executar. Mas, quando a gente
+
+99
+00:07:28.000 --> 00:07:30.100
+fala em escalabilidade, quando a gente
+
+100
+00:07:30.100 --> 00:07:31.940
+fala em resiliência no nosso
+
+101
+00:07:31.940 --> 00:07:34.020
+ambiente, o pod não me
+
+102
+00:07:34.020 --> 00:07:35.980
+dá isso. Porque, caso eu
+
+103
+00:07:35.980 --> 00:07:37.980
+delete aqui o pod, caso eu pegue
+
+104
+00:07:37.980 --> 00:07:39.740
+esse pod aqui e elimine,
+
+105
+00:07:40.040 --> 00:07:42.140
+ou aconteça algo diferente
+
+106
+00:07:42.140 --> 00:07:43.800
+também. Caso o
+
+107
+00:07:43.800 --> 00:07:46.460
+nock e o clusteruster Kubernetes está ali.
+
+108
+00:07:46.540 --> 00:07:50.220
+Um dos nós que está rodando ali o pod no Cluster Kubernetes.
+
+109
+00:07:50.840 --> 00:07:53.920
+Ele cai ou perca a conexão ou algo do tipo.
+
+110
+00:07:54.320 --> 00:07:56.760
+Se o meu pod estiver sendo executado nesse nó.
+
+111
+00:07:57.380 --> 00:07:59.240
+Ele não vai ser recriado.
+
+112
+00:07:59.440 --> 00:08:01.920
+Então eu não tenho nem escalabilidade.
+
+113
+00:08:01.920 --> 00:08:06.540
+Porque eu não tenho a capacidade de criar réplicas ali do meu
+
+114
+00:08:06.540 --> 00:08:12.240
+pod e eu não tenho também a resiliência caso ele seja eliminado ele não vai ser recriado caso o
+
+115
+00:08:12.240 --> 00:08:19.740
+noc esteja executando ele também não vai criar um outro pod eu vou perder a execução ali eu vou
+
+116
+00:08:19.740 --> 00:08:26.200
+perder esse pod e não vai acontecer mais nada eu vou vou perder o meu processo, vai ter downtime, vai ter uma experiência ruim
+
+117
+00:08:26.200 --> 00:08:28.320
+para o usuário e você vai ter problemas.
+
+118
+00:08:28.520 --> 00:08:30.320
+Inclusive, tem um termo
+
+119
+00:08:30.320 --> 00:08:32.000
+para esse tipo de pod que é o
+
+120
+00:08:32.000 --> 00:08:34.100
+Naked Pod. Ah, Fabrício, então
+
+121
+00:08:34.100 --> 00:08:36.180
+eu nunca vou fazer a criação
+
+122
+00:08:36.180 --> 00:08:38.360
+de um Naked Pod, de um pod
+
+123
+00:08:38.360 --> 00:08:40.380
+sendo executado
+
+124
+00:08:40.380 --> 00:08:41.780
+de maneira independente?
+
+125
+00:08:42.200 --> 00:08:44.240
+Você pode sim, mas você
+
+126
+00:08:44.240 --> 00:08:46.720
+vai fazer isso quando você
+
+127
+00:08:46.720 --> 00:08:52.840
+quiser criar um processo para testar algo no seu curso e-cobert net executar uma operação muito
+
+128
+00:08:52.840 --> 00:08:57.880
+pontual principalmente quando a gente fala em troubleshooting resolução de problemas você criar
+
+129
+00:08:57.880 --> 00:09:03.220
+um pode para acessar o outro para fazer algum teste é válido você vai fazer isso bastante mas
+
+130
+00:09:03.220 --> 00:09:06.020
+para executar sua aplicação de forma escalável resiliente dessa forma, você vai fazer isso bastante. Mas para executar a sua aplicação de forma escalável e resiliente,
+
+131
+00:09:06.580 --> 00:09:08.180
+dessa forma você não vai fazer.
+
+132
+00:09:08.660 --> 00:09:11.540
+Mas antes da gente falar como resolver isso,
+
+133
+00:09:11.840 --> 00:09:15.940
+vamos ver na prática como criar um pod dentro do cluster Kubernetes.
+

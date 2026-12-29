@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.550
+Vamos começar aqui então a montar as nossas primeiras Queries. Mas antes, deixa eu voltar aqui para a tela onde eu coloquei aqui a anatomia de uma Query com o Prom Query. E eu falei no vídeo anterior que o ponto mais importante na hora de montar uma Query com o Prom Query é saber aí o seu Metric Selector, você saber
+
+2
+00:00:24.550 --> 00:00:52.990
+qual métrica você vai trabalhar nesse momento. E lembrando que eu tenho vários tipos diferentes de métrica. Eu tenho o counter, eu tenho o gaucho, eu tenho o histogram e por aí vai. Então, é claro que, dependendo do tipo de métrica, você vai fazer uma seleção, você vai fazer uma combinação diferente. Mas, a primeira coisa é definir qual é a métrica que você vai trabalhar. E, para isso, você precisa saber o nome da métrica que você vai trabalhar nesse exato momento.
+
+3
+00:00:52.990 --> 00:01:16.370
+Como é que você faz para saber qual é essa métrica? Qual o nome da métrica que você vai trabalhar? Primeiro passo, primeira dica, é olhar a documentação da ferramenta, da biblioteca que você está trabalhando para instrumentar a aplicação, o exporter que você vai utilizar e por aí vai. Você olhando a documentação, você vai ter acesso a quais métricas você pode trabalhar.
+
+4
+00:01:16.370 --> 00:01:45.160
+trabalhar e qual você vai utilizar naquele momento e qual é a função. Ah, Fabrício, mas eu não sei ou então não tá documentado, como é que eu faço para descobrir? Dá para você fazer isso consultando o endpoint que tem ali as métricas que você vai trabalhar. Então, por exemplo, a nossa aplicação aqui, eu posso vir aqui, ó, kubectl getall, né, para pegar aqui o endpoint da nossa aplicação, o endereço externo, tá aqui, ó,
+
+5
+00:01:45.160 --> 00:02:04.300
+e aí o que eu vou fazer eu vou abrir aqui o navegador pronto aqui ó navegador deixa eu só pegar aqui o ip externo e aí eu colocando aqui o ip para acessar a aplicação eu posso vir aqui e vir aqui em barra matrix
+
+6
+00:02:04.300 --> 00:02:33.460
+e aí eu tenho acesso direto ao endpoint da aplicação que está fornecendo as métricas para o Prometheus. É claro que aqui está aberto, tem como fazer as configurações para que não seja exposto publicamente. Mas esse cara aqui vai te dar as informações de algumas métricas que você pode utilizar. Então, por exemplo, se eu vir aqui e dar um CTRL F,
+
+7
+00:02:33.460 --> 00:02:51.310
+e colocar flask underscore http request underscore total ele vai me dar aqui o total de requests aqui que eu tô fazendo para essa aplicação
+
+8
+00:02:51.310 --> 00:03:20.460
+E aí, é claro que eu tenho aqui as labels que vão classificar aqui quais são os tipos de métricas, ou melhor, vai categorizar aqui as métricas desse request total. Então, por exemplo, aqui eu tenho a minha métrica de quantidade total de requests para método GET que retorna aqui o status 200. Aqui embaixo eu tenho aqui para método POST retornando aqui 405.
+
+9
+00:03:20.460 --> 00:03:26.870
+Aqui eu tenho o Pragete retornando 404 e por aí vai.
+
+10
+00:03:27.090 --> 00:03:54.700
+eu vou conseguir ver as métricas separadas aqui e agrupadas pelas labels. Mas, nesse exato momento aqui agora, o que importa é o nome da métrica. Então, eu posso pegar aqui o nome da métrica. Aqui junto, ele vem também aqui com algumas informações falando o que é exatamente o número total de requisições HTTP e ele fala também qual é o tipo. O tipo aqui, no caso, é o counter. Então, ele vai sempre incrementando.
+
+11
+00:03:54.810 --> 00:04:16.990
+Então agora eu posso vir aqui no Prometheus, deixa eu até pegar aqui o endpoint, que eu acabei fechando aqui a janela, cubectl, get all, "-n monitoramento", e aí eu vou conseguir pegar aqui a tela de consulta do Prometheus. Vou pegar aqui o IP, beleza.
+
+12
+00:04:17.360 --> 00:04:39.330
+colocar aqui e aí eu vou ter aqui a tela do Prometheus para fazer essa consulta que a gente já viu aqui como é que é essa interface carregar aqui pronto aqui ó a minha interface de consulta eu vou pegar aquela métrica até aqui do lado certo aqui
+
+13
+00:04:39.800 --> 00:05:04.950
+e vou colar aqui e vou colocar. Lembrando, eu só fiz isso de lá no barra metrics e tudo mais, porque eu quis consultar qual o nome da métrica, mas se tiver na documentação, você pega aqui, coloca a métrica e vai funcionar. Inclusive, se você estiver escrevendo aqui e der um contraspaço, olha lá, ele tem um autocomplete, o Prometheus vai fazer aqui um autocomplete para você. E aí, executa aqui, beleza.
+
+14
+00:05:04.950 --> 00:05:25.530
+E aí retorna as minhas métricas categorizadas aqui pelas labels que vão fazer parte dessa métrica. Se você reparar, no barra metrics, ele só tem aqui esse método GET e o status 200. O que acontece? Quando o Prometheus pega essas métricas, ele também coloca informações
+
+15
+00:05:25.530 --> 00:05:47.070
+dele que faz parte do processo de Scrap e dependendo do ambiente que você está executando. A gente vai entrar mais a fundo nisso mais para frente quando a gente falar especificamente sobre Labels. Mas se você reparar, eu tenho aqui o status que estava lá na minha métrica no barra metrics e eu tenho também aqui o método Get.
+
+16
+00:05:47.070 --> 00:06:14.230
+Esses outros caras aqui, quem adicionou isso foi o próprio Prometheus. Então aqui, o nome da aplicação, a instância que está sendo executada, que pegou as métricas, no caso o pod, em qual node esse cara está rodando, o namespace e por aí vai. O nome do pod também. Então você vê que ele enriquece com informações do ambiente ou outras que você configura ali.
+
+17
+00:06:14.230 --> 00:06:32.220
+no Prometheus. De novo, a gente vai ver isso depois, mas só para você entender aqui o cenário. E o resultado dessa métrica aqui, agrupada e separada pelas labels, vai formar aqui os registros dessa minha métrica. Então tem aqui a métrica
+
+18
+00:06:32.220 --> 00:06:59.700
+Flash HTTP Request Total da aplicação e eCommerce App com essa instância, com esse job, com esse namespace e por aí vai com o valor de 4. No caso aqui, HTTP status e no caso método GET. E aí vai aparecer também aqui o POST e tudo mais. Mas cada um desses registros aqui de métricas vai retornar para mim um valor único, vai retornar para mim
+
+19
+00:06:59.700 --> 00:07:16.010
+um valor numérico que vai ser a minha métrica, que vai ser um registro único. Esse único registro é a métrica nesse exato momento, no tempo atual, o último registro dessa métrica é esse valor aqui.
+
+20
+00:07:16.010 --> 00:07:39.230
+Esse formato de registro nós chamamos de instante vector, momento instante, ou melhor, vetor nesse exato instante. É mais ou menos assim, certo? E aí, eu consigo também pegar esse registro de métricas de períodos lá atrás, voltar um pouquinho no tempo, mas a gente vai ver isso daqui a pouquinho.
+
+21
+00:07:39.230 --> 00:08:05.090
+mas esse registro aqui é o momento exato, é o meu instant vector. E aí, aqui na interface do Prometheus, eu consigo visualizar em formato de tabela, visualizando dessa forma, ou posso ver também nesse formato aqui de gráfico, ele vai mostrando aqui para mim as informações, você vê que ele está oscilando, cada registro tem aqui o seu valor e ele vai mostrando aqui nesse gráfico.
+
+22
+00:08:05.090 --> 00:08:24.000
+a interface é meio feia na verdade é bem feinha né mas calma a gente vai ver depois como melhorar isso utilizando o grafana e tudo mais mas para você visualizar aqui num primeiro momento para você consultar os seus dados vai atender numa boa mas você consegue ver aqui ó o valor e aqui o momento
+
+23
+00:08:24.000 --> 00:08:44.220
+na linha do tempo certo beleza voltando aqui na tabela eu consigo ver todas essas informações eu tenho aqui praticamente todos os registros dessa métrica mas putz cara não é sempre que eu quero ver todos os registros aqui é como se eu tivesse fazendo um select asterisco from
+
+24
+00:08:44.220 --> 00:09:05.750
+uma tabela. Eu quero, na verdade, filtrar esses dados de métricas. Eu quero filtrar aqui essa minha métrica. Por exemplo, digamos que eu queira aqui pegar as métricas só de status code 200. Cara, eu só quero os registros, só quero os requests que retornaram sucesso.
+
+25
+00:09:05.750 --> 00:09:31.860
+que deu bom, que retornou aqui da maneira correta. Eu posso filtrar utilizando aqui o Label Selector, que é essa outra parte aqui da anatomia de uma Query com o Prom Query. Eu tenho o Metric Selector, que é o nome aqui da minha métrica, e eu tenho o Label Selector que vai fazer esse filtro. E aí, para fazer isso, eu vou colocar aqui ó,
+
+26
+00:09:31.860 --> 00:10:01.070
+entre chaves os elementos que eu quero filtrar sempre baseado em label sempre baseado em elementos chave e o valor então aqui no caso eu quero o status 200 você vê que tem até aqui ó o autocomplete camarada que me ajudando e como eu quero filtrar pelo status 200 eu vou botar aqui que eu quero o status que é a chave com o valor de igualdade
+
+27
+00:10:01.070 --> 00:10:18.530
+que vai ser aqui ó o 200 então nesse caso aqui eu tô montando um filtro utilizando o label selector baseado em igualdade porque eu tô utilizando aqui ó o igual se eu executar esse cara agora a lá ó ele vai filtrar
+
+28
+00:10:18.530 --> 00:10:39.950
+só os status 200 certo porque eu quero mudar isso não quero aqui o 200 eu quero utilizar aqui diferente ou não igual eu vou colocar a exclamação e o igual e aí nesse momento ele vai selecionar utilizando aqui valores diferentes do status code de 200
+
+29
+00:10:39.950 --> 00:10:58.700
+vai trabalhar com 404, com 400, com 500 e por aí vai. Se eu executar de novo aqui, status 404, 304, 302 e por aí vai. E aí eu vou ter aqui as métricas de cada um desses registros, certo? E aí,
+
+30
+00:10:58.700 --> 00:11:18.040
+Além desse igual e esse diferente, eu posso também fazer aqui uma consulta baseada em expressão regular. Digamos que eu quero pegar aqui não só um status 200 exato ou diferente de 200, eu quero trabalhar aqui com uma variação de status.
+
+31
+00:11:18.040 --> 00:11:47.470
+Eu quero trabalhar com todos os status codes que me retornam positivo, que me retornam aqui um valor correto. A gente sabe que quando a gente trabalha com requisições HTTP, todos os status codes que estão ali no range de 200, 201, 202, 203, eles representam retorno com sucesso. Então, colocar aqui simplesmente 200 não está correto. Eu posso utilizar aqui para isso,
+
+32
+00:11:47.470 --> 00:12:09.050
+um regex pegando aqui ó dessa forma utilizando aqui ó o igual aqui e esse tio aqui eu posso colocar que eu quero retornar todos os http status que estejam aqui nesse range de 200 e eu posso colocar aqui inclusive ó utilizando regex
+
+33
+00:12:09.050 --> 00:12:30.920
+ou 400 que estejam aqui no range de 400 401 402 403 e por aí vai se eu executar ele vai mostrar para mim a 404 200 deixa eu ver aqui ó 405 então eu consigo montar baseado em igualdade diferença igualdade baseado em um rejex ou também
+
+34
+00:12:30.920 --> 00:12:54.660
+diferença baseado num regex que aí eu coloco aqui executo e ele vai retornar aqui pra mim mas de novo esse cara aqui esse tipo de query vai retornar sempre pra mim um instante vector entrando por igualdade por diferença por igualdade do regex e também por diferença do regex mas tem alguns momentos
+
+35
+00:12:54.660 --> 00:13:10.050
+que eu preciso lidar com uma amostragem de um período de tempo. Por exemplo, eu quero saber aqui como é que tá a quantidade de requests por segundo aqui da minha aplicação baseado
+
+36
+00:13:10.050 --> 00:13:27.030
+nos últimos 5 minutos que a minha aplicação está em execução. Utilizar o Instant Vector não vai me ajudar, porque eu preciso de uma amostragem de valores.
+
+37
+00:13:27.030 --> 00:13:56.960
+todas as métricas que foram geradas nesse período de cinco minutos. E aí, para isso, eu preciso trabalhar com o Range Vector. O Range Vector vai me dar essa amostragem de métrica baseado em um determinado período aqui, em um determinado momento. Então, como é que eu faço para criar o meu Range Vector? Eu vou pegar aqui uma métrica. Deixa eu pegar ela aqui. Eu vou pegar essa métrica aqui.
+
+38
+00:13:56.960 --> 00:14:12.050
+Vou colar aqui. Eu tenho o flash HTTP REQUEST DURATION SECOND COUNT. Esse cara vai pegar pra mim a quantidade de requisições feitas até esse momento no meu portal.
+
+39
+00:14:12.050 --> 00:14:42.040
+ele vai retornar para mim o app commerce, a instância, o job, o método HTTP e diferente da métrica anterior, ele traz para mim aqui também o PATH, que é o caminho que eu executei. Ele me dá também aqui o status code, que no caso é o 200, mas ele me dá aqui o endereço também da minha aplicação, o endpoint da aplicação. Aqui no caso, chamando CSS, JavaScript e por aí vai. E aí esse cara vai retornar a mesma métrica.
+
+40
+00:14:42.040 --> 00:15:02.190
+é um instante vector para eu trabalhar com o range vector pegando aqui a mostragem de um determinado período eu vou adicionar aqui ó o abre e fecha colchetes igualzinho eu mostrei aqui na anatomia de uma query com o pronquer aqui ó
+
+41
+00:15:02.190 --> 00:15:17.370
+Aqui eu tenho o que vai determinar o Range Vector. Entre colchetes, coloco um período e ele vai retornar para mim essa amostragem. Então, aqui no caso, eu vou abrir e fechar colchetes, dentro dele eu vou colocar um determinado período
+
+42
+00:15:17.370 --> 00:15:37.030
+para ele coletar esses dados e aí eu posso colocar baseado em segundos baseado em minutos baseados em horas e por aí vai aqui no caso vou colocar por minuto vou botar aqui ó 10 minutos se eu executar olha só como é que muda o resultado ele mostra para mim a minha métrica aqui ó
+
+43
+00:15:37.030 --> 00:16:02.280
+agrupada pelas labels, categorizada aqui pelas labels. Só que, ao invés dele trazer um único resultado, trazer para mim aqui o Instant Vector, ele vai retornar para mim diversos registros de métricas. Essas aqui, esses dados aqui, são as amostragens nesse determinado período. Então, se você olhar aqui, eu botei 10 minutos, então,
+
+44
+00:16:02.280 --> 00:16:25.620
+Se eu contar aqui, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, eu tenho aqui as 10 últimas métricas nesse período de 10 minutos. E aí, fazendo um cálculo aqui de cabeça, fazendo uma conta de padaria, você vê que ele coleta os dados, ele coleta as métricas a cada 1 minuto.
+
+45
+00:16:25.620 --> 00:16:46.840
+E aí, onde que eu vou configurar essa amostragem? Como é que eu vou diminuir ou aumentar esses registros no Scrap Interval? Então, a quantidade de registros aqui vai depender do Scrap Interval que a gente viu lá na configuração do Prometheus.
+
+46
+00:16:46.840 --> 00:17:07.550
+Então quanto mais longo, quanto maior vai ser aqui o Scrap Interval, menores registros eu vou ter. E quanto menos for o tempo do Scrap Interval, quanto mais rápido ele for lá periodicamente coletar, eu vou ter mais registros. É óbvio que isso impacta na minha precisão aqui quando eu trabalho.
+
+47
+00:17:07.550 --> 00:17:37.050
+com o Range Vector. E aí você pode estar pensando, pô Fabrício, qual é o valor correto que eu vou colocar aqui no Scrap Interval para ter o Range Vector? Depende. Você vai ter que escolher a precisão e também ali a performance. Porque quanto mais vezes ele for lá coletar, também vai impactar na performance do Prometheus e até também da aplicação. Então, cara, isso depende. Não existe ali uma conta exata do que você vai utilizar. Você tem que decidir aí com a sua equipe e
+
+48
+00:17:37.050 --> 00:18:05.680
+quanto você quer de precisão nos seus dados de métricas, mas o Scrap Interval vai afetar aqui diretamente. Se eu colocar aqui, por exemplo, 5 minutos, ele vai trazer aqui para mim, no caso, 1, 2, 3, 4 registros. Ele não está contando aqui o último registro, mas vamos botar aqui 6 minutos. Ele vai pegar aqui, 1, 2, 3, 4, 5. Enfim, ele não está contando aqui o último registro.
+
+49
+00:18:05.680 --> 00:18:32.300
+Mas, cara, você vê que isso aqui interfere. Ah, na verdade aqui é porque ele só pegou, nesse caso aqui, deve ter uma outra instância e aí ele só pegou esse único registro. Tem que considerar também a quantidade de registros já coletados. Provavelmente o meu cluster criou uma nova instância aqui nesse momento. Beleza? Mas, enfim, isso daí vai gerar esse impacto.
+
+50
+00:18:32.300 --> 00:18:49.540
+E aí, quando você vai utilizar o range vector? Quando você quiser saber a média de um determinado período, quando você quiser saber a quantidade de chamadas por segundo, quando você quiser analisar se teve um aumento na métrica ou se teve uma redução.
+
+51
+00:18:49.540 --> 00:19:09.390
+Então, quando você quiser fazer comparações baseadas em amostragem, você vai utilizar o Range Vector. E, é claro, se a gente colocar aqui no gráfico, ele dá erro porque ele fala, cara, para você visualizar com gráfico, você não pode trabalhar com Range Vector, você tem que trabalhar com Instant Vector.
+
+52
+00:19:09.390 --> 00:19:25.130
+Pô Fabrício, mas aí como é que eu faço para pegar esse Range Vector e trabalhar ele gerando aqui um único valor, para eu ter esses dados de média, quantidade de chamadas? Tudo isso a gente vai fazer utilizando aqui as funções
+
+53
+00:19:25.130 --> 00:19:49.180
+E aí eu tenho diversas funções para isso que a gente vai começar a ver aqui nos próximos vídeos. Mas é importante você saber nesse momento que eu tenho o Instant Vector e o Range Vector e onde eu vou utilizar cada um deles. Agora, vamos avançar um pouquinho mais e entender como eu faço para navegar aqui na linha do tempo em relação aos dados de cada query.
+

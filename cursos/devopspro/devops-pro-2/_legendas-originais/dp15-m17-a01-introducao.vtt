@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Bom, sabemos que os pods são efêmeros, eles nascem e morrem ali com muita velocidade.
+
+2
+00:00:06.340 --> 00:00:13.900
+E quando nós trabalhamos com aplicações stateless, ou seja, aplicações que não guardam estado, isso é bem tranquilo.
+
+3
+00:00:14.440 --> 00:00:25.620
+Só que o problema começa a surgir quando eu trabalho com aplicações stateful, ou seja, que guardam estado. Por exemplo, MongoDB,
+
+4
+00:00:26.060 --> 00:00:26.500
+sei lá,
+
+5
+00:00:28.460 --> 00:00:29.020
+storage de arquivo,
+
+6
+00:00:30.220 --> 00:00:31.960
+qualquer aplicação que armazena dado
+
+7
+00:00:31.960 --> 00:00:33.980
+é um problema quando
+
+8
+00:00:33.980 --> 00:00:35.960
+se trata dos pods, porque
+
+9
+00:00:35.960 --> 00:00:38.280
+são efêmeros, vão nascer e morrer
+
+10
+00:00:38.280 --> 00:00:40.520
+e eu vou sempre perder esse dado.
+
+11
+00:00:41.120 --> 00:00:41.900
+A não ser
+
+12
+00:00:41.900 --> 00:00:43.560
+que eu trabalhe com volume.
+
+13
+00:00:43.800 --> 00:00:47.320
+Para trabalhar com volume no Kubernetes é diferente
+
+14
+00:00:47.320 --> 00:00:54.580
+do Docker que você tem lá apenas que setar o mount diretamente no container. Existem mais objetos
+
+15
+00:00:54.580 --> 00:01:01.420
+envolvidos aqui no Kubernetes. O primeiro deles eu tenho que me preocupar com o volume. Qual o volume
+
+16
+00:01:01.420 --> 00:01:06.800
+que eu vou utilizar? Eu tenho uma infinidade de volumes na documentação do Kubernetes.
+
+17
+00:01:07.380 --> 00:01:12.940
+Aqui no site do Kubernetes, eu tenho aqui a lista de tipos de volume que eu posso utilizar.
+
+18
+00:01:12.940 --> 00:01:21.440
+Eu posso utilizar o Elastic Block Storage, posso utilizar o Edge Disk, Edge Refile, posso utilizar o ConfigMap.
+
+19
+00:01:21.740 --> 00:01:26.040
+Isso aí, eu posso pegar lá as configurações que eu coloquei no config map.
+
+20
+00:01:26.280 --> 00:01:29.640
+E utilizar como arquivo direto no meu pod.
+
+21
+00:01:29.820 --> 00:01:30.580
+Sem problema nenhum.
+
+22
+00:01:30.860 --> 00:01:32.700
+Esse caso aqui, o empty dir.
+
+23
+00:01:32.980 --> 00:01:34.760
+Ele é um pouquinho diferente.
+
+24
+00:01:34.760 --> 00:01:39.620
+Porque, na verdade, o empty dir é um arquivo, um diretório.
+
+25
+00:01:39.800 --> 00:01:43.120
+Na verdade, que é criado temporariamente.
+
+26
+00:01:43.660 --> 00:01:47.080
+Então, quando o pod morre, ele também vai embora.
+
+27
+00:01:47.440 --> 00:01:50.380
+Mas por que você vai utilizar o emptyD?
+
+28
+00:01:50.580 --> 00:01:54.200
+Lembra que eu falei sobre casos em que eu trabalho com um sidecar
+
+29
+00:01:54.200 --> 00:01:57.720
+onde eu tenho um container principal e um container auxiliar,
+
+30
+00:01:57.880 --> 00:01:59.300
+por exemplo, coletando log?
+
+31
+00:01:59.300 --> 00:02:03.940
+Eu posso compartilhar um volume emptyD entre eles
+
+32
+00:02:03.940 --> 00:02:09.820
+para poder compartilhar alguma informação, algum arquivo de log, algo desse tipo.
+
+33
+00:02:10.040 --> 00:02:12.440
+Então, eu posso utilizar nessas abordagens.
+
+34
+00:02:12.440 --> 00:02:17.280
+Eu tenho o host path, que na verdade ele mapeia um diretório ali do meu nó,
+
+35
+00:02:17.440 --> 00:02:20.980
+do Cluster Kubernetes, o nó que está executando aquele pod.
+
+36
+00:02:21.520 --> 00:02:25.600
+Eu tenho o NFS, que é o Network File System,
+
+37
+00:02:25.840 --> 00:02:27.760
+que é um porrado aqui, tem várias opções.
+
+38
+00:02:28.220 --> 00:02:33.200
+Então, o volume nada mais é do que onde eu estou armazenando os meus dados.
+
+39
+00:02:33.860 --> 00:02:37.620
+Mas, para representar o volume no cluster Kubernetes,
+
+40
+00:02:38.200 --> 00:02:41.560
+eu tenho o persistent volume, o PV.
+
+41
+00:02:41.560 --> 00:02:46.900
+A configuração do persistent volume é mais ou menos dessa forma. Esse é um exemplo de
+
+42
+00:02:46.900 --> 00:02:53.600
+arquivo que eu configuro o persistent volume. Nada muito diferente do que a gente já viu. Eu coloco
+
+43
+00:02:53.600 --> 00:03:02.240
+lá o persistent volume, o kind, o nome no metadata e na especificação eu seto a capacidade, que é a
+
+44
+00:03:02.240 --> 00:03:05.800
+capacidade desse storage, quanto que ele aguenta armazenar,
+
+45
+00:03:05.980 --> 00:03:13.480
+no caso aí do exemplo, 5 GB. Eu tenho o Volume Mode, que no caso o default é File System.
+
+46
+00:03:13.820 --> 00:03:20.940
+Eu tenho o Access Mode, que no caso pode ser Read Write 11, que ele pode ter leitura e
+
+47
+00:03:20.940 --> 00:03:26.060
+escrita por apenas um nó do Cluster Kubernetes eu tenho Read Only Many
+
+48
+00:03:26.060 --> 00:03:29.940
+que pode ser lido por qualquer nó do Cluster Kubernetes
+
+49
+00:03:29.940 --> 00:03:31.960
+por mais de um nó do Cluster Kubernetes
+
+50
+00:03:31.960 --> 00:03:34.520
+e o Read Write Many
+
+51
+00:03:34.520 --> 00:03:39.000
+que pode ser lido e escrito por mais de um nó
+
+52
+00:03:39.000 --> 00:03:42.920
+então eu tenho aí essas três opções
+
+53
+00:03:42.920 --> 00:03:47.040
+depois eu tenho o President Volume Reclaim Policy,
+
+54
+00:03:47.640 --> 00:03:51.100
+que é o que eu vou fazer com esse cara
+
+55
+00:03:51.100 --> 00:03:54.360
+depois que eu deixo de utilizar.
+
+56
+00:03:54.900 --> 00:03:56.960
+Depois que eu deixo de utilizar esse volume,
+
+57
+00:03:57.100 --> 00:03:59.420
+qual o comportamento que eu espero
+
+58
+00:03:59.420 --> 00:04:01.740
+assim que eu paro de usar esse volume.
+
+59
+00:04:01.740 --> 00:04:05.520
+Eu tenho o Retain, que vai, no caso,
+
+60
+00:04:05.820 --> 00:04:08.020
+reter esse volume. É muito utilizado,
+
+61
+00:04:08.080 --> 00:04:09.780
+por exemplo, banco de dados, que eu não posso
+
+62
+00:04:09.780 --> 00:04:11.640
+perder esse dado de jeito nenhum. Então,
+
+63
+00:04:12.220 --> 00:04:13.920
+putz, deletei lá o
+
+64
+00:04:13.920 --> 00:04:15.840
+uso desse
+
+65
+00:04:15.840 --> 00:04:17.780
+volume. Não estou mais
+
+66
+00:04:17.780 --> 00:04:19.820
+utilizando. Esse volume vai
+
+67
+00:04:19.820 --> 00:04:21.920
+continuar lá, mesmo não sendo
+
+68
+00:04:21.920 --> 00:04:24.200
+mais utilizado. Eu tenho o DELETE,
+
+69
+00:04:24.420 --> 00:04:26.840
+que, no caso, ele deleta o volume
+
+70
+00:04:26.840 --> 00:04:35.240
+então eu deixo de utilizar ele vai lá deleta e eu tenho recycle o recycle ele basicamente faz
+
+71
+00:04:35.240 --> 00:04:42.380
+um remount quando é dispensado o volume aí se eu for utilizar novamente ele vai lá e dá um remount
+
+72
+00:04:42.380 --> 00:04:46.780
+no volume eu tenho o storage class name que eu
+
+73
+00:04:46.780 --> 00:04:52.600
+tenho que declarar um storage class a gente vai ver mais na frente que é o storage class em detalhes
+
+74
+00:04:52.600 --> 00:04:59.920
+eu posso precisar passar algumas opções de montagem no caso ele tá passando alguns parâmetros de
+
+75
+00:04:59.920 --> 00:05:06.660
+montagem que eu tô utilizando NFS e embaixo tá declarando ali que está utilizando o NFS passando
+
+76
+00:05:06.660 --> 00:05:16.200
+o path do diretório do servidor NFS e o endereço do servidor. Então esse é o persistent volume.
+
+77
+00:05:16.200 --> 00:05:26.620
+Com o persistent volume criado eu preciso ter o objeto que vai definir o uso desse volume e vai fazer a ligação do volume com o meu pod.
+
+78
+00:05:27.020 --> 00:05:33.020
+E esse cara se chama persistent volume claim, porque ele solicita o uso do volume,
+
+79
+00:05:33.140 --> 00:05:35.400
+ele faz a solicitação do uso do volume.
+
+80
+00:05:36.140 --> 00:05:42.300
+Então, quem vai linkar o volume com o meu pod é o persistent volume claim.
+
+81
+00:05:42.500 --> 00:05:46.780
+Aqui eu tenho um exemplo do persistent volume claim. Eu tenho aí a declaração do meuente volume claim aqui eu tenho um exemplo do persistente volume claim eu tenho aí
+
+82
+00:05:46.780 --> 00:05:52.660
+a declaração do meu persistente volume claim no caso eu tenho aí o kind persistente volume claim
+
+83
+00:05:52.660 --> 00:06:00.340
+eu tenho metadata o nome aí tá my claim é o nome do persistente volume claim o access mode onde eu
+
+84
+00:06:00.340 --> 00:06:06.280
+digo olha o que que eu preciso que esse volume atenda? No caso, sei lá, read-write 11.
+
+85
+00:06:06.960 --> 00:06:13.020
+Pô, mas se eu tiver só volumes lá no meu cluster Kubernetes declarados
+
+86
+00:06:13.020 --> 00:06:16.360
+que são read-write many, não tem problema.
+
+87
+00:06:16.360 --> 00:06:19.540
+Read-write many, um volume read-write many,
+
+88
+00:06:19.880 --> 00:06:23.280
+atende a necessidade de read-write 11.
+
+89
+00:06:23.560 --> 00:06:25.800
+Mas o inverso já não acontece.
+
+90
+00:06:25.960 --> 00:06:30.340
+Então, se eu solicitar um volume que seja read write many,
+
+91
+00:06:30.480 --> 00:06:34.060
+e eu só tiver volumes que seja read write onse,
+
+92
+00:06:34.520 --> 00:06:39.580
+eu não vou ter esse volume, eu não vou conseguir utilizar o persistent volume claim.
+
+93
+00:06:40.080 --> 00:06:41.780
+O volume mode, mesma coisa.
+
+94
+00:06:42.320 --> 00:06:46.160
+Resource, eu coloco o quanto que eu preciso de storage.
+
+95
+00:06:46.300 --> 00:06:47.780
+Por isso que eu coloco aqui o request.
+
+96
+00:06:48.200 --> 00:06:50.700
+E é o mesmo princípio do access mode.
+
+97
+00:06:51.000 --> 00:06:54.640
+Se eu tiver lá um storage que atenda esse requisito ou mais,
+
+98
+00:06:55.020 --> 00:06:56.400
+eu vou utilizar esse storage.
+
+99
+00:06:56.400 --> 00:07:01.400
+Caso não tenha, eu vou ficar ali aguardando esse volume ser criado.
+
+100
+00:07:02.380 --> 00:07:05.640
+O storage class name, a gente vai ver logo em seguida,
+
+101
+00:07:05.980 --> 00:07:10.860
+e o Selector, porque eu também posso colocar labels no meu volume
+
+102
+00:07:10.860 --> 00:07:14.260
+e fazer essa seleção com labels e match labels,
+
+103
+00:07:14.260 --> 00:07:20.240
+assim como a maioria dos objetos que nós vimos aí utilizando o Kubernetes.
+
+104
+00:07:20.540 --> 00:07:23.840
+Trabalhar com o volume no Kubernetes pode ser feito de duas formas.
+
+105
+00:07:24.320 --> 00:07:29.880
+Pode ser feito de forma estáticaica onde o administrador do cluster kubernetes vai lá e declara o
+
+106
+00:07:29.880 --> 00:07:35.580
+volume e cria o persistente volume para aquele volume que foi criado ou eu posso
+
+107
+00:07:35.580 --> 00:07:40.920
+fazer isso de forma dinâmica eu posso ter algum serviço de alocação dinâmica
+
+108
+00:07:40.920 --> 00:07:48.040
+de storage por exemplo o disk ele vai lá e aloca dinamicamente para essas
+
+109
+00:07:48.040 --> 00:07:55.240
+alocações dinâmicas eu utilizo o Stories de classe normalmente quando você já tá utilizando um
+
+110
+00:07:55.240 --> 00:08:01.960
+Kubernetes as acesse você já tem ali as opções de Stories de classe para utilizar e a diferença é
+
+111
+00:08:01.960 --> 00:08:06.060
+você não cria persistente volume ali no objeto com manifesto.
+
+112
+00:08:06.060 --> 00:08:14.760
+Você utiliza o persistent volume claim apontando para o storage class e ele vai lá e cria dinamicamente.
+
+113
+00:08:15.200 --> 00:08:27.680
+No caso ali, quando a gente declara um persistent volume, você coloca ali um storage class para fazer o bind com persistent volume claim, isso é muito comum, mas você pode
+
+114
+00:08:27.680 --> 00:08:33.740
+utilizar um storage class dinâmico, seu provedor de nuvem, ou até instalar um, você pode fazer isso
+
+115
+00:08:33.740 --> 00:08:39.920
+também, e ele vai criar dinamicamente os seus persistent volumes. Eu tenho aqui a declaração
+
+116
+00:08:39.920 --> 00:08:45.540
+do objeto de storage class, no caso estou utilizando o edgeifier, e eu coloco os parâmetros ali da minha conta.
+
+117
+00:08:46.120 --> 00:08:50.680
+O fluxo é mais ou menos o seguinte quando eu estou utilizando o volume.
+
+118
+00:08:51.320 --> 00:08:59.140
+Eu tenho o meu volume, que no caso pode ser um NFS, pode ser um host pass, enfim, várias opções.
+
+119
+00:08:59.740 --> 00:09:05.820
+Eu crio um persistent volume e eu um persistente volume claim logo em seguida
+
+120
+00:09:05.820 --> 00:09:12.840
+solicitando o uso desse volume e lá no meu pod eu faço a declaração de uso desse persistente
+
+121
+00:09:12.840 --> 00:09:20.040
+volume claim dentro do container eu vou lá e monto esse volume quando eu trabalho com
+
+122
+00:09:20.040 --> 00:09:26.780
+volumes dinâmicos eu tenho lá o persistente volume claim apontando para o storage class e esse
+
+123
+00:09:26.780 --> 00:09:33.080
+criando o precedente volume e o volume logo em seguida então agora que você sabe os objetos que
+
+124
+00:09:33.080 --> 00:09:40.400
+estão envolvidos ali no uso de volume no kubernetes tá na hora da gente começar a criar ali o volume
+
+125
+00:09:40.400 --> 00:09:47.540
+para trabalhar com o mongo DB na nossa aplicação sem perder os dados lá que eu persistir
+

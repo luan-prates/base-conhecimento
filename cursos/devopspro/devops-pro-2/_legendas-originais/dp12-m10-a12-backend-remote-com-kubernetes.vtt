@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.880
+Então, aqui eu utilizei o Postgre, certo?
+
+2
+00:00:05.480 --> 00:00:09.000
+Agora, eu quero mostrar para você uma outra forma.
+
+3
+00:00:09.340 --> 00:00:11.600
+Eu vou utilizar o Kubernetes.
+
+4
+00:00:12.100 --> 00:00:15.860
+Eu vou utilizar o recurso de Secret do Kubernetes
+
+5
+00:00:15.860 --> 00:00:19.760
+para armazenar o estado do meu projeto Terraform.
+
+6
+00:00:20.040 --> 00:00:22.360
+Então, agora eu vou vir aqui.
+
+7
+00:00:23.460 --> 00:00:30.000
+Vou dar um clear aqui terraform destroy certo
+
+8
+00:00:30.000 --> 00:00:41.720
+vou dar um destroy aqui yes certo deletei aqui e agora eu vou utilizar como eu disse o
+
+9
+00:00:41.720 --> 00:00:45.880
+kubernetes seguindo aqui na documentação aqui ó eu
+
+10
+00:00:45.880 --> 00:00:50.320
+tenho também o kubernetes e olha aqui um ponto muito importante que tem na
+
+11
+00:00:50.320 --> 00:00:53.560
+documentação também e que você tem que estar atento
+
+12
+00:00:53.560 --> 00:00:59.980
+aqui ó ele diz que esse back-end é limitado pelo tamanho máximo do secret
+
+13
+00:00:59.980 --> 00:01:08.740
+que é um mega ou seja o secret ele não pode ter um tamanho maior que 1 MB.
+
+14
+00:01:09.080 --> 00:01:11.580
+Isso é por conta da restrição do ETCD,
+
+15
+00:01:11.860 --> 00:01:13.420
+não tem nada a ver com Terraform.
+
+16
+00:01:13.660 --> 00:01:15.380
+É uma restrição do Kubernetes.
+
+17
+00:01:15.500 --> 00:01:18.560
+Se você trabalha com Secrets maiores que 1 MB,
+
+18
+00:01:18.660 --> 00:01:21.040
+você também não consegue no Kubernetes,
+
+19
+00:01:21.440 --> 00:01:23.800
+diretamente por conta do ETCD.
+
+20
+00:01:24.180 --> 00:01:28.220
+Então, não adianta fazer alteração direto
+
+21
+00:01:28.220 --> 00:01:34.100
+no terraform porque isso é uma restrição do kubernetes mas você pode utilizar numa boa
+
+22
+00:01:34.100 --> 00:01:50.500
+seguindo ali e tendo ciência dessa restrição certo então aqui no caso eu já tenho um cluster kubernetes aqui ó que é o que eu criei aqui ó k8s-aula eu vou fazer o
+
+23
+00:01:50.500 --> 00:02:14.000
+seguinte eu vou fazer o download aqui do config certo vou abrir aqui o meu lá para o kubiconfig, deixa eu abrir aqui o arquivo .kubiconfig e vai
+
+24
+00:02:14.000 --> 00:02:17.600
+abrir aqui para mim, eu vou alterar, certo?
+
+25
+00:02:17.600 --> 00:02:34.060
+Aqui apontando para o cluster kubernetes, se eu executar aqui, kubectl cluster info, eu tenho aqui os dados do cluster Kubernetes que eu estou utilizando.
+
+26
+00:02:34.740 --> 00:02:36.940
+kubectl get secrets.
+
+27
+00:02:38.080 --> 00:02:39.760
+Não tenho nenhum secret.
+
+28
+00:02:40.080 --> 00:02:42.340
+Vou fazer a alteração aqui.
+
+29
+00:02:42.920 --> 00:02:47.920
+Agora, deixa eu voltar aqui na documentação eu vou fazer o seguinte vou
+
+30
+00:02:47.920 --> 00:02:58.780
+copiar aqui o conteúdo e vou colocar aqui ó trocar kubernetes aqui no caso config path eu vou colocar
+
+31
+00:02:58.780 --> 00:03:05.940
+o ponto kub barra config que é onde está o meu arquivo de configuração o arquivo que eu vou utilizar para
+
+32
+00:03:05.940 --> 00:03:12.960
+acessar o cluster kubernetes e aqui eu vou botar um suffix não suffixo do meu secret pode ser state
+
+33
+00:03:12.960 --> 00:03:29.140
+pode ser aqui estado pode ser o que eu quiser aqui tá então vou alterar e vou executar aqui o Terraform Elite novamente. Aqui eu tenho que executar o Migrate State.
+
+34
+00:03:29.960 --> 00:03:31.780
+Ele vai mudar aqui para mim.
+
+35
+00:03:32.080 --> 00:03:32.400
+Ok.
+
+36
+00:03:33.260 --> 00:03:33.940
+Beleza.
+
+37
+00:03:33.940 --> 00:03:38.120
+E agora eu vou aplicar o Terraform Apply.
+
+38
+00:03:39.640 --> 00:03:39.960
+Olha lá.
+
+39
+00:03:40.000 --> 00:03:42.020
+Ele me mostra aqui a alteração.
+
+40
+00:03:42.120 --> 00:03:42.680
+Beleza.
+
+41
+00:03:42.600 --> 00:03:43.360
+ele me mostra aqui a alteração, beleza?
+
+42
+00:03:43.340 --> 00:03:43.620
+Olha lá.
+
+43
+00:03:43.660 --> 00:03:44.960
+Ele já criou aqui para mim.
+
+44
+00:03:44.960 --> 00:03:45.380
+Olha lá, ele já criou aqui para mim.
+
+45
+00:03:46.900 --> 00:03:47.720
+E se eu olhar aqui agora,
+
+46
+00:03:52.680 --> 00:03:55.420
+executar aqui o kubectl get secret,
+
+47
+00:03:56.860 --> 00:03:56.940
+olha lá, eu tenho aqui,
+
+48
+00:04:01.680 --> 00:04:05.960
+tf state default estado, certo? Eu tenho aqui essa alteração no Kubernetes
+
+49
+00:04:05.960 --> 00:04:07.840
+adicionando aqui o secret
+
+50
+00:04:07.840 --> 00:04:09.540
+e tendo aqui o estado
+
+51
+00:04:09.540 --> 00:04:11.840
+do meu projeto, certo?
+
+52
+00:04:12.100 --> 00:04:13.580
+Só que eu tenho um problema aqui,
+
+53
+00:04:14.020 --> 00:04:15.560
+né? No Kubernetes,
+
+54
+00:04:15.840 --> 00:04:17.340
+aqui no meu caso aqui,
+
+55
+00:04:17.800 --> 00:04:19.680
+cara, eu coloquei o
+
+56
+00:04:19.680 --> 00:04:22.100
+kubiconfig, né? O arquivo
+
+57
+00:04:22.100 --> 00:04:23.620
+do kubiconfig todo
+
+58
+00:04:23.620 --> 00:04:25.800
+no meu código, né? Eu coloquei aqui dire todo no meu código, eu coloquei aqui
+
+59
+00:04:25.800 --> 00:04:27.720
+direto no meu back-end
+
+60
+00:04:27.720 --> 00:04:29.800
+e putz, eu não quero fazer isso
+
+61
+00:04:29.800 --> 00:04:31.460
+não quero trabalhar dessa forma
+
+62
+00:04:31.460 --> 00:04:33.920
+não quero colocar assim no código
+
+63
+00:04:33.920 --> 00:04:36.140
+para deixar aqui que qualquer um
+
+64
+00:04:36.140 --> 00:04:37.580
+tenha acesso, não quero
+
+65
+00:04:37.580 --> 00:04:39.700
+parametrizar aqui dessa forma
+
+66
+00:04:39.700 --> 00:04:42.040
+aí você vai pensar assim
+
+67
+00:04:42.040 --> 00:04:43.360
+ah Fabrício, bota
+
+68
+00:04:43.360 --> 00:04:49.520
+uma variable aí e coloca o var que funciona, dessa forma aqui.
+
+69
+00:04:49.660 --> 00:04:58.980
+Provavelmente você pensou em colocar aqui um var.suffix e por aí vai, mas isso aqui não funciona.
+
+70
+00:04:59.480 --> 00:05:05.940
+Eu tenho que utilizar o backend config, porque eu não vou estar trabalhando aqui com
+
+71
+00:05:05.940 --> 00:05:09.420
+variáveis eu quero configurações do meu back-end
+
+72
+00:05:09.420 --> 00:05:16.020
+então aqui o que eu vou fazer eu vou tirar esse cara certo isso funciona para
+
+73
+00:05:16.020 --> 00:05:22.560
+qualquer outra parametrização dos outros back-end do postgre também funciona
+
+74
+00:05:22.560 --> 00:05:27.560
+do azure funciona isso aqui é para a parametrização do back-end
+
+75
+00:05:27.560 --> 00:05:32.180
+de uma forma geral. Aqui no caso vou utilizar o kubernetes que é o que a gente está usando
+
+76
+00:05:32.180 --> 00:05:39.380
+nesse momento. Então o que que eu vou fazer aqui? Eu tirei esse cara daqui, o back-end do kubernetes
+
+77
+00:05:39.380 --> 00:05:49.180
+e agora eu vou passar esse cara na linha de comando eu vou utilizar aqui o terraform init vou botar
+
+78
+00:05:49.180 --> 00:06:05.580
+aqui no caso não vou utilizar o migrate state e vou passar aqui o backend-config certo e aqui eu vou passar justamente os parâmetros que ele pede.
+
+79
+00:06:05.900 --> 00:06:09.140
+Deixa eu pegar lá na documentação.
+
+80
+00:06:09.320 --> 00:06:10.780
+Backend suffix.
+
+81
+00:06:11.620 --> 00:06:12.080
+Certo?
+
+82
+00:06:13.620 --> 00:06:14.620
+Passar aqui.
+
+83
+00:06:15.340 --> 00:06:18.740
+Passando aqui justamente o valor que eu utilizei.
+
+84
+00:06:18.820 --> 00:06:21.160
+Que foi, acho que foi estado, né?
+
+85
+00:06:21.860 --> 00:06:22.820
+Foi estado.
+
+86
+00:06:22.820 --> 00:06:45.700
+E aqui eu vou passar o outro back-end config passando aqui config.pf igual a barra
+
+87
+00:06:45.700 --> 00:06:49.160
+ponto cube
+
+88
+00:06:49.160 --> 00:06:51.920
+barra config
+
+89
+00:06:51.920 --> 00:06:53.340
+certo?
+
+90
+00:06:53.820 --> 00:06:54.900
+executo aqui
+
+91
+00:06:54.900 --> 00:06:56.960
+beleza
+
+92
+00:06:56.960 --> 00:07:00.600
+e agora eu dou aqui o apply
+
+93
+00:07:00.600 --> 00:07:01.820
+terraform
+
+94
+00:07:01.820 --> 00:07:04.400
+apply
+
+95
+00:07:04.400 --> 00:07:14.040
+olha lá não tem alteração porque eu estou utilizando o mesmo estado né então ele
+
+96
+00:07:14.040 --> 00:07:20.100
+identificou que eu estou utilizando os mesmos parâmetros eu só mudei de lugar tá tudo certo
+
+97
+00:07:20.100 --> 00:07:26.420
+não tem problema nenhum eu posso fazer também o seguinte eu posso utilizar no
+
+98
+00:07:26.420 --> 00:07:31.800
+caso do terraform se eu olhar aqui na documentação eu tenho aqui ó
+
+99
+00:07:31.800 --> 00:07:37.220
+cadê aqui embaixo eu tenho as variáveis de ambiente cadê
+
+100
+00:07:37.220 --> 00:07:49.360
+deixa eu ver aqui cadê aqui ó eu tenho aqui como passar por variáveis de ambiente
+
+101
+00:07:49.360 --> 00:07:56.020
+user, kubepathword, kubeseq, todos os parâmetros ele me passa aqui também
+
+102
+00:07:56.020 --> 00:08:10.440
+por variável de ambiente e aí no caso o config path eu tenho aqui o config o kub config path então eu posso vir aqui e passar via export
+
+103
+00:08:11.440 --> 00:08:19.620
+onde eu coloco aqui config path bota aqui o meu diretório
+
+104
+00:08:31.000 --> 00:08:52.880
+aqui beleza e aí o init eu não preciso nem colocar ali o sufixo ou melhor não preciso colocar aqui o arquivo config, secret suffix beleza, deixa eu botar aqui migrate state
+
+105
+00:08:55.240 --> 00:08:59.320
+beleza aí eu venho aqui o apply
+
+106
+00:09:01.420 --> 00:09:07.140
+mesma coisa lá ele não considera nenhuma alteração porque eu ainda tô utilizando ali
+
+107
+00:09:07.140 --> 00:09:30.980
+o mesmo Secret CTR getSecret mesmo Secret então na documentação de ambiente para você configurar, certo? E aqui você pode utilizar o backend config
+
+108
+00:09:30.980 --> 00:09:34.160
+para também passar direto por linha de comando
+
+109
+00:09:34.160 --> 00:09:36.880
+sem ter que colocar ali no arquivo o texto
+
+110
+00:09:36.880 --> 00:09:42.600
+e comprometer a segurança das credenciais da sua persistência, ok?
+

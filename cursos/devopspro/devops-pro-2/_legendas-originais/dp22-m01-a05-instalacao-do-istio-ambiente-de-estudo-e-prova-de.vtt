@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.310
+Então vamos começar aqui com a nossa instalação do isho. Um ponto muito importante nessa instalação, essa instalação ela tem como objetivo ser um ambiente de estudo para você criar as suas provas de conceito, as suas pokes, para você testar recursos do isho. O que eu quero dizer com isso?
+
+2
+00:00:21.310 --> 00:00:50.200
+é um setup de produção. Então, utiliza esse setup para fazer a instalação de todo o seu ambiente de estudo aqui do curso. Utiliza para montar os seus laboratórios, mas não coloque isso em produção. Mas Fabrício, eu quero aprender como fazer isso em produção. A gente vai ter um capítulo, mais para o final, dedicado à instalação do isho em produção. Mas esse aqui, novamente, utilize só para estudo, ok? Então,
+
+3
+00:00:50.200 --> 00:01:13.810
+Quais são os requisitos para poder montar esse setup, para fazer essa instalação? Primeira coisa, você precisa ter um cluster Kubernetes. Ah Fabrício, eu vou ter um cluster Kubernetes local, na nuvem, datacenter, qual que eu posso utilizar? Você pode utilizar o cluster Kubernetes que você quiser. Inclusive, aqui eu vou fazer com você a instalação utilizando o KIND. Ah Fabrício, quero utilizar o K3D.
+
+4
+00:01:13.810 --> 00:01:42.310
+Pode fazer também, não tem problema nenhum. Fabrício, quero rodar na DigitalOcean. Também pode fazer, não tem problema nenhum. Inclusive, em algumas aulas aqui do curso, eu vou utilizar um cluster Kubernetes na nuvem. Provavelmente utilizando a DigitalOcean, porque eu sempre falo que se você quer estudar só o cluster Kubernetes, só os recursos do Kubernetes, a DigitalOcean é um excelente lugar para você economizar, para você não gastar muito com AWS, Azure, Google e por aí vai. Então,
+
+5
+00:01:42.310 --> 00:02:06.540
+Eu vou sempre avisar ali na aula quando eu estou utilizando um, quando eu estou utilizando o outro, ok? Então, aqui, depois de você ter um cluster Kubernetes, eu posso fazer a instalação de duas formas diferentes. Utilizando o issuectl, que é uma ferramenta de linha de comando do issue, para fazer a instalação e o gerenciamento de instalação do issue, ou eu posso utilizar aqui o helm.
+
+6
+00:02:06.540 --> 00:02:33.970
+Nós vamos utilizar aqui hoje o Istio CTR, certo? Outro ponto importante também. Quando eu vou fazer a instalação, eu vou definir o meu profile de instalação, o meu perfil de instalação. O Istio, ele possui diversos perfis. Cada perfil vai ter ali os seus componentes instalados, vai ter as suas facilidades de setup e as suas dificuldades também.
+
+7
+00:02:33.970 --> 00:03:02.160
+Então, basicamente, eu tenho esses perfis aqui de instalação. Eu tenho o Setup Default, o Profile Default, que aí é feito para a produção. Eu tenho o Demo, que é para estudo e demonstração, que é o que a gente vai utilizar aqui. Eu tenho o Minimal, que é com o mínimo necessário. Eu tenho o Remote, quando eu tenho um control plane remoto, que a gente não vai utilizar aqui. Eu tenho o Empty, que é a instalação limpa, e aí você vai ter que fazer basicamente tudo manualmente.
+
+8
+00:03:02.160 --> 00:03:31.950
+Eu tenho um preview para funcionalidades experimentais. Então, putz, cara, você quer testar um recurso novo do Istio? Você quer testar algo que ainda não está na versão final? Você vai utilizar esse cara. E tem também o Ambient Mode, que é o Sensei de K. A gente vai ter um capítulo dedicado para o uso do Ambient Mode. Então, agora, nesse momento, a gente vai utilizar aqui o demo e depois nós vamos ter um capítulo para produção e também para o Ambient Mode.
+
+9
+00:03:31.950 --> 00:03:54.630
+Se você quiser ver melhor os recursos de cada profile, aqui no site do Ishu você tem isso disponível. Tem esse link aqui, vai estar disponível para você aí na plataforma, onde ele explica aqui toda a parte de deploy dos profiles, aqui inclusive tem falando sobre o uso do Helm e do Ishu CTL. Deixa eu aumentar aqui mais um pouquinho.
+
+10
+00:03:54.630 --> 00:04:14.860
+E aqui embaixo eu tenho uma tabelinha com tudo que é instalado em cada um dos profiles. Então você vê que aqui no default ele só bota o Ingress Gateway, ele não instala o Egress Gateway. Instala aqui o issued e não usa aqui o CNI, o Container Network Interface específico do issue.
+
+11
+00:04:14.860 --> 00:04:31.750
+No demo, ele instala o issue egress gateway, o ingress gateway. No minimal, ele só bota o issued e por aí vai. Então, dá uma olhadinha aqui depois, consulta, dá uma olhadinha aqui na documentação. É sempre bom olhar a documentação aqui para complementar o seu estudo.
+
+12
+00:04:31.750 --> 00:04:48.440
+Certo? Então, vamos voltar aqui. Nós vamos utilizar aqui o profile demo. Requisitos mínimos. Isso aqui é um ponto importante também. É recomendado você ter aí pelo menos umas 4V CPUs e 16GB de RAM para rodar o isho.
+
+13
+00:04:48.440 --> 00:05:09.600
+Por que isso? Porque o Istio consome bastante recurso computacional, então conforme você vai aumentando a complexidade dos seus microserviços, da sua arquitetura, do projeto que você vai utilizar aqui de demonstração, ele vai consumir mais recurso. É claro que se você estiver utilizando um cluster Kubernetes
+
+14
+00:05:09.600 --> 00:05:30.970
+você pode balancear isso nos seus worker nodes, ok? Você vai fazer um balanceamento de recurso que você tem aqui esses requisitos aqui de hardware. Na sua máquina local, eu recomendo que você tenha esse setup aqui. Ah, Fabrício, não tenho, tenho menos memória, tenho menos CPU. Beleza!
+
+15
+00:05:30.970 --> 00:05:54.340
+Você vai conseguir rodar, mas conforme você for aumentando a complexidade, vai acabar travando, vai acabar demorando mais, vai acabar tendo ali os seus gargalos. Então, software, tem um cluster Kubernetes, kubectl, nós vamos utilizar aqui o istoctl e o ambiente local, vou utilizar aqui o kind. Certo? Então, vamos lá. Vamos começar aqui o nosso setup.
+
+16
+00:05:54.340 --> 00:06:16.060
+Aqui, deixa eu ver se eu tenho aqui o dock rodando. Eu tô utilizando aqui uma máquina Windows com WSL, então vou fazer tudo aqui diretamente no Linux. Você pode utilizar Mac, você pode utilizar Linux, você pode utilizar o Windows com WSL. O Windows sem o WSL eu não recomendo muito porque, cara...
+
+17
+00:06:16.210 --> 00:06:39.940
+Utiliza o ambiente Linux, vai. Você tem o WSL, é maravilhoso. Tem lá no curso de Linux como fazer isso. Então, utiliza ele. Aqui no caso, estou utilizando também o Docker Desktop. Você vê que eu não tenho um container nenhum aqui em execução. Você pode utilizar o Docker também em modo Engine. Só o Docker instalado, sem o Docker Desktop. Mas, aqui no caso, eu estou utilizando o Docker Desktop.
+
+18
+00:06:39.940 --> 00:06:59.850
+Aqui eu tenho um diretório vazio e eu separei aqui para fazer toda essa instalação, todo esse setup, alguns scripts para facilitar esse setup inicial. E eu vou disponibilizar todos eles aqui para você também conseguir fazer esse setup.
+
+19
+00:06:59.850 --> 00:07:18.930
+Certo? A primeira coisa que eu vou criar aqui, como a gente vai utilizar o kind, eu vou criar aqui um arquivo kind config para fazer a criação aqui de um ambiente utilizando o kind que seja ali o mais próximo de um cluster kubernetes em
+
+20
+00:07:18.930 --> 00:07:42.270
+produção então aqui ó eu tenho o kind config certo onde eu definir que eu vou ter um cluster kubernetes com três control planes e três worker nodes simulando um cluster kubernetes com alta disponibilidade eu falo sobre o setup do kind como utilizar o kind no curso de kubernetes então não vou entrar a fundo aqui em relação ao uso dele
+
+21
+00:07:42.270 --> 00:08:05.800
+e eu recomendo que você faça essa configuração para ter um ambiente mais próximo de produção. Se você não quiser, quiser criar só um kind com um nó também, não tem problema, vai funcionar, mas na hora de visualizar os componentes é legal a gente ter essa configuração mais próxima de produção. E aí eu criei aqui também um
+
+22
+00:08:05.800 --> 00:08:29.170
+script para executar esse kind então vou colocar aqui setup kind.sh e basicamente esse cara aqui ele vai simplesmente verificar se eu tenho o kind instalado vai verificar se eu tenho o kubectl também instalado e vai executar
+
+23
+00:08:29.170 --> 00:08:46.550
+aqui a criação do kind utilizando esse kind config. Você não precisa ter esse script. Eu vou disponibilizar aí para você. Depois eu faço aqui uns testes para ver se o cluster kubernetes está sendo utilizado, se está funcionando.
+
+24
+00:08:46.550 --> 00:09:14.590
+Certo? Você não precisa ter, mas eu vou disponibilizar aí pra você pra fazer esse setup. Ok? Então, vamos lá. Deixa eu executar ele aqui. Vou botar aqui setup. Ah, aqui no caso eu tenho que botar aqui um chmod. Dá pra colocar ele pra ser executável. Beleza. E aí eu vou botar aqui setup. Executo. Ele vai fazer toda a criação aqui pra mim. Deixa ele terminar.
+
+25
+00:09:14.590 --> 00:09:36.890
+pronto aqui ó beleza ele fez toda a criação aqui do kind pra mim aqui ó ele testou também aqui tudo e aí dá aqui uns próximos passos né pra fazer aqui a verificação dos pods e tudo mais então vamos dar uma olhada aqui ó kubectl get nodes vamos ver a beleza tem aqui o meu
+
+26
+00:09:36.890 --> 00:10:03.940
+Cluster Kubernetes criado, utilizando isso. É claro que se você estiver utilizando um Cluster Kubernetes na DigitalOcean, no seu datacenter, seu Raspberry Pi, qualquer Cluster Kubernetes, você vai pular essa etapa, tá? Mas aqui eu vou deixar esse script porque você vai economizar na hora de fazer aqui todo o curso e vai utilizar o ambiente de cloud, vai pagar pelo ambiente de cloud só quando for realmente necessário. E aí, beleza?
+
+27
+00:10:03.940 --> 00:10:25.300
+Vamos ver aqui agora. Opa! E nós vamos fazer aqui a instalação do Istio. Eu vou criar aqui um outro script que vai ser o installistio.sh, certo? E vou colar aqui o meu script e vou disponibilizar aí pra você aí embaixo na plataforma.
+
+28
+00:10:25.300 --> 00:10:52.120
+E aí aqui é o script de setup, onde eu vou basicamente fazer o download aqui, vou fazer as verificações iniciais aqui, ver se eu tenho um cluster Kubernetes e tudo mais. Vou fazer o download aqui do isho CTL, a versão do isho que eu vou trabalhar. Aqui no caso eu vou trabalhar com a versão 1.27.3. Se você quiser mudar a versão, é só você mudar aqui.
+
+29
+00:10:52.120 --> 00:11:18.200
+tá na variável e aí ele vai pegar aqui ó o Istio vai pegar aqui o Istioctl e vai fazer todo o processo de instalação aqui ó vai utilizar o Istioctl install setando aqui o profile como demo vai esperar aqui os pods serem criados ali no cluster kubernetes que ele vai criar namespace né ele trabalha aqui ó com namespace
+
+30
+00:11:18.200 --> 00:11:47.210
+Istio System vai esperar os pods serem instalados vai anunciar que foi feito com sucesso e depois ele vai adicionar aqui os addons e vai adicionar aqui os recursos que eu vou utilizar aqui junto com o Istio. Então você percebe que eu instalo o Prometheus, o Grafana, o Jaeger, o Kiali que é a ferramenta para visualizar os dados de observabilidade do Istio, visualizar a questão de tráfego do Istio. Então
+
+31
+00:11:47.210 --> 00:12:14.700
+Aqui é um setup completo com tudo que é necessário para você fazer aqui as aulas utilizando o ambiente demo. Você não vai precisar fazer nenhuma instalação aqui adicional. De novo, isso aqui é para o nosso ambiente de teste, para o nosso ambiente aqui de demonstração. E aí, ele vai fazer aqui todas as verificações e vai deixar disponível para a gente começar aqui a trabalhar.
+
+32
+00:12:14.700 --> 00:12:31.440
+Se você quiser ver mais detalhes dessa instalação, você consegue entrando em istio.io Istio.io tem aqui a documentação de instalação
+
+33
+00:12:31.440 --> 00:12:55.810
+SidecarMode, e aí mostra como instalar com o Ixctl e também aqui com o Helm, certo? E aí aqui tem todo o passo a passo que eu utilizei para criar o script. Tem também aqui a seção de Get Started, mas de novo, eu vou falar aqui novamente, nós vamos fazer depois uma instalação de produção, não se preocupa com isso.
+
+34
+00:12:55.810 --> 00:13:08.450
+você pode relaxar isso aqui é para você ter o seu ambiente e poder assistir aqui as aulas e fazer todo o passo a passo então vamos executar aqui esse cara também
+
+35
+00:13:08.680 --> 00:13:34.450
+Deixa eu limpar aqui e executar primeiro o chmod para dar permissão aqui de execução no install-issue. E vamos executar esse cara. Vamos lá. Install-issue. Ele vai fazer aqui todo o processo. Você vai ver que ele vai fazer um download ali do issue-ctr, que vai ter aqui o binário, vai ter aqui os exemplos e tudo mais. E depois você pode apagar esse diretório, não tem problema nenhum.
+
+36
+00:13:34.450 --> 00:13:50.960
+E aí vai fazer aqui todo o processo de instalação. Vamos esperar ele terminar, e aí a gente volta. Pronto, ele terminou de fazer toda a instalação. E aí, vamos agora dar uma conferida. Vou executar aqui o kubectl get
+
+37
+00:13:50.960 --> 00:14:19.760
+não vai aparecer nada, porque ele cria o seu próprio namespace, o IstioCTL vai fazer um isolamento do setup num namespace próprio, seguindo as boas práticas do Kubernetes, inclusive, por favor, vamos seguir aqui. Então, se eu executar aqui kubectl get ns, eu tenho aqui o namespace IstioSystem, e aí eu vou executar aqui kubectl get all, passando aqui esse namespace, e aí sim, eu vejo
+
+38
+00:14:19.760 --> 00:14:40.910
+tudo que ele instalou aqui para mim. Vamos dar uma olhada aqui nos componentes? Aqui são os pods, né? Então, eu tenho aqui o Grafana, eu tenho o Jäger, tenho o Kiari, tenho o Prometheus e eu tenho aqui, olha só, o East2D, que é o meu control plane. Eu tenho o Ingress Gateway, que a gente vai ver depois que é para a entrada de requisições externas do cluster.
+
+39
+00:14:40.910 --> 00:15:03.790
+e o Egress Gateway que vai cuidar da saída desse tráfego do Cluster Kubernetes. Mas a gente vai ver isso mais na frente, relaxa. Mas, cara, instalou aqui tudo pra mim. Eu tenho aqui também os services, tenho aqui também os deployments e também os Repcassettes. Então, cara, conseguimos fazer aqui a instalação do nosso Istio no Cluster Kubernetes. De novo,
+
+40
+00:15:03.790 --> 00:15:19.010
+Todo esse material vai estar disponível aí pra você. Esse script, o YAML, o script também do Kind, pra você utilizar como base. E toda vez que você for estudar aqui no curso, fazer esse setup aí local e...
+
+41
+00:15:19.010 --> 00:15:41.570
+pode também utilizar o seu ambiente de cloud, o que quiser aí, sem problema nenhum. Eu vou utilizar um ambiente meio híbrido. Alguns casos eu vou utilizar o kind e outros eu vou utilizar ali na nuvem, certo? Então, agora a gente pode finalizar esse capítulo e ir para a implementação do issue, vendo como gerenciar o tráfego de rede no issue.
+

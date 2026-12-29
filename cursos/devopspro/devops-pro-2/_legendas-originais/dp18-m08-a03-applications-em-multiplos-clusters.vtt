@@ -1,0 +1,1106 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.140
+Bom, então agora o que a gente vai fazer aqui?
+
+2
+00:00:02.380 --> 00:00:06.040
+Nós vamos pegar aqui esse cenário simples,
+
+3
+00:00:06.300 --> 00:00:09.940
+que a gente já trabalhou aqui até agora em vários capítulos,
+
+4
+00:00:10.400 --> 00:00:14.060
+pegando aqui a application rodando no próprio cluster Kubernetes,
+
+5
+00:00:14.060 --> 00:00:19.760
+e a gente vai apontar agora para os clusters Kubernetes que a gente adicionou.
+
+6
+00:00:19.860 --> 00:00:22.920
+Transformar nesse cenário aqui, onde o ArgoCD,
+
+7
+00:00:23.260 --> 00:00:29.140
+esse cluster Kubernetes com o ArgoCD, ele vai ser só um cluster de gerenciamento,
+
+8
+00:00:29.260 --> 00:00:37.520
+um cluster de infraestrutura, vamos dizer assim, para auxiliar ali na criação e gerenciamento de outros clusters, certo?
+
+9
+00:00:38.100 --> 00:00:49.820
+Esse primeiro cenário que eu vou fazer aqui, eu vou fazer o seguinte, eu vou simular um ambiente onde eu tenho a mesma aplicação rodando em regiões diferentes.
+
+10
+00:00:49.960 --> 00:00:54.120
+Região 1 e aqui a região 2.
+
+11
+00:00:54.900 --> 00:01:08.520
+Certo? Então, quando eu alterar aqui o meu manifesto no Git, o que vai acontecer o argo-cd ele vai ver essa alteração vai pegar e o código vai
+
+12
+00:01:08.520 --> 00:01:16.740
+replicar isso aqui nos dois ambientes ao mesmo tempo então eu vou alterar em um lugar e aí eu
+
+13
+00:01:16.740 --> 00:01:48.760
+vou ter alteração replicada nesses dois ambientes Beleza então vamos lá eu aqui no caso já tenho o arquivo de manifesto que a gente está utilizando nesse momento aqui no meu Argo CD, nesse cluster Kubernetes aqui, eu vou deixar o arquivo inicial, esse arquivo que eu estou utilizando aí disponível para você e eu vou fazer até melhor eu vou criar aqui na dois
+
+14
+00:01:48.760 --> 00:02:00.280
+arquivos eu vou criar aqui o arquivo é epicolor com o a região um certo eu vou botar aqui região 1
+
+15
+00:02:02.700 --> 00:02:04.600
+certo? E aqui eu vou botar região
+
+16
+00:02:04.600 --> 00:02:06.560
+2
+
+17
+00:02:06.560 --> 00:02:09.200
+opa, faz certo que dá certo
+
+18
+00:02:09.200 --> 00:02:11.280
+região 2
+
+19
+00:02:11.280 --> 00:02:12.960
+simples assim, e esse aqui
+
+20
+00:02:12.960 --> 00:02:14.900
+eu vou deixar só pra gente ter como
+
+21
+00:02:14.900 --> 00:02:16.940
+referência, e aí aqui
+
+22
+00:02:16.940 --> 00:02:19.200
+no caso, eu vou agora pro terminal
+
+23
+00:02:19.200 --> 00:02:20.940
+e eu vou deletar aqui
+
+24
+00:02:20.940 --> 00:02:23.160
+esse projeto atual
+
+25
+00:02:23.160 --> 00:02:24.640
+ctrl
+
+26
+00:02:24.640 --> 00:02:33.020
+delete, menos f epcolor.eaml certo deixa eu ver aqui o
+
+27
+00:02:33.020 --> 00:02:42.320
+que que eu fiz a que que acontece provavelmente deixa eu ver aqui eu tô no contexto aqui ó faz
+
+28
+00:02:42.320 --> 00:02:45.980
+certo dá certo eu tô no cluster no cluster Kubernetes que a gente vai
+
+29
+00:02:45.980 --> 00:02:47.940
+fazer o deploy, então vem aqui de novo
+
+30
+00:02:47.940 --> 00:02:49.780
+delete, ok
+
+31
+00:02:49.780 --> 00:02:51.900
+vou deletar também aqui o
+
+32
+00:02:51.900 --> 00:02:54.020
+project que eu estou utilizando, que vai estar
+
+33
+00:02:54.020 --> 00:02:55.580
+disponível aí para vocês também
+
+34
+00:02:55.580 --> 00:02:58.100
+e aí, ok, agora eu vou fazer
+
+35
+00:02:58.100 --> 00:03:00.060
+aqui o deploy, eu vou
+
+36
+00:03:00.060 --> 00:03:02.260
+mexer aqui no manifesto para fazer o deploy
+
+37
+00:03:02.260 --> 00:03:03.040
+aqui dos dois
+
+38
+00:03:03.040 --> 00:03:06.900
+eu vou aqui nesse cenário trabalhar
+
+39
+00:03:06.900 --> 00:03:15.960
+com duas applications uma para gerenciar aqui a região e aqui outra para a região um e outra para
+
+40
+00:03:15.960 --> 00:03:31.760
+região dois então eu vou vir aqui ó webcolor região um e aí aqui no caso eu vou botar o região 2 certo o resto aqui vai ser praticamente igual
+
+41
+00:03:31.760 --> 00:03:38.120
+por favor isso mas eu vou simplesmente só mudar o nome aqui não tem uma forma melhor de fazer
+
+42
+00:03:38.120 --> 00:03:46.100
+esse gerenciamento tem a gente vai ver nos próximos capítulos, mas aqui a gente vai realmente trabalhar com dois arquivos.
+
+43
+00:03:46.480 --> 00:03:53.040
+Então, região 1, região 2, e aí aqui no caso, o que vai mudar de um para o outro
+
+44
+00:03:53.040 --> 00:03:58.540
+é simplesmente o destino, que vai ser o cluster Kubernetes que a gente vai trabalhar.
+
+45
+00:03:58.980 --> 00:04:03.680
+E aí, o que eu vou fazer? Eu vou pegar aqui em settings, vou vir aqui em cluster,
+
+46
+00:04:09.240 --> 00:04:17.700
+fazer eu vou pegar aqui em séries vou vir aqui em cluster e aí eu vou copiar aqui é o server que eu vou utilizar aqui no caso um aí eu venho aqui ó um vou colocar ele aqui certo E aí eu preciso fazer
+
+47
+00:04:17.700 --> 00:04:27.140
+alguma configuração a mais não preciso porque porque já tá configurado a gente adicionou utilizando o arco se disse aí e aí aqui
+
+48
+00:04:27.140 --> 00:04:53.020
+beleza botei aqui agora eu vou pegar aqui cubctl apply menos f epcolor e aí eu vou aplicar
+
+49
+00:04:53.020 --> 00:05:09.060
+aqui os dois a região um ponto e amo e o outro vai ser o região dois. E amo Opa a vai certo que dá certo né bom te amo E aí ele configurou aqui aqui que eu fiz
+
+50
+00:05:09.060 --> 00:05:18.120
+aqui de errado a eu alterei aqui vou botar aqui o dois né que eu não coloquei o nome correto aqui ó
+
+51
+00:05:18.120 --> 00:05:26.220
+a pai beleza vai certo que dá certo ok ela e aí E aí, agora, se eu vir aqui
+
+52
+00:05:26.220 --> 00:05:28.020
+Applications, olha lá
+
+53
+00:05:28.020 --> 00:05:29.960
+Eu tenho os dois rodando
+
+54
+00:05:29.960 --> 00:05:32.060
+Só que, ele mostra aqui
+
+55
+00:05:32.060 --> 00:05:34.840
+O destino de um é o K8S1
+
+56
+00:05:34.840 --> 00:05:36.760
+E o outro aqui é o K8S2
+
+57
+00:05:36.760 --> 00:05:38.120
+Eu posso vir aqui
+
+58
+00:05:38.120 --> 00:05:40.620
+E vejo tudo criado
+
+59
+00:05:40.620 --> 00:05:41.880
+Inclusive eu tenho aqui
+
+60
+00:05:41.880 --> 00:05:43.160
+O endereço
+
+61
+00:05:43.160 --> 00:05:47.980
+Deixa eu pegar aqui Eu tenho o IP que eu
+
+62
+00:05:47.980 --> 00:05:57.520
+posso acessar aqui que é o IP criado lá no crosta Kubernetes aqui ó página teste E aí aqui eu posso
+
+63
+00:05:57.520 --> 00:06:07.460
+ver aqui no outro no application dois aqui cadê a copiar aqui o endereço, e a gente vai ter aqui
+
+64
+00:06:07.460 --> 00:06:11.980
+a aplicação também lá, o mesmo deploy nos
+
+65
+00:06:11.980 --> 00:06:15.420
+dois clusters Kubernetes, e como eu disse, se eu quiser
+
+66
+00:06:15.420 --> 00:06:19.660
+replicar aqui em outro cluster, eu posso
+
+67
+00:06:19.660 --> 00:06:23.460
+adicionar aqui o cluster também,
+
+68
+00:06:23.980 --> 00:06:25.600
+criar uma nova application e adicionar aqui o cluster também. Criar uma nova application.
+
+69
+00:06:25.980 --> 00:06:29.800
+E adicionar ali no gerenciamento aqui do Argo CD.
+
+70
+00:06:29.800 --> 00:06:33.960
+E aí, caso eu altere no meu repositório.
+
+71
+00:06:34.080 --> 00:06:36.520
+Vamos fazer aqui a alteração.
+
+72
+00:06:36.800 --> 00:06:39.360
+Eu vou vir aqui no deployment.
+
+73
+00:06:40.320 --> 00:06:46.220
+A alteração vai ser executada nos dois ao mesmo tempo.
+
+74
+00:06:46.480 --> 00:06:52.760
+Então, se eu quiser fazer o deploy da mesma aplicação em dois ambientes diferentes,
+
+75
+00:06:53.220 --> 00:06:55.440
+eu posso fazer dessa forma.
+
+76
+00:06:55.660 --> 00:06:59.580
+De novo, eu vou mostrar depois recursos mais avançados
+
+77
+00:06:59.580 --> 00:07:03.800
+que melhoram ainda mais esse gerenciamento simultâneo
+
+78
+00:07:03.800 --> 00:07:07.380
+quando a gente vai fazer o gerenciamento em múltiplos ambientes.
+
+79
+00:07:07.520 --> 00:07:09.920
+Mas aqui você já consegue resolver.
+
+80
+00:07:10.360 --> 00:07:12.860
+Se eu vou atualizar aqui os dois,
+
+81
+00:07:13.560 --> 00:07:18.340
+e aí ele vai vir aqui e vai aplicá-la.
+
+82
+00:07:18.660 --> 00:07:20.960
+Ele vai fazer aqui a alteração.
+
+83
+00:07:21.560 --> 00:07:23.920
+Ele já vai fazer ali o green.
+
+84
+00:07:24.560 --> 00:07:29.960
+Já está aqui fazendo. já tem aqui o anterior
+
+85
+00:07:29.960 --> 00:07:39.320
+seu atualizar aqui ó a lá eu já repliquei aqui nos dois vamos lá tá atualizando aqui ainda a lá já
+
+86
+00:07:39.320 --> 00:07:45.260
+foi E aí eu posso inclusive ver aqui no próprio cluster kubernetes.
+
+87
+00:07:50.100 --> 00:07:50.740
+Se eu vir aqui, set context, eu consigo ver namespace.
+
+88
+00:07:51.080 --> 00:07:51.600
+Cadê?
+
+89
+00:07:59.180 --> 00:08:02.860
+Eu tenho aqui o webcolor criado e com tudo rodando aqui no cluster. Se eu vir aqui, kubectl get pod,
+
+90
+00:08:03.780 --> 00:08:05.080
+ah, get pod get pod
+
+91
+00:08:05.080 --> 00:08:06.180
+menos n
+
+92
+00:08:06.180 --> 00:08:07.780
+web color
+
+93
+00:08:07.780 --> 00:08:09.560
+certo?
+
+94
+00:08:10.800 --> 00:08:12.940
+eu tenho aqui rodando
+
+95
+00:08:12.940 --> 00:08:14.080
+o
+
+96
+00:08:14.080 --> 00:08:16.840
+o meu web color
+
+97
+00:08:16.840 --> 00:08:19.000
+aqui nele e no 2 também
+
+98
+00:08:19.000 --> 00:08:21.180
+agora imagina o seguinte
+
+99
+00:08:21.180 --> 00:08:22.720
+eu tenho um ambiente
+
+100
+00:08:22.720 --> 00:08:24.640
+de desenvolvimento
+
+101
+00:08:24.640 --> 00:08:28.000
+certo? e um ambiente de homologação.
+
+102
+00:08:28.220 --> 00:08:31.900
+Então, as duas versões vão ser diferentes.
+
+103
+00:08:32.060 --> 00:08:35.340
+Eu não vou fazer esse deploy simultâneo aqui.
+
+104
+00:08:35.880 --> 00:08:38.460
+Então, para isso, o que eu vou ter que fazer?
+
+105
+00:08:38.780 --> 00:08:41.820
+Eu vou criar aqui diferente.
+
+106
+00:08:42.400 --> 00:08:44.440
+Eu vou vir aqui no repositório.
+
+107
+00:08:44.440 --> 00:08:46.340
+Aqui, no caso, eu vou vir aqui no repositório. Aqui no caso eu vou utilizar
+
+108
+00:08:46.340 --> 00:08:48.140
+o mesmo repositório, mas
+
+109
+00:08:48.140 --> 00:08:49.740
+poderiam ser repositórios
+
+110
+00:08:49.740 --> 00:08:52.040
+diferentes. Eu vou
+
+111
+00:08:52.040 --> 00:08:54.160
+executar
+
+112
+00:08:54.160 --> 00:08:56.300
+aqui a criação
+
+113
+00:08:56.300 --> 00:08:58.160
+de uma outra
+
+114
+00:08:58.160 --> 00:09:00.440
+pasta, certo?
+
+115
+00:09:01.180 --> 00:09:01.700
+Aqui.
+
+116
+00:09:02.300 --> 00:09:04.080
+E aí eu vou copiar
+
+117
+00:09:04.080 --> 00:09:05.540
+e colar.
+
+118
+00:09:13.920 --> 00:09:16.240
+E eu vou criar aqui o K8S dev e o K8S prod. Vou botar aqui homolog.
+
+119
+00:09:17.440 --> 00:09:18.160
+Homolog.
+
+120
+00:09:19.040 --> 00:09:23.720
+E aqui eu vou criar o K8S prod.
+
+121
+00:09:24.040 --> 00:09:25.540
+Dessa forma aqui. E aí agora eu vou ter o K8S Proid, dessa forma aqui.
+
+122
+00:09:25.980 --> 00:09:28.840
+E aí, agora eu vou ter dois manifestos,
+
+123
+00:09:28.960 --> 00:09:30.660
+porque eu vou ter duas versões diferentes,
+
+124
+00:09:30.780 --> 00:09:32.340
+vou ter duas configurações diferentes,
+
+125
+00:09:32.780 --> 00:09:35.220
+e aqui eu vou fazer o seguinte,
+
+126
+00:09:35.660 --> 00:09:41.120
+no meu Argo CD, eu vou alterar aqui,
+
+127
+00:09:41.820 --> 00:09:47.740
+para ao invés de região, eu vou botar homolog e produção mas deixa eu primeiro deletar
+
+128
+00:09:47.740 --> 00:10:08.940
+aqui esses dois cubctl delete menos F passando aqui o app color região 1 certo e aqui o 2 beleza e aí eu vou fazer o seguinte eu vou chamar esse aqui de homolog
+
+129
+00:10:08.940 --> 00:10:14.680
+certo e aí agora o path vai ser diferente eu vou manter o repositório se
+
+130
+00:10:14.680 --> 00:10:19.500
+você quiser colocar repositório diferente beleza e aí eu vou pegar aqui
+
+131
+00:10:19.500 --> 00:10:25.820
+o diretório homolog para esse aqui homolog certo
+
+132
+00:10:25.820 --> 00:10:28.220
+e esse aqui eu vou chamar de
+
+133
+00:10:28.220 --> 00:10:29.200
+prod
+
+134
+00:10:29.200 --> 00:10:31.720
+e aqui eu chamo também de
+
+135
+00:10:31.720 --> 00:10:33.960
+prod, salvo aqui
+
+136
+00:10:33.960 --> 00:10:36.260
+executo
+
+137
+00:10:36.260 --> 00:10:37.820
+clubectl
+
+138
+00:10:37.820 --> 00:10:40.200
+apply, menos f
+
+139
+00:10:40.200 --> 00:10:42.060
+appcolor
+
+140
+00:10:42.060 --> 00:10:43.980
+traço região
+
+141
+00:10:43.980 --> 00:10:53.080
+1, beleza e aí, vou passar aqui também o outro é picolo traço região dois
+
+142
+00:10:53.080 --> 00:11:06.140
+e aí executo ele vai criar aqui os dois para mim só que agora são applications que vão trabalhar apontando para pastas diferentes, vão ser versões
+
+143
+00:11:06.140 --> 00:11:07.320
+da minha aplicação
+
+144
+00:11:07.320 --> 00:11:10.040
+diferente, se eu vir aqui
+
+145
+00:11:10.040 --> 00:11:11.940
+vamos ver aqui
+
+146
+00:11:11.940 --> 00:11:14.100
+está atualizando, deixa eu ver aqui
+
+147
+00:11:14.100 --> 00:11:14.980
+o que aconteceu
+
+148
+00:11:14.980 --> 00:11:18.160
+esse falando que
+
+149
+00:11:18.160 --> 00:11:19.920
+ah, faz certo, dá certo
+
+150
+00:11:19.920 --> 00:11:22.120
+provavelmente aconteceu, não fiz aqui
+
+151
+00:11:22.120 --> 00:11:23.920
+o commit, beleza
+
+152
+00:11:23.920 --> 00:11:27.220
+bom que a gente já vê que está dando certo.
+
+153
+00:11:27.680 --> 00:11:31.400
+Vou botar aqui, homolog e dev.
+
+154
+00:11:32.760 --> 00:11:35.080
+Homolog prod, sysmake com dev.
+
+155
+00:11:35.900 --> 00:11:36.500
+Beleza.
+
+156
+00:11:37.660 --> 00:11:38.880
+Ok, vamos lá.
+
+157
+00:11:39.060 --> 00:11:40.080
+Vamos voltar aqui.
+
+158
+00:11:40.080 --> 00:11:49.660
+Eu vou fazer aqui o refresh e aqui o refresh também Opa vamos lá ela já fez aqui a
+
+159
+00:11:49.660 --> 00:11:55.660
+sincronização Então se eu pegar aqui o IP ela vamos ver se é o mesmo IP a não provavelmente
+
+160
+00:11:55.660 --> 00:12:06.540
+são outros que eu deletei não são os mesmos Ah então beleza e manteve aqui os ips, certo? Vamos ver aqui, ó, eu tenho homolog, cadê?
+
+161
+00:12:06.540 --> 00:12:10.440
+Tá aqui, ó, IP cento e três e aqui eu tenho o outro que é o
+
+162
+00:12:10.440 --> 00:12:15.360
+de produção. Então, se eu quiser agora alterar a versão
+
+163
+00:12:15.360 --> 00:12:20.460
+de um ambiente apenas, por exemplo, homolog, eu posso ver
+
+164
+00:12:20.460 --> 00:12:35.120
+aqui, né? Em homolog e botar. E aí vamos botar aqui, versão blue homolog, dessa forma aqui.
+
+165
+00:12:35.900 --> 00:12:46.200
+Commit push, e aí aqui eu posso fazer agora o refresh dos dois, e o que vai acontecer? Só o homolog vai ser afetado,
+
+166
+00:12:46.280 --> 00:12:46.820
+o outro não.
+
+167
+00:12:47.700 --> 00:12:49.640
+Ele alterou
+
+168
+00:12:49.640 --> 00:12:51.100
+a versão.
+
+169
+00:12:53.480 --> 00:12:54.060
+Voltou
+
+170
+00:12:54.060 --> 00:12:55.580
+aqui para a versão anterior.
+
+171
+00:12:56.260 --> 00:12:58.200
+Se eu vir aqui, eu estou com
+
+172
+00:12:58.200 --> 00:13:00.100
+o blue
+
+173
+00:13:00.100 --> 00:13:01.980
+aqui agora. Vamos ver se é esse mesmo.
+
+174
+00:13:01.980 --> 00:13:03.780
+É isso mesmo. Está aqui com o blue
+
+175
+00:13:03.780 --> 00:13:06.340
+e aqui eu ainda tô com o green
+
+176
+00:13:06.340 --> 00:13:07.980
+certo?
+
+177
+00:13:08.120 --> 00:13:09.280
+ainda tô com o green
+
+178
+00:13:09.280 --> 00:13:12.240
+e aí, se eu vir aqui
+
+179
+00:13:12.240 --> 00:13:14.480
+agora
+
+180
+00:13:14.480 --> 00:13:15.840
+alterar
+
+181
+00:13:15.840 --> 00:13:18.180
+aqui o prod também
+
+182
+00:13:18.180 --> 00:13:20.540
+botar aqui pra blue
+
+183
+00:13:20.540 --> 00:13:22.480
+ele vai alterar
+
+184
+00:13:22.480 --> 00:13:23.420
+e aí eu boto aqui
+
+185
+00:13:23.420 --> 00:13:24.960
+versão
+
+186
+00:13:24.960 --> 00:13:25.120
+blue prod Blue, ele vai alterar e aí eu boto aqui, ó. Versão
+
+187
+00:13:25.120 --> 00:13:26.920
+Blue
+
+188
+00:13:26.920 --> 00:13:29.220
+Prod.
+
+189
+00:13:30.380 --> 00:13:32.280
+Tão simples quanto isso.
+
+190
+00:13:33.580 --> 00:13:34.180
+Vem aqui.
+
+191
+00:13:35.500 --> 00:13:36.260
+Aí eu faço a
+
+192
+00:13:36.260 --> 00:13:38.100
+sincronização. De novo, aqui
+
+193
+00:13:38.100 --> 00:13:40.280
+só pra reforçar. Eu tô fazendo aqui
+
+194
+00:13:40.280 --> 00:13:41.860
+o refresh manual, mas
+
+195
+00:13:41.860 --> 00:13:43.580
+tem todo aquele período
+
+196
+00:13:43.580 --> 00:13:46.080
+de 3 minutos que é padrão
+
+197
+00:13:46.080 --> 00:13:48.020
+que você pode alterar ou você pode
+
+198
+00:13:48.020 --> 00:13:49.620
+forçar aqui a sincronização
+
+199
+00:13:49.620 --> 00:13:51.180
+com o Argus CD
+
+200
+00:13:51.180 --> 00:13:53.780
+CLI ou via
+
+201
+00:13:53.780 --> 00:13:56.240
+Webhook, você pode fazer isso aqui também
+
+202
+00:13:56.240 --> 00:13:57.940
+olha lá, executei aqui
+
+203
+00:13:57.940 --> 00:14:00.180
+ele vai alterar
+
+204
+00:14:00.180 --> 00:14:02.100
+só aqui, ele já está até
+
+205
+00:14:02.100 --> 00:14:03.840
+aqui executando
+
+206
+00:14:03.840 --> 00:14:05.300
+se eu vir aqui agora opa, ele vai está até aqui executando se eu vir aqui agora
+
+207
+00:14:05.300 --> 00:14:07.980
+opa, ele vai
+
+208
+00:14:07.980 --> 00:14:09.700
+alterar aqui para o blue
+
+209
+00:14:09.700 --> 00:14:12.000
+certo? então dessa forma
+
+210
+00:14:12.000 --> 00:14:13.560
+eu consigo trabalhar
+
+211
+00:14:13.560 --> 00:14:15.580
+em múltiplos
+
+212
+00:14:15.580 --> 00:14:17.660
+clusters utilizando o Argo CD
+
+213
+00:14:17.660 --> 00:14:19.420
+um ponto muito importante
+
+214
+00:14:19.420 --> 00:14:20.780
+eu coloquei aqui
+
+215
+00:14:20.780 --> 00:14:23.980
+só as applications
+
+216
+00:14:23.980 --> 00:14:29.540
+mas eu também posso botar o gerenciamento do app project.
+
+217
+00:14:29.540 --> 00:14:33.540
+Eu posso definir aqui os destinos que podem ser utilizados.
+
+218
+00:14:34.240 --> 00:14:43.040
+Se eu colocar aqui, por exemplo, agora, vir aqui e botar que o project aqui é o exemplo project,
+
+219
+00:14:43.840 --> 00:14:47.440
+o que eu tenho aqui, que eu vou disponibilizar aí para
+
+220
+00:14:47.440 --> 00:14:56.920
+vocês também se eu pegar aqui agora e executar ao invés do a play aqui eu executar um delete
+
+221
+00:14:56.920 --> 00:15:09.300
+vamos ver o que que vai acontecer na vou deletar aqui na para a gente ter tirar aqui na a gestão das aplicações beleza e aí eu vou executar aqui o
+
+222
+00:15:09.300 --> 00:15:16.620
+apply de novo vamos ver o que que vai rolar se eu vir aqui agora olha só que interessante deixa
+
+223
+00:15:16.620 --> 00:15:25.060
+eu dar um refresh aqui é o outro não teve problema deixa eu ver aqui o que houve. Aqui, exemplo project. Exemplo project.
+
+224
+00:15:25.460 --> 00:15:26.680
+Ah, eu não salvei aqui.
+
+225
+00:15:27.260 --> 00:15:28.780
+Faz certo que dá certo.
+
+226
+00:15:29.400 --> 00:15:32.000
+Deixa eu aplicar aqui de novo.
+
+227
+00:15:33.020 --> 00:15:33.780
+Vamos ver.
+
+228
+00:15:33.960 --> 00:15:34.400
+Beleza.
+
+229
+00:15:34.960 --> 00:15:37.920
+E aí, agora, se eu atualizar aqui.
+
+230
+00:15:38.240 --> 00:15:39.400
+Fazer um refresh.
+
+231
+00:15:40.140 --> 00:15:41.360
+Aqui dos dois.
+
+232
+00:15:42.020 --> 00:15:42.460
+Vamos ver.
+
+233
+00:15:42.460 --> 00:15:42.780
+Olha.
+
+234
+00:15:43.380 --> 00:15:45.500
+Ele vai dar ruim. Por quê? Vamos ver aqui. Vamos ver. Ele vai dar ruim.
+
+235
+00:15:45.880 --> 00:15:46.360
+Por quê?
+
+236
+00:15:46.920 --> 00:15:47.780
+Vamos ver aqui.
+
+237
+00:15:49.040 --> 00:15:50.540
+Tem algum erro aqui.
+
+238
+00:15:51.560 --> 00:15:52.320
+Vamos lá.
+
+239
+00:15:54.720 --> 00:15:55.660
+Deixa eu ver aqui.
+
+240
+00:15:56.780 --> 00:15:59.620
+Aqui ele ainda não pegou a atualização.
+
+241
+00:15:59.840 --> 00:16:00.440
+Vou fazer o seguinte.
+
+242
+00:16:00.560 --> 00:16:02.340
+Vou deletar aqui de novo os dois.
+
+243
+00:16:03.160 --> 00:16:04.080
+Vou aplicar.
+
+244
+00:16:04.880 --> 00:16:07.680
+Olha lá. Bele lá beleza alterei aqui
+
+245
+00:16:07.680 --> 00:16:17.340
+e aí vamos ver ó a lá já mudou aqui o status porque porque agora ele diz aqui ó ele não permite que eu
+
+246
+00:16:17.340 --> 00:16:26.480
+faça o deploy aqui dessa application aqui no ambiente ela aí fala, olha e fala o app, ele não é
+
+247
+00:16:26.480 --> 00:16:28.060
+permitido pra
+
+248
+00:16:28.060 --> 00:16:29.920
+rodar aqui o
+
+249
+00:16:29.920 --> 00:16:32.540
+projeto, certo? Eu não posso
+
+250
+00:16:32.540 --> 00:16:34.480
+rodar aqui o projeto
+
+251
+00:16:34.480 --> 00:16:35.960
+nesses dois
+
+252
+00:16:35.960 --> 00:16:38.400
+destinos, então ele não
+
+253
+00:16:38.400 --> 00:16:40.360
+vai funcionar, pra
+
+254
+00:16:40.360 --> 00:16:42.240
+isso eu tenho que vir aqui
+
+255
+00:16:42.240 --> 00:16:44.000
+em destinos
+
+256
+00:16:44.000 --> 00:16:45.840
+opa, aqui no projeto no destino eu tenho que vir aqui em destinos. Opa, aqui no projeto.
+
+257
+00:16:46.280 --> 00:16:49.340
+No destino, eu tenho que liberar.
+
+258
+00:16:49.540 --> 00:16:52.180
+E aí eu posso vir aqui, colocar.
+
+259
+00:16:52.180 --> 00:16:59.540
+Então, aqui eu posso vir aqui e adicionar os dois servidores.
+
+260
+00:17:00.020 --> 00:17:02.440
+Não os dois clusters Kubernetes.
+
+261
+00:17:03.200 --> 00:17:03.940
+Pego aqui.
+
+262
+00:17:04.920 --> 00:17:05.640
+Beleza. Copio aqui. Pego aqui. Beleza.
+
+263
+00:17:05.960 --> 00:17:07.020
+Copio aqui.
+
+264
+00:17:08.120 --> 00:17:09.240
+Coloco aqui.
+
+265
+00:17:10.040 --> 00:17:10.400
+Ok.
+
+266
+00:17:11.100 --> 00:17:11.860
+Bem aqui.
+
+267
+00:17:13.040 --> 00:17:13.640
+Certo.
+
+268
+00:17:15.600 --> 00:17:16.800
+E aí, aqui.
+
+269
+00:17:19.200 --> 00:17:20.100
+Beleza.
+
+270
+00:17:20.100 --> 00:17:20.680
+Olha lá.
+
+271
+00:17:21.820 --> 00:17:23.600
+K8S1, K8S2.
+
+272
+00:17:24.200 --> 00:17:29.660
+Posso aplicar aqui. Deixa eu deletar aqui de novo na vou aplicar aqui ó
+
+273
+00:17:29.660 --> 00:17:40.040
+cubctl apply menos f project ele vai aplicar eu vou dar aqui um apply a lá e vai criar novamente
+
+274
+00:17:40.040 --> 00:17:50.500
+se eu vir aqui agora a lá ele sincroniza por quê Porque eu adicionei o App Project e eu liberei aqui o meu cluster, certo?
+
+275
+00:17:50.500 --> 00:17:56.960
+Então é assim que você vai fazer o gerenciamento no seu ambiente multicluster.
+
+276
+00:17:56.960 --> 00:18:07.760
+Então pega agora aqui o application, pega também o App Project e testa criando aí vários clusters no seu ambiente com o Argo CD.
+

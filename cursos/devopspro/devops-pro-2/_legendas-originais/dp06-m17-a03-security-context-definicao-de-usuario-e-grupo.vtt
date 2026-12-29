@@ -1,0 +1,610 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+Bom, então vamos lá. Vamos começar aqui a trabalhar com o Security Context.
+
+2
+00:00:03.200 --> 00:00:11.420
+Eu tenho aqui no meu VSCode, no meu diretório, um arquivo de manifesto da nossa aplicação conversão temperatura.
+
+3
+00:00:11.740 --> 00:00:13.560
+A gente já utilizou aqui várias vezes.
+
+4
+00:00:13.940 --> 00:00:16.200
+O manifesto vai estar aí embaixo na plataforma.
+
+5
+00:00:17.220 --> 00:00:23.200
+E aqui, no caso, eu tenho um cluster Kubernetes que eu estou utilizando aqui, que é o K3D.
+
+6
+00:00:27.240 --> 00:00:27.560
+que eu estou utilizando aqui é que é o K3D, kubectl, get nodes, faz certo que dá certo,
+
+7
+00:00:30.480 --> 00:00:30.880
+está aqui, estou utilizando o K3D.
+
+8
+00:00:34.680 --> 00:00:34.820
+De novo, você pode usar qualquer cluster Kubernetes, não tem problema nenhum.
+
+9
+00:00:39.340 --> 00:00:41.920
+Eu quero te mostrar aqui com o K3D para você ver que você não precisa criar em um ambiente de cloud, não precisa virtualizar, nada disso.
+
+10
+00:00:42.100 --> 00:00:46.660
+Utilizando o K3D você vai conseguir fazer numa boa então eu já
+
+11
+00:00:46.660 --> 00:00:56.140
+vou ver aqui ó vou executar o kubectl apply menos f opa menos f né faz certo que dá certo para gente
+
+12
+00:00:56.140 --> 00:01:03.220
+aplicar aqui o deploy né e pegando aqui o getall para gente ver aqui se a aplicação já tá rodando
+
+13
+00:01:03.220 --> 00:01:05.580
+não tá rodando ainda né né? Demora aqui um pouquinho
+
+14
+00:01:05.580 --> 00:01:14.540
+pra aplicação subir, né? Ela tá fazendo todo aquele processo de pegar a imagem, executar no, melhor, ser endereçada
+
+15
+00:01:14.540 --> 00:01:25.260
+pro worker node, baixar a imagem, criar ali o container, gerenciar o pod, todo esse processo que a gente já sabe que é o ciclo de vida aqui do pod.
+
+16
+00:01:25.660 --> 00:01:27.020
+Então, vamos ver aqui.
+
+17
+00:01:27.160 --> 00:01:28.420
+Agora ele já está rodando.
+
+18
+00:01:28.860 --> 00:01:35.860
+Se eu vir aqui na localhost 30.000, a aplicação já está funcionando aqui.
+
+19
+00:01:36.520 --> 00:01:37.740
+Mas, beleza.
+
+20
+00:01:38.020 --> 00:01:43.060
+Vamos ver agora dentro do container, dentro do container conversão temperatura,
+
+21
+00:01:43.660 --> 00:01:45.200
+como é que esse cara está sendo
+
+22
+00:01:45.200 --> 00:01:46.300
+executado?
+
+23
+00:01:46.540 --> 00:01:54.080
+Se eu vir aqui e executar o kubectl get pod, primeiro, para a gente pegar aqui o nome do
+
+24
+00:01:54.080 --> 00:01:59.220
+pod, e eu vou entrar em modo interativo, vou habilitar o terminal ali dentro do container
+
+25
+00:01:59.220 --> 00:02:02.660
+conversão temperatura que está sendo executado nesse pod.
+
+26
+00:02:02.660 --> 00:02:03.660
+São temperaturas que estão sendo executadas nesse pod.
+
+27
+00:02:06.320 --> 00:02:06.660
+Kubectl exec-it.
+
+28
+00:02:08.500 --> 00:02:09.020
+Pegar aqui o nome do meu pod.
+
+29
+00:02:12.360 --> 00:02:12.680
+E colocar aqui o barra bin barra bash.
+
+30
+00:02:12.980 --> 00:02:13.240
+Certo?
+
+31
+00:02:13.480 --> 00:02:13.620
+Olha lá.
+
+32
+00:02:15.400 --> 00:02:15.680
+Estou com o meu terminal agora habilitado.
+
+33
+00:02:18.740 --> 00:02:19.120
+E de cara a gente já vê que eu estou executando esse car como root.
+
+34
+00:02:22.860 --> 00:02:29.780
+Se eu vir aqui, eu já estou executando ele como root. Se eu botar aqui eu botar aqui o eu consigo ver que eu sou o mas se eu verificar aqui
+
+35
+00:02:29.780 --> 00:02:38.960
+no arquivo barra é PC password que é né? Eu consigo ver todos
+
+36
+00:02:38.960 --> 00:02:47.740
+os usuários aqui desse desse meu né? Quais são os usuários que eu tenho criados aqui e eu
+
+37
+00:02:47.740 --> 00:02:56.740
+tenho aqui ó usuário Node que tem como user id é 1000 e também o group id 1000 né ele tem aqui o
+
+38
+00:02:56.740 --> 00:03:07.940
+barra home barra Node como diretório home e aí utiliza por padrão aqui o batch, certo? Então eu tenho aqui um usuário que eu poderia estar utilizando, mas não estou
+
+39
+00:03:07.940 --> 00:03:11.420
+usando por quê? Porque lá na construção da minha imagem
+
+40
+00:03:11.420 --> 00:03:15.600
+eu não defini o user node, então
+
+41
+00:03:15.600 --> 00:03:19.500
+eu acabei não fazendo isso, claro que eu fiz aqui de propósito
+
+42
+00:03:19.500 --> 00:03:23.960
+para vocês verem aqui, mas cara, eu não quero alterar
+
+43
+00:03:23.960 --> 00:03:28.220
+ali a minha imagem para executar aqui no meu cluster
+
+44
+00:03:28.220 --> 00:03:35.960
+kubernetes que que eu posso fazer eu posso definir o security context aqui para fazer com que a minha
+
+45
+00:03:35.960 --> 00:03:42.260
+aplicação não meu container seja executado com outro usuário além do root é e para isso eu vou
+
+46
+00:03:42.260 --> 00:03:47.100
+definir o security context e para definir o security context. E para definir o security context, eu vou fazer isso,
+
+47
+00:03:47.560 --> 00:03:53.920
+eu posso fazer isso, na verdade, de duas formas. Eu posso definir a nível de pod e a nível de container.
+
+48
+00:03:53.920 --> 00:04:01.960
+Eu vou mostrar aqui para você os dois, mas vamos ver aqui primeiro a nível de pod, onde ele vai pegar todos os pods,
+
+49
+00:04:02.140 --> 00:04:07.460
+todos os containers que estão sendo executados aqui no meu pod. Então, aqui no mesmo nível do
+
+50
+00:04:07.460 --> 00:04:12.600
+container, eu vou colocar security context, certo? E eu
+
+51
+00:04:12.600 --> 00:04:17.520
+vou definir aqui os parâmetros, ó, eu tenho o run as non root,
+
+52
+00:04:17.720 --> 00:04:21.820
+onde eu defino que eu não quero que ele execute como root, né?
+
+53
+00:04:21.820 --> 00:04:31.680
+Eu posso definir isso aqui e eu posso definir também aqui, o run as user e aí eu vou passar o user id, certo?
+
+54
+00:04:31.680 --> 00:04:42.140
+E aqui eu vou botar o, eu vou botar aqui até diferente, eu vou botar aqui 2000 e eu posso colocar aqui também o run as group,
+
+55
+00:04:48.760 --> 00:04:55.540
+também o run as group para botar o id do grupo de usuário e aí eu vou botar aqui sei lá 3.000 certo e aí que que eu vou fazer aqui vou aplicar esse cara de novo é claro que ele vai trocar aqui tudo
+
+56
+00:04:55.540 --> 00:05:02.020
+de novo para mim aí vai criar aqui um outro pode executa que ele vai entrar aqui na configuração
+
+57
+00:05:02.020 --> 00:05:05.100
+vai recriar aqui para mim, ele vai criar outro pod,
+
+58
+00:05:05.180 --> 00:05:08.920
+já que eu alterei o template do pod lá do deployment,
+
+59
+00:05:09.460 --> 00:05:10.080
+se eu vir aqui,
+
+60
+00:05:10.240 --> 00:05:12.240
+kubectl get pod,
+
+61
+00:05:12.700 --> 00:05:14.060
+está aqui criando ainda,
+
+62
+00:05:14.640 --> 00:05:16.640
+daqui a pouco ele vai,
+
+63
+00:05:17.100 --> 00:05:19.580
+vou ficar em status learning,
+
+64
+00:05:20.060 --> 00:05:21.220
+demora aqui um pouquinho,
+
+65
+00:05:21.220 --> 00:05:22.960
+ainda mais que eu botei vários nós,
+
+66
+00:05:23.340 --> 00:05:26.660
+então provavelmente ele está executando ali em um outro nó.
+
+67
+00:05:26.900 --> 00:05:27.320
+Vamos ver.
+
+68
+00:05:27.460 --> 00:05:28.880
+Já está em execução.
+
+69
+00:05:29.140 --> 00:05:30.560
+O outro já está sendo eliminado.
+
+70
+00:05:30.980 --> 00:05:34.200
+Agora vamos ver aqui o que está acontecendo.
+
+71
+00:05:34.200 --> 00:05:40.140
+Como é que está sendo a execução agora no meu container atual, dentro do meu pod.
+
+72
+00:05:40.960 --> 00:05:43.340
+kubectl exec-it.
+
+73
+00:05:43.760 --> 00:05:49.960
+Coloco aqui o id do meu pod e eu vou colocar aqui o barra bin barra bash para
+
+74
+00:05:49.960 --> 00:05:55.900
+habilitar o terminal de novo aqui ó olha só que legal ele já bota aqui ó I have no name não não
+
+75
+00:05:55.900 --> 00:06:09.180
+tem o nome né porque que eu defini um id de usuário e um id de grupo que não existe lá no meu arquivo etc pswd, como seria password?
+
+76
+00:06:09.180 --> 00:06:14.300
+Eu acabo as vezes falando password, mas é o p-a-s-s-w-d, certo?
+
+77
+00:06:14.300 --> 00:06:19.920
+Eu não tenho esse cara cadastrado lá, mas eu forcei para executar com esse user ID e
+
+78
+00:06:19.920 --> 00:06:21.760
+com o group ID.
+
+79
+00:06:21.760 --> 00:06:30.920
+Se eu colocar aqui o who-m-i, ele vai falar, cara, eu não consegui encontrar um nome para o user id 2000,
+
+80
+00:06:30.920 --> 00:06:40.940
+ele não tem esse cara cadastrado, então você vê que eu posso especificar qualquer user id, qualquer user id aqui vai funcionar,
+
+81
+00:06:46.360 --> 00:06:53.140
+vai funcionar se eu quiser também eu posso ver aqui agora e colocar aqui o mil que é o id do usuário node e aí o comportamento vai ser diferente porque
+
+82
+00:06:53.140 --> 00:06:59.140
+eu vou estar trabalhando com o usuário que ele está cadastrado lá dentro da
+
+83
+00:06:59.140 --> 00:07:06.720
+minha imagem que ele foi criado ali dentro da minha imagem então deixa ele terminar aqui ó beleza ele tá criando aqui
+
+84
+00:07:06.720 --> 00:07:13.980
+de novo não processo novamente ele pode estar executando em um outro nó e aí tá demorando aqui
+
+85
+00:07:13.980 --> 00:07:20.700
+um pouquinho mas vamos ver eu não vou cortar aqui o vídeo que ele é bem rapidinho leva só alguns
+
+86
+00:07:20.700 --> 00:07:26.600
+segundos poderia ter colocado o watch aqui mas não tem problema botar aqui o
+
+87
+00:07:26.600 --> 00:07:33.560
+get pod já está rodando beleza eu vou pegar aqui o id do meu pod
+
+88
+00:07:33.560 --> 00:07:51.580
+kubectl exec-it coloca aqui barra bin barra bash executo beleza ao eu já tô aqui com usuário no se eu vir aqui é mais tá lá
+
+89
+00:07:51.580 --> 00:08:00.340
+o usuário no então simplesmente alterando aqui o security context eu mudei o usuário dentro do meu
+
+90
+00:08:00.340 --> 00:08:07.940
+container então não precisei alterar lá a imagem inicial, a imagem da minha aplicação. É claro que
+
+91
+00:08:07.940 --> 00:08:11.920
+o ideal é que você faça isso direto na sua imagem, principalmente
+
+92
+00:08:11.920 --> 00:08:15.620
+porque você vai conseguir trabalhar com o usuário
+
+93
+00:08:15.620 --> 00:08:19.300
+cadastrado dentro da imagem, não trabalhar com o usuário ali
+
+94
+00:08:19.300 --> 00:08:23.680
+simplesmente com o ID. Mas também é importante o seguinte,
+
+95
+00:08:24.480 --> 00:08:27.140
+pode ser que você alterando aqui o
+
+96
+00:08:27.140 --> 00:08:33.800
+Security Context a sua aplicação não funcione, porque se você não tiver o usuário cadastrado
+
+97
+00:08:33.800 --> 00:08:40.240
+corretamente na imagem com as permissões corretas nos arquivos, porque você simplesmente trocar
+
+98
+00:08:40.240 --> 00:08:47.960
+aqui o usuário pode fazer com que esse usuário que você está especificando não tenha permissão para acessar um arquivo específico da sua
+
+99
+00:08:47.960 --> 00:08:51.960
+aplicação, principalmente quando a gente fala em usuário root e a sua
+
+100
+00:08:51.960 --> 00:08:56.260
+aplicação quebrar, ter problema ali na hora de executar. Então o ideal
+
+101
+00:08:56.260 --> 00:08:59.640
+é que você faça alteração na imagem e confirme aqui
+
+102
+00:08:59.640 --> 00:09:03.860
+configurando o security context. Bom, a gente viu aqui
+
+103
+00:09:03.860 --> 00:09:07.180
+como trabalhar a nível de pod,
+
+104
+00:09:07.320 --> 00:09:12.180
+trabalhando aqui com o pod diretamente definindo aqui o usuário,
+
+105
+00:09:12.280 --> 00:09:16.260
+tanto no container web e também em outro que eu vou colocar aqui.
+
+106
+00:09:16.460 --> 00:09:19.100
+Deixa eu ver aqui, por exemplo, eu vou botar aqui, por exemplo,
+
+107
+00:09:19.700 --> 00:09:21.660
+um outro container, certo?
+
+108
+00:09:21.820 --> 00:09:29.760
+E aí eu vou botar qualquer container, eu vou botar aqui um um enginex da vida tá e aí eu vou colocar aqui também o enginex
+
+109
+00:09:29.760 --> 00:09:34.040
+vou botar aqui a porta 80 mas não vai fazer diferença porque a gente não vai
+
+110
+00:09:34.040 --> 00:09:39.920
+acessar esse cara então eu vou vir aqui e vou executar aqui ó
+
+111
+00:09:39.920 --> 00:09:47.900
+deixou sair certo e eu vou executar aqui ó. Kubectl apply-f deployment.
+
+112
+00:09:47.900 --> 00:09:52.080
+Esse cara aqui, ele vai ser atualizado.
+
+113
+00:09:52.580 --> 00:09:53.060
+Beleza?
+
+114
+00:09:53.600 --> 00:09:56.640
+E aí, vamos ver o que vai acontecer aqui, ó.
+
+115
+00:09:57.020 --> 00:10:00.880
+Eu vou executar Kubectl get pod.
+
+116
+00:10:01.340 --> 00:10:03.520
+Agora ele está executando aqui os dois.
+
+117
+00:10:03.780 --> 00:10:06.240
+Ué, teve uma quebra aqui, o que aconteceu?
+
+118
+00:10:07.620 --> 00:10:08.820
+Deixa eu ver,
+
+119
+00:10:09.240 --> 00:10:13.800
+provavelmente deu algum erro aqui em relação ao usuário,
+
+120
+00:10:13.920 --> 00:10:14.660
+deixa eu ver aqui,
+
+121
+00:10:15.140 --> 00:10:17.260
+provavelmente porque o usuário está como não root,
+
+122
+00:10:17.260 --> 00:10:18.760
+vamos verificar aqui,
+
+123
+00:10:18.860 --> 00:10:21.760
+obctr, logs,
+
+124
+00:10:22.000 --> 00:10:24.040
+aí está vendo, olha o exemplo que eu digo,
+
+125
+00:10:33.320 --> 00:10:45.760
+.tr logs aí tá vendo olha o exemplo que eu digo em relação a em relação aqui ao uso do usuário root deixa eu ver aqui default containing web out of web beleza olha o que que h dando ruim vamos ver aqui o que aconteceu
+
+126
+00:10:45.760 --> 00:10:47.420
+logs
+
+127
+00:10:47.420 --> 00:10:51.980
+vamos botar aqui container enginex
+
+128
+00:10:51.980 --> 00:10:55.420
+aqui, ele deu permissão negada
+
+129
+00:10:55.420 --> 00:10:59.480
+falando, cara, eu preciso aqui ter um super usuário
+
+130
+00:10:59.480 --> 00:11:04.540
+então aqui, eu acabo tendo problema de permissionamento
+
+131
+00:11:04.540 --> 00:11:05.920
+exatamente o que eu falei.
+
+132
+00:11:06.080 --> 00:11:12.060
+Quando eu coloco assim a nível de pod, nesse caso, eu acabo tendo problema por quê?
+
+133
+00:11:12.420 --> 00:11:17.200
+Porque o Nginx aqui, especificamente, ele precisa do usuário root.
+
+134
+00:11:17.200 --> 00:11:19.320
+Então, aqui, eu vou fazer o seguinte.
+
+135
+00:11:19.880 --> 00:11:23.440
+Eu vou pegar aqui essa estrutura do security context.
+
+136
+00:11:28.160 --> 00:11:35.920
+vou pegar aqui essa estrutura do security context e ao invés de colocar aqui eu vou colocar aqui dentro do meu container web. Coloco aqui, é claro que eu vou ter um problema aqui de segurança,
+
+137
+00:11:35.920 --> 00:11:44.640
+porque o Nginx está sendo executado como usuário root, mas eu consigo rodar aqui a minha aplicação.
+
+138
+00:11:46.240 --> 00:11:55.300
+usuário root mas eu consigo rodar aqui a minha aplicação deixa eu aplicar aqui ó mctr apply beleza mctr get pods olha lá ele tá criando aqui agora esse aqui não vai ter problema
+
+139
+00:11:55.300 --> 00:12:16.040
+deixa ele terminar vamos lá deixa eu rodar ele aqui get pods pods, beleza, olha lá, está aqui, está terminando, aqui no caso ele está aqui criando, vamos ver, vamos ver aqui,
+
+140
+00:12:16.040 --> 00:12:25.940
+eu cismo em não colocar o watch para ser executado, mas beleza, não tem problema, vamos lá, deixa eu botar aqui o watch aí agora só
+
+141
+00:12:25.940 --> 00:12:30.040
+pra brincar comigo ele vai aparecer logo de cara
+
+142
+00:12:30.040 --> 00:12:39.200
+vamos lá aí eu falei então então beleza deixa eu ver aqui o bctl get pod
+
+143
+00:12:39.200 --> 00:12:51.280
+coloco aqui o id vamos ver como ctrEC menos IT aqui eu vou ter que passar além do nome do meu do meu
+
+144
+00:12:51.280 --> 00:12:58.780
+pode eu tenho que passar aqui o container também que no caso eu vou botar aqui web primeiro tá eu
+
+145
+00:12:58.780 --> 00:13:05.840
+vou botar aqui o barra bin barra bash eu tenho que habilitar o terminal em algum container, executo, aí beleza, estou aqui,
+
+146
+00:13:05.980 --> 00:13:10.600
+usuário, Node, se eu vir aqui, 1MI, beleza, estou com o usuário Node.
+
+147
+00:13:10.720 --> 00:13:18.820
+Agora, se eu vir aqui no Nginx, você vai ver que eu vou estar com outro usuário,
+
+148
+00:13:18.820 --> 00:13:20.820
+eu estou com o usuário root.
+
+149
+00:13:21.020 --> 00:13:26.120
+Então, quando a gente trabalha com Security com security context eu posso fazer tanto a nível
+
+150
+00:13:26.120 --> 00:13:32.060
+de pod quanto a nível de container e é importante você entender que se você não fizer essa alteração
+
+151
+00:13:32.060 --> 00:13:38.960
+direto na imagem adicionar usuário especificar o usuário dentro da imagem acaba que você pode
+
+152
+00:13:38.960 --> 00:14:08.980
+ter problemas como aconteceu aqui com o nginx então cara, você pode trocar o usuário direto aqui, mas é uma boa prática você fazer alteração direto lá no container e simplesmente definir aqui o mesmo user id e o mesmo id do usuário só para deixar fixo aqui também, certo? Então, cara, toma esses cuidados quando estiver utilizando o security context para setar o usuário.
+

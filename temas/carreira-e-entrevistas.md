@@ -121,3 +121,11 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 1 aulas
+
+**Comece por estas:**
+
+- [Melhoria no Projeto](../cursos/devopspro/devops-pro-2/dp12-terraform/m05-momento-hands-on-02/dp12-m05-a02-melhoria-no-projeto.md) — Terraform, 14:09, 5 menções

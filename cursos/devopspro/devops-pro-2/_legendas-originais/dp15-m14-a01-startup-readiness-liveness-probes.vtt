@@ -1,0 +1,1514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Nós sabemos que com o Kubernetes nós temos escalabilidade e resiliência.
+
+2
+00:00:05.280 --> 00:00:09.240
+Escalabilidade utilizando o replica set e a resiliência também,
+
+3
+00:00:09.500 --> 00:00:15.580
+porque o replica set garante o estado que a gente desejou para aquele deployment,
+
+4
+00:00:15.720 --> 00:00:19.860
+quantidade de réplicas, se a gente aumentar ele vai aumentar novamente,
+
+5
+00:00:20.680 --> 00:00:25.540
+e se a gente diminuir também vai diminuir. Enfim, o replica set garante isso.
+
+6
+00:00:25.820 --> 00:00:28.700
+Mas também temos recursos de self-healing,
+
+7
+00:00:29.000 --> 00:00:33.960
+ou seja, o Kubernetes consegue auto-recuperar algum processo
+
+8
+00:00:33.960 --> 00:00:35.960
+caso dê algum problema.
+
+9
+00:00:36.420 --> 00:00:40.840
+Ele nada mais faz do que restartar o seu container dentro do pod.
+
+10
+00:00:41.140 --> 00:00:48.340
+Mas para conseguir isso, o Kubernetes tem que saber qual o parâmetro para saber se alguma
+
+11
+00:00:48.340 --> 00:00:54.880
+aplicação está com problema. Além disso, eu tenho que ensinar o Kubernetes quando aquela aplicação
+
+12
+00:00:54.880 --> 00:01:11.340
+está pronta para ser utilizada, porque eu posso acabar fazendo deploy e uma aplicação demora muito para estartar, ou ela não está pronta ainda, e ela é disponibilizada no meu cluster para ser acessada com o serviço,
+
+13
+00:01:11.540 --> 00:01:13.040
+e ela ainda não está pronta.
+
+14
+00:01:13.320 --> 00:01:17.020
+Com isso, eu acabo tendo downtime na minha aplicação,
+
+15
+00:01:17.260 --> 00:01:22.660
+porque a requisição vai chegar em um pod que ainda não está pronto para processar.
+
+16
+00:01:22.760 --> 00:01:22.980
+que ainda não está pronto para processar.
+
+17
+00:01:26.800 --> 00:01:30.080
+Então, esses cuidados são importantíssimos quando você quer alto desempenho com Kubernetes.
+
+18
+00:01:31.000 --> 00:01:35.780
+E para fazer isso, eu tenho três recursos fundamentais
+
+19
+00:01:35.780 --> 00:01:38.780
+que eu preciso configurar no meu pod.
+
+20
+00:01:38.780 --> 00:01:40.760
+Eu preciso configurar o Leaveness Probe,
+
+21
+00:01:41.160 --> 00:01:44.100
+Heaviness Probe e Startup Probe.
+
+22
+00:01:44.180 --> 00:01:49.120
+O Leaveness Probe serve para verificar sempre a saúde do seu container.
+
+23
+00:01:49.380 --> 00:01:53.220
+Lembra que você tem aí um endpoint de health check que você nunca usa?
+
+24
+00:01:53.800 --> 00:01:54.840
+É aqui que você vai usar.
+
+25
+00:01:55.420 --> 00:01:59.720
+Porque o Leaveness Probe vai sempre fazer a chamada nesse endpoint
+
+26
+00:01:59.720 --> 00:02:06.960
+e caso tenha algum problema, esteja retornando que não está saudável, ele restarta o container.
+
+27
+00:02:07.420 --> 00:02:11.920
+Com isso, você garante a saúde ali do seu pod,
+
+28
+00:02:12.180 --> 00:02:17.100
+porque caso tenha algum container com problema e o Kubernetes detecte isso,
+
+29
+00:02:17.360 --> 00:02:22.240
+ele vai restartar ali o seu container até que ele volte saudável.
+
+30
+00:02:22.240 --> 00:02:25.060
+O Redness Probe já tem uma outra função.
+
+31
+00:02:25.600 --> 00:02:31.140
+Ele verifica se o seu container está pronto para receber requisições.
+
+32
+00:02:31.140 --> 00:02:35.100
+Pode ser que esteja passando em um momento de aprendizado,
+
+33
+00:02:35.200 --> 00:02:38.240
+por exemplo, em containers com machine learning.
+
+34
+00:02:38.720 --> 00:02:42.800
+Você está processando alguma coisa e não pode receber requisição.
+
+35
+00:02:43.240 --> 00:02:46.840
+Mas nem por isso quer dizer que o seu container não está
+
+36
+00:02:46.840 --> 00:02:54.780
+saudável, então ele vai retornar positivo no ReadinessProbe e vai retornar negativo no ReadinessProbe.
+
+37
+00:02:55.360 --> 00:03:06.600
+Nesses casos, o que acontece com o seu pod? Ele não vai estar linkado ao service e não vai ter um endpoint ligado ao service
+
+38
+00:03:06.600 --> 00:03:09.180
+quem não está pronto para receber requisição
+
+39
+00:03:09.180 --> 00:03:15.660
+então no momento que ele receber um true do readiness probe aí sim é feito o bind com o
+
+40
+00:03:15.660 --> 00:03:21.420
+seu service e você passa a receber requisições e se no meio desse processo
+
+41
+00:03:21.420 --> 00:03:28.200
+de receber requisições gerar algum gargalo, você não conseguir dar conta da quantidade de processos,
+
+42
+00:03:28.520 --> 00:03:35.400
+o Redness Probe tem que retornar falso, que ele não está pronto, ele tem que processar aquilo ali que ele já recebeu,
+
+43
+00:03:35.400 --> 00:03:41.240
+para ele se recuperar e ficar pronto novamente para linkar novamente com o service.
+
+44
+00:03:41.420 --> 00:03:49.720
+Então, no momento em que eu retorno um falso no Rediness Probe, ele vai fechar a conexão com o service.
+
+45
+00:03:49.820 --> 00:03:56.020
+Ele vai deixar de ter um bind ali, um endpoint com o seu service, que ele não pode receber requisição.
+
+46
+00:03:56.280 --> 00:04:05.680
+Isso não vai dar problema. Já o Startup Probe, ele pode ser utilizado em containers que iniciam de uma forma mais demorada, que demoram mais para inicializar.
+
+47
+00:04:06.040 --> 00:04:11.420
+Porque se você não configurar o Startup Probe, o Leaveness vai bater lá e vai falar
+
+48
+00:04:11.420 --> 00:04:14.460
+esse container não está saudável, vou restartar.
+
+49
+00:04:14.640 --> 00:04:18.660
+Só que na verdade, ele só demora a startar.
+
+50
+00:04:18.660 --> 00:04:26.180
+Então, se você não fizer essa configuração corretamente você pode acabar tendo o seu container nunca
+
+51
+00:04:26.180 --> 00:04:32.840
+inicializado porque o liveness probe vai sempre reiniciar esse cara antes de ele ter estartado
+
+52
+00:04:32.840 --> 00:04:41.000
+realmente então muita atenção com esses três caras liveness probe readiness probe startup probe vamos
+
+53
+00:04:41.000 --> 00:04:51.260
+dar uma olhada nisso agora na prática. Bom, vamos começar aqui utilizando a API, o deployment da API que fizemos anteriormente, também com o MongoDB.
+
+54
+00:04:51.260 --> 00:05:00.660
+Eu vou colocar junto lá na plataforma um arquivo zip com esses arquivos, para vocês terem aí o arquivo de start.
+
+55
+00:05:01.040 --> 00:05:05.420
+Mas é exatamente o que a gente tem feito no decorrer
+
+56
+00:05:05.420 --> 00:05:07.160
+dos vídeos
+
+57
+00:05:07.160 --> 00:05:09.920
+então, se você já tiver
+
+58
+00:05:09.920 --> 00:05:11.300
+tranquilo, pode utilizar
+
+59
+00:05:11.300 --> 00:05:13.740
+uma coisa importante
+
+60
+00:05:13.740 --> 00:05:15.480
+é que eu fiz uma atualização
+
+61
+00:05:15.480 --> 00:05:17.300
+na aplicação
+
+62
+00:05:17.300 --> 00:05:19.580
+no GitHub, na minha API
+
+63
+00:05:19.580 --> 00:05:21.820
+de produto, coloquei algumas funcionalidades
+
+64
+00:05:21.820 --> 00:05:24.040
+a mais, é interessante que você
+
+65
+00:05:24.040 --> 00:05:25.520
+baixe novamente
+
+66
+00:05:25.520 --> 00:05:33.020
+cria outra imagem só mude aqui o deployment tá só a imagem se você quiser fazer por cima ok
+
+67
+00:05:33.020 --> 00:05:49.600
+senão cria uma versão 2 aqui eu mantive não tem problema nenhum você pode fazer isso também e a eu me aparenço também que eu vou utilizar aqui o scaleway ver aqui ó opa kubectl get pods
+
+68
+00:05:49.600 --> 00:06:07.840
+get pods não rapaz get nodes ele vai retornar para mim os nós do cluster kubernetes eu tô com quatro nós para fazer aqui a aula dessa semana. Não esqueça o seguinte, se vocês olharem aqui,
+
+69
+00:06:08.420 --> 00:06:11.680
+demora para retornar.
+
+70
+00:06:11.800 --> 00:06:14.960
+Como eu falei, a latência lá no Scaleway é alta,
+
+71
+00:06:15.060 --> 00:06:15.960
+porque está lá na Europa.
+
+72
+00:06:16.140 --> 00:06:18.280
+Então, é bom pousar nesses casos aqui.
+
+73
+00:06:18.280 --> 00:06:19.880
+Em produção, vocês já veem aqui,
+
+74
+00:06:20.360 --> 00:06:23.440
+ele gera um atraso para executar os comandos.
+
+75
+00:06:23.580 --> 00:06:26.860
+Então, tomem cuidado na hora de utilizar o Scaleway
+
+76
+00:06:26.860 --> 00:06:30.120
+não cogitem usar em ambiente produtivo
+
+77
+00:06:30.120 --> 00:06:34.760
+vamos lá, vamos agora fazer aqui o deploy
+
+78
+00:06:34.760 --> 00:06:38.900
+kubectl apply f
+
+79
+00:06:38.900 --> 00:06:43.740
+vou colocar aqui o diretório corrente que é esse vídeos
+
+80
+00:06:43.740 --> 00:06:46.000
+e vou passar aqui o traço R mairente que é esse vídeos e vou passar aqui o
+
+81
+00:06:46.000 --> 00:06:52.540
+traço R maiúsculo que ele vai fazer ele vai fazer um apply recursivo e vai
+
+82
+00:06:52.540 --> 00:06:59.440
+entrar nas subpastas procurando em emuls também para executar e aplicar no meu
+
+83
+00:06:59.440 --> 00:07:10.740
+cluster dou um enter e começa a aplicar os meus deployments os meus services os meus
+
+84
+00:07:10.740 --> 00:07:17.760
+secrets no caso e o meu config map eu venho aqui agora kubectl get all
+
+85
+00:07:17.760 --> 00:07:26.960
+deixa eu até macinizar aqui o cursor aqui ó já tenho tudo aqui rodando uma boa tem aqui o meu externo
+
+86
+00:07:26.960 --> 00:07:32.360
+ip vamos lá dar uma olhada no meu swag vem
+
+87
+00:07:32.360 --> 00:07:42.600
+aqui colo barra swag aqui ó aqui são as duas funcionalidades que eu coloquei pra
+
+88
+00:07:42.600 --> 00:07:45.080
+gente poder brincar e com liveness e redness que eu coloquei para a gente poder brincar com Leaviness e Readiness.
+
+89
+00:07:45.480 --> 00:07:46.420
+O que eu coloquei aqui?
+
+90
+00:07:47.000 --> 00:07:50.720
+Coloquei esse Unhealth aqui, que ele vai detonar a aplicação.
+
+91
+00:07:50.920 --> 00:07:58.060
+Ele vai simular que a aplicação está fora, retornando 503 para qualquer chamada que eu fizer.
+
+92
+00:07:58.060 --> 00:08:06.780
+E o Unready For, ele vai passar aqui, eu vou passar aqui a quantidade de segundos que eu quero que
+
+93
+00:08:06.780 --> 00:08:12.480
+ele fique fora e ele vai começar a retornar lá no ready falando que ó não
+
+94
+00:08:12.480 --> 00:08:18.300
+tá pronto se eu vier aqui ó botar aqui os dois endpoints que eu incluí para fazer o
+
+95
+00:08:18.300 --> 00:08:25.720
+teste que é o health beleza está retornando aqui de boa,
+
+96
+00:08:26.300 --> 00:08:29.000
+e o ready, vamos lá,
+
+97
+00:08:31.660 --> 00:08:36.200
+aqui, ele não retorna nada aqui escrito, mas está retornando 200,
+
+98
+00:08:36.200 --> 00:08:43.040
+se eu vier aqui, 10, executar, ele vai retornar,
+
+99
+00:08:43.740 --> 00:08:52.000
+olha lá, 503, não está ok então beleza e se eu vier aqui ó deixa
+
+100
+00:08:52.000 --> 00:08:59.000
+passar o tempo aqui para ele retornar já voltou e se eu executar aqui o meu produto agora
+
+101
+00:09:07.440 --> 00:09:12.660
+tá de boa tá funcionando trocar aqui botar o produto tá retornando eu vier aqui matar
+
+102
+00:09:14.700 --> 00:09:19.440
+a minha aplicação e começa lá ó e 503 em tudo
+
+103
+00:09:20.760 --> 00:09:27.400
+tá fora aplicação aconteceu algum erro E não sei o que aconteceu
+
+104
+00:09:27.400 --> 00:09:29.640
+O Kubernetes também não sabe
+
+105
+00:09:29.640 --> 00:09:30.780
+Se eu ver aqui
+
+106
+00:09:30.780 --> 00:09:33.420
+Não cria
+
+107
+00:09:33.420 --> 00:09:36.420
+kubectl get pods
+
+108
+00:09:36.420 --> 00:09:39.860
+Olha lá, para o Kubernetes está tudo certo
+
+109
+00:09:39.860 --> 00:09:41.020
+Está tudo funcionando
+
+110
+00:09:41.020 --> 00:09:42.120
+Só que não está
+
+111
+00:09:42.120 --> 00:09:43.520
+A aplicação está fora
+
+112
+00:09:43.520 --> 00:09:47.480
+E agora eu tenho que ensinar o Kubernetes.
+
+113
+00:09:48.220 --> 00:09:49.200
+Para ele entender.
+
+114
+00:09:49.560 --> 00:09:52.540
+Quando um container está fora do ar.
+
+115
+00:09:53.020 --> 00:09:54.960
+Configurando o meu Evenness Probe.
+
+116
+00:09:55.460 --> 00:09:56.640
+Vou fazer isso agora.
+
+117
+00:09:57.600 --> 00:09:58.900
+Para a gente já ter aí.
+
+118
+00:09:59.200 --> 00:10:00.580
+Esse tratamento.
+
+119
+00:10:00.580 --> 00:10:02.060
+Na minha aplicação.
+
+120
+00:10:02.440 --> 00:10:03.580
+Vou vir aqui.
+
+121
+00:10:04.160 --> 00:10:09.360
+Vou botar Evenness Probe. deixa eu acertar bonitinho
+
+122
+00:10:09.360 --> 00:10:25.040
+que o o Iamo http get porque eu vou fazer um teste de http tá vou fazer uma chamada http eu tenho outras formas também de utilizar o
+
+123
+00:10:25.040 --> 00:10:31.240
+liveness probe eu posso colocar por exemplo tcp socket e coloca aqui uma porta
+
+124
+00:10:31.240 --> 00:10:38.840
+olha lá coloca sei lá porta 5000 ele vai sempre ficar disparando ali para
+
+125
+00:10:38.840 --> 00:10:45.720
+porta 5000 para ver se tem algum problema se não tiver problema beleza retornar ok sem retornar lá
+
+126
+00:10:45.720 --> 00:10:52.180
+recebido ok se não receber nada e vai lá e por tá com problemas e está contendo
+
+127
+00:10:52.180 --> 00:10:59.000
+também posso fazer de outra forma utilizando aqui ó o exec o exec eu certo
+
+128
+00:10:59.000 --> 00:11:07.780
+um comand executo um comando lá posso posso verificar um arquivo, posso fazer qualquer coisa. Retornou com sucesso o comando? Beleza.
+
+129
+00:11:07.900 --> 00:11:09.360
+Então está no ar, está tudo certo.
+
+130
+00:11:09.920 --> 00:11:12.820
+E retornou com erro. Putz, está fora.
+
+131
+00:11:13.200 --> 00:11:16.160
+Vou lá e restarto o meu container.
+
+132
+00:11:16.980 --> 00:11:23.300
+No caso aqui, vou utilizar o HTTP GET.
+
+133
+00:11:23.300 --> 00:11:27.380
+Quando eu coloco o HTTP GET, eu coloco o HTTP GET eu tenho que configurar algumas
+
+134
+00:11:27.380 --> 00:11:33.380
+coisas aqui eu tenho que configurar o host no caso não preciso porque eu vou utilizar localhost e o
+
+135
+00:11:33.380 --> 00:11:40.760
+localhost é o default posso colocar aqui ó já tá com autocomplete aqui e já tá me mostrando posso
+
+136
+00:11:40.760 --> 00:11:48.720
+colocar o HTTP headers eu posso colocar algum header ali porque vai que eu botei alguma tratativa de que tem que ter algum check ali no header
+
+137
+00:11:48.720 --> 00:11:52.100
+para eu poder verificar, para ver se é um teste da minha própria aplicação.
+
+138
+00:11:52.580 --> 00:11:55.500
+No caso, eu não coloquei nada, então esse cara vai ficar vazio.
+
+139
+00:11:55.920 --> 00:12:01.100
+Eu coloco aqui o path, que é qual o endpoint que está esse cara.
+
+140
+00:12:01.100 --> 00:12:03.960
+No caso aqui é o health.
+
+141
+00:12:04.680 --> 00:12:10.260
+Opa, quase que não funciona então coloquei o path a
+
+142
+00:12:10.260 --> 00:12:21.960
+porta no caso aqui é a 80 e Scheme que é http posso colocar também https numa boa sem problema
+
+143
+00:12:21.960 --> 00:12:25.360
+no caso aqui eu não tô trabalhando com HTTPS, vou colocar o HTTP.
+
+144
+00:12:26.180 --> 00:12:27.900
+O Scheme poderia não colocar,
+
+145
+00:12:28.340 --> 00:12:30.640
+porque HTTP é o default.
+
+146
+00:12:31.240 --> 00:12:34.620
+Mas, deixa aqui, está de boa, não tem problema nenhum.
+
+147
+00:12:34.860 --> 00:12:36.560
+Vou aplicar esse cara agora,
+
+148
+00:12:36.560 --> 00:12:42.860
+Kubectl, Apply F, API, Deployment.
+
+149
+00:12:43.220 --> 00:12:46.040
+Aplico ele,leza, configurou
+
+150
+00:12:46.040 --> 00:12:47.880
+Vamos lá, kubectl
+
+151
+00:12:47.880 --> 00:12:49.220
+Get pods
+
+152
+00:12:49.220 --> 00:12:52.360
+Tá lá, já fez a troca aqui
+
+153
+00:12:52.360 --> 00:12:53.760
+Já tá rodando
+
+154
+00:12:53.760 --> 00:12:56.240
+Vamos dar uma verificada
+
+155
+00:12:56.240 --> 00:12:57.880
+Lá na minha aplicação
+
+156
+00:12:57.880 --> 00:13:00.040
+Não preciso mudar o IP
+
+157
+00:13:00.040 --> 00:13:01.200
+Porque o service já
+
+158
+00:13:01.200 --> 00:13:02.780
+Linkou lá o meu pod
+
+159
+00:13:02.780 --> 00:13:05.080
+Estou me comunicando através do service
+
+160
+00:13:05.080 --> 00:13:08.040
+e vamos dar uma olhada aqui no meu teste
+
+161
+00:13:08.040 --> 00:13:12.040
+beleza, está retornando aqui
+
+162
+00:13:12.040 --> 00:13:13.240
+vamos lá
+
+163
+00:13:13.240 --> 00:13:15.060
+também está de boa
+
+164
+00:13:15.060 --> 00:13:17.120
+está de boa
+
+165
+00:13:17.120 --> 00:13:21.100
+olha que lindo, tudo funcionando perfeitamente
+
+166
+00:13:21.100 --> 00:13:24.440
+mas agora eu vou detonar a aplicação
+
+167
+00:13:24.440 --> 00:13:26.500
+vou botar aqui ó
+
+168
+00:13:26.500 --> 00:13:33.120
+beleza vamos verificar já começou a dar problema
+
+169
+00:13:33.120 --> 00:13:38.760
+tá fora só que a diferença agora é que ele vai se recuperar
+
+170
+00:13:38.760 --> 00:13:46.240
+deixa eu ver aqui ó ainda não se recuperou e ainda está em algum período que ainda não fez o
+
+171
+00:13:46.240 --> 00:14:11.160
+teste ainda ainda não agora foi então ele lev que eu fiz agora eu vou aqui
+
+172
+00:14:14.400 --> 00:14:28.520
+eu sei três segundos vai quatro quatro segundos fazer o outro vamos fazer aqui um teste limpando esse cara, vamos lá, vou colocar aqui, vamos restartar,
+
+173
+00:14:28.520 --> 00:14:36.260
+ver aqui como é que tá, dá um refresh, olha lá, ele se recuperou, tá de boa, agora
+
+174
+00:14:36.260 --> 00:15:05.080
+vamos fazer um teste aí quantos segundos mais, já restatou por volta de 2, 3 segundos, vamos ter certeza disso, vamos ver aqui, Eu tenho que pegar o nome do pod Get pods
+
+175
+00:15:05.080 --> 00:15:07.420
+Aqui
+
+176
+00:15:07.420 --> 00:15:09.380
+Pub ctr
+
+177
+00:15:09.380 --> 00:15:12.320
+Describe pods
+
+178
+00:15:12.320 --> 00:15:17.060
+Vamos abrir aqui
+
+179
+00:15:17.060 --> 00:15:18.520
+Olha lá
+
+180
+00:15:18.520 --> 00:15:21.560
+Já tem aqui o Lignis configurado
+
+181
+00:15:21.560 --> 00:15:22.520
+Ele diz
+
+182
+00:15:22.520 --> 00:15:25.980
+Ele tolera 3 falhas
+
+183
+00:15:25.980 --> 00:15:28.400
+eu posso falhar 3 vezes
+
+184
+00:15:28.400 --> 00:15:29.880
+antes de
+
+185
+00:15:29.880 --> 00:15:32.560
+restartar o meu container
+
+186
+00:15:32.560 --> 00:15:33.820
+eu tenho um period
+
+187
+00:15:33.820 --> 00:15:36.380
+de 10 segundos
+
+188
+00:15:36.380 --> 00:15:37.580
+e um timeout
+
+189
+00:15:37.580 --> 00:15:39.680
+de 1 segundo
+
+190
+00:15:39.680 --> 00:15:41.080
+então aqui
+
+191
+00:15:41.080 --> 00:15:43.360
+ele pode ter um delay
+
+192
+00:15:43.360 --> 00:15:45.380
+de 3 segundos porque eu vou fazer aqui o teste tem um delay de 3 segundos
+
+193
+00:15:45.380 --> 00:15:47.420
+porque eu vou fazer aqui o teste
+
+194
+00:15:47.420 --> 00:15:49.720
+tem um timeout de 1 segundo
+
+195
+00:15:49.720 --> 00:15:55.240
+e ele vai testar ali para ver se está tudo certo
+
+196
+00:15:55.240 --> 00:15:59.740
+mas eu posso configurar isso também
+
+197
+00:15:59.740 --> 00:16:00.840
+eu venho aqui
+
+198
+00:16:00.840 --> 00:16:05.220
+posso colocar aqui nas configurações.
+
+199
+00:16:05.620 --> 00:16:07.160
+Eu tenho algumas opções, ó.
+
+200
+00:16:07.240 --> 00:16:13.320
+Eu tenho o Initial Delay Seconds, que é quanto tempo eu vou deixar ali de Start.
+
+201
+00:16:13.720 --> 00:16:17.860
+Quanto tempo eu vou dar de Delay para poder começar o meu teste do Livre Nespore.
+
+202
+00:16:18.200 --> 00:16:23.960
+Posso colocar isso para segurar um tempo, sei lá, primeiro um minuto.
+
+203
+00:16:23.960 --> 00:16:25.120
+Não vou fazer teste
+
+204
+00:16:25.120 --> 00:16:27.480
+porque a aplicação está subindo
+
+205
+00:16:27.480 --> 00:16:29.120
+alguma coisa assim, posso colocar
+
+206
+00:16:29.120 --> 00:16:31.420
+posso colocar
+
+207
+00:16:31.420 --> 00:16:33.220
+o period seconds
+
+208
+00:16:33.220 --> 00:16:35.540
+que é de quanto em quanto tempo
+
+209
+00:16:35.540 --> 00:16:37.360
+eu vou fazer esse teste
+
+210
+00:16:37.360 --> 00:16:38.740
+no caso ali
+
+211
+00:16:38.740 --> 00:16:41.200
+ele estava com 10 segundos, eu posso colocar
+
+212
+00:16:41.200 --> 00:16:43.420
+sei lá, 5 segundos
+
+213
+00:16:43.420 --> 00:16:47.080
+posso diminuir também você só tem que ter em
+
+214
+00:16:47.080 --> 00:16:52.420
+mente que quanto mais vezes você for lá no teste mais você tá indo na aplicação pode consumir o
+
+215
+00:16:52.420 --> 00:16:58.960
+recurso se tiver verificação de conexão e vai ficar indo de 5 em 5 segundos no banco de dados
+
+216
+00:16:58.960 --> 00:17:07.080
+para verificar tem que dar uma olhada o que o seu refe faz e se faz sentido colocar um period second maior ou menor.
+
+217
+00:17:07.080 --> 00:17:14.940
+O timeout que é o timeout quanto tempo que ele espera ter uma resposta. Aqui sei lá,
+
+218
+00:17:14.940 --> 00:17:28.760
+vou botar um segundo também, não tem problema. Vou colocar aqui o period que ele vai verificar quantas vezes eu vou considerar erro antes de restartar o meu container
+
+219
+00:17:28.760 --> 00:17:52.720
+no caso ali três erros eu vou colocar aqui um você vai ver que a coisa vai ser muito mais rápido agora Apply novamente, vamos dar um describe lá para dar uma olhada, kubectl get pods, já
+
+220
+00:17:52.720 --> 00:18:14.000
+restartou aqui, já criou outro, kubectl describe pod, aí já está aqui, já diminuiu ó foi um time out a gente manteve um periodo 10
+
+221
+00:18:23.920 --> 00:18:30.940
+apaguei o caqui 5
+
+222
+00:18:34.140 --> 00:18:45.000
+beleza tá criando aqui ó
+
+223
+00:18:45.000 --> 00:18:51.000
+incluiu, vem aqui ó, kubectl
+
+224
+00:18:51.000 --> 00:18:55.000
+describe
+
+225
+00:18:55.000 --> 00:19:01.000
+pause
+
+226
+00:19:01.000 --> 00:19:06.060
+aqui ó, o periodo foi para 5 beleza
+
+227
+00:19:06.060 --> 00:19:08.040
+vou fazer um teste, deixa eu só
+
+228
+00:19:08.040 --> 00:19:09.340
+limpar aqui
+
+229
+00:19:09.340 --> 00:19:12.240
+maximizar, já deixar um
+
+230
+00:19:12.240 --> 00:19:14.100
+get poise aqui pronto
+
+231
+00:19:14.100 --> 00:19:14.640
+para a gente
+
+232
+00:19:14.640 --> 00:19:17.860
+ver logo em seguida
+
+233
+00:19:17.860 --> 00:19:20.640
+vou fazer um refresh
+
+234
+00:19:20.640 --> 00:19:24.060
+está tudo funcionando
+
+235
+00:19:24.060 --> 00:19:34.620
+tudo ok e agora eu vou botar aqui o beleza
+
+236
+00:19:38.960 --> 00:19:51.100
+já está tudo mais ou menos aí três segundos também só que provavelmente ele testou menos vezes
+
+237
+00:19:51.100 --> 00:20:07.620
+foi lá e botou uma falha só foi lá de boa eu vou colocar aqui agora um número maior de falhas de tolerância
+
+238
+00:20:07.620 --> 00:20:16.440
+a gente vê esse cara demorando um pouquinho mais acho que foi diminuir não
+
+239
+00:20:16.440 --> 00:20:22.880
+foi uma boa abordagem colocar aqui 20
+
+240
+00:20:32.120 --> 00:20:34.460
+25 que não foi uma boa abordagem assim então vamos lá
+
+241
+00:20:45.080 --> 00:20:50.240
+beleza que eu fui aqui get pods tá vou executar
+
+242
+00:20:50.240 --> 00:20:52.220
+novamente, ver aqui como é que está tudo
+
+243
+00:20:52.220 --> 00:20:52.780
+certo
+
+244
+00:20:52.780 --> 00:20:55.100
+está no ar
+
+245
+00:20:55.100 --> 00:20:57.100
+e agora eu vou falhar
+
+246
+00:20:57.100 --> 00:20:59.040
+beleza
+
+247
+00:20:59.040 --> 00:21:01.260
+vamos dar uma olhada
+
+248
+00:21:01.260 --> 00:21:04.180
+29 segundos
+
+249
+00:21:04.180 --> 00:21:05.960
+30, 32
+
+250
+00:21:05.960 --> 00:21:09.000
+34
+
+251
+00:21:09.000 --> 00:21:11.000
+Olha como é que aumentou já o tempo
+
+252
+00:21:11.000 --> 00:21:11.880
+Por quê?
+
+253
+00:21:12.480 --> 00:21:13.920
+Porque a minha tolerância está maior
+
+254
+00:21:13.920 --> 00:21:16.580
+Realmente diminuir não foi legal
+
+255
+00:21:16.580 --> 00:21:18.060
+Aumentar
+
+256
+00:21:18.060 --> 00:21:20.180
+A gente consegue ver melhor esse delay
+
+257
+00:21:20.180 --> 00:21:21.200
+Porque eu consigo
+
+258
+00:21:21.200 --> 00:21:23.880
+Ter uma tolerância maior
+
+259
+00:21:23.880 --> 00:21:26.240
+E vai acabar levando mais tempo
+
+260
+00:21:26.240 --> 00:21:29.940
+pô Fabrício, como é que eu configuro esse cara?
+
+261
+00:21:30.140 --> 00:21:31.620
+você tem que conhecer a sua aplicação
+
+262
+00:21:31.620 --> 00:21:37.320
+que pode acontecer, em alguns casos, de ter um falso positivo
+
+263
+00:21:37.320 --> 00:21:44.640
+sua aplicação está no ar, só que vai lá e retorna falando que não está
+
+264
+00:21:44.640 --> 00:21:45.460
+no caso tem um falso negativo só que vai lá e retorna falando que não está.
+
+265
+00:21:47.180 --> 00:21:48.060
+No caso, tem um falso negativo.
+
+266
+00:21:54.860 --> 00:21:55.300
+Mas você tem que saber o que a sua aplicação pode responder.
+
+267
+00:21:58.160 --> 00:21:58.480
+Pode ser que o banco de dados demorou,
+
+268
+00:22:01.220 --> 00:22:01.360
+se você está fazendo verificação de banco, algo assim.
+
+269
+00:22:06.100 --> 00:22:08.420
+Você tem que conhecer a sua aplicação pra saber ali o que que você vai colocar, vamos ver que já demorou
+
+270
+00:22:08.420 --> 00:22:10.020
+bem mais, ó, tá vendo
+
+271
+00:22:10.020 --> 00:22:15.320
+bem mais
+
+272
+00:22:15.320 --> 00:22:18.220
+tem aí quase um minuto de
+
+273
+00:22:18.220 --> 00:22:20.220
+atraso
+
+274
+00:22:20.220 --> 00:22:24.060
+é 20
+
+275
+00:22:24.060 --> 00:22:30.680
+você vê que não é um valor que você pode colocar e ficar de boa ainda tá
+
+276
+00:22:33.860 --> 00:22:38.660
+ainda tá para fazer o teste
+
+277
+00:22:49.780 --> 00:22:55.400
+agora foi quase quase dois minutos né quase dois minutos deixa eu ver aqui 29
+
+278
+00:22:55.400 --> 00:23:05.800
+aqui foi em 2 então 20 não é um número bom. Vamos lá. Agora está tudo ok.
+
+279
+00:23:06.420 --> 00:23:08.000
+Vem aqui.
+
+280
+00:23:09.100 --> 00:23:09.520
+Então, beleza.
+
+281
+00:23:15.940 --> 00:23:16.020
+Assim você já consegue ver como a sua aplicação está se comportando.
+
+282
+00:23:17.760 --> 00:23:18.180
+E se ela precisa ser restartada ou não.
+
+283
+00:23:19.980 --> 00:23:23.840
+Esse é o Readiness Probe. Agora, vamos configurar o Readiness Probe.
+
+284
+00:23:24.180 --> 00:23:33.620
+É a mesma coisa. É bem parecido a estrutura, só que você coloca aqui utilizando o Readiness.
+
+285
+00:23:34.960 --> 00:24:00.240
+Aqui, o Read barra read, a porta 80 e aqui o esquema http.
+
+286
+00:24:10.260 --> 00:24:10.960
+beleza,
+
+287
+00:24:13.480 --> 00:24:15.640
+Fabrício, posso colocar o health e red, o mesmo endpoint?
+
+288
+00:24:16.600 --> 00:24:17.940
+já falei que não,
+
+289
+00:24:18.440 --> 00:24:19.620
+não pode, porque uma coisa
+
+290
+00:24:19.620 --> 00:24:21.620
+você está com a aplicação
+
+291
+00:24:21.620 --> 00:24:24.020
+saudável, e a outra ela está pronta,
+
+292
+00:24:24.540 --> 00:24:26.420
+vamos só dar uma olhada aqui ó
+
+293
+00:24:26.420 --> 00:24:36.320
+kubectl get services eu tenho meu serviço e o kubectl get endpoints
+
+294
+00:24:38.320 --> 00:24:46.720
+tá lá ó meu endpoints que eu tenho um endpoints só vamos dar uma olhada agora que eu vou aplicar esse cara e vou botar ele como
+
+295
+00:24:46.720 --> 00:24:52.980
+unread. Ele não vai estar pronto e você vai ver que o endpoint vai sumir. Por quê? Porque eu não estou com a
+
+296
+00:24:52.980 --> 00:25:01.640
+aplicação pronta. Aí ela não vai estar ali vinculada ao meu service. No caso aqui que eu só tenho uma réplica,
+
+297
+00:25:02.220 --> 00:25:05.880
+eu vou tomar timeout ali direto da minha aplicação. Teria que ter pelo menos mais uma réplica eu vou tomar time out ali direto da minha aplicação teria que ter pelo menos
+
+298
+00:25:05.880 --> 00:25:12.360
+mais uma réplica ali a gente vai fazer esse teste deixa eu colocar um detalhe importante eu também
+
+299
+00:25:12.360 --> 00:25:22.560
+posso colocar aqui ó os mesmos parâmetros bota aqui ó time out seconds botar aqui igual um botar
+
+300
+00:25:22.560 --> 00:25:25.600
+aqui ó fail botar aqui não vou botar 20 não botar aqui sei lá 3 aqui eu também vou mudar vou botar aqui igual 1, botar aqui, ó, failure Vou botar aqui
+
+301
+00:25:25.600 --> 00:25:27.620
+Não vou botar 20 não, vou botar aqui
+
+302
+00:25:27.620 --> 00:25:29.400
+Sei lá, 3, aqui eu também vou mudar
+
+303
+00:25:29.400 --> 00:25:31.260
+Vou botar 3 de volta porque
+
+304
+00:25:31.260 --> 00:25:34.000
+Não ficou legal isso não
+
+305
+00:25:34.000 --> 00:25:35.340
+E aqui, ó
+
+306
+00:25:35.340 --> 00:25:36.760
+Pegue odd seconds
+
+307
+00:25:36.760 --> 00:25:38.560
+No caso eu vou colocar 5
+
+308
+00:25:38.560 --> 00:25:41.080
+No redness eu também posso colocar
+
+309
+00:25:41.080 --> 00:25:42.860
+Aqui o
+
+310
+00:25:42.860 --> 00:25:49.060
+Success, que o que ele vai fazer Junto fazer junto com ele faz a gestão de
+
+311
+00:25:49.060 --> 00:25:55.240
+sucessos e fracassos se eu tenho é até três fracassos ele vai
+
+312
+00:25:55.240 --> 00:26:00.940
+falar olha por não tá pronto e o sucesso ele serve para falar olha quantas
+
+313
+00:26:00.940 --> 00:26:07.760
+quantos sucessos consecutivos eu preciso ter para poder zerar a quantidade de falhas.
+
+314
+00:26:08.000 --> 00:26:10.700
+Então, sei lá, falei lá uma vez.
+
+315
+00:26:11.200 --> 00:26:13.240
+Aí, beleza, ele vai tentar de novo.
+
+316
+00:26:13.600 --> 00:26:15.100
+Falei mais uma.
+
+317
+00:26:15.240 --> 00:26:17.380
+Se eu colocar aqui dois, vamos botar aqui dois.
+
+318
+00:26:17.900 --> 00:26:18.880
+Falei uma vez.
+
+319
+00:26:19.160 --> 00:26:21.040
+Ele vai armazenar a quantidade de falha.
+
+320
+00:26:21.940 --> 00:26:23.820
+Falei mais uma vez.
+
+321
+00:26:23.820 --> 00:26:24.880
+Ele vai adicionar.
+
+322
+00:26:26.660 --> 00:26:32.780
+Aí, se você está configurado com dois eu botar que sucesso beleza não beleza sucesso mas aí vai testar de
+
+323
+00:26:32.780 --> 00:26:38.780
+novo se bater falha ele vai ele vai falar olha no caso não vai restatar vai
+
+324
+00:26:38.780 --> 00:26:46.600
+falar olha não está pronto ou então se for sucesso beleza aí vai zerar porque tiveram dois sucessos
+
+325
+00:26:46.600 --> 00:26:54.960
+consecutivos tá caso eu vou botar um só beleza vai fazer diferença aqui no
+
+326
+00:26:54.960 --> 00:27:08.220
+vou alterar deixar o padrão até tirar beleza e agora eu vou aplicar esse cara novamente eu pegar aqui o histórico aplicar
+
+327
+00:27:09.160 --> 00:27:15.180
+beleza vai aplicou beleza aqui o CTR get pods
+
+328
+00:27:17.080 --> 00:27:20.580
+tá lá trocando, vou dar aqui um cria
+
+329
+00:27:31.500 --> 00:27:37.940
+aqui ó ele mostra quantas vezes eu restartei ali um container acabou que eu nem falei com vocês, vocês podem até ter reparado aí mas não falei, ele mostra aqui ó
+
+330
+00:27:37.940 --> 00:27:53.560
+a quantidade de restarts que eu tenho de algum container, vamos ver aqui, get pods, já tá ok, vamos lá, volto para aplicação, tá aqui ó,
+
+331
+00:27:53.560 --> 00:28:08.560
+tudo certo, eu vou botar aqui um unread por sei lá, 60 segundos, vou executar, se eu executar aqui ó tá retornando erro
+
+332
+00:28:08.560 --> 00:28:12.560
+vou dar um get poise novamente
+
+333
+00:28:19.040 --> 00:28:30.620
+agora sim e não está pronto aqui e olha tem aqui algum container tem um container e ele não está
+
+334
+00:28:30.620 --> 00:28:49.840
+pronto vamos dar uma olhada lá no meu certo você segue Opa get services tá aqui o certo rodando a beleza se eu fizer um refresh aqui ó tá fora eu não consigo ter resposta porque
+
+335
+00:28:49.840 --> 00:29:10.200
+ver aqui agora o cubo ctr get endpoint eu não tenho endpoint vinculado aqui a esse serve-se porque minha aplicação não
+
+336
+00:29:10.200 --> 00:29:19.560
+tá pronta o meu pode ali não tá pronto e como eu só tenho uma réplica ele não vai ter nada vinculado
+
+337
+00:29:19.560 --> 00:29:26.360
+aí não vai ter nenhum pode vinculado aí você vê que isso é um problema você ter uma réplica só é algo extremamente
+
+338
+00:29:26.360 --> 00:29:32.480
+problemático que você não tem alguma redundância você não tem um backup ali para atender ali os
+
+339
+00:29:32.480 --> 00:29:39.500
+workloads Caso aconteça alguma coisa desse tipo então é bom ter ali pelo menos duas réplicas
+
+340
+00:29:39.500 --> 00:29:53.060
+rodando de boa para você não ter problema execut Executa aqui, ó, kubectl get pods. Ah, agora já voltou. Então, agora, se eu vier aqui, ó, eu tenho resposta.
+
+341
+00:29:54.240 --> 00:30:09.240
+E aqui, ó, kubectl get pods, get endpoints. Endpoints. Ah lá, tá lá. Meu endpoint novamente vinculado porque a aplicação tá pronto então
+
+342
+00:30:09.240 --> 00:30:29.480
+eu já posso utilizar ela aqui para receber alguma requisição alguma carga então vamos fazer um teste do que eu falei eu colocar aqui a minha botar aqui duas réplicas colocar aqui duas réplicas
+
+343
+00:30:30.980 --> 00:30:38.960
+e vou aplicar esse cara vou escalar esse cidadão
+
+344
+00:30:43.600 --> 00:30:57.460
+agora aqui ó eu tenho dois sem problema agora eu vou vir aqui atualiza de boa eu vou bater aqui a requisição vai bater em
+
+345
+00:30:57.460 --> 00:31:07.280
+alguma dessas réplicas eu não sei qual vai bater agora eu vou botar aqui 90 segundos vou executar algum deles vai ficar fora vai ficar
+
+346
+00:31:07.280 --> 00:31:12.800
+unready vamos dar uma olhada
+
+347
+00:31:14.560 --> 00:31:18.380
+esperar um pouquinho
+
+348
+00:31:18.680 --> 00:31:25.620
+olha lá eu já sei que tenho aqui um que não está pronto
+
+349
+00:31:25.620 --> 00:31:33.500
+vem aqui, kubectl get endpoints
+
+350
+00:31:33.500 --> 00:31:46.000
+kubectl e eu só tenho um endpoint agora vinculado
+
+351
+00:31:49.000 --> 00:31:52.000
+vctr get pods eita
+
+352
+00:31:54.000 --> 00:31:56.000
+só tem um cara
+
+353
+00:31:56.000 --> 00:31:59.000
+que eu também posso inclusive agora
+
+354
+00:31:59.000 --> 00:32:03.000
+fazer uma requisição e botar esse cara
+
+355
+00:32:03.000 --> 00:32:06.720
+como não saudável
+
+356
+00:32:08.640 --> 00:32:17.240
+olha que o meu problema só que aqui ele vai restartar mas eu vou ter aí um
+
+357
+00:32:17.240 --> 00:32:23.240
+downtime porque eu tenho esses caras
+
+358
+00:32:23.240 --> 00:32:26.260
+ah, restartou.
+
+359
+00:32:29.000 --> 00:32:35.980
+Bateu lá também? Estranho.
+
+360
+00:32:36.500 --> 00:32:50.560
+Ah, eu devo ter feito, ah, eu fiz isso no momento que restartou enfim executar eu tenho aqui
+
+361
+00:32:52.120 --> 00:33:01.220
+já voltou o outro então é assim funciona o liveness e redness junto com eles eu
+
+362
+00:33:01.220 --> 00:33:07.440
+tenho o startup que no caso aqui é o que em caso aqui o startup é muito
+
+363
+00:33:07.440 --> 00:33:14.520
+aqui o startup é muito rápido eu não tenho uma preocupação nesse caso mas eu
+
+364
+00:33:14.520 --> 00:33:31.620
+posso também setar o startup da mesma forma utilizar aqui http get e vou colocar a minha aplicação aqui, sei lá, vou botar aqui um path
+
+365
+00:33:31.620 --> 00:33:37.620
+aqui eu posso utilizar o barra health sem problema, aqui não é um problema você
+
+366
+00:33:37.620 --> 00:34:06.460
+colocar o barra health, é até bom colocar não tem problema, posso até copiar aqui tá vamos ver aqui sem problema de boa 30, e aqui eu vou botar o period, period seconds,
+
+367
+00:34:06.940 --> 00:34:08.840
+como, sei lá, 10.
+
+368
+00:34:10.200 --> 00:34:11.660
+Aí, no caso, eu vou ter aí
+
+369
+00:34:11.660 --> 00:34:16.300
+30 vezes 10 em segundos,
+
+370
+00:34:16.480 --> 00:34:18.680
+no caso, vão ser 300 segundos,
+
+371
+00:34:19.440 --> 00:34:22.160
+para fazer a aplicação Startup,
+
+372
+00:34:22.160 --> 00:34:30.080
+para avisar que a aplicação tem aí até 5 minutos, 300 segundos, para a aplicação Startup para avisar que tem até 5 minutos 300 segundos para aplicação Startup
+
+373
+00:34:30.080 --> 00:34:37.820
+então são detalhes pequenos aqui é simples implementar o readiness, leaveness e startup
+
+374
+00:34:37.820 --> 00:34:50.080
+é bem simples inclusive é a mesma tem a mesma estrutura do Liv, você pode utilizar o HTTP GET ou pode utilizar o TCP SOCKET e o EZEK
+
+375
+00:34:50.080 --> 00:35:00.020
+para qualquer um dos três. Então é um detalhe pequeno, é simples configurar, mas que faz toda a diferença
+
+376
+00:35:00.020 --> 00:35:07.200
+no comportamento da sua aplicação. Então, muita atenção na configuração desses três elementos
+
+377
+00:35:07.200 --> 00:35:10.860
+para que você tenha um melhor desempenho,
+
+378
+00:35:11.200 --> 00:35:13.700
+um melhor comportamento da sua aplicação.
+

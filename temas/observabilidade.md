@@ -169,3 +169,55 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 141 aulas
+
+**Comece por estas:**
+
+- [Introdução ao Grafana](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a02-introducao-ao-grafana.md) — Prometheus & Grafana, 09:40, 55 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m02-instalando-e-configurando-o-prometheus/dp21-m02-a01-introducao.md) — Prometheus & Grafana, 00:58, 9 menções
+- [O que é o OpenTelemetry Collector](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m05-opentelemetry-collector/dp19-m05-a02-o-que-e-o-opentelemetry-collector.md) — OpenTelemetry, 16:06, 63 menções
+- [Observabilidade](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m01-fundamentos-de-observabilidade-e/dp21-m01-a02-observabilidade.md) — Prometheus & Grafana, 04:39, 18 menções
+- [Prometheus e o Ecossistema de Ferramentas](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m01-fundamentos-de-observabilidade-e/dp21-m01-a04-prometheus-e-o-ecossistema-de-ferramentas.md) — Prometheus & Grafana, 13:56, 54 menções
+- [Instalação do Grafana com Docker Compose](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a03-instalacao-do-grafana-com-docker-compose.md) — Prometheus & Grafana, 12:09, 49 menções
+- [Instrumentação, Telemetria e OpenTelemetry](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m01-introducao/dp19-m01-a03-instrumentacao-telemetria-e-opentelemetry.md) — OpenTelemetry, 08:01, 28 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m01-fundamentos-de-observabilidade-e/dp21-m01-a01-introducao.md) — Prometheus & Grafana, 01:17, 7 menções
+
+**Também falam do tema:**
+
+- [Instalação do Grafana no Kubernetes](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a04-instalacao-do-grafana-no-kubernetes.md) — Prometheus & Grafana, 08:03, 27 menções
+- [Instalação no Kubernetes](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m02-instalacao/dp09-m02-a02-instalacao-no-kubernetes.md) — Métricas e monitoramento com Prometheus, 23:52, 244 menções
+- [Instalação no Kubernetes](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m02-instalando-e-configurando-o-prometheus/dp21-m02-a04-instalacao-no-kubernetes.md) — Prometheus & Grafana, 11:32, 39 menções
+- [O que você vai aprender](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a02-o-que-voce-vai-aprender.md) — Service Mesh e Istio, 02:32, 8 menções
+- [Observabilidade](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m01-introducao/dp19-m01-a02-observabilidade.md) — OpenTelemetry, 06:25, 20 menções
+- [Instalação do Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a04-instalacao-do-istio.md) — Service Mesh e Istio, 09:19, 26 menções
+- [Configuração do Prometheus](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m02-instalando-e-configurando-o-prometheus/dp21-m02-a03-configuracao-do-prometheus.md) — Prometheus & Grafana, 17:35, 53 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a03-introducao.md) — Service Mesh e Istio, 19:08, 51 menções
+- [Introdução a Tracing](../cursos/devopspro/devops-pro-2/dp11-tracing-com-jaeger/m01-introducao/dp11-m01-a01-introducao-a-tracing.md) — Tracing com Jaeger, 08:29, 25 menções
+- [Instalação no Docker](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m02-instalando-e-configurando-o-prometheus/dp21-m02-a02-instalacao-no-docker.md) — Prometheus & Grafana, 18:18, 53 menções
+- [Arquitetura de Tracing no Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a10-arquitetura-de-tracing-no-istio.md) — Service Mesh e Istio, 12:18, 32 menções
+- [Instalação da Aplicação](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a05-instalacao-da-aplicacao.md) — Service Mesh e Istio, 05:55, 14 menções
+- [Configuração do Tracing no Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a11-configuracao-do-tracing-no-istio.md) — Service Mesh e Istio, 17:09, 41 menções
+- [Conferindo os dados no Prometheus](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m02-instrumentando-metricas/dp19-m02-a07-conferindo-os-dados-no-prometheus.md) — OpenTelemetry, 09:11, 23 menções
+- [Introdução ao Prometheus](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m01-introducao/dp09-m01-a02-introducao-ao-prometheus.md) — Métricas e monitoramento com Prometheus, 19:53, 38 menções
+- [Configuração do OpenTelemetry](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m03-instrumentando-trace/dp19-m03-a04-configuracao-do-opentelemetry.md) — OpenTelemetry, 11:02, 23 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m05-opentelemetry-collector/dp19-m05-a01-introducao.md) — OpenTelemetry, 02:15, 5 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m03-instrumentando-trace/dp19-m03-a01-introducao.md) — OpenTelemetry, 02:30, 10 menções
+- [Alterações de Código](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m05-opentelemetry-collector/dp19-m05-a03-alteracoes-de-codigo.md) — OpenTelemetry, 14:24, 24 menções
+- [Observabilidade](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m01-introducao-a-elastic-stack-e/dp23-m01-a01-observabilidade.md) — Observabilidade com Elastic Stack, 08:59, 18 menções
+- [Como Habilitar Métricas](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a06-como-habilitar-metricas.md) — Service Mesh e Istio, 15:58, 26 menções
+- [Configurando Aplicação no Kubernetes](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m02-instalando-e-configurando-o-prometheus/dp21-m02-a05-configurando-aplicacao-no-kubernetes.md) — Prometheus & Grafana, 07:35, 14 menções
+- [Configuração do OpenTelemetry](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m02-instrumentando-metricas/dp19-m02-a03-configuracao-do-opentelemetry.md) — OpenTelemetry, 23:16, 36 menções
+- [O que é Tracing](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m03-instrumentando-trace/dp19-m03-a02-o-que-e-tracing.md) — OpenTelemetry, 07:30, 12 menções
+- [OpenTelemetry Collector no Docker](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m05-opentelemetry-collector/dp19-m05-a04-opentelemetry-collector-no-docker.md) — OpenTelemetry, 34:05, 54 menções
+- [Como Habilitar Métricas em Aplicações](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a07-como-habilitar-metricas-em-aplicacoes.md) — Service Mesh e Istio, 03:26, 5 menções
+- [Variáveis, Compartilhamento e Boas Práticas](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a10-variaveis-compartilhamento-e-boas-praticas.md) — Prometheus & Grafana, 04:59, 8 menções
+- [Introdução a Observabilidade](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m01-introducao/dp09-m01-a01-introducao-a-observabilidade.md) — Métricas e monitoramento com Prometheus, 08:39, 11 menções
+- [Configuração do OpenTelemetry](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m04-instrumentando-logs/dp19-m04-a03-configuracao-do-opentelemetry.md) — OpenTelemetry, 02:41, 4 menções
+- [Distributed Tracing e Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a09-distributed-tracing-e-istio.md) — Service Mesh e Istio, 09:50, 13 menções
+- [Alertas com Prometheus e AlertManager](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m04-alertmanager/dp09-m04-a01-alertas-com-prometheus-e-alertmanager.md) — Métricas e monitoramento com Prometheus, 07:56, 11 menções
+- [Introdução a Rules no Prometheus](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a02-introducao-a-rules-no-prometheus.md) — Prometheus & Grafana, 08:23, 10 menções
+
+Mais 101 aulas: use a busca.

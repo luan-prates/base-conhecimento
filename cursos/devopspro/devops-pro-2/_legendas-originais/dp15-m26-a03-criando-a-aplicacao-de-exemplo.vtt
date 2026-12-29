@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.940
+Antes de começar com a configuração, é bom entender quais são os elementos que a gente vai trabalhar aqui para criar essa rota no Traffic.
+
+2
+00:00:07.220 --> 00:00:11.720
+O primeiro deles é o endpoint, que é onde entra a minha requisição.
+
+3
+00:00:12.100 --> 00:00:25.160
+Aí eu posso ter um endpoint web, um websecure, que no caso vai ser um HTTPS, eu posso ter um UDP, eu posso ter um TCP, enfim, eu posso ter vários tipos de endpoints diferentes.
+
+4
+00:00:25.160 --> 00:00:30.300
+Eu tenho o router, que vai conectar o endpoint aos services,
+
+5
+00:00:30.980 --> 00:00:36.620
+e também vai fazer o tratamento das requisições no meio desse encaminhamento,
+
+6
+00:00:36.920 --> 00:00:40.040
+e é o router que aplica os middles.
+
+7
+00:00:40.740 --> 00:00:47.720
+Além disso, eu tenho os middles, que são tratamentos aplicados no router antes de encaminhar aos services.
+
+8
+00:00:48.220 --> 00:00:54.960
+E eu tenho os services, que é o service do Kubernetes que a gente já viu no treinamento.
+
+9
+00:00:55.480 --> 00:01:06.820
+Então agora, e como eu falei antes também, o Traffic Ingress Controller utiliza os Custom Resource Definitions para configurar as rotas, que até dá para usar
+
+10
+00:01:06.820 --> 00:01:13.240
+os manifestos do Ingress, mas o interessante é utilizar os CRDs para evitar a quantidade
+
+11
+00:01:13.240 --> 00:01:16.420
+de annotations lá no meu Ingress.
+
+12
+00:01:17.000 --> 00:01:23.460
+E para a gente conferir se está tudo certo, se eu posso trabalhar com o CRD, eu vou dar
+
+13
+00:01:23.460 --> 00:01:28.520
+uma verificada se eu já tenho eles registrados aqui no meu então eu executo
+
+14
+00:01:28.520 --> 00:01:44.840
+aqui API executo aqui ó, eu tenho aqui os meus já a cada
+
+15
+00:01:44.840 --> 00:01:47.200
+chave, aqui eu tenho o Ingress Router,
+
+16
+00:01:47.200 --> 00:01:54.400
+eu tenho os Meadows, tá tudo aqui já tudo que eu preciso. Então a gente já pode partir para
+
+17
+00:01:54.400 --> 00:02:28.400
+configuração, eu vou criar aqui o arquivo de Ingress Router, opa, vou botar aqui ó ingressRoute que representa a minha rota meu route e dentro dele eu vou ter o .container.us
+
+18
+00:02:28.400 --> 00:02:30.760
+barra
+
+19
+00:02:30.760 --> 00:02:32.220
+opa, v1
+
+20
+00:02:32.220 --> 00:02:34.940
+alfa1
+
+21
+00:02:34.940 --> 00:02:38.260
+agora vou botar aqui o kind
+
+22
+00:02:38.260 --> 00:02:42.640
+que vai ser o ingress route
+
+23
+00:02:42.640 --> 00:02:44.900
+metadata
+
+24
+00:02:44.900 --> 00:03:01.000
+name vai aparecer o ingressRoute metadata name ingressRoute colocar aqui nome simples e aqui eu vou colocar
+
+25
+00:03:01.000 --> 00:03:05.580
+a especificação a primeira coisa que eu vou colocar aqui na especificação
+
+26
+00:03:05.580 --> 00:03:16.120
+é justamente o meu entry point certo os meus entry points não me engano aqui é mais certo
+
+27
+00:03:16.120 --> 00:03:27.080
+entry points no caso aqui eu vou colocar web mas eu poderia ter outros, poderia ter websecure, poderia ter udp, tcp, eu posso ter aí uma porrada
+
+28
+00:03:27.080 --> 00:03:35.180
+mas eu só vou ter aqui o entry point e agora eu vou colocar os routes que vai ser as regras de rota
+
+29
+00:03:35.180 --> 00:03:41.500
+aí eu vou colocar aqui o match porque eu vou começar a criar aqui as regras
+
+30
+00:03:41.500 --> 00:03:46.720
+e eu tenho aqui algumas funções que eu posso utilizar no caso para
+
+31
+00:03:46.720 --> 00:03:54.340
+colocar minhas regras de rota no caso aqui eu vou criar uma rota simples onde eu vou ter aqui
+
+32
+00:03:54.340 --> 00:04:12.240
+o meu host certo e o meu host vai ser veronese.net coloca aqui o meu kind vai ser uma rule isso aqui é uma regra e vou botar aqui os
+
+33
+00:04:12.240 --> 00:04:52.000
+services que eu vou utilizar nessa regra e no caso é lá o meu nginx service a porta vai ser a 80 e beleza vou agora aplicar esse cara e o bcp l a pai f vou botar aqui o ingressRoute, apliquei ingressRoute
+
+34
+00:04:52.000 --> 00:04:56.000
+deixa eu conferir aqui
+
+35
+00:04:56.000 --> 00:05:00.000
+container, ah!
+
+36
+00:05:00.000 --> 00:05:04.000
+traffic
+
+37
+00:05:04.000 --> 00:05:37.040
+faz certo que dá certo route. Vamos dar um describe aqui. Describe, ingress route, está lá a minha regra e aqui os dados do meu ingress route.
+
+38
+00:05:37.040 --> 00:05:46.440
+Ok, vamos dar uma olhada agora lá no meu browser. Vou colocar aqui veronese.net
+
+39
+00:05:46.440 --> 00:05:54.320
+tá funcionando já o meu nginx a minha rota funcionando posso testar aqui
+
+40
+00:05:54.320 --> 00:06:17.140
+também com um curl, abri aqui meu bash, tá funcionando também vamos lá, http://veronese.net, bateu aqui, tranquilo, welcome to Nginx e funcionou de
+
+41
+00:06:17.140 --> 00:06:25.940
+boa, então consegui criar aqui a minha regra, só que como eu falei eu consigo fazer uma composição de regras ali incluir mais
+
+42
+00:06:25.940 --> 00:06:32.300
+algumas coisas e o traffic tem várias funções que eu posso utilizar posso
+
+43
+00:06:32.300 --> 00:06:41.720
+utilizar o host como coloquei ali posso colocar path eu posso colocar sei lá um
+
+44
+00:06:41.720 --> 00:06:46.400
+método http eu posso colocar prefixo,
+
+45
+00:06:46.760 --> 00:06:48.760
+posso colocar conteúdo
+
+46
+00:06:48.760 --> 00:06:50.840
+de header, então eu vou alterar
+
+47
+00:06:50.840 --> 00:06:52.720
+aqui o meu
+
+48
+00:06:52.720 --> 00:06:53.980
+o meu
+
+49
+00:06:53.980 --> 00:06:55.660
+o meu
+
+50
+00:06:55.660 --> 00:06:58.860
+ingress route
+
+51
+00:06:58.860 --> 00:07:00.580
+para, por exemplo,
+
+52
+00:07:01.060 --> 00:07:02.580
+aceitar apenas
+
+53
+00:07:02.580 --> 00:07:04.780
+se eu tiver o host
+
+54
+00:07:04.780 --> 00:07:31.220
+veronese.net e o meu header só aceitar caso tenha userKey, virgula, test.
+
+55
+00:07:32.320 --> 00:07:38.760
+Então, eu só vou fazer o redirecionamento se tiver esses dois aqui, o host e o header.
+
+56
+00:07:38.760 --> 00:07:43.800
+Eu vou colocar junto com o material da plataforma, junto com esse vídeo,
+
+57
+00:07:46.560 --> 00:07:51.820
+junto com o material da plataforma, junto com esse vídeo, uma tabela com todas as funções que eu posso utilizar explicando direitinho o que eu posso utilizar como combinação.
+
+58
+00:07:51.820 --> 00:08:05.440
+Então aqui no caso eu incluí essa regra, salvei aqui, vou aplicar, apliquei aqui, beleza, vou botar um describe aqui só para a gente dar uma olhada
+
+59
+00:08:05.440 --> 00:08:10.000
+tá lá, já está aqui um header também
+
+60
+00:08:10.000 --> 00:08:14.400
+se eu vier aqui no browser, olha lá, já não funciona
+
+61
+00:08:14.400 --> 00:08:16.180
+porque eu não coloquei o header aqui
+
+62
+00:08:16.180 --> 00:08:22.800
+mas se eu executar aquele mesmo comando do curl aqui sem nada
+
+63
+00:08:22.800 --> 00:08:24.260
+também não recebe
+
+64
+00:08:24.260 --> 00:08:29.720
+mas se eu colocar aqui o meu header
+
+65
+00:08:29.720 --> 00:08:45.540
+ele já vai funcionar userKey test funcionou porque porque obedece a regra
+
+66
+00:08:45.540 --> 00:08:46.780
+que está lá no meu ingress route
+
+67
+00:08:46.780 --> 00:08:49.760
+eu tenho o host e tenho o dado
+
+68
+00:08:49.760 --> 00:08:51.360
+no header, então eu posso fazer
+
+69
+00:08:51.360 --> 00:08:53.580
+essa combinação aí, como eu falei
+
+70
+00:08:53.580 --> 00:08:55.000
+a tabela vai estar aí
+
+71
+00:08:55.000 --> 00:08:56.820
+junto na plataforma
+

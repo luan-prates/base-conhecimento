@@ -1,0 +1,346 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Você já viu como é que o Statefulset trabalha, mas vamos dar uma refinada aqui,
+
+2
+00:00:04.460 --> 00:00:07.600
+entender como é que a gente pode ajustar alguns recursos.
+
+3
+00:00:07.800 --> 00:00:12.280
+A primeira coisa que eu quero te mostrar é a retenção de volume. Por que isso?
+
+4
+00:00:12.280 --> 00:00:21.920
+Se a gente olhar aqui, Kubectl, Get Pods, os nossos pods estão rodando e cada um está vinculado aqui a um volume.
+
+5
+00:00:22.080 --> 00:00:48.040
+Deixa eu atualizar aqui. Eu tenho aqui o meu volume, cada um deles tem um volume, se eu vir aqui agora e diminuir a escala desse meu stateful set, diminuir aqui o número de réplicas de 10, botar por exemplo, deixa eu aumentar aqui um pouco, mas botar aqui de 10, colocar aqui 8, vou botar aqui 6, vai, vou diminuir aqui um pouco mas botar aqui ó de 10 colocar aqui é 8 bota aqui seis vai vou diminuir aqui um
+
+6
+00:00:48.040 --> 00:00:56.800
+pouquinho e se eu atualizar aqui que que vai acontecer ele vai diminuir o número de réplicas
+
+7
+00:00:56.800 --> 00:01:09.120
+certo ele vai diminuir aqui para 6 mas os volumes que foram criados ali para os Statefulsets eles vão estar aqui ó ainda disponíveis
+
+8
+00:01:09.120 --> 00:01:17.520
+eles vão estar aqui criados para poder ser utilizado depois caso eu aumente aqui a escala e isso acaba
+
+9
+00:01:17.520 --> 00:01:28.340
+me gerando o custo porque eu vou ter um volume que não está sendo utilizado. Tudo bem que quando eu estou escalando, quando eu escalar
+
+10
+00:01:28.340 --> 00:01:36.900
+novamente, eu já vou ter um sistema de arquivo bake pronto ali. Então, a inicialização do meu pod não vai
+
+11
+00:01:36.900 --> 00:01:49.380
+começar do absoluto zero. Mas mesmo assim, isso me gera custo, porque eu estou tendo ali um custo com relação ao meu volume, certo?
+
+12
+00:01:49.920 --> 00:01:55.780
+Então, junto com a criação do StatefulSet, eu posso criar aqui,
+
+13
+00:01:55.780 --> 00:02:02.780
+eu posso adicionar um comportamento onde eu defino aqui a retenção do volume.
+
+14
+00:02:07.380 --> 00:02:16.200
+aqui a retenção do volume então aqui ó junto no meu statefulset eu posso colocar aqui o persistent volume claim retention policy a política de retenção do meu volume e aí eu
+
+15
+00:02:16.200 --> 00:02:23.500
+posso criar para dois tipos de cenários diferentes eu posso definir quando ele tiver escalando ou
+
+16
+00:02:23.500 --> 00:02:26.000
+seja quando ele aumentar e diminuir o número de réplicas e aí eu posso definir duas ele estiver escalando, ou seja, quando ele aumentar e diminuir o
+
+17
+00:02:26.000 --> 00:02:30.460
+número de réplicas, e aí eu posso definir duas regras de retenção.
+
+18
+00:02:30.660 --> 00:02:38.920
+Eu posso manter aqui para ele fazer o retain, para ele manter a retenção, ou eu posso
+
+19
+00:02:38.920 --> 00:02:50.240
+deletar. O RETEN é o default, porque quando eu diminuo a escala, ele vai manter o meu volume.
+
+20
+00:02:50.380 --> 00:02:52.000
+Então, o RETEN é o default.
+
+21
+00:02:52.320 --> 00:03:02.580
+O DELETE, toda vez que eu diminuir a escala do meu Stateful Set, quando eu diminuir o número de réplicas, ele vai deletar os volumes também.
+
+22
+00:03:02.580 --> 00:03:06.960
+Então, se eu colocar aqui dessa forma, eu vou ter um outro comportamento.
+
+23
+00:03:07.100 --> 00:03:11.400
+E eu posso colocar também aqui o when delete, certo?
+
+24
+00:03:11.720 --> 00:03:14.600
+O when delete é quando eu deleto o stateful set.
+
+25
+00:03:15.000 --> 00:03:19.240
+Quando você está trabalhando com o stateful set e você elimina ele,
+
+26
+00:03:19.240 --> 00:03:24.260
+pode ser que você queira colocar aqui uma regra de retenção.
+
+27
+00:03:24.400 --> 00:03:29.360
+Para quê? Para você garantir um backup depois e você depois excluir isso manualmente.
+
+28
+00:03:29.500 --> 00:03:35.100
+Então, cara, aí vai da política da aplicação que você está trabalhando
+
+29
+00:03:35.100 --> 00:03:38.260
+se você vai colocar o delete ou o retain.
+
+30
+00:03:38.380 --> 00:03:41.020
+Mas vamos ver esse cara funcionando aqui agora.
+
+31
+00:03:41.020 --> 00:03:45.580
+Eu vou aumentar aqui o número de réplicas de novo pra 10
+
+32
+00:03:45.580 --> 00:03:51.220
+certo vou fazer o seguinte vou botar aqui 12 certo e vou atualizar e vai
+
+33
+00:03:51.220 --> 00:03:57.160
+criar mais volumes aqui pra mim então vem aqui o dom a pai é executa que de
+
+34
+00:03:57.160 --> 00:04:05.240
+novo cubicetl get pós ele vai criar aqui pra mim lembrando que ele vai fazer isso sequencialmente
+
+35
+00:04:05.240 --> 00:04:13.180
+né e vai ser conhecê-lo mente fazer aqui a alteração aí vai iniciar isaac todos
+
+36
+00:04:13.180 --> 00:04:17.040
+os meus pode não vai demorar aqui um pouquinho deixa eu botar aqui né para
+
+37
+00:04:17.040 --> 00:04:30.380
+ficar melhor cubctl get pode certo ele vai começar a estar e ó 01 aqui ó o 10 né ele tá colocando aqui o 10 e aí vai até o 11
+
+38
+00:04:30.380 --> 00:04:40.400
+na pede zero até o 11 que vão ser os 12 aqui ó ele já começou aqui ó tá com o init beleza né
+
+39
+00:04:40.400 --> 00:04:45.340
+ele já tá inicializando aqui tal a la Olha lá, ó. Inicializou.
+
+40
+00:04:45.940 --> 00:04:46.340
+Vamos ver.
+
+41
+00:04:46.480 --> 00:04:46.660
+Olha lá.
+
+42
+00:04:46.780 --> 00:04:47.340
+Show de bola.
+
+43
+00:04:47.420 --> 00:04:48.060
+Já está rodando.
+
+44
+00:04:48.180 --> 00:04:49.240
+Então, vem aqui.
+
+45
+00:04:50.040 --> 00:04:50.440
+Atualizo.
+
+46
+00:04:50.940 --> 00:04:52.040
+Vamos ver o que vai rolar.
+
+47
+00:04:52.040 --> 00:04:55.520
+Ele vai ter todos aqui para mim.
+
+48
+00:04:55.740 --> 00:04:56.020
+Aqui, ó.
+
+49
+00:04:56.240 --> 00:04:58.200
+Tem mais dois volumes criados.
+
+50
+00:04:58.360 --> 00:05:02.100
+Ele reaproveitou aqui o que já estavam rodando.
+
+51
+00:05:02.460 --> 00:05:03.540
+E agora eu vou fazer o seguinte.
+
+52
+00:05:07.920 --> 00:05:17.040
+Eu vou vir aqui e vou botar seis réplicas e aí por padrão o que que tava acontecendo ele mantém mantinha aqui o os volumes na ficava que
+
+53
+00:05:17.040 --> 00:05:27.200
+eles desvinculados do crush mas eles estavam aqui vamos ver o que que vai acontecer aqui agora eu vou executar aqui de novo o apply
+
+54
+00:05:27.200 --> 00:05:34.580
+beleza vou botar aqui o get pod e agora vamos ver aqui ó ele começou a encerrar e vamos ver
+
+55
+00:05:34.580 --> 00:05:52.660
+aqui o que que vai acontecer com os volumes vamos ver aqui ó e ele começou a tirar aqui, mas se você reparar, ele não está simplesmente tirando o vínculo, ele está deletando.
+
+56
+00:05:52.860 --> 00:06:00.060
+Por quê? Porque eu botei a retenção do volume com o retention policy para ele realmente deletar.
+
+57
+00:06:00.180 --> 00:06:04.840
+Então eu botei aqui, olha lá, só seis volumes.
+
+58
+00:06:04.840 --> 00:06:05.200
+Então eu vou ter aqui, olha lá, só seis volumes.
+
+59
+00:06:05.840 --> 00:06:06.280
+Olha lá, beleza.
+
+60
+00:06:12.600 --> 00:06:13.020
+E aí, só para a gente ver melhor, vamos dar uma olhada aqui em tudo que é criado.
+
+61
+00:06:18.280 --> 00:06:18.940
+Kubectl get persistent volume claim.
+
+62
+00:06:28.240 --> 00:06:38.940
+Eu vou ter aqui os persistent volume claims de cada um dos meus volumes na aqui que está sendo utilizado pelos podes e se eu vir aqui o clube ctr get persistente volume ele vai ter aqui também o
+
+63
+00:06:38.940 --> 00:06:46.660
+persistente volume então ele cria dinamicamente baseado no template, no volume claim template.
+
+64
+00:06:46.820 --> 00:06:49.180
+Você vê que ele cria aqui dinamicamente.
+
+65
+00:06:49.300 --> 00:06:52.040
+Ele bota o nome do volume mais o nome do pod.
+
+66
+00:06:52.380 --> 00:06:56.340
+E aí você vê a vantagem do uso do StatefulSet,
+
+67
+00:06:56.420 --> 00:07:00.460
+porque eu tenho uma previsibilidade na nomenclatura de tudo.
+
+68
+00:07:00.460 --> 00:07:04.000
+Aqui, o persistent volume claim.
+
+69
+00:07:04.340 --> 00:07:06.380
+O persistent volume vai criar aqui
+
+70
+00:07:06.380 --> 00:07:10.660
+randomicamente o nome mas aí não tem problema porque o vínculo é feito aqui
+
+71
+00:07:10.660 --> 00:07:16.440
+no presente volume clã então você vê que com o statefulset eu tenho muita preocupação
+
+72
+00:07:16.440 --> 00:07:22.440
+em relação ao estado dos meus objetos também no cluster kubernetes tudo tem
+
+73
+00:07:22.440 --> 00:07:27.200
+uma previsibilidade certo mas até agora a
+
+74
+00:07:27.200 --> 00:07:32.240
+gente viu a previsibilidade em relação ao nome das réplicas a gente viu também
+
+75
+00:07:32.240 --> 00:07:36.860
+em relação aqui o volume falta um elemento muito importante que é a parte
+
+76
+00:07:36.860 --> 00:07:45.040
+de serviço porque se eu olhar aqui eu viro aqui kubectl get all,
+
+77
+00:07:49.460 --> 00:07:53.900
+vira aqui, ele vai mostrar para mim o meu serviço, e eu já mostrei para você que ele vai funcionar aqui,
+
+78
+00:07:54.020 --> 00:07:56.840
+eu vou acessar todas as réplicas,
+
+79
+00:07:56.900 --> 00:07:59.020
+beleza, deixa eu abrir aqui,
+
+80
+00:07:59.200 --> 00:08:03.600
+beleza, ele vai funcionar aqui, fazendo balanceamento e tal,
+
+81
+00:08:04.080 --> 00:08:07.820
+mas eu quero ter também a previsibilidade de endereço.
+
+82
+00:08:08.000 --> 00:08:13.760
+Todos os meus pods precisam ter um domínio próprio para eu poder acessar,
+
+83
+00:08:13.840 --> 00:08:17.640
+porque algumas aplicações, principalmente quando a gente escala banco de dados,
+
+84
+00:08:17.740 --> 00:08:20.920
+eu preciso ter esses endereços bem definidos.
+
+85
+00:08:21.060 --> 00:08:27.680
+Então agora a gente vai ver justamente como definir o service para cada pod,
+
+86
+00:08:27.680 --> 00:08:34.620
+ou melhor, para definir um domínio para cada um dos meus pods para eu poder acessar de modo fixo.
+

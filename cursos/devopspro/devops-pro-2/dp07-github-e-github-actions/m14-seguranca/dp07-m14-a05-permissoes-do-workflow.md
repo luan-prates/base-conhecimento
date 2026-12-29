@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "GitHub e GitHub Actions"
+modulo: "Segurança"
+aula: 5
+titulo: "Permissões do Workflow"
+duracao: "13:45"
+status: transcrita
+conteudo_id: 949
+video_id: "06cb7a43-25aa-4ebe-8adf-58e06adf0f4b"
+temas: []
+---
+
+# Permissões do Workflow
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [GitHub e GitHub Actions](../dp07-github-e-github-actions.md) › [Segurança](dp07-m14-seguranca.md)
+
+← [Codeowners](../m14-seguranca/dp07-m14-a04-codeowners.md) · [Permissões do Workflow - Material](../m14-seguranca/dp07-m14-a06-permissoes-do-workflow-material.md) →
+
+## Transcrição
+
+**[00:00]** Bom, então agora você já sabe como fazer gerenciamento de permissões da sua branch, garantir o code review e também com o code owner, garantir que a revisão de código vai ser feita pela pessoa adequada, levando em consideração a tecnologia, o bloco do projeto que está sendo utilizado e por aí vai. Você já consegue montar aí alguns elementos de segurança. Mas agora eu quero falar com você sobre segurança no seu workflow, na execução das suas automações. Toda vez que você vai executar um workflow, vai executar uma automação, é gerado temporariamente um token com toda a permissão de execução daquela pipeline. Tudo que aquela pipeline, aquele workflow, tem permissão de fazer no próprio repositório dele ou nos repositórios que fazem parte daquela conta, daquela organização.
+
+**[00:55]** E esse token fica na variável GitHub underscore token. E todas as operações, todas as actions utilizam esse token para fazer uma operação e dependendo do que você está fazendo pode ser que a configuração básica o permissionamento básico de execução não seja o suficiente você precisa de trabalhar com o permissionamento também do seu workflow e é isso que eu quero mostrar para você agora certo então eu vou compartilhar aqui minha tela de novo e vamos aproveitar que a gente tá aqui falando sobre por request sobre code review e vamos montar aqui uma pipeline um workflow aqui diferente não sempre fala pipeline mas na verdade é workflow workflow mas tudo bem então vamos criar aqui uma action nova eu vou criar aqui essa action e a gente vai fazer aqui o seguinte eu vou primeiro? Deixa eu ver aqui e eu vou desabilitar aqui o request approval, certo?
+
+**[02:12]** Deixa eu só botar aqui para a gente ter o pull request, ok? E eu vou fazer aqui o seguinte, eu vou criar aqui a nossa action, certo? Vou botar aqui o setup workflow yourself. E eu vou fazer o seguinte, eu vou copiar aqui um workflow inicial, certo? Uma estrutura inicial aqui de workflow, que eu vou deixar disponibilizado aí embaixo na plataforma, só para a gente não ter que digitar aqui do zero de novo. Mas basicamente o que esse workflow aqui está fazendo é um workflow que vai ser disparado para todo o pull request que vai ser feito ali na minha branch main certo e aqui eu estou executando um echo test estou simplesmente executando um print na tela ou melhor aí no nosso console e aqui eu tô executando um script não tô executando um GitHub script eu vou falar depois sobre esse script execução de script na criação de actions customizadas mas aqui basicamente eu tô fazendo uma chamada ao recurso do GitHub para sempre que eu executar esse workflow eu pegar ali o card a issue que tá sendo feito ali o pull request e adicionar aqui ó adicionando um comentário aqui sobre o PR e simplesmente vai pegar aí o pull request e vai adicionar esse comentário.
+
+**[03:46]** Levando em consideração o repositório e também aqui o Aune. Ele vai botar que sou eu, eu que estou adicionando lá. E botar ali também o repositório. Então basicamente eu estou adicionando um comentário ali no pull request. Se eu pegar esse cara aqui e executar agora deixa eu fazer o seguinte eu vou vir aqui em settings de novo eu vou botar aqui ó é o passar aqui na esse esse comitê só fazer esse comitê que direto na mem beleza vou colocar aqui só pra gente não tem que fazer o processo do pôr request acabou que fez de qualquer forma não tem problema vamos lá fazer aqui criar o pôr request e aqui no caso eu já vou fazer De qualquer forma. Mas não tem problema. Vamos lá. Fazer aqui. Criar o pull request.
+
+**[04:46]** E aqui no caso. Eu já vou fazer aqui o merge. Beleza? Ok. Até aqui. Ok. Certo? E agora. Eu vou fazer o seguinte. Eu vou criar aqui uma alteração no código. Deixa eu ver aqui. Esse update aqui. Eu vou. eu vou deixar assim mesmo e agora eu vou fazer o seguinte eu vou alterar aqui o código deixa eu ver aqui no editor e aqui eu vou fazer uma alteração sei lá vou botar aqui no readme vou botar aqui deixa eu ver se eu tenho um code owner aqui deixa eu trocar aqui o o code owner não beleza ele fazer o seguinte vou botar aqui ó teste.txt dessa forma aqui ó novo arquivo vai ficar mais fácil aí eu mesmo posso aprovar e E aí eu vou vir aqui, vou adicionar, certo?
+
+**[05:47]** Vou botar aqui um teste e vou executar esse cara. Agora, o que vai acontecer? No caso aqui foi na main direto, mas fazer o seguinte eu vou ver aqui teste novo arquivo tá aqui novo arquivo de novo certo e vou adicionar aqui o meu teste certo e aí o que que vai acontecer aqui eu vou gerar agora um pull request eu viro aqui vou criar um pull request e aí essa pipeline ela vai ser disparada criei aqui vamos ver aqui em actions ele vai disparar o teste ele disparou aqui o pull request vamos ver o que vai acontecer agora na execução aqui da minha pipeline já deu falha ele falhou ele disse aqui o seguinte ó é o recurso ele não está acessível ou seja é eu não tenho permissão para fazer essa alteração aqui no card na issue do meu pull request o meu workflow não tem essa permissão o token do meu GitHub token ele não tem essa permissão então preciso adicionar essa permissão aqui no meu workflow e
+
+**[07:27]** como é que você vai saber qual é a permissão correta para isso na documentação certo do GitHub tá aqui vou colocar embaixo na plataforma também você tem acesso aqui ó aos tipos de recursos que eu posso adicionar ou remover permissões e aqui nesse outro link aqui da documentação, ele mostra o permissionamento default aqui ó, qual é o escopo de recurso que eu quero acessar e qual é a permissão padrão. Se você olhar aqui em Issues, que é o que a gente vai trabalhar, ele não tem, aqui o default, ele não tem permissão.
+
+**[08:17]** Ou no máximo tem permissão de leitura. E no caso aqui, eu preciso ter permissão de escrita porque eu preciso escrever ali na issue então eu vou adicionar essa permissão aqui também no meu workflow certo então eu vou adicionar aqui certo junto no meu job eu vou adicionar a minha permissions certo e aí eu vou adicionar aqui o escopo de issues que eu vou colocar aqui como write como escrita e também acesso ao pull request que eu vou colocar como write também de novo cara tudo isso você consegue ver aqui na documentação aqui ó issues e aqui pull request aí mostra como que aqui ele vai falar sobre as permissões permite adicionar labels aos pull request e aqui também as issues certo então vai tá aí a documentação dá uma olhada nos escopos nas permissões que você pode ter aqui no default que você pode colocar certo que tem ali já direto especificado vai tá aí embaixo para você dar uma olhada então aqui ó right no issues e também no pull request então vem aqui vou adicionar aqui a permissão permissão certo do um commit e um push e aí agora eu volto aqui para minha action certo e ele agora
+
+**[09:58]** vai estar em execução e aí o que que vai acontecer como eu adicionei aqui a permissão, ele agora vai estar aqui executando. Porque agora esse meu token tem permissão aqui de executar essa operação. Se eu vir aqui em pull request, botar aqui em teste, ele agora criou aqui na esse comentário aqui ó ele adicionou um comentário aqui no meu PR então eu posso vir aqui e aprovar eu posso ver aqui ó dá um um comit ele vai fazer aqui a alteração para mim deleto beleza consegui aqui executar e ele adicionou aqui a minha o meu comentário lá no meu pull request se eu vir aqui de novo na fazer aqui agora vou botar até uma outra alteração vou botar aqui um comentário sobre o PR como exemplo.
+
+**[11:06]** Vem aqui, adiciono, boto novo teste e aí eu dou aqui um commit, certo? Ele vai disparar de novo opa aqui no caso minha brincha já já foi pro saco não deixou criar aqui uma show na verdade vir aqui copiar aqui né voltar o criar uma nova branca chover aqui na minha br main criar aqui uma nova branch para a gente poder testar aqui de novo botar aqui ó feature barra alteração certo vamos lá aqui ó altero e aí o que eu vou fazer vou adicionar aqui no meu workflow agora aqui um outro comentário aqui ó como exemplo eu ver aqui fazer o comitê de novo alteração vem aqui vou criar aqui o pull request e aí ele vai lá dispara de novo a pipeline cadê aqui ó alteração e a gente consegue ver que ele vai executar ali de novo e vai adicionar o comentário se eu ver aqui beleza alteração tem aqui ó
+
+**[12:48]** adicionando um comentário aqui no pé sobre o pr como exemplo se eu venho aqui faço com a confirmação fácil merge beleza tá aqui funcionando então essas são as principais permissões e seguranças que você pode trabalhar aqui com o GitHub e com o GitHub Actions. Tem mais algumas coisas que você pode fazer, tem muito mais coisas, na verdade, que você pode fazer para refinar a segurança na sua pipeline, no seu repositório. Outras coisas a gente já viu sobre secrets e tudo mais, mas você implementando aqui, você já vai trazer muito mais segurança no seu processo e garantir que o seu workflow, as suas actions vão executar corretamente com a permissão adequada para a operação que estiver fazendo.
+
+**[13:38]** Então, dá uma olhada na documentação que vai estar aí embaixo para você entender melhor essas permissões e implementar da melhor forma.
+
+---
+
+← [Codeowners](../m14-seguranca/dp07-m14-a04-codeowners.md) · [Permissões do Workflow - Material](../m14-seguranca/dp07-m14-a06-permissoes-do-workflow-material.md) →

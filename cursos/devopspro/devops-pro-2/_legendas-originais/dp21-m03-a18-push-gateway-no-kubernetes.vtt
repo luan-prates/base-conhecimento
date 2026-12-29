@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.700
+Bom, então agora que você implementou o PostGateway e a execução do processo em batch no Docker Compose, vamos ver como fazer isso no Kubernetes, porque no Kubernetes, cara, a coisa funciona diferente, porque quando a gente trabalha com o Kubernetes, eu não tenho esse cenário onde eu tenho ali a...
+
+2
+00:00:24.700 --> 00:00:53.930
+a aplicação rodando em contêineres, em um contêiner único, o Kubernetes vai executar em contêiner, mas eu não tenho esse cenário tão simples. Quando a gente trabalha com o ambiente, principalmente em produção, as minhas aplicações, elas não vão estar rodando no mesmo local que vai estar sendo executado o Prometheus. O Prometheus vai estar em um namespace, o meu Postgator também vai estar em outro namespace e
+
+3
+00:00:53.930 --> 00:01:12.640
+a minha aplicação provavelmente vai estar no namespace da aplicação. Vai ser um cenário mais ou menos parecido com isso aqui. Eu tenho o meu cluster Kubernetes e aí eu tenho aqui um namespace. Vamos botar aqui um namespace, sei lá, o default, que é o que a gente está trabalhando.
+
+4
+00:01:12.640 --> 00:01:35.440
+E aí, o meu PostGateway, aqui o meu PostGateway e o meu Prometheus, aqui o Prometheus, eles vão estar em um outro namespace. Vou estar rodando esse cara de uma certa forma isolado da aplicação. Namespace aqui vai ser, sei lá, o monitoramento.
+
+5
+00:01:35.440 --> 00:01:51.980
+que é o que a gente tá fazendo agora. Então aqui o cenário é um pouco diferente, mas você vai ver que implementar isso também não é algo complexo. Se a gente olhar aqui, eu já tenho a minha aplicação rodando, o Kubectl.
+
+6
+00:01:51.980 --> 00:02:16.820
+Get pode a minha aplicação está rodando da mesma forma que estava rodando com a instrumentação é o mesmo manifesto tudo igualzinho não mexia nesse ambiente depois que eu coloquei o exporter da aplicação com o postgre então aqui ó eu tenho o postgre com o exporter aqui rodando tá tudo aqui funcionando da mesma forma
+
+7
+00:02:17.060 --> 00:02:40.230
+E aqui ó, o meu ambiente monitoramento eu tenho aqui ó, kubectl getall-n monitoramento. Então, o que que vai acontecer aqui? Você vai ver que eu tenho os meus pods aqui rodando, do Prometheus, aqui ó, o StateMetrics, eu tenho aqui o NodeExporter e eu tenho aqui ó, o PushGateway.
+
+8
+00:02:40.580 --> 00:03:10.010
+Tá vendo? Eu tenho aqui o meu PostGateway já em execução. Se você olhar aqui, eu também tenho um serviço do PostGateway. Olha aqui, Prometheus, Prometheus PostGateway. Eu posso, inclusive, acessar ele aqui utilizando o port forward. Vou executar aqui, cubectl, port forward, certo? Service Prometheus PostGateway. Colocar aqui 9091.
+
+9
+00:03:10.400 --> 00:03:28.990
+90, 91. Menos N, monitoramento. Se eu executar aqui, aqui ele tá dizendo que tá em uso. Por quê? Porque eu tô com o Docker aqui rodando. Mas não tem problema. Deixa eu ver aqui, ó. Docker compose.
+
+10
+00:03:29.500 --> 00:03:52.400
+Down, para a gente matar aqui, beleza. Se a gente rodar aqui de novo, vamos ver. Beleza, agora foi. Se a gente vir aqui, eu tenho aqui o PostGator, você vê que aqui ele já não está com as métricas do processo em batch, porque aqui é o que está rodando no Kubernetes, mas eu tenho aqui um service.
+
+11
+00:03:52.400 --> 00:04:20.730
+para acessar aqui o PostGateway, certo? E aí, agora, o que eu vou ter que fazer? Eu vou rodar esse cara, eu vou rodar aqui agora esse processo em batch no cluster Kubernetes, mas ele enviando os dados para o PostGateway. Para isso, para rodar um processo em batch, para eu poder rodar aqui a minha aplicação que vai exportar, eu não vou rodar ele como um deployment.
+
+12
+00:04:20.730 --> 00:04:41.890
+Utilizando o deployment aqui para esse cenário, ele vai ficar rodando ali continuamente. Se for encerrado, que é o que vai acontecer, ele vai ficar recriando o tempo inteiro. No caso de um processo em batch de curta duração no Kubernetes, eu vou utilizar um job, ou poderia utilizar aqui um cronjob e tudo mais.
+
+13
+00:04:41.890 --> 00:05:09.000
+Mas aqui, no caso, eu vou utilizar um job. Eu não vou entrar aqui em jobs, no conceito de job e tudo mais, porque, cara, isso é referente ao Kubernetes. Tem lá no nosso treinamento de Kubernetes aplicações, onde eu explico exatamente como fazer isso. Aqui, no caso, eu vou mostrar o manifesto e eu só vou mostrar como fazer aqui a configuração, ok? Então...
+
+14
+00:05:09.270 --> 00:05:30.880
+Aqui, o que eu vou fazer? Eu vou criar uma pasta, K8S, certo? E aqui, eu vou colocar já o manifesto com o job pra gente executar, job.yml. E aí, aqui, o que eu vou fazer? Eu vou utilizar um volume, porque eu vou ter que armazenar aquele PDF em algum lugar.
+
+15
+00:05:30.880 --> 00:05:57.260
+E aqui eu tenho o meu job que vai fazer aqui a execução do meu processo em batch. De novo, tudo isso vai estar disponível para vocês aí na plataforma. E aqui o objetivo não é falar de Kubernetes, é falar sobre a implementação do PostGateway.
+
+16
+00:05:57.660 --> 00:06:24.830
+Então aqui declarei o persistente volume claim e aqui eu tenho o meu processo em batch com todas as configurações tudo bonitinho aqui ó pra ser executado certo aqui ó o output e tudo mais esse cara será que ele vai funcionar logo de cara será que é tão simples quanto isso vamos ver aqui ó eu tenho aqui ó o endpoint também configurado
+
+17
+00:06:25.570 --> 00:06:39.610
+Vamos ver se esse cara vai funcionar. Se eu vir aqui e executar, kubectl apply-f k8s job.
+
+18
+00:06:40.040 --> 00:07:08.610
+E executar. Vamos ver o que vai acontecer. Executei. Beleza. Ele executou aqui. Vamos lá. Kubectl. Get. Pod. Vamos ver o que vai acontecer. Ele está aqui ainda criando. Porque ele está ali baixando a imagem e tudo mais. Vamos ver o que vai acontecer. Vamos lá. Vamos lá. Ah lá. Foi. E aí ele deu um erro. Vamos ver o que aconteceu. Vamos lá.
+
+19
+00:07:09.820 --> 00:07:39.770
+Pegar aqui e vamos executar. Kubectl logs. E vamos ver aqui. Olha lá. O que aconteceu aqui? Ele deu um callback, validação de erros, zero pedidos, falha na geração A. O que aconteceu aqui? Vamos ver. Ele tentou executar aqui. Beleza, distribuição correta. O que aconteceu aqui? Na verdade, ele deu um erro porque ele não conectou. Aqui, olha.
+
+20
+00:07:40.010 --> 00:08:03.580
+Erro ao testar a conectividade com o PostGateway. Tiveram dois erros aqui. Deu erro na hora de testar a conectividade com o PostGateway e também aconteceu o seguinte. Eu não tenho pedido. Eu não tenho nenhum pedido nesse momento. Então eu vou fazer o seguinte. Eu vou criar aqui um pedido. Deixa eu ver se eu tenho aqui. Vamos lá.
+
+21
+00:08:04.280 --> 00:08:34.090
+Na verdade, eu tenho pedido, né? Eu deveria ter o pedido. Vamos ver aqui. Nenhum pedido na data. Pedidos disponíveis. Tá, vamos lá. Mas vamos fazer aqui o cadastro do pedido. Eu vou vir aqui. Ubctr. Get service. E aí, eu vou fazer aqui o meu pedido. Vamos ver aqui. Vamos lá. Beleza. E aí, eu vou fazer aqui o meu pedido. Vou adicionar o carrinho.
+
+22
+00:08:34.620 --> 00:09:01.550
+Beleza. Carrinho aqui. Vou fechar o pedido. Fabrício. Beleza. Aqui. Ok. Nome. Fabrício. Doze. Vinte e cinco. Um, dois, três. E aí, efetua o pagamento. Beleza. Gerou aqui um pedido. Agora vamos executar esse cara de novo. VCTR. Delete.
+
+23
+00:09:01.960 --> 00:09:31.200
+"-f k8s jobs". Beleza. Delete. Vamos lá. Do apply job. Beleza. Create. Vamos ver aqui o que vai acontecer. Kubectl get all. E aí, vamos ver o que rolou. Processo em batch. Está rodando. Vamos ver o que aconteceu. Vou botar aqui só o pod. Vamos botar só o pod. Não precisa botar o get all.
+
+24
+00:09:31.710 --> 00:09:59.090
+Ele completou a completed, ou seja, ele achou agora um pedido. Provavelmente, na hora que eu atualizei lá o banco, alguma coisa, ele zerou a base porque eu não estou trabalhando com volume no Postgre, beleza. Eu nem vou cortar isso no vídeo porque eu quero que vocês vejam esses erros. Mas ele executou com sucesso. Vamos ver agora o que aconteceu aqui. Kubectl logs e vamos ver o que aconteceu. Olha lá.
+
+25
+00:09:59.090 --> 00:10:18.600
+Agora, o erro foi diferente, ele gerou o pdf com sucesso, beleza, só que ele deu um erro aqui, erro em enviar as métricas, name our service not now, ou seja, o que aconteceu aqui, ele processou as informações
+
+26
+00:10:18.740 --> 00:10:46.040
+Deu tudo certo, mas ele não conseguiu enviar aqui as informações para o PostGateway. Por que isso? Porque o meu processo em batch não tem acesso diretamente ao PostGateway. Isso aqui é um conceito de Kubernetes que eu queria colocar aqui para vocês, porque muitas vezes acontecem esses erros na hora de utilizar o PostGateway em um ambiente Kubernetes.
+
+27
+00:10:46.040 --> 00:11:01.500
+Apesar de estar lá no Kubernetes, se você já assistiu essas aulas no curso de Kubernetes, você já sabe desse erro, desse problema e como resolver. Mas vamos entender aqui o problema. O que aconteceu aqui? Eu tenho...
+
+28
+00:11:01.840 --> 00:11:20.770
+Aqui o meu processo em batch, que está num outro namespace, tentando acessar o push gateway que está no namespace monitoramento. Isso não acontece por padrão. Por padrão eu não tenho esse acesso direto, porque eu coloquei aqui simplesmente o nome do service que é gateway.
+
+29
+00:11:21.430 --> 00:11:37.690
+aqui ó a minha configuração gateway e aí para isso eu tenho duas formas de resolver esse acesso eu posso colocar aqui o full name aqui do meu serviço dessa forma aqui
+
+30
+00:11:38.450 --> 00:12:07.330
+Colocando o nome completo do meu serviço, que é o nome aqui do meu serviço, o Prometheus, Prometheus PostGateway, que é o nome lá do serviço em monitoramento. Se a gente olhar aqui, cubectl get service-n monitoramento. Aqui, o nome do meu serviço, aqui, ponto, o nome,
+
+31
+00:12:07.630 --> 00:12:21.380
+do namespace, aqui, esse service cluster local. Esse aqui seria o full name do meu serviço. Eu não gosto de fazer isso. Eu não gosto de fazer dessa forma.
+
+32
+00:12:21.760 --> 00:12:42.440
+Eu gosto de utilizar um outro serviço que vai ser a ponte aqui para o meu pod, que no caso aqui vai ser o meu job, que vai ser aqui um serviço do tipo external name. Aqui ó, eu crio um serviço com o nome push gateway, aqui ó,
+
+33
+00:12:42.440 --> 00:13:11.440
+E esse cara, ele vai ser um proxy, ele vai fazer o redirecionamento para o meu serviço aqui completo, para o meu Push Gateway que está lá no outro namespace, certo? E aí, dessa forma, agora eu tenho a conexão direta. Se a gente olhar aqui agora, eu vou deletar aqui o meu job. Cadê? Vou deletar aqui o meu job. Delete aqui o job. E aí,
+
+34
+00:13:12.080 --> 00:13:39.010
+Agora, se eu aplicar aqui novamente, cadê? Aqui ó, se eu executar aqui, kubectl apply, novamente, "-f k8s jobs", aqui, ele vai fazer a criação aqui pra mim. Criou novamente, vamos ver, kubectl get pod, opa,
+
+35
+00:13:39.730 --> 00:14:09.670
+Faz certo que dá certo, né? Kubectl get pod. Ah lá, ele completou, mas vamos ver o que vai acontecer aqui agora. Kubectl logs. Ah lá, tá aqui, ó. Gerado, enviou as métricas, publicou as métricas, deu tudo certo. Se a gente olhar aqui então agora, lá no meu metrics, que no caso aqui eu vou ter que rodar aqui de novo, port forward, cadê? Ah lá.
+
+36
+00:14:10.330 --> 00:14:35.220
+agora ele vai ter aqui ó os dados da minha aplicação pegar aqui a métrica lá no meu código cadê cadê aqui a definição aqui e aí agora ele tem que tá aí com as informações ela tá aqui certinho as informações beleza
+
+37
+00:14:35.520 --> 00:14:52.870
+É um detalhe simples você ter aqui a definição do seu Service External Name, mas é importante por isso que eu coloquei aqui. É muito mais um conceito de Kubernetes do que realmente do Prometheus, do Postgator.
+
+38
+00:14:52.870 --> 00:15:12.240
+mas eu quis mostrar isso aqui pra vocês. De novo, todo esse código vai estar disponível pra vocês aí na plataforma, só vocês acessarem aí. Qualquer dúvida, coloquem lá no fórum, coloquem lá no nosso grupo, mas a implementação é relativamente simples, beleza? Bom, então agora,
+
+39
+00:15:12.240 --> 00:15:33.270
+você já aprendeu como fazer a instrumentação da aplicação, como trabalhar com o Exporter, como trabalhar com o PostGateway. Vamos ver agora como consultar essas informações, como consultar as métricas. E aí, para isso, nós vamos utilizar o PronQR.
+

@@ -1,0 +1,166 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:22.900
+Agora, com o nosso ambiente todo criado, com o cluster Kubernetes em execução, com o issue instalado, com toda a nossa stack de observabilidade instalada, Prometheus, Jaeger, Kiali, Grafana, eu preciso, agora, obter as métricas da minha aplicação.
+
+2
+00:00:22.900 --> 00:00:52.800
+não só da aplicação, mas também de todo o issue e toda a minha malha de serviço, todo o meu Service Mesh. E aí é importante você entender que eu tenho três tipos diferentes de métricas aqui quando eu trabalho com o issue. Eu tenho o primeiro tipo aqui que são as métricas do Envoy. A nossa aplicação está dentro do Service Mesh e no Service Mesh, trabalhando aqui com o padrão Sidecar, eu tenho lá
+
+3
+00:00:52.800 --> 00:01:14.960
+o Envoy que está atuando como um proxy interceptando todo o tráfego de rede das minhas aplicações. Essas métricas aqui são justamente as métricas do Envoy, ou melhor, de todos os Envoys que vão estar rodando ali no meu ambiente, mas são as métricas nativas do proxy.
+
+4
+00:01:14.960 --> 00:01:39.810
+Esse cara aqui são nativos do proxy, ou seja, está relacionado à métrica do próprio Envoy. Não é do tráfego de rede, não é ali do fluxo das aplicações, é do Envoy. Esse cara, ele está sempre disponível. Assim que você fizer a configuração, colocar ali o Prometheus para rodar, ele vai começar a coletar isso nativamente.
+
+5
+00:01:39.810 --> 00:02:07.670
+E aí tem um exemplo aqui que é o Envoy Cluster Upstream Hack Total. Vou inclusive pegar esse cara aqui para a gente ver na prática. Vamos ver aqui essa métrica realmente rodando. Vamos coletar lá no Prometheus e ver se realmente esse cara existe. Então eu vou vir aqui e vou executar aqui no nosso ambiente. cubectl get all menos i is to.
+
+6
+00:02:07.670 --> 00:02:37.220
+System verificar aqui a menos e não menos N né faz certo que dá certo então vem aqui ó menos N beleza a lá ele vai estar aqui para mim e aí eu tenho aqui ó o serviço do Prometheus cadê cadê cadê cadê cadê cadê aqui aqui ó o serviço do Prometheus eu vou fazer um PortForge que a gente tá rodando esse cara no Kind se você tiver rodando em ambiente de cloud tudo mais você já sabe como é que
+
+7
+00:02:37.220 --> 00:03:06.960
+funciona, né? Eu posso acessar direto ali. Então, vou botar aqui, ó, kubectl port forward, ok? Botando aqui o service barra prometheus, certo? A porta que eu vou botar 9090, com a porta 9090, menos n is to system, certo? Executo aqui, tá aqui já, beleza? Agora, eu vou pegar aqui e vou dar localhost 9090.
+
+8
+00:03:07.500 --> 00:03:22.900
+Se eu pegar agora então essa query, eu tenho já essa métrica do envoi de todos os envois que estão rodando na minha aplicação nesse exato momento.
+
+9
+00:03:22.900 --> 00:03:50.460
+Beleza? Legal. Então, essa métrica aqui, ela está sempre disponível. Agora, eu tenho esse outro tipo de métrica aqui, que é a métrica do issue. São as métricas do meu fluxo de tráfego, nas requisições que estão acontecendo e a interceptação que está acontecendo das minhas aplicações. Aqui tem um exemplo, o issue request total, certo?
+
+10
+00:03:50.460 --> 00:04:09.580
+se a gente pegar aqui essa métrica nesse momento aqui ó eu vou colocar aqui pra fazer a query eu não tenho essa métrica porque essa métrica está relacionada ao meu service mesh eu até tenho aqui ó algumas métricas
+
+11
+00:04:09.580 --> 00:04:32.440
+relacionadas ao isho, mas todas elas são do isho, da ferramenta isho, não do meu Service Mesh. Então esse cara ainda não está habilitado. E se eu procurar aqui o outro tipo de métrica, que é essa métrica da aplicação ou das minhas aplicações, eu também não tenho ela disponível. Aqui está até errado.
+
+12
+00:04:32.440 --> 00:04:57.910
+anotação não são essas aqui vou colar aqui que a gente vai utilizar que é o request result total então se eu pegar esse cara aqui ó ele também não está disponível então é importante você entender isso essa métrica que esse tipo de métrica já vai estar disponível esses dois aqui não nós precisamos habilitar esses caras e como é que eu faço para habilitar essas métricas
+
+13
+00:04:57.910 --> 00:05:21.990
+Se a gente olhar aqui a arquitetura do issue e das minhas aplicações, você vai ver que essa métrica aqui, esse tipo, vai ser do Envoy, vai ser coletado aqui pelo Envoy. Ou melhor, o Envoy vai fornecer e vai ser disponibilizado ali para o Prometheus. O Prometheus vai coletar essas métricas.
+
+14
+00:05:21.990 --> 00:05:49.040
+Quando a gente trabalha com as métricas do Surface Mesh, mesma coisa. O Envoy vai coletar essas métricas, vai disponibilizar ali para o Prometheus e o Prometheus vai pegar essas métricas. A nossa aplicação, eu tenho duas abordagens diferentes. Eu posso pegar aqui essas métricas da aplicação de uma forma separada, não o Prometheus pegar individualmente,
+
+15
+00:05:49.040 --> 00:06:18.980
+ou eu posso deixar que o Envoy colete essas métricas também e tudo fica sendo enviado pelo Envoy. Eu, Fabrício, gosto de colocar tudo para o Envoy e o Envoy disponibiliza para mim. Só a nível de curiosidade, as portas que são utilizadas aqui pelo Envoy são duas. A 15090 é o endpoint principal, onde você vai coletar essas duas métricas aqui e na nossa aplicação junto com o Ixo,
+
+16
+00:06:18.980 --> 00:06:43.290
+que é a métrica agregada, mergeada, caso eu queira trabalhar dessa forma, vai ser a porta 15020, ok? Então, você vai trabalhar com essas duas portas aqui. Basicamente, nós vamos trabalhar com essa porta aqui, a 15020, porque eu vou ter todas as métricas e eu vou ter aqui o merge também. Mas como é que eu faço para habilitar aqui
+
+17
+00:06:43.290 --> 00:06:58.770
+esses três tipos de métrica aqui para que o Istio ele obtenha as métricas e envie para o Prometheus. Para isso eu preciso fazer a configuração lá no meu projeto ou melhor aqui no meu
+
+18
+00:06:58.770 --> 00:07:27.170
+service mesh. Eu já tenho a aplicação aqui rodando, como a gente fez antes. Agora eu também instalei o issue operator, habilitando aqui os extensions providers aqui do Prometheus e também aqui do Jaeger, mas eu preciso também configurar isso. Aqui na instalação eu disponibilizei, eu habilitei esses caras. Agora eu preciso fazer a configuração.
+
+19
+00:07:27.170 --> 00:07:48.820
+como é que eu faço isso, criando lá o meu objeto telemetry. Então, eu vou vir aqui, vou criar o meu arquivo telemetry.yml, ok? E com esse objeto, eu vou habilitar aqui o meu Prometheus. Esse código vai estar disponível aí para você, mas vamos entender aqui o que eu estou fazendo.
+
+20
+00:07:48.820 --> 00:08:18.270
+Ah, Fabrício, é muito simples. É muito simples, mas vamos entender aqui o que eu fiz. Eu criei aqui o meu arquivo de manifesto, o meu objeto telemetry, utilizando a API de telemetria do Istio. Classicão. Utilizando aqui os quatro campos, que são defaults do manifesto, que é o API version, o kind, o metadata e o spec. API version, utilizando telemetry.istio.io.v1. O kind é o objeto telemetry.
+
+21
+00:08:18.270 --> 00:08:33.940
+metadata colocando aqui o name métrica e o namespace o issue system. Então já tem um detalhe muito importante aqui nessa configuração. Quando você olha aqui o meu manifesto e eu tenho aqui um namespace apontando
+
+22
+00:08:33.940 --> 00:09:01.230
+para o mesmo namespace de configuração do Istio, no caso aqui o Istio System, eu estou fazendo uma configuração de telemetria global. Então essa configuração aqui, ela vai ser propagada para todos os namespaces do cluster Kubernetes. Então significa que eu vou configurar aqui a minha telemetria do Prometheus, as minhas métricas,
+
+23
+00:09:01.230 --> 00:09:17.460
+E qualquer namespace que eu esteja utilizando o meu Service Mesh, que eu tenha lá minha malha de serviço, com as minhas aplicações e tudo mais, esse cara ele vai estar configurado. Fabrício, eu quero fazer uma configuração específica para um namespace.
+
+24
+00:09:17.460 --> 00:09:42.460
+Você vai vir aqui e vai botar default e aí ele vai aplicar essa configuração somente no default. Então digamos que você tem ali um cliente que utilizam o Cluster Kubernetes e ele trabalha com o namespace, sei lá, e-commerce. Beleza. Você vai criar as configurações de telemetria para o e-commerce, vai botar esse telemetry no e-commerce.
+
+25
+00:09:42.460 --> 00:10:10.400
+E aí você tem um outro cliente que utiliza também esse mesmo Cluster Kubernetes para um sistema de contabilidade. Mas a malha de serviço Service Mesh dele, a forma que é coletada as métricas ou qualquer informação de observabilidade é feita de uma forma diferente do e-commerce. Não tem problema. Você vai colocar a configuração de telemetria com esse objeto telemetry, mas vai colocar aqui o namespace contabilidade. Agora,
+
+26
+00:10:10.400 --> 00:10:29.820
+nosso caso aqui vai ser global então eu vou deixar dessa forma então se eu vir aqui agora e executar esse comando tirar ele aqui rapidinho executar aqui cubectl apply fazer o seguinte melhor eu vou deixar aqui rodando e eu vou fazer o seguinte vou vir aqui
+
+27
+00:10:29.820 --> 00:10:48.320
+no próprio VSCode e vou abrir aqui um terminal integrado e aí executo kubectl apply-f telemetry beleza ele criou aqui o meu objeto telemetry inclusive eu posso vir aqui ó kubectl get telemetry
+
+28
+00:10:48.320 --> 00:11:05.900
+e procurar aqui no Istio System. Vamos ver aqui. Olha lá. Beleza, eu tenho aqui o meu telemetry de métrica. Então, essa configuração aqui, ela está aplicada em todo o meu escopo aqui do cluster Kubernetes.
+
+29
+00:11:05.900 --> 00:11:30.830
+Aqui no caso a gente só está utilizando uma aplicação no Namespace Default, mas se eu tivesse aqui outras aplicações funcionaria também em outros Namespaces também. Então se eu vir aqui agora e executar aqui o Istio underscore Request underscore Total, ele não está aparecendo. Deixa eu até ver se eu estou escrevendo aqui certinho.
+
+30
+00:11:30.830 --> 00:11:53.410
+mas de qualquer forma eu executei aqui e ele não tá funcionando e aí você pode tá pensando, pô Fabrício, mas peraí, tá errado, o que que eu fiz aí, o que que você fez aqui de errado? O que que acontece? A aplicação, ela tá aqui rodando, ctrl-get-all, né, tá aqui ó, rodando direitinho
+
+31
+00:11:53.410 --> 00:12:14.950
+Mas eu não fiz nada aqui ainda, eu não gerei nenhum tráfego nela. Então, cara, eu não tenho nenhuma informação. Para testar, vamos acessar esse carinha aqui agora. Vamos executar aqui o kubectl get all. Vou botar só o service. Pegar aqui o nome do service, um Istio System.
+
+32
+00:12:14.950 --> 00:12:37.060
+e acessar o nosso Ingress Gateway. Então, vou pegar aqui, Issue Ingress Gateway. Se souber de cabeça, já pode fazer direto. Ou se você estiver rodando em outros serviços de cloud, você vai pegar ele pelo IP ou pelo domínio. E aí eu vou executar aqui o nosso já conhecido kubectl port forward, para a gente conseguir
+
+33
+00:12:37.060 --> 00:12:56.690
+acessar aqui o Ingress Gateway, para poder fazer aqui algumas requisições. Então, eu vou botar aqui a porta 8080. Beleza. Ah, bota aqui o nome, faz certo que dá certo. Cadê? Istio System.
+
+34
+00:12:57.460 --> 00:13:16.890
+Tá lá, ok. Então agora eu vou pegar aqui e vou abrir localhost 8080. Beleza. Ah, tem que fazer certo, né? Faz certo que dá certo. Product page. Ah lá, ele fez aqui a requisição pra aplicação e aí
+
+35
+00:13:16.890 --> 00:13:43.430
+mesmo esquema que a gente fez fazendo o teste, ele vai fazer aqui e agora se eu executar aqui ó, ele traz as métricas para mim e aí essas métricas são referentes ao tráfego que está acontecendo na minha malha de serviço se você olhar aqui em detalhes você vai ver a informação de todas as minhas aplicações se você olhar aqui ó
+
+36
+00:13:43.430 --> 00:14:08.100
+eu tenho o app no caso issue gateway que é o meu próprio gateway mas eu tenho aqui ó reviews reviews tenho aqui também ó do rating do product page por aí vai então agora eu tenho todas as informações de métricas referentes a minha malha de serviço no caso aqui a quantidade de request eu vou ter o tempo de resposta e por aí vai e aí
+
+37
+00:14:08.100 --> 00:14:32.400
+Uma simples configuração como essa habilita isso em todo o meu Istio, em todo o meu Service Mesh. E aí, você pode estar pensando agora, pô Fabrício, mas essa configuração aqui é muito simples. Para habilitar ali o Jaeger, eu vou fazer a mesma coisa? Não. Por quê? Porque o Prometheus, ele tem um comportamento um pouco diferente das outras ferramentas.
+
+38
+00:14:32.400 --> 00:14:53.830
+Porque se você já fez o curso de Prometheus, você sabe que o Prometheus trabalha um pouco diferente do Jaeger e outras ferramentas. O Prometheus trabalha utilizando o modelo pool de coleta de métricas, onde as métricas são coletadas pelo próprio Prometheus.
+
+39
+00:14:53.830 --> 00:15:21.050
+ele vai lá e vai fazer o Scrap em cada um dos Endpoints e pegar as informações. É diferente do Jaeger, por exemplo, que ele recebe esses dados. O Envoy, os nossos Proxies e o Data Plane, eles vão enviar esses dados aqui para o Jaeger. Dá para fazer o Prometheus trabalhar com o modelo Push de métricas?
+
+40
+00:15:21.050 --> 00:15:37.780
+Dá. Dá pra você, por exemplo, implementar o próprio protocolo OTLP junto com o Prometheus. Mas se você olhar na documentação do Prometheus, ele recomenda que seja sempre utilizado o modelo pool. Então...
+
+41
+00:15:37.780 --> 00:15:58.110
+Faz dessa forma que você vai ver que vai dar bom. Certo? Legal! Então a gente tem aqui agora o segundo tipo de métrica que eu posso coletar do issue, que é a métrica do meu Service Mesh. Como é que eu faço para ter agora as métricas da minha aplicação? Vamos ver isso no próximo vídeo.
+

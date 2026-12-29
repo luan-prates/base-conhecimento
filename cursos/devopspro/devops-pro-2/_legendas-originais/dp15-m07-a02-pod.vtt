@@ -1,0 +1,598 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.560
+O pod é o menor objeto do nosso cluster Kubernetes.
+
+2
+00:00:03.920 --> 00:00:06.820
+É no pod que eu executo os meus containers.
+
+3
+00:00:07.260 --> 00:00:10.540
+Fabrício, você está falando que eu executo os meus containers?
+
+4
+00:00:11.060 --> 00:00:15.200
+É, porque eu posso, dentro do pod, ter mais de um container.
+
+5
+00:00:15.700 --> 00:00:17.240
+Então você pensa novamente,
+
+6
+00:00:17.680 --> 00:00:21.140
+se eu posso colocar dois containers ou mais,
+
+7
+00:00:23.260 --> 00:00:24.700
+aí com isso você começa a pensar,
+
+8
+00:00:27.920 --> 00:00:34.820
+mas se eu consigo colocar mais de um container no meu pod, beleza eu boto minha aplicação inteira ali no pod e a funcionalizo de boa. Não é
+
+9
+00:00:34.820 --> 00:00:40.040
+assim que funciona, porque se você fizer dessa forma, quando você for escalar sua aplicação, você vai
+
+10
+00:00:40.040 --> 00:00:47.540
+escalar a aplicação inteira, porque ela tá toda dentro de um único pod. Isso não é certo, não está correto, está errado.
+
+11
+00:00:47.820 --> 00:00:52.960
+O conceito de vários containers no pod é utilizado em um pattern chamado sidecar.
+
+12
+00:00:52.960 --> 00:00:57.360
+No sidecar você tem o seu container principal para a sua aplicação
+
+13
+00:00:57.360 --> 00:01:02.860
+e containers auxiliares fazendo rotinas não funcionais da aplicação,
+
+14
+00:01:03.040 --> 00:01:07.140
+como por exemplo, coleta de log, redirecionamento de rota,
+
+15
+00:01:07.140 --> 00:01:10.160
+coleta de métricas e por aí vai.
+
+16
+00:01:10.460 --> 00:01:15.760
+Qualquer funcionalidade que não está envolvida no negócio da sua aplicação.
+
+17
+00:01:16.060 --> 00:01:23.060
+Isso é muito utilizado em ferramentas de Service Mesh, como Linkerd, Issue, Open Service Mesh e por aí vai.
+
+18
+00:01:23.060 --> 00:01:23.580
+Issue, OpenSourceMesh, por aí vai.
+
+19
+00:01:26.740 --> 00:01:27.020
+Então, quando você for utilizar mais de um container no pod,
+
+20
+00:01:31.620 --> 00:01:31.900
+você vai estar provavelmente utilizando esse padrão e esses princípios.
+
+21
+00:01:33.960 --> 00:01:37.920
+Caso contrário, você está fazendo cagada. Quando o pod é criado, ele recebe um IP e ele tem o seu file system,
+
+22
+00:01:38.040 --> 00:01:39.280
+como se fosse uma máquina.
+
+23
+00:01:39.620 --> 00:01:42.400
+Lembrando, como se fosse uma máquina.
+
+24
+00:01:42.760 --> 00:01:44.880
+Nós não estamos trabalhando com virtualização.
+
+25
+00:01:45.240 --> 00:01:47.580
+Estamos trabalhando com containerização.
+
+26
+00:01:48.100 --> 00:01:51.460
+Então, sempre que eu tenho mais de um container dentro do mesmo pod,
+
+27
+00:01:51.680 --> 00:01:55.300
+eles vão estar compartilhando a mesma rede e o mesmo file system.
+
+28
+00:01:55.640 --> 00:01:59.240
+Um ponto muito importante, você nunca deve utilizar o pod
+
+29
+00:01:59.240 --> 00:02:03.540
+para fazer o deploy da sua aplicação, ele puro, só o objeto pod,
+
+30
+00:02:03.540 --> 00:02:06.180
+que é um termo que a gente usa aqui
+
+31
+00:02:06.180 --> 00:02:13.380
+que é chamado naked pode porque o pode sozinho ele não garante escalabilidade e nem resiliência
+
+32
+00:02:13.380 --> 00:02:18.300
+mas eu não vou explicar isso aqui falando a gente vai ver isso na prática eu vou começar a criando
+
+33
+00:02:18.300 --> 00:02:25.240
+pode de forma declarativa ou seja eu vou criar um arquivo emu que a gente costuma chamar no Kubernetes de manifesto,
+
+34
+00:02:25.340 --> 00:02:31.840
+onde eu vou ter toda a especificação do pod que eu quero criar lá no meu cluster Kubernetes.
+
+35
+00:02:32.240 --> 00:02:34.660
+Então, vou criar aqui o meu arquivo emu.
+
+36
+00:02:36.280 --> 00:02:41.820
+Meu primeiro pod.emu.
+
+37
+00:02:42.160 --> 00:02:43.840
+Beleza, meu arquivo está criado.
+
+38
+00:02:44.080 --> 00:02:48.160
+Agora eu vou criar o meu manifesto. O manifesto normalmente
+
+39
+00:02:48.160 --> 00:03:10.120
+tem quatro campos. Eu tenho o IPVersion, eu tenho o kind, metadata e o spec. Beleza! Com esses quatro campos eu começo o meu manifesto. O API
+
+40
+00:03:10.120 --> 00:03:16.300
+version ele representa o agrupamento da API que eu vou utilizar para criar esse
+
+41
+00:03:16.300 --> 00:03:21.100
+meu objeto que no caso aqui é o pod. O API group pode mudar de uma versão para
+
+42
+00:03:21.100 --> 00:03:27.040
+outra do kubernetes porque os API groups eles podem ser Alpha, Beta ou Stable.
+
+43
+00:03:27.040 --> 00:03:31.480
+Então é comum eles mudarem um pouco até chegarem na versão stable.
+
+44
+00:03:32.320 --> 00:03:36.280
+Para descobrir qual API Version você vai utilizar, é simples.
+
+45
+00:03:36.480 --> 00:03:37.860
+É só executar aqui, ó.
+
+46
+00:03:39.800 --> 00:03:45.240
+kubectl api resources
+
+47
+00:03:47.880 --> 00:03:55.660
+beleza deixa eu expandir aqui para você ver melhor e aqui ó eu tenho os api groups
+
+48
+00:03:55.660 --> 00:04:07.980
+no caso aqui eu tenho authorization, tenho apps, tenho cil, tenho uma porrada. No causa do pode eu vou utilizar aqui ó eu não tenho então eu sei que é o meu então
+
+49
+00:04:07.980 --> 00:04:16.740
+é isso que eu vou utilizar lá no meu api version v1 beleza eu coloquei aqui meu api version o kind
+
+50
+00:04:16.740 --> 00:04:27.880
+é o tipo de objeto que eu vou criar no caso pode e no metadata eu coloco todos os metadados do meu pod eu posso colocar
+
+51
+00:04:27.880 --> 00:04:32.600
+atributos posso colocar nome posso colocar o namespace que a gente vai ver
+
+52
+00:04:32.600 --> 00:04:38.040
+lá na frente posso colocar uma porrada de dados aí dentro do metadata aqui no
+
+53
+00:04:38.040 --> 00:04:51.640
+caso como a gente está começando eu vou só colocar o name que é o nome do meu pod. Vou botar aqui, name, meu primeiro pod.
+
+54
+00:04:52.860 --> 00:04:53.380
+Beleza.
+
+55
+00:04:53.680 --> 00:04:58.520
+E o spec é a especificação do meu objeto, que no caso aqui é o pod.
+
+56
+00:04:59.080 --> 00:05:01.520
+E no caso do pod, o que eu vou especificar?
+
+57
+00:05:01.760 --> 00:05:02.600
+Os meus containers.
+
+58
+00:05:03.380 --> 00:05:06.300
+Então, eu já coloco aqui ó containers
+
+59
+00:05:06.300 --> 00:05:12.240
+você vê que o plugin do kubernetes já funciona aqui no vs code gerando para mim aqui o autocomplete
+
+60
+00:05:12.240 --> 00:05:18.720
+então colocar aqui containers ele já preenche aqui o name porque o container ele tem que ter
+
+61
+00:05:18.720 --> 00:05:28.460
+um nome então vou botar aqui meu container certo e também preciso colocar a imagem que eu vou utilizar aqui no caso vou
+
+62
+00:05:28.460 --> 00:05:34.600
+utilizar uma imagem que eu criei justamente para essa aula que é o kubedev
+
+63
+00:05:34.600 --> 00:05:48.680
+io enginex color blue depois eu vou mostrar pra você exatamente o que tem nessa imagem mas é
+
+64
+00:05:48.680 --> 00:05:54.120
+um index em que a página está com um fundo azul a gente vai dar uma olhada
+
+65
+00:05:54.120 --> 00:05:59.940
+beleza criei aqui o meu primeiro pod aqui no caso está marcando que está
+
+66
+00:05:59.940 --> 00:06:04.160
+faltando algumas coisas mas normal a gente está aprendendo não se liga com
+
+67
+00:06:04.160 --> 00:06:06.720
+isso agora ignora por enquanto vamos focar aqui normal, a gente tá aprendendo, não se liga com isso agora, ignora por enquanto. Vamos
+
+68
+00:06:06.720 --> 00:06:10.740
+focar aqui no que a gente acabou de criar. Então, revisando, eu
+
+69
+00:06:10.740 --> 00:06:14.820
+criei aqui o API version utilizando o V1, que é padrão
+
+70
+00:06:14.820 --> 00:06:21.060
+do Kubernetes, Kind, objeto pós, no caso, Metadata, eu só coloquei
+
+71
+00:06:21.060 --> 00:06:26.440
+aqui o nome, que é o meu primeiro p o spec eu estou colocando aqui a lista de containers
+
+72
+00:06:26.440 --> 00:06:34.200
+no caso eu só tenho um container com a imagem kubedavio enginex color blue e agora eu vou criar esse container
+
+73
+00:06:34.200 --> 00:06:51.880
+e para fazer isso eu vou executar aqui um comando kubectl apply que eu vou aplicarar aplicar o que um arquivo qual vai ser o arquivo meu primeiro pod.yml só com
+
+74
+00:06:51.880 --> 00:07:07.860
+isso aqui eu já crio meu pode lá no cluster kubernetes executo beleza foi criado para ver a lista de pods que eu tenho executando no meu cluster eu executo aqui o comando
+
+75
+00:07:07.860 --> 00:07:19.560
+kubectl get no caso eu quero obter o que os pods do enter meu primeiro pod sendo executado no meu
+
+76
+00:07:19.560 --> 00:07:25.400
+cluster kubernetes aqui no caso ele está com status running, não foi restartado em momento nenhum
+
+77
+00:07:25.400 --> 00:07:28.460
+e aqui o tempo que ele tem são 15 segundos
+
+78
+00:07:28.460 --> 00:07:34.620
+aqui esse ready ele diz aqui quantos containers eu tenho dentro desse pod
+
+79
+00:07:34.620 --> 00:07:37.720
+e quantos estão sendo executados
+
+80
+00:07:37.720 --> 00:07:43.980
+agora eu quero ver mais detalhes sobre esse pod, eu quero saber mais dados em relação a esse pod
+
+81
+00:07:43.980 --> 00:07:46.840
+não tem problema problema eu consigo isso
+
+82
+00:07:46.840 --> 00:08:01.360
+utilizando o comando cubo ctr describe pode meu primeiro pode a aqui eu tenho
+
+83
+00:08:01.360 --> 00:08:06.180
+mais detalhamento sobre o meu pode. Deixa eu ver aqui, começa por aqui.
+
+84
+00:08:06.320 --> 00:08:09.500
+O nome, namespace, que a gente vai ver mais na frente.
+
+85
+00:08:09.980 --> 00:08:12.440
+Em qual nó que ele está sendo executado.
+
+86
+00:08:12.880 --> 00:08:14.440
+A hora que ele começou.
+
+87
+00:08:15.100 --> 00:08:17.620
+Se ele tem label, no caso aqui não tem nenhuma label.
+
+88
+00:08:17.960 --> 00:08:19.260
+Ele tem annotations.
+
+89
+00:08:20.080 --> 00:08:21.900
+O status dele, ele está rodando.
+
+90
+00:08:22.220 --> 00:08:23.280
+O IP dele.
+
+91
+00:08:23.800 --> 00:08:27.560
+Quais os containers que estão sendo executados dentro
+
+92
+00:08:27.560 --> 00:08:36.200
+dele no caso só tem um aqui são as condições dele foi inicializado pronto container ready pod
+
+93
+00:08:36.200 --> 00:08:41.960
+scheduled beleza aqui ele me diz todas as condições dele volume se eu tô utilizando algum volume
+
+94
+00:08:41.960 --> 00:08:45.360
+qualidade do serviço a gente vai dar uma olhada depois.
+
+95
+00:08:46.100 --> 00:08:47.560
+Isso lá mais na frente.
+
+96
+00:08:48.640 --> 00:08:49.500
+Selector não tem.
+
+97
+00:08:49.600 --> 00:08:51.140
+A gente vai ver isso lá na frente também.
+
+98
+00:08:51.980 --> 00:08:52.380
+Tolerância.
+
+99
+00:08:52.500 --> 00:08:54.060
+A gente vai ver isso lá na frente também.
+
+100
+00:08:54.220 --> 00:08:55.200
+Tudo isso aqui pessoal.
+
+101
+00:08:55.400 --> 00:08:56.240
+Não se liguem.
+
+102
+00:08:56.380 --> 00:08:58.060
+Que a gente vai ver lá na frente.
+
+103
+00:08:58.560 --> 00:09:00.140
+Vamos focar aqui no básico.
+
+104
+00:09:00.220 --> 00:09:01.300
+A gente está aprendendo.
+
+105
+00:09:01.460 --> 00:09:02.080
+A gente está aqui.
+
+106
+00:09:12.500 --> 00:09:13.420
+Con que a gente está aprendendo, a gente está aqui conhecendo o objeto pod, mas a gente vai voltar nele várias vezes para ver mais detalhes em relação ao pod em aulas futuras.
+
+107
+00:09:15.820 --> 00:09:15.920
+Aqui eu tenho os eventos que aconteceram com ele,
+
+108
+00:09:20.200 --> 00:09:20.360
+aqui no caso ele fez o pooling da imagem, fez o pool com sucesso,
+
+109
+00:09:22.280 --> 00:09:22.540
+criou o container e estartou o container.
+
+110
+00:09:26.660 --> 00:09:33.140
+Beleza, então eu utilizo o kubectl describe sempre que eu quiser saber mais detalhes sobre o objeto e no caso aqui eu coloquei kubectl describe pod
+
+111
+00:09:33.140 --> 00:09:39.380
+eu queria ver sobre o pod coloquei o nome em seguida ele vai me descrever tudo que tem ali
+
+112
+00:09:39.380 --> 00:09:48.400
+em relação àquele pod se eu não colocar nada ele vai list estar todos os pods no caso aqui ó ele vai descrever
+
+113
+00:09:48.400 --> 00:09:54.040
+todos os pods que tem ali naquele namespace no meu caso aqui só tem um então ele só vai mostrar
+
+114
+00:09:54.040 --> 00:10:00.940
+um de qualquer forma ok agora que eu já listei os pods e já vi o detalhamento desse pod eu quero
+
+115
+00:10:00.940 --> 00:10:10.280
+agora fazer um forward para esse pod eu quero acessar uma porta desse pod para poder ver a página lá do Nginx rodando.
+
+116
+00:10:11.020 --> 00:10:17.020
+Para isso, tem um comando kubectl port forward.
+
+117
+00:10:18.840 --> 00:10:21.400
+Eu vou fazer um processo parecido com o do Docker.
+
+118
+00:10:21.400 --> 00:10:25.760
+Eu vou fazer o bind da minha porta, da minha máquina local com
+
+119
+00:10:25.760 --> 00:11:12.240
+a porta desse pod, caso aqui eu vou utilizar 8080 e a porta vai ser a 80 daquele pod, ahente caso aqui e a esquecida barra ali agora vou abrir meu Chrome vou abrir aqui vou colocar localhost 8080
+
+120
+00:11:13.260 --> 00:11:28.160
+e olha lá tá meu pod sendo executado de boa então com port forward eu consigo fazer o bind da minha porta local com a minha porta do pod. Bom, nós listamos o pod,
+
+121
+00:11:28.160 --> 00:11:35.840
+vimos os detalhamentos desse pod, acessamos a aplicação ali, no caso do Nginx, fazendo o bind
+
+122
+00:11:35.840 --> 00:11:42.920
+com a porta da minha máquina local com a porta do pod, mas o pod aí tem um problema, eu não posso
+
+123
+00:11:42.920 --> 00:11:45.220
+criar o deploy, não posso subir minha aplicação.
+
+124
+00:11:45.620 --> 00:11:47.780
+Utilizando simplesmente o objeto pod.
+
+125
+00:11:48.220 --> 00:11:50.100
+Porque o pod sozinho.
+
+126
+00:11:50.920 --> 00:11:52.200
+Ele é frágil.
+
+127
+00:11:52.480 --> 00:11:54.240
+Ele não me dá resiliência.
+
+128
+00:11:54.340 --> 00:11:55.380
+Nem escalabilidade.
+
+129
+00:11:55.580 --> 00:11:57.880
+Eu não consigo criar réplicas do pod.
+
+130
+00:11:57.880 --> 00:11:58.660
+Dessa forma.
+
+131
+00:11:59.020 --> 00:12:01.540
+E muito menos eu tenho resiliência.
+
+132
+00:12:01.880 --> 00:12:02.940
+Porque a qualquer momento.
+
+133
+00:12:03.220 --> 00:12:06.000
+Se o nó que tiver executando esse pod
+
+134
+00:12:06.000 --> 00:12:14.760
+cair ele vai embora e não existe uma outra réplica e não cria uma outra réplica do meu pod e não vai
+
+135
+00:12:14.760 --> 00:12:36.740
+criar outra instância desse pod inclusive se eu deletar o pod agora ele também não volta quer ver utilizar aqui ó salvar aqui pode meu primeiro pode dele
+
+136
+00:12:36.740 --> 00:12:46.300
+tem que eu vou estar agora ctr get pods tem mais nada. Ou seja, eu não tenho resiliência. Se o meu pod for excluído
+
+137
+00:12:46.300 --> 00:12:47.840
+acidentalmente,
+
+138
+00:12:48.080 --> 00:12:50.020
+se o nó cair, se
+
+139
+00:12:50.020 --> 00:12:52.420
+acontecer qualquer coisa com esse pod de execução,
+
+140
+00:12:52.940 --> 00:12:54.120
+ele não é recriado
+
+141
+00:12:54.120 --> 00:12:55.940
+caso aconteça algum problema.
+
+142
+00:12:56.300 --> 00:12:58.260
+Então, cara, nunca
+
+143
+00:12:58.260 --> 00:13:00.040
+use o pod
+
+144
+00:13:00.040 --> 00:13:02.040
+sozinho. Inclusive, existe um
+
+145
+00:13:02.040 --> 00:13:03.960
+termo para isso chamado naked
+
+146
+00:13:03.960 --> 00:13:07.080
+pod. Então, sempre que você for
+
+147
+00:13:07.080 --> 00:13:16.440
+executar algo no kubernetes nunca mas nunca utilize o pod para executar um processo sozinho porque
+
+148
+00:13:16.440 --> 00:13:26.760
+você não tem escalabilidade e você não tem a resiliência beleza agora nós vamos ver qual objeto que cuida da escalabilidade
+
+149
+00:13:26.760 --> 00:13:31.280
+da resiliência nos pódios nós vamos ver sobre o replica set
+

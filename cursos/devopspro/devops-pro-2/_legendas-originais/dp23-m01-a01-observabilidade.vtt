@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:02.800 --> 00:00:07.120
+Fala pessoal, nessa aula falaremos sobre o ponto mais importante de todo o curso,
+
+2
+00:00:07.240 --> 00:00:10.400
+que é o que efetivamente é observabilidade.
+
+3
+00:00:10.840 --> 00:00:14.660
+Então primeiro vamos tentar definir observabilidade e depois vamos passar
+
+4
+00:00:14.660 --> 00:00:17.980
+por cima de onde isso é aplicado nos dias atuais,
+
+5
+00:00:18.180 --> 00:00:20.520
+tá bom? Então vamos lá, primeiramente,
+
+6
+00:00:20.560 --> 00:00:24.400
+observabilidade é a capacidade de entender o comportamento interno de
+
+7
+00:00:24.400 --> 00:00:27.820
+um sistema complexo a partir dos sinais que ele emite externamente,
+
+8
+00:00:27.880 --> 00:00:29.720
+como logs, métricas, traces,
+
+9
+00:00:29.940 --> 00:00:32.320
+permitindo descobrir o que está acontecendo,
+
+10
+00:00:32.800 --> 00:00:37.080
+por que está acontecendo e onde está acontecendo, tá bom? Então,
+
+11
+00:00:37.120 --> 00:00:39.360
+vamos falar de maneira prática sobre isso.
+
+12
+00:00:39.440 --> 00:00:42.560
+Existem diversas definições sobre o que de fato é observabilidade,
+
+13
+00:00:42.660 --> 00:00:45.560
+mas eu gosto de trazer uma dinâmica mais prática para que a gente
+
+14
+00:00:45.560 --> 00:00:48.460
+entenda de fato onde isso se aplica e como é utilizado.
+
+15
+00:00:48.860 --> 00:00:49.980
+Então vamos imaginar o seguinte,
+
+16
+00:00:50.280 --> 00:00:53.080
+vamos imaginar que tenhamos um sistema de
+
+17
+00:00:53.080 --> 00:00:55.800
+microserviços rodando no ambiente Kubernetes,
+
+18
+00:00:56.200 --> 00:01:00.040
+por exemplo, onde eu tenho diversos microserviços, às vezes até mesmo milhares.
+
+19
+00:01:00.360 --> 00:01:02.860
+E imagine que um dos meus pods,
+
+20
+00:01:03.140 --> 00:01:08.240
+um dos meus microserviços, ele está com 100% de CPU ou 100% de memória.
+
+21
+00:01:08.740 --> 00:01:14.360
+Então, um monitoramento padrão, você conseguiria identificar essas métricas e falar,
+
+22
+00:01:14.420 --> 00:01:16.820
+legal, estou aqui com 100% de uso de memória,
+
+23
+00:01:16.900 --> 00:01:20.940
+só que a questão é, o porquê você está com esse 100% de memória,
+
+24
+00:01:21.000 --> 00:01:23.900
+o porquê você está com esse 100% de CPU. Às vezes,
+
+25
+00:01:23.940 --> 00:01:27.640
+simplesmente você coletar uma métrica e jogar essa métrica no Grafana,
+
+26
+00:01:27.800 --> 00:01:30.460
+você não vai conseguir identificar a real origem.
+
+27
+00:01:30.560 --> 00:01:32.300
+Às vezes você vai estar aumentando,
+
+28
+00:01:32.320 --> 00:01:35.340
+por exemplo, a escalabilidade horizontal desse seu pod,
+
+29
+00:01:35.420 --> 00:01:37.160
+então você vai aumentar a quantidade de pods
+
+30
+00:01:37.160 --> 00:01:40.600
+para que você consiga suportar esse load
+
+31
+00:01:40.600 --> 00:01:43.940
+e conseguir distribuir melhor o tráfego entre diversos
+
+32
+00:01:43.940 --> 00:01:45.940
+pods e diminuir o uso de recursos.
+
+33
+00:01:46.480 --> 00:01:49.180
+Porém, às vezes... Mesmo aumentando a quantidade de pods,
+
+34
+00:01:49.420 --> 00:01:52.100
+agora os dois pods estão topando 100% de CPU.
+
+35
+00:01:52.860 --> 00:01:55.860
+Isso porque a gente está simplesmente remediando um
+
+36
+00:01:55.860 --> 00:01:58.380
+problema a partir simplesmente de uma métrica.
+
+37
+00:01:58.520 --> 00:02:01.360
+A gente não está entendendo o porquê de fato isso está acontecendo,
+
+38
+00:02:01.560 --> 00:02:06.240
+porque às vezes isso poderia estar correlacionado com outro microserviço que
+
+39
+00:02:06.240 --> 00:02:10.440
+tem esse microserviço que está sofrendo com problemas de recurso como dependência.
+
+40
+00:02:10.560 --> 00:02:12.900
+Então às vezes o problema está numa camada acima,
+
+41
+00:02:12.900 --> 00:02:16.500
+ou às vezes está numa camada abaixo. Por exemplo,
+
+42
+00:02:16.640 --> 00:02:19.720
+esse microserviço faz requests para um banco de dados
+
+43
+00:02:19.720 --> 00:02:22.480
+que está demorando para conseguir trazer os resultados,
+
+44
+00:02:22.720 --> 00:02:24.800
+enquanto isso mais requests estão chegando.
+
+45
+00:02:24.880 --> 00:02:27.360
+Ele acaba ficando meio que preso recebendo requests
+
+46
+00:02:27.360 --> 00:02:30.000
+sem resposta e isso vai congestionando ele.
+
+47
+00:02:30.160 --> 00:02:34.240
+Então, existem diversas situações que você pode levar com que um pod tenha,
+
+48
+00:02:34.380 --> 00:02:36.040
+por exemplo, 100% de uso de CPU.
+
+49
+00:02:36.340 --> 00:02:40.260
+A questão é o porquê está acontecendo e onde está
+
+50
+00:02:40.260 --> 00:02:42.620
+acontecendo de fato e como solucionar esse problema.
+
+51
+00:02:43.260 --> 00:02:46.780
+Então é aqui que a observabilidade entra como um fator fundamental,
+
+52
+00:02:47.000 --> 00:02:50.860
+que é que a gente tem uma visão geral de toda a nossa infraestrutura,
+
+53
+00:02:50.860 --> 00:02:51.920
+de todo o nosso sistema,
+
+54
+00:02:52.140 --> 00:02:54.280
+para que a gente consiga identificar esses comportamentos
+
+55
+00:02:54.280 --> 00:02:55.780
+e corrigi-los o mais rápido possível.
+
+56
+00:02:56.140 --> 00:03:00.960
+Então, uma coisa que surge bastante nesse contexto é o que de
+
+57
+00:03:00.960 --> 00:03:05.000
+fato é observabilidade e qual é a diferença de observabilidade e monitoramento,
+
+58
+00:03:05.180 --> 00:03:09.040
+que é um ponto muito crucial também para a gente entender. Então vamos lá.
+
+59
+00:03:09.580 --> 00:03:13.100
+O monitoramento é montar um sistema de vigilância
+
+60
+00:03:13.100 --> 00:03:14.540
+em cima do seu ambiente normalmente.
+
+61
+00:03:14.940 --> 00:03:17.120
+Então você vai escolher o que observar.
+
+62
+00:03:17.390 --> 00:03:24.310
+Então métricas, checks, SLOs, logs e chaves. Então ele define limiares e alertas.
+
+63
+00:03:24.310 --> 00:03:26.830
+Então, por exemplo, isso é um exemplo muito clássico.
+
+64
+00:03:26.850 --> 00:03:33.870
+Então se eu tiver 80% de uso de CPU aqui em algum dos meus pods, eu gostaria de, por exemplo,
+
+65
+00:03:33.950 --> 00:03:36.810
+você dar um alerta para que ele mande uma notificação por e
+
+66
+00:03:36.810 --> 00:03:39.310
+-mail ou para que ele mande uma notificação via Teams.
+
+67
+00:03:39.690 --> 00:03:45.490
+Mas aqui você está definindo com dados que são exatamente muito bem definidos.
+
+68
+00:03:45.930 --> 00:03:48.430
+Então, CPU alta, mande esse e-mail.
+
+69
+00:03:48.470 --> 00:03:52.530
+Mas e se eu quisesse conseguir ver algumas coisas que não são exatamente...
+
+70
+00:03:52.530 --> 00:03:55.450
+Corta, corta aqui.
+
+71
+00:04:07.340 --> 00:04:12.140
+Então, aqui a gente está definindo dados que são extremamente bem definidos. Então,
+
+72
+00:04:12.200 --> 00:04:14.800
+o monitoramento acompanha isso de forma contínua
+
+73
+00:04:14.800 --> 00:04:16.940
+para detectar problemas conhecidos e
+
+74
+00:04:16.940 --> 00:04:21.500
+ele também ajuda a confirmar que os objetivos de operação estão sendo cumpridos. Então,
+
+75
+00:04:22.080 --> 00:04:24.960
+o monitoramento é focado em responder principalmente à pergunta,
+
+76
+00:04:25.100 --> 00:04:26.200
+está tudo bem com o meu ambiente?
+
+77
+00:04:26.480 --> 00:04:29.320
+Esse é o ponto principal também do monitoramento.
+
+78
+00:04:30.030 --> 00:04:32.550
+Agora vamos para a observabilidade em geral.
+
+79
+00:04:32.870 --> 00:04:35.650
+Observabilidade é um conceito mais abrangente na qual o
+
+80
+00:04:35.650 --> 00:04:39.050
+monitoramento faz parte do conceito de observabilidade.
+
+81
+00:04:39.450 --> 00:04:42.110
+E ela é focada em descobrir o que você ainda não sabe.
+
+82
+00:04:42.350 --> 00:04:46.350
+Então ela ajuda a investigar comportamentos inesperados sem precisar de um
+
+83
+00:04:46.350 --> 00:04:48.430
+alerta pronto às vezes para aquele caso de uso.
+
+84
+00:04:48.770 --> 00:04:53.050
+Eu vou dar um exemplo que é muito utilizado no Elastic,
+
+85
+00:04:53.070 --> 00:04:55.690
+mas também poderia ser utilizado em outras ferramentas, que é o seguinte.
+
+86
+00:04:56.450 --> 00:04:58.610
+Só para isso ficar um pouco mais claro para vocês.
+
+87
+00:04:59.190 --> 00:05:05.010
+Então, existe uma funcionalidade no Elastic de Machine Learning, tá bom?
+
+88
+00:05:05.110 --> 00:05:09.750
+Para detecção de anomalias, detecção de outliers. O que significa isso? Então,
+
+89
+00:05:09.750 --> 00:05:12.410
+vamos a um exemplo concreto. Vamos supor que eu tenho um endpoint,
+
+90
+00:05:12.730 --> 00:05:18.470
+uma API, que ela responde normalmente em 200 milissegundos, perfeito?
+
+91
+00:05:19.210 --> 00:05:22.850
+Então, esse é o comportamento esperado e eu tenho um alerta.
+
+92
+00:05:23.850 --> 00:05:27.850
+que assim que chegar esse response a, por exemplo, um segundo,
+
+93
+00:05:28.110 --> 00:05:30.890
+eu gostaria de ser notificado porque já tem alguma coisa errada.
+
+94
+00:05:30.930 --> 00:05:34.710
+Isso já está fugindo do comportamento esperado da minha aplicação.
+
+95
+00:05:35.190 --> 00:05:38.830
+Legal. Mas vamos supor agora que essa API,
+
+96
+00:05:38.990 --> 00:05:41.070
+que responde normalmente em 200 milissegundos,
+
+97
+00:05:41.230 --> 00:05:45.570
+começou a responder em 500, começou a responder em 600 milissegundos.
+
+98
+00:05:46.350 --> 00:05:49.770
+ela ainda não bateu o threshold definido no seu alerta, correto?
+
+99
+00:05:49.770 --> 00:05:52.510
+Ou seja, então você ainda não será notificado desse comportamento.
+
+100
+00:05:52.750 --> 00:05:55.130
+Só que se você tem um job de machine learning,
+
+101
+00:05:55.230 --> 00:05:58.290
+Por exemplo, vinculado com essas métricas, vinculado com esses dados,
+
+102
+00:05:58.670 --> 00:06:02.850
+Ele consegue detectar outliers, que seriam eventos inesperados,
+
+103
+00:06:02.870 --> 00:06:06.830
+Conforme o comportamento padrão que já foi entendido e
+
+104
+00:06:06.830 --> 00:06:08.910
+Ensinaram a esse modelo de machine learning.
+
+105
+00:06:09.030 --> 00:06:12.910
+Então, ele foi ensinado com as métricas que foram coletadas anteriormente,
+
+106
+00:06:12.930 --> 00:06:15.210
+Que o comportamento esperado é responder isso.
+
+107
+00:06:15.680 --> 00:06:18.180
+Entre mais ou menos 200 milissegundos. Então,
+
+108
+00:06:18.220 --> 00:06:19.500
+A partir do momento em que ele começa
+
+109
+00:06:19.500 --> 00:06:21.680
+A ver requisições chegando em 600 milissegundos,
+
+110
+00:06:21.740 --> 00:06:26.120
+Por mais que não seja o seu threshold definido, ele já pode te mandar um alerta,
+
+111
+00:06:26.120 --> 00:06:30.800
+Identificando que tem um outlier ali e que alguma coisa inesperada está acontecendo.
+
+112
+00:06:31.160 --> 00:06:33.900
+Porque, por mais que ele não tenha batido aquele seu threshold,
+
+113
+00:06:34.200 --> 00:06:37.100
+Significa que alguma coisa já não está funcionando como o usual.
+
+114
+00:06:37.260 --> 00:06:38.700
+E isso já poderia abrir...
+
+115
+00:06:39.520 --> 00:06:42.220
+Um pretexto para que você pudesse identificar isso e fazer uma
+
+116
+00:06:42.220 --> 00:06:44.840
+Análise por debaixo dos panos para tentar identificar qual
+
+117
+00:06:44.840 --> 00:06:47.580
+Poderia ser a causa raiz do problema antes mesmo de ser
+
+118
+00:06:47.580 --> 00:06:50.360
+Notificado por algum cliente que está sendo impactado por isso.
+
+119
+00:06:50.480 --> 00:06:54.500
+Então, isso te permite tomar medidas preventivas ao invés de
+
+120
+00:06:54.500 --> 00:06:57.960
+Reativas quando o problema já está acontecendo no ambiente produtivo,
+
+121
+00:06:58.020 --> 00:06:59.180
+Tá bom? Então,
+
+122
+00:06:59.260 --> 00:07:01.400
+É bem legal que nesse quesito da observabilidade
+
+123
+00:07:01.400 --> 00:07:04.180
+Ela vai te ajudar realmente a responder, por exemplo...
+
+124
+00:07:04.750 --> 00:07:09.430
+Por que esse job específico ficou lento hoje apenas? Então, o que está acontecendo?
+
+125
+00:07:09.790 --> 00:07:12.990
+Na observabilidade, você vai correlacionar diversos dados.
+
+126
+00:07:13.170 --> 00:07:14.450
+Você vai correlacionar logs,
+
+127
+00:07:14.610 --> 00:07:18.370
+Você vai correlacionar métricas e traces para que você consiga entender toda
+
+128
+00:07:18.370 --> 00:07:22.190
+A cadeia do seu sistema de funcionamento e onde está um microserviço,
+
+129
+00:07:22.230 --> 00:07:23.930
+Por exemplo, impactando o outro ou, às vezes,
+
+130
+00:07:23.970 --> 00:07:27.590
+Um problema de infraestrutura que possa estar impactando toda a sua aplicação.
+
+131
+00:07:27.910 --> 00:07:29.170
+Com a observabilidade,
+
+132
+00:07:29.170 --> 00:07:32.330
+Você vai conseguir ter uma visão completa de tudo isso, tá bom?
+
+133
+00:07:32.860 --> 00:07:35.860
+Então, dando aqui até mesmo uns exemplos práticos sobre isso,
+
+134
+00:07:35.940 --> 00:07:40.240
+Da diferença entre observabilidade e monitoramento,
+
+135
+00:07:40.400 --> 00:07:42.900
+Então, vamos aqui ter alguns exemplos nesta imagem.
+
+136
+00:07:43.080 --> 00:07:44.420
+Então, aqui eu tenho monitoramento de CPU,
+
+137
+00:07:44.700 --> 00:07:47.880
+Tenho monitoramento de memória, tenho monitoramento de latência, como,
+
+138
+00:07:47.980 --> 00:07:52.660
+Por exemplo, no meu exemplo anterior sobre o API Response. Então,
+
+139
+00:07:52.740 --> 00:07:56.020
+Eu vou ter alertas pré-definidos, CPU alta, latência elevada,
+
+140
+00:07:56.080 --> 00:08:00.090
+Só que agora imagina que na observabilidade, além de tudo isso,
+
+141
+00:08:00.170 --> 00:08:01.650
+Além do exemplo de Machine Learning que eu dei,
+
+142
+00:08:02.450 --> 00:08:05.410
+Pense que você consegue fazer análises ad hoc e
+
+143
+00:08:05.410 --> 00:08:07.270
+Análises profundas sobre tudo o que está acontecendo.
+
+144
+00:08:07.450 --> 00:08:11.990
+Então, deu latência alta, então vamos tentar analisar todos os traces.
+
+145
+00:08:12.110 --> 00:08:16.030
+Eu vou estar explicando no decorrer do curso o que são de fato os traces e os logs, tá bom?
+
+146
+00:08:16.450 --> 00:08:18.550
+Caso isso não esteja claro para você agora no momento,
+
+147
+00:08:18.630 --> 00:08:20.330
+Não tem problema, a gente ainda vai abordar isso.
+
+148
+00:08:20.970 --> 00:08:23.690
+Mas imagine que eu posso analisar todos os traces aqui
+
+149
+00:08:23.690 --> 00:08:26.970
+Na minha aplicação e identificar exatamente em qual método,
+
+150
+00:08:27.280 --> 00:08:30.720
+Que está acontecendo essa latência, em qual microserviço,
+
+151
+00:08:30.780 --> 00:08:34.120
+Durante a cadeia de dependências dos meus microserviços,
+
+152
+00:08:34.160 --> 00:08:36.120
+qual está impactando todo o meu workload,
+
+153
+00:08:36.360 --> 00:08:40.180
+então eu consigo ter uma visibilidade completa de todo o meu sistema. Legal?
+
+154
+00:08:40.820 --> 00:08:44.360
+Então, esse seria o conceito por trás da observabilidade e seria
+
+155
+00:08:44.360 --> 00:08:46.220
+o conceito que nós vamos abordar aqui no curso.
+
+156
+00:08:46.940 --> 00:08:51.380
+Na próxima aula, nós vamos explicar os principais pilares da observabilidade,
+
+157
+00:08:51.400 --> 00:08:55.520
+que seriam os logs, métricas e traces. Aguardo vocês na próxima aula.
+

@@ -1,0 +1,646 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.220
+Bom, show de bola. Então agora a gente vai começar a fazer algumas operações básicas utilizando o Docker API,
+
+2
+00:00:07.420 --> 00:00:11.060
+chamando APIs REST do Docker, certo?
+
+3
+00:00:11.360 --> 00:00:14.120
+Então eu vou compartilhar aqui a minha tela.
+
+4
+00:00:14.360 --> 00:00:19.480
+E antes da gente falar sobre a API em si, fazer a comunicação da API em si,
+
+5
+00:00:19.960 --> 00:00:26.780
+eu quero explicar pra você um cara muito importante, um elemento que você vai utilizar bastante aqui com o Docker,
+
+6
+00:00:26.900 --> 00:00:31.240
+principalmente nesse capítulo e no próximo, que é o Docker SOC.
+
+7
+00:00:31.240 --> 00:00:35.220
+Quando eu executo aqui um ls, deixa eu abrir aqui,
+
+8
+00:00:35.420 --> 00:00:40.240
+ls barra var barra run, aqui nesse diretório,
+
+9
+00:00:40.980 --> 00:00:43.700
+eu tenho aqui um arquivo Docker SOC.
+
+10
+00:00:44.160 --> 00:00:47.440
+Esse arquivo você pode ter visto já em
+
+11
+00:00:47.440 --> 00:00:54.640
+outros lugares ele é essencial quando a gente fala em comunicação com o docker dimon esse cara
+
+12
+00:00:54.640 --> 00:01:05.520
+ele é um unix socket o que que é um unix socket ele é uma referência a um endpoint ou um ponto de comunicação com algum elemento do meu
+
+13
+00:01:05.520 --> 00:01:08.820
+sistema então aqui no caso eu tenho o docker
+
+14
+00:01:08.820 --> 00:01:15.160
+soc como um unix socket que faz a comunicação das minhas chamadas com o
+
+15
+00:01:15.160 --> 00:01:21.480
+docker daemon então esse elemento aqui o docker soc ele é o principal do que é
+
+16
+00:01:21.480 --> 00:01:25.400
+utilizado para se comunicar com o docker dimon eu posso
+
+17
+00:01:25.400 --> 00:01:31.760
+fazer chamada direto http via endpoint e tudo mais consigo mas essa aqui é a
+
+18
+00:01:31.760 --> 00:01:36.140
+forma mais segura então se você estiver trabalhando local
+
+19
+00:01:36.140 --> 00:01:41.720
+com o seu ambiente docker tanto a aplicação ou a chamada que http que é o
+
+20
+00:01:41.720 --> 00:01:45.060
+caso que a gente vai fazer aqui, está acontecendo localmente,
+
+21
+00:01:49.260 --> 00:01:49.460
+a melhor forma de você trabalhar é utilizando o Docker Sock.
+
+22
+00:01:52.980 --> 00:01:53.680
+Ah, eu estou remoto, preciso trabalhar com outro endpoint.
+
+23
+00:01:58.720 --> 00:01:58.980
+Aí sim, beleza, você vai trabalhar utilizando um endpoint HTTP,
+
+24
+00:02:03.640 --> 00:02:03.860
+que consegue fazer essa comunicação, mas você tem elementos de autenticação,
+
+25
+00:02:11.280 --> 00:02:17.880
+você tem que colocar elementos de segurança aqui utilizar o dockersock é a forma mais segura certo então nós vamos utilizar aqui no curso o dockersock mas você pode fazer essa
+
+26
+00:02:17.880 --> 00:02:27.040
+comunicação externa também e antes da gente começar aqui a executar as nossas chamadas via HTTP no Docker Demon,
+
+27
+00:02:27.320 --> 00:02:33.620
+eu quero te mostrar, é claro, a documentação aqui da API do Docker Engine.
+
+28
+00:02:34.220 --> 00:02:40.660
+Essa URL vai estar aqui embaixo na plataforma para você dar uma olhada também.
+
+29
+00:02:40.660 --> 00:02:42.280
+Deixa eu fazer aqui um zoom.
+
+30
+00:02:42.540 --> 00:02:46.960
+E aqui ele explica mais sobre a comunicação do
+
+31
+00:02:46.960 --> 00:02:55.360
+docker engine API falando sobre a chamada aqui o restful HTTP e aí você consegue ver algumas
+
+32
+00:02:55.360 --> 00:03:07.080
+informações referentes inclusive aqui ó eu posso especificar qual vai ser a versão da API que eu vou utilizar para comunicação, inclusive o docker tem retro
+
+33
+00:03:07.080 --> 00:03:14.460
+compatibilidade, você consegue utilizar versões anteriores e ele diz aqui, cada versão do docker
+
+34
+00:03:14.460 --> 00:03:26.300
+tem aqui o seu API version, as suas APIs que podem ser utilizadas e é claro se você vir aqui, você vai cair na documentação da API.
+
+35
+00:03:26.640 --> 00:03:30.420
+Inclusive, a gente vai utilizar muito essa documentação.
+
+36
+00:03:30.620 --> 00:03:36.760
+Então, é importante você entrar nesse link, verificar qual versão do Docker você está utilizando,
+
+37
+00:03:37.180 --> 00:03:40.400
+para você saber qual API que você vai utilizar.
+
+38
+00:03:40.640 --> 00:03:44.800
+Aqui tem SDK e tal também, mas a gente vai ver isso depois.
+
+39
+00:03:44.800 --> 00:03:48.100
+Então, dá uma olhada depois aí no link aí embaixo.
+
+40
+00:03:48.560 --> 00:03:55.280
+Entra aqui também na parte de API, que é justamente o que a gente vai utilizar. Eu vou mostrar para você aqui primeiro
+
+41
+00:03:55.280 --> 00:04:07.980
+duas chamadas aqui na nossa API, que é o Info e o Version. A gente vai verificar aqui algumas informações referentes ao Docker. Então, por exemplo, se eu vir aqui no meu terminal executar docker version,
+
+42
+00:04:08.200 --> 00:04:14.040
+eu consigo ver informações em relação à versão do Docker que eu estou utilizando.
+
+43
+00:04:14.040 --> 00:04:18.440
+Aqui, no caso, o client, que é a minha ferramenta de série,
+
+44
+00:04:18.660 --> 00:04:34.380
+eu estou utilizando a versão 24.0.6 do docker community. Aqui eu tenho o API version, a versão de API que eu estou utilizando a 1.43.
+
+45
+00:04:34.380 --> 00:04:50.500
+Então se eu vir aqui, eu estou utilizando justamente, cadê aqui, 1.43. Estou utilizando o o Docker versão 24.0, então é a última versão que eu estou utilizando aqui nesse caso.
+
+46
+00:04:50.960 --> 00:04:59.040
+Eu tenho aqui a versão também no Docker Engine, e aqui, olha só que legal, ele mostra aqui para mim a versão do Docker Engine,
+
+47
+00:04:59.040 --> 00:05:07.180
+e ele mostra também o API version, a versão da API, e ele inclusive inclusive, diz aqui, ó, a versão mínima é a 1.12.
+
+48
+00:05:07.340 --> 00:05:12.140
+Então, essa versão aqui do Docker, ele tem retrocompatibilidade
+
+49
+00:05:12.140 --> 00:05:17.320
+até aqui embaixo, ó, a 1.12, que nem está mais aqui, né?
+
+50
+00:05:17.460 --> 00:05:19.020
+Ou melhor, está aqui.
+
+51
+00:05:19.380 --> 00:05:21.620
+Eu tenho aqui, ó, retrocompatibilidade.
+
+52
+00:05:22.020 --> 00:05:28.100
+Então, eu posso utilizar aqui, ó ó a 1.24 né no caso aqui a gente
+
+53
+00:05:28.100 --> 00:05:35.420
+vai utilizar a mais recente certo então não preciso me preocupar com isso ok bom legal
+
+54
+00:05:35.420 --> 00:05:48.080
+então aqui vamos começar a fazer essa interação com a API eu executei uma linha de comando utilizando o Docker CLI, eu fiz aquela
+
+55
+00:05:48.080 --> 00:05:51.920
+comunicação. Executei o comando, o Docker Client foi lá e se
+
+56
+00:05:51.920 --> 00:05:56.040
+comunicou aqui via API direto com o
+
+57
+00:05:56.040 --> 00:05:59.500
+Docker Daemon. E agora eu vou fazer isso via HTTP
+
+58
+00:05:59.500 --> 00:06:03.920
+direto com o Docker Daemon. Para fins aqui de
+
+59
+00:06:03.920 --> 00:06:08.040
+facilitar, criar aqui de uma forma mais genérica
+
+60
+00:06:08.040 --> 00:06:16.440
+o uso do http as chamadas que eu vou fazer aqui eu vou utilizar o cão que você provavelmente tem
+
+61
+00:06:16.440 --> 00:06:22.920
+aí no seu ambiente se você tá utilizando o link se você tá utilizando o wsl você vai ter sem problema
+
+62
+00:06:22.920 --> 00:06:25.660
+nenhum mas todas as operações que eu vou fazer aqui,
+
+63
+00:06:25.980 --> 00:06:28.580
+você pode utilizar o CURL, como eu vou fazer aqui,
+
+64
+00:06:28.900 --> 00:06:31.600
+você pode utilizar o POSTMAN, você pode utilizar
+
+65
+00:06:31.600 --> 00:06:35.000
+qualquer ferramenta que faça chamadas HTTP.
+
+66
+00:06:35.520 --> 00:06:37.340
+Então, você pode utilizar sem problemas.
+
+67
+00:06:37.340 --> 00:06:40.760
+Aqui, para ficar uma forma mais genérica,
+
+68
+00:06:41.000 --> 00:06:44.680
+uma forma mais abrangente, onde qualquer um pode utilizar aqui
+
+69
+00:06:44.680 --> 00:06:46.660
+da forma mais simples eu
+
+70
+00:06:46.660 --> 00:06:53.020
+vou utilizar o cão então quando eu vou utilizar aqui o clube eu vou executar a instrução do clube
+
+71
+00:06:53.020 --> 00:06:59.440
+e eu vou passar aqui alguns parâmetros o primeiro eu tenho que passar o unix socket na o meu arquivo
+
+72
+00:06:59.440 --> 00:07:06.700
+a docker. Sock que é o ponteiro aí a referência de comunicação com o meu docker engine.
+
+73
+00:07:06.860 --> 00:07:12.320
+Então, eu vou vir aqui e vou passar o unix socket, certo?
+
+74
+00:07:12.520 --> 00:07:21.420
+Dessa forma, passando aqui o arquivo, que é o var barra run barra docker.socket, certo?
+
+75
+00:07:21.520 --> 00:07:22.220
+Dessa forma.
+
+76
+00:07:22.600 --> 00:07:29.440
+Fazendo isso, eu já tenho a comunicação direta lá com o meu docker engine, com o meu dockerd.
+
+77
+00:07:30.020 --> 00:07:35.320
+Certo? E agora eu vou fazer a chamada aqui direto no endpoint do docker, né?
+
+78
+00:07:35.320 --> 00:07:38.160
+Fazendo a chamada lá no recurso que eu quero.
+
+79
+00:07:38.440 --> 00:07:48.580
+Então, para isso, eu vou utilizar aqui http://, porque eu vou fazer uma chamada http e como eu tô utilizando o Unix socket
+
+80
+00:07:48.580 --> 00:07:53.800
+eu não preciso colocar o URL eu não consigo eu não preciso colocar ali porta nada disso eu
+
+81
+00:07:53.800 --> 00:07:59.380
+simplesmente coloca aqui localhost ele já sabe qual é a comunicação vou fazer a comunicação
+
+82
+00:07:59.380 --> 00:08:05.120
+direta lá com o docker e aí eu vou colocar aqui o endpoint correto para pegar a informação.
+
+83
+00:08:11.200 --> 00:08:17.860
+Como eu quero executar o docker version, eu vou executar aqui o path version, localhost barra version, ele vai lá e me dá as informações referentes à versão do docker engine.
+
+84
+00:08:18.380 --> 00:08:28.440
+Esse retorno aqui nada mais é do que um arquivo JSON, ou melhor, é um texto em JSON, utilizando o formato JSON.
+
+85
+00:08:28.440 --> 00:08:35.140
+Se eu executar simplesmente dessa forma aqui, ele vai ficar meio bagunçado aqui, meio zoado.
+
+86
+00:08:35.400 --> 00:08:40.520
+Mas eu vou utilizar aqui uma outra ferramenta de linha de comando do Linux, que é o JQ.
+
+87
+00:08:40.800 --> 00:08:48.000
+O JQ é uma ferramenta que faz um processamento via command line, via linha de comando de JSON.
+
+88
+00:08:48.700 --> 00:08:53.500
+Ele formata o arquivo JSON na tela de uma forma mais legível.
+
+89
+00:08:53.600 --> 00:08:58.700
+Claro, você pode também fazer o redirecionamento para um arquivo também.
+
+90
+00:08:58.880 --> 00:09:00.000
+Ele vai entregar tudo formatadinho.
+
+91
+00:09:01.060 --> 00:09:10.920
+Então, junto aqui com o comando crow, eu vou colocar aqui um pipe e vou utilizar aqui o jq.
+
+92
+00:09:11.620 --> 00:09:18.460
+É importante que você tenha o jq instalado. No caso aqui eu já tenho, se você não tiver, é só executar a instalação
+
+93
+00:09:18.460 --> 00:09:26.420
+utilizando o apt ou o i1 ou o gerenciador de pacote da distribuição que você está utilizando, que vai funcionar de boa.
+
+94
+00:09:26.800 --> 00:09:29.460
+Dou um enter aqui, olha lá, putz, muito melhor, né?
+
+95
+00:09:29.540 --> 00:09:31.440
+Ele me dá a saída aqui, né?
+
+96
+00:09:31.540 --> 00:09:33.580
+Muito melhor de ser visualizada.
+
+97
+00:09:33.860 --> 00:09:37.580
+E aqui eu tenho todas as informações referentes ao Docker, olha.
+
+98
+00:09:37.580 --> 00:09:42.080
+Eu tenho aqui a plataforma que eu estou utilizando, no caso é o Docker Engine Community.
+
+99
+00:09:51.520 --> 00:09:51.940
+Aqui o nome do meu componente, aí no caso aqui, ó, a versão é a 24.0.6, a pay version é 1.43,
+
+100
+00:10:07.820 --> 00:10:08.220
+aqui a arquitetura, aqui o momento em que foi compilado, né, foi construído, aqui seria experimental, o git commit, aqui a versão do Go, aqui eu tenho mais informações em relação ao container g,
+
+101
+00:10:16.200 --> 00:10:16.320
+em relação ao run c, ao docker init, eu tenho aqui diversas informações em relação à versão do docker,
+
+102
+00:10:26.040 --> 00:10:28.040
+ele me dá inclusive aqui informações referentes ao kernel que eu estou utilizando. Como eu estou no meu ambiente WSL, ele me mostra aqui que o meu kernel
+
+103
+00:10:28.040 --> 00:10:29.660
+é o kernel do
+
+104
+00:10:29.660 --> 00:10:32.140
+WSL. Então, aqui a gente
+
+105
+00:10:32.140 --> 00:10:34.060
+já começou a se comunicar com
+
+106
+00:10:34.060 --> 00:10:35.900
+o Docker utilizando
+
+107
+00:10:35.900 --> 00:10:37.580
+a API REST,
+
+108
+00:10:37.760 --> 00:10:39.320
+fazendo aqui as chamadas
+
+109
+00:10:39.320 --> 00:10:41.780
+HTTP. Eu tenho também
+
+110
+00:10:41.780 --> 00:10:43.820
+um outro comando, ou melhor,
+
+111
+00:10:43.980 --> 00:10:45.280
+um outro endpoint. Aqui eu não estou trabalhando com comando, ou melhor, um outro endpoint,
+
+112
+00:10:45.780 --> 00:10:49.820
+aqui eu não estou trabalhando com comando, eu estou trabalhando com chamadas HTTP.
+
+113
+00:10:50.440 --> 00:10:55.300
+Vamos voltar aqui na documentação, onde eu tenho também aqui o info,
+
+114
+00:10:55.660 --> 00:11:03.500
+o info vai me mostrar informações mais detalhadas, não só em relação ao doc, mas ao meu sistema também.
+
+115
+00:11:03.500 --> 00:11:07.320
+É a mesma coisa que eu executar
+
+116
+00:11:07.320 --> 00:11:16.980
+aqui ó o comando doque info Opa doque em um pó vai me dar exatamente as mesmas informações aqui
+
+117
+00:11:16.980 --> 00:11:29.120
+ó doque rende vai me dar aqui informações sobre o server e tudo mais né então para isso eu venho aqui no cria e eu coloco aqui ó docker é o melhor
+
+118
+00:11:29.120 --> 00:11:36.020
+aqui o endpoints ao invés de utilizar aqui o version eu vou colocar aqui é info e ele vai
+
+119
+00:11:36.020 --> 00:11:43.400
+fazer aqui a mesma coisa vai me trazer as mesmas informações lá do docker info vai me dar aqui os
+
+120
+00:11:43.400 --> 00:11:47.900
+ids vai me dar os containers no caso aqui eu não tenho nenhum container em execução
+
+121
+00:11:47.900 --> 00:11:51.960
+nenhum rodando, nenhum pausado e aqui nenhum em
+
+122
+00:11:51.960 --> 00:11:56.380
+stopped, mas se eu vier aqui, por exemplo, e executar
+
+123
+00:11:56.380 --> 00:11:59.560
+docker container run
+
+124
+00:11:59.560 --> 00:12:04.620
+hello world, e executar
+
+125
+00:12:04.620 --> 00:12:07.900
+esse container, ele vai fazer aqui todo o processo, né, de
+
+126
+00:12:07.900 --> 00:12:13.960
+pull da imagem, vai executar como a gente já fez, e se eu rodar aqui de novo a chamada
+
+127
+00:12:13.960 --> 00:12:21.400
+HTTP lá no info, pra pegar essas informações, ele me mostra aqui, ó, quantos containers
+
+128
+00:12:21.400 --> 00:12:26.600
+eu tenho, quantos containers paradosados quantas imagens e por aí vai
+
+129
+00:12:26.600 --> 00:12:35.000
+você pode até estar se perguntando na que no lá no doc version quando eu executei aqui ele só mostrou
+
+130
+00:12:35.000 --> 00:12:41.960
+as informações em relação ao docker engine na quando eu peguei aqui as chamadas do json quando
+
+131
+00:12:41.960 --> 00:12:48.700
+eu chamei esse cara aqui ó na e no docker info também quando eu peguei as informações
+
+132
+00:12:48.700 --> 00:12:57.880
+ele só me deu do docker engine e quando eu executo aqui na o docker version ele me dá informações do
+
+133
+00:12:57.880 --> 00:13:06.800
+engine e também aqui do client do server e do client isso, cara, eu estou me comunicando só com o server.
+
+134
+00:13:06.980 --> 00:13:11.660
+Aqui, o client, eu só utilizo o client quando eu utilizo a linha de comando.
+
+135
+00:13:11.780 --> 00:13:12.840
+Então, faz sentido.
+
+136
+00:13:12.980 --> 00:13:19.720
+Eu só vou ter informações referentes a, realmente, o servidor, ao meu Docker G.
+
+137
+00:13:20.140 --> 00:13:23.640
+Então, informações da minha ferramenta de linha de comando,
+
+138
+00:13:23.740 --> 00:13:26.620
+eu só vou ter utilizando a minha linha de comando, certo?
+
+139
+00:13:26.980 --> 00:13:32.860
+Então, essas são as comunicações básicas que eu posso fazer aqui com o Docker.
+
+140
+00:13:33.260 --> 00:13:47.020
+Inclusive, eu posso fazer, né, que tá aqui na documentação e eu já falei aqui, eu posso fazer a retrocompatibilidade se eu coloco o endpoint como eu fiz aqui ó barra version eu tô pegando
+
+141
+00:13:47.020 --> 00:13:58.060
+a versão mais recente a 1.40 né que eu peguei aqui é 1.43 que eu tô utilizando mas eu posso colocar
+
+142
+00:13:58.060 --> 00:14:09.960
+aqui ó por exemplo a versão 1.30 e aqui ó ele vai funcionar da mesma forma você só tem que prestar atenção se a
+
+143
+00:14:09.960 --> 00:14:19.440
+versão que você tá utilizando tem esse endpoint né ou se o formato ali que é utilizado de envio
+
+144
+00:14:19.440 --> 00:14:25.600
+dos dados ou as respostas é tão batendo o que você realmente espera dessa versão.
+
+145
+00:14:25.740 --> 00:14:30.420
+Mas você consegue fazer aqui a chamada com retrocompatibilidade.
+
+146
+00:14:30.540 --> 00:14:33.800
+Você consegue pegar uma versão anterior e utilizar aqui.
+
+147
+00:14:34.180 --> 00:14:39.600
+Mas aqui, no curso, eu vou utilizar a 1.43 direto.
+
+148
+00:14:39.680 --> 00:14:43.260
+A gente vai fazer aqui sem especificar versão nenhuma.
+
+149
+00:14:43.440 --> 00:14:45.960
+Mas é importante você ter isso em mente, beleza?
+
+150
+00:14:46.560 --> 00:14:48.180
+Bom, então esses aqui
+
+151
+00:14:48.180 --> 00:14:50.280
+são os comandos básicos, são as instruções
+
+152
+00:14:50.280 --> 00:14:52.580
+básicas que eu utilizei
+
+153
+00:14:52.580 --> 00:14:54.340
+eu estou falando comando direto aqui
+
+154
+00:14:54.340 --> 00:14:56.460
+mas força do hábito, na verdade
+
+155
+00:14:56.460 --> 00:14:57.620
+são as chamadas HTTP
+
+156
+00:14:57.620 --> 00:15:00.060
+agora, vamos fazer aqui
+
+157
+00:15:00.060 --> 00:15:01.900
+mais algumas chamadas
+
+158
+00:15:01.900 --> 00:15:04.180
+que eu consiga fazer
+
+159
+00:15:04.180 --> 00:15:06.240
+algumas operações, criar containers
+
+160
+00:15:06.240 --> 00:15:07.860
+e gerenciar os meus containers
+
+161
+00:15:07.860 --> 00:15:09.240
+no ambiente Docker
+

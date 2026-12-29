@@ -1,0 +1,1134 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.420
+Bom, então agora vamos para a nossa criação da pipeline de CD,
+
+2
+00:00:04.580 --> 00:00:07.080
+que vai complementar a minha pipeline de CI.
+
+3
+00:00:07.260 --> 00:00:12.060
+Lembrando, a pipeline de CD, de Continuous Delivery ou Continuous Deployment,
+
+4
+00:00:12.480 --> 00:00:15.900
+ela começa aonde termina a pipeline de CI.
+
+5
+00:00:15.900 --> 00:00:18.780
+Quando eu tenho ali uma nova release criada,
+
+6
+00:00:18.960 --> 00:00:24.100
+eu vou pegar essa release e vou executar para fazer o deploy no ambiente.
+
+7
+00:00:24.460 --> 00:00:25.360
+Então, vamos lá.
+
+8
+00:00:25.860 --> 00:00:27.860
+Vou compartilhar aqui a minha tela de novo
+
+9
+00:00:27.860 --> 00:00:30.540
+e voltar lá para o GitHub Actions.
+
+10
+00:00:31.200 --> 00:00:33.560
+Deixa eu voltar aqui, beleza, para cá.
+
+11
+00:00:34.120 --> 00:00:34.360
+Ok.
+
+12
+00:00:34.900 --> 00:00:39.120
+Vamos agora fazer a adição aqui da pipeline de CD.
+
+13
+00:00:39.300 --> 00:00:40.820
+Para isso, o que eu vou fazer?
+
+14
+00:00:41.040 --> 00:00:43.260
+Eu vou criar aqui um novo job.
+
+15
+00:00:43.620 --> 00:00:48.940
+Poderia criar em um outro workflow para poder criar tudo separadinho e tal?
+
+16
+00:00:49.320 --> 00:00:52.500
+Poderia, a gente vai fazer isso nas próximas pipelines.
+
+17
+00:00:52.920 --> 00:01:00.080
+Mas como aqui é uma pipeline básica, é uma pipeline base para você depois evoluir,
+
+18
+00:01:00.080 --> 00:01:07.000
+vamos fazer tudo aqui no mesmo arquivo com jobs diferentes e depois a gente evolui aqui a construção.
+
+19
+00:01:07.800 --> 00:01:13.660
+Então vou botar aqui a pipeline de CD declarada e um ponto muito importante,
+
+20
+00:01:14.200 --> 00:01:19.180
+eu vou botar aqui o runzone também como Ubuntu latest, certo?
+
+21
+00:01:19.600 --> 00:01:28.680
+E a pipeline de CD, ela tem um ponto de atenção aqui. Por quê? Porque, por padrão, se eu executar aqui esse workflow,
+
+22
+00:01:28.920 --> 00:01:32.540
+ele vai executar os meus jobs paralelamente.
+
+23
+00:01:32.620 --> 00:01:35.660
+Ele vai executar o CI e o CD ao mesmo tempo,
+
+24
+00:01:35.820 --> 00:01:39.000
+em agentes diferentes, em runners diferentes.
+
+25
+00:01:39.260 --> 00:01:40.560
+Eu não quero isso.
+
+26
+00:01:40.560 --> 00:01:43.460
+Eu quero que ele faça isso separado.
+
+27
+00:01:43.780 --> 00:01:48.340
+Então, ele tem que fazer aqui sequencial executou
+
+28
+00:01:48.340 --> 00:01:55.960
+aqui o CI depois ele executa o CD então eu tenho que botar aqui no CD que ele depende da pipeline
+
+29
+00:01:55.960 --> 00:02:02.320
+de CI e aí para isso a gente tem o needs que a gente já usou no capítulo anterior então a gente
+
+30
+00:02:02.320 --> 00:02:07.560
+vai adicionar aqui o needs e botar aqui ele depende aqui da pipeline de CI, do meu job
+
+31
+00:02:07.560 --> 00:02:12.220
+de CI. E aí, beleza, a gente vai colocar aqui os
+
+32
+00:02:12.220 --> 00:02:15.200
+steps de novo, certo? Vou colocar aqui.
+
+33
+00:02:16.140 --> 00:02:20.260
+Beleza? Legal. Então, definido aqui os steps, os meus passos
+
+34
+00:02:20.260 --> 00:02:23.820
+de execução, agora eu vou botar as minhas actions. Aqui,
+
+35
+00:02:23.820 --> 00:02:27.020
+o primeiro vai ser o mesmo que
+
+36
+00:02:27.020 --> 00:02:34.580
+a gente fez aqui no CI né o a obtenção o download aqui do código eu ia falar obtenção né mas esquisito
+
+37
+00:02:34.580 --> 00:02:46.400
+né vamos botar o download aqui do meu código certo vou botar aqui vou botar aqui na e ele vai agora pegar todo o código porque eu preciso do
+
+38
+00:02:46.400 --> 00:02:53.540
+manifesto kubernetes eu preciso aqui do meu do meu arquivo kubernetes para eu poder
+
+39
+00:02:53.540 --> 00:03:00.760
+aplicar lá no cluster beleza legal então aqui eu vou voltar para o meu workflow
+
+40
+00:03:00.760 --> 00:03:06.560
+e agora depois que eu tenho o meu código o que eu tenho que fazer aqui?
+
+41
+00:03:06.560 --> 00:03:14.120
+Quais são os passos de execução do meu CD? Ele acaba sendo mais simples, eu tenho que
+
+42
+00:03:14.120 --> 00:03:26.500
+simplesmente executar aqui o comando kubectl apply, certo? Tão simples quanto isso. Mas, tem um detalhe muito importante.
+
+43
+00:03:26.760 --> 00:03:34.640
+Antes disso, eu tenho que executar a configuração do meu kubiconfig.
+
+44
+00:03:34.800 --> 00:03:50.260
+Então, aqui eu tenho o passo 1, que vai ser a configuração do kubiconfig, que é a configuração do kubictl para ele saber qual Cluster Kubernetes ele vai
+
+45
+00:03:50.260 --> 00:03:56.980
+acessar. Então tem que configurar aqui o meu arquivo kubiconfig, beleza? Tem aqui e depois
+
+46
+00:03:56.980 --> 00:04:09.900
+eu vou aplicar o kubictl. Então para configurar o meu kubiconfig aqui, para fazer a configuração do meu contexto, do contexto do meu Kubernetes,
+
+47
+00:04:09.900 --> 00:04:20.260
+eu vou colocar aqui uma action que eu vou chamar configuração de contexto do Kubernetes.
+
+48
+00:04:20.820 --> 00:04:21.200
+Certo?
+
+49
+00:04:22.020 --> 00:04:24.700
+E aí eu vou colocar aqui a configuração.
+
+50
+00:04:26.540 --> 00:04:26.620
+Mas como é que eu vou fazer isso?
+
+51
+00:04:29.320 --> 00:04:32.480
+Como é que eu faço para configurar esse contexto do Kubernetes? Como é que eu faço para configurar o meu kubiconfig?
+
+52
+00:04:32.760 --> 00:04:35.120
+No curso de Kubernetes Aplicações
+
+53
+00:04:35.120 --> 00:04:43.660
+Eu explico que essa configuração é feita no diretório home.kubi.config
+
+54
+00:04:43.660 --> 00:04:48.140
+Eu tenho esse arquivo config que tem essas configurações de acesso.
+
+55
+00:04:48.240 --> 00:04:53.800
+Eu vou até mostrar aqui o nosso arquivo de configuração.
+
+56
+00:04:53.800 --> 00:05:00.180
+Se eu executar aqui, kubectl get nodes, eu já tenho esse cara aqui configurado,
+
+57
+00:05:00.740 --> 00:05:15.660
+que está aqui em code, vou abrir aqui o vs code barra cube barra config. Eu vou abrir aqui o vs code, certo? Aqui ó, beleza.
+
+58
+00:05:16.180 --> 00:05:27.260
+E esse arquivo aqui, ele tem que ser configurado, né? Ele tem que ser passado lá na minha pipeline, pra configurar o acesso ao kubernetes e aí para isso é claro que
+
+59
+00:05:27.260 --> 00:05:34.460
+eu vou ter uma action claro né porque não porque seria diferente não seria então eu vou vir aqui
+
+60
+00:05:34.460 --> 00:05:45.660
+na em actions no marketplace e vou procurar agora ao invés de procurar sobre docker eu vou procurar sobre Kubernetes. Opa, Kubernetes.
+
+61
+00:05:47.160 --> 00:05:48.000
+Faz certo que dá certo.
+
+62
+00:05:48.400 --> 00:05:48.720
+Beleza?
+
+63
+00:05:51.180 --> 00:05:53.760
+E aí eu tenho aqui, ó, vários... Várias actions de Kubernetes.
+
+64
+00:05:54.320 --> 00:05:59.120
+E eu tenho aqui, inclusive, ó, um Kubernetes Set Context.
+
+65
+00:05:59.420 --> 00:06:00.480
+Olha só que legal.
+
+66
+00:06:00.700 --> 00:06:06.340
+Eu tenho aqui esse carinha, e aí ele serve
+
+67
+00:06:06.340 --> 00:06:08.140
+justamente pra isso, pra gente
+
+68
+00:06:08.140 --> 00:06:10.180
+configurar aqui
+
+69
+00:06:10.180 --> 00:06:12.300
+o nosso contexto
+
+70
+00:06:12.300 --> 00:06:14.180
+do Kubernetes, e aí
+
+71
+00:06:14.180 --> 00:06:16.120
+você deve estar pensando assim, pô Fabrício, mas
+
+72
+00:06:16.120 --> 00:06:18.360
+peraí, esse Kubernetes
+
+73
+00:06:18.360 --> 00:06:20.120
+set context, ele
+
+74
+00:06:20.120 --> 00:06:22.260
+pertence ao Azure, ele é
+
+75
+00:06:22.260 --> 00:06:23.720
+criado aqui pelo Azure
+
+76
+00:06:23.720 --> 00:06:27.800
+pô, eu vou utilizar esse cara, eu não vou utilizar esse cara só quando
+
+77
+00:06:27.800 --> 00:06:32.300
+for trabalhar com Azure, não. Esse Kubernetes set context
+
+78
+00:06:32.300 --> 00:06:36.740
+aqui, apesar dele ser criado pelo Azure, né? Ser uma action
+
+79
+00:06:36.740 --> 00:06:41.300
+do repositório do Azure, ele é genérico, né? Eu consigo pegar
+
+80
+00:06:41.300 --> 00:06:48.100
+aí o meu arquivo o conteúdo no meu arquivo kubiconfig e definir na minha pipeline
+
+81
+00:06:48.100 --> 00:06:53.920
+sem problema nenhum no meu job sem problema nenhum então eu posso utilizar ele se você
+
+82
+00:06:53.920 --> 00:07:06.220
+quiser utilizar do Azure específico para o AKS ele tem também você pode vir aqui ó e procurar aqui, ó, AKS. E aí tem aqui, ó, cadê?
+
+83
+00:07:06.820 --> 00:07:07.920
+Cadê?
+
+84
+00:07:10.320 --> 00:07:10.780
+Agora ele não tá me mostrando aqui, né?
+
+85
+00:07:12.500 --> 00:07:14.580
+Olha ele, que safado.
+
+86
+00:07:15.320 --> 00:07:16.140
+Pera aí.
+
+87
+00:07:16.700 --> 00:07:17.420
+Context.
+
+88
+00:07:17.880 --> 00:07:19.700
+Opa.
+
+89
+00:07:21.660 --> 00:07:23.540
+Context AKS.
+
+90
+00:07:35.320 --> 00:07:45.260
+Não tá mostrando caramba é é de kubernetes opa é de é de kubernetes o bernet cadê vamos lá tem uns sete conta aqui ó é de kubernetes set context Vamos lá Aqui, ó Azure Kubernetes Set Context
+
+91
+00:07:45.260 --> 00:07:46.920
+Faz certo que dá certo, né?
+
+92
+00:07:46.960 --> 00:07:48.640
+Também digita certo que dá certo
+
+93
+00:07:48.640 --> 00:07:49.440
+Aqui, ó
+
+94
+00:07:49.440 --> 00:07:52.200
+Azure Kubernetes Set Context é pro Azure
+
+95
+00:07:52.200 --> 00:07:53.200
+Pro AKS
+
+96
+00:07:53.200 --> 00:07:55.560
+Aqui o Kubernetes Set Context
+
+97
+00:07:55.560 --> 00:07:57.000
+Ele é genérico
+
+98
+00:07:57.000 --> 00:07:58.860
+Então você consegue utilizar
+
+99
+00:07:58.860 --> 00:08:00.580
+Sem problema nenhum
+
+100
+00:08:00.580 --> 00:08:02.100
+Então é esse cara que a gente vai usar
+
+101
+00:08:02.100 --> 00:08:03.060
+Inclusive aqui, ó
+
+102
+00:08:03.060 --> 00:08:05.760
+Ele já me dá uma estrutura aqui que eu posso
+
+103
+00:08:05.760 --> 00:08:08.260
+utilizar. Então, eu já pego aqui,
+
+104
+00:08:09.180 --> 00:08:09.680
+certo?
+
+105
+00:08:10.000 --> 00:08:12.080
+Opa, e já adiciono
+
+106
+00:08:12.080 --> 00:08:12.560
+aqui.
+
+107
+00:08:14.260 --> 00:08:14.740
+Beleza.
+
+108
+00:08:16.120 --> 00:08:17.900
+Vem aqui, vou identar,
+
+109
+00:08:18.080 --> 00:08:20.080
+vou só tirar esse traço aqui, né, porque
+
+110
+00:08:20.080 --> 00:08:21.820
+eu botei aqui o nome.
+
+111
+00:08:22.280 --> 00:08:27.320
+Ele usa aqui o K8S7 Context, né, quei aqui o nome ele usa aqui o k8f7 context na que eu tenho o nome aqui da minha
+
+112
+00:08:27.320 --> 00:08:37.560
+action deixa eu só botar a versão dele cadê qual é a 4.0 mesmo então vou botar aqui 4.0.0 e aqui eu
+
+113
+00:08:37.560 --> 00:08:50.980
+tenho os parâmetros eu tenho aqui o método na de configuração se eu vir aqui na documentação aqui embaixo ele vai mostrar, cadê? Aqui, cadê, cadê, cadê? Cadê aqui ó, eu
+
+114
+00:08:50.980 --> 00:08:54.640
+tenho aqui o método que pode ser via service account ou ah
+
+115
+00:08:54.640 --> 00:08:59.260
+não tô aqui no não tá certo pode ser com service account ou
+
+116
+00:08:59.260 --> 00:09:03.820
+eu posso utilizar Cubiconfig aqui ó Cubiconfig que no caso
+
+117
+00:09:03.820 --> 00:09:08.240
+da gente eu vou utilizar o Cubiconfig que ó kubiconfig que no caso da gente eu vou utilizar o kubiconfig que é o
+
+118
+00:09:08.240 --> 00:09:16.800
+arquivo o conteúdo aqui do arquivo kubiconfig então aqui eu vou deixar kubiconfig já tá aqui certo
+
+119
+00:09:16.800 --> 00:09:23.500
+esse context aqui eu posso tirar que aí eu vou botar ele para pegar o padrão já tá configurado
+
+120
+00:09:23.500 --> 00:09:29.120
+e aqui eu tenho que botar o conteúdo do kubicon com filho tem que pegar esse conteúdo aqui do yaml e
+
+121
+00:09:29.120 --> 00:09:37.520
+colocar aqui no meu clube config só que novamente cara essas configurações na
+
+122
+00:09:37.520 --> 00:09:43.200
+ocu be confie é um dado sensível eu não é uma boa prática eu pegar e
+
+123
+00:09:43.200 --> 00:09:45.800
+simplesmente colocar aqui é um dado sensível.
+
+124
+00:09:46.000 --> 00:09:46.920
+Então, o que eu vou fazer?
+
+125
+00:09:47.260 --> 00:09:49.380
+Vou trabalhar com a secret aqui.
+
+126
+00:09:49.540 --> 00:09:50.100
+Bonitona.
+
+127
+00:09:50.440 --> 00:09:54.860
+Vou pegar aqui na expressão de uso da secret e vou colocar aqui.
+
+128
+00:09:56.080 --> 00:09:56.420
+Certo?
+
+129
+00:09:56.880 --> 00:10:00.000
+Poderia ter digitado também, mas bateu preguiça aqui.
+
+130
+00:10:00.000 --> 00:10:02.620
+Então, secret, coloco aqui.
+
+131
+00:10:03.080 --> 00:10:04.780
+E aí eu vou botar K8S.
+
+132
+00:10:05.540 --> 00:10:07.600
+Opa! K8S Opa K8S
+
+133
+00:10:07.600 --> 00:10:09.200
+Config
+
+134
+00:10:09.200 --> 00:10:12.640
+Eu vou botar esse nome lá e vou adicionar
+
+135
+00:10:12.640 --> 00:10:15.040
+Na minha secret, poderia ser qualquer nome
+
+136
+00:10:15.040 --> 00:10:16.720
+Eu vou colocar aqui K8S
+
+137
+00:10:16.720 --> 00:10:18.720
+Config, porque me deu na telha
+
+138
+00:10:18.720 --> 00:10:20.140
+Aqui, mas poderia ser
+
+139
+00:10:20.140 --> 00:10:23.020
+The Chosen One do Kubernetes
+
+140
+00:10:23.020 --> 00:10:24.500
+Poderia ser, tá?
+
+141
+00:10:24.900 --> 00:10:25.680
+Não tem problema
+
+142
+00:10:25.680 --> 00:10:27.400
+No caso aqui
+
+143
+00:10:27.400 --> 00:10:29.860
+Vou deixar K8sConfig
+
+144
+00:10:29.860 --> 00:10:31.540
+E eu já vou adicionar isso lá
+
+145
+00:10:31.540 --> 00:10:34.320
+Vou vir aqui no repositório
+
+146
+00:10:34.320 --> 00:10:36.640
+Primeira pipeline, settings
+
+147
+00:10:36.640 --> 00:10:38.780
+E já vou adicionar esse cara
+
+148
+00:10:38.780 --> 00:10:40.180
+Para não esquecer
+
+149
+00:10:40.180 --> 00:10:42.220
+Beleza?
+
+150
+00:10:42.220 --> 00:10:43.860
+Vou adicionar aqui
+
+151
+00:10:43.860 --> 00:10:51.160
+E aí Vou vou pegar o conteúdo e vou executar vou adicionar aqui
+
+152
+00:10:51.160 --> 00:10:59.560
+adicionei beleza adicionei aqui agora eu tenho três ok então fiz aqui todo o passo a passo de
+
+153
+00:10:59.560 --> 00:11:06.240
+configuração do meu contexto de configuração aqui do meu kubiconfig agora o que que eu vou
+
+154
+00:11:06.240 --> 00:11:14.940
+fazer aqui não é o que que eu vou especificar aqui é eu preciso agora é pegar aqui o meu
+
+155
+00:11:14.940 --> 00:11:30.920
+kubiconfig e depois que ele foi configurado executar o meu arquivo aqui de manifesto meu deployment.yml então aqui eu vou utilizar uma outra action eu
+
+156
+00:11:30.920 --> 00:11:40.220
+vou botar aqui execução do manifesto certo tão simples quanto isso e é claro a gente tem uma
+
+157
+00:11:40.220 --> 00:11:47.200
+action para isso também é deixa eu ver aqui ó A gente já tá até aqui. Deploy to Kubernetes
+
+158
+00:11:47.200 --> 00:11:55.960
+Cluster. Se eu vir aqui e abrir ele, ele vai me mostrar a estrutura, justamente aqui, todos os
+
+159
+00:11:55.960 --> 00:12:07.680
+parâmetros que eu preciso para executar aqui o meu manifesto. E aí, olha só que interessante o que que eu tenho que passar aqui eu tenho que passar os
+
+160
+00:12:07.680 --> 00:12:16.860
+manifestos o namespace mas esse cara é opcional e também aqui é as imagens que eu vou utilizar
+
+161
+00:12:16.860 --> 00:12:27.920
+aqui no caso eu não preciso disso aqui tá então basicamente só preciso disso aqui, desses dois. Os manifestos e as imagens que eu vou alterar, certo?
+
+162
+00:12:28.480 --> 00:12:30.560
+Então, o que eu vou fazer aqui?
+
+163
+00:12:30.740 --> 00:12:34.380
+Eu vou pegar essa estrutura e vou usar aqui como base.
+
+164
+00:12:35.520 --> 00:12:35.980
+Pegar aqui.
+
+165
+00:12:36.060 --> 00:12:38.520
+Você vê que, cara, você não inventa nada.
+
+166
+00:12:38.520 --> 00:12:43.020
+Você vai pegar a documentação, vai verificar os parâmetros,
+
+167
+00:12:43.580 --> 00:12:48.320
+pode copiar aqui a estrutura inicial e colocar com o que você precisa.
+
+168
+00:12:48.460 --> 00:12:50.240
+No caso, o name space aqui eu vou tirar.
+
+169
+00:12:50.740 --> 00:13:05.420
+O manifesto, ele está aqui, no caso é k8s, vou botar aqui k8s barra deployment ponto yaml certo?
+
+170
+00:13:05.740 --> 00:13:07.700
+e aqui eu vou colocar
+
+171
+00:13:07.700 --> 00:13:09.420
+a minha imagem
+
+172
+00:13:09.420 --> 00:13:12.620
+vou colocar aqui a imagem que eu vou alterar
+
+173
+00:13:12.620 --> 00:13:14.900
+no caso eu posso até pegar aqui
+
+174
+00:13:14.900 --> 00:13:16.380
+o nome da imagem
+
+175
+00:13:16.380 --> 00:13:17.620
+colocar aqui
+
+176
+00:13:17.620 --> 00:13:19.060
+certo?
+
+177
+00:13:19.900 --> 00:13:22.140
+coloco aqui direto
+
+178
+00:13:22.140 --> 00:13:24.640
+beleza?
+
+179
+00:13:24.980 --> 00:13:25.140
+eu gosto de fazer isso aqui, táto. Beleza.
+
+180
+00:13:26.880 --> 00:13:27.200
+Eu gosto de fazer isso aqui, tá, gente?
+
+181
+00:13:29.660 --> 00:13:30.480
+Eu gosto de pegar aqui e botar dessa forma.
+
+182
+00:13:32.280 --> 00:13:32.540
+Fica mais organizado.
+
+183
+00:13:33.440 --> 00:13:33.900
+Eu gosto de fazer assim.
+
+184
+00:13:36.000 --> 00:13:41.000
+E um ponto muito importante aqui é o seguinte. Você tem que verificar se esse nome da imagem, ele tá batendo aqui com o manifesto.
+
+185
+00:13:41.780 --> 00:13:42.280
+Aqui, ó.
+
+186
+00:13:42.860 --> 00:13:44.040
+Já não estava.
+
+187
+00:13:44.460 --> 00:13:44.880
+Aqui, ó.
+
+188
+00:13:44.960 --> 00:13:47.740
+Eu tenho que colocar correto senão ele não funciona
+
+189
+00:13:47.740 --> 00:13:55.540
+porque por debaixo dos panos a action vai procurar referência da imagem aqui no manifesto e vai fazer
+
+190
+00:13:55.540 --> 00:14:09.960
+ali a troca então é importante você verificar isso aqui na no manifesto tá se tá batendo ali o nome ok então beleza feito isso aqui que que eu vou fazer eu vou
+
+191
+00:14:09.960 --> 00:14:26.620
+vir aqui e vou botar aqui a pipeline.
+
+192
+00:14:27.200 --> 00:14:29.080
+E aí agora, o que vai acontecer?
+
+193
+00:14:29.080 --> 00:14:34.180
+Ele vai executar sequencialmente aqui o CI e depois o CD.
+
+194
+00:14:34.540 --> 00:14:36.200
+Vamos dar uma olhada aqui no CI.
+
+195
+00:14:36.720 --> 00:14:38.660
+Ele vai fazer aqui o processo.
+
+196
+00:14:39.560 --> 00:14:41.120
+Olha lá o build da imagem doc.
+
+197
+00:14:43.960 --> 00:14:46.220
+Deixa eu beber uma água enquanto isso
+
+198
+00:14:50.060 --> 00:14:51.040
+aqui ó
+
+199
+00:14:51.040 --> 00:14:53.080
+ele vai fazer todo o processo aqui
+
+200
+00:14:53.080 --> 00:14:54.760
+de ICI
+
+201
+00:14:54.760 --> 00:14:56.760
+beleza
+
+202
+00:14:56.760 --> 00:14:59.080
+vai fazer agora
+
+203
+00:14:59.080 --> 00:14:59.700
+o CD
+
+204
+00:14:59.700 --> 00:15:03.020
+deixa ele executar
+
+205
+00:15:03.020 --> 00:15:04.900
+ele já vai executar aqui
+
+206
+00:15:04.900 --> 00:15:06.540
+o manifesto,
+
+207
+00:15:08.660 --> 00:15:13.760
+está aqui, executando, na verdade ele já, ah não, ele configurou aqui,
+
+208
+00:15:14.360 --> 00:15:16.660
+agora ele está executando aqui o manifesto,
+
+209
+00:15:16.660 --> 00:15:24.060
+se a gente olhar aqui agora, no meu ambiente, e executar aqui kubectl get pod,
+
+210
+00:15:26.680 --> 00:15:28.500
+olha lá, eu já tenho até inclusive a minha aplicação aqui
+
+211
+00:15:28.500 --> 00:15:30.300
+rodando, se eu executar aqui
+
+212
+00:15:30.300 --> 00:15:32.260
+kubectl get
+
+213
+00:15:32.260 --> 00:15:34.600
+service, olha lá, ele já
+
+214
+00:15:34.600 --> 00:15:36.500
+criou aqui o meu
+
+215
+00:15:36.500 --> 00:15:38.800
+service do tipo load balance
+
+216
+00:15:38.800 --> 00:15:40.640
+aqui no
+
+217
+00:15:40.640 --> 00:15:42.340
+caso, ele já aplicou
+
+218
+00:15:42.340 --> 00:15:44.600
+e aí a gente
+
+219
+00:15:44.600 --> 00:15:52.060
+já tem esse cara aqui rodando tá aqui na já executou e
+
+220
+00:15:52.060 --> 00:16:05.840
+eu tenho esse cara já rodando aqui no meu cluster kubernetes kubectl getall vamos, rodando. Ele só tá aqui esperando o external IP, que eu vou botar aqui um watch,
+
+221
+00:16:06.900 --> 00:16:14.180
+Kubectl, get all, pra gente esperar que ele me dá esse IP externo.
+
+222
+00:16:14.280 --> 00:16:15.300
+Demora um pouquinho.
+
+223
+00:16:16.060 --> 00:16:18.520
+E aí a gente vai testar e ver se funcionou.
+
+224
+00:16:18.780 --> 00:16:19.240
+Bom, beleza.
+
+225
+00:16:19.400 --> 00:16:22.160
+Então aqui, ó, ele gerou pra mim o external IP.
+
+226
+00:16:22.160 --> 00:16:24.880
+Eu vou pegar aqui o external IP.
+
+227
+00:16:27.480 --> 00:16:29.500
+Vou pegar esse IP que ele me deu E agora, pego aqui
+
+228
+00:16:29.500 --> 00:16:32.420
+E vou colocar para executar
+
+229
+00:16:32.420 --> 00:16:33.280
+Executo
+
+230
+00:16:33.280 --> 00:16:34.340
+Vamos ver
+
+231
+00:16:34.340 --> 00:16:36.320
+Está ali processando
+
+232
+00:16:36.320 --> 00:16:39.480
+Aplicação exemplo 2.0
+
+233
+00:16:39.480 --> 00:16:41.040
+Bem legal, né?
+
+234
+00:16:41.340 --> 00:16:42.700
+Então, 2.0
+
+235
+00:16:42.700 --> 00:16:45.140
+Conseguimos rodar aqui a nossa aplicação.
+
+236
+00:16:45.720 --> 00:16:47.880
+Então, agora, eu quero fazer o seguinte.
+
+237
+00:16:48.040 --> 00:16:50.500
+Vamos, para a gente finalizar aqui, né?
+
+238
+00:16:50.800 --> 00:16:52.900
+Vamos rodar o círculo completo.
+
+239
+00:16:53.100 --> 00:16:58.200
+A gente criou a pipeline CI, a gente rodou aqui a pipeline CD também.
+
+240
+00:16:58.380 --> 00:17:00.340
+Criamos e rodamos a pipeline CD.
+
+241
+00:17:00.760 --> 00:17:04.380
+Agora, eu quero rodar tudo aqui completão.
+
+242
+00:17:04.380 --> 00:17:07.260
+Eu quero vir aqui. Não quero vir aqui não é o meu
+
+243
+00:17:07.260 --> 00:17:12.540
+VS Code eu quero pegar aqui o meu código e agora vou fazer o seguinte eu vou
+
+244
+00:17:12.540 --> 00:17:25.680
+mudar aqui o main.go eu vou botar 3.0 certo e vou botar aqui versão 3.0.
+
+245
+00:17:25.820 --> 00:17:26.600
+Ok?
+
+246
+00:17:26.940 --> 00:17:32.080
+E agora dou aqui o meu commit and push.
+
+247
+00:17:32.480 --> 00:17:33.200
+Aqui.
+
+248
+00:17:34.860 --> 00:17:36.060
+Vou adicionar aqui.
+
+249
+00:17:37.420 --> 00:17:37.940
+Beleza.
+
+250
+00:17:38.760 --> 00:17:39.180
+Ok.
+
+251
+00:17:39.720 --> 00:17:43.540
+Ele vai disparar aqui a pipeline, a versão 3.0.
+
+252
+00:17:44.000 --> 00:17:48.100
+E agora vamos ver aqui a pipeline sendo executada.
+
+253
+00:17:48.100 --> 00:17:57.000
+Ele vai executar aqui a minha pipeline, ele vai fazer aqui todo o processo de build de novo da
+
+254
+00:17:57.000 --> 00:18:05.040
+imagem, só que agora com a versão 3.0 e você percebe o seguinte, eu não fiz nada, eu só fiz o commit.
+
+255
+00:18:11.140 --> 00:18:11.500
+Então, todo aquele processo de fazer construção, manual, para todo mundo, no subcódigo e tal,
+
+256
+00:18:12.820 --> 00:18:13.340
+nada disso acontece aqui.
+
+257
+00:18:20.060 --> 00:18:23.460
+Você simplesmente faz o commit do código, ele vai fazer aqui todo o processo de construção. O CI, e agora ele vai fazer o CD também.
+
+258
+00:18:23.820 --> 00:18:28.240
+Ele vai executar aqui, está executando ali o manifesto.
+
+259
+00:18:28.600 --> 00:18:32.380
+Ele vai atualizar automaticamente a minha aplicação,
+
+260
+00:18:32.560 --> 00:18:34.260
+porque a gente também está trabalhando com o Kubernetes,
+
+261
+00:18:34.540 --> 00:18:36.000
+que me dá essa possibilidade.
+
+262
+00:18:36.000 --> 00:18:39.000
+É claro que estou trabalhando em um ambiente virtualizado,
+
+263
+00:18:39.720 --> 00:18:42.540
+estou trabalhando com um serviço de cloud,
+
+264
+00:18:43.000 --> 00:18:48.280
+estou trabalhando aqui com uma máquina virtual o
+
+265
+00:18:48.280 --> 00:18:54.640
+processo ele vai ser diferente talvez ele não dê essa atualização tão simples que isso também é
+
+266
+00:18:54.640 --> 00:19:02.180
+um recurso do kubernetes mas você consegue criar automação e dá para garantir também é a
+
+267
+00:19:02.180 --> 00:19:06.980
+escalabilidade a resiliência nesse ambiente é É só você saber como estruturar a sua pipeline.
+
+268
+00:19:07.240 --> 00:19:08.300
+Então, ele terminou aqui.
+
+269
+00:19:08.920 --> 00:19:13.140
+Se a gente vir aqui agora e executar o getAll,
+
+270
+00:19:13.740 --> 00:19:15.360
+ele vai mostrar aqui.
+
+271
+00:19:15.360 --> 00:19:20.740
+E você vê que ele tem aqui o pod criado a 48 segundos.
+
+272
+00:19:20.920 --> 00:19:27.880
+E se a gente olhar aqui agora,izar a versão 3.0 então nós
+
+273
+00:19:27.880 --> 00:19:34.940
+conseguimos criar a nossa pipeline de CI e depois a pipeline de CD do absoluto zero
+
+274
+00:19:34.940 --> 00:19:39.980
+de novo isso aqui é uma base isso aqui é o ponto de partida é da onde eu quero
+
+275
+00:19:39.980 --> 00:19:45.260
+que você comece a criar as suas automações. Tem muito mais coisa para a gente ver aqui
+
+276
+00:19:45.260 --> 00:19:47.780
+em relação ao GitHub Actions
+
+277
+00:19:47.780 --> 00:19:51.820
+e também a criação de pipelines CICD.
+
+278
+00:19:52.020 --> 00:19:55.220
+Tudo isso a gente vai ver aqui na evolução do curso.
+
+279
+00:19:55.580 --> 00:19:57.840
+Então, agora, vamos para o próximo capítulo,
+
+280
+00:19:57.840 --> 00:20:00.520
+que é como entender melhor,
+
+281
+00:20:00.660 --> 00:20:01.740
+para a gente entender melhor
+
+282
+00:20:01.740 --> 00:20:07.220
+como gerenciar o nosso ambiente de execução do workflow.
+
+283
+00:20:07.520 --> 00:20:09.240
+Certo? Vamos lá para o próximo capítulo.
+

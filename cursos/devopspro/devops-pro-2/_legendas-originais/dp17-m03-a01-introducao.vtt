@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.080
+Fala aí, beleza? Seja bem-vindo, seja bem-vinda a mais esse nosso capítulo aqui do curso de DevOps no Azure.
+
+2
+00:00:08.540 --> 00:00:15.500
+E esse capítulo aqui, ele é dedicado para apresentar para você um serviço de storage do Azure,
+
+3
+00:00:15.740 --> 00:00:18.080
+como armazenar arquivos no Azure.
+
+4
+00:00:18.420 --> 00:00:30.420
+E não só isso, mas eu vou te mostrar como integrar esse serviço com o Terraform, para você armazenar o estado, ou seja, armazenar as informações do seu projeto Terraform
+
+5
+00:00:30.420 --> 00:00:37.300
+de forma remota no Azure, sem se preocupar com o arquivo TF State na sua máquina, certo?
+
+6
+00:00:37.560 --> 00:00:41.880
+E como é que eu vou fazer isso? Qual serviço eu vou utilizar para isso?
+
+7
+00:00:41.880 --> 00:00:45.860
+Vai ser o serviço Azure Bob Storage,
+
+8
+00:00:46.320 --> 00:00:49.560
+o serviço de armazenamento de objetos do Azure.
+
+9
+00:00:49.960 --> 00:00:50.940
+E aí você pode estar pensando,
+
+10
+00:00:51.040 --> 00:00:53.180
+pô, Fabrício, o que é um objeto?
+
+11
+00:00:53.340 --> 00:00:56.020
+O que é essa parada de armazenamento de objetos?
+
+12
+00:00:56.700 --> 00:01:00.220
+Um objeto nada mais é do que uma imagem,
+
+13
+00:01:00.220 --> 00:01:04.820
+um documento, um vídeo, um arquivo de áudio,
+
+14
+00:01:09.240 --> 00:01:16.440
+um backup, caso você esteja fazendo ali um backup arquivo de log qualquer arquivo que você queira armazenar de forma remota no Azure você pode
+
+15
+00:01:16.440 --> 00:01:29.200
+utilizar o blog stories para isso porque cada arquivo seu vai ser considerado um objeto. E a vantagem do uso do Blob Storage é que você consegue acessar esses arquivos via
+
+16
+00:01:29.200 --> 00:01:35.620
+HTTP ou HTTPS e também pode integrar com as suas aplicações.
+
+17
+00:01:36.400 --> 00:01:46.560
+Comparando com outros serviços de cloud, ele tem ali o mesmo papel que o S3 da AWS. Então, se você já conhece o S3,
+
+18
+00:01:46.740 --> 00:01:50.480
+aqui o Blob Storage tem o mesmo papel.
+
+19
+00:01:51.000 --> 00:01:54.520
+Mas, diferente do S3, o Azure Blob Storage
+
+20
+00:01:54.520 --> 00:01:58.560
+tem também a sua arquitetura e os seus componentes.
+
+21
+00:01:58.560 --> 00:02:03.480
+Quando você vai criar um serviço do Blob Storage
+
+22
+00:02:03.480 --> 00:02:07.320
+para armazenar os seus objetos você vai criar o
+
+23
+00:02:07.320 --> 00:02:14.820
+Stories de account a poder criar aí a sua conta de armazenamento depois você vai criar o container e
+
+24
+00:02:14.820 --> 00:02:25.760
+dentro do container você vai armazenar os arquivos como se você tivesse criando uma bucket no S3. E o Azure Web Storage, ele tem também
+
+25
+00:02:25.760 --> 00:02:31.020
+boa parte das vantagens do S3 em relação à AWS.
+
+26
+00:02:31.160 --> 00:02:35.820
+Você tem replicação geográfica, você tem alta disponibilidade,
+
+27
+00:02:35.820 --> 00:02:38.820
+você vai pagando conforme o armazenamento,
+
+28
+00:02:39.440 --> 00:02:42.720
+conforme você vai aumentando o armazenamento,
+
+29
+00:02:43.080 --> 00:02:46.460
+você vai pagando mais, então a cobrança é progressiva.
+
+30
+00:02:46.920 --> 00:02:49.580
+E para você ter uma ideia em relação a valores,
+
+31
+00:02:50.060 --> 00:02:52.980
+eu peguei aqui o arquivo, certo?
+
+32
+00:02:54.080 --> 00:02:58.420
+Onde tem a precificação do Blob Stories, deixa eu compartilhar aqui.
+
+33
+00:02:58.920 --> 00:03:01.500
+Ele está carregando aqui a página, beleza?
+
+34
+00:03:01.500 --> 00:03:06.040
+E a gente consegue ver a tabela de preços do Blob Stories.
+
+35
+00:03:06.180 --> 00:03:08.100
+Você vê aqui que ele tem
+
+36
+00:03:08.100 --> 00:03:09.960
+duas categorias, ele tem
+
+37
+00:03:09.960 --> 00:03:12.240
+o Standard e também o Premium
+
+38
+00:03:12.240 --> 00:03:14.180
+e aí você vê que
+
+39
+00:03:14.180 --> 00:03:16.380
+o Premium tem uma latência menor,
+
+40
+00:03:16.980 --> 00:03:18.040
+ele tem uma otimização
+
+41
+00:03:18.040 --> 00:03:20.440
+em relação a transações e por aí vai.
+
+42
+00:03:21.000 --> 00:03:22.140
+E aqui você tem
+
+43
+00:03:22.140 --> 00:03:23.220
+a tabela
+
+44
+00:03:23.220 --> 00:03:28.960
+de preços que você vai pagar. E aí tem aqui, ó, os primeiros terabytes,
+
+45
+00:03:28.960 --> 00:03:39.840
+quanto custa, ó, mais ou menos aqui, 88 centavos por giga, né, por giga, então você vê que, cara, é muito barato, né,
+
+46
+00:03:39.880 --> 00:04:06.760
+em relação ao armazenamento, né, isso aqui é em relação ao mês, então você vê que o armazenamento aqui vale muito a pena, você tem em relação à capacidade reservada.
+
+47
+00:04:07.200 --> 00:04:12.000
+Enfim, tem aqui a parte de transferência de dados,
+
+48
+00:04:12.460 --> 00:04:16.400
+porque você também paga pela transferência dos dados.
+
+49
+00:04:16.400 --> 00:04:19.520
+Mas enfim, é importante você ver aqui o link,
+
+50
+00:04:19.640 --> 00:04:23.560
+vai estar aí embaixo, no vídeo da plataforma,
+
+51
+00:04:23.920 --> 00:04:25.700
+para você dar uma olhada aqui e entender
+
+52
+00:04:25.700 --> 00:04:27.580
+os modelos de cobranças,
+
+53
+00:04:27.740 --> 00:04:29.900
+valores e quanto você vai
+
+54
+00:04:29.900 --> 00:04:31.920
+pagar aqui utilizando o Blob Stories.
+
+55
+00:04:32.040 --> 00:04:33.660
+Mas ele é um serviço
+
+56
+00:04:33.660 --> 00:04:35.160
+bem barato, certo?
+
+57
+00:04:35.620 --> 00:04:37.740
+Então, agora que você entendeu
+
+58
+00:04:37.740 --> 00:04:39.940
+aqui o que é o Blob Stories, mais ou menos
+
+59
+00:04:39.940 --> 00:04:41.800
+como é que ele funciona, os objetivos
+
+60
+00:04:41.800 --> 00:04:43.840
+dele e que dá pra trabalhar com ele
+
+61
+00:04:43.840 --> 00:04:45.440
+integrado com o Terraform
+
+62
+00:04:45.440 --> 00:04:46.980
+para armazenar os estados,
+
+63
+00:04:47.500 --> 00:04:52.140
+vamos fazer aqui na prática a criação do nosso blob storage,
+
+64
+00:04:52.320 --> 00:04:53.320
+do nosso container,
+
+65
+00:04:53.920 --> 00:04:57.940
+para poder colocar lá o arquivo de estado do Terraform
+
+66
+00:04:57.940 --> 00:05:02.700
+e não se preocupar mais com o armazenamento local
+
+67
+00:05:02.700 --> 00:05:07.660
+e poder trabalhar de uma forma colaborativa com o Terraform e o Azure.
+

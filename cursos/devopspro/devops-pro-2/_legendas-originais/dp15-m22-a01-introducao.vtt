@@ -1,0 +1,586 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.800
+Bom, você já viu aí bastante sobre o Kubernetes, mas eu quero te mostrar agora um elemento que é fundamental para qualquer solução baseada em Kubernetes.
+
+2
+00:00:10.400 --> 00:00:15.560
+Você conhecer esse componente vai com toda certeza te diferenciar no mercado.
+
+3
+00:00:15.880 --> 00:00:18.520
+E eu estou falando sobre o Ingress Controller.
+
+4
+00:00:18.800 --> 00:00:26.020
+Você já deve ter até ouvido falar sobre isso, você já está tendo algum contato com o Kubernetes, mas o que exatamente
+
+5
+00:00:26.020 --> 00:00:32.660
+esse cara faz. Vamos entender nesse módulo. E para te falar mais sobre o Ingress Controller,
+
+6
+00:00:32.840 --> 00:00:38.560
+eu quero te mostrar um cenário aqui específico. Eu quero te mostrar esse cenário, onde eu tenho
+
+7
+00:00:38.560 --> 00:00:46.540
+um cluster Kubernetes e tenho diversos pods rodando nesse cluster Kubernetes. Eu estou colocando aqui uma instância só,
+
+8
+00:00:46.680 --> 00:00:50.160
+mas poderiam ser várias instâncias do mesmo pod, certo?
+
+9
+00:00:50.280 --> 00:00:52.500
+Poderiam ser réplicas também, beleza?
+
+10
+00:00:52.820 --> 00:00:57.380
+E eu tenho os usuários que querem acessar esses pods.
+
+11
+00:00:57.880 --> 00:01:03.480
+Você já estudou aqui na formação como fazer isso utilizando o service.
+
+12
+00:01:03.480 --> 00:01:05.160
+Você vai pegar aqui um
+
+13
+00:01:05.160 --> 00:01:14.340
+service certo botar aqui service e vai apontar aqui para o pod específico aqui
+
+14
+00:01:14.340 --> 00:01:19.740
+que você quer expor através desse service e por aí vai aqui com os outros
+
+15
+00:01:19.740 --> 00:01:27.680
+dois vou copiar aqui botar a nossa solução utilizando aqui o service botar aqui esse
+
+16
+00:01:27.680 --> 00:01:38.420
+amarelo aqui também laranja e aí ligando aqui ah deixa eu acertar aqui a cor desse aqui né mas a
+
+17
+00:01:38.420 --> 00:01:47.960
+solução é basicamente essa eu tenho aqui o meu os meus services que vão fazer as ligações aqui com os meus pods, certo?
+
+18
+00:01:47.960 --> 00:01:50.020
+Dessa forma aqui.
+
+19
+00:01:50.240 --> 00:01:58.520
+Isso aqui seria a forma que você conhece para conectar os usuários a esses pods.
+
+20
+00:01:59.000 --> 00:02:03.460
+Aí eu conecto aqui, pego aqui também e conecto com esse aqui,
+
+21
+00:02:11.560 --> 00:02:11.800
+pego aqui também conecto com esse aqui e eu consigo acessar as minhas aplicações rodando em cada um desses pods.
+
+22
+00:02:14.900 --> 00:02:15.280
+Mas o que acontece nesse cenário?
+
+23
+00:02:19.460 --> 00:02:19.900
+Quando você trabalha dessa forma, principalmente em um ambiente de nuvem,
+
+24
+00:02:29.200 --> 00:02:31.220
+onde você cria diversos services do tipo load balancer, que são os services que vão expor as aplicações para o mundo externo utilizando IP público,
+
+25
+00:02:31.460 --> 00:02:32.460
+o que vai acontecer?
+
+26
+00:02:32.820 --> 00:02:37.640
+Cada um desses caras aqui vai ter um endereço IP.
+
+27
+00:02:38.100 --> 00:02:39.920
+E com isso você tem um custo.
+
+28
+00:02:39.920 --> 00:02:45.300
+Porque você já viu que toda vez que você cria um service do tipo load balancer,
+
+29
+00:02:45.800 --> 00:02:52.020
+um balanceador de carga é criado aqui na frente e isso gera custo, certo?
+
+30
+00:02:52.600 --> 00:02:53.800
+Fora que tem um detalhe.
+
+31
+00:02:54.480 --> 00:02:58.900
+Quando eu vou acessar um serviço, vou acessar uma aplicação,
+
+32
+00:02:58.900 --> 00:03:01.520
+eu não coloco ali o endereço IP.
+
+33
+00:03:12.300 --> 00:03:26.820
+eu coloco ali o endereço IP né eu não vou acessar um e-commerce colocando lá 192.168.200 e lá vai fumaça e por aí vai não faço dessa forma não coloque IP para acessar como é que eu acesso www.meuecommerce.com.br
+
+34
+00:03:26.820 --> 00:03:32.380
+Enfim, o nome daquele site, daquele serviço.
+
+35
+00:03:32.840 --> 00:03:35.300
+Eu não trabalho diretamente com IP.
+
+36
+00:03:36.080 --> 00:03:42.060
+Então, essa forma aqui de expor a aplicação não é eficiente.
+
+37
+00:03:42.380 --> 00:03:44.900
+Porque eu estou tendo ali um custo maior,
+
+38
+00:03:45.500 --> 00:03:48.420
+porque eu estou tendo ali um custo maior, porque eu estou tendo ali vários load balancers na frente,
+
+39
+00:03:48.520 --> 00:03:51.980
+estou tendo vários IPs públicos sendo gerados,
+
+40
+00:03:52.320 --> 00:03:57.980
+e eu também não tenho ali uma forma amigável de acessar esses pods,
+
+41
+00:03:58.120 --> 00:04:00.920
+porque eu vou ter que trabalhar sempre ali com o IP.
+
+42
+00:04:01.700 --> 00:04:04.700
+E é aí que entra o Ingress Controller.
+
+43
+00:04:04.700 --> 00:04:08.480
+O Ingress Controller vai atuar para matar
+
+44
+00:04:08.480 --> 00:04:12.640
+esses dois problemas. Ele também mata outros problemas que eu falo mais na frente.
+
+45
+00:04:12.760 --> 00:04:16.440
+Mas esses dois são os principais. O que ele vai fazer?
+
+46
+00:04:17.200 --> 00:04:20.100
+Com o Ingress Controller, o modo de acesso
+
+47
+00:04:20.100 --> 00:04:24.420
+vai ser diferente. Por quê? Porque você não vai mais acessar dessa forma.
+
+48
+00:04:24.580 --> 00:04:25.120
+O service vai ficar aqui, interno no cluster Kubernetes. processo vai ser diferente porque você não vai mais acessar dessa forma o
+
+49
+00:04:25.120 --> 00:04:30.760
+serviço vai ficar aqui interno no cluster kubernetes vai ser um serviço do
+
+50
+00:04:30.760 --> 00:04:39.980
+tipo cluster ip certo e você vai criar aqui na frente um ingress controller o
+
+51
+00:04:39.980 --> 00:04:50.140
+ingress controller vai ser justamente o controlador que vai receber todas as requisições, todas as
+
+52
+00:04:50.140 --> 00:04:57.280
+chamadas externas e vai redirecionar para os services. Então com o ingresscontroller eu vou
+
+53
+00:04:57.280 --> 00:05:08.100
+fazer aqui ó todo o redirecionamento para os pods do cluster kubernetes. Deixa eu colocar aqui uma outra cor para ficar melhor.
+
+54
+00:05:08.100 --> 00:05:17.100
+Fica melhor de enxergar. Vou mudar aqui também. Opa! Vou mudar aqui também para ficar mais claro.
+
+55
+00:05:18.180 --> 00:05:33.340
+Beleza! Então fica justamente dessa forma. O ingress Controller vai ser o cara que vai acessar aqui, vai receber as requisições e vai acessar os services.
+
+56
+00:05:33.580 --> 00:05:36.200
+Dessa forma aqui, certo?
+
+57
+00:05:36.820 --> 00:05:46.120
+E com isso, você ao invés de ter três services aqui externos do tipo load balancer você vai ter apenas um
+
+58
+00:05:46.120 --> 00:05:47.420
+deixa eu mudar aqui
+
+59
+00:05:47.420 --> 00:05:50.320
+certo? você vai ter aqui
+
+60
+00:05:50.320 --> 00:05:52.080
+apenas um
+
+61
+00:05:52.080 --> 00:05:54.080
+service do tipo
+
+62
+00:05:54.080 --> 00:05:55.480
+load balancer
+
+63
+00:05:55.480 --> 00:05:57.440
+vai ser esse carinha aqui
+
+64
+00:05:57.440 --> 00:05:59.800
+que vai estar
+
+65
+00:05:59.800 --> 00:06:02.060
+apontando pro
+
+66
+00:06:02.060 --> 00:06:03.320
+ingress controller
+
+67
+00:06:03.320 --> 00:06:06.280
+dessa forma aqui.
+
+68
+00:06:07.540 --> 00:06:08.040
+Beleza?
+
+69
+00:06:08.300 --> 00:06:13.560
+Aí você só vai ter um IP público para ser acessado aqui
+
+70
+00:06:13.560 --> 00:06:14.640
+para o Custodio Kubernetes.
+
+71
+00:06:15.440 --> 00:06:19.380
+E com isso, você consegue ter vários microserviços expostos,
+
+72
+00:06:19.380 --> 00:06:22.340
+você consegue ter várias soluções expostas
+
+73
+00:06:22.340 --> 00:06:27.000
+sem gastar o adicional com IP, beleza?
+
+74
+00:06:27.540 --> 00:06:32.760
+Então, o Ingress Controller, ele vai te dar economia de IP,
+
+75
+00:06:32.960 --> 00:06:38.280
+porque você não vai mais fazer a exposição de vários serviços do tipo Load Balancer.
+
+76
+00:06:38.280 --> 00:06:44.560
+E além disso, com o Ingress Controller, você não acessa mais a aplicação utilizando o IP.
+
+77
+00:06:44.560 --> 00:06:44.980
+Com o Ingress Controller, você não acessa mais a aplicação utilizando o IP.
+
+78
+00:06:52.780 --> 00:06:53.160
+Você vai ter o IP aqui do seu service, mas quando você for acessar as aplicações,
+
+79
+00:06:59.160 --> 00:07:03.800
+você vai utilizar justamente o domínio, você vai utilizar o host daquela aplicação. Então, quando eu colocar aqui meu e-commerce.com.br,
+
+80
+00:07:07.900 --> 00:07:18.480
+colocar aqui meu e-commerce.com.br, o English Controller vai ver que eu estou acessando o domínio meu e-commerce.com.br, www.meu e-commerce.com.br, e vai aqui acessar o service
+
+81
+00:07:18.480 --> 00:07:20.500
+referente a esse domínio.
+
+82
+00:07:20.580 --> 00:07:29.160
+Vamos dizer que esse cara aqui seja esse pod vermelho. Aí quando eu acessar meu e-commerce.com.br
+
+83
+00:07:29.160 --> 00:07:38.820
+ele vai direcionar aqui para o vermelho. E se for um outro site, ele vai justamente para o service referente.
+
+84
+00:07:39.100 --> 00:07:47.740
+Então o Ingress Controller, ele cria um ponto único de acesso ao cluster kubernetes baseado em http e
+
+85
+00:07:47.740 --> 00:07:56.980
+https onde você consegue apontar diversos serviços diversos pods através dos services e além disso
+
+86
+00:07:56.980 --> 00:08:07.980
+você consegue utilizar aqui o acesso baseado em domínio baseado em host e onde é que ficam essas regras de redirecionamento do ingress
+
+87
+00:08:07.980 --> 00:08:18.120
+controller em um outro objeto do cluster kubernetes que é o ingress então todo ingress controller vai
+
+88
+00:08:18.120 --> 00:08:26.120
+ter ali diversos ingress onde ele vai consultar as regras de redirecionamento
+
+89
+00:08:26.120 --> 00:08:30.440
+baseado ali no acesso que foi requisitado.
+
+90
+00:08:30.580 --> 00:08:34.300
+Se foi ali no host, baseado no host, baseado no path,
+
+91
+00:08:34.680 --> 00:08:37.740
+tudo isso o Ingress Controller vai fazer aqui.
+
+92
+00:08:38.260 --> 00:08:40.960
+Ele vai sempre consultar os objetos de Ingress
+
+93
+00:08:40.960 --> 00:08:44.420
+e vai redirecionar aqui para o service correto.
+
+94
+00:08:44.520 --> 00:08:45.580
+Com isso isso você consegue
+
+95
+00:08:45.580 --> 00:08:51.700
+acessar os pods externamente garantindo mais economia e uma forma muito mais
+
+96
+00:08:51.700 --> 00:08:58.060
+amigável de acessar esse serviço e não é só isso com o ingress controller você
+
+97
+00:08:58.060 --> 00:09:07.780
+também consegue trabalhar com chaves tls com isso, você consegue gerenciar os seus certificados HTTPS,
+
+98
+00:09:08.000 --> 00:09:10.640
+tudo isso no Cluster Kubernetes.
+
+99
+00:09:11.020 --> 00:09:15.260
+Os certificados vão ficar armazenados dentro de Secrets,
+
+100
+00:09:15.400 --> 00:09:16.220
+no Cluster Kubernetes,
+
+101
+00:09:16.820 --> 00:09:19.940
+e você vai conseguir trabalhar com muito mais segurança.
+
+102
+00:09:20.300 --> 00:09:23.500
+Além disso, você também consegue utilizar o Cert Manager,
+
+103
+00:09:23.640 --> 00:09:26.720
+que a gente vai ver mais na frente como ele funciona,
+
+104
+00:09:26.960 --> 00:09:32.000
+para você garantir mais segurança nas suas requisições HTTP e HTTPS.
+
+105
+00:09:32.840 --> 00:09:38.840
+Então, ao invés de você ter vários elementos para gerenciamento de chave externo ao cluster,
+
+106
+00:09:39.200 --> 00:09:47.720
+ter um load balance, um proxy reverso fora do cluster Kubernetes para gerenciar esse redirecionamento, essas rotas de acesso,
+
+107
+00:09:48.160 --> 00:09:52.120
+você vai ter tudo isso dentro do cluster kubernetes.
+
+108
+00:09:52.520 --> 00:09:58.820
+Você vai ter um proxy reverso, um load balance e também o gerenciamento de certificado,
+
+109
+00:09:59.200 --> 00:10:01.380
+tudo dentro aqui do cluster kubernetes.
+
+110
+00:10:01.780 --> 00:10:02.260
+Ficou claro?
+
+111
+00:10:02.840 --> 00:10:07.320
+Pô, uma mão na roda o uso do ingress controller e um ponto muito
+
+112
+00:10:07.320 --> 00:10:16.800
+importante é que além de você ter a possibilidade de usar um ingress controller no cluster kubernetes
+
+113
+00:10:16.800 --> 00:10:26.900
+você pode utilizar diversos ingress controllers diferentes se você entrar aqui na documentação do kubernetes aqui ó ingress
+
+114
+00:10:26.900 --> 00:10:34.880
+controllers eu vou colocar o link aí embaixo no vídeo na plataforma você vai ver aqui ó diversas
+
+115
+00:10:34.880 --> 00:10:51.820
+soluções de ingress controllers tem o AKS application gateway tem o ambassador apache tem o Kubernetes Operator, tem o BFE Ingress Controller, Citrix, tem aqui o F5, tem o Glue, tem o HProxy,
+
+116
+00:10:52.360 --> 00:10:58.660
+Instru Ingress, tem o Kong Ingress Controller, que também atua como um API Gateway.
+
+117
+00:10:58.660 --> 00:11:05.900
+Você tem aqui o Nginx Ingress Controller, que é o que a gente vai ver agora. O Traffic Ingress Controller.
+
+118
+00:11:06.220 --> 00:11:10.120
+Todos esses caras vão ter esse papel no Kubernetes.
+
+119
+00:11:10.460 --> 00:11:14.940
+E você pode não só escolher um deles para rodar no seu cluster,
+
+120
+00:11:14.940 --> 00:11:20.360
+mas você pode ter mais de um Ingress Controller também rodando no seu cluster Kubernetes.
+
+121
+00:11:20.660 --> 00:11:26.720
+Aí o que vai acontecer nesse cenário onde você tem dois ingress controllers você vai
+
+122
+00:11:26.720 --> 00:11:35.120
+ter aqui deixa eu subir mais para cá certo botar mais para cá você vai ter aqui um ingress controller
+
+123
+00:11:35.120 --> 00:11:47.320
+cuidando de algumas aplicações com o seu ingress específico e você vai ter aqui um outro ingress controller também com seus próprios ingress
+
+124
+00:11:47.320 --> 00:11:56.620
+certo eles não compartilham ali os mesmos ingress e você vai ter aqui cada um gerenciando o que você
+
+125
+00:11:56.620 --> 00:12:09.160
+determinar certo aí aqui esse cara também vai ter um outro service? E aqui vai estar apontando. Deixa eu botar aqui, ficou meio bagunçado
+
+126
+00:12:09.160 --> 00:12:29.960
+aqui, mas deu para entender. Deixa eu acertar aqui, botar aqui em cores diferentes, botar isso aqui marrom, ficar mais claro e aí com isso você consegue pegar o ingress controller com as características que
+
+127
+00:12:29.960 --> 00:12:37.580
+você precisa para sua aplicação e utilizar ele devidamente ali para aquele requisito e se você
+
+128
+00:12:37.580 --> 00:12:48.880
+tem uma outra aplicação que tem algum outro requisito que o outro ingress controle atende melhor aí você vai utilizar o outro inglês controle aqui no caso ele
+
+129
+00:12:48.880 --> 00:12:55.900
+pode acessar utilizando aqui o meu e-commerce.com.br para esse inglês controle e eu sei lá
+
+130
+00:12:55.900 --> 00:13:09.460
+meu sabe sei lá vou colocar aqui www.meusite.com.br para especificar aqui que eu vou para o outro ingress controller.
+
+131
+00:13:09.460 --> 00:13:15.460
+Aí você pode mudar aqui as rotas, sei lá, esse aqui vai tratar esse pod amarelo
+
+132
+00:13:16.040 --> 00:13:21.520
+e aqui o CERN vai tratar esse ingress controller e vai tratar esses dois aqui.
+
+133
+00:13:21.680 --> 00:13:23.920
+E eu posso fazer essa divisão, beleza?
+
+134
+00:13:24.120 --> 00:13:24.860
+vai tratar esses dois aqui. E eu posso fazer essa divisão. Beleza?
+
+135
+00:13:27.900 --> 00:13:31.740
+E a gente vai ver como é que faz para especificar aqui que um ingress vai pertencer a um ingress controller. Tudo isso
+
+136
+00:13:31.740 --> 00:13:36.360
+você vai ver na prática. Mas esse cenário aqui é possível
+
+137
+00:13:36.360 --> 00:13:39.960
+e totalmente comum
+
+138
+00:13:39.960 --> 00:13:43.900
+você fazer isso no dia a dia. Ter mais de um ingress controller rodando
+
+139
+00:13:43.900 --> 00:13:48.160
+no cluster Kubernetes. Beleza? Então, com o Ingress Controller
+
+140
+00:13:48.160 --> 00:13:52.000
+eu consigo criar soluções onde eu tenho essa economia de IP
+
+141
+00:13:52.000 --> 00:13:55.800
+que eu não vou precisar ter vários services do tipo load balancer
+
+142
+00:13:55.800 --> 00:13:59.420
+externamente, e eu também posso ter
+
+143
+00:13:59.420 --> 00:14:03.260
+uma forma amigável de acessar utilizando
+
+144
+00:14:03.260 --> 00:14:06.940
+URLs, ao invés de ficar utilizando IP, beleza?
+
+145
+00:14:06.940 --> 00:14:13.940
+Então agora eu vou mostrar como fazer toda essa configuração e instalação do Ingress Controller
+
+146
+00:14:14.500 --> 00:14:23.280
+no cluster Kubernetes utilizando o K3D e utilizando também o Nginx Ingress Controller.
+

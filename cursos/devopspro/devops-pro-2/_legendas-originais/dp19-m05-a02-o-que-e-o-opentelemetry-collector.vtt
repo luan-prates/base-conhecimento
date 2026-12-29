@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Show de bola! Então, antes da gente começar aqui a implementar o Open Telemetry Collector,
+
+2
+00:00:05.060 --> 00:00:10.000
+a fazer as alterações na nossa aplicação, vamos entender primeiro o que é esse cara,
+
+3
+00:00:10.120 --> 00:00:12.300
+o que é o Open Telemetry Collector.
+
+4
+00:00:12.540 --> 00:00:19.000
+E o Open Telemetry Collector é um agente que vai receber os seus dados de observabilidade,
+
+5
+00:00:19.760 --> 00:00:23.680
+a sua telemetria, as suas métricas, seus logs, os seus traces,
+
+6
+00:00:24.080 --> 00:00:28.780
+e vai manipular e exportar esses dados para as ferramentas.
+
+7
+00:00:28.920 --> 00:00:31.120
+Então, como é que ele funciona, na verdade?
+
+8
+00:00:31.580 --> 00:00:36.600
+Ele funciona como um intermediário entre a sua aplicação
+
+9
+00:00:36.600 --> 00:00:39.440
+e as ferramentas de observabilidade.
+
+10
+00:00:39.440 --> 00:00:43.640
+Lembra que eu falei que o Open Telemetry tem como objetivo
+
+11
+00:00:43.640 --> 00:00:45.660
+ser um padrão único
+
+12
+00:00:45.660 --> 00:00:48.220
+para instrumentar e coletar
+
+13
+00:00:48.220 --> 00:00:49.780
+e manipular os seus dados
+
+14
+00:00:49.780 --> 00:00:52.060
+de observabilidade para ajudar
+
+15
+00:00:52.060 --> 00:00:54.640
+na instrumentação e na telemetria.
+
+16
+00:00:55.160 --> 00:00:56.360
+Então, não só
+
+17
+00:00:56.360 --> 00:00:58.560
+as bibliotecas de cada linguagem
+
+18
+00:00:58.560 --> 00:01:00.480
+o padrão, os semantics
+
+19
+00:01:00.480 --> 00:01:02.200
+conversions, mas
+
+20
+00:01:02.200 --> 00:01:04.080
+também o OpenTelemetry Collector
+
+21
+00:01:04.080 --> 00:01:06.100
+ele entra para ser esse intermediário.
+
+22
+00:01:06.480 --> 00:01:08.260
+E aí, dessa forma, você vai
+
+23
+00:01:08.260 --> 00:01:10.380
+conseguir instrumentar a sua
+
+24
+00:01:10.380 --> 00:01:12.300
+aplicação, enviar todos
+
+25
+00:01:12.300 --> 00:01:14.080
+os dados para um único
+
+26
+00:01:14.080 --> 00:01:16.220
+agente centralizado, que vai ser
+
+27
+00:01:16.220 --> 00:01:17.780
+o OpenTelemetryCollector,
+
+28
+00:01:18.220 --> 00:01:20.320
+e ele vai mandar para qualquer ferramenta
+
+29
+00:01:20.320 --> 00:01:22.680
+que tenha suporte ao OpenTelemetry.
+
+30
+00:01:22.680 --> 00:01:24.840
+E hoje, boa parte das ferramentas
+
+31
+00:01:24.840 --> 00:01:27.500
+hoje no mercado tem esse suporte ao OpenTelemetry. E hoje, boa parte das ferramentas do mercado tem esse suporte.
+
+32
+00:01:27.960 --> 00:01:30.740
+Então, se você quer trabalhar de forma agnóstica,
+
+33
+00:01:31.140 --> 00:01:33.140
+o OpenTelemetry vai te ajudar.
+
+34
+00:01:33.320 --> 00:01:35.680
+Ele é um elemento-chave para você fazer isso.
+
+35
+00:01:36.080 --> 00:01:40.280
+E você consegue executar o OpenTelemetry Collector no Docker,
+
+36
+00:01:40.620 --> 00:01:43.780
+em ambiente local, em cluster Kubernetes e tudo mais.
+
+37
+00:01:43.860 --> 00:01:46.880
+É claro que aqui a gente vai utilizar o Kubernetes.
+
+38
+00:01:47.140 --> 00:01:51.780
+Mas vamos entender aqui melhor sobre o OpenTelement Collector.
+
+39
+00:01:51.920 --> 00:01:53.560
+Deixa eu compartilhar aqui a minha tela.
+
+40
+00:01:54.020 --> 00:01:58.400
+Eu vou abrir aqui o nosso escala e draw.
+
+41
+00:01:58.800 --> 00:02:04.440
+E aí vamos começar a destrinchar aqui e entender mais sobre a função real do OpenTelement Collector
+
+42
+00:02:04.440 --> 00:02:06.300
+e como a gente consegue trabalhar.
+
+43
+00:02:07.000 --> 00:02:08.200
+Até agora, a forma
+
+44
+00:02:08.200 --> 00:02:09.800
+que nós trabalhamos aqui,
+
+45
+00:02:10.060 --> 00:02:11.820
+utilizando os nossos dados
+
+46
+00:02:11.820 --> 00:02:14.000
+de observabilidade, instrumentando
+
+47
+00:02:14.000 --> 00:02:15.660
+e fazendo a telemetria,
+
+48
+00:02:16.080 --> 00:02:18.000
+enviando os dados de observabilidade
+
+49
+00:02:18.720 --> 00:02:20.220
+com métrica, tracing
+
+50
+00:02:20.220 --> 00:02:22.200
+e tudo mais, como é que a gente fez
+
+51
+00:02:22.200 --> 00:02:23.860
+aqui? Nós criamos
+
+52
+00:02:23.860 --> 00:02:25.860
+a aplicação, ou melhor, a gente
+
+53
+00:02:25.860 --> 00:02:27.300
+instrumentou aqui
+
+54
+00:02:27.300 --> 00:02:30.160
+a aplicação e todos os dados
+
+55
+00:02:30.160 --> 00:02:31.940
+eles eram enviados direto
+
+56
+00:02:31.940 --> 00:02:33.960
+para a ferramenta, para o Prometheus,
+
+57
+00:02:34.400 --> 00:02:36.080
+lá para o Jäger e
+
+58
+00:02:36.080 --> 00:02:38.020
+tudo mais. Então, eu pegava aqui
+
+59
+00:02:38.020 --> 00:02:39.880
+os dados e mandava lá,
+
+60
+00:02:40.280 --> 00:02:41.860
+deixa eu colocar aqui, o
+
+61
+00:02:41.860 --> 00:02:44.080
+Prometheus e
+
+62
+00:02:44.080 --> 00:02:46.700
+também aqui embaixo o Jäger.
+
+63
+00:02:47.800 --> 00:02:49.140
+Assim, dessa forma.
+
+64
+00:02:49.600 --> 00:02:53.720
+E aí, o que acontece quando nós trabalhamos dessa maneira?
+
+65
+00:02:53.720 --> 00:02:58.720
+Pegando aqui e enviando direto para as ferramentas de observabilidade.
+
+66
+00:02:59.440 --> 00:03:06.040
+Dessa forma, eu acabo tendo um autoacoplamento entre a minha aplicação e a
+
+67
+00:03:06.040 --> 00:03:07.640
+ferramenta de observabilidade
+
+68
+00:03:07.640 --> 00:03:10.120
+o Prometheus, o Jager e tudo mais
+
+69
+00:03:10.120 --> 00:03:12.080
+o Prometheus até que nem
+
+70
+00:03:12.080 --> 00:03:14.240
+tanto, porque a gente acaba só disponibilizando
+
+71
+00:03:14.240 --> 00:03:15.680
+um endpoint, mas
+
+72
+00:03:15.680 --> 00:03:18.120
+o formato de métrica
+
+73
+00:03:18.120 --> 00:03:19.560
+acaba sendo ali
+
+74
+00:03:19.560 --> 00:03:22.280
+o que o Prometheus utiliza
+
+75
+00:03:22.280 --> 00:03:24.100
+eu preciso implementar
+
+76
+00:03:24.100 --> 00:03:26.360
+o exporter do Prometheus.
+
+77
+00:03:26.520 --> 00:03:29.820
+A gente utilizou ali um exporter do IEG.
+
+78
+00:03:29.960 --> 00:03:33.540
+Então, se eu quiser, por exemplo, mudar para uma outra ferramenta,
+
+79
+00:03:33.660 --> 00:03:37.720
+como um Elasticsearch da vida, o que eu teria que fazer aqui?
+
+80
+00:03:38.080 --> 00:03:43.460
+Eu teria que alterar o exporter no código e fazer essa implementação,
+
+81
+00:03:43.900 --> 00:04:06.320
+criar uma nova versão, fazer o gerenciamento de configuração da aplicação, enfim, teria que mexer diretamente na minha aplicação. diário, aqui ó, o Hotel Collector, e aí, todas as informações,
+
+82
+00:04:06.660 --> 00:04:07.700
+todos os meus dados
+
+83
+00:04:07.700 --> 00:04:09.820
+de telemetria,
+
+84
+00:04:09.980 --> 00:04:12.100
+métrica, tracing e log,
+
+85
+00:04:12.420 --> 00:04:14.100
+eu vou fazer o quê? Eu vou enviar
+
+86
+00:04:14.100 --> 00:04:15.900
+aqui pro Open
+
+87
+00:04:15.900 --> 00:04:18.100
+Telemetry Collector, também chamado
+
+88
+00:04:18.100 --> 00:04:19.860
+de Hotel Collector.
+
+89
+00:04:20.200 --> 00:04:22.040
+E aí, ele vai receber
+
+90
+00:04:22.040 --> 00:04:23.640
+essas informações,
+
+91
+00:04:24.180 --> 00:04:29.360
+ele vai manipular os dados e vai exportar ali para a ferramenta.
+
+92
+00:04:29.360 --> 00:04:39.500
+Para o Prometheus, para o Jäger, faltou aqui também o nosso Grafana Lock, aqui no caso o Lock.
+
+93
+00:04:40.060 --> 00:04:48.740
+E aí dessa forma, esse acoplamento que eu falei antes, onde eu preciso ter o exporter implementado ali no meu código,
+
+94
+00:04:49.100 --> 00:04:50.980
+enviando as informações diretamente,
+
+95
+00:04:51.340 --> 00:04:53.840
+eu passo a não precisar mais fazer isso,
+
+96
+00:04:53.980 --> 00:04:57.300
+porque eu vou enviar para o OpenTelemetry Collector
+
+97
+00:04:57.300 --> 00:05:00.620
+e ele vai fazer essa manipulação.
+
+98
+00:05:00.620 --> 00:05:04.920
+Ele vai receber os dados, vai processar e vai exportar tudo isso
+
+99
+00:05:04.920 --> 00:05:06.440
+nessa única ferramenta.
+
+100
+00:05:06.520 --> 00:05:12.660
+E como eu disse antes, é uma ferramenta agnóstica que roda de diversas formas diferentes, padrão aberto,
+
+101
+00:05:12.860 --> 00:05:17.140
+open source e adotado pelas principais ferramentas de observabilidade do mercado.
+
+102
+00:05:17.520 --> 00:05:26.460
+Agora, como é que eu faço essa comunicação? Como é que eu faço para a minha aplicação enviar os dados para o
+
+103
+00:05:26.460 --> 00:05:28.000
+Open Telemetry Collector
+
+104
+00:05:28.000 --> 00:05:30.220
+é claro que junto com
+
+105
+00:05:30.220 --> 00:05:32.320
+o padrão de instrumentação
+
+106
+00:05:32.320 --> 00:05:34.540
+do Open Telemetry, junto com
+
+107
+00:05:34.540 --> 00:05:36.700
+o Open Telemetry Collector
+
+108
+00:05:36.700 --> 00:05:38.220
+eu vou ter também um
+
+109
+00:05:38.220 --> 00:05:40.440
+protocolo para padronizar
+
+110
+00:05:40.440 --> 00:05:42.680
+esse envio de dados
+
+111
+00:05:42.680 --> 00:05:44.360
+que é o Open
+
+112
+00:05:44.360 --> 00:05:48.940
+Telemetry Protocol, ou OTLP.
+
+113
+00:05:49.420 --> 00:05:54.700
+Então, toda a comunicação entre a aplicação e o Open Telemetry Collector
+
+114
+00:05:54.700 --> 00:05:57.000
+vai ser feita com esse protocolo.
+
+115
+00:05:57.740 --> 00:06:00.520
+E adivinha só como é que eu vou fazer esse envio aqui
+
+116
+00:06:00.520 --> 00:06:03.720
+entre o Open Telemetry Collector e as ferramentas?
+
+117
+00:06:04.060 --> 00:06:10.340
+Pois é, esse padrão, como ele é aberto e é utilizado pelas principais empresas no mercado,
+
+118
+00:06:10.780 --> 00:06:17.840
+normalmente as empresas já estão aqui utilizando o Open Telemetry Protocol
+
+119
+00:06:17.840 --> 00:06:21.500
+também para envio para as ferramentas.
+
+120
+00:06:21.500 --> 00:06:25.040
+Inclusive, o Prometheus 3.0
+
+121
+00:06:25.040 --> 00:06:26.480
+ele já tem
+
+122
+00:06:26.480 --> 00:06:28.480
+o suporte ao
+
+123
+00:06:28.480 --> 00:06:30.340
+OpenTelemetry Collector. Antes
+
+124
+00:06:30.340 --> 00:06:32.420
+da versão 3.0 ele não tinha,
+
+125
+00:06:32.720 --> 00:06:34.320
+mas isso foi uma das novidades
+
+126
+00:06:34.320 --> 00:06:36.560
+do Prometheus na versão
+
+127
+00:06:36.560 --> 00:06:38.780
+3.0. Então, da 3.0
+
+128
+00:06:38.780 --> 00:06:40.580
+para cima, eu já posso fazer
+
+129
+00:06:40.580 --> 00:06:42.260
+esse envio utilizando
+
+130
+00:06:42.260 --> 00:06:44.360
+o Prometheus. E aí você pode estar
+
+131
+00:06:44.360 --> 00:06:48.600
+pensando, pô Fabrício, mas aí se todo mundo está utilizando esse protocolo,
+
+132
+00:06:48.660 --> 00:06:51.400
+por que eu não coloco isso direto na minha aplicação?
+
+133
+00:06:51.820 --> 00:06:53.880
+Por uma questão de acoplamento.
+
+134
+00:06:54.000 --> 00:06:56.520
+De novo, se você quiser mudar aqui a ferramenta,
+
+135
+00:06:56.680 --> 00:06:59.480
+por mais que você tenha ali o mesmo protocolo,
+
+136
+00:06:59.740 --> 00:07:01.860
+você teria que mudar endereço,
+
+137
+00:07:01.860 --> 00:07:05.940
+teria que mudar a forma de transformar as informações,
+
+138
+00:07:06.260 --> 00:07:08.000
+toda a transformação das
+
+139
+00:07:08.000 --> 00:07:09.960
+métricas você teria que fazer na
+
+140
+00:07:09.960 --> 00:07:12.080
+aplicação, e aí quando você tem
+
+141
+00:07:12.080 --> 00:07:13.840
+o Collector, isso não acontece.
+
+142
+00:07:13.980 --> 00:07:15.800
+Então, cara, se você quer uma solução
+
+143
+00:07:15.800 --> 00:07:18.320
+agnóstica, com baixo acoplamento
+
+144
+00:07:18.320 --> 00:07:20.560
+entre aplicação e ferramentas,
+
+145
+00:07:20.720 --> 00:07:21.740
+você precisa adotar
+
+146
+00:07:21.740 --> 00:07:23.880
+o OpenTelemetry Collector, certo?
+
+147
+00:07:24.160 --> 00:07:29.500
+Agora, quais são as formas que você tem de implementação do OpenTelemetry Collector?
+
+148
+00:07:29.640 --> 00:07:31.300
+Ou Hotel Collector, né?
+
+149
+00:07:31.580 --> 00:07:34.080
+Vamos simplificar aqui um pouquinho.
+
+150
+00:07:34.480 --> 00:07:36.440
+Como é que você pode implementar?
+
+151
+00:07:37.160 --> 00:07:42.440
+Bom, existem três formas aqui que você pode utilizar o OpenTelemetry Collector.
+
+152
+00:07:42.820 --> 00:07:47.920
+A primeira, que eu vou falar aqui, ela é utilizando a forma mais simples,
+
+153
+00:07:48.120 --> 00:07:53.760
+que inclusive é essa aqui, onde eu vou ter aqui o Open Telemetry Collector,
+
+154
+00:07:53.900 --> 00:07:56.880
+eu vou ter uma instância do Open Telemetry Collector
+
+155
+00:07:56.880 --> 00:07:59.980
+para distribuir aqui entre as ferramentas.
+
+156
+00:07:59.980 --> 00:08:14.000
+A vantagem dessa implementação, utilizando o Hotel Collector dessa forma, é que você tem aqui uma baixa manutenção e para implementar esse cara é muito simples.
+
+157
+00:08:14.760 --> 00:08:18.340
+E aí você já começa a ter o baixo acoplamento.
+
+158
+00:08:18.540 --> 00:08:46.440
+Agora, qual é a desvantagem aqui quando você utiliza o Hotel Coll collector dessa forma, com uma instância única. Você tem aqui o problema da disponibilidade e da escalabilidade. Por quê? Se esse cara aqui morrer, se esse cara aqui já era, você não tem para onde enviar os dados de telemetria e você não vai ter como receber, exportar e manipular
+
+159
+00:08:46.440 --> 00:08:47.920
+essas informações.
+
+160
+00:08:48.500 --> 00:08:50.240
+Então, utilizar dessa forma
+
+161
+00:08:50.240 --> 00:08:52.100
+você tem a vantagem
+
+162
+00:08:52.100 --> 00:08:54.020
+do baixo acoplamento, já com a sua
+
+163
+00:08:54.020 --> 00:08:56.420
+aplicação, você tem a vantagem
+
+164
+00:08:56.420 --> 00:08:57.940
+em que você consegue mudar
+
+165
+00:08:57.940 --> 00:08:59.880
+a ferramenta com muito mais facilidade,
+
+166
+00:09:00.080 --> 00:09:02.080
+as ferramentas aqui de observabilidade,
+
+167
+00:09:02.080 --> 00:09:03.940
+você consegue configurar de uma
+
+168
+00:09:03.940 --> 00:09:05.700
+forma muito simples e rápida,
+
+169
+00:09:05.800 --> 00:09:13.380
+porque é uma instância única, beleza, mas você tem essa desvantagem em relação à escalabilidade e à baixa disponibilidade.
+
+170
+00:09:13.740 --> 00:09:18.560
+Agora, dá para melhorar isso aqui? Dá para transformar isso aqui de uma forma mais eficiente?
+
+171
+00:09:19.140 --> 00:09:22.160
+Claro que dá. E aí, o que eu posso fazer aqui?
+
+172
+00:09:22.400 --> 00:09:27.440
+Esse é o segundo setup que você pode trabalhar com o Hotel Collector.
+
+173
+00:09:27.780 --> 00:09:33.560
+Você pode, junto aqui com toda a solução, opa, fugiu aqui o lock,
+
+174
+00:09:34.020 --> 00:09:42.220
+você pode, junto com essa solução aqui toda, criar várias réplicas do Hotel Collector, certo?
+
+175
+00:09:42.220 --> 00:09:49.660
+Criar, então, aqui vários Collectorsores que vão ser utilizados várias réplicas
+
+176
+00:09:49.660 --> 00:09:58.000
+e aí na frente dessas réplicas você pode colocar um balanceador de carga você pode colocar aqui ó
+
+177
+00:09:58.000 --> 00:10:25.740
+um load balance e aí essa forma aqui é o que a gente chama de Open Telemetry Collector Gateway, porque você vai ter um gateway aqui onde você vai enviar as informações no Hotel Collector e aí cada um desses Open Telemetry Collectors vai ser capaz de receber, manipular e exportar para as ferramentas de observabilidade sem problema nenhum.
+
+178
+00:10:26.120 --> 00:10:33.640
+E aí dessa forma você tem aqui a vantagem da escalabilidade e da alta disponibilidade.
+
+179
+00:10:34.120 --> 00:10:38.620
+Só que você vai ter aqui uma complexidade maior no gerenciamento
+
+180
+00:10:38.620 --> 00:10:42.180
+e é claro você vai ter ali um consumo de recurso maior,
+
+181
+00:10:42.340 --> 00:10:45.720
+porque a gente está falando aqui de outras réplicas,
+
+182
+00:10:45.820 --> 00:10:48.080
+eu vou ter aqui um número muito maior de réplicas.
+
+183
+00:10:48.480 --> 00:10:53.940
+E se você estiver trabalhando num ambiente Kubernetes, tem um outro setup que você pode
+
+184
+00:10:53.940 --> 00:11:09.120
+utilizar, que é utilizando o padrão sidecar, onde eu tenho aqui o meu pod, eu vou ter ali o meu o meu pode aqui sendo criado eu vou ter dentro dele aqui o
+
+185
+00:11:09.120 --> 00:11:16.980
+meu container com a aplicação tem ali os requisitos principais da minha aplicação minha PM aplicação
+
+186
+00:11:16.980 --> 00:11:27.700
+web tudo mais e aí dentro aqui do pode eu posso colocar um container com o Hotel Collector, com o OpenTelemetry Collector aqui.
+
+187
+00:11:28.200 --> 00:11:35.620
+E aí esse cara vai receber as informações de telemetria da aplicação
+
+188
+00:11:35.620 --> 00:11:38.400
+e vai exportar para as ferramentas.
+
+189
+00:11:38.400 --> 00:11:42.180
+Então, dessa forma, eu tenho uma alta disponibilidade
+
+190
+00:11:42.180 --> 00:11:44.740
+do OpenTelemetry Collector para a minha aplicação,
+
+191
+00:11:44.920 --> 00:11:45.500
+que está sendo executada ali dentro do mesmo pod. dessa forma eu tenho uma alta disponibilidade do Open telemetry collector para minha aplicação que
+
+192
+00:11:45.500 --> 00:11:53.020
+está sendo executado ali dentro do mesmo pode então eu vou ter também uma latência muito menor
+
+193
+00:11:53.020 --> 00:11:58.120
+não tempo de resposta vai ser muito menor porque tá ali do lado não estão trabalhando ali local
+
+194
+00:11:58.120 --> 00:12:11.920
+host quando eu tenho dois containers dentro do pode eu trabalho entre eles praticamente na mesma rede, trabalhando ali via localhost, e dessa forma também eu tenho as desvantagens,
+
+195
+00:12:12.140 --> 00:12:19.200
+que é a configuração fica mais complexa, eu vou ter aqui vários OpenTelemetryCollector
+
+196
+00:12:19.200 --> 00:12:23.000
+no meu ambiente, para cada pod eu vou ter esse OpenTelemetryCollector,
+
+197
+00:12:23.540 --> 00:12:25.560
+e também um consumo maior de recurso, porque nesse cenário aqui eu eu vou ter esse OpenTelemetry Collector e também um consumo maior de recurso,
+
+198
+00:12:25.660 --> 00:12:28.320
+porque nesse cenário aqui eu já vou ter um consumo maior,
+
+199
+00:12:28.460 --> 00:12:29.500
+porque eu tenho algumas réplicas,
+
+200
+00:12:29.780 --> 00:12:33.600
+agora imagina um OpenTelemetry Collector rodando em cada pod.
+
+201
+00:12:33.960 --> 00:12:36.360
+Então, eu não recomendo muito esse cenário,
+
+202
+00:12:36.520 --> 00:12:40.820
+a não ser que você esteja trabalhando com uma aplicação muito crítica,
+
+203
+00:12:40.940 --> 00:12:43.120
+que precisa de alta disponibilidade
+
+204
+00:12:43.120 --> 00:12:46.460
+e que precisa de um tempo de resposta muito pequeno
+
+205
+00:12:46.460 --> 00:12:50.880
+em relação aos envios de dados de observabilidade,
+
+206
+00:12:51.060 --> 00:12:54.020
+em relação aos dados de telemetria.
+
+207
+00:12:54.340 --> 00:12:54.780
+Fechado?
+
+208
+00:12:54.920 --> 00:12:58.620
+Então, é importante você entender cada um deles
+
+209
+00:12:58.620 --> 00:13:00.720
+e qual você vai adotar.
+
+210
+00:13:00.860 --> 00:13:01.300
+Fechado?
+
+211
+00:13:01.300 --> 00:13:06.380
+Agora, depois que você define essa arquitetura, esse setup
+
+212
+00:13:06.380 --> 00:13:07.880
+do OpenTelemetry Collector
+
+213
+00:13:07.880 --> 00:13:09.720
+é importante você entender
+
+214
+00:13:09.720 --> 00:13:12.380
+os conceitos básicos
+
+215
+00:13:12.380 --> 00:13:13.860
+em relação a
+
+216
+00:13:13.860 --> 00:13:16.160
+configuração do OpenTelemetry
+
+217
+00:13:16.160 --> 00:13:17.660
+Collector, que até agora
+
+218
+00:13:17.660 --> 00:13:20.000
+eu falei como definir ele na sua
+
+219
+00:13:20.000 --> 00:13:21.920
+arquitetura de nuvem, no seu
+
+220
+00:13:21.920 --> 00:13:24.080
+cluster Kubernetes, no seu ambiente de
+
+221
+00:13:24.080 --> 00:13:26.680
+cloud e tudo mais, mas Como é que eu configuro
+
+222
+00:13:26.680 --> 00:13:28.340
+esse cara? E aí você
+
+223
+00:13:28.340 --> 00:13:30.340
+precisa de alguns conceitos aqui
+
+224
+00:13:30.340 --> 00:13:32.400
+que são importantes. O primeiro
+
+225
+00:13:32.400 --> 00:13:34.620
+é o receiver. O receiver
+
+226
+00:13:34.620 --> 00:13:36.240
+ele define
+
+227
+00:13:36.240 --> 00:13:38.140
+aqui como vai ser
+
+228
+00:13:38.140 --> 00:13:40.240
+enviado, como é que ele vai receber
+
+229
+00:13:40.240 --> 00:13:42.660
+os dados de telemetria,
+
+230
+00:13:42.760 --> 00:13:44.100
+os dados de observabilidade.
+
+231
+00:13:44.400 --> 00:13:46.360
+Como é que ele vai receber
+
+232
+00:13:46.360 --> 00:13:54.040
+ali das aplicações as informações de métrica de log de trace por aí vai normalmente o receiver
+
+233
+00:13:54.040 --> 00:14:02.200
+ele utiliza http ou grpc você vai trabalhar aí com qualquer um dos dois certo então importante
+
+234
+00:14:02.200 --> 00:14:08.340
+também falar que o Open telemetry protocol ele trabalha dentro do HTTP e do GRPC.
+
+235
+00:14:08.640 --> 00:14:12.140
+Então, você vai trabalhar com esse protocolo e vai definir no Receiver.
+
+236
+00:14:12.260 --> 00:14:15.740
+Eu vou receber via HTTP ou GRPC.
+
+237
+00:14:16.200 --> 00:14:20.320
+Depois do Receiver, eu tenho um outro componente importante,
+
+238
+00:14:20.520 --> 00:14:22.320
+que é o Processor.
+
+239
+00:14:22.320 --> 00:14:28.220
+O Processor vai fazer a manipulação desses dados como é que ele
+
+240
+00:14:28.220 --> 00:14:36.980
+vai manipular os dados de telemetria para depois fazer a exportação E aí eu tenho aqui o outro
+
+241
+00:14:36.980 --> 00:14:46.020
+componente que é o exporter que vai definir para qual ferramenta eu vou enviar os meus dados de telemetria, os meus dados
+
+242
+00:14:46.020 --> 00:14:47.740
+de observabilidade. E aí,
+
+243
+00:14:47.940 --> 00:14:49.860
+o último aqui é a
+
+244
+00:14:49.860 --> 00:14:51.960
+pipeline, que vai definir
+
+245
+00:14:51.960 --> 00:14:54.100
+esse fluxo, que vai conectar
+
+246
+00:14:54.100 --> 00:14:55.980
+esses três componentes que eu falei
+
+247
+00:14:55.980 --> 00:14:57.760
+antes, o receiver, o processor
+
+248
+00:14:57.760 --> 00:14:59.940
+e o exporter, para
+
+249
+00:14:59.940 --> 00:15:01.940
+definir aí o fluxo do
+
+250
+00:15:01.940 --> 00:15:04.060
+receiver até a exportação,
+
+251
+00:15:04.060 --> 00:15:06.320
+com a manipulação dos dados e
+
+252
+00:15:06.320 --> 00:15:07.520
+tudo mais. Então,
+
+253
+00:15:08.360 --> 00:15:10.160
+agora que você já entendeu esses
+
+254
+00:15:10.160 --> 00:15:12.200
+conceitos, nós vamos pegar aqui
+
+255
+00:15:12.200 --> 00:15:14.420
+a nossa aplicação,
+
+256
+00:15:14.740 --> 00:15:16.020
+aplicação aqui
+
+257
+00:15:16.020 --> 00:15:18.520
+Web Telemetria, que nós utilizamos
+
+258
+00:15:18.520 --> 00:15:20.420
+aqui até agora, e vamos
+
+259
+00:15:20.420 --> 00:15:22.120
+começar a trabalhar com
+
+260
+00:15:22.120 --> 00:15:24.400
+o OpenTelemetry Collector. Nós vamos
+
+261
+00:15:24.400 --> 00:15:26.000
+implementar no Docker,
+
+262
+00:15:26.220 --> 00:15:29.260
+utilizando o Docker Compose e também no Kubernetes.
+
+263
+00:15:29.820 --> 00:15:34.460
+Mas antes da gente realmente rodar o Collector,
+
+264
+00:15:34.460 --> 00:15:37.080
+seja no Docker ou no Kubernetes,
+
+265
+00:15:37.600 --> 00:15:40.900
+a gente precisa fazer aqui algumas alterações no código,
+
+266
+00:15:41.340 --> 00:15:49.540
+porque eu implementei com você aqui métrica trace e log só que nós não
+
+267
+00:15:49.540 --> 00:15:55.480
+estávamos mandando para o OpenTelemetry Collector nós estávamos mandando para outra ferramenta ou
+
+268
+00:15:55.480 --> 00:16:01.240
+rodando ali exibindo a informação direto no terminal então vamos fazer aqui as alterações
+
+269
+00:16:01.240 --> 00:16:05.640
+de código e depois nós vamos subir o OpenTelemetry Collector vamos lá
+

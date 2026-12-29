@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.200
+Bom, então agora, antes da gente começar a falar sobre persistência com volumes no Kubernetes e essas paradas,
+
+2
+00:00:07.640 --> 00:00:14.020
+eu quero bater um papo com você sobre o comportamento das nossas aplicações em relação a persistência de dados.
+
+3
+00:00:14.400 --> 00:00:18.100
+Eu quero falar sobre aplicações stateful e aplicações stateless.
+
+4
+00:00:18.620 --> 00:00:21.420
+Deixa eu botar aqui o board para mostrar para você melhor,
+
+5
+00:00:21.420 --> 00:00:26.020
+mas o que é uma aplicação stateless e o que é uma aplicação Stateful?
+
+6
+00:00:26.360 --> 00:00:31.840
+Eu vou usar como exemplo aqui uma aplicação web, certo? Uma web application.
+
+7
+00:00:32.160 --> 00:00:34.940
+Vamos falar aqui sobre um portal de notícias, certo?
+
+8
+00:00:35.480 --> 00:00:39.300
+Quando eu estou desenvolvendo aqui a minha aplicação web, o meu portal de notícias,
+
+9
+00:00:39.940 --> 00:00:50.420
+essas informações das notícias, do site, a notícia, quem fez, o cadastro dos usuários, classificação das notícias, comentários,
+
+10
+00:00:51.040 --> 00:00:56.120
+normalmente isso não é persistido no processo da aplicação web.
+
+11
+00:00:56.200 --> 00:00:59.280
+Não é a aplicação web que vai armazenar essas informações.
+
+12
+00:00:59.860 --> 00:01:07.220
+Normalmente, eu vou persistir essas informações em um database, em um banco de dados.
+
+13
+00:01:07.600 --> 00:01:13.540
+Aí pode ser um PostgreSQL, um MySQL, SQL Server, Oracle e por aí vai.
+
+14
+00:01:13.940 --> 00:01:17.840
+Mas essas informações, elas são persistidas no banco de dados.
+
+15
+00:01:17.840 --> 00:01:24.780
+E quando eu não persisto nenhuma informação na minha aplicação web ou no meu processo,
+
+16
+00:01:24.980 --> 00:01:27.740
+essa aplicação tem um comportamento
+
+17
+00:01:27.740 --> 00:01:31.100
+stateless, certo?
+
+18
+00:01:31.560 --> 00:01:34.540
+Ou seja, ela não armazena estado.
+
+19
+00:01:34.540 --> 00:01:40.040
+Se eu detonar esse processo, detonar todo o file system do meu ambiente e subir a aplicação
+
+20
+00:01:40.040 --> 00:01:46.660
+novamente, a minha aplicação não tem tem impacto porque ela não persiste nenhuma
+
+21
+00:01:46.660 --> 00:01:51.400
+informação no seu file system já o banco de dados tem um comportamento
+
+22
+00:01:51.400 --> 00:01:56.320
+diferente porque em algum lugar aqui do banco de dados no ambiente do banco de
+
+23
+00:01:56.320 --> 00:02:00.880
+dados eu vou ter opa eu vou ter aqui o file
+
+24
+00:02:00.880 --> 00:02:08.380
+system ou seja eu voltei aqui um sistema de arquivos onde eu vou persistir essas informações, certo? Os meus
+
+25
+00:02:08.380 --> 00:02:12.100
+dados vão estar aqui. E aí,
+
+26
+00:02:12.520 --> 00:02:16.760
+toda vez que eu penso em mudar esse meu ambiente de lugar
+
+27
+00:02:16.760 --> 00:02:20.640
+ou toda vez que eu preciso fazer uma manutenção ali
+
+28
+00:02:20.640 --> 00:02:24.700
+no meu ambiente, eu preciso me preocupar com essas informações.
+
+29
+00:02:25.400 --> 00:02:31.100
+E aí, normalmente, a gente faz aqui um backup dessas informações
+
+30
+00:02:31.100 --> 00:02:36.140
+enfim quem nunca perdeu um backup aí teve problemas em relação a restaurar os
+
+31
+00:02:36.140 --> 00:02:41.600
+dados em um banco de dados caro já tive por isso várias histórias em relação a
+
+32
+00:02:41.600 --> 00:02:51.680
+isso eu tenho certeza que você também conhece. E esse tipo de aplicação é o que a gente chama de stateful, certo?
+
+33
+00:02:52.540 --> 00:02:53.180
+Stateful.
+
+34
+00:02:53.180 --> 00:02:59.480
+Então, toda vez que eu trabalho com aplicações, com processos stateful,
+
+35
+00:03:00.220 --> 00:03:06.440
+eu preciso me preocupar com a persistência de dados, eu preciso me preocupar com o file system,
+
+36
+00:03:06.640 --> 00:03:11.240
+eu preciso me preocupar com o diretório do meu processo.
+
+37
+00:03:11.760 --> 00:03:14.600
+Agora, vamos dizer que a minha aplicação web aqui,
+
+38
+00:03:14.600 --> 00:03:17.820
+além de armazenar dados no banco de dados,
+
+39
+00:03:18.020 --> 00:03:21.940
+ela também persiste dados dentro da aplicação,
+
+40
+00:03:22.160 --> 00:03:24.060
+como, por exemplo, imagens.
+
+41
+00:03:24.200 --> 00:03:29.540
+Aí, essa aplicação também vai ser stateful.
+
+42
+00:03:30.540 --> 00:03:33.180
+Ou seja, ela vai persistir dados também.
+
+43
+00:03:33.520 --> 00:03:36.800
+É claro, tem como a gente trabalhar aqui de uma forma
+
+44
+00:03:36.800 --> 00:03:41.320
+onde eu não centralizo essas informações na minha aplicação web.
+
+45
+00:03:41.320 --> 00:03:46.680
+Eu poderia, por exemplo, criar aqui desacoplado um servidor S3,
+
+46
+00:03:46.860 --> 00:03:52.900
+um servidor de arquivos para a minha aplicação web persistir aqui as informações no S3.
+
+47
+00:03:53.040 --> 00:03:56.720
+E aí a minha aplicação continuaria sendo stateless.
+
+48
+00:03:57.200 --> 00:04:00.540
+Mas aqui eu estou botando um cenário que isso não aconteceria.
+
+49
+00:04:00.980 --> 00:04:07.520
+Pois é, por que eu estou dando essa volta aqui falando sobre as características de aplicações Stateful e Status?
+
+50
+00:04:08.000 --> 00:04:11.600
+Porque toda vez que eu estou trabalhando com aplicações Stateful
+
+51
+00:04:11.600 --> 00:04:16.020
+e estou colocando essa aplicação para rodar em ambiente de containers, eu tenho
+
+52
+00:04:16.020 --> 00:04:19.840
+que tomar um certo cuidado. Por quê? Porque quando eu trabalho
+
+53
+00:04:19.840 --> 00:04:24.100
+com containers, o container, ele por si só é efêmero.
+
+54
+00:04:24.440 --> 00:04:27.520
+Ou seja, ele morre e nasce a qualquer momento.
+
+55
+00:04:28.300 --> 00:04:31.440
+Quando eu tenho aqui o meu app rodando em container,
+
+56
+00:04:31.740 --> 00:04:34.200
+e ele tem aqui um file system,
+
+57
+00:04:34.640 --> 00:04:38.800
+eu tenho aqui todo o file system sendo executado dentro dele,
+
+58
+00:04:39.340 --> 00:04:43.180
+no momento em que esse container morre, que ele é eliminado,
+
+59
+00:04:43.180 --> 00:04:45.060
+por padrão, o que acontece?
+
+60
+00:04:45.480 --> 00:04:46.300
+Tudo vai embora.
+
+61
+00:04:46.540 --> 00:04:52.580
+Inclusive o file system que tinha lá todas as minhas informações, porque por si só
+
+62
+00:04:52.580 --> 00:04:57.840
+o container não faz o armazenamento do meu file system em outro lugar.
+
+63
+00:04:58.220 --> 00:05:06.380
+Quando eu quero manter um diretório do meu container que está rodando aqui a minha aplicação e eu preciso
+
+64
+00:05:06.380 --> 00:05:07.800
+salvar
+
+65
+00:05:07.800 --> 00:05:10.080
+as informações desse file system
+
+66
+00:05:10.080 --> 00:05:12.240
+o que eu faço? Eu mapeio
+
+67
+00:05:12.240 --> 00:05:14.700
+aqui um volume
+
+68
+00:05:14.700 --> 00:05:16.120
+a gente já falou
+
+69
+00:05:16.120 --> 00:05:17.300
+sobre isso inclusive
+
+70
+00:05:17.300 --> 00:05:20.260
+no curso de Docker, eu falo sobre
+
+71
+00:05:20.260 --> 00:05:22.120
+isso lá, mas só
+
+72
+00:05:22.120 --> 00:05:23.660
+revisando aqui o conteúdo
+
+73
+00:05:23.660 --> 00:05:27.780
+eu preciso pegar essa informação que está no meu file system
+
+74
+00:05:27.780 --> 00:05:31.680
+e colocar num meio externo utilizando o volume, certo?
+
+75
+00:05:31.800 --> 00:05:39.000
+Então é por isso que é importante você entender que quando a sua aplicação é stateful, ela armazena estado,
+
+76
+00:05:39.000 --> 00:05:47.980
+você precisa ter aqui esse cuidado, senão você vai perder aqui as informações referentes à sua
+
+77
+00:05:47.980 --> 00:05:55.960
+aplicação certo e quando a gente fala de doc é muito mais simples trabalhar com esse tipo de
+
+78
+00:05:55.960 --> 00:06:10.800
+persistência de dados quando a gente armazena ali utilizando o volume no doc porque eu tenho ali basicamente dois tipos não tenho o bind mount que mapeia lá o meu volume o meu diretório do container no sistema de
+
+79
+00:06:10.800 --> 00:06:17.500
+arquivo da minha máquina host da máquina que está executando ali é o container e
+
+80
+00:06:17.500 --> 00:06:22.680
+eu tenho também o volume gerenciado pelo doc certo é uma forma simples de você
+
+81
+00:06:22.680 --> 00:06:27.680
+gerenciar volume em containers quando Quando a gente vai para o Kubernetes,
+
+82
+00:06:27.980 --> 00:06:35.140
+existe uma complexidade muito maior, porque o Kubernetes em si, ele é complexo, né? Você vai trabalhar com o Kubernetes,
+
+83
+00:06:35.280 --> 00:06:45.100
+você vai ver que ele é muito diferente do Docker em relação a recursos e também a complexidade. ele tem muito mais recursos, mas ele também é muito mais complexo.
+
+84
+00:06:53.520 --> 00:06:55.480
+Mas tem três elementos chaves aqui em relação ao Kubernetes para gerenciar o estado das nossas aplicações que são muito importantes você entender.
+
+85
+00:06:55.880 --> 00:07:03.840
+O volume, que vai ser a representação de volume, a representação de storage que você vai utilizar,
+
+86
+00:07:03.980 --> 00:07:07.740
+vai ser o storage que você vai utilizar para persistir as suas informações,
+
+87
+00:07:08.180 --> 00:07:13.980
+o persistent volume, que vai ser a representação do volume no cluster Kubernetes,
+
+88
+00:07:14.500 --> 00:07:17.620
+e o persistent volume clã, que vai ser a solicitação de uso.
+
+89
+00:07:17.960 --> 00:07:21.020
+Calma, a gente vai ver cada um deles aqui passo a passo,
+
+90
+00:07:21.020 --> 00:07:28.700
+mas eu quero que você entenda que existem esses três pontos você sempre tem que estar em mente toda vez que você está trabalhando com
+
+91
+00:07:28.700 --> 00:07:32.480
+aplicações stateful você tem que se preocupar com o volume e toda vez que
+
+92
+00:07:32.480 --> 00:07:36.020
+você vai trabalhar com o volume no kubernetes você tem que pensar nesses
+
+93
+00:07:36.020 --> 00:07:39.860
+três elementos no volume que você vai utilizar no persistent volume e no
+
+94
+00:07:39.860 --> 00:07:44.540
+persistent volume clã certo então aqui eu queria que você entendesse exatamente
+
+95
+00:07:44.540 --> 00:07:45.280
+isso aplicações stateful aplicações stateless e esses três elementos quando o assistente volume clã, certo? Então, aqui eu queria que você entendesse exatamente isso.
+
+96
+00:07:45.620 --> 00:07:49.460
+Aplicações stateful, aplicações stateless e esses três elementos.
+
+97
+00:07:49.720 --> 00:07:52.880
+Quando você está trabalhando com stateless, que não persiste nada,
+
+98
+00:07:52.960 --> 00:07:57.640
+não persiste volume, que é normalmente a sua API ou a sua aplicação web,
+
+99
+00:07:57.640 --> 00:08:01.800
+caso não tenha dados adicionais persistidos nela,
+
+100
+00:08:02.140 --> 00:08:03.660
+você não vai se preocupar com isso.
+
+101
+00:08:03.840 --> 00:08:07.580
+Mas, não é sempre que a gente trabalha com aplicações stateless,
+
+102
+00:08:07.580 --> 00:08:16.700
+então agora vamos falar sobre esses três elementos do Kubernetes que ajudam a gente a persistir as informações.
+

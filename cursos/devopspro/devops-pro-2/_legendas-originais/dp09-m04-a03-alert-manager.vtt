@@ -1,0 +1,1050 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.840
+Agora para adicionar o Alert Manager aqui na minha solução, eu vou aqui embaixo e vou adicionar ele como um serviço aqui no meu Compose.
+
+2
+00:00:07.840 --> 00:00:33.980
+Vou botar logo embaixo do Prometheus, vou chamar ele de Alert é a versão mais recente do momento que eu estou gravando aqui
+
+3
+00:00:33.980 --> 00:00:41.240
+e lembrando é uma boa prática colocar a tag aqui da versão porque se eu deixar o latest pode sair
+
+4
+00:00:41.240 --> 00:00:45.660
+uma próxima versão e vai quebrar essa solução aqui que eu montei
+
+5
+00:00:45.660 --> 00:00:52.900
+agora eu vou adicionar aqui o ports eu quero verificar as configurações do meu
+
+6
+00:00:52.900 --> 00:01:08.140
+alert manager eu tenho que fazer o bind com a minha porta local vai ser 9093 9093 93, 90, 93. Assim eu vou conseguir visualizar o painel do Alert Manager.
+
+7
+00:01:08.680 --> 00:01:17.560
+E eu vou colocar aqui o pad logo, também Network, como rede.
+
+8
+00:01:17.700 --> 00:01:18.860
+Senão eles não vão se comunicar.
+
+9
+00:01:19.540 --> 00:01:24.460
+E eu também preciso alterar a configuração do meu Prometheus.
+
+10
+00:01:24.460 --> 00:01:26.480
+Para poder adicionar o alert
+
+11
+00:01:26.480 --> 00:01:32.180
+manager no meu prometeu eu vou ver aqui na configuração do prometeu de novo e
+
+12
+00:01:32.180 --> 00:01:36.680
+vou adicionar aqui embaixo o campo que é o alert
+
+13
+00:01:36.680 --> 00:01:49.360
+pra falar olha agora eu vou ter comunicação com o alert manager e eu vou colocar alert managers
+
+14
+00:01:49.880 --> 00:01:54.920
+eu posso colocar mais de um alert manager também
+
+15
+00:01:54.920 --> 00:02:10.400
+eu vou me comunicar com ele através de http http opa a configuração de acesso vai ser estática assim como eu faço o scrap
+
+16
+00:02:10.400 --> 00:02:17.220
+do dos meus das minhas aplicações eu vou configurar aqui de forma estática
+
+17
+00:02:17.220 --> 00:02:22.620
+o fabrício está rodando no cobernet tal a gente vai ver como funciona o cobernet
+
+18
+00:02:22.620 --> 00:02:25.760
+e o cobernet vai utilizar o mecanismo de
+
+19
+00:02:25.760 --> 00:02:31.580
+service discovery igualzinho que a gente fez lá configurando o kubernetes com o prometheus para
+
+20
+00:02:31.580 --> 00:02:47.000
+pegar as aplicações utilizando o helm vou colocar aqui os targets e vou adicionar aqui a url no caso vai ser o nome do servo
+
+21
+00:02:47.000 --> 00:03:09.820
+alertmanager colocando aqui a porta que a 9093 beleza 9093 certinho agora vou executar aqui vou derrubar esses caras
+
+22
+00:03:09.820 --> 00:03:13.340
+vou subir tudo de novo
+
+23
+00:03:13.340 --> 00:03:28.400
+docker compose up-d e até pegando a imagem do alert manager que eu não tinha, baixando ali e agora tá lá, criou.
+
+24
+00:03:28.400 --> 00:03:52.220
+Vamos ver como é que ficou, docker container ls, vamos dar um refresh, eu consigo ver aqui na minha configuração, vamos ver, cadê?
+
+25
+00:03:52.220 --> 00:04:01.160
+Está aqui o Alert Manager adicionado e agora eu vou dar uma olhada lá no meu Alert Manager.
+
+26
+00:04:10.000 --> 00:04:17.880
+no meu alert manager localhost 9093 aqui ó eu consigo ver as configurações do painel do alert manager aqui eu coloco as partes de silenciamento
+
+27
+00:04:17.880 --> 00:04:26.240
+dos meus alertas caso eu queira silenciar algum alerta eu consigo fazer aqui fazer toda a parte de silenciamento
+
+28
+00:04:26.240 --> 00:04:29.380
+e aqui eu consigo ver o status
+
+29
+00:04:29.380 --> 00:04:30.280
+ready
+
+30
+00:04:30.280 --> 00:04:34.000
+config, está funcionando
+
+31
+00:04:34.000 --> 00:04:35.480
+já está aqui tudo configurado
+
+32
+00:04:35.480 --> 00:04:37.600
+só que eu
+
+33
+00:04:37.600 --> 00:04:40.020
+agora consegui
+
+34
+00:04:40.020 --> 00:04:41.840
+colocar o alert manager, mas
+
+35
+00:04:41.840 --> 00:04:43.220
+eu não tenho
+
+36
+00:04:43.220 --> 00:04:47.860
+nenhum alerta aqui configurado eu não tenho nenhuma rota e nenhum receiver
+
+37
+00:04:47.860 --> 00:04:58.320
+configurado no meu alert manager, eu preciso configurar agora o alert manager passando o meu arquivo de configuração.
+
+38
+00:04:58.320 --> 00:05:04.540
+A configuração do alert manager segue o mesmo princípio do Prometheus, ele utiliza um arquivo de configuração.
+
+39
+00:05:04.800 --> 00:05:12.240
+já segue o mesmo princípio do prometeuza e utiliza um arquivo de configuração então eu vou criar aqui o arquivo de configuração alertmanager.yaml
+
+40
+00:05:12.240 --> 00:05:17.460
+e vou justamente agora criar essas configurações
+
+41
+00:05:17.460 --> 00:05:25.720
+eu vou colocar aqui primeiro a configuração global.
+
+42
+00:05:26.440 --> 00:05:26.820
+Certo?
+
+43
+00:05:30.860 --> 00:05:32.080
+E vou configurar primeiro as rotas.
+
+44
+00:05:37.840 --> 00:05:38.340
+A rota segue uma estrutura em que eu tenho que primeiro criar uma rota default.
+
+45
+00:05:39.460 --> 00:05:39.720
+Que é a raiz.
+
+46
+00:05:47.000 --> 00:05:55.000
+É a que vai enviar todas as notificações caso nenhuma regra bata com nenhuma rota então é a principal ali a main vamos dizer assim então eu vou criar essa rota
+
+47
+00:05:55.000 --> 00:06:02.000
+vou utilizar o receiver default
+
+48
+00:06:02.000 --> 00:06:08.460
+no caso depois a gente tem que criar esse receiver aqui para enviar as notificações para falar qual
+
+49
+00:06:08.460 --> 00:06:16.080
+canal de comunicação que vai ser para enviar essa notificação vou agora colocar a regra de
+
+50
+00:06:16.080 --> 00:06:29.000
+agrupamento group by e aqui eu vou colocar quais os campos que eu vou utilizar para agrupar no caso eu só vou
+
+51
+00:06:29.000 --> 00:06:36.600
+utilizar o alert name que vai ser o nome do alerta mas você pode colocar qualquer outra label que
+
+52
+00:06:36.600 --> 00:06:42.320
+você criou nos seus alertas você pode colocar por exemplo aqui o teams que eu criei também
+
+53
+00:06:42.320 --> 00:06:46.020
+vai agrupar pelo nome e pelo teams. Ele vai seguir sempre a ordem que você
+
+54
+00:06:46.020 --> 00:06:46.800
+coloca ali
+
+55
+00:06:46.800 --> 00:06:49.060
+nessa configuração.
+
+56
+00:06:50.040 --> 00:06:51.500
+Então, você vai
+
+57
+00:06:51.500 --> 00:06:53.620
+colocar as labels que você quer agrupar
+
+58
+00:06:53.620 --> 00:06:56.060
+para mandar o mínimo de mensagens
+
+59
+00:06:56.060 --> 00:06:58.120
+possíveis para o seu
+
+60
+00:06:58.120 --> 00:06:59.880
+usuário,
+
+61
+00:07:00.000 --> 00:07:02.260
+quem está responsável
+
+62
+00:07:02.260 --> 00:07:04.060
+por essa parte de receber
+
+63
+00:07:04.060 --> 00:07:04.860
+os alertas.
+
+64
+00:07:05.740 --> 00:07:06.380
+Então, beleza.
+
+65
+00:07:06.540 --> 00:07:09.700
+Eu vou agora colocar o grupo wait.
+
+66
+00:07:10.320 --> 00:07:13.660
+O grupo wait faz o seguinte.
+
+67
+00:07:13.660 --> 00:07:18.880
+Ele vai dizer quanto tempo eu devo esperar
+
+68
+00:07:18.880 --> 00:07:22.580
+antes de começar a mandar a notificação.
+
+69
+00:07:23.200 --> 00:07:26.320
+Colocar esse grupo wait é interessante porque você pode
+
+70
+00:07:26.320 --> 00:07:27.740
+estar recebendo por exemplo
+
+71
+00:07:27.740 --> 00:07:30.300
+várias notificações do
+
+72
+00:07:30.300 --> 00:07:32.220
+prometeus e ele
+
+73
+00:07:32.220 --> 00:07:34.080
+vai aguardar
+
+74
+00:07:34.080 --> 00:07:36.020
+um tempo para poder receber
+
+75
+00:07:36.020 --> 00:07:38.080
+mais notificações e
+
+76
+00:07:38.080 --> 00:07:39.740
+fazer esse
+
+77
+00:07:39.740 --> 00:07:41.680
+esse
+
+78
+00:07:41.680 --> 00:07:44.340
+agrupamento das mensagens
+
+79
+00:07:44.340 --> 00:07:46.580
+então se eu colocar um intervalo
+
+80
+00:07:46.580 --> 00:07:48.820
+muito pequeno, não dá tempo de receber
+
+81
+00:07:48.820 --> 00:07:50.060
+outras notificações
+
+82
+00:07:50.060 --> 00:07:52.140
+para poder agrupar e enviar
+
+83
+00:07:52.140 --> 00:07:53.800
+só uma vez
+
+84
+00:07:53.800 --> 00:07:56.400
+então é legal colocar aqui um
+
+85
+00:07:56.400 --> 00:07:57.640
+intervalo bacana
+
+86
+00:07:57.640 --> 00:08:00.420
+você também não pode colocar um tempo muito grande
+
+87
+00:08:00.420 --> 00:08:01.720
+porque senão também
+
+88
+00:08:01.720 --> 00:08:04.220
+ele vai demorar a te avisar
+
+89
+00:08:04.220 --> 00:08:06.220
+que está com algum problema
+
+90
+00:08:06.220 --> 00:08:11.580
+o ideal é colocar em cinco minutos enfim vai da política do que você está fazendo
+
+91
+00:08:11.580 --> 00:08:17.340
+vou colocar aqui um valor é pequeno que senão vai demorar muito pra funcionar
+
+92
+00:08:17.340 --> 00:08:30.800
+que a mecânica de notificação beleza o group wait vou colocar agora o grupo intervalo que é quanto qual vai ser o intervalo para poder
+
+93
+00:08:30.800 --> 00:08:52.600
+enviar mais alertas agrupados da mesma notificação certo vou botar aqui 15 segundos também e eu
+
+94
+00:08:52.600 --> 00:09:05.780
+também tenho o repeat repeat intervalo que é quanto tempo que eu vou dar de tolerância para enviar a mesma notificação novamente.
+
+95
+00:09:06.020 --> 00:09:08.200
+Pô, sei lá, banco de dados caiu.
+
+96
+00:09:08.740 --> 00:09:14.220
+Pô, banco de dados caiu e vai ver que o banco de dados ainda está fora
+
+97
+00:09:14.220 --> 00:09:16.320
+e vai ficar mandando ali o tempo inteiro.
+
+98
+00:09:16.320 --> 00:09:20.140
+Se eu não colocar esse intervalo, eu vou ficar recebendo mensagem sem parar.
+
+99
+00:09:20.700 --> 00:09:24.780
+Assim, dessa forma, eu vou receber só de um em um minuto.
+
+100
+00:09:24.840 --> 00:09:26.300
+Para não sobrecarregar também
+
+101
+00:09:26.300 --> 00:09:28.520
+encher o cara de alertas ali
+
+102
+00:09:28.520 --> 00:09:30.440
+às vezes o cara já está pré-trabalhando nisso
+
+103
+00:09:30.440 --> 00:09:32.640
+e está recebendo alerta o tempo todo
+
+104
+00:09:32.640 --> 00:09:34.640
+aqui o ideal
+
+105
+00:09:34.640 --> 00:09:36.140
+é colocar um tempo maior
+
+106
+00:09:36.140 --> 00:09:37.420
+uns 10 minutos
+
+107
+00:09:37.420 --> 00:09:40.000
+mas eu vou colocar isso para
+
+108
+00:09:40.000 --> 00:09:42.480
+não perder aqui muito
+
+109
+00:09:42.480 --> 00:09:44.040
+tempo na demonstração
+
+110
+00:09:44.040 --> 00:09:48.300
+senão teria que esperar 10 minutos para poder passar para vocês.
+
+111
+00:09:48.800 --> 00:09:51.800
+Ok, então já coloquei aqui a configuração default.
+
+112
+00:09:52.660 --> 00:09:54.580
+Vou criar as rotas filhas,
+
+113
+00:09:55.160 --> 00:09:58.500
+que vai ser aqui os que vão enviar para mim
+
+114
+00:09:58.500 --> 00:10:03.000
+as mensagens separadas ali pelo time.
+
+115
+00:10:03.000 --> 00:10:06.400
+No caso aqui eu vou botar o Receiver
+
+116
+00:10:06.400 --> 00:10:15.720
+Receiver vai ser aqui o alerta database
+
+117
+00:10:15.720 --> 00:10:34.000
+aqui database e aqui eu vou botar com match que é o que tem que bater de valor que vai ser a label de team mongodb
+
+118
+00:11:06.000 --> 00:11:09.460
+também aqui eu vou botar agora alerta mongo db teamwebapi beleza, está ali
+
+119
+00:11:09.460 --> 00:11:11.020
+meu teamwebapi
+
+120
+00:11:11.020 --> 00:11:15.460
+e agora eu vou
+
+121
+00:11:15.460 --> 00:11:18.180
+configurar os meus receivers
+
+122
+00:11:18.180 --> 00:11:21.820
+como eu falei antes, eu posso utilizar
+
+123
+00:11:21.820 --> 00:11:29.660
+várias formas de enviar esses dados e um deles é o uso de web
+
+124
+00:11:29.660 --> 00:11:38.880
+rules que é o envio de do da requisição de um alerta em formato de api para um endpoint que
+
+125
+00:11:38.880 --> 00:11:49.960
+tá esperando receber essa requisição receber esse essa chamada http eu vou utilizar aqui a ferramenta meu amigo
+
+126
+00:11:49.960 --> 00:12:07.000
+moneda bastante interessante que é o pro vou mostrar aqui o https o o pps dois pontos barra tps://pro.tmp
+
+127
+00:12:07.000 --> 00:12:13.040
+Ah, eu tenho que colocar o nome do que eu vou utilizar.
+
+128
+00:12:13.980 --> 00:12:19.180
+Essa ferramenta é legal porque você consegue setar uma URL.
+
+129
+00:12:19.180 --> 00:12:23.120
+Aqui, no caso, eu vou utilizar esse wp-webhook-default,
+
+130
+00:12:23.480 --> 00:12:24.800
+para o caso do default.
+
+131
+00:12:30.000 --> 00:12:34.320
+Eu vou utilizar aqui, no Webhook Default, né? Pro caso do default, eu vou utilizar aqui, no caso pra MongoDB, eu vou, deixa eu duplicar aqui, eu vou só mudar aqui o final,
+
+132
+00:12:36.320 --> 00:12:42.740
+aqui pro caso MongoDB e o outro aqui pra Web API. Opa, ih, fiz
+
+133
+00:12:42.740 --> 00:12:45.400
+besteira
+
+134
+00:12:45.400 --> 00:12:49.940
+deixa eu desfixar aqui peraí
+
+135
+00:12:51.020 --> 00:12:59.720
+duplicar soltar beleza vou duplicar aqui
+
+136
+00:12:59.720 --> 00:13:05.000
+tá eu tenho aqui tanto o default quanto o o MongoDB e o WebAPI
+
+137
+00:13:05.000 --> 00:13:06.500
+O que vai acontecer?
+
+138
+00:13:06.800 --> 00:13:09.240
+Aqui eu vou passar essas URLs
+
+139
+00:13:09.240 --> 00:13:10.980
+Lá na configuração do Prometheus
+
+140
+00:13:10.980 --> 00:13:13.700
+O webhook vai ser disparado
+
+141
+00:13:13.700 --> 00:13:15.440
+E eu vou conseguir ver o body aqui
+
+142
+00:13:15.440 --> 00:13:17.240
+E eu posso limpar aqui
+
+143
+00:13:17.240 --> 00:13:17.900
+Caso eu queira
+
+144
+00:13:17.900 --> 00:13:21.240
+Caso você for utilizar o Puru também
+
+145
+00:13:21.240 --> 00:13:22.880
+É só você mudar aqui
+
+146
+00:13:22.880 --> 00:13:24.000
+Botar, sei lá, teste
+
+147
+00:13:24.000 --> 00:13:28.820
+Aí ele vai criar uma outra URL para você
+
+148
+00:13:28.820 --> 00:13:35.280
+também visualizar é bem legal eu vou colocar o projeto dele aqui embaixo para vocês
+
+149
+00:13:35.280 --> 00:13:48.340
+olharem é bem interessante mas vamos lá agora eu vou voltar aqui colocando o name que eu criei e vou colocar
+
+150
+00:13:48.340 --> 00:13:56.800
+também o webhook config, lembrando posso colocar slack, posso utilizar e-mail, o Prometheus
+
+151
+00:13:56.800 --> 00:14:03.720
+me dá aí uma porrada de opções de canais para utilizar como envio da minha notificação
+
+152
+00:14:03.720 --> 00:14:05.640
+e aqui eu vou utilizar o
+
+153
+00:14:05.640 --> 00:14:12.940
+webhook é o mais simples na minha opinião eu vou já vou copiar aqui botar 3
+
+154
+00:14:12.940 --> 00:14:18.120
+e agora eu vou colocar os nomes que eu coloquei aqui em cima no caso esse vai
+
+155
+00:14:18.120 --> 00:14:46.000
+ser o default esse vai ser o alerta database e esse aqui vai ser... botei alerta mongodb, aqui no caso é alerta web API beleza e agora vou colocar os urls aqui vai ser o depo
+
+156
+00:14:46.000 --> 00:14:55.000
+aqui vai ser o mongdb e aqui vai ser o webapi
+
+157
+00:14:55.000 --> 00:15:11.280
+certo já tem aqui tudo configurado agora falta também mapear esse alerta lá no meu alert manager
+
+158
+00:15:11.280 --> 00:15:16.720
+a primeira coisa vou mapear ele como um volume
+
+159
+00:15:16.720 --> 00:15:28.880
+vou botar ele como um volume aqui deixa eu copiar aqui o yaml para não fazer cagada, é sempre bom
+
+160
+00:15:45.000 --> 00:15:47.380
+alertmanager.yml Beleza.
+
+161
+00:15:47.640 --> 00:15:50.700
+Agora, aqui, eu vou adicionar um command
+
+162
+00:15:50.700 --> 00:15:53.320
+para passar o parameter dele.
+
+163
+00:15:54.280 --> 00:15:56.140
+Onde vai ser o config file?
+
+164
+00:15:58.540 --> 00:16:02.020
+config.file
+
+165
+00:16:02.020 --> 00:16:04.220
+igual
+
+166
+00:16:04.220 --> 00:16:06.700
+Vou passar aqui
+
+167
+00:16:06.700 --> 00:16:08.720
+o diretório de configuração
+
+168
+00:16:08.720 --> 00:16:09.720
+do alert manager
+
+169
+00:16:09.720 --> 00:16:12.760
+certo
+
+170
+00:16:12.760 --> 00:16:13.800
+então agora
+
+171
+00:16:13.800 --> 00:16:16.000
+estou até com esse volume aqui
+
+172
+00:16:16.000 --> 00:16:18.240
+desnecessariamente, deixa eu ver se está aqui
+
+173
+00:16:18.240 --> 00:16:21.620
+ah não, ele está usando
+
+174
+00:16:21.620 --> 00:16:23.460
+tá
+
+175
+00:16:23.460 --> 00:16:33.560
+sem problema agora eu tenho aqui já configurado o meu alerta e me vou só
+
+176
+00:16:33.560 --> 00:16:45.820
+agora atualizar esse cara beleza recriou, vamos conferir aqui
+
+177
+00:16:47.980 --> 00:16:58.120
+dá uma olhada, está carregando, config aqui está certo, mostrando aqui o config
+
+178
+00:16:58.120 --> 00:17:10.200
+beleza, está como ready, tranquilo, agora vamos testar esse cara cara para testar eu vou de novo utilizar aqui aquele meu loop vou
+
+179
+00:17:10.200 --> 00:17:19.120
+executar aqui para ver a quantidade de requisições que ele vai gerar no caso eu tô fazendo aqui a
+
+180
+00:17:19.120 --> 00:17:30.080
+parte de requisições utilizando o o meu cloro aqui e eu tô disparando por uma requisição não tô te falando
+
+181
+00:17:30.080 --> 00:17:36.500
+uma requisição por segunda e não vai disparar o alerta eu entrar aqui no prometeu só tá tudo certo
+
+182
+00:17:36.500 --> 00:17:47.560
+posso até colocar aqui ó e eu tirar aqui um a laitar com 63 e vai aumentar é que eu tô eu tô disparando
+
+183
+00:17:47.560 --> 00:17:53.200
+aqui ainda ele tá pegando antes de um minuto e vai pegar em 90 mais ou menos
+
+184
+00:17:53.200 --> 00:18:08.000
+e vai estabilizar e também o meu meu beijo aqui o meu comando
+
+185
+00:18:08.000 --> 00:18:14.820
+o país ficar e vou botar aqui pra meio segundo 0.5
+
+186
+00:18:14.820 --> 00:18:17.820
+vou disparar
+
+187
+00:18:30.560 --> 00:18:39.200
+vai começar a disparar para mim vários agora aumentando aqui o valor vamos dar uma olhada nos alertas em algum momento esse cara vai mudar
+
+188
+00:18:39.200 --> 00:18:46.900
+vai começar a mudar já mudou se eu fizer aqui um refresh ele estava com 1
+
+189
+00:18:46.900 --> 00:18:48.640
+daqui a pouco ele vai entrar em
+
+190
+00:18:48.640 --> 00:18:49.480
+Pending aqui
+
+191
+00:18:49.480 --> 00:18:52.980
+entrou em modo Pending
+
+192
+00:18:52.980 --> 00:18:54.500
+porque
+
+193
+00:18:54.500 --> 00:18:56.640
+passou, o valor está 1.23
+
+194
+00:18:57.660 --> 00:18:58.900
+em algum
+
+195
+00:18:58.900 --> 00:19:00.640
+momento, passando os 30 segundos
+
+196
+00:19:01.160 --> 00:19:02.640
+ele vai disparar
+
+197
+00:19:03.200 --> 00:19:03.800
+inclusive
+
+198
+00:19:03.800 --> 00:19:10.020
+o MongoDB Alert também entrou porque eu botei e o valor está maior
+
+199
+00:19:10.020 --> 00:19:19.840
+está maior que 15 0.17 em algum momento ele vai ser disparado a API já disparou aqui o alerta
+
+200
+00:19:19.840 --> 00:19:25.380
+já disparou o alerta lá para o Alert Manager. E o MongoDB também.
+
+201
+00:19:27.200 --> 00:19:27.720
+Vamos dar uma olhada aqui no Alert Manager.
+
+202
+00:19:32.280 --> 00:19:37.800
+Aqui, eu tenho os dois alertas sendo disparados. Se eu olhar aqui o CRU, a Webhook, o default está normal, não tem nada.
+
+203
+00:19:38.140 --> 00:19:39.960
+O MongoDB já tem.
+
+204
+00:19:40.740 --> 00:19:45.140
+E você nota que ele ainda está disparando alerta.
+
+205
+00:19:45.260 --> 00:19:46.960
+Ainda está disparando alerta.
+
+206
+00:19:47.040 --> 00:19:49.960
+Só que eu ainda não recebi outra notificação.
+
+207
+00:19:50.100 --> 00:19:50.500
+Por quê?
+
+208
+00:19:50.800 --> 00:19:53.080
+Porque eu botei aqui em intervalo de um minuto.
+
+209
+00:19:53.400 --> 00:19:56.680
+Daqui a um minuto, mais ou menos, eu vou receber outra alerta.
+
+210
+00:19:57.120 --> 00:19:58.620
+Mas vamos dar uma olhada aqui no body.
+
+211
+00:19:59.680 --> 00:20:00.000
+Aqui.
+
+212
+00:20:00.680 --> 00:20:03.480
+No body, eu recebo aqui a descrição.
+
+213
+00:20:09.880 --> 00:20:13.640
+Aqui. Com a instância que eu coloquei lá com o template e aqui eu tenho o título, muitas consultas
+
+214
+00:20:13.640 --> 00:20:16.520
+se eu for agora na web API
+
+215
+00:20:16.520 --> 00:20:18.460
+ele me mostra aqui também
+
+216
+00:20:18.460 --> 00:20:21.160
+número alto, aqui no caso
+
+217
+00:20:21.160 --> 00:20:25.400
+cadê o alert, cadê, pera aí aqui a descrição, está com o alertinha? Cadê? Pera aí.
+
+218
+00:20:25.980 --> 00:20:29.880
+Aqui, a descrição está com um número alto de acessos.
+
+219
+00:20:30.520 --> 00:20:35.000
+E aqui o título, número alto de acessos.
+
+220
+00:20:36.760 --> 00:20:37.400
+Certo?
+
+221
+00:20:38.540 --> 00:20:40.060
+Então, aqui, cadê?
+
+222
+00:20:40.220 --> 00:20:46.460
+Aqui, o número está aqui aqui com a quantidade de segundos, então aqui eu recebo
+
+223
+00:20:46.460 --> 00:20:47.800
+o meu template
+
+224
+00:20:47.800 --> 00:20:50.540
+de notificação
+
+225
+00:20:50.540 --> 00:20:53.580
+inclusive
+
+226
+00:20:53.580 --> 00:20:55.780
+tem um erro aqui
+
+227
+00:20:55.780 --> 00:20:57.720
+eu coloquei a descrição
+
+228
+00:20:57.720 --> 00:20:59.920
+aqui ele não tá mostrando qual é
+
+229
+00:20:59.920 --> 00:21:02.060
+por quê? porque provavelmente
+
+230
+00:21:02.060 --> 00:21:03.320
+a query tá errada
+
+231
+00:21:03.320 --> 00:21:08.060
+ele não tá mostrando aqui a instância.
+
+232
+00:21:08.320 --> 00:21:16.160
+Então, eu tenho que colocar aqui, by instance.
+
+233
+00:21:16.160 --> 00:21:16.640
+Instance.
+
+234
+00:21:20.460 --> 00:21:29.060
+Agora sim, eu tenho que acertar lá a minha minha configuração a do blues
+
+235
+00:21:29.060 --> 00:22:06.220
+meu prometeu deixa eu voltar aqui meu prometeu aqui botar aqui certo um doc ontem o doc ontem rs está aqui, cadê, cadê, cadê, está aqui docker container rm
+
+236
+00:22:06.220 --> 00:22:07.260
+menos f
+
+237
+00:22:07.260 --> 00:22:09.640
+certo
+
+238
+00:22:09.640 --> 00:22:12.560
+matei aqui o prometeus, vamos recarregar ele
+
+239
+00:22:12.560 --> 00:22:14.440
+ele vai
+
+240
+00:22:14.440 --> 00:22:15.820
+recriar o prometeus
+
+241
+00:22:15.820 --> 00:22:18.340
+vai passar por todo o processo
+
+242
+00:22:18.340 --> 00:22:19.200
+novamente
+
+243
+00:22:19.200 --> 00:22:22.400
+cadê, está aqui de novo
+
+244
+00:22:22.400 --> 00:22:24.520
+mas eu não parei aqui a requisição
+
+245
+00:22:24.520 --> 00:22:27.060
+ele está disparando, daqui a pouco ele vai mudar de novo
+
+246
+00:22:27.060 --> 00:22:34.760
+e se eu olhar aqui no alert manager, eu consigo inclusive silenciar ou inibir aqui
+
+247
+00:22:34.760 --> 00:22:48.220
+baseado nas regras que eu coloco aqui, se eu quiser, baseado nesses alertas aqui que eu fiz eu consigo adicionar aqui para silenciar
+
+248
+00:22:48.220 --> 00:22:54.340
+eu posso colocar o filtro aqui a mesma coisa alert name botar aqui o nome do alerta
+
+249
+00:22:54.340 --> 00:23:00.640
+ele vai silenciar vai ficar um tempo sem enviar alerta mas eu não vou fazer isso aqui não
+
+250
+00:23:00.640 --> 00:23:03.740
+deixa eu só ver se ele já voltou aqui
+
+251
+00:23:06.000 --> 00:23:11.000
+então deixa eu só ver se ele já voltou aqui não ainda tá aqui no período coletando
+
+252
+00:23:11.000 --> 00:23:15.000
+vamos ver como é que tá o valor aqui
+
+253
+00:23:15.000 --> 00:23:19.000
+aí não carregou o correto
+
+254
+00:23:19.000 --> 00:23:21.000
+ah não carregou
+
+255
+00:23:21.000 --> 00:23:23.000
+ok bota para cá
+
+256
+00:23:23.000 --> 00:23:29.840
+ah já entrou em modo pending, vamos ver aqui, vamos ver disparando
+
+257
+00:23:34.040 --> 00:23:40.940
+ainda tá, passar aqui uns 30 segundos, vamos ver aqui o MongoDB, aqui o MongoDB me mandou uma
+
+258
+00:23:40.940 --> 00:23:45.000
+porrada porque tinha passado aquele período de um minuto
+
+259
+00:23:45.000 --> 00:23:51.440
+vamos ver aqui novamente aí tinha mandado também alguns
+
+260
+00:23:51.440 --> 00:23:58.900
+vamos ver se já disparou agora disparou vamos ver aqui aqui o body está aqui em cima
+
+261
+00:23:58.900 --> 00:24:07.800
+vamos ver aqui descrição está com número cadê cadê cadê cadê descrição está com um número
+
+262
+00:24:07.800 --> 00:24:14.500
+alto de acesso então é assim que eu consigo fazer a configuração dos meus alertas
+

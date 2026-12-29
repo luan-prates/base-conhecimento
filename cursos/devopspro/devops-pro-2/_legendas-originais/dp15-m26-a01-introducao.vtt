@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.740
+Para trabalhar com o traffic no Kubernetes, eu vou utilizar ele como um Ingress Controller,
+
+2
+00:00:05.960 --> 00:00:12.440
+porque ele vai ser o meio de acesso externo aos meus serviços dentro do Kubernetes.
+
+3
+00:00:12.440 --> 00:00:21.480
+Mas um pouquinho diferente do Nginx Ingress Controller, o traffic adiciona alguns recursos a mais,
+
+4
+00:00:21.540 --> 00:00:25.680
+como eu falei anteriormente, middleware, configuração de route.
+
+5
+00:00:26.460 --> 00:00:30.500
+E para isso, o objeto ingress do Kubernetes
+
+6
+00:00:30.500 --> 00:00:33.020
+não atende tudo que eu preciso.
+
+7
+00:00:33.020 --> 00:00:36.240
+Até dá para trabalhar com ele, utilizando o ingress.
+
+8
+00:00:36.620 --> 00:00:40.920
+Mas existe ali a necessidade de colocar muitas annotations.
+
+9
+00:00:41.160 --> 00:00:48.180
+Fica um processo mais ruim de trabalhar. não é legal, fica muito complexo.
+
+10
+00:00:48.480 --> 00:00:55.180
+Então, para isso, o Traffic tem alguns Custom Resource Definitions, alguns novos objetos
+
+11
+00:00:55.180 --> 00:01:01.460
+criados especificamente para o Traffic, onde eu consigo configurar as rotas e os middles
+
+12
+00:01:01.460 --> 00:01:04.600
+corretamente no meu Ingress com o Traffic.
+
+13
+00:01:04.600 --> 00:01:05.100
+E a gente vai fazer a instalação de tudo isso nesse momento, a gente não vai pensar as rotas e os mirrors corretamente no meu Ingress com Traffic.
+
+14
+00:01:08.300 --> 00:01:08.420
+E a gente vai fazer a instalação de tudo isso nesse momento.
+
+15
+00:01:11.780 --> 00:01:12.600
+A gente não vai pensar agora na configuração, vamos fazer a instalação.
+
+16
+00:01:15.280 --> 00:01:19.220
+E para instalar, nós vamos utilizar o Helm. Eu vou pegar aqui, eu vou deixar até eu abrir um site.
+
+17
+00:01:19.760 --> 00:01:25.620
+Nós vamos entrar aqui no Artifact, para dar uma olhada no no tráfego
+
+18
+00:01:27.940 --> 00:01:36.680
+o tráfego nós vamos utilizar esse aqui ó da tráfego que leves aqui eu tenho toda documentação
+
+19
+00:01:36.680 --> 00:01:46.760
+de instalação explica direitinho inclusive como colocar um dashboard mas a gente não vai fazer isso agora vamos só focar na instalação e para
+
+20
+00:01:46.760 --> 00:01:53.300
+instalar eu tenho que pegar aqui ó adicionar esse repositório no meu no meu
+
+21
+00:01:53.300 --> 00:01:59.720
+real olhar aqui ó realmente é a puliche não tem nada não tem aqui nenhum
+
+22
+00:01:59.720 --> 00:02:10.080
+repositório eu vou pegar o repositório deixa cop copiar aqui colo adicionei aqui beleza num
+
+23
+00:02:10.080 --> 00:02:19.500
+realmente Apple update ele vai pegar para mim ó já pegou aqui tudo que eu preciso na atualização
+
+24
+00:02:19.500 --> 00:02:27.920
+lá dos meus repositórios e agora eu preciso pegar o velho se eu pegar o velho desse chart eu vou utilizar
+
+25
+00:02:27.920 --> 00:02:34.100
+para poder ver as customizações que eu posso fazer customizar alguma coisa então para isso
+
+26
+00:02:34.100 --> 00:02:52.820
+eu vou executar aqui ó o realme o show values e vou pegar aqui o o nome do chart que no caso vai ser o traffic barra traffic
+
+27
+00:02:52.820 --> 00:03:08.240
+executo aqui, já vai me mostrar mas agora eu quero salvar isso em um y e a beleza só vou aqui para mim vamos dar uma olhada deixar aqui por enquanto
+
+28
+00:03:08.240 --> 00:03:18.240
+e aqui eu tenho as configurações que eu quero aqui o suda pode tá enable quantidade de réplicas
+
+29
+00:03:18.240 --> 00:03:48.360
+quanto seu tem algum volume adicional no caso não vou ter Ingress Class, se vai ser o padrão ou se não vai, aqui, ó, se vai ser padrão ou se não vai, ele vai fazer, vai ver aqui, ó, se vai adicionar o Pilot, a gente não vai falar sobre o Pilot aqui, então vou deixar dessa forma, aqui, ó, Ingress Route, aqui, ó, é onde eu consigo configurar os providers que ele vai utilizar,
+
+30
+00:03:48.560 --> 00:03:54.000
+aqui ó, no caso, Kubernetes CRD, quer dizer que eu vou utilizar o Custom Resource Definition,
+
+31
+00:03:54.100 --> 00:04:01.320
+que o Traffic gera aqui para que eu faça a configuração, ou utilizar aqui o Kubernetes Ingress.
+
+32
+00:04:01.480 --> 00:04:05.820
+Como eu falei, também dá para você trabalhar com o objeto em inglês e
+
+33
+00:04:05.820 --> 00:04:13.140
+adicionar as features via a notícia não recomendo tá recomendo que vocês
+
+34
+00:04:13.140 --> 00:04:18.600
+utilizem o curso de definição que inclusive vai ser abordagem que eu vou
+
+35
+00:04:18.600 --> 00:04:27.380
+utilizar aqui no curso e é o que eu recomendo no caso do tráfego se não fica muito complexo
+
+36
+00:04:27.380 --> 00:04:34.580
+trabalhar com ingress beleza aqui tudo certinho a princípio eu não vou alterar
+
+37
+00:04:34.580 --> 00:04:43.820
+aqui não vou adicionar nada vou utilizar o velho is the full então vou fazer a
+
+38
+00:04:43.820 --> 00:04:47.980
+instalação agora mas antes de fazer a instalação do traffic
+
+39
+00:04:47.980 --> 00:04:52.540
+utilizando o Helm, eu vou criar um namespace para ele, porque a gente já sabe que é uma
+
+40
+00:04:52.540 --> 00:04:57.280
+boa prática criar um namespace para os seus componentes, para as suas aplicações
+
+41
+00:04:57.280 --> 00:05:02.940
+individualmente e como o traffic é um elemento individual, ele é o meu
+
+42
+00:05:02.940 --> 00:05:06.960
+ingress controller, faz sentido eu ter um namespace para ele.
+
+43
+00:05:06.960 --> 00:05:18.740
+Então vamos criar aqui, utilizando kubectl, create namespace traffic system.
+
+44
+00:05:20.260 --> 00:05:26.540
+Tá lá, beleza, criado, vem aqui kubectl get namespace
+
+45
+00:05:28.520 --> 00:05:36.140
+aqui ó funcionando aqui ó o traffic system tranquilo agora eu vou fazer a instalação
+
+46
+00:05:36.140 --> 00:05:46.880
+eu vou utilizar aqui o Helm upgrade já vou explicar porque que eu vou utilizar o upgrade vou utilizar o upgrade install
+
+47
+00:05:46.880 --> 00:06:17.340
+vou botar aqui menos menos install botar trafficego botar aqui o nem espécie no caso é seu tráfego tem como não mudei nada
+
+48
+00:06:17.340 --> 00:06:26.420
+ali no meu velhos eu vou colocar aqui sem velhos eu só peguei ali para a gente dar uma olhada vou deixar dessa forma aqui não tem
+
+49
+00:06:26.420 --> 00:06:32.540
+problema tá tranquilo porque que eu utilizei aqui o upgrade e coloquei essa freg aqui em
+
+50
+00:06:32.540 --> 00:06:40.220
+Stall porque dessa forma ele ou vai fazer o upgrade vai executar o upgrade caso já
+
+51
+00:06:40.220 --> 00:06:48.340
+exista uma release aqui chamada traffic e caso não tenha eu passei essa flag ele vai fazer a
+
+52
+00:06:48.340 --> 00:06:56.200
+instalação então ele ou atualiza ou instala tá ah Fabrício pô mas esse é melhor do que o install
+
+53
+00:06:56.200 --> 00:07:09.540
+depende do que você vai fazer eu só coloquei aqui para você ver que tem essa opção também tá então executa aqui ele já diz ali ó ele diz não existe então ele vai fazer
+
+54
+00:07:09.540 --> 00:07:16.380
+instalação e agora ele vai instalar para mim o traffic tá lá ó beleza instalou vamos dar uma
+
+55
+00:07:16.380 --> 00:07:28.760
+olhada aqui nos elementos kubectl getall namespace traffic system e eu escrevi errado aqui, peraí.
+
+56
+00:07:30.080 --> 00:07:30.920
+Traffic
+
+57
+00:07:30.920 --> 00:07:37.200
+Tá lá, ó. Tudo rodando aqui, certinho.
+
+58
+00:07:37.700 --> 00:07:39.980
+Inclusive eu já tenho aqui o external IP.
+
+59
+00:07:39.980 --> 00:07:45.440
+No caso aqui, se eu pegar essa URL e tentar acessar
+
+60
+00:07:45.440 --> 00:07:51.540
+eu tenho um retorno aqui de página 404
+
+61
+00:07:51.540 --> 00:07:54.040
+que a página não foi encontrada
+
+62
+00:07:54.040 --> 00:07:55.760
+é claro que ela não foi encontrada
+
+63
+00:07:55.760 --> 00:07:57.480
+porque eu ainda não configurei nada
+
+64
+00:07:57.480 --> 00:07:59.920
+não tem nem aplicação no ar, só tem o meu traffic
+
+65
+00:07:59.920 --> 00:08:03.460
+mas eu vou utilizar um domínio aqui
+
+66
+00:08:03.460 --> 00:08:07.140
+porque eu estou trabalhando agora com resolução de nomes
+
+67
+00:08:07.140 --> 00:08:10.780
+Vou resolver lá meu host para poder fazer o redirecionamento
+
+68
+00:08:10.780 --> 00:08:12.760
+Então para fazer isso
+
+69
+00:08:12.760 --> 00:08:15.520
+Eu vou ter que registrar o meu domínio
+
+70
+00:08:15.520 --> 00:08:18.420
+Apontando para esse IP lá na configuração de DNS
+
+71
+00:08:18.420 --> 00:08:20.480
+Eu vou fazer isso agora
+
+72
+00:08:20.480 --> 00:08:22.760
+Deixa eu só acessar aqui a minha conta
+
+73
+00:08:22.760 --> 00:08:26.180
+E fazer essa alteração já alterei
+
+74
+00:08:26.180 --> 00:08:33.080
+ali o redirecionamento psip no caso eu tenho um domínio que pertence a mim no
+
+75
+00:08:33.080 --> 00:08:38.660
+caso veronete.net caso você não tenha você pode criar um domínio da sua
+
+76
+00:08:38.660 --> 00:08:43.940
+cabeça e registrar lá no seu arquivo host local da sua máquina só que só vai
+
+77
+00:08:43.940 --> 00:08:45.820
+funcionar na sua máquina o
+
+78
+00:08:45.820 --> 00:08:51.700
+acesso você não vai conseguir acessar de outros lugares é sempre legal ter um domínio aí com seu
+
+79
+00:08:51.700 --> 00:09:07.960
+nome ponto com.br. Net vale a pena para fazer esses testes Ok eu vou abrir aqui ó na aba anônima, veronese.net, olha lá, ele está com o mesmo resultado, por quê? Porque ele está
+
+80
+00:09:07.960 --> 00:09:15.080
+direcionando para esse IP, eu estou redirecionando lá o ingress controller do traffic no meu cluster
+
+81
+00:09:15.080 --> 00:09:22.900
+Kubernetes, então a instalação está certa, já está funcionando e agora eu preciso partir para a configuração.
+

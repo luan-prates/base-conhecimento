@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.320
+Então agora vamos criar na prática aqui a nossa VNet e também uma subnet para a gente começar a utilizar máquinas virtuais e colocar aqui algo para rodar.
+
+2
+00:00:12.700 --> 00:00:18.820
+Então vamos lá, eu vou compartilhar aqui a minha tela e aqui a gente vai utilizar o Terraform.
+
+3
+00:00:18.920 --> 00:00:26.720
+A melhor forma de criar os seus recursos na nuvem é utilizando o Terraform porque você declara com código, não precisa se preocupar com interface,
+
+4
+00:00:27.040 --> 00:00:29.220
+então a gente vai fazer aqui dessa forma.
+
+5
+00:00:29.860 --> 00:00:36.020
+Para trabalhar com o Terraform, eu preciso utilizar o meu provider,
+
+6
+00:00:36.120 --> 00:00:40.440
+o provider que vai fazer a comunicação com o Cloud Provider.
+
+7
+00:00:40.440 --> 00:00:44.740
+Como a gente está trabalhando com o Azure, a gente vai utilizar o provider do Azure.
+
+8
+00:00:44.880 --> 00:00:53.140
+Eu vou colocar aí embaixo o link do provider do Azure, mas se você vir aqui em Terraform Registro,
+
+9
+00:00:53.220 --> 00:00:59.880
+você consegue ver aqui o provider do Azure como a gente já fez no capítulo anterior.
+
+10
+00:01:00.420 --> 00:01:28.840
+Então, a autenticação que eu vou utilizar aqui vai ser com o Azure CLI, com o Azure CLI, porque é a forma mais simples aqui, ambiente de estudo, mas você pode utilizar o Service Principal sem problema nenhum. E a gente vai fazer a configuração inicial. Eu vou utilizar aqui a colinha do Terraform, da documentação.
+
+11
+00:01:29.300 --> 00:01:34.520
+Vou abrir aqui o meu VS Code e vou começar aqui o meu projeto.
+
+12
+00:01:35.120 --> 00:01:38.080
+Aqui ele já abriu na minha outra tela.
+
+13
+00:01:38.840 --> 00:01:39.920
+Deixa eu puxar para cá.
+
+14
+00:01:40.460 --> 00:01:41.860
+Vou aumentar aqui um pouquinho.
+
+15
+00:01:42.020 --> 00:01:42.940
+Deixa eu ver aqui o zoom.
+
+16
+00:01:43.200 --> 00:01:43.760
+Beleza.
+
+17
+00:01:44.180 --> 00:01:48.520
+Vou criar aqui o meu arquivo main.tf, certo?
+
+18
+00:01:48.900 --> 00:01:58.580
+E aí vou colocar aqui o meu provider inicial, a parte inicial do Terraform Serings e também do provider.
+
+19
+00:01:58.580 --> 00:02:04.840
+De novo, se você não entendeu aqui a estrutura do Terraform, os blocos de código,
+
+20
+00:02:10.080 --> 00:02:17.960
+entendeu aqui a estrutura do Terraform, os blocos de código, eu recomendo que você, antes de assistir essas aulas, assista o curso de Terraform. Ele é base para você começar a trabalhar aqui com o Azure utilizando o Terraform.
+
+21
+00:02:18.360 --> 00:02:24.820
+Então, beleza, vou colocar aqui o meu provider, vou botar aqui as minhas features, certo?
+
+22
+00:02:27.680 --> 00:02:34.260
+aqui o meu provider vou botar aqui as minhas features certo e vou deixar aqui vazio e como eu tenho mais de um subscription ID eu preciso definir o meu subscription ID e para saber
+
+23
+00:02:34.260 --> 00:02:50.080
+qual subscription eu vou utilizar eu vou vir aqui no terminal e vou executar aqui o comando para listar as minhas subscriptions que é o az account list e vou botar
+
+24
+00:02:50.080 --> 00:03:02.020
+aqui o output como table certo executo aqui ele vai estar para mim no caso eu tenho uso pessoal
+
+25
+00:03:02.020 --> 00:03:06.120
+e eu tenho aqui a assinatura do Visual Studio Enterprise diminuir
+
+26
+00:03:06.120 --> 00:03:13.860
+aqui só para você visualizar melhor aqui ó eu tenho a primeira uso pessoal tem aqui a assinatura
+
+27
+00:03:13.860 --> 00:03:26.320
+do Visual Studio Enterprise e eu vou utilizar aqui essa subscription ID como eu fiz no capítulo anterior. Então, eu vou pegar aqui esse valor, certo?
+
+28
+00:03:27.100 --> 00:03:32.520
+E vou colocar aqui no meu terraform.
+
+29
+00:03:32.620 --> 00:03:33.160
+Vou botar aqui.
+
+30
+00:03:33.460 --> 00:03:37.120
+Eu posso, inclusive, colocar como uma variable.
+
+31
+00:03:37.280 --> 00:03:37.940
+Vamos fazer isso.
+
+32
+00:03:37.980 --> 00:03:39.700
+Vamos seguir aqui boas práticas
+
+33
+00:03:39.700 --> 00:03:43.140
+e colocar aqui a variables,
+
+34
+00:03:43.780 --> 00:03:46.680
+o meu arquivo variables, para organizar o meu código,
+
+35
+00:03:47.100 --> 00:03:53.420
+e aqui eu vou criar uma variable que eu vou chamar de subscription ID, certo?
+
+36
+00:03:53.420 --> 00:03:58.260
+E aí eu só vou para facilitar aqui, eu já vou colocar um default value,
+
+37
+00:03:58.380 --> 00:04:01.440
+para não ter que criar aqui um terraform de tf vars,
+
+38
+00:04:01.940 --> 00:04:27.580
+então já coloco aqui, beleza, e aí eu já pego da minha variable, certo? Vamos começar a utilizar algumas boas práticas, então beleza, consegui fazer aqui a configuração inicial, onde eu seto o terraform-settings, o provider, e agora, antes de criar a minha subnet, a minha rede, a minha vnet,
+
+39
+00:04:28.040 --> 00:04:33.840
+eu preciso criar o resource group, que com o resource group eu vou fazer a organização
+
+40
+00:04:33.840 --> 00:04:36.480
+dos meus recursos no Azure.
+
+41
+00:04:36.920 --> 00:04:41.140
+Então qualquer componente, qualquer elemento, serviço que eu vou criar no Azure
+
+42
+00:04:41.140 --> 00:04:52.480
+eu tenho que vincular a um Resource Group. Então, para criar o Resource Group, eu vou vir aqui na documentação e vou procurar Resource Group.
+
+43
+00:04:52.900 --> 00:04:53.240
+Certo?
+
+44
+00:04:53.560 --> 00:04:57.500
+E a gente vai ter aqui o Azure RM Resource Group.
+
+45
+00:04:58.000 --> 00:04:58.320
+Certo?
+
+46
+00:04:58.320 --> 00:05:01.100
+E aí, eu tenho aqui o exemplo.
+
+47
+00:05:01.980 --> 00:05:02.320
+Certo?
+
+48
+00:05:02.420 --> 00:05:04.080
+Porque a gente pode utilizar.
+
+49
+00:05:04.280 --> 00:05:08.880
+Então, eu já venho aqui, aqui coloca aqui embaixo ó isso esse grupo
+
+50
+00:05:08.880 --> 00:05:15.780
+e aí eu vou só mudar aqui o nome vou botar aqui meu é isso esse grupo certo E aí aqui eu vou
+
+51
+00:05:15.780 --> 00:05:25.840
+colocar aula isso esse grupo vou mudar a localização aqui também para utilizar o Ist, o S. Por quê? Porque é
+
+52
+00:05:25.840 --> 00:05:28.000
+uma das regiões mais baratas.
+
+53
+00:05:28.240 --> 00:05:30.120
+Então, aqui é o meu ambiente
+
+54
+00:05:30.120 --> 00:05:32.300
+de estudo, meu ambiente de teste.
+
+55
+00:05:32.640 --> 00:05:34.380
+Eu vou utilizar uma região
+
+56
+00:05:34.380 --> 00:05:36.300
+que seja barata.
+
+57
+00:05:36.540 --> 00:05:37.800
+Ah, vou colocar em produção,
+
+58
+00:05:38.120 --> 00:05:39.860
+vou colocar para rodar na minha empresa,
+
+59
+00:05:40.000 --> 00:05:42.180
+vou botar aqui o projeto da minha equipe para rodar.
+
+60
+00:05:42.180 --> 00:05:44.700
+A linha com a sua equipe,
+
+61
+00:05:44.860 --> 00:05:46.640
+com a equipe de arquitetura,
+
+62
+00:05:46.740 --> 00:05:52.320
+ou quem é responsável por isso, em qual região vai ser executado.
+
+63
+00:05:52.320 --> 00:05:55.480
+Se você que vai decidir, escolha sabiamente.
+
+64
+00:05:55.600 --> 00:05:58.460
+Você tem que levar em consideração localização,
+
+65
+00:05:58.800 --> 00:06:03.020
+se a sua solução precisa rodar no Brasil e tudo mais.
+
+66
+00:06:03.520 --> 00:06:06.980
+Então, você pode utilizar aqui qualquer localização.
+
+67
+00:06:07.240 --> 00:06:13.980
+De novo, só para relembrar aqui, caso você queira ver as localizações disponíveis,
+
+68
+00:06:14.340 --> 00:06:21.780
+você pode executar aqui o az account list locations, certo?
+
+69
+00:06:21.780 --> 00:06:24.160
+E aí, de novo, output.
+
+70
+00:06:30.680 --> 00:06:38.480
+locations certo E aí de novo ao tipo último botar aqui table E aí vai aparecer aqui as localizações inclusive a localização que a gente tá usando aqui que é o East o s beleza bom legal vamos lá
+
+71
+00:06:38.480 --> 00:06:47.620
+vamos voltar aqui criado o meu resource Group melhor declarado aqui o meu resource group eu posso testar verificar
+
+72
+00:06:47.620 --> 00:06:53.880
+aqui se tá tudo se comunicando corretamente se tá tudo certo e ver se ele vai criar esse
+
+73
+00:06:53.880 --> 00:07:01.480
+resource group assim eu testo autenticação eu testo aqui é o meu subscription ID se tá correto
+
+74
+00:07:01.480 --> 00:07:05.700
+né eu valido aqui você tá funcionando. Então vamos lá, vamos fazer esse teste aqui inicial.
+
+75
+00:07:05.700 --> 00:07:12.700
+Vou executar aqui o Terraform init, para poder baixar aqui os plugins.
+
+76
+00:07:13.200 --> 00:07:15.700
+Ele já vai baixar tudo para cá, certo?
+
+77
+00:07:16.080 --> 00:07:20.120
+E agora eu vou executar aqui o Terraform apply.
+
+78
+00:07:20.680 --> 00:07:27.740
+Executo, ele vai criar aqui primeiro o plano de execução para mostrar e o que vai ser criado
+
+79
+00:07:27.740 --> 00:07:35.240
+a lá então já como se comunicou com o Claudio provar ele tudo mais e aqui no caso eu vou ver
+
+80
+00:07:35.240 --> 00:07:47.440
+aqui e vou botar um e as vou executar aqui para ele criar para mim esses recursos ou melhor esse recurso que vai ser o meu isso esse grupo então
+
+81
+00:07:47.440 --> 00:07:55.480
+ele vai criar aqui leva um tempinho eu depois posso conferir aqui no égio deixa até abrir aqui
+
+82
+00:07:55.480 --> 00:08:02.540
+o meu painel para a gente visualizar lá e já criou eu posso ver aqui agora no meu painel do
+
+83
+00:08:02.540 --> 00:08:07.560
+égio e verificar aqui isso esse, vou botar para filtrar aqui pela
+
+84
+00:08:07.560 --> 00:08:14.880
+minha subscription, está aqui, ele criou o aula RG, o meu aula resource group. Então funcionou,
+
+85
+00:08:14.880 --> 00:08:25.920
+beleza, vamos continuar aqui com os outros elementos. Vamos criar aqui agora a minha rede virtual, a minha VNet. Então, para isso,
+
+86
+00:08:26.360 --> 00:08:28.040
+eu vou vir aqui na documentação
+
+87
+00:08:28.040 --> 00:08:29.640
+para a gente ver aqui como
+
+88
+00:08:29.640 --> 00:08:32.040
+se cria e vou procurar aqui
+
+89
+00:08:32.040 --> 00:08:33.160
+o Virtual
+
+90
+00:08:33.160 --> 00:08:36.020
+Network, que vai ser
+
+91
+00:08:36.020 --> 00:08:37.400
+a minha VNet.
+
+92
+00:08:38.200 --> 00:08:40.360
+Então, aqui eu tenho
+
+93
+00:08:40.360 --> 00:08:41.480
+aqui, é o
+
+94
+00:08:41.480 --> 00:08:44.220
+VRM Virtual Network.
+
+95
+00:08:44.660 --> 00:08:51.800
+E aí, aqui eu vou ter a estrutura inicial para criar a minha VNet, a minha virtual network.
+
+96
+00:08:51.920 --> 00:08:58.800
+Inclusive, ele já solta aqui um spoiler de como utilizar a security group, como declarar a subnet.
+
+97
+00:08:59.260 --> 00:09:04.880
+Mas aqui eu vou utilizar só a estrutura inicial, tá?
+
+98
+00:09:07.320 --> 00:09:07.440
+E aí depois a gente vai criar os outros recursos.
+
+99
+00:09:10.700 --> 00:09:11.500
+Então eu vou pegar esse bloco aqui menor.
+
+100
+00:09:12.860 --> 00:09:18.280
+Vou colar aqui. E já vou colocar aqui minha Vnet.
+
+101
+00:09:18.780 --> 00:09:19.280
+Certo?
+
+102
+00:09:19.800 --> 00:09:22.660
+E aqui eu vou colocar o nome da minha rede.
+
+103
+00:09:22.800 --> 00:09:28.840
+Vou definir aqui a minha aula Vnet.
+
+104
+00:09:29.440 --> 00:09:30.520
+Vou botar aqui Vnet.
+
+105
+00:09:31.300 --> 00:09:34.680
+A localização e o resource group que eu vou utilizar.
+
+106
+00:09:35.080 --> 00:09:40.440
+Eu vou pegar aqui já do resource group que eu declarei.
+
+107
+00:09:40.720 --> 00:09:42.040
+Que eu tenho aqui declarado.
+
+108
+00:09:42.140 --> 00:09:43.440
+Só vou trocar aqui o nome.
+
+109
+00:09:43.680 --> 00:09:45.740
+Não é example, é o meu RG.
+
+110
+00:09:46.200 --> 00:09:48.120
+Pô, Fabrício, mas como é que você está fazendo isso?
+
+111
+00:09:48.200 --> 00:09:52.640
+Eu consigo pegar os valores de um resource e vincular em outro?
+
+112
+00:09:52.640 --> 00:09:53.400
+Sim.
+
+113
+00:09:53.640 --> 00:10:00.000
+Se você tem dificuldade aqui nessa parte, a aula de terraform eu mostro como fazer isso.
+
+114
+00:10:00.100 --> 00:10:00.520
+Beleza?
+
+115
+00:10:01.260 --> 00:10:01.740
+Legal.
+
+116
+00:10:02.180 --> 00:10:03.780
+Então, declarei aqui.
+
+117
+00:10:04.400 --> 00:10:14.440
+Aqui eu vou utilizar o nome que eu defini, a localização, o resource group name e aqui o address space.
+
+118
+00:10:14.720 --> 00:10:23.860
+O address space é exatamente o CIDR block, o bloco de endereços que eu vou utilizar aqui para a minha rede.
+
+119
+00:10:27.760 --> 00:10:34.460
+bloco de endereços que eu vou utilizar aqui para minha rede lembrando quando eu utilizo aqui o CIDER block dessa forma eu tô definindo que esses dois números iniciais quando eu tô trabalhando
+
+120
+00:10:34.460 --> 00:10:45.320
+aqui com 16 bits eu tô definindo que esses dois números aqui iniciais o 10 e o zero, vão representar a minha rede. Daqui em diante,
+
+121
+00:10:45.560 --> 00:10:47.560
+esses dois outros números,
+
+122
+00:10:47.860 --> 00:10:49.980
+vão ser os meus endereços físicos,
+
+123
+00:10:50.080 --> 00:10:51.720
+vão ser as minhas máquinas virtuais,
+
+124
+00:10:51.840 --> 00:10:53.440
+vão ser as minhas instâncias.
+
+125
+00:10:53.960 --> 00:10:54.960
+Então, beleza.
+
+126
+00:10:56.020 --> 00:10:58.100
+Eu vou... Aqui o DNS server,
+
+127
+00:10:58.100 --> 00:10:59.860
+eu vou trabalhar com o default,
+
+128
+00:11:00.160 --> 00:11:02.320
+eu vou deixar aqui realmente o default,
+
+129
+00:11:02.840 --> 00:11:04.100
+e vamos ver agora,
+
+130
+00:11:04.600 --> 00:11:07.460
+vamos criar aqui essa minha rede.
+
+131
+00:11:07.460 --> 00:11:14.400
+Vamos vir aqui, terraform, apply, vamos ver aqui o plano de execução.
+
+132
+00:11:16.840 --> 00:11:23.240
+Ele vai verificar lá o meu estado atual e vai ver o que vai ser alterado.
+
+133
+00:11:23.540 --> 00:11:25.580
+Aí vamos ver aqui o que vai ser alterado aí vamos ver aqui que vai acontecer olha
+
+134
+00:11:25.580 --> 00:11:32.300
+que ó ele mostrou pra mim que ele vai criar um componente aqui de rede pra mim
+
+135
+00:11:32.300 --> 00:11:37.100
+vai criar a minha virtual network é isso que eu quero que ele faça isso que eu
+
+136
+00:11:37.100 --> 00:11:43.220
+quero que ele faça então doente não e é um enter e ele vai criar aqui pra mim os
+
+137
+00:11:43.220 --> 00:11:45.060
+meus recursos.
+
+138
+00:11:50.420 --> 00:11:50.900
+Demora um pouquinho, vai levar aqui um tempo, mas é rapidinho, bem mais rápido que outros componentes.
+
+139
+00:11:54.220 --> 00:11:54.560
+E beleza, eu tenho aqui criado a minha rede.
+
+140
+00:12:05.140 --> 00:12:05.420
+Se eu vir aqui agora no painel e atualizar aqui, ele vai mostrar que eu tenho agora a minha virtual network.
+
+141
+00:12:13.360 --> 00:12:13.600
+E aí ele mostra aqui o meu address space, mostra aqui todos os elementos que fazem parte aqui da minha rede.
+
+142
+00:12:14.720 --> 00:12:14.960
+Certo? Legal.
+
+143
+00:12:16.620 --> 00:12:16.800
+Então, criei aqui a minha rede.
+
+144
+00:12:20.140 --> 00:12:20.200
+Agora, eu vou criar a minha subrede.
+
+145
+00:12:25.180 --> 00:12:25.620
+Eu tenho que criar aqui a subrede onde eu vou colocar a minha máquina virtual.
+
+146
+00:12:32.800 --> 00:12:40.240
+Então para isso eu vou botar aqui um outro resource e eu vou consultar aqui a documentação. Eu posso criar dessa forma aqui colocando um bloco direto aqui dentro da minha virtual network.
+
+147
+00:12:40.400 --> 00:12:49.640
+Mas eu quero mostrar para você aqui outra forma de criar, onde eu coloco aqui direto a subnet, beleza?
+
+148
+00:12:49.840 --> 00:12:53.160
+E aí eu tenho aqui, ó, Azure subnet, certo?
+
+149
+00:12:53.380 --> 00:13:01.320
+E aí eu vou pegar aqui, ó, Azure subnet, exemplo, vou copiar aqui, vou colar, certo?
+
+150
+00:13:01.320 --> 00:13:08.500
+E aí eu vou colocar aqui, minha subnet, certo?
+
+151
+00:13:08.760 --> 00:13:12.200
+E aí vamos colocar aqui, aula subnet. E aí
+
+152
+00:13:12.200 --> 00:13:15.880
+mesma coisa aqui em relação ao resource group e
+
+153
+00:13:15.880 --> 00:13:20.420
+aqui eu também tenho o virtual network name.
+
+154
+00:13:20.420 --> 00:13:24.160
+Então o resource group name eu vou pegar aqui do
+
+155
+00:13:24.160 --> 00:13:25.400
+resource group. E a virtual network Então, o Resource Group Name eu vou pegar aqui do Resource Group.
+
+156
+00:13:25.780 --> 00:13:31.720
+E a Virtual Network eu vou pegar aqui da minha VNet.
+
+157
+00:13:32.160 --> 00:13:49.000
+É importante você utilizar os parâmetros que você precisa definir e colocar aqui corretamente, pegando do resource adequado,
+
+158
+00:13:49.040 --> 00:13:56.600
+o resource correto. Então, aqui eu vou definir o resource group name e aqui o virtual network name.
+
+159
+00:13:56.600 --> 00:14:05.640
+Ah, Fabrício, eu não tenho que colocar aqui, por exemplo, a localização? Não, porque a localização está declarada no rissan se grupo então
+
+160
+00:14:05.640 --> 00:14:11.340
+já coloca aqui beleza ele já vai funcionar de boa
+
+161
+00:14:11.340 --> 00:14:16.980
+outro ponto aqui importante é que eu preciso definir o é direct prefix que é
+
+162
+00:14:16.980 --> 00:14:23.120
+o prefixo de rede é o range de rede que eu vou definir para essa subnet como
+
+163
+00:14:23.120 --> 00:14:27.920
+esse cara que é uma subnet uma sub rede então
+
+164
+00:14:27.920 --> 00:14:36.120
+essa subnet ela precisa estar dentro dessa rede aqui da minha rede então eu preciso definir um
+
+165
+00:14:36.120 --> 00:14:47.200
+IP onde esses dois primeiros números aqui façam parte dessa rede sejam iguais então aqui eu tô fazendo exatamente isso e aí aqui o meu
+
+166
+00:14:47.200 --> 00:14:54.520
+CIDER block não meu bloco que vai definir a minha sub rede eu vou aumentar aqui eu vou colocar mais
+
+167
+00:14:54.520 --> 00:15:01.300
+números representando aqui a minha sub rede para eu poder derivar as subnet aí no caso aqui 24
+
+168
+00:15:01.300 --> 00:15:05.460
+botei aqui mais 8 bits Então esse número aqui Esse terceiro número
+
+169
+00:15:05.460 --> 00:15:08.340
+Vai ser aqui o meu range
+
+170
+00:15:08.340 --> 00:15:09.980
+De subnets
+
+171
+00:15:09.980 --> 00:15:12.000
+Então eu posso criar as minhas subnets
+
+172
+00:15:12.000 --> 00:15:13.200
+Alterando aqui
+
+173
+00:15:13.200 --> 00:15:15.500
+Então por exemplo eu poderia ter uma subnet
+
+174
+00:15:15.500 --> 00:15:18.320
+10.0.2.0
+
+175
+00:15:18.320 --> 00:15:21.040
+10.0.3.0
+
+176
+00:15:21.040 --> 00:15:21.960
+E por aí vai
+
+177
+00:15:21.960 --> 00:15:24.480
+E aí meu endereço físico vai ser aqui
+
+178
+00:15:24.480 --> 00:15:25.300
+Esse último, certo? Então beleza, aqui eu vou deixar dessa forma 3.0 e por aí vai. E aí, meu endereço físico vai ser aqui esse último.
+
+179
+00:15:25.520 --> 00:15:25.740
+Certo?
+
+180
+00:15:25.860 --> 00:15:26.740
+Então, beleza.
+
+181
+00:15:26.960 --> 00:15:28.940
+Aqui eu vou deixar dessa forma.
+
+182
+00:15:30.120 --> 00:15:34.560
+Essa parte aqui de delegation eu não vou colocar por enquanto.
+
+183
+00:15:34.940 --> 00:15:35.180
+Certo?
+
+184
+00:15:35.220 --> 00:15:37.140
+Vou deixar dessa forma.
+
+185
+00:15:37.140 --> 00:15:40.980
+Depois a gente vai utilizar em outros projetos.
+
+186
+00:15:41.620 --> 00:15:46.680
+Mas aqui a minha subnet é feita, é declarada
+
+187
+00:15:46.680 --> 00:15:47.800
+dessa forma
+
+188
+00:15:47.800 --> 00:15:49.900
+então vem aqui agora
+
+189
+00:15:49.900 --> 00:15:51.980
+vou dar um apply
+
+190
+00:15:51.980 --> 00:15:54.280
+e aí ele vai mostrar aqui o meu
+
+191
+00:15:54.280 --> 00:15:55.960
+plano de execução
+
+192
+00:15:55.960 --> 00:15:58.440
+vamos lá, terraform apply
+
+193
+00:15:58.440 --> 00:16:01.500
+vamos ver aqui
+
+194
+00:16:01.500 --> 00:16:03.620
+ele vai fazer a criação
+
+195
+00:16:03.620 --> 00:16:05.980
+ok, dou um yes.
+
+196
+00:16:06.340 --> 00:16:08.520
+E aí ele vai criar aqui para mim.
+
+197
+00:16:09.600 --> 00:16:10.280
+Vamos lá.
+
+198
+00:16:10.840 --> 00:16:13.560
+Está criando aqui a minha subnet.
+
+199
+00:16:15.400 --> 00:16:16.080
+Beleza.
+
+200
+00:16:16.560 --> 00:16:17.160
+Criou.
+
+201
+00:16:17.560 --> 00:16:19.160
+Vamos dar uma olhada aqui agora.
+
+202
+00:16:19.840 --> 00:16:20.600
+Eu venho aqui.
+
+203
+00:16:21.080 --> 00:16:22.680
+Vou entrar no meu resource group.
+
+204
+00:16:23.540 --> 00:16:23.940
+Beleza.
+
+205
+00:16:23.940 --> 00:16:26.920
+Ele criou aqui dentro do meu Resource Group.
+
+206
+00:16:27.280 --> 00:16:29.040
+Eu tenho a aula VNet.
+
+207
+00:16:29.600 --> 00:16:34.720
+E aí aqui em Subnet, eu tenho a minha aula Subnet.
+
+208
+00:16:34.720 --> 00:16:42.660
+Inclusive, ele mostra quantos IPs ele tem disponíveis para você colocar os seus dispositivos,
+
+209
+00:16:42.740 --> 00:16:46.020
+colocar os seus serviços e as suas instâncias, beleza?
+
+210
+00:16:46.600 --> 00:16:53.860
+Bom, então até aqui nós conseguimos criar a nossa rede, a nossa subrede, mas não é
+
+211
+00:16:53.860 --> 00:16:59.920
+só de rede que a gente vive, eu preciso colocar ali o que vai executar as minhas aplicações.
+
+212
+00:16:59.920 --> 00:17:12.040
+Então o próximo passo agora é entender melhor as máquinas virtuais, o conceito de máquina virtual e como ele funciona aqui no Azure para a gente criar depois a nossa máquina virtual.
+

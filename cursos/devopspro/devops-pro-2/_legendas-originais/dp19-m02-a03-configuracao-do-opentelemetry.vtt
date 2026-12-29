@@ -1,0 +1,1266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.700
+Bom, então agora vamos começar aqui a instrumentar a nossa aplicação utilizando o OpenTelemetry para coletar as métricas que eu quero da minha aplicação
+
+2
+00:00:11.700 --> 00:00:20.940
+e também para disponibilizar essas métricas aqui no caso para o Prometheus, mas a gente pode utilizar aqui em outros, beleza?
+
+3
+00:00:20.940 --> 00:00:21.780
+em outros, beleza?
+
+4
+00:00:21.780 --> 00:00:23.720
+Bom, aí tem um ponto muito importante.
+
+5
+00:00:23.700 --> 00:00:24.380
+Bom, aí tem um ponto muito importante.
+
+6
+00:00:25.500 --> 00:00:27.800
+Sempre que nós vamos instrumentar a nossa aplicação
+
+7
+00:00:27.800 --> 00:00:29.540
+com o OpenTelemetry,
+
+8
+00:00:29.920 --> 00:00:31.500
+eu tenho dois conceitos
+
+9
+00:00:31.500 --> 00:00:33.520
+muito importantes que você precisa
+
+10
+00:00:33.520 --> 00:00:36.120
+entender. O primeiro deles
+
+11
+00:00:36.120 --> 00:00:37.320
+é o conceito
+
+12
+00:00:37.320 --> 00:00:39.280
+do provider.
+
+13
+00:00:39.740 --> 00:00:41.660
+Eu preciso definir aqui
+
+14
+00:00:41.660 --> 00:00:43.900
+o provider que eu vou
+
+15
+00:00:43.900 --> 00:00:45.580
+utilizar do OpenTelemetry.
+
+16
+00:00:45.700 --> 00:00:47.540
+Esse cara aqui, provider.
+
+17
+00:00:48.140 --> 00:00:50.220
+E o que é o provider?
+
+18
+00:00:50.680 --> 00:00:57.320
+Ele é o gerenciador da instrumentação e da coleta dos dados.
+
+19
+00:00:57.920 --> 00:01:03.000
+Basicamente, o provider vai definir qual é o tipo de dado,
+
+20
+00:01:03.000 --> 00:01:06.240
+qual é o tipo de informação de observabilidade
+
+21
+00:01:06.240 --> 00:01:07.820
+que eu quero coletar.
+
+22
+00:01:08.200 --> 00:01:12.480
+Então, aqui no OpenTelemetry, eu vou ter três tipos de provider.
+
+23
+00:01:12.820 --> 00:01:15.980
+Eu vou ter aqui o provider de métrica, certo?
+
+24
+00:01:15.980 --> 00:01:23.180
+Eu vou ter aqui o provider de tracing e eu vou ter aqui o provider de log, certo?
+
+25
+00:01:23.540 --> 00:01:29.320
+Então, métrica, tracing e log são os providers que eu posso utilizar.
+
+26
+00:01:29.760 --> 00:01:35.380
+Podem ter mais depois aqui em outro momento, quando atualizar o OpenTelemetry ou algo assim?
+
+27
+00:01:35.860 --> 00:01:42.120
+Pode ser que tenha, mas basicamente eu vou ter esses aqui, ok? E aí um ponto muito importante.
+
+28
+00:01:42.260 --> 00:01:45.780
+Quando você estiver vendo a linguagem que você vai trabalhar,
+
+29
+00:01:46.000 --> 00:01:48.460
+a linguagem de programação que você vai utilizar,
+
+30
+00:01:48.860 --> 00:01:55.160
+você tem que verificar como é que está o momento de desenvolvimento desses providers.
+
+31
+00:01:55.400 --> 00:01:57.640
+Então, por exemplo, eu vou vir aqui em Python.
+
+32
+00:01:58.220 --> 00:02:02.880
+Python, você vê que aqui ele tem os providers, certo?
+
+33
+00:02:03.260 --> 00:02:04.940
+E aí ele tem aqui os três.
+
+34
+00:02:04.940 --> 00:02:07.660
+Olha lá, trace, métrica e log.
+
+35
+00:02:08.000 --> 00:02:17.840
+E aí ele fala, olha, trace está em stable, métrica está em stable também e log está em desenvolvimento.
+
+36
+00:02:18.220 --> 00:02:27.200
+Então o log, ele não está numa versão final. E isso é comum, tá? Porque o log, como ele é um tipo de observabilidade
+
+37
+00:02:27.200 --> 00:02:33.860
+que a gente trabalha há muito tempo, você coletar os logs, você pode fazer com diversas outras
+
+38
+00:02:33.860 --> 00:02:41.240
+tecnologias. Então, as equipes do OpenTelemetry, a galera que mantém o OpenTelemetry, acaba dando
+
+39
+00:02:41.240 --> 00:02:48.780
+mais prioridade para as duas métricas que são mais complexas de disponibilizar e também de enviar os dados,
+
+40
+00:02:48.960 --> 00:02:50.980
+que é o trace e a métrica.
+
+41
+00:02:51.160 --> 00:02:55.080
+São esses dois pilares mais complexos de instrumentar.
+
+42
+00:02:55.420 --> 00:03:02.240
+Log é relativamente fácil de fazer, então, assim, acaba que fica realmente para desenvolvimento depois.
+
+43
+00:03:02.440 --> 00:03:03.640
+Mas isso não é um problema.
+
+44
+00:03:03.900 --> 00:03:05.000
+Aqui, no caso, no caso mostrando o
+
+45
+00:03:05.000 --> 00:03:10.860
+cenário do pai mas pode ser por exemplo já inscrito vamos ver o javascript ele
+
+46
+00:03:10.860 --> 00:03:17.760
+está em stable stable e deve a opção da vamos ver aqui o java por exemplo o java
+
+47
+00:03:17.760 --> 00:03:23.740
+ele já tá aqui ó os três estão em stable se a gente pegar aqui o gol está em
+
+48
+00:03:23.740 --> 00:03:26.160
+stable stable e beta. Então
+
+49
+00:03:26.160 --> 00:03:28.380
+cara, depende aí da linguagem
+
+50
+00:03:28.380 --> 00:03:30.240
+que você vai estar trabalhando
+
+51
+00:03:30.240 --> 00:03:32.400
+aqui, você precisa ver o status
+
+52
+00:03:32.400 --> 00:03:33.660
+da biblioteca.
+
+53
+00:03:34.320 --> 00:03:36.320
+Não se preocupe em relação a isso.
+
+54
+00:03:36.760 --> 00:03:38.680
+Quando tiver aqui uma atualização
+
+55
+00:03:38.680 --> 00:03:40.860
+se tiver alguma alteração
+
+56
+00:03:40.860 --> 00:03:42.780
+eu vou mostrar aqui para vocês
+
+57
+00:03:42.780 --> 00:03:44.560
+eu vou gravar uma aula
+
+58
+00:03:44.560 --> 00:03:46.240
+dentro, a gente vai
+
+59
+00:03:46.240 --> 00:03:47.980
+gravar aqui um tópico, não
+
+60
+00:03:47.980 --> 00:03:50.220
+tem problema, tá? Então
+
+61
+00:03:50.220 --> 00:03:52.240
+não se preocupa com isso,
+
+62
+00:03:52.560 --> 00:03:54.520
+se tiver qualquer alteração, atualização,
+
+63
+00:03:54.640 --> 00:03:56.360
+a gente atualiza aqui, mas
+
+64
+00:03:56.360 --> 00:03:58.080
+a gente vai implementar aqui
+
+65
+00:03:58.080 --> 00:03:59.860
+utilizando os
+
+66
+00:03:59.860 --> 00:04:01.860
+três pilares e você pode
+
+67
+00:04:01.860 --> 00:04:04.280
+implementar isso no seu ambiente
+
+68
+00:04:04.280 --> 00:04:06.560
+de trabalho sem problema nenhum.
+
+69
+00:04:06.700 --> 00:04:07.120
+Fechado?
+
+70
+00:04:07.360 --> 00:04:07.980
+Bom, legal.
+
+71
+00:04:08.160 --> 00:04:12.300
+Então, entendido aqui o provider, que é o primeiro conceito que você tem que entender,
+
+72
+00:04:12.800 --> 00:04:14.640
+vamos para o segundo, que é o quê?
+
+73
+00:04:14.960 --> 00:04:16.620
+Que é o exporter.
+
+74
+00:04:16.620 --> 00:04:26.660
+O exporter, ele é aqui responsável por enviar os dados coletados para um destino específico.
+
+75
+00:04:26.740 --> 00:04:31.560
+Então, por exemplo, o exporter vai definir para qual ferramenta
+
+76
+00:04:31.560 --> 00:04:35.480
+que eu vou enviar os meus dados aqui pelo provider.
+
+77
+00:04:35.640 --> 00:04:38.500
+Então, por exemplo, como eu estou trabalhando com métrica,
+
+78
+00:04:38.500 --> 00:04:43.400
+eu posso ter aqui o exporter e a gente vai utilizar do Prometheus.
+
+79
+00:04:43.760 --> 00:04:47.020
+O Prometheus vai ter ali um exporter.
+
+80
+00:04:47.440 --> 00:04:50.840
+Eu posso ter aqui de outras ferramentas também.
+
+81
+00:04:51.240 --> 00:04:54.840
+E eu posso ter também aqui o próprio hotel,
+
+82
+00:04:55.180 --> 00:04:57.880
+o próprio protocolo do OpenTelemetry,
+
+83
+00:04:57.940 --> 00:05:01.360
+que eu vou utilizar ali para enviar para o OpenTelemetry Collector,
+
+84
+00:05:01.420 --> 00:05:03.280
+que a gente vai ver depois aqui.
+
+85
+00:05:03.920 --> 00:05:05.860
+Então, quando a gente define o
+
+86
+00:05:05.860 --> 00:05:08.060
+exporter, eu estou definindo para qual
+
+87
+00:05:08.060 --> 00:05:10.080
+ferramenta que eu vou enviar a
+
+88
+00:05:10.080 --> 00:05:12.080
+informação, beleza? Então,
+
+89
+00:05:12.400 --> 00:05:14.140
+entendido isso, vamos agora
+
+90
+00:05:14.140 --> 00:05:16.020
+para a parte de codificação.
+
+91
+00:05:16.140 --> 00:05:18.040
+Vamos codificar aqui e
+
+92
+00:05:18.040 --> 00:05:20.060
+instrumentar a nossa
+
+93
+00:05:20.060 --> 00:05:22.300
+aplicação, utilizando
+
+94
+00:05:22.300 --> 00:05:24.140
+aqui o pilar de
+
+95
+00:05:24.140 --> 00:05:27.980
+métrica, instrumentando aqui para coletar as métricas.
+
+96
+00:05:28.340 --> 00:05:35.600
+Beleza? Agora, deixa eu pegar aqui, eu vou abrir aqui a minha tela, o meu projeto, e eu vou fazer
+
+97
+00:05:35.600 --> 00:05:46.540
+o seguinte, primeira coisa que eu vou ter que fazer, eu preciso agora, para preparar aqui a minha aplicação como eu estou utilizando o
+
+98
+00:05:46.540 --> 00:05:52.420
+Python o primeiro passo aqui vai ser criar um virtual enviando criar aqui um
+
+99
+00:05:52.420 --> 00:05:56.920
+ambiente virtual então deixa eu mudar aqui a minha tela para ficar full screen
+
+100
+00:05:56.920 --> 00:06:03.920
+e aí agora eu vou criar aqui o ambiente virtual no Python se você não sabe
+
+101
+00:06:03.920 --> 00:06:05.180
+Python se você não saca Python,
+
+102
+00:06:05.460 --> 00:06:10.420
+a primeira dica que eu te dou é se você trabalha com DevOps, é estudar Python, certo?
+
+103
+00:06:10.920 --> 00:06:17.500
+Então, dependendo do momento que você estiver vendo aqui esse vídeo, eu já lancei ali
+
+104
+00:06:17.500 --> 00:06:26.460
+o curso de Python para DevOps. Se ainda não tiver lançado, vai estar em breve disponível aí, anunciado para vocês, mas eu dou uma dica
+
+105
+00:06:26.460 --> 00:06:29.200
+que você realmente estude Python,
+
+106
+00:06:29.360 --> 00:06:31.400
+porque hoje, quando a gente fala em DevOps,
+
+107
+00:06:31.540 --> 00:06:33.160
+Python é muito importante.
+
+108
+00:06:33.320 --> 00:06:35.680
+Mas, quando a gente trabalha com Python,
+
+109
+00:06:36.060 --> 00:06:38.940
+é uma boa prática a gente criar um ambiente virtual
+
+110
+00:06:38.940 --> 00:06:42.020
+para cada aplicação, porque dessa forma,
+
+111
+00:06:42.180 --> 00:06:44.800
+eu isolo o ambiente da aplicação
+
+112
+00:06:44.800 --> 00:06:47.680
+e eu consigo baixar e instalar as
+
+113
+00:06:47.680 --> 00:06:54.520
+dependências necessárias para minha aplicação então no caso aqui ó eu tô utilizando o Python
+
+114
+00:06:54.520 --> 00:07:07.320
+deixa eu ver aqui a versão opa botar aqui Python 3 a versão tô utilizando o Python 3.12.3, certo? E aí, para utilizar aqui o ambiente virtual,
+
+115
+00:07:07.500 --> 00:07:10.220
+eu preciso ter instalado o virtualenv.
+
+116
+00:07:10.600 --> 00:07:12.440
+Eu não vou entrar aqui em detalhes,
+
+117
+00:07:12.760 --> 00:07:16.860
+fica de olho aí no curso de Python e automação para DevOps,
+
+118
+00:07:17.460 --> 00:07:21.400
+mas para executar aqui a criação do ambiente virtual,
+
+119
+00:07:22.080 --> 00:07:27.140
+eu vou utilizar aqui o comando virtual env
+
+120
+00:07:27.140 --> 00:07:33.800
+certo para criar esse ambiente virtual e eu gosto de nomear aqui e eu vejo que a
+
+121
+00:07:33.800 --> 00:07:40.460
+comunidade faz isso também nomear aqui um diretório como ponto v env né que vai
+
+122
+00:07:40.460 --> 00:07:48.740
+ser um diretório oculto e você vai chamar aqui de venv e aí eu executo aqui ele vai criar
+
+123
+00:07:48.740 --> 00:07:58.120
+esse meu ambiente virtual certo e aí se você olhar aqui ó ls-a eu tenho aqui o diretório.venv criado
+
+124
+00:07:58.120 --> 00:08:08.180
+e aí eu venho aqui ó ls.venv você vai ver que tem aqui vários arquivos, diretórios, definindo aqui o meu ambiente virtual.
+
+125
+00:08:08.720 --> 00:08:13.160
+E aí, para carregar esse meu ambiente virtual, para poder executar a aplicação,
+
+126
+00:08:13.840 --> 00:08:20.680
+eu vou utilizar aqui o comando src.vnv, certo?
+
+127
+00:08:21.280 --> 00:08:23.900
+bin activate, certo?
+
+128
+00:08:23.900 --> 00:08:27.140
+E aí você vê que aqui, ele do lado vai mostrar aqui
+
+129
+00:08:27.140 --> 00:08:29.140
+que eu tenho um ambiente virtual criado,
+
+130
+00:08:29.240 --> 00:08:31.960
+que eu estou utilizando esse ambiente virtual, beleza?
+
+131
+00:08:32.440 --> 00:08:35.160
+E aí, agora, eu tenho aqui um ambiente
+
+132
+00:08:35.160 --> 00:08:37.820
+para eu poder executar a minha aplicação.
+
+133
+00:08:37.820 --> 00:08:39.820
+Se você estiver utilizando o DevContainer,
+
+134
+00:08:40.440 --> 00:08:41.940
+se você estiver utilizando o Docker,
+
+135
+00:08:42.140 --> 00:08:43.580
+você não precisa se preocupar com isso.
+
+136
+00:08:43.660 --> 00:08:48.660
+Mas aqui, eu quero primeiro rodar local, depois a gente vai rodar com o doc.
+
+137
+00:08:48.900 --> 00:08:49.380
+Fechado?
+
+138
+00:08:49.900 --> 00:08:52.720
+Então, eu já vou... deixa eu colocar aqui.
+
+139
+00:08:53.340 --> 00:08:58.540
+Vai estar disponível para vocês aí o link do projeto, do repositório.
+
+140
+00:08:58.760 --> 00:09:02.100
+É só vocês olharem aí embaixo, na plataforma.
+
+141
+00:09:02.940 --> 00:09:07.540
+E aí, agora com isso aqui criadoado eu vou abrir o meu editor de código.
+
+142
+00:09:08.540 --> 00:09:18.780
+No meu caso aqui eu estou utilizando o meu cursor, que é um fork do VS Code que tem aqui a utilização de A,
+
+143
+00:09:18.900 --> 00:09:25.760
+tem integração com inteligência artificial, mas você pode utilizar aí o VSCode,
+
+144
+00:09:26.180 --> 00:09:30.860
+você pode utilizar Sublime, Bloco de Notas, Vim, não tem problema.
+
+145
+00:09:31.000 --> 00:09:34.220
+Você pode utilizar aí o que você quiser, ok?
+
+146
+00:09:34.960 --> 00:09:37.600
+No caso aqui, você vê que está criado aqui,
+
+147
+00:09:38.060 --> 00:09:42.940
+e aí eu tenho aqui o meu código, o meu projeto aqui,
+
+148
+00:09:42.940 --> 00:09:44.900
+sem instrumentação nenhuma.
+
+149
+00:09:46.320 --> 00:09:49.440
+E aí, para eu colocar aqui a minha instrumentação, para
+
+150
+00:09:49.440 --> 00:09:53.680
+eu definir aqui toda essa configuração
+
+151
+00:09:53.680 --> 00:09:57.200
+inicial, para disponibilizar o
+
+152
+00:09:57.200 --> 00:09:59.480
+ferramental para instrumentar e também
+
+153
+00:09:59.480 --> 00:10:02.760
+exportar as informações para o Prometheus,
+
+154
+00:10:03.380 --> 00:10:07.660
+eu preciso adicionar aqui algumas bibliotecas.
+
+155
+00:10:07.880 --> 00:10:16.420
+Então, primeiro, eu vou executar aqui as bibliotecas que eu já vou ter aqui no requirements.txt,
+
+156
+00:10:16.600 --> 00:10:18.560
+eu preciso carregar essas dependências.
+
+157
+00:10:19.120 --> 00:10:31.460
+Então, aqui, pip install-r src requirements. Exec e vai lá ó baixar tudo beleza todas as dependências
+
+158
+00:10:31.460 --> 00:10:48.940
+bonitão pa alandrão e deixa lá terminou beleza e aí agora que que eu vou fazer eu vou instalar as dependências do OpenTelemetry. Então primeiro eu vou instalar com o pip install o
+
+159
+00:10:48.940 --> 00:11:09.660
+OpenTelemetry-API. Eu vou baixar aqui as APIs do OpenTelemetry, toda a definição ali dos padrões de instrumentação do OpenTelemetry. Baixei o OpenTelemetry API. Depois eu vou colocar
+
+160
+00:11:09.660 --> 00:11:27.860
+aqui com o pip install o OpenTelemetry SDK. Vou colocar aqui o SDK. Então aqui não baixei o melhor o provider aqui de métrica eu vou começar a trabalhar aqui com
+
+161
+00:11:27.860 --> 00:11:45.060
+as métricas certo e agora que eu tenho o provider eu preciso definir qual exporter eu vou trabalhar OpenTelemetry Traço
+
+162
+00:11:45.060 --> 00:11:46.720
+Exporter
+
+163
+00:11:46.720 --> 00:11:49.620
+Traço Prometheus
+
+164
+00:11:49.620 --> 00:11:51.680
+Ah Fabrício, mas eu uso
+
+165
+00:11:51.680 --> 00:11:53.360
+Sei lá, eu uso
+
+166
+00:11:53.360 --> 00:11:55.080
+Elastic
+
+167
+00:11:55.080 --> 00:11:57.340
+Eu uso, sei lá, uso
+
+168
+00:11:57.340 --> 00:11:59.220
+Outra ferramenta
+
+169
+00:11:59.220 --> 00:12:01.340
+Procuro o Exporter dessa
+
+170
+00:12:01.340 --> 00:12:03.120
+Ferramenta que você utiliza
+
+171
+00:12:03.120 --> 00:12:05.720
+Não tem problema, provavelmente vai estar lá disponível
+
+172
+00:12:05.720 --> 00:12:07.600
+só você consultar na documentação.
+
+173
+00:12:08.140 --> 00:12:10.120
+Executo aqui. Ele vai fazer
+
+174
+00:12:10.120 --> 00:12:12.020
+a instalação. Acabou?
+
+175
+00:12:12.280 --> 00:12:13.900
+Não. Aqui eu adicionei
+
+176
+00:12:13.900 --> 00:12:15.840
+os pacotes. Aqui eu adicionei
+
+177
+00:12:15.840 --> 00:12:18.060
+as dependências no meu ambiente.
+
+178
+00:12:18.200 --> 00:12:19.800
+No meu environment. Agora
+
+179
+00:12:19.800 --> 00:12:21.660
+eu preciso referenciar aqui
+
+180
+00:12:21.660 --> 00:12:24.160
+e configurar no meu projeto.
+
+181
+00:12:24.380 --> 00:12:27.020
+Certo? Para isso eu vou voltar aqui no meu
+
+182
+00:12:27.020 --> 00:12:36.520
+veste pode o meu editor aí de código certo e eu vou importar esse cara aqui para mim certo eu vou
+
+183
+00:12:36.520 --> 00:12:46.320
+fazer aqui o seguinte tá galera eu poderia colocar tudo aqui no app. Pai, cara, eu sou desenvolvedor, galera, eu trabalho com
+
+184
+00:12:46.320 --> 00:12:48.280
+DevOps, dou aula de DevOps
+
+185
+00:12:48.280 --> 00:12:50.360
+Cloud e tudo mais, mas
+
+186
+00:12:50.360 --> 00:12:52.460
+eu tenho minha veia de desenvolvedor
+
+187
+00:12:52.460 --> 00:12:54.760
+então, cara, vamos organizar
+
+188
+00:12:54.760 --> 00:12:56.360
+aqui, vamos fazer bonitinho
+
+189
+00:12:56.360 --> 00:12:57.920
+até pra vocês já verem
+
+190
+00:12:57.920 --> 00:13:00.380
+algumas boas práticas, mesmo
+
+191
+00:13:00.380 --> 00:13:02.540
+que vocês às vezes não saibam programar
+
+192
+00:13:02.540 --> 00:13:04.540
+mas vocês saibam algumas boas
+
+193
+00:13:04.540 --> 00:13:07.280
+práticas pra organizar código,
+
+194
+00:13:07.400 --> 00:13:10.760
+para quando você começar a desenvolver, você olhar e falar assim,
+
+195
+00:13:10.860 --> 00:13:14.280
+Fabrício já mostrou isso aqui, é uma boa prática fazer isso.
+
+196
+00:13:14.700 --> 00:13:19.180
+Vamos fazer o seguinte, vamos separar aqui as responsabilidades no meu código.
+
+197
+00:13:19.740 --> 00:13:20.880
+Então, o que eu vou fazer?
+
+198
+00:13:21.120 --> 00:13:25.180
+Tudo que for referente à métrica aqui na minha aplicação,
+
+199
+00:13:25.700 --> 00:13:29.240
+eu vou colocar num arquivo separado aqui desse app.py,
+
+200
+00:13:29.560 --> 00:13:33.520
+onde eu tenho aqui tudo que é da própria aplicação web,
+
+201
+00:13:33.680 --> 00:13:35.400
+as chamadas aqui da aplicação.
+
+202
+00:13:36.220 --> 00:13:38.020
+Então, agora, o que eu vou fazer?
+
+203
+00:13:38.020 --> 00:13:40.780
+Eu vou criar aqui um diretório, certo?
+
+204
+00:13:41.020 --> 00:13:43.900
+Que eu vou chamar de hotel, de Open Telemetry.
+
+205
+00:13:44.500 --> 00:13:47.620
+Posso botar observabilabilidade posso botar aqui o
+
+206
+00:13:47.620 --> 00:13:54.380
+que eu quiser vou botar aqui no caso hotel mesmo vou botar aqui mesmo open telemetry vou colocar
+
+207
+00:13:54.380 --> 00:14:06.840
+aqui esse diretório e aí eu vou criar um arquivo aqui chamado matrix certo que são os meus elementos, os meus componentes de métricas.
+
+208
+00:14:06.960 --> 00:14:11.720
+Então eu coloco aqui, eu já começo a ter o meu código mais organizadinho.
+
+209
+00:14:12.100 --> 00:14:15.960
+Quando eu for mexer em dados de métricas, em instrumentação de métrica,
+
+210
+00:14:16.260 --> 00:14:18.720
+eu sei que está ali em hotel metrics.
+
+211
+00:14:18.720 --> 00:14:22.500
+Eu não preciso ficar aqui no código varrendo.
+
+212
+00:14:22.620 --> 00:14:28.600
+Cadê aquela configuração? Cadê aquele import? preciso fazer isso, porque eu já sei onde é que está.
+
+213
+00:14:28.940 --> 00:14:45.240
+Então, agora, o que eu vou fazer aqui? Eu vou importar aqui as informações, vou colocar aqui, from OpenTelemetry.metrics. Opa. From OpenTelemetry.importmetrics.
+
+214
+00:14:45.380 --> 00:14:48.980
+Que aí vai ser aqui o meu provider de métrica.
+
+215
+00:14:49.460 --> 00:14:49.820
+Certo?
+
+216
+00:14:50.060 --> 00:14:50.380
+Ou melhor.
+
+217
+00:14:50.380 --> 00:14:53.740
+São meus dados de métricas agora que vão ser os providers.
+
+218
+00:14:54.220 --> 00:14:54.920
+Então eu vou botar aqui.
+
+219
+00:14:55.100 --> 00:14:59.380
+From OpenTelemetry.sdkmetrics.meterprovider.
+
+220
+00:15:00.320 --> 00:15:01.140
+Deixa eu botar aqui.
+
+221
+00:15:02.740 --> 00:15:03.220
+Meterprovider.
+
+222
+00:15:03.520 --> 00:15:03.780
+Certo?
+
+223
+00:15:03.820 --> 00:15:08.100
+Que vai ser o meu provider de métrica, que é o que eu vou utilizar.
+
+224
+00:15:08.980 --> 00:15:12.360
+Eu vou definir agora aqui o meu exporter.
+
+225
+00:15:12.880 --> 00:15:36.780
+E aí eu vou colocar aqui from open telemetry ponto sdk ponto matrix ponto exportexporter.prometheus.
+
+226
+00:15:36.780 --> 00:15:43.780
+E aí, aqui, import Prometheus metric reader, né?
+
+227
+00:15:43.900 --> 00:15:49.360
+Porque eu vou trabalhar aqui com o prometeus eu vou exportar
+
+228
+00:15:49.360 --> 00:16:09.380
+esses dados para o prometeus beleza legal certo agora eu preciso, colocar aqui o Generate Latest, certo?
+
+229
+00:16:09.880 --> 00:16:13.620
+E o Content Type Latest, certo?
+
+230
+00:16:13.920 --> 00:16:17.140
+Isso aqui, galera, é meio que uma receita de bolo, tá?
+
+231
+00:16:17.480 --> 00:16:20.940
+Isso aqui não tem também muito o que inventar, tá?
+
+232
+00:16:20.940 --> 00:16:24.480
+Isso aí é copiar e colar da documentação, copiar e colar daqui.
+
+233
+00:16:27.380 --> 00:16:35.000
+Esse código eu vou deixar disponível para vocês, vai estar aí na plataforma zipado no final aqui desse capítulo, vai ter aí
+
+234
+00:16:35.000 --> 00:16:51.340
+disponível para vocês o código fonte, para vocês terem como base. Mas isso aqui, cara, é meio que padrão. Você vai colocar aqui o provider, vai colocar aqui o exporter, vai seguir isso aqui e está tudo certo.
+
+235
+00:16:51.560 --> 00:16:51.940
+Beleza?
+
+236
+00:16:52.640 --> 00:16:53.040
+Legal.
+
+237
+00:16:53.600 --> 00:17:01.520
+Então, agora, eu vou ter aqui o meu Prometheus Reader.
+
+238
+00:17:02.140 --> 00:17:09.540
+Eu vou botar aqui a declaração do meu líder aqui certo e aí eu vou
+
+239
+00:17:09.540 --> 00:17:26.540
+definir aqui também ó o matrix opa cadê aqui ó o matrix na opa vai certo que dá certo em hora de auto complete atrapalha o métrico é ponto 7 meter
+
+240
+00:17:26.540 --> 00:17:33.020
+provar é aqui eu tô setando na o provider que eu vou utilizar que no caso
+
+241
+00:17:33.020 --> 00:17:43.280
+vai ser o provider de métrica certo e aqui opa aqui na eu vou botar o meu
+
+242
+00:17:43.280 --> 00:17:48.340
+líder que vai ser o meu prometeu os vídeos eu tô definindo o provider de
+
+243
+00:17:48.340 --> 00:17:56.620
+métrica e eu tô falando qual vai ser o export né qual vai ser o meu líder aqui que vai ser utilizado
+
+244
+00:17:56.620 --> 00:18:09.060
+certo eu botar uma inventação mais bonitinha certo dessa forma aqui ok ok eu vou definir aqui também né deixa eu tirar esse carinha aqui
+
+245
+00:18:09.060 --> 00:18:16.800
+por enquanto sai daí que eu quero mostrar para galera né eu vou botar aqui o meu meter certo que
+
+246
+00:18:16.800 --> 00:18:30.220
+vai ser quem eu vou utilizar para criar depois a gente os meus tipos de métric, as métricas que eu vou adicionar aqui. Então, eu vou botar aqui, ó, metrics.getmeter, certo?
+
+247
+00:18:30.220 --> 00:18:35.340
+E aí, aqui, eu preciso colocar o nome da aplicação, tá?
+
+248
+00:18:35.840 --> 00:18:40.020
+E aqui, no caso, eu tenho um parâmetro aqui, ó, que é esse carinha aqui,
+
+249
+00:18:40.600 --> 00:18:43.520
+que eu vou definir o nome da minha aplicação.
+
+250
+00:18:43.680 --> 00:18:46.820
+Aqui, no caso, é o appA, depois eu vou botar o app B e tudo mais,
+
+251
+00:18:46.900 --> 00:18:48.660
+que a gente vai testar esse cara.
+
+252
+00:18:48.760 --> 00:18:52.420
+Então, aqui, eu vou simplesmente copiar e colar.
+
+253
+00:18:53.420 --> 00:18:56.860
+No caso aqui, eu tenho que botar esse import OS,
+
+254
+00:18:57.360 --> 00:18:59.660
+porque ele vai pegar de uma variável de ambiente.
+
+255
+00:18:59.840 --> 00:19:01.460
+Aí, eu posso colocar aqui.
+
+256
+00:19:02.100 --> 00:19:05.740
+A galera que já saca mais de Python, que já saca de programação,
+
+257
+00:19:06.140 --> 00:19:08.060
+vai ver que, pô, Fabio, você copiou e colou
+
+258
+00:19:08.060 --> 00:19:10.180
+aqui? É, depois eu ajusto
+
+259
+00:19:10.180 --> 00:19:11.840
+aqui e coloco
+
+260
+00:19:11.840 --> 00:19:13.460
+de uma forma mais
+
+261
+00:19:13.460 --> 00:19:16.300
+modular, tá? Aqui, pra facilitar,
+
+262
+00:19:16.380 --> 00:19:17.960
+vamos deixar dessa forma, ok?
+
+263
+00:19:18.720 --> 00:19:19.200
+Agora,
+
+264
+00:19:20.020 --> 00:19:21.840
+que eu tenho aqui já tudo
+
+265
+00:19:21.840 --> 00:19:23.880
+parametrizado, o que
+
+266
+00:19:23.880 --> 00:19:25.320
+que eu vou ter que fazer?
+
+267
+00:19:27.640 --> 00:19:28.060
+Eu vou agora vir aqui no meu app.
+
+268
+00:19:29.040 --> 00:19:29.500
+E eu vou fazer o seguinte.
+
+269
+00:19:34.220 --> 00:19:36.140
+Eu vou criar aqui o meu endpoint de métricas. Porque como eu estou trabalhando com o Prometheus.
+
+270
+00:19:36.560 --> 00:19:40.800
+O Prometheus utiliza esse endpoint de métricas.
+
+271
+00:19:41.200 --> 00:19:42.880
+Eu tenho lá um barra metrics.
+
+272
+00:19:43.100 --> 00:19:45.700
+Que ele vai expor ali as métricas que eu prometeu
+
+273
+00:19:45.700 --> 00:19:48.080
+coletar. Então, eu agora
+
+274
+00:19:48.080 --> 00:19:49.420
+preciso setar isso.
+
+275
+00:19:50.000 --> 00:19:51.540
+Até esse momento, eu
+
+276
+00:19:51.540 --> 00:19:53.880
+defini o provider e depois eu
+
+277
+00:19:53.880 --> 00:19:55.760
+defini ali o exporter. Agora,
+
+278
+00:19:55.860 --> 00:19:57.520
+eu preciso definir esse
+
+279
+00:19:57.520 --> 00:19:59.740
+endereço, certo? Então, para
+
+280
+00:19:59.740 --> 00:20:01.040
+isso, o que eu vou fazer?
+
+281
+00:20:01.760 --> 00:20:04.300
+Eu vou voltar aqui no app.py
+
+282
+00:20:04.300 --> 00:20:08.460
+e aí eu vou criar aqui um endpoint certo
+
+283
+00:20:08.460 --> 00:20:31.240
+e aí eu vou botar aqui ó app get barra Matrix certo a E aí agora eu vou definir aqui na a função que eu vou chamar de Matrix certo E aí eu vou colocar aqui certo beleza E aí aqui
+
+284
+00:20:31.240 --> 00:20:54.040
+eu vou colocar é para ele retornar na no caso aqui e botou errado deixa esse response, eu vou botar aqui o generate latest, generate underscore latest, certo?
+
+285
+00:20:55.880 --> 00:21:03.620
+Que ele vai gerar aqui para mim os meus dados de métricas, então vou botar aqui o media type,
+
+286
+00:21:08.400 --> 00:21:16.680
+dados de métricas né então vou botar aqui o media type é content type latest e aí aqui ele deu erro porque essas funcionalidades eu importei lá no barra metrics nano metrics.py aqui no caso eu vou
+
+287
+00:21:16.680 --> 00:21:27.440
+ter que colocar aqui mesmo certo dessa forma aqui ok beleza então vou salvar agora vamos testar vamos ver se realmente
+
+288
+00:21:27.440 --> 00:21:34.040
+funcionou eu vou abrir aqui não tem aqui o meu terminal e aí agora eu vou
+
+289
+00:21:34.040 --> 00:21:46.260
+executar aqui o comando fast api eu estou utilizando esse cara deve Dev, host, 0.0.0.0.
+
+290
+00:21:46.780 --> 00:21:47.480
+E aí vamos ver.
+
+291
+00:21:49.380 --> 00:21:50.940
+Ah, tá, beleza.
+
+292
+00:21:51.180 --> 00:21:53.280
+Deu erro porque eu não estou dentro do diretório.
+
+293
+00:21:53.380 --> 00:21:55.600
+Se eu olhar aqui, eu estou no diretório raiz.
+
+294
+00:21:55.680 --> 00:21:57.340
+Eu tenho que entrar aqui no src.
+
+295
+00:21:57.740 --> 00:21:59.460
+E aí, beleza, executo.
+
+296
+00:21:59.820 --> 00:22:00.620
+Ah lá, rodou.
+
+297
+00:22:01.320 --> 00:22:07.860
+Então, agora, deixa eu vir aqui e executar aqui.
+
+298
+00:22:08.280 --> 00:22:12.640
+Localhost 8080 ou 8000?
+
+299
+00:22:12.760 --> 00:22:13.400
+Deixa eu ver aqui.
+
+300
+00:22:13.720 --> 00:22:14.340
+É 8000.
+
+301
+00:22:14.980 --> 00:22:15.700
+8000.
+
+302
+00:22:16.100 --> 00:22:17.220
+Aqui, 8000.
+
+303
+00:22:17.860 --> 00:22:18.200
+Certo?
+
+304
+00:22:19.000 --> 00:22:21.080
+E aí, aqui, bom, funcionou.
+
+305
+00:22:21.540 --> 00:22:23.060
+Minha aplicação está funcionando.
+
+306
+00:22:23.380 --> 00:22:25.980
+Agora, vamos ver aqui, barra metrics. Fun funcionou. A minha aplicação está funcionando. Agora vamos ver aqui, ó. Barra metrics.
+
+307
+00:22:26.580 --> 00:22:27.140
+Funcionou.
+
+308
+00:22:27.140 --> 00:22:35.140
+Então você vê que, cara, aqui eu consegui expor as minhas métricas.
+
+309
+00:22:35.760 --> 00:22:40.320
+Eu consegui expor aqui as métricas da minha aplicação.
+
+310
+00:22:40.700 --> 00:22:46.000
+E você percebe que aqui mesmo ele já tem muita coisa.
+
+311
+00:22:46.440 --> 00:22:53.740
+Ele tem aqui algumas informações do próprio Python, consumo de memória, consumo de CPU e por aí vai.
+
+312
+00:22:53.880 --> 00:22:58.040
+Então, eu já tenho aqui algumas informações, certo?
+
+313
+00:22:58.460 --> 00:23:00.160
+Agora, o que eu vou fazer?
+
+314
+00:23:00.360 --> 00:23:10.200
+Eu vou adicionar as minhas próprias métricas. Eu vou colocar aqui as informações que eu quero expor aqui na minha aplicação,
+
+315
+00:23:10.440 --> 00:23:13.340
+utilizando essa instrumentação.
+
+316
+00:23:13.800 --> 00:23:15.980
+Fechado? Então, vamos fazer isso agora.
+

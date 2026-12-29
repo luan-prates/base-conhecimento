@@ -1,0 +1,2762 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.180
+Bom, então agora que a gente tem aqui a nossa pipeline de interação contínua,
+
+2
+00:00:05.240 --> 00:00:07.480
+a nossa pipeline de CI criada,
+
+3
+00:00:07.600 --> 00:00:12.500
+vamos agora montar a nossa pipeline de deploy contínua
+
+4
+00:00:12.500 --> 00:00:16.640
+ou de entrega contínua, a nossa pipeline de CD, certo?
+
+5
+00:00:17.220 --> 00:00:22.560
+E o objetivo aqui é a gente fazer o deploy em dois ambientes,
+
+6
+00:00:22.720 --> 00:00:25.880
+deploy em ambiente de homologação, depois a gente vai
+
+7
+00:00:25.880 --> 00:00:27.620
+executar aqui uma
+
+8
+00:00:27.620 --> 00:00:29.780
+etapa de testes e depois a gente vai
+
+9
+00:00:29.780 --> 00:00:31.680
+fazer o deploy em
+
+10
+00:00:31.680 --> 00:00:33.520
+produção. Então,
+
+11
+00:00:34.280 --> 00:00:35.780
+já para a gente fazer da
+
+12
+00:00:35.780 --> 00:00:37.660
+maneira certa, da maneira
+
+13
+00:00:37.660 --> 00:00:39.760
+correta para fazer aqui
+
+14
+00:00:39.760 --> 00:00:41.860
+esse deploy, a gente vai
+
+15
+00:00:41.860 --> 00:00:43.960
+fazer o seguinte aqui, nós vamos
+
+16
+00:00:43.960 --> 00:00:50.620
+criar também aqui no nosso projeto uma um
+
+17
+00:00:50.620 --> 00:01:00.400
+workflow na uma automação para cuidar só do depois fazer somente o depois eu consegui fazer esse
+
+18
+00:01:00.400 --> 00:01:07.240
+depois no mesmo ambiente ou melhor em ambientes diferentes mas sem ter que ficar copiando e colando
+
+19
+00:01:07.240 --> 00:01:14.540
+o código. Eu simplesmente chamo aqui a minha automação, o meu workflow, passando os parâmetros do ambiente
+
+20
+00:01:14.540 --> 00:01:30.040
+de homologação e depois do ambiente de produção. Então, vamos fazer isso aqui agora. A melhor forma de fazer isso é criando também um workflow aqui de deploy.
+
+21
+00:01:30.640 --> 00:01:36.680
+Então, eu vou vir aqui e vou criar o deploy.yaml, certo?
+
+22
+00:01:37.580 --> 00:01:45.760
+E aqui eu vou fazer a mesma coisa que eu fiz no teste. Eu vou colocar todas as etapas de deploy
+
+23
+00:01:45.760 --> 00:01:50.560
+que eu preciso fazer aqui nesse workflow.
+
+24
+00:01:50.820 --> 00:01:56.420
+Então, eu vou definir aqui o nome dele de deploy no Kubernetes,
+
+25
+00:01:56.760 --> 00:01:58.920
+que eu vou fazer esse deploy no Kubernetes.
+
+26
+00:01:59.120 --> 00:02:02.840
+Esse workflow vai ser feito para fazer deploy no Kubernetes.
+
+27
+00:02:02.840 --> 00:02:03.720
+Ele vai ser feito para fazer deploy no Kubernetes.
+
+28
+00:02:10.060 --> 00:02:15.720
+E eu vou fazer aqui a chamada dele utilizando o workflow call, que é a possibilidade de chamar esse workflow a partir de um outro workflow.
+
+29
+00:02:16.120 --> 00:02:16.700
+Beleza?
+
+30
+00:02:17.420 --> 00:02:20.380
+Então, já vou definir aqui o meu workflow call.
+
+31
+00:02:20.940 --> 00:02:30.020
+E aqui no meu workflow call, eu vou vou passar aqui tudo que é necessário,
+
+32
+00:02:30.020 --> 00:02:38.960
+todas as informações necessárias para fazer esse deploy no Kubernetes. E para isso eu vou trabalhar
+
+33
+00:02:38.960 --> 00:02:46.860
+aqui, para trabalhar com múltiplos ambientes no meu deploy, eu vou utilizar o recurso de environment.
+
+34
+00:02:47.500 --> 00:02:50.680
+Mas, a princípio, eu não vou trabalhar com ele aqui, não.
+
+35
+00:02:50.800 --> 00:02:53.900
+Eu vou primeiro fazer aqui da maneira mais simples,
+
+36
+00:02:54.040 --> 00:02:59.080
+fazendo simplesmente aqui o deploy utilizando um ambiente apenas.
+
+37
+00:02:59.240 --> 00:03:02.480
+Depois a gente vai mudar aqui para múltiplos ambientes.
+
+38
+00:03:02.480 --> 00:03:09.560
+Então, eu vou colocar aqui o workflow call e vou definir aqui o meu job que vai fazer esse deploy.
+
+39
+00:03:09.780 --> 00:03:12.300
+Eu vou botar aqui deploy, certo?
+
+40
+00:03:12.640 --> 00:03:15.900
+E vou dar um nome para ele de deploy,
+
+41
+00:03:16.120 --> 00:03:17.780
+simplesmente deploy, tá?
+
+42
+00:03:18.380 --> 00:03:23.560
+E aqui eu vou utilizar o runs on, né?
+
+43
+00:03:24.020 --> 00:03:28.420
+Declarando aqui o Ubuntu latest, certo?
+
+44
+00:03:29.280 --> 00:03:31.180
+Dessa forma aqui.
+
+45
+00:03:31.920 --> 00:03:38.720
+E agora eu vou definir os meus steps, os meus passos de execução.
+
+46
+00:03:38.720 --> 00:03:43.620
+O primeiro passo é pegar aqui o meu código.
+
+47
+00:03:51.640 --> 00:04:05.960
+passo é pegar aqui o meu código então vou vir aqui actions e vou botar aqui o check out opa check out certo botar aqui check out opa v4 para pegar aqui a versão 4 do meu check. E aí também vou pegar aqui e definir aqui
+
+48
+00:04:05.960 --> 00:04:07.920
+o meu nome, que é
+
+49
+00:04:07.920 --> 00:04:09.780
+obtendo o
+
+50
+00:04:09.780 --> 00:04:11.980
+código. Beleza?
+
+51
+00:04:12.280 --> 00:04:13.160
+Dessa forma
+
+52
+00:04:13.160 --> 00:04:14.780
+aqui.
+
+53
+00:04:15.840 --> 00:04:17.760
+Certo? Ok.
+
+54
+00:04:18.440 --> 00:04:19.480
+E agora
+
+55
+00:04:19.480 --> 00:04:21.860
+que eu tenho aqui o meu código,
+
+56
+00:04:22.120 --> 00:04:24.420
+eu vou fazer o seguinte, eu vou definir
+
+57
+00:04:24.420 --> 00:04:27.860
+o contexto, eu vou definir o contexto não vou definir
+
+58
+00:04:27.860 --> 00:04:35.480
+aqui as configurações do meu cubo ctr na eu vou definir aqui o novo config eu vou pegar aqui esse
+
+59
+00:04:35.480 --> 00:04:43.460
+cara não o meu a minha configuração de acesso ao cluster kubernetes e vou definir aqui mas para
+
+60
+00:04:43.460 --> 00:04:45.880
+isso o primeiro tem que pegar o meu cluster kubernetes não tem que acessar o meu Cluster Kubernetes e vou definir aqui. Mas para isso, primeiro tem que pegar o meu Cluster
+
+61
+00:04:45.880 --> 00:04:50.860
+Kubernetes, tem que acessar o meu Cluster Kubernetes. Aqui no caso, vamos testar aqui,
+
+62
+00:04:50.860 --> 00:04:59.800
+kubectl get nodes, ver se está tudo certo. Aqui eu não tenho a comunicação com o meu Cluster,
+
+63
+00:04:59.800 --> 00:05:08.000
+eu vou fazer o seguinte, eu vou vir aqui no Azure e vou pegar aqui a minha configuração certo
+
+64
+00:05:08.000 --> 00:05:16.120
+deixa eu pegar aqui vou executar aqui a forma de conectar aqui o meu cluster kubernetes
+
+65
+00:05:16.120 --> 00:05:25.340
+certo deixa eu até remover aqui a configuração que eu tenho atual, certo? Beleza.
+
+66
+00:05:25.980 --> 00:05:28.860
+Eu vou executar aqui os comandos de conexão.
+
+67
+00:05:29.660 --> 00:05:30.280
+Beleza.
+
+68
+00:05:31.580 --> 00:05:31.960
+Ok.
+
+69
+00:05:33.960 --> 00:05:36.320
+E vamos lá.
+
+70
+00:05:37.480 --> 00:05:37.960
+Perfeito.
+
+71
+00:05:38.420 --> 00:05:39.660
+Ele criou aqui para mim.
+
+72
+00:05:40.180 --> 00:05:41.100
+Agora, se eu vir aqui,
+
+73
+00:05:41.260 --> 00:05:44.460
+kubectl get nodes,
+
+74
+00:05:48.600 --> 00:05:55.680
+eu tenho lá a conexão com o meu cluster kubernetes. Então eu tenho que pegar aqui o conteúdo do meu kubconfig, certo?
+
+75
+00:05:56.080 --> 00:06:02.820
+E colocar aqui para definir o acesso ao meu cluster kubernetes.
+
+76
+00:06:03.460 --> 00:06:03.660
+Certo?
+
+77
+00:06:03.660 --> 00:06:09.900
+Pegar aqui e criar esse acesso. Certo? E aí para isso que que eu vou fazer?
+
+78
+00:06:09.900 --> 00:06:25.300
+Eu vou pegar esse cara, esse conteúdo aqui e eu vou criar uma secret para ele, eu vou botar aqui em Secrets e Variables, Actions,
+
+79
+00:06:25.940 --> 00:06:28.380
+e vou criar aqui um Repository Secret.
+
+80
+00:06:28.920 --> 00:06:33.240
+Vou botar aqui K8sConfig, colar aqui e adicionar essa Secret.
+
+81
+00:06:33.560 --> 00:06:33.960
+Beleza?
+
+82
+00:06:34.300 --> 00:06:39.940
+Dessa forma, eu já tenho acesso aqui ao meu KubeConfig.
+
+83
+00:06:39.940 --> 00:06:49.400
+E agora, eu vou utilizar uma Action para especificar aqui para configurar esse kubiconfig
+
+84
+00:06:49.400 --> 00:06:55.960
+para isso eu tenho uma action aqui no github
+
+85
+00:06:55.960 --> 00:06:59.960
+vou pegar aqui o github marketplace actions
+
+86
+00:06:59.960 --> 00:07:18.160
+eu tenho aqui o setk8s set context esse cara opa não é esse melhor edge k8s
+
+87
+00:07:18.160 --> 00:07:31.100
+edge context esse cara aqui ó kubernetes set context com esse carinha aqui eu consigo é fazer a
+
+88
+00:07:31.100 --> 00:07:39.460
+configuração do meu contexto o Fabrício mais cara você tá mostrando aí o é juiz beleza você tá
+
+89
+00:07:39.460 --> 00:07:46.240
+trabalhando aí com uma caixa e tal mas como é que eu faço para rodar esse cara da AWS?
+
+90
+00:07:46.500 --> 00:07:51.920
+Como é que eu faço para setar esse contexto no Google, na DigitalOcean e por aí vai?
+
+91
+00:07:52.740 --> 00:07:56.720
+Se você reparar aqui, eu tenho dois set contexts.
+
+92
+00:07:56.880 --> 00:07:58.660
+Mesmo sendo do Azure, eu tenho dois.
+
+93
+00:07:58.660 --> 00:08:02.880
+Eu tenho o Kubernetes set context, certo?
+
+94
+00:08:03.180 --> 00:08:07.860
+E eu tenho o Azure Kubernetes setext, certo? E eu tenho o Azure Kubernetes Set Context, certo?
+
+95
+00:08:08.420 --> 00:08:11.180
+O Kubernetes Set Context,
+
+96
+00:08:11.180 --> 00:08:13.520
+ele funciona para qualquer cluster Kubernetes.
+
+97
+00:08:13.780 --> 00:08:14.700
+Ele é genérico.
+
+98
+00:08:14.880 --> 00:08:16.360
+Ele funciona para a DigitalOcean,
+
+99
+00:08:16.480 --> 00:08:20.120
+funciona para o Azure, para a AWS e por aí vai.
+
+100
+00:08:20.440 --> 00:08:23.480
+Porque ele vai pegar aquele conteúdo
+
+101
+00:08:23.480 --> 00:08:26.480
+do contexto de configuração do kubectl
+
+102
+00:08:26.480 --> 00:08:32.180
+e vai configurar ali no meu agente, no meu job.
+
+103
+00:08:33.080 --> 00:08:37.760
+O Kubernetes Set Context funciona só para o Azure.
+
+104
+00:08:38.120 --> 00:08:42.320
+Então, não tem problema utilizar esse cara aqui, o Kubernetes Set Context.
+
+105
+00:08:42.820 --> 00:08:44.520
+Que, inclusive, é o que eu vou usar.
+
+106
+00:08:44.520 --> 00:08:46.120
+Para você ver que
+
+107
+00:08:46.120 --> 00:08:54.520
+eu consigo utilizar em qualquer cluster kubernetes inclusive os que são do Azure então é simples
+
+108
+00:08:54.520 --> 00:09:05.240
+fazer a configuração dele se você olhar aqui ó é bem simples eu inclusive vou pegar esse carinha e colocar aqui para a gente configurar, certo?
+
+109
+00:09:09.280 --> 00:09:10.060
+Aqui, vou botar aqui o nome dele, certo?
+
+110
+00:09:12.340 --> 00:09:23.300
+Assim, beleza? Vou botar aqui, configuração do context, certo?
+
+111
+00:09:23.580 --> 00:09:24.440
+Vou botar aqui.
+
+112
+00:09:29.340 --> 00:09:52.960
+E aqui a minha configuração vai ser com kubiconfig, não preciso colocar aqui tá e aí ele vai configurar o config para mim
+
+113
+00:09:52.960 --> 00:10:07.400
+e o depoie na como é que eu faço para fazer o depoie aqui é da minha aplicação, como é que eu faço para fazer o deploy aqui da minha imagem?
+
+114
+00:10:07.860 --> 00:10:11.440
+Aí é tranquilo, eu vou vir aqui, certo?
+
+115
+00:10:12.120 --> 00:10:21.960
+E vou criar um outro, uma outra action que vai ser a action de deploy.
+
+116
+00:10:21.960 --> 00:10:30.500
+Eu boto deploy no Kubernetes, certo dessa forma aqui e aí eu
+
+117
+00:10:30.500 --> 00:10:37.380
+vou declarar também utilizando uma outra action que a gente vai ter aqui cadê cadê cadê aqui
+
+118
+00:10:38.240 --> 00:10:54.780
+opa cadê minha página aqui tá aqui aqui ó se eu procurar aqui em Azure também, eu vou ter o Azure, deixa eu botar aqui, deploy.
+
+119
+00:10:57.660 --> 00:11:05.880
+Cadê, cadê? Vou botar aqui, Kubernetes deploy. Azure Kubernetes, cadê? Deploy, Kubernetes deploy. Azure Kubernetes, cadê?
+
+120
+00:11:06.180 --> 00:11:07.840
+Deploy Kubernetes cluster.
+
+121
+00:11:08.220 --> 00:11:14.180
+E de novo, essa action é utilizada em qualquer cluster Kubernetes.
+
+122
+00:11:14.180 --> 00:11:20.320
+Se eu tiver aqui o context configurado, ele pode ser utilizado sem problema.
+
+123
+00:11:20.680 --> 00:11:28.820
+E aí se a gente vir aqui embaixo, aqui ó alguns exemplos que você pode utilizar tá eu vou
+
+124
+00:11:28.820 --> 00:11:55.120
+pegar aqui só como base mas eu vou colocar ele aqui cadê cadê cadê cadê cadê o meu cadê aqui o meu arquivo e aí beleza, deixa eu formatar aqui na maneira certa
+
+125
+00:11:56.320 --> 00:12:05.580
+e aqui no caso volta 1 e aí aqui eu vou colocar também o name vou botar aqui name
+
+126
+00:12:05.580 --> 00:12:09.500
+coloco aqui
+
+127
+00:12:09.500 --> 00:12:10.840
+deploy
+
+128
+00:12:10.840 --> 00:12:13.960
+no kubernetes
+
+129
+00:12:13.960 --> 00:12:18.160
+certo?
+
+130
+00:12:19.120 --> 00:12:21.780
+configuração do context, deploy no kubernetes
+
+131
+00:12:21.780 --> 00:12:22.860
+e aí
+
+132
+00:12:22.860 --> 00:12:27.200
+alguns desses caras eu não vou utilizar na verdade eu vou matar
+
+133
+00:12:27.200 --> 00:12:34.340
+todos esses carinhas aqui certo aqui e eu vou trabalhar só com esses aqui são os manifestos
+
+134
+00:12:34.340 --> 00:12:41.300
+e as imagens onde eu vou definir qual manifesto que eu vou utilizar que no caso vai ser esse aqui
+
+135
+00:12:41.300 --> 00:12:47.300
+deployment.yaml e aí eu vou copiar aqui o caminho para ele, certo?
+
+136
+00:12:47.700 --> 00:12:49.600
+E o nome da imagem que eu vou utilizar,
+
+137
+00:12:50.080 --> 00:12:51.800
+que aqui, só para simplificar,
+
+138
+00:12:52.220 --> 00:12:56.860
+eu vou pegar aqui o nome e vou passar aqui também, tá?
+
+139
+00:12:57.100 --> 00:12:57.340
+Opa!
+
+140
+00:12:58.260 --> 00:13:00.780
+E eu vou passar aqui, beleza?
+
+141
+00:13:01.480 --> 00:13:02.800
+E o importante é o seguinte,
+
+142
+00:13:03.220 --> 00:13:04.720
+como eu estou trabalhando aqui,
+
+143
+00:13:12.840 --> 00:13:19.620
+beleza? E é importante o seguinte, como eu estou trabalhando aqui com a especificação da imagem, eu preciso verificar se aqui no meu manifesto eu estou utilizando a mesma imagem. Aqui no caso,
+
+144
+00:13:19.620 --> 00:13:27.320
+não estou. Então, eu venho aqui e mudo para a que eu quero realmente utilizar ok então beleza tão simples
+
+145
+00:13:27.320 --> 00:13:38.300
+quanto isso criei aqui o meu manifesto ou melhor o meu workflow de deploy para o kubernetes agora
+
+146
+00:13:38.300 --> 00:13:50.560
+o que que eu vou fazer aqui eu vou chamar esse cara eu vou chamar aqui na esse workflow de deploy no meu main então eu posso
+
+147
+00:13:50.560 --> 00:13:58.300
+inclusive pegar aqui ó copiar essa chamada aqui ela vai ser bem parecida pode teste e colocar
+
+148
+00:13:58.300 --> 00:14:08.240
+aqui ó colo aqui acertar a indentação e aí no caso aqui eu vou botar deploy homolog
+
+149
+00:14:08.240 --> 00:14:17.820
+vou botar aqui primeiro começando com homolog e agora que que eu vou fazer aqui eu vou vir aqui
+
+150
+00:14:17.820 --> 00:14:30.140
+e vou colocar para trabalhar aqui com o meu de deploy certo e aqui no caso eu vou passar o secret
+
+151
+00:14:30.140 --> 00:14:50.500
+também e outra alteração que eu vou ter que fazer é que no caso a dependência aqui é a minha release tão simples quanto isso aqui e aí eu viro aqui agora subo esse cara, subo esse cara
+
+152
+00:14:50.500 --> 00:15:11.280
+opa tem que subir essa alteração aqui também, vamos lá deploy em homolog, certo? dou aqui um commit e um push
+
+153
+00:15:11.280 --> 00:15:20.160
+agora vamos ver o que que vai acontecer ele vai fazer aqui o deploy da minha action
+
+154
+00:15:20.160 --> 00:15:27.160
+ele vai fazer todo o processo aqui de deploy da minha aplicação em homolog
+
+155
+00:15:27.160 --> 00:15:31.160
+ele demora aqui um pouquinho, porque ele vai fazer todo o processo
+
+156
+00:15:31.160 --> 00:15:34.100
+mas a gente vai ter o deploy aqui em homolog
+
+157
+00:15:34.100 --> 00:15:40.600
+aqui, agora, ele vai fazer aqui o deploy da aplicação
+
+158
+00:15:40.600 --> 00:15:43.320
+já fez, na verdade, certo?
+
+159
+00:15:43.620 --> 00:15:47.860
+ele fez o deploy da aplicação e agora eu vou fazer o seguinte,
+
+160
+00:15:47.860 --> 00:15:58.540
+eu vou vir aqui, kubectl get all, vamos ver o que aconteceu. Aqui, eu tenho aqui a minha aplicação
+
+161
+00:15:58.540 --> 00:16:09.000
+rodando. Se eu vir aqui, eu tenho agora a minha aplicação rodando ou tem que ter né vamos ver se vai se ele
+
+162
+00:16:09.000 --> 00:16:17.240
+vai estar rodando realmente mas aqui a minha aplicação opa deixa eu só abrir aqui minha
+
+163
+00:16:17.240 --> 00:16:26.520
+aplicação tem que estar rodando vamos verza. A aplicação está funcionando.
+
+164
+00:16:26.520 --> 00:16:27.520
+Se vocês...
+
+165
+00:16:28.600 --> 00:16:33.260
+Aqui quem está assistindo ao vivo, se vocês tentarem acessar aí,
+
+166
+00:16:33.440 --> 00:16:38.600
+provavelmente vocês vão ter acesso à aplicação.
+
+167
+00:16:38.960 --> 00:16:39.360
+Beleza?
+
+168
+00:16:39.900 --> 00:16:40.660
+Então, ok.
+
+169
+00:16:41.360 --> 00:16:45.580
+O processo aqui de deploy está funcionando,
+
+170
+00:16:45.920 --> 00:16:48.820
+esse meu workflow aqui está funcionando,
+
+171
+00:16:49.220 --> 00:16:51.480
+mas não é bem isso que eu quero fazer.
+
+172
+00:16:51.880 --> 00:16:55.300
+O que eu vou fazer aqui agora é fazer o seguinte,
+
+173
+00:16:55.300 --> 00:16:58.880
+o que eu quero agora é cadastrar aqui,
+
+174
+00:16:59.020 --> 00:17:03.180
+é fazer a minha aplicação rodar com dois ambientes,
+
+175
+00:17:03.640 --> 00:17:07.800
+homologação e também de produção então eu
+
+176
+00:17:07.800 --> 00:17:15.000
+vou fazer aqui o seguinte eu não quero trabalhar aqui com IP tá não quero trabalhar com IP aqui nos
+
+177
+00:17:15.000 --> 00:17:28.640
+meus serviços então eu vou fazer aqui duas coisas eu vou deletar tá essa minha aplicação aqui que está rodando eu vou deletar esse cara e aí eu vou fazer aqui o
+
+178
+00:17:28.640 --> 00:17:49.720
+seguinte git-hub ou melhor git-pool vou baixar aqui o meu código na minha máquina certo vou baixar aqui para minha máquina as alterações e eu vou executar aqui ctr-lit-f k8s deploy
+
+179
+00:17:49.720 --> 00:17:56.680
+certo vou matar esse cara beleza pô Fabrício mas você vai matar aqui vou porque eu quero trabalhar
+
+180
+00:17:56.680 --> 00:18:08.320
+com meu ambiente cara maneira correta eu quero trabalhar com ambiente homologação e produção. Inclusive, eu quero trabalhar utilizando domínio,
+
+181
+00:18:08.400 --> 00:18:09.460
+quero utilizar o URL.
+
+182
+00:18:09.840 --> 00:18:14.020
+Porque se você olhar aqui no meu manifesto do Kubernetes,
+
+183
+00:18:14.660 --> 00:18:16.320
+eu tenho aqui o ingress,
+
+184
+00:18:16.740 --> 00:18:19.480
+onde eu consigo trabalhar com homologação
+
+185
+00:18:19.480 --> 00:18:20.960
+fabricioverones.com
+
+186
+00:18:20.960 --> 00:18:24.720
+e eu posso colocar um produção fabricioverones.com também.
+
+187
+00:18:27.900 --> 00:18:28.500
+Então, eu quero fazer isso, eu quero trabalhar dessa forma.
+
+188
+00:18:34.140 --> 00:18:34.580
+Então aqui no meu processo de Kubernetes, a primeira coisa que eu vou ter que fazer é instalar o Ingress Controller.
+
+189
+00:18:49.480 --> 00:18:59.020
+Eu não vou abordar muito aqui a instalação de Ingress Controller, essas coisas, porque tem lá no nosso módulo do DevOps Pro pro de kubernetes aplicações então eu vou fazer aqui a instalação aqui ó é kubernetes nginx ingress controller certo vou fazer aqui a instalação tem vídeo também aqui
+
+190
+00:18:59.020 --> 00:19:07.180
+no youtube sobre isso então eu vou fazer aqui a instalação, certo? Como eu vou trabalhar aqui com o ambiente do Azure,
+
+191
+00:19:07.740 --> 00:19:11.060
+eu vou fazer aqui a instalação com o Azure,
+
+192
+00:19:11.440 --> 00:19:18.200
+mas se você olhar aqui, tem AWS, tem Google, tem Azure Digital Ocean e por aí vai.
+
+193
+00:19:18.200 --> 00:19:23.400
+Então, no caso aqui, eu vou utilizar o Azure, certo?
+
+194
+00:19:24.220 --> 00:19:25.640
+E vou executar esse carinha Azure, certo? E vou executar
+
+195
+00:19:25.640 --> 00:19:27.620
+esse carinha aqui.
+
+196
+00:19:28.360 --> 00:19:30.140
+Beleza? Vou aplicar
+
+197
+00:19:30.140 --> 00:19:32.060
+aqui, certo?
+
+198
+00:19:33.340 --> 00:19:34.220
+Beleza.
+
+199
+00:19:34.440 --> 00:19:35.960
+Ele está fazendo aqui
+
+200
+00:19:35.960 --> 00:19:36.880
+a instalação.
+
+201
+00:19:38.100 --> 00:19:40.140
+E agora eu vou verificar
+
+202
+00:19:40.140 --> 00:19:41.840
+aqui o IP, kubectl
+
+203
+00:19:41.840 --> 00:19:42.760
+get
+
+204
+00:19:42.760 --> 00:19:51.940
+service-a Vou verificar aqui o IP kubectl get-service-a vou verificar aqui o IP do meu internet que é esse
+
+205
+00:19:51.940 --> 00:20:00.460
+aqui vou até verificar se está tudo certo mesmo aqui vamos lá vamos ver vamos ver se é isso aí
+
+206
+00:20:27.240 --> 00:20:29.320
+só tem esse carinha aqui, vamos ver, está tudo rodando, aqui está tudo rodando, vamos ver aqui de novo
+
+207
+00:21:25.000 --> 00:21:27.000
+será que o ip é esse mesmo? vamos ver aqui se o ip é esse mesmo, aqui está 51. ok. Vamos ver. Deixa eu conferir aqui. o serviço, e aí eu vou rodar esse carinha aqui novamente, vamos lá dar um apply
+
+208
+00:21:27.000 --> 00:21:29.000
+opa
+
+209
+00:21:30.000 --> 00:21:32.000
+apply aqui novamente
+
+210
+00:21:35.000 --> 00:21:37.000
+e ai vamos pegar o novo ip
+
+211
+00:21:39.000 --> 00:21:41.000
+ver aqui
+
+212
+00:21:42.000 --> 00:21:44.000
+ta aqui gerando
+
+213
+00:21:50.400 --> 00:21:58.100
+aqui está aqui gerando 51 acho que foi o mesmo ip inclusive ah foi olha lá está funcionando agora está funcionando olha lá pô mas Fabrício está
+
+214
+00:21:58.100 --> 00:22:04.820
+funcionando pô está aqui not found é isso mesmo porque eu criei o ingress o ingress
+
+215
+00:22:04.820 --> 00:22:07.980
+controller mas eu não botei nenhuma regra ainda
+
+216
+00:22:07.980 --> 00:22:13.800
+porque a gente ainda não fez o deploy da nossa pipeline aqui então eu vou fazer o seguinte é
+
+217
+00:22:13.800 --> 00:22:31.360
+fiz aqui na a definição a criação do meu ingress e agora eu vou aqui o meu registro aqui de DNS e eu vou fazer aqui a alteração.
+
+218
+00:22:33.360 --> 00:22:50.320
+Eu tenho que fazer com que esse cara aqui, homologação Fabrício Veronese.com, ele funcione. ele funciona aqui ó ele não vai achar nada por enquanto então deixa eu autenticar aqui no meu
+
+219
+00:22:50.320 --> 00:23:05.080
+meu meu serviço de DNS tá aqui cadê aqui ó eu vou registrar aqui eu vou alterar o meu DNS, certo?
+
+220
+00:23:05.600 --> 00:23:07.180
+Vou botar aqui para esse carinha.
+
+221
+00:23:07.320 --> 00:23:08.780
+Opa, fiz errado.
+
+222
+00:23:10.220 --> 00:23:11.180
+Vou pegar aqui.
+
+223
+00:23:14.840 --> 00:23:15.900
+Vou salvar.
+
+224
+00:23:17.980 --> 00:23:19.320
+E aí, beleza.
+
+225
+00:23:20.020 --> 00:23:24.400
+E agora vai funcionar, porque eu tenho aqui os subdomínios registrados.
+
+226
+00:23:25.580 --> 00:23:27.700
+Vamos ver aqui se vai ficar de boa.
+
+227
+00:23:28.680 --> 00:23:31.320
+Demora às vezes um pouquinho para ele propagar.
+
+228
+00:23:32.780 --> 00:23:33.440
+Mas vamos lá.
+
+229
+00:23:37.440 --> 00:23:38.880
+E aqui é assim, gente.
+
+230
+00:23:38.980 --> 00:23:39.900
+Vamos fazendo.
+
+231
+00:23:40.400 --> 00:23:42.460
+Se der erro, a gente conserta.
+
+232
+00:23:42.540 --> 00:23:47.040
+Eu quero que vocês vejam acontecendo aqui
+
+233
+00:23:47.040 --> 00:23:50.640
+inclusive na edição do
+
+234
+00:23:50.640 --> 00:23:53.220
+DevOps, eu não vou cortar essa parte
+
+235
+00:23:53.220 --> 00:23:54.900
+eu quero que vocês vejam
+
+236
+00:23:54.900 --> 00:23:58.820
+vamos lá
+
+237
+00:23:58.820 --> 00:23:59.820
+aqui
+
+238
+00:23:59.820 --> 00:24:03.060
+aqui está certo
+
+239
+00:24:03.060 --> 00:24:04.220
+beleza
+
+240
+00:24:04.220 --> 00:24:05.580
+beleza ainda deve estar aqui rodando Aqui, tá certo Beleza Beleza
+
+241
+00:24:05.580 --> 00:24:09.020
+Ainda deve estar aqui rodando
+
+242
+00:24:09.020 --> 00:24:10.880
+Mas ok, vamos fazer o seguinte
+
+243
+00:24:10.880 --> 00:24:12.520
+Vou deixar esse cara aqui
+
+244
+00:24:12.520 --> 00:24:14.120
+Deixa ele ir propagando
+
+245
+00:24:14.120 --> 00:24:16.560
+O registro, às vezes demora mesmo
+
+246
+00:24:16.560 --> 00:24:18.060
+Eu vou
+
+247
+00:24:18.060 --> 00:24:20.680
+Enquanto isso, a gente vai trabalhar aqui
+
+248
+00:24:20.680 --> 00:24:21.980
+Na nossa pipeline
+
+249
+00:24:21.980 --> 00:24:24.880
+O que eu vou ter que fazer aqui
+
+250
+00:24:24.880 --> 00:24:25.780
+Como eu estou
+
+251
+00:24:25.780 --> 00:24:28.020
+trabalhando com dois ambientes agora,
+
+252
+00:24:28.280 --> 00:24:29.740
+eu quero trabalhar com
+
+253
+00:24:29.740 --> 00:24:31.460
+homologação e produção,
+
+254
+00:24:32.180 --> 00:24:33.940
+eu preciso primeiro ter esses
+
+255
+00:24:33.940 --> 00:24:35.880
+dois ambientes. No
+
+256
+00:24:35.880 --> 00:24:37.920
+caso, eu só tenho um cluster
+
+257
+00:24:37.920 --> 00:24:38.460
+Kubernetes.
+
+258
+00:24:39.800 --> 00:24:41.520
+Eu só tenho aqui um cluster.
+
+259
+00:24:41.840 --> 00:24:43.740
+Poderia ter dois, um para
+
+260
+00:24:43.740 --> 00:24:51.660
+cada ambiente? Poderia, sem problema. Mas como eu só tenho um, eu vou separar esses ambientes por namespaces.
+
+261
+00:24:51.660 --> 00:25:10.560
+Então o primeiro passo é criar aqui, kubectl create namespace homologação, certo? E depois pegar aqui e produção, certo? E executar esses esses dois caras homologação e produção então
+
+262
+00:25:10.560 --> 00:25:17.100
+agora eu tenho dois ambientes e produção e agora que eu tenho esses dois ambientes separados no
+
+263
+00:25:17.100 --> 00:25:28.380
+kubernetes eu quero agora fazer esse deploy em múltiplos ambientes. E a melhor forma de fazer isso no GitHub Actions é criando dois environments.
+
+264
+00:25:29.060 --> 00:25:31.980
+A definição no GitHub Actions
+
+265
+00:25:31.980 --> 00:25:35.600
+de ambientes separados. E aí, para isso,
+
+266
+00:25:36.520 --> 00:25:39.780
+eu vou vir aqui em Settings, em Environments,
+
+267
+00:25:39.960 --> 00:25:44.080
+e vou criar esses dois ambientes. E a vantagem quando eu trabalho
+
+268
+00:25:44.080 --> 00:25:45.540
+com environments é que toda vez que eu crio um e vou criar esses dois ambientes. E a vantagem quando eu trabalho com environment
+
+269
+00:25:45.540 --> 00:25:48.540
+é que toda vez que eu crio um environment,
+
+270
+00:25:48.820 --> 00:25:51.440
+eu posso definir variáveis para cada environment,
+
+271
+00:25:51.600 --> 00:25:54.340
+eu posso criar regras de proteção para cada environment,
+
+272
+00:25:55.020 --> 00:25:57.620
+definições de proteção,
+
+273
+00:25:57.940 --> 00:25:59.640
+tudo isso eu posso fazer por ambiente.
+
+274
+00:25:59.840 --> 00:26:01.200
+Então, aqui, o que eu vou fazer?
+
+275
+00:26:01.360 --> 00:26:05.080
+Primeiro, eu vou criar o ambiente de homologação.
+
+276
+00:26:05.760 --> 00:26:06.100
+Certo?
+
+277
+00:26:06.140 --> 00:26:10.220
+E vou configurar aqui e vou executar esse cara.
+
+278
+00:26:11.180 --> 00:26:15.120
+E agora, aqui eu não vou botar nenhuma regra de proteção,
+
+279
+00:26:15.600 --> 00:26:19.380
+mas eu vou colocar algumas configurações aqui.
+
+280
+00:26:19.380 --> 00:26:24.420
+Eu vou adicionar uma regra, ou melhor, vou adicionar aqui a variável,
+
+281
+00:26:24.420 --> 00:26:25.400
+eu vou adicionar uma regra, ou melhor, vou adicionar aqui a variável,
+
+282
+00:26:30.300 --> 00:26:30.420
+um secret, para colocar o meu K8s config,
+
+283
+00:26:33.620 --> 00:26:34.120
+para colocar o meu arquivo de configuração do Kubernetes.
+
+284
+00:26:39.440 --> 00:26:40.020
+Porque agora, nesse momento, eu estou pegando ele aqui no meu deploy,
+
+285
+00:26:42.420 --> 00:26:44.880
+mas eu estou pegando do repositório. Agora, eu quero pegar do meu ambiente,
+
+286
+00:26:45.160 --> 00:26:48.340
+eu quero pegar do meu environment de homologação.
+
+287
+00:26:48.680 --> 00:26:51.340
+Então aqui eu vou fazer dessa forma.
+
+288
+00:26:51.340 --> 00:26:55.080
+Vou colocar aqui o kubiconfig.
+
+289
+00:26:55.540 --> 00:26:59.040
+Deixa eu só abrir aqui o meu arquivo de config.
+
+290
+00:27:00.520 --> 00:27:01.100
+Certo?
+
+291
+00:27:01.960 --> 00:27:16.560
+Vou botar aqui code barra kubiconfig certo e aí eu vou colocar aqui beleza ok vou botar aqui e vou
+
+292
+00:27:16.560 --> 00:27:28.040
+adicionar o meu secret ok e agora além do meu kubiconfig eu vou colocar também o meu namespace eu tenho que configurar
+
+293
+00:27:28.040 --> 00:27:45.380
+aqui também o namespace que vai ser utilizado e aí eu vou criar aqui k8s-namespace certo e aí eu vou colocar aqui homologação, certo?
+
+294
+00:27:46.840 --> 00:27:47.900
+Adiciono, ok.
+
+295
+00:27:52.080 --> 00:27:52.400
+E agora que eu tenho aqui definido o meu environment,
+
+296
+00:27:57.720 --> 00:28:11.340
+de homologação, eu tenho que mudar aqui também no meu código para eu trabalhar agora definindo aqui o meu ambiente, certo? E aí para isso eu vou fazer o seguinte eu vou
+
+297
+00:28:11.340 --> 00:28:19.440
+passar aqui na com o if o meu environment name
+
+298
+00:28:33.440 --> 00:28:48.880
+certo e aí eu vou botar aqui o meu environment name e aí eu vou botar aqui homologação certo e também o meu environment URL e aí eu vou colocar aqui na homologaçãoadrizsulissomeronez.com.br
+
+299
+00:28:48.880 --> 00:28:57.000
+aqui no caso eu vou botar http:// aqui o meu ambiente, beleza?
+
+300
+00:28:57.720 --> 00:29:00.020
+e aí, beleza, tudo certo
+
+301
+00:29:00.020 --> 00:29:05.060
+agora que eu passei aqui a variável, eu preciso declarar esse cara também.
+
+302
+00:29:06.320 --> 00:29:10.760
+E agora eu vou vir aqui.
+
+303
+00:29:12.380 --> 00:29:12.800
+Cadê?
+
+304
+00:29:13.540 --> 00:29:15.180
+Vou passar aqui.
+
+305
+00:29:15.400 --> 00:29:16.640
+Cadê? Cadê? Cadê? Cadê?
+
+306
+00:29:19.580 --> 00:29:24.280
+E vou declarar o uso do meu environment.
+
+307
+00:29:32.180 --> 00:29:47.180
+Certo? Dessa forma aqui, beleza? E aí eu vou passar aqui, cadê? Opa, vou passar aqui os dois inputs que eu vou trabalhar, no caso aqui o name
+
+308
+00:29:48.180 --> 00:29:53.120
+vai ser aqui o inputs.
+
+309
+00:29:54.720 --> 00:29:59.500
+tá aqui environment name
+
+310
+00:30:03.000 --> 00:30:17.100
+e aqui o meu URL, eu vou colocar aqui o URL, certo? Na verdade eu até me antecipei, eu coloquei aqui a
+
+311
+00:30:17.100 --> 00:30:34.160
+definição do environment, mas eu tenho que definir aqui também os meus inputs, certo? e aí eu vou criar esses dois environment name e aqui também
+
+312
+00:30:34.160 --> 00:30:51.520
+o environment url dessa forma aqui e aí o que vai acontecer? Um desses dois vai ser string e aqui vai ser
+
+313
+00:30:51.520 --> 00:31:02.180
+required, vai ser como verdadeiro. Vou colocar aqui os dois. Eu não vou entrar aqui muito a fundo em
+
+314
+00:31:02.180 --> 00:31:06.180
+relação a inputs, como trabalhar com environment, porque tem lá na formação
+
+315
+00:31:06.180 --> 00:31:07.740
+DevOps Pro. Então,
+
+316
+00:31:07.980 --> 00:31:09.900
+nas aulas de DevOps Pro,
+
+317
+00:31:09.980 --> 00:31:11.900
+tem um capítulo só sobre
+
+318
+00:31:11.900 --> 00:31:13.800
+environment. Então,
+
+319
+00:31:14.100 --> 00:31:16.080
+é só você acessar que você
+
+320
+00:31:16.080 --> 00:31:18.220
+vai conseguir, sem problema nenhum,
+
+321
+00:31:18.440 --> 00:31:20.020
+montar aqui. Mas
+
+322
+00:31:20.020 --> 00:31:21.940
+aqui eu estou definindo os inputs
+
+323
+00:31:21.940 --> 00:31:23.860
+e aqui eu estou definindo o environment
+
+324
+00:31:23.860 --> 00:31:25.120
+e a URL.
+
+325
+00:31:25.660 --> 00:31:25.980
+Beleza?
+
+326
+00:31:26.780 --> 00:31:27.140
+Legal.
+
+327
+00:31:27.480 --> 00:31:31.100
+Então aqui eu tenho definido o meu input.
+
+328
+00:31:31.660 --> 00:31:34.840
+Tenho aqui também os meus ambientes.
+
+329
+00:31:35.540 --> 00:31:37.360
+E agora, o que eu vou fazer aqui?
+
+330
+00:31:37.840 --> 00:31:43.540
+Eu vou pegar os valores que eu defini lá no meu environment, aqui como secret.
+
+331
+00:31:43.540 --> 00:31:45.540
+E vou utilizar aqui
+
+332
+00:31:45.540 --> 00:31:47.960
+então no caso aqui
+
+333
+00:31:47.960 --> 00:31:49.680
+primeira coisa que eu vou alterar
+
+334
+00:31:49.680 --> 00:31:51.620
+vai ser o namespace
+
+335
+00:31:51.620 --> 00:31:54.060
+que agora eu vou trabalhar com
+
+336
+00:31:54.060 --> 00:31:55.460
+namespace
+
+337
+00:31:55.460 --> 00:31:57.700
+certo? e aí o namespace
+
+338
+00:31:57.700 --> 00:31:59.280
+vai ser aqui
+
+339
+00:31:59.280 --> 00:32:03.460
+secrets.k8s
+
+340
+00:32:03.460 --> 00:32:05.820
+underscore namespace
+
+341
+00:32:05.820 --> 00:32:08.680
+esse cara aqui, beleza?
+
+342
+00:32:09.440 --> 00:32:09.800
+show
+
+343
+00:32:09.800 --> 00:32:11.660
+e agora
+
+344
+00:32:11.660 --> 00:32:14.780
+eu vou fazer aqui o meu deploy
+
+345
+00:32:14.780 --> 00:32:15.920
+mas
+
+346
+00:32:15.920 --> 00:32:19.020
+como eu vou trabalhar também com o ambiente de produção
+
+347
+00:32:19.020 --> 00:32:20.780
+o que vai acontecer
+
+348
+00:32:20.780 --> 00:32:21.600
+aqui
+
+349
+00:32:21.600 --> 00:32:30.200
+eu vou ter que alterar o meu opa tá aqui errado eu vou ter que alterar
+
+350
+00:32:30.200 --> 00:32:36.800
+aqui também o meu arquivo de depoimento para mudar aqui ó de homologação para produção então
+
+351
+00:32:36.800 --> 00:32:48.880
+aqui no meu depoio eu também vou colocar aqui antes do meu depo, eu vou colocar mais uma action para alterar aqui o meu arquivo YAML.
+
+352
+00:32:49.700 --> 00:32:52.600
+E aí eu vou botar aqui o nome dele de
+
+353
+00:32:52.600 --> 00:32:56.220
+update deployment.
+
+354
+00:32:56.220 --> 00:33:00.300
+Certo? E aqui eu vou executar um comando
+
+355
+00:33:00.300 --> 00:33:04.480
+que vai simplesmente trocar aqui o homologação por produção.
+
+356
+00:33:08.000 --> 00:33:20.760
+Então eu vou botar aqui o arquivo sid-i s barra host dois pontos e aí deixa eu pegar aqui o conteúdo para não fazer caquinha
+
+357
+00:33:32.240 --> 00:33:53.980
+aqui e agora eu vou botar aqui também post dois pontos e agora eu vou colocar aqui uma outra variável que vai ser o base url var.base underscore url certo essa é a minha url ok e eu boto aqui barra G passo aqui opa passo aqui aqui eu tenho aqui
+
+358
+00:33:53.980 --> 00:34:07.760
+abrir chaves é o melhor abre aspas simples né E aí aqui o K8s barra deployment, deixa eu pegar aqui e copiar o caminho relativo
+
+359
+00:34:09.440 --> 00:34:15.760
+beleza dessa forma aqui e aí já vai fazer a troca para mim eu vou ver aqui também
+
+360
+00:34:15.760 --> 00:34:20.680
+o que ele está mostrando aqui, ah é virus no caso
+
+361
+00:34:20.680 --> 00:34:33.440
+e aí aqui no caso eu vou cadastrar esse base URL também. Cadê aqui o meu environment
+
+362
+00:34:33.440 --> 00:34:44.600
+deployment branch, deixa eu ver aqui. Aqui embaixo. E aí eu vou pegar e vou cadastrar
+
+363
+00:34:48.960 --> 00:34:51.360
+E aí eu vou pegar e vou cadastrar aqui o valor homologação.
+
+364
+00:34:51.960 --> 00:34:53.820
+Certo?
+
+365
+00:34:54.800 --> 00:34:55.500
+Adiciono aqui.
+
+366
+00:34:55.940 --> 00:34:56.900
+Beleza?
+
+367
+00:34:57.300 --> 00:34:57.540
+Legal.
+
+368
+00:35:00.900 --> 00:35:03.500
+Fiz aqui a configuração de ambiente. Fiz aqui a configuração de ambiente.
+
+369
+00:35:03.820 --> 00:35:11.640
+Defini aqui o ambiente que eu vou utilizar mas agora eu tenho que fazer também
+
+370
+00:35:11.640 --> 00:35:52.480
+o depoio em produção e aí como é que eu faço para fazer o depoio deploy produção, botar aqui environment, vir aqui e criar um novo ambiente, produção, ele vai funcionar.
+
+371
+00:35:52.820 --> 00:35:58.840
+Se eu pegar aqui produção e adicionar aqui a minha secret K8S,
+
+372
+00:35:58.840 --> 00:36:12.360
+se eu pegar aqui o meu kubiconfig, se eu pegar pegar esse cara aqui adicionar a secret se eu adicionar aqui
+
+373
+00:36:12.360 --> 00:36:34.580
+também o nem space botar produção salvar aqui adicionar esse cara e adicionar aqui também o base URL, adicionar aqui também o meu base URL aqui na variable ele vai funcionar tá
+
+374
+00:36:34.580 --> 00:36:40.440
+vai funcionar tranquilamente a gente vai até testar esse cara aqui antes vamos botar esse
+
+375
+00:36:40.440 --> 00:36:48.160
+carinha aqui para rodar vou botar aqui produção se eu adicionar aqui e rodar aqui
+
+376
+00:36:48.160 --> 00:36:54.640
+agora fizer aqui o meu commit ele vai funcionar vamos ver isso aqui na prática
+
+377
+00:37:00.640 --> 00:37:01.960
+vamos rodar aqui
+
+378
+00:37:03.620 --> 00:37:05.820
+vamos rodar aqui
+
+379
+00:37:12.920 --> 00:37:21.320
+ele vai fazer o deploy? vai! vai fazer o deploy nos múltiplos ambientes certo? vamos lá! aqui ó eu só mudei vou ter que deploy uma oração, deploy produção e o
+
+380
+00:37:21.320 --> 00:37:25.920
+legal que quando eu estou trabalhando com workflow reaproveitável,
+
+381
+00:37:26.680 --> 00:37:27.660
+eu consigo fazer
+
+382
+00:37:27.660 --> 00:37:29.600
+deploy quantos ambientes
+
+383
+00:37:29.600 --> 00:37:31.820
+eu quiser. Posso botar aqui quantos
+
+384
+00:37:31.820 --> 00:37:33.960
+ambientes eu quiser e
+
+385
+00:37:33.960 --> 00:37:35.960
+eu vou utilizar sempre esse mesmo
+
+386
+00:37:35.960 --> 00:37:37.900
+workflow. Só vou mudar aqui o parâmetro.
+
+387
+00:37:38.360 --> 00:37:40.140
+Ah, Fabrício, mas o meu ambiente
+
+388
+00:37:40.140 --> 00:37:41.960
+precisa de outros parâmetros
+
+389
+00:37:41.960 --> 00:37:43.540
+e tal. Beleza, não tem problema.
+
+390
+00:37:43.720 --> 00:38:06.960
+Você pode criar aqui, customizar e fazer com que ele seja o mais reaproveitável possível, isso é uma boa prática, para você evitar copiar e colar, aqui a gente não copiou e colou todas as etapas de depois, a gente simplesmente alterou aqui, a chamada, a gente só mudou aqui, a gente só chamou duas vezes e utilizamos parâmetros diferentes.
+
+391
+00:38:08.060 --> 00:38:09.660
+Inclusive, eu fiz besteira aqui.
+
+392
+00:38:09.940 --> 00:38:14.820
+Colei e colei e eu botei a dependência dos dois em release, mas não tem problema.
+
+393
+00:38:14.960 --> 00:38:19.200
+Por enquanto, a gente vai fazer aqui dessa forma e vai fazer aqui em paralelo,
+
+394
+00:38:19.640 --> 00:38:23.280
+mas a gente vai alterar, a gente vai fazer isso aqui funcionar da maneira correta.
+
+395
+00:38:23.280 --> 00:38:32.840
+Eu só quero mostrar para você que ele faz depois nos dois ambientes certo então aqui ó a gente vai ver ele vai estar
+
+396
+00:38:32.840 --> 00:38:45.980
+fazendo aqui ó o o sonar Cube vai fazer toda a validação vai criar release e vai fazer aqui o deploy. Enquanto isso, galera, me conta aí se ficou alguma
+
+397
+00:38:45.980 --> 00:38:47.740
+dúvida, se vocês estão
+
+398
+00:38:47.740 --> 00:38:49.860
+entendendo. Lembrando,
+
+399
+00:38:50.040 --> 00:38:51.860
+cara, essa live aqui, ela vai
+
+400
+00:38:51.860 --> 00:38:53.780
+sair do ar depois de terminar aqui
+
+401
+00:38:53.780 --> 00:38:56.000
+e vai lá para a formação DevOps Pro
+
+402
+00:38:56.000 --> 00:38:58.080
+junto com todo o material
+
+403
+00:38:58.080 --> 00:38:59.500
+pronto de GitHub
+
+404
+00:38:59.500 --> 00:39:02.040
+e GitHub Action. Já está
+
+405
+00:39:02.040 --> 00:39:03.980
+lá disponível para vocês, é só
+
+406
+00:39:03.980 --> 00:39:07.260
+vocês assistirem. O curso já tá pronto,
+
+407
+00:39:07.260 --> 00:39:14.760
+inclusive o em breve lá da lista a gente vai remover, porque ele já tá entregue. Então,
+
+408
+00:39:14.760 --> 00:39:25.640
+vamos lá e assistam. Já entrem E aí ele vai fazer o deploy nos dois.
+
+409
+00:39:26.540 --> 00:39:27.200
+Vamos lá.
+
+410
+00:39:28.740 --> 00:39:30.500
+Ele está criando aqui a release.
+
+411
+00:39:31.400 --> 00:39:34.340
+Vai fazer a verificação de segurança.
+
+412
+00:39:35.680 --> 00:39:41.740
+E a gente vai ver aqui ele depois fazendo o deploy nos dois ambientes.
+
+413
+00:39:42.480 --> 00:39:42.780
+Certo?
+
+414
+00:39:52.840 --> 00:39:59.380
+Olha lá. Aí ele vai rodarar vai fazer o processo de build e de push
+
+415
+00:40:02.380 --> 00:40:10.820
+certo? vai executar aqui com o triv fazendo aqui o upload do arquivo
+
+416
+00:40:10.820 --> 00:40:29.720
+criando aqui a criação da release E aí ele vai fazer o deploy, produção e homolog, de novo, a gente vai alterar isso,
+
+417
+00:40:29.720 --> 00:40:47.160
+ele está fazendo aqui o deploy nos dois ao mesmo tempo, mas a gente vai alterar. Certo?
+
+418
+00:40:49.420 --> 00:40:52.420
+Está fazendo aqui o deploy nos dois.
+
+419
+00:40:54.380 --> 00:40:55.340
+Foi em produção, foi em homologação.
+
+420
+00:40:57.000 --> 00:40:57.940
+Agora vamos dar uma olhada aqui.
+
+421
+00:40:59.240 --> 00:41:00.100
+Deixa eu pegar aqui.
+
+422
+00:41:02.020 --> 00:41:02.200
+Aqui é a homologação Fabrício Verones.
+
+423
+00:41:03.020 --> 00:41:03.800
+Vamos ver se foi.
+
+424
+00:41:04.820 --> 00:41:09.200
+Vamos ver se ele vai.
+
+425
+00:41:10.680 --> 00:41:11.520
+Aparentemente ele não foi.
+
+426
+00:41:12.160 --> 00:41:12.360
+Não foi.
+
+427
+00:41:14.340 --> 00:41:14.520
+Deixa eu ver aqui se está funcionando aqui.
+
+428
+00:41:15.180 --> 00:41:17.480
+Aqui está ok.
+
+429
+00:41:18.580 --> 00:41:19.380
+Deixa eu ver.
+
+430
+00:41:21.560 --> 00:41:22.180
+Homologação Fabrício Veronese, beleza.
+
+431
+00:41:25.040 --> 00:41:26.300
+Bom, a princípio deveria estar indo Não foi Vamos dar uma olhada
+
+432
+00:41:26.300 --> 00:41:30.680
+Primeiro vamos ver se ele está resolvendo aqui o IP corretamente
+
+433
+00:41:30.680 --> 00:41:32.980
+Deixa eu ver aqui, ping
+
+434
+00:41:32.980 --> 00:41:35.420
+Beleza, bom
+
+435
+00:41:35.420 --> 00:41:38.800
+Ele está indo para o endereço certo
+
+436
+00:41:38.800 --> 00:41:44.140
+Vamos ver aqui como é que está aqui o meu ingress
+
+437
+00:41:44.140 --> 00:41:49.260
+CTL, getall, vamos primeiro ver aqui como é que tá
+
+438
+00:41:49.260 --> 00:42:11.340
+homologação, certo? aqui ele restartou, pode ser que ele tava restartando e não funcionou, vamos ver aqui de novo vamos ver aqui vamos ver se ele está rodando aparentemente não vamos ver aqui de novo
+
+439
+00:42:14.280 --> 00:42:23.700
+aparentemente não mas vamos ver aqui kubectl getall homologação vamos ver aqui se ele tem
+
+440
+00:42:23.700 --> 00:42:27.080
+um IP externo tem aqui um IP externo que eu tinha deixado,
+
+441
+00:42:27.080 --> 00:42:35.480
+vamos só colocar aqui para gente ver, com o IP externo que ele gerou, aí tá indo, então tem
+
+442
+00:42:35.480 --> 00:42:46.460
+algum problema aqui no meu ingress, deixa eu só ver se aqui ele tá indo, CTL, GET ingress menos n
+
+443
+00:42:46.460 --> 00:42:50.280
+homologação
+
+444
+00:42:50.280 --> 00:42:53.740
+Fabrício Verones
+
+445
+00:42:53.740 --> 00:42:55.700
+homologação, beleza
+
+446
+00:42:55.700 --> 00:42:58.020
+vamos ver aqui como é que está esse cara
+
+447
+00:42:58.020 --> 00:42:59.220
+menos o
+
+448
+00:42:59.220 --> 00:43:01.760
+e-aml, vamos ver como é que ele está
+
+449
+00:43:01.760 --> 00:43:02.920
+aqui em relação
+
+450
+00:43:02.920 --> 00:43:31.380
+ao resto, review filmes, homologação, beleza, ok, vamos ver aparentemente está ok
+
+451
+00:43:31.380 --> 00:43:40.400
+aqui é engraçado que tanto em uma oração deixa eu ver produção
+
+452
+00:43:40.400 --> 00:43:44.600
+vamos ver aqui produção
+
+453
+00:43:43.000 --> 00:43:51.760
+vamos ver aqui produção a produção tá funcionando então foi algum problema em relação a homologação
+
+454
+00:43:51.760 --> 00:44:00.640
+vamos ver galera e é isso aí homologação tá certo e é isso aí vamos resolver aqui eu quero que vocês
+
+455
+00:44:00.640 --> 00:44:06.240
+vejam também quando dá problema tá é quando dá problema que a gente aprende também então aqui
+
+456
+00:44:06.240 --> 00:44:31.400
+tá ok aqui ele tá ok problema tá no meu inglês deixa eu ver aqui aqui tá ok aqui é homologação Fabrício Veronese beleza e aí aqui realmente não foi
+
+457
+00:44:33.560 --> 00:44:48.020
+service review filmes deixa eu ver se ele tá com namespace correto aqui tá com namespace correto, porque aqui é homologação.
+
+458
+00:44:53.060 --> 00:44:57.060
+Vamos lá, review filmes, página 80. Vamos ver aqui.
+
+459
+00:44:59.260 --> 00:44:59.880
+Cadê? Está.
+
+460
+00:45:08.000 --> 00:45:12.000
+CTR get service menos n homologação
+
+461
+00:45:12.000 --> 00:45:15.640
+tá, então aqui
+
+462
+00:45:15.640 --> 00:45:17.560
+reviewfilms está pegando
+
+463
+00:45:17.560 --> 00:45:21.700
+ele pegou aqui corretamente
+
+464
+00:45:21.700 --> 00:45:30.560
+ah, pera aí eu botei o base URL lá?
+
+465
+00:45:30.560 --> 00:45:33.760
+Correto?
+
+466
+00:45:33.860 --> 00:45:49.000
+Deixa eu ver aqui. Eu botei aqui o base URL correto. a homologação homologação Fabrício Veronese
+
+467
+00:45:49.000 --> 00:45:55.000
+Fabrício Veronese ponto com
+
+468
+00:45:55.000 --> 00:46:01.000
+aqui
+
+469
+00:46:01.000 --> 00:46:31.040
+está ok. vamos ver aqui, kubectl get all-n homologação
+
+470
+00:46:35.000 --> 00:46:37.820
+eita, restartou aqui uma vez
+
+471
+00:46:40.100 --> 00:46:47.000
+eu peguei aqui pelo external IP ele funcionou
+
+472
+00:46:49.800 --> 00:46:54.640
+tem algum problema aqui realmente no ingress
+
+473
+00:46:57.220 --> 00:47:00.580
+mas a princípio o ingress está ok
+
+474
+00:47:24.240 --> 00:47:25.000
+ok, vou fazer uma troca aqui, deixa eu fazer um teste, ctr apply-f k8s deploy, opa, delete, delete
+
+475
+00:47:25.000 --> 00:47:31.000
+vamos lá
+
+476
+00:47:31.000 --> 00:47:35.000
+ctr
+
+477
+00:47:35.000 --> 00:47:41.000
+apply
+
+478
+00:47:41.000 --> 00:47:47.080
+menos f k8s
+
+479
+00:47:47.080 --> 00:47:48.900
+deployment
+
+480
+00:47:48.900 --> 00:47:50.320
+menos n
+
+481
+00:47:50.320 --> 00:47:52.460
+homologação
+
+482
+00:47:52.460 --> 00:47:57.600
+teve alguma alteração aqui?
+
+483
+00:47:57.640 --> 00:47:58.740
+ah, porque foi a imagem
+
+484
+00:47:58.740 --> 00:48:01.060
+mas eu coloquei
+
+485
+00:48:01.060 --> 00:48:02.240
+deixa eu ver aqui agora
+
+486
+00:48:02.240 --> 00:48:05.280
+e aqui agora
+
+487
+00:48:08.820 --> 00:48:16.760
+e agora vai CTL get ingress
+
+488
+00:48:16.760 --> 00:48:21.240
+não, está deletado
+
+489
+00:48:21.240 --> 00:48:25.760
+deixa eu ver aqui... caramba cara
+
+490
+00:48:30.800 --> 00:48:35.480
+fechando aqui
+
+491
+00:48:43.400 --> 00:48:45.160
+tá aqui tá ok
+
+492
+00:48:45.160 --> 00:49:26.680
+aqui uma Deixa eu só ver aqui se o meu registro do domínio está certo. vamos lá
+
+493
+00:49:28.880 --> 00:49:33.380
+aqui está certo, review de filmes
+
+494
+00:49:33.380 --> 00:49:36.820
+aqui também
+
+495
+00:49:36.820 --> 00:49:40.440
+está ok
+
+496
+00:49:42.520 --> 00:49:52.660
+vamos lá, ctr get ingress-n homologação
+
+497
+00:49:54.820 --> 00:49:57.500
+aqui o endereço beleza
+
+498
+00:50:05.240 --> 00:50:10.460
+o menos o yaml
+
+499
+00:50:11.520 --> 00:50:16.320
+beleza
+
+500
+00:50:20.440 --> 00:50:25.760
+ok aqui é o review de filmes agora vamos ver aqui
+
+501
+00:50:25.760 --> 00:50:28.500
+ver aqui de novo
+
+502
+00:50:28.500 --> 00:50:29.920
+ping como
+
+503
+00:50:29.920 --> 00:50:30.760
+noção
+
+504
+00:50:30.760 --> 00:50:48.040
+aqui está correto também
+
+505
+00:50:48.040 --> 00:50:54.760
+deixa eu ver uma coisa aqui, o ingress class está ok
+
+506
+00:50:54.760 --> 00:50:58.840
+deixa eu ver se aqui o ingress class está ok também
+
+507
+00:50:58.840 --> 00:51:06.000
+annotations Annotations... Cadê aqui?
+
+508
+00:51:06.000 --> 00:51:08.000
+Deixa eu ver aqui...
+
+509
+00:51:08.000 --> 00:51:10.000
+Annotations deploy...
+
+510
+00:51:12.000 --> 00:51:14.000
+Workflow main...
+
+511
+00:51:14.000 --> 00:51:16.000
+Beleza, commit...
+
+512
+00:51:18.000 --> 00:51:20.000
+Spec...
+
+513
+00:51:22.000 --> 00:51:24.000
+Ah, está aqui...
+
+514
+00:51:24.000 --> 00:51:28.000
+Class name nginx... Aqui está certo
+
+515
+00:51:28.000 --> 00:51:37.000
+ok, review de filmes, aqui também, ok gente, o que houve aqui?
+
+516
+00:51:37.000 --> 00:51:43.000
+engraçado é que produção funciona
+
+517
+00:51:43.000 --> 00:51:47.620
+é que é cache aqui gente? não é possível
+
+518
+00:51:47.620 --> 00:51:55.960
+se eu pingar aqui ele funciona?
+
+519
+00:52:02.960 --> 00:52:13.620
+deixa eu vero no call ele funciona
+
+520
+00:52:13.620 --> 00:52:19.260
+está vendo? que louco
+
+521
+00:52:19.260 --> 00:52:29.540
+quando eu executo no call ele funciona, tem alguma coisa no meu navegador, deixa eu ver aqui
+
+522
+00:52:29.540 --> 00:52:31.820
+vou abrir aqui um outro navegador
+
+523
+00:52:47.760 --> 00:52:49.960
+engraçado cara aqui no Koei está funcionando olha lá
+
+524
+00:52:49.960 --> 00:52:54.500
+caraca
+
+525
+00:52:54.500 --> 00:53:00.180
+que engraçado
+
+526
+00:53:00.180 --> 00:53:06.000
+vou fechar aqui meu browser
+
+527
+00:53:06.000 --> 00:53:08.000
+deixa eu ver aqui
+
+528
+00:53:08.000 --> 00:53:12.000
+hum, deixa eu ver aqui
+
+529
+00:53:12.000 --> 00:53:18.000
+ah, agora foi
+
+530
+00:53:18.000 --> 00:53:20.000
+alguma coisa no navegador
+
+531
+00:53:20.000 --> 00:53:22.000
+que estranho
+
+532
+00:53:22.000 --> 00:53:24.000
+enfim, funcionou
+
+533
+00:53:24.000 --> 00:53:28.400
+produção vou botar aqui produção
+
+534
+00:53:28.400 --> 00:53:40.220
+opa, produção, e aí beleza. então a gente tem aqui os dois criados, né? bom, estamos aqui com os dois
+
+535
+00:53:40.220 --> 00:53:48.340
+criados. provavelmente foi alguma coisa aqui no meu browser, tá gente? Enfim, bola para frente, acontece.
+
+536
+00:53:49.240 --> 00:53:58.720
+Então, agora o que acontece aqui? Eu tenho aqui os dois rodando, eu tenho aqui os meus dois funcionando,
+
+537
+00:53:58.720 --> 00:54:08.400
+deixa eu só abrir aqui o meu browser com a minha aplicação, e aí que que acontece que que eu vou ter que fazer
+
+538
+00:54:08.400 --> 00:54:13.920
+aqui eu vou ter que fazer algumas alterações primeira alteração eu tenho que botar aqui ó o
+
+539
+00:54:13.920 --> 00:54:45.920
+depoer homologue usando aqui é dependendo de e um outro ponto muito importante é o seguinte, como eu estou, o meu objetivo aqui, antes de ir para homologação, ou melhor, antes de ir para a produção, é garantir a qualidade da minha aplicação sendo executada no ambiente, eu tenho que executar aqui o meu teste end-to-end, o meu teste de ponta a ponta. Para quê? Para fazer um teste no meu
+
+540
+00:54:45.920 --> 00:54:47.880
+site, aqui na minha página, no
+
+541
+00:54:47.880 --> 00:54:49.040
+ambiente de homologação,
+
+542
+00:54:49.780 --> 00:54:51.900
+para ver se tudo está funcionando
+
+543
+00:54:51.900 --> 00:54:53.980
+conforme eu realmente quero
+
+544
+00:54:53.980 --> 00:54:55.160
+que esteja.
+
+545
+00:54:55.940 --> 00:54:57.760
+Então, eu crio esse teste
+
+546
+00:54:57.760 --> 00:54:59.820
+justamente para garantir
+
+547
+00:54:59.820 --> 00:55:02.220
+essa qualidade. E aí, passou,
+
+548
+00:55:02.720 --> 00:55:03.880
+funcionou, está tudo
+
+549
+00:55:03.880 --> 00:55:10.740
+certo, ele vai lá e passa e passa pra mim valida e faz o deploy
+
+550
+00:55:10.740 --> 00:55:20.460
+em produção então aí o que eu vou fazer eu aqui eu vou fazer o teste é end to end certo e aqui
+
+551
+00:55:20.460 --> 00:55:28.460
+deixa eu inventar aqui deixa eu puxar pra cá é eu vou botar aqui ó o nome como teste and
+
+552
+00:55:28.460 --> 00:55:49.320
+to end certo vou rodar aqui com runs on na usando o Ubuntu latest certo e eu vou colocar aqui que eu dependo na do meu é depoim homolog e aí
+
+553
+00:55:49.320 --> 00:55:54.740
+outro ponto aqui ó eu vou mudar aqui na verdade e o meu depoim homologação em
+
+554
+00:55:54.740 --> 00:55:58.360
+produção e vai depender do teste end to end
+
+555
+00:55:58.360 --> 00:56:11.520
+e aqui eu vou fazer todo o passo a passo para fazer o meu teste end to end em homologação e aí tem um ponto muito
+
+556
+00:56:11.520 --> 00:56:47.100
+importante aqui no caso eu tô utilizando o selenium, aqui o app driver, ele precisa de cara, fazer esse setup aqui no meu ambiente,
+
+557
+00:56:47.280 --> 00:56:48.920
+no Ubuntu,
+
+558
+00:56:49.360 --> 00:56:51.020
+cara, seria...
+
+559
+00:56:51.020 --> 00:56:52.080
+Daria muito trabalho.
+
+560
+00:56:52.640 --> 00:56:54.420
+Daria muito trabalho fazer isso.
+
+561
+00:56:54.860 --> 00:56:55.860
+E aí, o que eu vou fazer?
+
+562
+00:56:55.860 --> 00:56:58.300
+Qual é a forma que eu tenho
+
+563
+00:56:58.300 --> 00:57:01.020
+de garantir que o meu ambiente
+
+564
+00:57:01.020 --> 00:57:03.160
+vai ter sempre o mesmo setup,
+
+565
+00:57:03.360 --> 00:57:04.780
+o mesmo comportamento
+
+566
+00:57:04.780 --> 00:57:07.120
+que eu consigo utilizar aqui no GitHub.
+
+567
+00:57:07.600 --> 00:57:12.620
+Eu vou criar aqui um agente de execução baseado em container.
+
+568
+00:57:13.000 --> 00:57:16.760
+Ao invés de eu utilizar uma máquina simplesmente com o Ubuntu Latest,
+
+569
+00:57:16.800 --> 00:57:19.780
+eu vou rodar esse teste dentro de um container.
+
+570
+00:57:20.080 --> 00:57:23.080
+E aí eu garanto que eu vou ter todo o setup necessário.
+
+571
+00:57:23.800 --> 00:57:27.520
+E aí para isso eu vou utilizar uma imagem que eu já tenho aqui criada.
+
+572
+00:57:27.920 --> 00:57:30.040
+Deixa eu pegar aqui no meu Docker Hub.
+
+573
+00:57:30.980 --> 00:57:31.600
+Cadê aqui?
+
+574
+00:57:32.500 --> 00:57:35.120
+Eu posso pegar aqui, hub.docker.
+
+575
+00:57:35.120 --> 00:57:37.660
+E eu vou procurar aqui, ó.
+
+576
+00:57:38.860 --> 00:57:58.180
+Fabrício Veronese barra web drive traço .net e aqui ó eu criei essa imagem tá com o selenium já instalado
+
+577
+00:57:58.180 --> 00:58:05.740
+e aí eu vou utilizar esse cara então ao invés de utilizar o runner simplesmente, como a gente utilizou com o Ubuntu,
+
+578
+00:58:05.900 --> 00:58:09.480
+eu vou executar esse meu job com container.
+
+579
+00:58:09.840 --> 00:58:11.800
+E aí eu venho aqui para fazer isso.
+
+580
+00:58:12.420 --> 00:58:18.560
+Eu venho aqui e vou criar aqui container.
+
+581
+00:58:18.560 --> 00:58:22.440
+E vou colocar todas as informações aqui.
+
+582
+00:58:22.680 --> 00:58:26.880
+Image, vou definir aqui a imagem, que no caso vai ser o Chrome.
+
+583
+00:58:28.020 --> 00:58:31.260
+Vou definir aqui a variável de ambiente.
+
+584
+00:58:31.260 --> 00:58:36.020
+Eu vou utilizar no meu teste, que é o base URL.
+
+585
+00:58:37.080 --> 00:58:43.340
+E aí eu vou utilizar aqui o HTTP.
+
+586
+00:58:59.140 --> 00:59:09.420
+aqui na o http e tp2. Opa dois pontos barra barra é pegar aqui e botar vários. Beise underscore URL certo dessa forma aqui beleza e vou definir aqui também o environment que eu vou utilizar no caso eu vou
+
+587
+00:59:09.420 --> 00:59:29.540
+definir aqui o environment como homologação homologação certo eu pegar aqui esse base o rr que eu vou testar homologação e aí agora eu vou botar
+
+588
+00:59:29.540 --> 00:59:41.000
+aqui os steps na que vai ser aqui é obter o código cadê cadê cadê aqui ó obteu no código do projeto
+
+589
+01:00:28.400 --> 01:00:39.740
+do projeto certo esse cara aqui beleza e também eu boto o working directory .barra src, certo? E aí eu executo comando run.net test passando aqui o end to end cadê aqui passando esse cara aqui beleza acabou acabou poderia fazer só
+
+590
+01:00:39.740 --> 01:00:43.680
+isso aqui mas eu vou fazer aqui algo a mais
+
+591
+01:00:43.680 --> 01:00:48.220
+eu vou adicionar aqui além dessa proteção eu vou fazer o
+
+592
+01:00:48.220 --> 01:00:55.720
+seguinte eu vou botar que o meu ambiente de produção ele precisa de um reviewer ele precisa
+
+593
+01:00:55.720 --> 01:01:11.580
+de um aprovador certo aí eu posso adicionar aqui quem pode aprovar aqui no caso Fabrício Veronese eu certo e aqui no caso eu vou desmarcar isso aqui
+
+594
+01:01:11.580 --> 01:01:31.820
+para mesmo eu sendo administrador ele continuar com essas configurações e aí agora se eu fizer o commit e eu venho aqui no final, não, bota aqui deploy com teste end to end
+
+595
+01:01:33.380 --> 01:01:38.600
+e aí eu faço aqui o commit. Se eu vir aqui agora ele vai executar a action
+
+596
+01:01:53.200 --> 01:02:05.440
+beleza ele vai executar aqui a action ou melhor a pipeline né o meu workflow e aí você vê que ó eu tenho aqui o fluxo completo aqui ó build ele vai fazer aqui o teste certo botar aqui o teste, certo? Vou botar aqui o teste,
+
+597
+01:02:07.400 --> 01:02:09.760
+a build, vai fazer aqui o teste,
+
+598
+01:02:09.900 --> 01:02:13.800
+vai fazer o scan aqui com o Sonar Cube, vai fazer a criação de
+
+599
+01:02:13.800 --> 01:02:17.880
+release, depois em homolog, depois end-to-end, depois
+
+600
+01:02:17.880 --> 01:02:21.460
+deploy em produção, certo?
+
+601
+01:02:22.800 --> 01:02:32.600
+Vamos lá, deixa ele terminar aqui e aí vocês vão ver tudo acontecendo. E aí,
+
+602
+01:02:32.600 --> 01:02:45.040
+olha lá, test end to end, ele vai fazer o deploy em produção.
+
+603
+01:02:46.100 --> 01:02:46.280
+Mas olha só que legal.
+
+604
+01:02:52.480 --> 01:02:56.320
+Ele pegou a imagem do container, ou melhor, a imagem para criar o container e executar o job dentro do container.
+
+605
+01:02:57.140 --> 01:02:58.140
+Olha só que maneiro.
+
+606
+01:02:58.740 --> 01:03:04.960
+E aí eu consigo garantir todos os recursos que eu preciso para executar o meu teste end-to-end.
+
+607
+01:03:07.380 --> 01:03:16.320
+Web driver e por aí vai a passou a princípio passou a passou beleza como é que eu sei que ele fez esse teste como é que
+
+608
+01:03:16.320 --> 01:03:25.660
+eu sei que ele testou é simples eu viro aqui ó eu viro aqui em homologação Fabrício Veronese, se eu vir aqui em Bad Boys até o fim,
+
+609
+01:03:25.800 --> 01:03:27.500
+tem um teste lá. Foi bom.
+
+610
+01:03:27.920 --> 01:03:30.180
+Por quê? Porque o meu código, ele está fazendo
+
+611
+01:03:30.180 --> 01:03:32.020
+esse teste. E aí eu sei
+
+612
+01:03:32.020 --> 01:03:34.120
+disso porque eu botei
+
+613
+01:03:34.120 --> 01:03:35.840
+ele para fazer esse teste. Se eu botar aqui
+
+614
+01:03:35.840 --> 01:03:37.180
+teste de integração,
+
+615
+01:03:37.660 --> 01:03:39.540
+ele adiciona...
+
+616
+01:03:39.540 --> 01:03:42.060
+Cadê? Não, isso aqui é
+
+617
+01:03:42.060 --> 01:03:43.540
+o de integração. Desculpa.
+
+618
+01:03:44.340 --> 01:03:47.800
+O end-to-end, eu tenho aqui, cadê?
+
+619
+01:03:48.860 --> 01:03:51.940
+Aqui, adiciona aqui teste e foi bom.
+
+620
+01:03:52.280 --> 01:03:54.900
+Então, ele fez o teste para mim, está vendo?
+
+621
+01:03:55.520 --> 01:03:57.340
+E aí, olha só que legal.
+
+622
+01:03:58.040 --> 01:04:04.620
+Agora, o deploy em produção, mesmo passando, está pendente.
+
+623
+01:04:04.960 --> 01:04:06.240
+Por quê? Porque alguém
+
+624
+01:04:06.240 --> 01:04:07.680
+tem que aprovar. Olha lá,
+
+625
+01:04:07.880 --> 01:04:09.420
+está esperando o reviewer.
+
+626
+01:04:09.880 --> 01:04:11.620
+Se eu entrar aqui no meu e-mail,
+
+627
+01:04:11.820 --> 01:04:13.740
+deixa eu abrir aqui o meu e-mail rapidinho
+
+628
+01:04:13.740 --> 01:04:15.400
+para vocês verem.
+
+629
+01:04:17.040 --> 01:04:17.960
+Deixa eu abrir aqui
+
+630
+01:04:17.960 --> 01:04:19.020
+o meu e-mail.
+
+631
+01:04:19.940 --> 01:04:21.840
+Cadê? Cadê? Cadê? Está aqui.
+
+632
+01:04:24.660 --> 01:04:25.180
+Cadê? Deixa eu ver seê? Está aqui. Cadê?
+
+633
+01:04:25.440 --> 01:04:27.140
+Deixa eu ver se chegou aqui o meu e-mail.
+
+634
+01:04:29.000 --> 01:04:29.920
+Não chegou.
+
+635
+01:04:30.600 --> 01:04:31.660
+Chegou, não chegou.
+
+636
+01:04:32.080 --> 01:04:32.900
+Deixa eu ver aqui.
+
+637
+01:04:34.480 --> 01:04:37.380
+Deixa eu ver aqui a minha caixa de e-mail.
+
+638
+01:04:38.200 --> 01:04:38.680
+Ah, está aqui.
+
+639
+01:04:40.300 --> 01:04:51.580
+Ó, eu vou abrir aqui se vocês olharem aqui ó eu tenho ó eu recebi um e-mail para eu revisar aqui
+
+640
+01:04:51.580 --> 01:05:05.740
+uma pendência certo e aí eu venho aqui pô quer fazer o depoio quero a manda bala. Aprova. Aí ele vai lá e faz o deploy pra mim.
+
+641
+01:05:07.860 --> 01:05:09.080
+Aí ele vai lá e vai fazer toda a etapa de deploy pra mim.
+
+642
+01:05:11.680 --> 01:05:12.160
+Certo?
+
+643
+01:05:13.100 --> 01:05:13.960
+Ele vai lá
+
+644
+01:05:13.960 --> 01:05:15.400
+e executa aqui o deploy.
+
+645
+01:05:15.400 --> 01:05:17.700
+E aí eu vou ter
+
+646
+01:05:17.700 --> 01:05:19.360
+tanto deploy de produção
+
+647
+01:05:19.360 --> 01:05:21.520
+como de homologação.
+
+648
+01:05:21.840 --> 01:05:22.720
+Se eu pegar aqui
+
+649
+01:05:22.720 --> 01:05:31.040
+produção fabricioveronones.com também tá aqui agora vamos
+
+650
+01:05:31.040 --> 01:05:37.180
+fazer um teste a ver eu vou fazer o seguinte aqui já fez eu vou fazer o seguinte vamos fazer um
+
+651
+01:05:37.180 --> 01:05:46.320
+teste a ver eu vou vir aqui vou mudar o meu código eu vou vir aqui no web No views
+
+652
+01:05:46.320 --> 01:05:50.380
+Certo? Cadê aqui o views?
+
+653
+01:05:51.560 --> 01:05:53.080
+Deixa eu ver aqui
+
+654
+01:05:53.080 --> 01:05:54.080
+O shared
+
+655
+01:05:54.080 --> 01:05:58.280
+E aí eu vou botar aqui no layout
+
+656
+01:05:58.280 --> 01:06:01.180
+Eu vou mudar aqui, ó
+
+657
+01:06:01.180 --> 01:06:02.520
+Review de filmes
+
+658
+01:06:02.520 --> 01:06:03.700
+De vídeos
+
+659
+01:06:03.700 --> 01:06:09.540
+Eu vou colocar Tá aqui, ó review de vídeos vou botar aqui nova
+
+660
+01:06:09.540 --> 01:06:25.300
+versão nova versão nova versão nova versão e aí eu vou fazer aqui o commit. Nova versão.
+
+661
+01:06:27.140 --> 01:06:27.740
+Commit.
+
+662
+01:06:28.180 --> 01:06:30.000
+Vamos lá. E aí ele
+
+663
+01:06:30.000 --> 01:06:31.900
+vai executar aqui de novo.
+
+664
+01:06:32.140 --> 01:06:33.440
+Mas vamos ver, cara.
+
+665
+01:06:33.520 --> 01:06:35.140
+Quero mostrar pra vocês.
+
+666
+01:06:35.720 --> 01:06:37.660
+Ele tá aqui executando.
+
+667
+01:06:39.180 --> 01:06:40.340
+Vamos esperar
+
+668
+01:06:40.340 --> 01:06:42.140
+ele fazer essa execução
+
+669
+01:06:42.140 --> 01:06:44.160
+aqui pra mim. Certo?
+
+670
+01:06:44.560 --> 01:06:48.580
+Olha lá. Tá fazendo aqui aqui novamente tá rodando aqui olha
+
+671
+01:06:48.580 --> 01:06:58.300
+só galera terminou aqui beleza agora vamos entrar aqui e ver como é que tá aqui as nossas aplicações
+
+672
+01:06:58.300 --> 01:07:06.240
+na eu viro aqui aqui é o meu ambiente de homologação então eu vou ver aqui ó olha só que
+
+673
+01:07:06.240 --> 01:07:15.180
+legal ele já tá aí ó review de vídeo nova versão tá mostrando aqui para mim nova versão certo e
+
+674
+01:07:15.180 --> 01:07:26.220
+agora se eu vim produção olha lá olha só que interessante ele tá rodando a versão antiga. Por quê? Porque eu fiz o deploy, ele fez
+
+675
+01:07:26.220 --> 01:07:28.420
+aqui o deploy de homologação,
+
+676
+01:07:28.880 --> 01:07:30.040
+ele fez aqui
+
+677
+01:07:30.040 --> 01:07:32.080
+o meu teste end-to-end,
+
+678
+01:07:33.060 --> 01:07:33.980
+ele fez aqui
+
+679
+01:07:33.980 --> 01:07:36.280
+o meu teste end-to-end,
+
+680
+01:07:36.820 --> 01:07:37.260
+certo?
+
+681
+01:07:37.800 --> 01:07:39.960
+Mas, olha só, como
+
+682
+01:07:39.960 --> 01:07:41.540
+eu não aprovei ainda,
+
+683
+01:07:41.540 --> 01:07:43.240
+ele não fez ainda o deploy
+
+684
+01:07:43.240 --> 01:07:44.640
+em produção.
+
+685
+01:07:49.240 --> 01:07:58.420
+Então, eu tenho que vir aqui né então aqui ó eu venho no review deployment aprovo e aí ele vai fazer o depoie se eu vir aqui agora
+
+686
+01:07:58.420 --> 01:08:08.280
+em algum momento ele vai deixa eu até ver se eu aprovei mesmo tá fez em algum momento ele vai deixa eu ver se eu aprovei mesmo em algum momento ele vai botar nova versão em
+
+687
+01:08:08.280 --> 01:08:17.700
+produção certo? deu uma caída aqui mas beleza porque eu não tratei aqui o downtime aqui o
+
+688
+01:08:17.700 --> 01:08:28.000
+objetivo não era esse beleza só tem uma réplica e vai realmente aí aqui ó nova versão fazendo aqui a nova versão da minha
+
+689
+01:08:28.000 --> 01:08:36.980
+aplicação beleza eu aí eu consegui fazer essa jornada de produção melhor de homologação até
+
+690
+01:08:36.980 --> 01:08:41.240
+produção aqui para fazer o depoimento da minha aplicação certo
+

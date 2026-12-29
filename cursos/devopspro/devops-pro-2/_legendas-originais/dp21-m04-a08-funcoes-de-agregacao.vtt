@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.610
+Show de bola, tenho certeza que agora o Plonker começa a ficar um pouco mais claro na sua mente. Você conseguiu pegar uma métrica, fazer cálculo, trabalhar com os operadores aritméticos, trabalhar com base de comparação também, mas até agora nós trabalhamos com dados simples e não fizemos grandes manipulações.
+
+2
+00:00:21.610 --> 00:00:43.010
+e também não trabalhamos com o Range Vector para trabalhar com as amostragens de métricas baseadas naquele período de tempo. Para fazer isso, nós vamos utilizar aqui as funções no PROMCARE. Eu mostrei naquele diagrama de anatomia exatamente isso, mostrando
+
+3
+00:00:43.010 --> 00:01:12.540
+que junto aqui com o MetricSelect, com o LabelSelect, e aqui a definição do meu RangeVector, eu posso trabalhar com as funções. E existem diversas funções do PromQR. Eu tenho aqui... Cara, se você olhar no manual, no guia lá do Prometheus, você vai ver que tem diversas funções diferentes. Aqui eu separei as principais, então você vai ver aqui algumas, que são as mais utilizadas,
+
+4
+00:01:12.540 --> 00:01:40.960
+mas vale a pena você olhar também a documentação. Vamos começar aqui com as funções de agrupamento, de agregação de dados, que são utilizados para agrupar e sumarizar as suas métricas para fazer as análises do que está acontecendo com o seu ambiente e com a sua aplicação. Então, eu vou voltar aqui para o Prometheus e o primeiro que nós vamos trabalhar aqui, o nosso primeiro agregador vai ser
+
+5
+00:01:40.960 --> 00:01:57.350
+o sum ele soma os valores então por exemplo eu quero saber agora é qual é o total de bytes que todos os bancos de dados do postgre estão utilizando nesse momento
+
+6
+00:01:57.350 --> 00:02:18.810
+Se eu simplesmente pegar dessa forma aqui, simplesmente a métrica, eu tenho aqui os dados separados. Tenho aqui as informações separadas. Mas putz, eu quero a soma disso. Eu quero saber o total. Quanto que o meu banco está utilizando de armazenamento. Aí eu vou utilizar aqui a função sum.
+
+7
+00:02:18.810 --> 00:02:40.090
+onde eu vou colocar aqui o nome da função no início e colocar a métrica entre parênteses igualzinho tá a estrutura aqui inicial que eu mostrei da anatomia da sua query com o pronquer e aí quando eu executo aqui ó ele me dá o valor total mas é importante também você saber o seguinte
+
+8
+00:02:40.090 --> 00:03:07.040
+Além de utilizar as funções de agregação como o sum aqui, eu posso utilizar também cláusulas para categorizar melhor aqui a forma que eu quero somar e agrupar esses dados. Então, por exemplo, deixa eu pegar aqui uma outra métrica. Vamos voltar com o flash HTTP request total. Vou colocar ele aqui novamente.
+
+9
+00:03:07.040 --> 00:03:26.780
+E aí, putz, eu tenho aqui diversas métricas, baseada em instância, baseada aqui na aplicação, baseada aqui no pod, no método, no namespace e por aí vai. Mas, cara, eu quero fazer aqui o seguinte, eu quero saber a soma aqui dessas minhas métricas, e aí eu posso colocar
+
+10
+00:03:26.780 --> 00:03:56.650
+aqui o Sun né ele vai somar aqui tudo mas ele tá pegando aqui o total de tudo cara eu quero mudar isso aqui eu quero fazer um agrupamento diferente e aí eu posso utilizar aqui o Bai para definir baseado em qual label eu vou fazer a soma eu vou fazer aqui o agrupamento então eu posso colocar aqui que eu quero agrupar baseado no método então aqui
+
+11
+00:03:56.650 --> 00:04:17.540
+botar dessa forma, ele vai agora agrupar aqui baseado no método que é o GET eu posso colocar aqui para ele agrupar baseado no status e aí ele vai separar para mim quantas requisições tem o status 200 quantas tem 404 quantas tem o 304
+
+12
+00:04:17.540 --> 00:04:34.230
+Eu posso, inclusive, separar também, agrupar aqui, por várias labels. Eu posso colocar aqui, por exemplo, o method, e aí ele vai agrupar, mantendo aqui as labels específicas. E eu posso utilizar aqui também o if-out.
+
+13
+00:04:34.230 --> 00:05:03.660
+Certo? Without, ele vai fazer o processo inverso. Ele vai remover essas duas labels do meu agrupamento. Então, ele vai agrupar aqui, baseado no nome da aplicação, na instância, aqui no job e por aí vai. Então, quando eu uso o By, eu mantenho aqui apenas as labels específicas que eu defino. Ele vai agrupar apenas baseado por essas labels.
+
+14
+00:05:03.660 --> 00:05:25.570
+Quando eu quero que ele remova essas labels, eu vou utilizar aqui o if-out. Então, essa regra de cláusula, utilizando o by e o if-out, ela não funciona só com o sum. Ela funciona com todas as funções de agrupamento, certo?
+
+15
+00:05:25.570 --> 00:05:54.070
+Uma outra função de agrupamento que eu posso utilizar aqui é o AVG. O AVG vai me dar a média de valores. Então, por exemplo, eu vou colocar aqui o FlaskRequestTotal. Se eu verificar aqui, eu tenho a aplicação, a instância, o método e por aí vai. Eu quero pegar a média total. Eu boto AVG aqui entre parênteses, que é a função, e ele vai dar aqui a média de requisições.
+
+16
+00:05:54.070 --> 00:06:21.100
+mas eu posso agrupar aqui também pelo método e aí ele vai agrupar aqui no caso por GET eu só tenho aqui o GET vamos ver aqui por exemplo instância aí aqui ó ele vai agrupar aqui pra mim baseado na instância então eu posso utilizar aqui o BY ou posso utilizar aqui o IFOUT eu posso colocar aqui uma outra query eu vou deixar disponível aí pra você
+
+17
+00:06:21.100 --> 00:06:49.320
+essa query aqui ela vai verificar para mim quantos registros eu tenho aqui a média de linhas vivas na minha tabela né são registros ativos nas minhas tabelas do banco de dados aqui ó eu tenho uma média aqui de 3 se eu pegar aqui essa query essa métrica aqui e rodar ela vai me dar aqui ó 119 aí somando aqui tudo dá 12 dividido por 4 é realmente
+
+18
+00:06:49.320 --> 00:07:07.590
+3. Isso acontece porque a minha tabela de e-commerce tem muitos registros, tem muitas linhas. Essas tabelas aqui já não tem. Então ele me dá aqui a média. É importante você entender o seguinte, a média é diferente do rate que a gente vai ver mais na frente.
+
+19
+00:07:07.590 --> 00:07:36.530
+que é a quantidade de requisições que estão sendo feitas ali por segundo. Mede é uma coisa, hate é outra. Só para deixar claro, porque muitas vezes a galera vai ver o hate e acaba confundindo. Um outro cara que eu posso utilizar aqui, que é uma função de agregação bem importante, é o count. Esse exemplo aqui, eu estou, por exemplo, vendo a quantidade de réplicas que eu tenho no ar da minha aplicação e-commerce.
+
+20
+00:07:36.530 --> 00:07:58.830
+Então deixa eu pegar aqui só a métrica sozinha pra você ver. Se eu executar aqui ó, dessa forma o UP com a seleção baseada na minha aplicação e-commerce, olha lá, ele vai me dar aqui ó, 1, 2, 3, 4, 4 registros de métrica positivo que eu tenho aqui a minha aplicação no ar. Só que putz, eu quero saber a quantidade de réplicas no ar.
+
+21
+00:07:58.830 --> 00:08:18.740
+isso aqui não vai me responder, porque ele já está retornando para mim o registro de cada métrica. Como eu quero a quantidade de réplicas no A, o COUNT vai resolver aqui para mim, porque ele vai contar a quantidade de registros que estão retornando e vai me dar aqui o número. No caso aqui,
+
+22
+00:08:18.740 --> 00:08:35.260
+4. Então sempre que você quiser ver a quantidade contada de registros, você vai utilizar aqui o count. Ele não vai somar os valores, ele vai contar a quantidade de registros. Um outro cara aqui bem legal que você pode utilizar aqui
+
+23
+00:08:35.260 --> 00:09:03.730
+é o TopK e o BottomK. Esses dois, eles vão ser utilizados para retornar os X valores mais altos ou os X valores mais baixos. Digamos aqui, por exemplo, eu tenho aqui uma Query. Essa Query aqui é uma Query grandinha, mas o que essa Query está fazendo aqui? Eu estou retornando os três endpoints mais lentos da aplicação Flask. Então aqui eu estou calculando o tempo
+
+24
+00:09:03.730 --> 00:09:19.000
+médio de resposta de cada rota aqui nos últimos cinco minutos. Aqui no caso eu tô utilizando o rate que a gente vai ver depois. Eu tô verificando a quantidade de requisições por segundo e tô obtendo aqui o tempo médio de resposta, certo?
+
+25
+00:09:19.000 --> 00:09:44.580
+E aí eu quero saber qual é os três endpoints mais lentos que estão retornando, demorando mais tempo. Eu executo aqui, e olha lá, eu tenho aqui o meu topK, que são os valores mais altos, consequentemente mais lentos, porque aqui eu estou falando sobre tempo de resposta. E aí ele me diz aqui, o barra, o CSS e o carrossel3.jpg,
+
+26
+00:09:44.580 --> 00:09:55.470
+são os endpoints mais lentos. E aí, se eu quiser saber aqui o mais rápido, o que eu vou colocar? Eu vou botar aqui o Bottom K.
+
+27
+00:09:56.160 --> 00:10:20.040
+Eu vou saber quais são os mais rápidos. No caso aqui é o minjs e aqui o min.css. E para a gente encerrar as funções de agregação, eu tenho aqui o max e o min. O max e o min retornam o valor máximo e o valor mínimo de uma query.
+
+28
+00:10:20.040 --> 00:10:37.620
+Então, por exemplo, eu tenho aqui o maxPgDatabaseSizeBytes, ou seja, eu quero saber a quantidade de bytes do maior banco de dados que está sendo utilizado ali no Postgre. Então, se eu executar aqui, ele vai me dar o valor aqui do maior database.
+
+29
+00:10:37.620 --> 00:11:01.650
+Se eu colocar aqui o Min, ele vai trazer aqui o menor valor. Então, você percebe que já dá para montar aqui algumas queries, saber algumas informações mais complexas, fazendo a soma aqui, agregando o total, fazendo ali uma média, pegando ali os três maiores, os três menores, pegando o máximo, o mínimo e por aí vai.
+
+30
+00:11:01.650 --> 00:11:12.160
+Mas calma que tem muito mais coisa pra gente ver aqui, utilizando outras funções que ajudam a montar as nossas cores no PromQR. A gente vai ver agora nos próximos vídeos.
+

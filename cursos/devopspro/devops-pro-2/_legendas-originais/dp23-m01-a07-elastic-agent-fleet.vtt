@@ -1,0 +1,974 @@
+WEBVTT
+
+1
+00:00:01.780 --> 00:00:06.640
+Fala pessoal, nessa aula vamos explicar o que é de fato o Elastic Agent,
+
+2
+00:00:06.980 --> 00:00:10.400
+Fleet Server, Integrations e APM Server,
+
+3
+00:00:10.640 --> 00:00:13.380
+que são justamente os principais componentes que vamos utilizar
+
+4
+00:00:13.380 --> 00:00:17.680
+no decorrer desse curso para coleta e armazenamento de dados.
+
+5
+00:00:17.980 --> 00:00:21.700
+Então vamos começar explicando o que é o Elastic Agent.
+
+6
+00:00:22.100 --> 00:00:24.580
+Ele é o agente unificado que você instala
+
+7
+00:00:24.580 --> 00:00:27.660
+nos hosts para coletar telemetria de observabilidade.
+
+8
+00:00:28.700 --> 00:00:31.760
+O Elastic Agent que vai ser o responsável pela coleta de logs,
+
+9
+00:00:32.040 --> 00:00:36.280
+métricas e traces. Ele aplica uma policy vinda do Fleet,
+
+10
+00:00:36.460 --> 00:00:40.080
+e já vamos explicar o que é o Fleet, dizendo o que coletar e para onde enviar.
+
+11
+00:00:40.360 --> 00:00:41.600
+Normalmente é o Elasticsearch,
+
+12
+00:00:41.760 --> 00:00:44.840
+mas ele possui alguns outros destinos também que eu já vou mencionar.
+
+13
+00:00:45.280 --> 00:00:47.460
+Então vamos começar explicando algumas coisas,
+
+14
+00:00:47.640 --> 00:00:50.300
+principalmente para os usuários antigos de Elasticsearch
+
+15
+00:00:50.300 --> 00:00:52.500
+que estavam familiarizados com Logstash,
+
+16
+00:00:52.660 --> 00:00:56.360
+Beats, como Metricbeat e Filebeat.
+
+17
+00:00:56.880 --> 00:00:59.700
+Por que não utilizar eles ao invés de o Elastic Agent?
+
+18
+00:01:00.260 --> 00:01:01.400
+Então, vamos lá.
+
+19
+00:01:02.590 --> 00:01:06.450
+Muitas pessoas estão familiarizadas com a utilização do Logstash,
+
+20
+00:01:06.570 --> 00:01:08.970
+por exemplo, que é um componente também da Elastic Stack.
+
+21
+00:01:09.390 --> 00:01:13.710
+O Logstash não vem sendo estimulado
+
+22
+00:01:13.710 --> 00:01:16.610
+a ser utilizado ainda nos dias atuais.
+
+23
+00:01:16.650 --> 00:01:21.870
+Por quê? Pela sua alta complexidade, porque ele é desenvolvido em Ruby,
+
+24
+00:01:21.990 --> 00:01:24.890
+ele tem uma linguagem de desenvolvimento de pipelines,
+
+25
+00:01:26.290 --> 00:01:30.850
+relativamente complexa, então ele normalmente vem sendo desestimulado,
+
+26
+00:01:30.850 --> 00:01:32.170
+ele não vem sendo descontinuado,
+
+27
+00:01:32.190 --> 00:01:36.190
+mas desestimulado o seu uso para novas stacks e novas instalações,
+
+28
+00:01:36.210 --> 00:01:37.490
+principalmente de Elasticsearch.
+
+29
+00:01:38.330 --> 00:01:41.370
+Então, beleza, temos o Logstash ali como um ponto,
+
+30
+00:01:41.510 --> 00:01:45.550
+mas e os beats? Filebeat, Metricbeat, por que não falar deles?
+
+31
+00:01:46.190 --> 00:01:48.430
+Muitas pessoas utilizam ainda os beats,
+
+32
+00:01:48.710 --> 00:01:51.510
+mas quais são as principais desvantagens dele?
+
+33
+00:01:52.700 --> 00:01:55.540
+Primeiramente vamos começar com a questão da descentralização.
+
+34
+00:01:56.240 --> 00:01:58.440
+Então você vai ter um beat no servidor A,
+
+35
+00:01:58.520 --> 00:02:03.280
+você vai ter um beat no servidor B e eles vão ter diferentes configurações.
+
+36
+00:02:03.480 --> 00:02:05.120
+Perfeito, mas vamos supor que eu precise
+
+37
+00:02:05.120 --> 00:02:07.420
+aplicar alguma configuração de maneira geral.
+
+38
+00:02:07.980 --> 00:02:13.340
+Então eu estou monitorando coleta de CPU de mil servidores na minha infraestrutura.
+
+39
+00:02:13.600 --> 00:02:17.720
+E o intervalo de coleta dessas métricas é de 30 segundos.
+
+40
+00:02:18.060 --> 00:02:20.780
+E devido a uma criticidade no meu ambiente,
+
+41
+00:02:20.960 --> 00:02:23.100
+eu preciso mudar essa coleta para 10 segundos.
+
+42
+00:02:23.620 --> 00:02:29.330
+Só que nativamente os beats não têm nenhuma forma de você aplicar
+
+43
+00:02:29.330 --> 00:02:32.950
+essa configuração automaticamente para todos os servidores
+
+44
+00:02:32.950 --> 00:02:34.690
+onde você tem aquele beat instalado.
+
+45
+00:02:35.600 --> 00:02:39.200
+Para isso, você precisaria de alguma automação externa, como,
+
+46
+00:02:39.300 --> 00:02:43.380
+por exemplo, algum job sendo executado no Rundeck, por exemplo,
+
+47
+00:02:43.400 --> 00:02:45.500
+ou até mesmo via Ansible,
+
+48
+00:02:45.520 --> 00:02:48.080
+para que isso realmente consiga ser aplicado de
+
+49
+00:02:48.080 --> 00:02:51.400
+maneira otimizada para um ambiente produtivo.
+
+50
+00:02:52.000 --> 00:02:54.820
+Outra coisa é que os beats tinham...
+
+51
+00:02:55.280 --> 00:02:59.520
+Um pouco específico para diferentes tipos de dados que fossem coletados.
+
+52
+00:02:59.580 --> 00:03:03.640
+Então, se eu quisesse coletar métricas, eu tinha que utilizar o Metricbeat.
+
+53
+00:03:03.860 --> 00:03:08.380
+Se eu quisesse coletar logs, eu teria que utilizar o Filebeat.
+
+54
+00:03:08.620 --> 00:03:13.380
+O Elastic Agent veio para matar todos esses problemas de uma vez só.
+
+55
+00:03:13.950 --> 00:03:17.810
+Então, a primeira coisa é ter um agente unificado. Então, com um único agent,
+
+56
+00:03:17.870 --> 00:03:20.910
+você tem a capacidade de coletar logs, métricas,
+
+57
+00:03:20.910 --> 00:03:23.950
+traces de diferentes fontes e de diferentes aplicações.
+
+58
+00:03:24.050 --> 00:03:28.690
+Então, você não precisa mais ter diferentes agentes instalados numa máquina,
+
+59
+00:03:28.850 --> 00:03:31.750
+o que às vezes dificultava muito mesmo a
+
+60
+00:03:31.750 --> 00:03:34.390
+questão de gerenciamento e manutenção desses agentes.
+
+61
+00:03:35.890 --> 00:03:40.610
+Agora você tem simplesmente um agente unificado para fazer tudo isso. Outra coisa.
+
+62
+00:03:41.210 --> 00:03:45.310
+O que vai ser coletado não precisa ser definido a nível do host.
+
+63
+00:03:45.510 --> 00:03:47.610
+Tudo isso agora pode ser...
+
+64
+00:03:47.870 --> 00:03:50.490
+definido de forma centralizada utilizando o Kibana.
+
+65
+00:03:50.790 --> 00:03:52.910
+Então, no Kibana, você vai definir o que
+
+66
+00:03:52.910 --> 00:03:55.350
+cada um desses agentes vai efetivamente fazer,
+
+67
+00:03:55.430 --> 00:03:57.430
+o que eles vão coletar, qual é o intervalo.
+
+68
+00:03:57.510 --> 00:04:01.290
+Então, se eu quiser mudar e aplicar uma nova configuração para todos
+
+69
+00:04:01.290 --> 00:04:03.470
+os meus servidores que eu tenho aquele meu agente rodando,
+
+70
+00:04:03.570 --> 00:04:07.070
+eu posso fazer uma modificação única no meu Kibana e isso vai
+
+71
+00:04:07.070 --> 00:04:10.190
+ser propagado para todos os meus agentes de forma automática.
+
+72
+00:04:10.370 --> 00:04:11.530
+E como isso é feito?
+
+73
+00:04:11.810 --> 00:04:15.210
+Isso é feito porque existe um outro componente ali chamado Fleet Server,
+
+74
+00:04:15.470 --> 00:04:16.710
+que é justamente...
+
+75
+00:04:16.880 --> 00:04:20.240
+um componente que funciona como plano de controle do Elastic Agent.
+
+76
+00:04:20.580 --> 00:04:24.980
+Ele mantém um inventário de agentes, então quais são os hosts que existem,
+
+77
+00:04:25.100 --> 00:04:29.140
+se estão saudáveis, distribui e atualiza as políticas de observabilidade,
+
+78
+00:04:29.140 --> 00:04:31.800
+que seriam justamente essas modificações que eu mencionei
+
+79
+00:04:31.800 --> 00:04:33.260
+que seriam feitas a nível do Kibana,
+
+80
+00:04:33.380 --> 00:04:34.980
+entre todos os agentes,
+
+81
+00:04:35.040 --> 00:04:38.680
+e ele que possibilita a questão da centralização da gestão.
+
+82
+00:04:38.760 --> 00:04:41.160
+Então, você configura tudo pelo Kibana e o
+
+83
+00:04:41.160 --> 00:04:43.200
+Fleet Server orquestra os agents para você.
+
+84
+00:04:43.650 --> 00:04:45.390
+Então, o fluxo,
+
+85
+00:04:45.390 --> 00:04:50.940
+a gente vai ter uma visualização aqui mais para baixo,
+
+86
+00:04:50.980 --> 00:04:55.980
+é que o Kibana vai conseguir mandar esse request para o Elasticsearch,
+
+87
+00:04:56.060 --> 00:04:59.040
+porque como eu te disse, o Kibana funciona como um client para o Elasticsearch,
+
+88
+00:04:59.180 --> 00:05:01.920
+e o Elasticsearch acaba sendo a fonte da verdade sobre
+
+89
+00:05:01.920 --> 00:05:04.760
+as configurações e tudo mais que precisa ser definido.
+
+90
+00:05:04.840 --> 00:05:08.740
+O Fleet Server vai ler essas configurações que foram
+
+91
+00:05:08.740 --> 00:05:12.980
+definidas e vai propagar elas para todos os Elastic Agents.
+
+92
+00:05:13.500 --> 00:05:19.380
+Vale a pena mencionar que o Fleet Server por si só, ele também é um Elastic Agent.
+
+93
+00:05:19.500 --> 00:05:22.940
+A diferença é que ele possui uma integração que vai
+
+94
+00:05:22.940 --> 00:05:26.420
+ser específica com essa role de Fleet Server.
+
+95
+00:05:26.640 --> 00:05:28.840
+Então, ele vai atuar mais server-side,
+
+96
+00:05:29.060 --> 00:05:32.220
+monitorando todos os outros Elastic Agents que normalmente
+
+97
+00:05:32.220 --> 00:05:34.960
+vão funcionar como papel mais client-side, ou seja,
+
+98
+00:05:35.060 --> 00:05:38.400
+instalado ali no servidor do cliente, no servidor da aplicação,
+
+99
+00:05:38.480 --> 00:05:42.620
+para coletar essas métricas e logs e enviar eles para o Elasticsearch.
+
+100
+00:05:43.430 --> 00:05:45.810
+Uma coisa que eu mencionei é que normalmente
+
+101
+00:05:45.810 --> 00:05:49.190
+Esse dado é enviado para o Elasticsearch. Por quê?
+
+102
+00:05:49.800 --> 00:05:52.660
+Porque também é possível enviar para alguns outros destinos,
+
+103
+00:05:52.660 --> 00:05:54.480
+como, por exemplo, um tópico Kafka,
+
+104
+00:05:54.880 --> 00:05:59.600
+para que você possa consumir essa informação depois com algum consumer externo,
+
+105
+00:05:59.620 --> 00:06:01.440
+para alguma outra aplicação. Então,
+
+106
+00:06:01.480 --> 00:06:05.900
+é possível também utilizar o Elastic Agent para coletar todos esses dados e enviar
+
+107
+00:06:05.900 --> 00:06:08.260
+para um tópico Kafka para ser consumido por
+
+108
+00:06:08.260 --> 00:06:12.140
+diversos consumidores diferentes após essa coleta.
+
+109
+00:06:12.300 --> 00:06:14.560
+Então, isso também é legal do Elastic Agent,
+
+110
+00:06:14.600 --> 00:06:18.320
+possui uma boa flexibilidade para diferentes casos de uso.
+
+111
+00:06:19.580 --> 00:06:24.100
+Então, vamos lá, eu falei sobre integrações, mas o que de fato são essas integrações?
+
+112
+00:06:24.520 --> 00:06:29.260
+Então são blocos prontos que definem como observar uma tecnologia específica.
+
+113
+00:06:29.380 --> 00:06:35.000
+Então, imagina que para os usuários antigos que iam lá nos bits e configurariam,
+
+114
+00:06:35.000 --> 00:06:36.080
+por exemplo, no YAML,
+
+115
+00:06:36.160 --> 00:06:40.800
+que eu quero coletar um log de um determinado path por um determinado intervalo.
+
+116
+00:06:40.820 --> 00:06:42.740
+É justamente isso que são as integrações.
+
+117
+00:06:42.920 --> 00:06:47.380
+Então, as integrações, por exemplo, eu quero coletar dados do Kubernetes.
+
+118
+00:06:47.840 --> 00:06:49.940
+Então, ele já vai ter ali...
+
+119
+00:06:50.720 --> 00:06:52.860
+alguns campos preenchidos. Então, por exemplo,
+
+120
+00:06:52.920 --> 00:06:56.020
+eu quero coletar dados do Kubernetes API Server.
+
+121
+00:06:56.480 --> 00:06:58.100
+Então, ele já sabe, por exemplo,
+
+122
+00:06:58.160 --> 00:07:01.080
+qual é a porta que eu tenho que chamar e quais são
+
+123
+00:07:01.080 --> 00:07:05.400
+os parsings que ele precisa aplicar para os logs que vêm dessa API.
+
+124
+00:07:05.980 --> 00:07:07.560
+Então, eu quero coletar, por exemplo,
+
+125
+00:07:07.560 --> 00:07:10.740
+os logs da API. Então, automaticamente, naquela integração,
+
+126
+00:07:11.040 --> 00:07:14.720
+já vão ter algumas pipelines rodando por debaixo dos panos para fazer o
+
+127
+00:07:14.720 --> 00:07:17.020
+parsing desses meus dados e já armazenar os
+
+128
+00:07:17.020 --> 00:07:19.000
+campos corretamente no Elasticsearch para mim.
+
+129
+00:07:19.340 --> 00:07:22.780
+Então, essas integrações justamente vêm para você poder
+
+130
+00:07:22.780 --> 00:07:27.440
+facilitar com alguns templates built-in para diferentes tecnologias,
+
+131
+00:07:27.440 --> 00:07:31.920
+como, por exemplo, Redis, Postgres, Docker, Kubernetes, diversas tecnologias mesmo.
+
+132
+00:07:32.520 --> 00:07:35.320
+E eles também já vão vir com pipelines e mappings pré-definidos,
+
+133
+00:07:35.400 --> 00:07:39.440
+e inclusive muitos deles também já vêm com dashboards built-in. Ou seja,
+
+134
+00:07:39.460 --> 00:07:43.240
+você já não vai precisar fazer manualmente a criação de dashboards
+
+135
+00:07:43.240 --> 00:07:46.640
+para você conseguir tirar insights daqueles dados que estão chegando. Pelo contrário,
+
+136
+00:07:46.660 --> 00:07:49.260
+você já vai ter algo pronto para uso a
+
+137
+00:07:49.260 --> 00:07:51.700
+partir do momento que a integração for configurada.
+
+138
+00:07:51.940 --> 00:07:53.280
+Então, você já vai ter ali um dashboard,
+
+139
+00:07:53.420 --> 00:07:56.420
+por exemplo, para monitorar as métricas do seu host,
+
+140
+00:07:56.480 --> 00:08:02.290
+as métricas do seu cluster Kubernetes, tudo de maneira simples e direta. Tá bom?
+
+141
+00:08:03.470 --> 00:08:06.270
+Então, na prática, é que nem está descrito aqui,
+
+142
+00:08:06.330 --> 00:08:10.670
+você instala a integração de uma determinada fonte,
+
+143
+00:08:10.750 --> 00:08:14.450
+então, por exemplo, Docker, e você já ganha coleta, parsing,
+
+144
+00:08:14.450 --> 00:08:17.850
+dashboards, aquele componente, tudo de maneira automática. Então,
+
+145
+00:08:17.890 --> 00:08:21.890
+isso vem para facilitar muito a coleta e armazenamento de
+
+146
+00:08:21.890 --> 00:08:24.810
+novas fontes de dados para dentro do Elasticsearch.
+
+147
+00:08:26.100 --> 00:08:28.960
+Outra coisa é o nosso... APM Server.
+
+148
+00:08:29.720 --> 00:08:33.400
+Antigamente, você precisaria instalar em um servidor à parte
+
+149
+00:08:33.400 --> 00:08:36.420
+um binário separado do APM Server.
+
+150
+00:08:36.700 --> 00:08:41.410
+Hoje em dia, você também... idealmente, você vai instalar no servidor dedicado,
+
+151
+00:08:41.450 --> 00:08:42.710
+Mas a diferença é essa,
+
+152
+00:08:42.730 --> 00:08:45.910
+Você não vai precisar ter um outro binário, um outro arquivo de configuração.
+
+153
+00:08:46.150 --> 00:08:50.150
+Você hoje em dia também pode configurar o APM Server como uma integração,
+
+154
+00:08:50.210 --> 00:08:54.350
+Então você pode instalar um Elastic Agent naquele servidor e configurar
+
+155
+00:08:54.350 --> 00:08:57.810
+o seu APM Server diretamente do Kibana como se fosse uma integração,
+
+156
+00:08:57.950 --> 00:09:01.790
+Tá bom? Então... O que vai acontecer?
+
+157
+00:09:02.050 --> 00:09:05.110
+Você vai ter o seu APM Server instalado naquele servidor.
+
+158
+00:09:05.230 --> 00:09:07.110
+E o que é de fato o APM Server para
+
+159
+00:09:07.110 --> 00:09:09.510
+quem nunca viu esse conceito dentro da Elastic Stack?
+
+160
+00:09:09.730 --> 00:09:13.890
+O APM Server vai ser o responsável por centralizar
+
+161
+00:09:13.890 --> 00:09:17.110
+todos os dados que vão estar sendo coletados pelos agents.
+
+162
+00:09:17.190 --> 00:09:19.810
+Você vai ter agents instrumentando as aplicações.
+
+163
+00:09:20.310 --> 00:09:21.950
+Python, instrumentando aplicações Go,
+
+164
+00:09:22.150 --> 00:09:24.830
+Eles vão mandar esses dados para o APM Server e
+
+165
+00:09:24.830 --> 00:09:28.210
+o APM Server que vai fazer uma tradução,
+
+166
+00:09:28.250 --> 00:09:31.830
+Ele que vai fazer a tradução desses dados que estão vindo naquele formato e
+
+167
+00:09:31.830 --> 00:09:35.190
+mandar todas aquelas informações coletadas para dentro do
+
+168
+00:09:35.190 --> 00:09:38.310
+Elasticsearch no formato que o Elasticsearch espera. No caso,
+
+169
+00:09:38.310 --> 00:09:40.910
+JSON com alguns mappings também pré-definidos.
+
+170
+00:09:41.130 --> 00:09:44.110
+O APM Server possui algumas outras features interessantes
+
+171
+00:09:44.110 --> 00:09:46.430
+como Hat Sampling e Tail Sampling,
+
+172
+00:09:46.510 --> 00:09:49.890
+mas isso a gente vai estar abordando no tópico de Traces. Tá bom?
+
+173
+00:09:50.990 --> 00:09:55.230
+Então, nesse caso, o APM Server aqui, no caso o Elastic Agent,
+
+174
+00:09:55.290 --> 00:09:58.330
+vai processar todos esses dados e vai enviar para o Elasticsearch.
+
+175
+00:09:59.110 --> 00:10:02.730
+E isso vai alimentar o Elastic APM no Kibana. Então,
+
+176
+00:10:02.790 --> 00:10:05.410
+no Kibana a gente viu ali aquela aba Observability,
+
+177
+00:10:05.630 --> 00:10:09.550
+e ali dentro daquela aba Observability a gente tem como pesquisar os serviços. Então,
+
+178
+00:10:09.570 --> 00:10:11.010
+justamente os dados que...
+
+179
+00:10:11.240 --> 00:10:14.140
+foram armazenados pelo APM Server para dentro do Elasticsearch,
+
+180
+00:10:14.240 --> 00:10:17.800
+são justamente os dados que vão começar a popular todas essas
+
+181
+00:10:17.800 --> 00:10:20.420
+visualizações built-in que nós vamos encontrar nessa aba.
+
+182
+00:10:21.000 --> 00:10:24.440
+E a arquitetura, no final das contas, de toda essa solução é a seguinte.
+
+183
+00:10:25.100 --> 00:10:31.400
+A gente tem o Fleet UI no Kibana, tá bom? Então, seria mais ou menos isso daqui, ó.
+
+184
+00:10:32.380 --> 00:10:34.500
+Se eu vier aqui, eu tenho o meu Fleet.
+
+185
+00:10:35.510 --> 00:10:37.030
+Ele vai me mostrar, por exemplo,
+
+186
+00:10:37.090 --> 00:10:40.410
+que aqui no meu caso eu ainda não tenho nenhum Elastic Agent rodando,
+
+187
+00:10:40.410 --> 00:10:43.150
+mas todos os meus agentes seriam configurados nessa UI aqui.
+
+188
+00:10:44.710 --> 00:10:45.830
+Então, perfeito.
+
+189
+00:10:47.580 --> 00:10:53.480
+Aqui eu vou ter policies que vão definir exatamente o que eu quero coletar,
+
+190
+00:10:53.500 --> 00:10:54.560
+qual que é o intervalo.
+
+191
+00:10:54.560 --> 00:10:59.160
+Então todas essas minhas integrações vão ser definidas por policies, tá bom?
+
+192
+00:10:59.280 --> 00:11:02.220
+E essas policies são armazenadas dentro do Elasticsearch.
+
+193
+00:11:02.440 --> 00:11:03.940
+E como eu disse anteriormente,
+
+194
+00:11:03.980 --> 00:11:06.560
+o meu Fleet vai pegar essas policies que estão armazenadas no
+
+195
+00:11:06.560 --> 00:11:10.880
+Elasticsearch e vai distribuir para todos os Elastic Agents,
+
+196
+00:11:10.880 --> 00:11:12.600
+Tá bom? Então aqui...
+
+197
+00:11:13.120 --> 00:11:14.940
+O meu Elastic Agent, por exemplo,
+
+198
+00:11:14.980 --> 00:11:17.740
+ele vai entender que ele vai ter a policy que
+
+199
+00:11:17.740 --> 00:11:21.100
+vai ter integrações para coletar dados de sistema,
+
+200
+00:11:21.340 --> 00:11:25.860
+dados de Kubernetes e dados de Nginx, tá bom? E o Elastic Agent...
+
+201
+00:11:26.450 --> 00:11:29.770
+Toda vez que você for instalar, você vai fazer um enrollment nele no Fleet Server,
+
+202
+00:11:29.890 --> 00:11:32.310
+justamente para que ele possa atuar como essa
+
+203
+00:11:32.310 --> 00:11:35.370
+questão de gerenciador desses Elastic Agents.
+
+204
+00:11:35.370 --> 00:11:40.230
+Então, propagando os pacotes, propagando todas as integrações e, ao mesmo tempo,
+
+205
+00:11:40.230 --> 00:11:43.610
+também monitorando a saúde dos Agents para ver se eles estão healthy,
+
+206
+00:11:43.810 --> 00:11:45.550
+se eles estão conseguindo se comunicar com
+
+207
+00:11:45.550 --> 00:11:50.930
+o destino e se eles subiram corretamente.
+
+208
+00:11:51.380 --> 00:11:54.580
+Então, se todas as integrações subiram de forma correta,
+
+209
+00:11:54.580 --> 00:11:57.480
+se eles estão conseguindo bater nos endpoints definindo essas integrações,
+
+210
+00:11:57.600 --> 00:12:00.440
+tudo isso quem vai ficar monitorando e mandando o status
+
+211
+00:12:00.440 --> 00:12:02.720
+da saúde deles é justamente o Fleet Server.
+
+212
+00:12:03.500 --> 00:12:04.960
+Porém, vale a pena mencionar o seguinte,
+
+213
+00:12:05.200 --> 00:12:08.700
+por mais que o Fleet Server monitore todo o estado do agent,
+
+214
+00:12:09.020 --> 00:12:11.260
+o agent quando ele coletar os dados...
+
+215
+00:12:11.780 --> 00:12:13.960
+Ele não vai mandar esse dado para o Fleet
+
+216
+00:12:13.960 --> 00:12:16.000
+Server e o Fleet Server armazenar no Elasticsearch,
+
+217
+00:12:16.100 --> 00:12:20.040
+não. O Elasticsearch já vai mandar o dado direto para o Elasticsearch.
+
+218
+00:12:20.200 --> 00:12:22.500
+O Fleet Server justamente vai funcionar aqui
+
+219
+00:12:22.500 --> 00:12:24.700
+simplesmente como um modelo de orquestração.
+
+220
+00:12:24.960 --> 00:12:28.040
+Ele não vai ser um intermediador para esses dados,
+
+221
+00:12:28.120 --> 00:12:33.440
+diferentemente da integração do APM Server. Porque o APM Server sim...
+
+222
+00:12:34.030 --> 00:12:36.910
+Todos os dados que vão estar sendo coletados pelos
+
+223
+00:12:36.910 --> 00:12:40.070
+agents nas aplicações que estão sendo instrumentadas,
+
+224
+00:12:40.150 --> 00:12:44.550
+eles primeiro vão ser mandados para o APM Server e depois o
+
+225
+00:12:44.550 --> 00:12:47.090
+APM Server que vai mandar os dados para o Elasticsearch.
+
+226
+00:12:47.310 --> 00:12:49.510
+Então é importante ter essa distinção aqui,
+
+227
+00:12:49.550 --> 00:12:54.070
+que por mais que APM Server e Fleet Server sejam simplesmente integrações,
+
+228
+00:12:55.740 --> 00:12:58.940
+que seriam alguns templates de coleta de dados e
+
+229
+00:12:58.940 --> 00:13:02.200
+de roles que esse Elastic Agent vai assumir,
+
+230
+00:13:02.240 --> 00:13:07.320
+eles funcionam de maneiras diferentes quando interagindo com os Elastic Agents,
+
+231
+00:13:07.360 --> 00:13:10.500
+tá bom? Então, Fleet Server, orquestração de Elastic Agents,
+
+232
+00:13:10.500 --> 00:13:13.220
+mas os dados coletados pelo Elastic Agent vão
+
+233
+00:13:13.220 --> 00:13:15.400
+ser mandados direto para o Elastic Search, então logs,
+
+234
+00:13:15.460 --> 00:13:18.340
+métricas, todos vão ser mandados direto para o Elastic Search,
+
+235
+00:13:18.540 --> 00:13:22.960
+porém, dados que são coletados via APM.
+
+236
+00:13:23.340 --> 00:13:25.860
+no caso os APM Clients que vão estar sendo
+
+237
+00:13:25.860 --> 00:13:29.020
+instalados nas aplicações que vão ser instrumentadas,
+
+238
+00:13:29.120 --> 00:13:31.800
+eles primeiro vão mandar os dados para o APM Server,
+
+239
+00:13:31.960 --> 00:13:34.280
+que depois vai redirecionar os dados para o Elasticsearch.
+
+240
+00:13:34.840 --> 00:13:37.400
+Perfeito? Então essa aqui é a nossa arquitetura,
+
+241
+00:13:37.420 --> 00:13:40.240
+e esses são os principais componentes do Elastic
+
+242
+00:13:40.240 --> 00:13:41.900
+Stack que abordaremos aqui no curso.
+
+243
+00:13:42.460 --> 00:13:44.040
+Aguardo vocês na próxima aula.
+

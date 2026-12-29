@@ -1,0 +1,982 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.860
+Bom, então vamos lá. O objetivo aqui vai ser criar um runner que vai executar os nossos jobs no ambiente local aqui na minha máquina.
+
+2
+00:00:09.860 --> 00:00:16.820
+É claro, você pode criar no seu ambiente de cloud, no teu data center, não tem problema nenhum.
+
+3
+00:00:17.240 --> 00:00:26.240
+E para mostrar para você como fazer todos os requisitos e tudo que você precisa fazer para criar o seu próprio
+
+4
+00:00:26.240 --> 00:00:31.220
+runner para trabalhar com o GitHub Actions, eu vou mostrar aqui pra você
+
+5
+00:00:31.220 --> 00:00:36.620
+dois pontos muito importantes. Primeiro, o projeto que a gente vai utilizar aqui
+
+6
+00:00:36.620 --> 00:00:42.200
+como exemplo. No caso aqui eu vou utilizar um projeto muito simples, deixa
+
+7
+00:00:42.200 --> 00:00:45.880
+eu até abrir ele aqui, certo? Mas é um projeto muito simples deixa eu até abrir ele aqui certo mas é um projeto
+
+8
+00:00:45.880 --> 00:00:51.520
+muito simples que eu simplesmente vou pegar aqui um código e vou criar uma
+
+9
+00:00:51.520 --> 00:00:56.800
+imagem docker eu não vou nem subir isso para o repositório porque aqui a
+
+10
+00:00:56.800 --> 00:01:02.200
+demonstração não vai ser necessário só quero mostrar que realmente a execução
+
+11
+00:01:02.200 --> 00:01:11.400
+local do nosso job então é um projeto aqui em Python, na verdade é um projeto escrito em Node, em Node.js,
+
+12
+00:01:11.760 --> 00:01:14.400
+simplesmente botando aqui um hello world, certo?
+
+13
+00:01:14.400 --> 00:01:23.180
+E aqui a gente tem um workflow que vai imprimir na tela aqui um teste self-runner com um echo,
+
+14
+00:01:23.560 --> 00:01:27.880
+vai pegar aqui o código do repositório e criar
+
+15
+00:01:27.880 --> 00:01:32.000
+a imagem. Você vê que eu nem envio isso para o meu
+
+16
+00:01:32.000 --> 00:01:35.880
+doc hub, porque não é necessário. Só quero mostrar realmente
+
+17
+00:01:35.880 --> 00:01:40.000
+a construção da imagem para você ver tudo que é necessário
+
+18
+00:01:40.520 --> 00:01:44.040
+ter no seu runner. Então a gente vai utilizar
+
+19
+00:01:44.040 --> 00:02:04.360
+aqui esse projeto. A URL do repositório vai estar aí embaixo, tá? Na plataforma e eu vou fazer aqui o seguinte, eu vou fazer um fork, tá? Desse projeto e a gente vai fazer aqui a criação desse cara.
+
+20
+00:02:11.700 --> 00:02:25.460
+a criação desse cara. Aqui no caso já tenho, já fiz aqui o foco, então beleza, você pode fazer aí. Eu só vou ver aqui se ele está sincronizado, está igualzinho, deixa eu abrir aqui e ver como é que tá deixa eu ver aqui você tá com tudo necessário
+
+21
+00:02:25.460 --> 00:02:33.240
+vamos lá deixei abrir aqui beleza que o é o projeto em node deixa eu conferir
+
+22
+00:02:33.240 --> 00:02:39.920
+aqui o runner tá tudo certo então ok no caso aqui eu já fiz o fork é só você
+
+23
+00:02:39.920 --> 00:02:45.400
+fazer aí no seu no seu repositório, tudo para sua conta.
+
+24
+00:02:45.780 --> 00:02:53.080
+Então, agora, com isso aqui já feito, vamos entender os requisitos necessários que a
+
+25
+00:02:53.080 --> 00:02:58.460
+sua máquina, o seu ambiente precisa ter para criar esse self-runner.
+
+26
+00:02:58.980 --> 00:03:05.660
+Junto também aí com o repositório, vai estar o link da documentação que fala sobre a comunicação
+
+27
+00:03:05.660 --> 00:03:10.740
+entre o seu self-hosted runner e o GitHub.
+
+28
+00:03:11.320 --> 00:03:17.000
+Então, é importante o seguinte, como é que funciona a criação de um self-runner?
+
+29
+00:03:17.000 --> 00:03:21.740
+Quando você vai criar o seu self-runner, o primeiro passo é que você precisa ter
+
+30
+00:03:21.740 --> 00:03:29.580
+uma comunicação HTTPS, utilizando o HTTP seguro, com o GitHub.
+
+31
+00:03:30.100 --> 00:03:36.700
+Ah, Fabrício, mas a minha máquina precisa estar exposta à internet? Eu preciso expor
+
+32
+00:03:36.700 --> 00:03:42.600
+essa minha máquina virtual ou meu ambiente para a internet, para o GitHub, acessar essa
+
+33
+00:03:42.600 --> 00:03:46.740
+máquina? Não. Aí é que está parada. Você não precisa fazer isso.
+
+34
+00:03:47.120 --> 00:03:55.660
+A sua máquina precisa ter acesso ao GitHub, mas o inverso não precisa. Por que isso? Porque o processo
+
+35
+00:03:55.660 --> 00:04:09.120
+de verificação do self-runner, se tem alguma tarefa, se tem algum job para ser executado é feito via long pooling, ou seja, a sua máquina, o self-runner, ele vai se comunicar
+
+36
+00:04:09.120 --> 00:04:16.760
+continuamente com o GitHub e ele vai verificar se tem a tarefa. Se tem a tarefa, ele vai lá e executa.
+
+37
+00:04:16.820 --> 00:04:26.560
+Então, você não precisa ter uma comunicação do GitHub com a sua máquina. O GitHub não vai se comunicar com a sua máquina diretamente,
+
+38
+00:04:26.680 --> 00:04:33.740
+com o seu self-runner. É o oposto que vai acontecer. A sua máquina continuamente vai fazer a verificação.
+
+39
+00:04:34.100 --> 00:04:40.340
+E aqui ele explica mais detalhes, que ele vai abrir a conexão por 50 minutos, se não tiver resposta,
+
+40
+00:04:40.520 --> 00:04:46.900
+ele vai executar novamente. Então, ele continuamente tá fazendo essa verificação então
+
+41
+00:04:46.900 --> 00:04:55.420
+que que você precisa conexão https liberar aí é a porta 443 foi que a máquina se comunique com
+
+42
+00:04:55.420 --> 00:05:06.900
+o GitHub aqui estão os domínios na tudo que você precisa ter aqui liberado tem mais detalhes, certo? Então, é só dar uma olhada aqui se você tem algum firewall,
+
+43
+00:05:07.140 --> 00:05:09.660
+alguma regra de segurança na sua rede.
+
+44
+00:05:10.340 --> 00:05:13.280
+Verifica aí a documentação, o link vai estar aí embaixo,
+
+45
+00:05:13.680 --> 00:05:17.120
+para você conseguir fazer essa comunicação corretamente, beleza?
+
+46
+00:05:17.660 --> 00:05:19.900
+Legal, então, feito isso, né,
+
+47
+00:05:20.000 --> 00:05:24.340
+tendo essa comunicação, atingindo ali os requisitos,
+
+48
+00:05:24.340 --> 00:05:26.360
+é importante o seguinte pra
+
+49
+00:05:26.360 --> 00:05:34.100
+fazer a criação do seu self runner você vai ver aqui ó in settings certo e aqui
+
+50
+00:05:34.100 --> 00:05:41.720
+nas configurações aqui embaixo você vai ver em actions você vai ver aqui ó a
+
+51
+00:05:41.720 --> 00:05:48.780
+opção runners então aqui não está aparecendo nada, porque eu não tenho aqui nenhum runner definido.
+
+52
+00:05:49.200 --> 00:05:53.620
+Eu só estou trabalhando aqui com o runner do próprio GitHub.
+
+53
+00:05:54.380 --> 00:05:58.380
+E agora eu vou adicionar aqui um Self Runner.
+
+54
+00:05:58.840 --> 00:06:02.340
+E ele vai me dar todo o passo a passo aqui para a criação.
+
+55
+00:06:02.580 --> 00:06:09.520
+Cara, é muito simples fazer esse processo. Ó, ele vai abrir aqui um tutorial e você vai
+
+56
+00:06:09.520 --> 00:06:14.220
+preencher aqui eh todas as configurações e ele vai te dar
+
+57
+00:06:14.220 --> 00:06:19.340
+aqui ó, um script com tudo que você precisa fazer. Então, no
+
+58
+00:06:19.340 --> 00:06:22.500
+caso, você pode escolher se é um self-learning utilizando
+
+59
+00:06:22.500 --> 00:06:26.660
+MacOS, se é utilizando Linux, se é utilizando Windows,
+
+60
+00:06:26.660 --> 00:06:35.720
+arquitetura, se é x64 ou ARM64, tudo isso você vai definir aqui. No meu caso, eu vou fazer o
+
+61
+00:06:35.720 --> 00:06:48.940
+seguinte, eu vou utilizar a minha própria máquina aqui, o meu WSR para fazer esse processo. Então eu já vou ver aqui, vou escolher o Linux, eu estou trabalhando aqui com o Linux
+
+62
+00:06:48.940 --> 00:07:07.980
+e aqui eu vou colocar a arquitetura. Tem o x64, a ARM e o ARM64. E no caso aqui é x64 e ele vai me dar aqui ó todo o passo a passo para fazer a criação então eu vou simplesmente
+
+63
+00:07:07.980 --> 00:07:17.040
+copiar aqui os comandos certo onde ele vai criar aqui um diretório aqui ele vai baixar o próprio
+
+64
+00:07:17.040 --> 00:07:29.300
+runner em si na tudo que é necessário para executar o runner e aí eu coloco aqui ele vai baixar aqui para mim o tar.gz e vai fazer o download aqui para mim
+
+65
+00:07:29.300 --> 00:07:45.340
+eu vou aqui agora validar aqui o instalador, certo?
+
+66
+00:07:46.120 --> 00:07:50.060
+Copiar e colar, seguir ali realmente o passo a passo
+
+67
+00:07:50.060 --> 00:07:53.000
+E aí, beleza, ele já descompactou
+
+68
+00:07:53.000 --> 00:07:57.180
+E agora eu vou configurar aqui o meu runner
+
+69
+00:07:57.180 --> 00:07:59.660
+Se você olhar aqui, se eu der um ls
+
+70
+00:07:59.660 --> 00:08:03.600
+Ele pegou aqui o tar.gz
+
+71
+00:08:03.600 --> 00:08:05.800
+Que eu posso até remover.
+
+72
+00:08:06.020 --> 00:08:07.480
+Deixa eu até remover esse cara.
+
+73
+00:08:07.640 --> 00:08:08.160
+Removi.
+
+74
+00:08:08.680 --> 00:08:12.960
+Aqui ele descompactou tudo que é necessário para criar o meu runner.
+
+75
+00:08:13.420 --> 00:08:18.120
+E você vê que ele tem aqui dois arquivos que a gente vai utilizar bastante.
+
+76
+00:08:18.340 --> 00:08:25.160
+O config.sh, que é um shell onde tem toda a parte de configuração do runner com o GitHub
+
+77
+00:08:25.160 --> 00:08:29.980
+e aqui o run que vai executar propriamente o meu runner.
+
+78
+00:08:30.400 --> 00:08:36.520
+Então aqui eu vou fazer a configuração, ele vai gerar já um token para autenticar com o GitHub,
+
+79
+00:08:37.140 --> 00:08:46.480
+ele já tem aqui a configuração do meu repositório, tem tudo que é necessário aqui pra poder executar o meu runner é
+
+80
+00:08:46.480 --> 00:08:53.920
+simplesmente é realmente pegar aqui e copiar os comandos tão simples quanto
+
+81
+00:08:53.920 --> 00:09:00.040
+isso e aí eu executo aqui a ele vai fazer a configuração está autenticando e
+
+82
+00:09:00.040 --> 00:09:05.080
+eu vou seguir aqui todo o passo a passo do configurador, do config.
+
+83
+00:09:09.380 --> 00:09:09.500
+Aqui ele vai perguntar qual vai ser o nome do meu grupo de runner.
+
+84
+00:09:12.380 --> 00:09:13.980
+Que ele vai adicionar aqui esse runner. Eu vou deixar como default.
+
+85
+00:09:14.180 --> 00:09:16.440
+Então eu vou dar aqui o enter.
+
+86
+00:09:16.880 --> 00:09:19.520
+Ele pergunta qual é o nome do meu runner.
+
+87
+00:09:19.740 --> 00:09:23.200
+Aqui é o nome do grupo e aqui é o nome do meu runner em si.
+
+88
+00:09:23.500 --> 00:09:29.600
+Tanto que ele fala aqui, por default ele vai botar fsv desktop que é o nome da minha máquina
+
+89
+00:09:29.600 --> 00:09:36.620
+no caso aqui eu vou botar aula runner certo então executo aqui e aqui é um ponto
+
+90
+00:09:36.620 --> 00:09:46.200
+importante tá ele vai perguntar se eu quero adicionar alguma label aqui junto no meu runner.
+
+91
+00:09:46.380 --> 00:09:50.620
+Para poder marcar, agrupar, categorizar o meu runner.
+
+92
+00:09:50.940 --> 00:09:57.980
+Por padrão, ele já vai adicionar aqui o self-hosted, o Linux e o x86.
+
+93
+00:09:57.980 --> 00:10:00.080
+E faz todo sentido por quê?
+
+94
+00:10:00.240 --> 00:10:09.180
+Porque o meu ambiente aqui vai ser self-hosted,, utilizando Linux e vai ser arquitetura x86.
+
+95
+00:10:09.520 --> 00:10:16.360
+Então aqui ele já está categorizando, já está agrupando, utilizando labels aqui o meu running.
+
+96
+00:10:16.660 --> 00:10:22.000
+Caso eu queira colocar aqui mais labels, eu posso colocar nesse momento.
+
+97
+00:10:22.000 --> 00:10:27.540
+Então eu posso colocar aqui por exemplo aula é git
+
+98
+00:10:27.540 --> 00:10:35.100
+hub actions certo e aí eu adiciono essa label se eu quisesse colocar mais labels
+
+99
+00:10:35.100 --> 00:10:41.480
+aqui eu poderia colocar separando por vírgula certo então ele já adicionou
+
+100
+00:10:41.480 --> 00:10:47.080
+aqui já fez toda a configuração e aqui no caso ele quer o meu Work Folder
+
+101
+00:10:47.080 --> 00:10:49.060
+Aqui eu vou deixar default também
+
+102
+00:10:49.060 --> 00:10:51.040
+Executo o Enter, beleza
+
+103
+00:10:51.040 --> 00:10:54.460
+Salvei aqui todas as configurações
+
+104
+00:10:54.460 --> 00:10:58.900
+E agora eu já tenho tudo configurado
+
+105
+00:10:58.900 --> 00:11:00.960
+Vamos voltar aqui para a tela
+
+106
+00:11:00.960 --> 00:11:02.900
+De configuração do Run
+
+107
+00:11:02.900 --> 00:11:05.880
+E agora o que eu vou fazer eu vou
+
+108
+00:11:05.880 --> 00:11:13.920
+executar aqui o run.sh e aí se eu executar aqui vamos lá ele vai conectar
+
+109
+00:11:13.920 --> 00:11:25.760
+o github e olha lá ele está agora listening for jobs ele está aqui escutando e esperando um job para poder executar.
+
+110
+00:11:26.160 --> 00:11:28.780
+E aí, agora, o que acontece aqui?
+
+111
+00:11:29.420 --> 00:11:31.660
+Eu já tenho o meu runner pronto.
+
+112
+00:11:31.660 --> 00:11:38.300
+Se eu vir aqui agora no meu projeto, aqui no meu repositório e executar essa action,
+
+113
+00:11:38.500 --> 00:11:45.700
+vamos dar uma olhada aqui, fake self runner, vamos executar esse cara cara vamos ver o que vai acontecer
+
+114
+00:11:45.700 --> 00:11:51.880
+executando assim da forma que eu tenho que acontece aqui ele está executando
+
+115
+00:11:51.880 --> 00:11:59.000
+ainda no ambiente do github ele criou aqui ele setou um job
+
+116
+00:11:59.000 --> 00:12:12.200
+criou aqui um job no próprio github e está executando aqui todo o passo a passo. Se você olhar aqui, o meu runner ainda está escutando, ele ainda está aqui aguardando
+
+117
+00:12:12.200 --> 00:12:15.620
+que ele seja utilizado.
+
+118
+00:12:15.880 --> 00:12:17.040
+Por que isso?
+
+119
+00:12:17.260 --> 00:12:29.480
+Porque por padrão, lá no repositório de origem que eu criei para a gente trabalhar com esse exemplo eu estou utilizando ainda o ambiente
+
+120
+00:12:29.480 --> 00:12:36.820
+do GitHub se eu vir aqui no código e abrir aqui o editor vamos ver como é que vai estar lá o meu a
+
+121
+00:12:36.820 --> 00:12:46.760
+minha configuração do workflow aqui ó o meu workflow ele está configurado para ser executado utilizando o Ubuntu Latest que é o
+
+122
+00:12:46.760 --> 00:12:52.660
+runner do próprio GitHub então eu tenho que mudar esse cara aqui para ele começar a
+
+123
+00:12:52.660 --> 00:13:00.380
+utilizar o meu ambiente então eu vou vir aqui e o que eu preciso definir aqui no
+
+124
+00:13:00.380 --> 00:13:09.960
+runzone eu preciso colocar a label do meu self runner se eu vir aqui no repositório de novo
+
+125
+00:13:09.960 --> 00:13:20.220
+vir aqui ó se eu vir aqui em actions e runners eu tenho aqui o meu runner certo ele tá aqui com
+
+126
+00:13:20.220 --> 00:13:28.280
+status conectado e eu preciso trabalhar agora com essas labels aqui é claro que o self-hosted ele
+
+127
+00:13:28.280 --> 00:13:34.740
+vai ser obrigatório porque eu preciso definir que eu tô trabalhando com ambiente self-hosted e eu
+
+128
+00:13:34.740 --> 00:13:48.760
+posso colocar aqui as outras labels caso eu tenha mais máquinas onde eu tenho uma separação aqui pelas labels certo então se eu fizer isso aqui agora e botar aqui
+
+129
+00:13:48.760 --> 00:13:57.500
+o commit eu vou botar aqui ó botar aqui self-runner beleza vou adicionar aqui
+
+130
+00:13:57.500 --> 00:14:10.080
+fazer aqui o commit e vou executar esse carinha deixa eu pegar aqui vir aqui em actions botar aqui em self-runner
+
+131
+00:14:10.080 --> 00:14:17.520
+e executar aqui o run workflow se eu colocar aqui ó beleza ele tá executando ó fake self-host
+
+132
+00:14:17.520 --> 00:14:28.100
+o self-runner agora ele vai trabalhar com o meu ambiente a lá ó ele está executando aqui ó o meu job
+
+133
+00:14:28.100 --> 00:14:32.480
+teste tá vendo ele está executando aqui o meu job
+
+134
+00:14:32.480 --> 00:14:39.920
+só que olha só que detalhe importante é ele está executando aqui né e executou
+
+135
+00:14:39.920 --> 00:14:45.260
+aqui o meu job só que ele teve erro. Por que isso?
+
+136
+00:14:45.460 --> 00:14:55.800
+Porque eu estou trabalhando aqui com o meu ambiente sem o docker configurado corretamente.
+
+137
+00:14:55.800 --> 00:15:01.300
+Ele não está conseguindo executar aqui o docker.
+
+138
+00:15:01.420 --> 00:15:04.380
+Ele está falando, olha, tem um problema aí no seu docker.
+
+139
+00:15:04.060 --> 00:15:08.820
+o Docker. Ele está falando, olha, tem um problema aí no seu Docker. Então, você tem que garantir que no cenário self-hosted
+
+140
+00:15:08.820 --> 00:15:12.460
+que tudo que é necessário para executar
+
+141
+00:15:12.460 --> 00:15:16.440
+os seus jobs, executar as suas tarefas, está ali
+
+142
+00:15:16.440 --> 00:15:20.420
+em conformidade com o seu ambiente. Por exemplo,
+
+143
+00:15:20.800 --> 00:15:24.360
+no ambiente com o GitHub Actions, quando eu preciso
+
+144
+00:15:24.360 --> 00:15:25.880
+do Docker, eu já tenho
+
+145
+00:15:25.880 --> 00:15:33.120
+docker lá se eu precisar de NodeJS por aí vai tudo eu consigo instalar no
+
+146
+00:15:33.120 --> 00:15:37.820
+ambiente gerenciado no GitHub aqui eu preciso garantir que eu tenho tudo
+
+147
+00:15:37.820 --> 00:15:42.720
+configurado instalado utilizando a versão correta por isso que eu não
+
+148
+00:15:42.720 --> 00:15:47.320
+recomendo você utilizar o self hostedhosted, a não ser que você
+
+149
+00:15:47.320 --> 00:15:56.380
+tenha algum requisito que é realmente necessário utilizar o self-hosted. Questão de custo, custo
+
+150
+00:15:56.380 --> 00:16:05.080
+vai, não acredito que seja o problema na maioria dos cenários, mas alguma questão de compras, configuração específica como, por exemplo,
+
+151
+00:16:05.680 --> 00:16:08.100
+precisar ter um
+
+152
+00:16:08.100 --> 00:16:09.900
+ambiente que trabalhe
+
+153
+00:16:09.900 --> 00:16:12.060
+com uma outra distribuição Linux que não seja
+
+154
+00:16:12.060 --> 00:16:13.820
+o Ubuntu e por aí vai.
+
+155
+00:16:13.900 --> 00:16:15.860
+Porque toda essa preocupação com
+
+156
+00:16:15.860 --> 00:16:17.900
+gestão de ambiente passa
+
+157
+00:16:17.900 --> 00:16:19.980
+a ser uma preocupação sua.
+
+158
+00:16:20.120 --> 00:16:21.800
+Você precisa ter todo o setup,
+
+159
+00:16:22.140 --> 00:16:23.120
+tudo atualizado,
+
+160
+00:16:23.860 --> 00:16:25.940
+com todas as políticas de segurança.
+
+161
+00:16:26.180 --> 00:16:31.420
+Por isso que não é tão comum utilizar um ambiente self-hosted.
+
+162
+00:16:31.860 --> 00:16:34.640
+Então, utilize com muito cuidado.
+
+163
+00:16:34.780 --> 00:16:38.360
+Aqui no caso, eu vou fazer o seguinte, eu vou entrar aqui em Exit.
+
+164
+00:16:39.060 --> 00:16:41.000
+Provavelmente, o que está acontecendo aqui?
+
+165
+00:16:41.060 --> 00:16:42.580
+O meu Docker não está rodando lá.
+
+166
+00:16:42.780 --> 00:16:44.720
+Exatamente, o meu Docker não está rodando.
+
+167
+00:16:44.720 --> 00:16:49.660
+Eu vou abrir aqui o meu docker não tá rodando exatamente meu docker não tá rodando eu vou abrir aqui o meu docker desktop no caso aqui eu utilizo o docker
+
+168
+00:16:49.660 --> 00:16:54.220
+desktop então eu vou iniciar aqui o docker aqui ó
+
+169
+00:16:54.220 --> 00:16:59.440
+ele já iniciou beleza então agora ele vai funcionar
+
+170
+00:16:59.440 --> 00:17:05.860
+subir aqui docker beleza agora está funcion, e se você reparar, eu parei aqui
+
+171
+00:17:05.860 --> 00:17:07.620
+o runner
+
+172
+00:17:07.620 --> 00:17:09.660
+se eu vir aqui agora
+
+173
+00:17:09.660 --> 00:17:11.640
+no meu repositório
+
+174
+00:17:11.640 --> 00:17:13.640
+vir aqui em settings
+
+175
+00:17:13.640 --> 00:17:15.700
+e vir aqui, actions
+
+176
+00:17:15.700 --> 00:17:18.060
+e runners, ele mostra que o meu
+
+177
+00:17:18.060 --> 00:17:19.620
+runner, ele está offline
+
+178
+00:17:19.620 --> 00:17:21.980
+depois de um tempo, se
+
+179
+00:17:21.980 --> 00:17:23.980
+você não voltar com
+
+180
+00:17:23.980 --> 00:17:29.640
+o seu runner, ele vai ser excluído aqui dos runners disponíveis, certo?
+
+181
+00:17:29.760 --> 00:17:32.100
+Então, tem que tomar cuidado com isso.
+
+182
+00:17:32.200 --> 00:17:36.500
+Novamente, cara, é uma preocupação sua cuidar do gerenciamento desses runners.
+
+183
+00:17:37.020 --> 00:17:42.800
+Então, agora, já está aqui rodando o dock, eu posso rodar aqui o run novamente.
+
+184
+00:17:42.800 --> 00:17:45.960
+Ele vai aparecer aqui como
+
+185
+00:17:45.960 --> 00:17:48.380
+online, olha lá, está funcionando
+
+186
+00:17:48.380 --> 00:17:49.940
+e agora eu posso
+
+187
+00:17:49.940 --> 00:17:51.700
+rodar aqui de novo
+
+188
+00:17:51.700 --> 00:17:54.100
+a action que ele vai
+
+189
+00:17:54.100 --> 00:17:55.980
+funcionar, então se eu
+
+190
+00:17:55.980 --> 00:17:57.940
+rodar aqui, beleza
+
+191
+00:17:57.940 --> 00:17:59.900
+vamos lá, olha lá
+
+192
+00:17:59.900 --> 00:18:01.820
+ele está rodando e agora vai
+
+193
+00:18:01.820 --> 00:18:03.560
+funcionar corretamente, por quê?
+
+194
+00:18:03.880 --> 00:18:10.980
+porque agora eu estou atendendo todos os requisitos aqui desse job eu tenho ali o doc instalado e está
+
+195
+00:18:10.980 --> 00:18:16.020
+conseguindo executar aqui ele vai mostrar lá tá rodando aqui o job e ele
+
+196
+00:18:16.020 --> 00:18:30.320
+vai mostrando ali pra mim os status um outro ponto muito importante você deve ter reparado que eu executei aqui o run.sh e aqui no caso ele
+
+197
+00:18:30.320 --> 00:18:34.640
+está executando e ele travou o meu terminal e você pode estar pensando
+
+198
+00:18:34.640 --> 00:18:39.860
+por favor eu não quero travar e o terminal eu quero executar executar ele
+
+199
+00:18:39.860 --> 00:18:45.760
+em background não tem problema você pode configurar isso utilizando
+
+200
+00:18:45.760 --> 00:18:47.660
+o systemd, você pode
+
+201
+00:18:47.660 --> 00:18:49.440
+criar um service aqui
+
+202
+00:18:49.440 --> 00:18:52.520
+e chamar o run.sh
+
+203
+00:18:52.520 --> 00:18:53.640
+sem problema nenhum
+
+204
+00:18:53.640 --> 00:18:55.500
+você pode até criar mais de um
+
+205
+00:18:55.500 --> 00:18:57.540
+na sua máquina caso
+
+206
+00:18:57.540 --> 00:18:59.480
+você precise, utilizando
+
+207
+00:18:59.480 --> 00:19:01.320
+services diferentes
+
+208
+00:19:01.320 --> 00:19:03.060
+dá pra você fazer isso
+
+209
+00:19:03.060 --> 00:19:05.160
+também, então aqui você vai ver também. Então, aqui, ó,
+
+210
+00:19:05.160 --> 00:19:10.380
+cê vai ver a execução, ó, ele tá terminando, ó, terminou e aí
+
+211
+00:19:10.380 --> 00:19:14.760
+quando você vê aqui, ele já concluiu, cê vê que ele vai
+
+212
+00:19:14.760 --> 00:19:18.960
+aparecendo aqui também as informações, né? Ele vai
+
+213
+00:19:18.960 --> 00:19:23.580
+mostrando aqui os logs e aí você pode inclusive, ou melhor,
+
+214
+00:19:23.580 --> 00:19:29.480
+você deve, né? Coletar esses logs para saber o que está acontecendo com os runners.
+
+215
+00:19:29.640 --> 00:19:35.960
+De novo, cara, agora o gerenciamento dos runners nesse cenário aqui é uma preocupação sua.
+
+216
+00:19:36.420 --> 00:19:47.920
+Então aqui, beleza, a gente conseguiu utilizar com sucesso. De novo, caso você tenha vários runners aqui separados por labels e categorizados,
+
+217
+00:19:48.240 --> 00:19:53.860
+você precisa colocar essas labels aqui também, caso você queira trabalhar com um ambiente específico.
+
+218
+00:19:53.940 --> 00:19:58.280
+Por exemplo, eu quero trabalhar só com os runners que tenham aqui essa label.
+
+219
+00:19:58.640 --> 00:20:06.780
+Você vai vir aqui e vai colocar a label aqui junto também. Então, deixa eu botar aqui novo
+
+220
+00:20:06.780 --> 00:20:16.020
+botar aqui novo requisito novo requisito certo? E aí eu vou
+
+221
+00:20:16.020 --> 00:20:19.080
+executar aqui de novo aí vai continuar executando porque tem
+
+222
+00:20:19.080 --> 00:20:23.640
+aqui essa caso tem outras máquinas você pode colocar
+
+223
+00:20:23.640 --> 00:20:29.640
+ali eh específica da do do tipo de runner que você precisa.
+
+224
+00:20:29.760 --> 00:20:34.280
+Caso tenha uma máquina Mac, uma máquina Windows e por aí vai.
+
+225
+00:20:34.360 --> 00:20:39.500
+Vai botar aqui, se você olhar aqui, ele vai executar lá tranquilamente.
+
+226
+00:20:39.700 --> 00:20:44.340
+Olha lá, está executando de novo porque a label bate, certo?
+
+227
+00:20:44.760 --> 00:20:47.280
+Bom, legal. Então então terminei aqui na
+
+228
+00:20:47.280 --> 00:20:52.180
+deixa eu cancelar aqui porque a gente sabe que vai funcionar e caso eu queira
+
+229
+00:20:52.180 --> 00:20:59.380
+retirar aqui um runner é tranquilo só vir aqui ó configuração actions runners vem
+
+230
+00:20:59.380 --> 00:21:06.040
+aqui ó eu tenho como remover o runner coloco aqui a minha senha Ele vai pedir aqui
+
+231
+00:21:06.040 --> 00:21:08.560
+Vou confirmar
+
+232
+00:21:08.560 --> 00:21:10.680
+E aí ele vai remover
+
+233
+00:21:10.680 --> 00:21:14.860
+Ele também fala, olha, executa aqui o config.sh.remove
+
+234
+00:21:14.860 --> 00:21:18.900
+Beleza, eu vou forçar aqui para remover
+
+235
+00:21:18.900 --> 00:21:22.640
+Aí já começa a negar o acesso porque eu removi
+
+236
+00:21:22.640 --> 00:21:28.520
+E aí eu posso executar aqui remover e aí ele vai zerar a
+
+237
+00:21:28.520 --> 00:21:33.440
+configuração caso eu queira adicionar de novo eu tenho que seguir todo o passo a passo novamente
+
+238
+00:21:33.440 --> 00:21:41.240
+certo então é dessa forma que você trabalha com um runner self hosted de novo eu recomendo que
+
+239
+00:21:41.240 --> 00:22:05.740
+você faça isso só em último caso porque o o gerenciamento é seu, todos os requisitos que o ou ambientes específicos ou você quer ter
+
+240
+00:22:05.740 --> 00:22:12.720
+ali um ambiente adicional para fazer ali a execução de uma rotina.
+
+241
+00:22:12.840 --> 00:22:18.480
+Um cenário que pode ser necessário aqui um self-hosted é quando você tem o seu cluster
+
+242
+00:22:18.480 --> 00:22:28.160
+Kubernetes sem acesso à internet e você precisa ali de runner self hosted para fazer deploy nesse cluster
+
+243
+00:22:28.160 --> 00:22:34.040
+kubernetes você vai colocar o runner na mesma rede do seu cluster kubernetes e aí você consegue
+
+244
+00:22:34.040 --> 00:22:40.240
+fazer o deploy tranquilamente beleza então se você quiser fazer dessa forma utilizando
+
+245
+00:22:40.240 --> 00:22:45.160
+self runner você já sabe como fazer então exercita aí na sua própria máquina
+

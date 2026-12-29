@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.240
+No vídeo anterior nós criamos a nossa pipeline aqui no Jenkins, mas eu ainda tenho que configurar
+
+2
+00:00:08.240 --> 00:00:15.400
+ela efetivamente, porque aqui ela está simplesmente imprimindo um teste lá no console. E não é isso
+
+3
+00:00:15.400 --> 00:00:27.140
+que eu quero, eu quero colocar os meus estágios de criação de imagem, fazer o push da minha imagem no meu repositório e executar no meu Kubernetes.
+
+4
+00:00:27.140 --> 00:00:34.940
+E para fazer isso eu tenho que justamente alterar o meu Jenkins file que está lá no meu repositório,
+
+5
+00:00:34.940 --> 00:00:48.400
+foi esse cara aqui que eu coloquei para gente testar, inclusive aqui ó imprimindo o teste. Mas qual a estrutura desse cara, né? Eu coloquei aqui e não expliquei
+
+6
+00:00:48.400 --> 00:00:55.620
+direito o que que isso aqui tá fazendo. A primeira coisa é que o Jenkins File, ele utiliza a linguagem
+
+7
+00:00:55.620 --> 00:01:09.220
+Groove pra configurar o script. E cada configuração aqui tem o seu papel no nosso stage. Por exemplo, aqui é a configuração da
+
+8
+00:01:09.220 --> 00:01:15.120
+minha pipeline. Sempre que eu vou criar uma pipeline, eu vou colocar aqui pipeline e colocar
+
+9
+00:01:15.120 --> 00:01:28.700
+aqui só o inicial. Esse cara é a configuração da pipeline propriamente dito então todo script do de jenks file de pipeline seja aqui ou lá no
+
+10
+00:01:28.700 --> 00:01:40.280
+Jenkins eu tenho que colocar essa esse bloco aqui entre chaves em seguida eu preciso configurar o
+
+11
+00:01:40.280 --> 00:01:48.600
+agente o agente é quem vai executar essa rotina. No caso, o agente aqui pode ser qualquer um.
+
+12
+00:01:48.880 --> 00:01:51.520
+Então, eu vou utilizar o N.
+
+13
+00:01:52.340 --> 00:01:59.220
+Então, esse cara define quem é o agente que vai executar essa rotina.
+
+14
+00:01:59.860 --> 00:02:01.280
+Podem ser vários agentes.
+
+15
+00:02:01.400 --> 00:02:06.840
+Eu posso, por exemplo, utilizar um agente uma imagem docker eu posso
+
+16
+00:02:06.840 --> 00:02:12.060
+utilizar um kubernetes a gente vai fazer isso em seguida mas no caso aqui eu tô configurando
+
+17
+00:02:12.060 --> 00:02:19.260
+o agente da pipeline como qualquer um que pode ser qualquer um que pode executar certo e você
+
+18
+00:02:19.260 --> 00:02:26.660
+vai ver que esses agentes podem ser configurado em rotina separada. Isso quer dizer o que? Se eu colocar um agente no
+
+19
+00:02:26.660 --> 00:02:34.540
+início e eu precisar de um passo que precise de um agente específico, eu posso configurar nesse passo
+
+20
+00:02:34.540 --> 00:02:45.880
+sem problema nenhum. Então beleza, aqui eu tenho o meu agente definido. em seguida eu tenho que configurar os meus estágios no caso aqui vai
+
+21
+00:02:45.880 --> 00:03:05.040
+ser o stage certo e abre e fecha um bloco também e colocar o meu stage como
+
+22
+00:03:05.040 --> 00:03:11.600
+cadê check out
+
+23
+00:03:11.600 --> 00:03:18.660
+source ok coloquei aqui o meu check out e
+
+24
+00:03:18.660 --> 00:03:28.760
+dentro do meu stage de check out eu preciso colocar os meus steps que são os passos que eu vou executar aqui
+
+25
+00:03:28.760 --> 00:03:36.020
+dentro da minha pipeline no meu estágio da minha pipeline então vou colocar aqui ó steps
+
+26
+00:03:52.840 --> 00:04:01.540
+certo então aqui vai ser um step de que eu vou fazer um git url ou seja vou pegar aqui o meu repositório do git da branch master então aqui eu tô pegando aqui o meu fonte assim como eu tô
+
+27
+00:04:01.540 --> 00:04:06.720
+descrevendo aqui o checkout source emida, o próximo estágio que eu vou
+
+28
+00:04:06.720 --> 00:04:14.400
+fazer é o de construção da minha imagem Docker. Então, eu vou ter um bloco também justamente para
+
+29
+00:04:14.400 --> 00:04:31.220
+isso. Deixa eu copiar aqui e colar aqui e vou só alterar aqui para build image e aqui eu vou tirar esses steps e vou adicionar aqui
+
+30
+00:04:31.220 --> 00:04:39.440
+o step que eu vou executar que no caso vai ser um script opa vou colocar aqui certinho
+
+31
+00:04:39.440 --> 00:04:49.000
+inventar certinho beleza então aqui o que que eu fazendo? Eu tô executando um script de criação de imagem. Eu tenho
+
+32
+00:04:49.000 --> 00:04:54.700
+esse objeto aqui que é o meu a representação do e tô
+
+33
+00:04:54.700 --> 00:05:00.040
+executando aqui ó colocando aqui Fabrício Verones, API
+
+34
+00:05:00.040 --> 00:05:08.580
+produto, aqui no caso eu tô utilizando a variável env build ID, eu estou pegando o ID do build e estou
+
+35
+00:05:08.580 --> 00:05:26.220
+especificando aqui qual é o arquivo dockerfile, certo beleza, e aqui o meu contexto
+
+36
+00:05:26.220 --> 00:05:28.560
+certo, então eu já coloquei
+
+37
+00:05:28.560 --> 00:05:30.520
+aqui mais um step
+
+38
+00:05:30.520 --> 00:05:32.120
+mais um stage aqui
+
+39
+00:05:32.120 --> 00:05:34.020
+com o step de execução
+
+40
+00:05:34.020 --> 00:05:36.860
+do meu docker build
+
+41
+00:05:36.860 --> 00:05:38.500
+deixa eu dar um ctrl z
+
+42
+00:05:38.500 --> 00:05:40.700
+em seguida
+
+43
+00:05:40.700 --> 00:05:42.440
+eu vou com o resultado
+
+44
+00:05:42.440 --> 00:05:44.340
+da construção da minha imagem
+
+45
+00:05:44.340 --> 00:05:46.800
+que está aqui nessa variável docker-app,
+
+46
+00:05:46.800 --> 00:05:52.580
+eu vou criar mais um stage que vai ser o push da minha imagem.
+
+47
+00:05:52.860 --> 00:05:58.300
+Então, eu vou colocar aqui também mais um stage.
+
+48
+00:06:02.160 --> 00:06:02.920
+Certo?
+
+49
+00:06:03.220 --> 00:06:12.300
+E vou colocar novamente aqui os steps no caso o steps vai ser novamente a execução de um
+
+50
+00:06:12.300 --> 00:06:29.120
+script só que aí esse script vai ser diferente eu vou pegar e vou executar a parte de push da minha imagem
+
+51
+00:06:29.120 --> 00:06:32.860
+deixa eu aumentar aqui
+
+52
+00:06:34.120 --> 00:06:42.520
+o que eu fiz? eu falei óh docker com esse registro que é o registro do docker hub e aqui eu
+
+53
+00:06:42.520 --> 00:06:47.900
+passo a minha credencial lá que eu armazenei no Jenkins, eu executo aqui, ó,
+
+54
+00:06:48.340 --> 00:06:55.860
+baseado na imagem que eu construí, eu dou um docker push latest e um docker push com o build id,
+
+55
+00:06:55.860 --> 00:07:07.140
+que foi o mesmo que eu construí aqui, certo? Então, beleza. Aqui eu fiz o processo de construção da minha imagem do post.
+
+56
+00:07:07.200 --> 00:07:11.200
+Deixa eu colocar aqui também, post image.
+
+57
+00:07:12.500 --> 00:07:16.620
+Certo. Então, aqui eu fiz o post da minha imagem.
+
+58
+00:07:16.860 --> 00:07:20.420
+Deixa eu salvar aqui e vou fazer o commit.
+
+59
+00:07:22.000 --> 00:07:47.720
+Alterando para construir a imagem. Certo, vou vir aqui e vou comitar. Beleza, agora eu posso rodar novamente a minha pipeline e vamos ver ele construindo aí a minha imagem docker
+
+60
+00:07:50.680 --> 00:07:53.680
+vamos ver aqui o que que aconteceu
+
+61
+00:07:56.260 --> 00:08:00.460
+vamos ver aqui o que que faltou linha 31
+
+62
+00:08:04.360 --> 00:08:07.000
+vamos ver aqui a execução do script.
+
+63
+00:08:07.000 --> 00:08:14.840
+Deixa eu ver o que ele tem aqui de errado.
+
+64
+00:08:14.840 --> 00:08:25.600
+Está faltando um script aqui.
+
+65
+00:08:28.320 --> 00:08:32.000
+Está faltando uma chave aqui.
+
+66
+00:08:34.000 --> 00:08:36.720
+Certo, certo.
+
+67
+00:08:37.760 --> 00:08:38.420
+Correção.
+
+68
+00:08:40.040 --> 00:08:42.400
+Vou botar aqui qualquer comentário.
+
+69
+00:08:42.900 --> 00:08:44.900
+Opa.
+
+70
+00:08:46.720 --> 00:08:55.500
+Subiu novamente E agora eu vou construir
+
+71
+00:08:55.500 --> 00:08:57.360
+Novamente aqui
+
+72
+00:08:57.360 --> 00:08:59.340
+Clicando em construir agora
+
+73
+00:08:59.340 --> 00:09:03.320
+Aí vai começar a executar a pipeline
+
+74
+00:09:03.320 --> 00:09:07.260
+Eu consigo ver aqui o console output.
+
+75
+00:09:10.620 --> 00:09:12.840
+Agora ele está fazendo a construção.
+
+76
+00:09:15.360 --> 00:09:16.900
+Pegou o código.
+
+77
+00:09:17.640 --> 00:09:19.080
+Está fazendo o docker build.
+
+78
+00:09:46.960 --> 00:09:47.180
+Agora ele está aqui o push.
+
+79
+00:09:51.300 --> 00:09:51.880
+Vamos dar uma conferida, hubdocker.com.
+
+80
+00:09:54.380 --> 00:09:57.500
+Aqui ó, minha API de produto.
+
+81
+00:10:04.520 --> 00:10:05.100
+Se eu olhar aqui ó, ele pega a tag, que é o build ID, e pega o latest também, comentou agora há pouco.
+
+82
+00:10:08.540 --> 00:10:08.920
+Então, beleza. Já fiz aqui o meu processo de CI.
+
+83
+00:10:11.960 --> 00:10:12.160
+Agora, eu preciso fazer o meu processo de CD,
+
+84
+00:10:15.940 --> 00:10:20.140
+que é a entrega dessa imagem lá no meu Kubernetes. Para isso, eu vou adicionar mais um stage.
+
+85
+00:10:20.980 --> 00:10:53.920
+E esse stage eu vou adicionar lá no meu Jenkins file, vem aqui ó e adiciona aqui o stage de deploy e vou colocar o deploy kubernetes. Só que aqui eu tenho que fazer algumas alterações,
+
+86
+00:10:53.920 --> 00:11:25.940
+porque no meu arquivo de manifesto do meu deployment eu utilizo aqui uma tag, eu já até subi aqui com a versão teste, foi a que a gente utilizou antes, mas aqui eu não posso fixar a tag, eu tenho que colocar aqui de uma forma que eu consiga parametrizar, então eu vou alterar para utilizar essa chave aqui, tag, dentro do meu deployment.
+
+87
+00:11:26.120 --> 00:11:30.260
+Assim, eu consigo especificar qual tag eu vou utilizar.
+
+88
+00:11:31.100 --> 00:11:36.820
+Eu volto lá no meu Jenkins file e aqui no meu deploy com Kubernetes,
+
+89
+00:11:37.740 --> 00:11:40.520
+eu vou criar também um environment.
+
+90
+00:11:40.520 --> 00:11:44.300
+Vou criar aqui um environment.
+
+91
+00:11:52.000 --> 00:12:10.080
+environment criar aqui um environment esse environment eu vou definir a variável que eu vou utilizar no meu na minha tag lá do manifesto então vou botar aqui o meu tag version e vou setar a minha variável lá que vai ser também o buildid
+
+92
+00:12:10.080 --> 00:12:25.040
+deixa eu até pegar aqui também ó buildid certo e vou colocar aqui os steps de entrega no kubernetes
+
+93
+00:12:25.040 --> 00:12:31.820
+vou colocar aqui os meus steps e vou especificar aqui o meu script
+
+94
+00:12:31.820 --> 00:12:40.160
+vou pegar o meu script aqui a minha colinha para poder explicar em seguida
+
+95
+00:12:40.160 --> 00:13:08.180
+certo aqui o meu script, ok, aqui também, certo, então aqui eu tenho o meu script, o que eu estou fazendo aqui? estou adicionando a versão da tag certo estou aqui só imprimindo para ver se está
+
+96
+00:13:08.180 --> 00:13:15.680
+correto lá o meu arquivo depois eu executo com o comando kubernetes deploy
+
+97
+00:13:15.680 --> 00:13:32.140
+passando o kubiconfig e aqui nos configs eu configuro onde estão os meus arquivos. No caso, estou aqui na pasta K8S e eu estou mandando executar também na hierarquia, nas subpastas também.
+
+98
+00:13:32.940 --> 00:13:33.680
+Então, beleza.
+
+99
+00:13:34.000 --> 00:13:40.060
+Deixa eu colocar aqui engantado.
+
+100
+00:13:40.660 --> 00:13:41.160
+Certo?
+
+101
+00:13:41.820 --> 00:13:42.980
+Só que tem um detalhe.
+
+102
+00:13:43.740 --> 00:13:46.680
+Nesse caso, eu preciso mudar também
+
+103
+00:13:46.680 --> 00:13:48.340
+o meu agente
+
+104
+00:13:48.340 --> 00:13:50.480
+porque aqui eu estou executando qualquer
+
+105
+00:13:50.480 --> 00:13:52.900
+agente, qualquer agente pode executar
+
+106
+00:13:52.900 --> 00:13:54.660
+os meus steps
+
+107
+00:13:54.660 --> 00:13:55.820
+os meus stages
+
+108
+00:13:55.820 --> 00:13:58.340
+e nesse caso
+
+109
+00:13:58.340 --> 00:14:00.160
+que eu estou trabalhando
+
+110
+00:14:00.160 --> 00:14:02.360
+no caso do deploy kubernetes
+
+111
+00:14:02.360 --> 00:14:04.480
+isso não se aplica, por quê?
+
+112
+00:14:04.740 --> 00:14:09.240
+porque eu preciso de um agente que seja o kubernetes
+
+113
+00:14:09.240 --> 00:14:27.080
+que seja o cloud provider lá que eu configurei então eu preciso mudar aqui o meu agente eu Que no caso vai ser o Kubernetes. Vou botar aqui minúsculo.
+
+114
+00:14:28.000 --> 00:14:32.940
+Passo aqui. E aqui no caso eu tenho que especificar o meu cloud.
+
+115
+00:14:33.700 --> 00:14:35.360
+Vai ser o Kubernetes.
+
+116
+00:14:35.860 --> 00:14:40.340
+Aqui eu vou colocar o nome que eu configurei lá no meu cloud.
+
+117
+00:14:40.440 --> 00:14:41.820
+Se eu tivesse colocado prod.
+
+118
+00:14:42.080 --> 00:14:42.960
+Colocar prod.
+
+119
+00:14:43.460 --> 00:14:48.340
+Aqui homolog. Vou colocar colocar homolog e por aí vai
+
+120
+00:14:48.340 --> 00:15:07.060
+então aqui eu vou utilizar o novamente lá a minha parte lá
+
+121
+00:15:11.580 --> 00:15:27.680
+e agora eu tô disparando a parte lá em novamente vamos ver como é que vai acontecer aqui tá novamente lá, processo de build
+
+122
+00:15:33.800 --> 00:15:52.480
+agora ele está conectando lá com o kubernetes, criando o pod e está executando. Se eu entrar lá no meu pod de entrega para poder executar os comandos
+
+123
+00:15:52.480 --> 00:16:01.660
+de deploy, ele está criando ainda, vamos voltar lá para ver o que ele está fazendo, está falando que está offline ainda
+
+124
+00:16:01.660 --> 00:16:08.260
+porque eu ainda estou criando esse pod, deixa ele começar, ah lá, tá fazendo o pull da imagem.
+
+125
+00:16:08.260 --> 00:16:16.660
+Vamos ver como é que tá agora. Ah lá, tá executando. Então agora o pod tá executando a rotina lá.
+
+126
+00:16:18.680 --> 00:16:32.920
+Imprimiu o resultado lá do meu manifesto. Beando agora está todo o depoimento
+
+127
+00:16:32.920 --> 00:16:40.240
+vamos ver como é que ele está ainda está rodando
+
+128
+00:16:43.000 --> 00:16:47.000
+E aí
+
+129
+00:16:55.500 --> 00:17:25.240
+e a minha pai pela se eu olhar aqui no meu pode falar tá terminando o pode que executou a minha pai pela em e que tá criando aqui o da minha aplicação e é que pode novamente casa que olha tchau e aqui ó meu ip e se eu entrar aqui barra carregou minha aplicação
+
+130
+00:17:26.760 --> 00:17:32.960
+aí ó, instalo beleza vamos fazer o seguinte agora eu vou mudar aqui a versão
+
+131
+00:17:32.960 --> 00:18:06.500
+aqui está a versão 1 eu vou aqui o meu código, versão 2, aqui ó, Vou comitar. Versão 2.
+
+132
+00:18:14.880 --> 00:18:17.220
+Beleza.
+
+133
+00:18:19.260 --> 00:18:31.000
+Dispaga aqui novamente. novamente
+
+134
+00:18:39.240 --> 00:18:48.240
+ele vai fazer todo o processo novamente inclusive aqui me mostra os estágios da execução anterior quanto tempo levou tudo onde é aqui, vai mostrando aqui o progresso
+
+135
+00:19:07.320 --> 00:19:10.000
+e aqui ó finalizou vamos dar uma olhada aqui como é que ficou
+
+136
+00:19:21.060 --> 00:19:29.480
+e aqui ó foi para versão 2 então eu consigo montar minha pipeline já trocando versão pegando lá do meu versionamento e com os stages corretos aqui, fazendo meu processo de CI e o meu processo
+
+137
+00:19:29.480 --> 00:19:33.220
+de CD.
+

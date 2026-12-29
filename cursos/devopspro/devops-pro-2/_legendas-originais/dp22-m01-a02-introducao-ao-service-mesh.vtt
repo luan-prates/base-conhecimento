@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.100
+Bom, antes da gente começar aqui com o Issue, vamos entender o que é o Service Mesh, porque o Issue é a ferramenta. Service Mesh é o conceito, é o que você vai implementar com o Issue. E para a gente entender exatamente o que é Service Mesh, precisamos também entender a evolução das arquiteturas de software.
+
+2
+00:00:23.100 --> 00:00:43.160
+Então antes da gente falar sobre Service Mesh, eu quero falar com você sobre a evolução do monolito ao microserviço. O que é um monolito? Uma arquitetura de software baseada em monolito. O que é uma arquitetura de software baseada em microserviços? E aí você vai entender aonde o Service Mesh se encaixa.
+
+3
+00:00:43.160 --> 00:01:12.100
+Antes da gente continuar aqui, eu já quero fazer um disclaimer aqui, porque eu peguei aqui os principais tópicos de arquitetura de software que vão impactar aqui o Surface Mesh. Monolito, orientação a serviço e microserviço. Mas tem muita coisa aqui em volta. Tem a questão do Clean Architecture, Onion Architecture e por aí vai. Aqui a ideia é pegar esses três principais conceitos, porque eles impactam no entendimento aqui do Surface Mesh.
+
+4
+00:01:12.100 --> 00:01:36.270
+Vamos primeiro aqui para o monolito. Monolitão. Você provavelmente já deve ter ouvido falar de monolito, ouviu falar bem, ouviu falar mal. Talvez você ainda tenha dúvida em relação ao que é monolito exatamente, quando vai utilizar, quando não vai. Então vamos entender isso aqui agora. O monolito é uma arquitetura de desenvolvimento de software onde tudo é executado em um
+
+5
+00:01:36.270 --> 00:02:05.040
+um único processo então por exemplo eu tenho aqui um e-commerce desenvolvido utilizando aqui um monolitão e aí dentro do nosso e-commerce eu vou ter vários módulos, vou ter várias áreas de utilização, várias sub áreas dentro desse e-commerce como a gestão de produtos, eu vou ter o carrinho de compras, eu vou ter a gestão de pedido, gestão de estoque
+
+6
+00:02:05.040 --> 00:02:21.560
+autenticação e por aí vai tudo isso vai ser executado em um único processo eu vou ter um único repositório onde eu vou ter todos esses comportamentos todos esses módulos desenvolvidos ali dentro da aplicação formando ali o meu e-commerce
+
+7
+00:02:21.560 --> 00:02:39.040
+E é claro que essa aplicação vai ter também um único banco de dados. Tanto produto, carrinho, pedido, autenticação, tudo vai ser armazenado, persistido em um único banco de dados. Então, a principal característica de um monolito é que eu tenho
+
+8
+00:02:39.040 --> 00:03:08.460
+tudo rodando em um único processo, tem aqui apenas um repositório para desenvolver a minha aplicação e aí com isso a separação em módulos ela é muito mais lógica do que realmente física. Pô Fabrício, mas eu tenho aí as estruturas de diretório e tudo mais. Então é uma separação muito mais lógica porque a aplicação ela vai estar sendo executada em um único processo, beleza? É muito mais uma questão de organizar
+
+9
+00:03:08.460 --> 00:03:34.930
+pastas no meu repositório, na minha aplicação, do que realmente separar em processos diferentes, separar ali na minha arquitetura de solução, na minha arquitetura de nuvem dentro do meu cluster Kubernetes. E aí eu tenho o meu banco de dados único. Eu tenho algumas vantagens em relação a isso. O deploy dessa aplicação é muito mais fácil de ser feito, porque é um único módulo, eu vou subir esse módulo e está tudo certo.
+
+10
+00:03:34.930 --> 00:04:04.380
+E toda comunicação entre esses módulos, autenticação, produto, carrinho, pedido, toda essa comunicação é feita em process. O que é isso? Toda chamada desses módulos é feita nesse único processo. Então eu não tenho nenhum barramento, eu não tenho nenhuma necessidade de ter um elemento adicional de comunicação. Eu não preciso ter uma rede para comunicar os meus serviços, os meus módulos. Tudo é feito num único processo.
+
+11
+00:04:04.380 --> 00:04:21.040
+É claro que eu tenho a vantagem do deploy feito de uma maneira muito mais fácil, eu tenho essa comunicação in process que acaba trazendo uma performance maior, mas eu tenho um problema também em relação ao modelo de desenvolvimento quando a gente fala em escala.
+
+12
+00:04:21.040 --> 00:04:50.110
+Toda a minha equipe vai estar trabalhando numa mesma base de código. Eu vou ter ali a necessidade de escalar sempre todo o meu processo, toda a minha aplicação de uma vez. Então vamos dizer que, cara, o meu serviço aqui, o meu módulo de produto, ele tá recebendo mais chamadas do que os outros módulos aqui de carrinho ou de pedido, por exemplo. Tem muita gente consultando o meu site. E aí eu preciso listar os meus produtos na vitrine. Esse cara tá tendo uma demanda
+
+13
+00:04:50.110 --> 00:05:19.150
+maior. Nesse modelo monolítico, o que que acontece? Eu preciso escalar toda a minha aplicação. Então, esse papo de que, ah, monolítico não escala, se eu quiser ter escalabilidade, eu preciso colocar microserviços e por aí vai. Cara, isso aqui é um mito. Quando você trabalha desenvolvendo uma aplicação ali, principalmente dando seus primeiros passos, criando MVPs e por aí vai. Cara, monolítico é, sem dúvida, uma excelente escolha pra
+
+14
+00:05:19.150 --> 00:05:39.270
+entre o monolito e o microserviço existiu uma arquitetura chamada sistema orientado a serviço que é também conhecido como
+
+15
+00:05:39.270 --> 00:06:09.170
+soa. Talvez a galera mais nova não tenha trabalhado com sistemas orientados a serviço, tenha ido direto lá para o microserviço, mas a galera mais antiga aí, eu já trabalhei também em modelos orientados a serviço, os famosos web services, também conhecidos como SOAP, a padronização entre os microserviços. Esse carinha aqui, brother, boa parte do meu cabelo caiu por conta desses dois caras aqui.
+
+16
+00:06:09.170 --> 00:06:31.840
+E essa arquitetura é baseada em serviços reutilizáveis. Lembra que eu falei que no modelo monolítico cada módulo vai ser desenvolvido e vai ser executado em uma única aplicação? Aqui já começa a mudar um pouquinho. Esses módulos podem ser desenvolvidos de forma separada.
+
+17
+00:06:31.840 --> 00:06:55.530
+entre aspas de uma forma mais independente. Por que que eu digo aqui entre aspas? Porque eu ainda tenho um acoplamento entre o meu serviço e a estrutura de alguns outros serviços. Por exemplo, aqui você vê que por mais que eu tenha o meu carrinho sendo desenvolvido separadamente aqui do meu pedido, cara, eu tenho um
+
+18
+00:06:55.530 --> 00:07:19.640
+compartilhamento aqui do meu banco de dados então ainda tem um ponto único de falha aqui entre esses dois carinhos esse banco aqui cai esses dois serviços vão cair também então eu tenho menos acoplamento eu consigo ter uma reutilização maior dos meus módulos aqui digamos que eu tenha um sistema de contabilidade e cara eu quero disponibilizar só
+
+19
+00:07:19.640 --> 00:07:49.630
+parte do meu serviço para ser comunicada com outros serviços externos. Eu consigo fazer isso aqui disponibilizando aqui o serviço de carrinho externamente, fazendo essa comunicação com outras aplicações. Mas eu ainda tenho esse acoplamento aqui de banco de dados. E aí um outro conceito que também é utilizado muito aqui em sistemas orientados a serviço, que era o Enterprise Service Bus, o hub aqui desses meus serviços.
+
+20
+00:07:49.630 --> 00:08:10.100
+hoje já não é um modelo utilizado tanto no mercado foi substituído pelos micro serviços justamente por essas características aqui a separação era maior nessa separação ali dentre os módulos mas ainda tinha um acoplamento eu tenho aqui o banco mais distribuído mas ele ainda era compartilhado
+
+21
+00:08:10.100 --> 00:08:36.250
+E um ponto muito importante aqui do SOA, é a questão do SOAP e do XML, que era o contrato de utilização daquele serviço. Para quem não sabe, o XML, que é uma forma de notação de dados, ele era muito utilizado aqui nesse modelo, criando contratos fortemente tipados. Um pouco diferente do JSON, utilizado hoje em dia, mas
+
+22
+00:08:36.250 --> 00:09:03.640
+De qualquer forma, também dá para criar essa padronização com o JSON, mas era muito forte o uso aqui do XML. E aqui, por conta do Enterprise CFC Buzz, eu ainda tinha problema em relação à escala, mas muito diferente da arquitetura monolítica, certo? E a comunicação síncrona, ou seja, a chamada de um serviço, dependendo da resposta do retorno imediato, era algo predominante.
+
+23
+00:09:03.640 --> 00:09:21.430
+algo muito mais utilizado do que as chamadas assíncronas, utilizando sistemas de mensageiria, certo? E aí depois disso nós temos a evolução para o que é mais utilizado hoje nas grandes empresas, que é o modelo de micro serviços, onde eu tenho uma
+
+24
+00:09:21.430 --> 00:09:45.950
+independência total onde cada serviço vai ser tratado como um produto ou seja esse modelo aqui compartilhado com banco de dados aqui compartilhado entre os serviços não acontece mais porque cada serviço cada micro serviço vai ser tratado com um produto diferente vai ter ali o seu próprio banco de dados aqui ó
+
+25
+00:09:45.950 --> 00:10:01.200
+Cada serviço possui o seu próprio banco de dados. Ele vai ter uma arquitetura também definida apenas para esse microserviço. Vai ser definida uma linguagem específica para esse microserviço. Vai ser definida uma equipe para cada microserviço.
+
+26
+00:10:01.200 --> 00:10:28.560
+E aí com isso eu consigo ter não só uma escalabilidade em relação a deploy, processo e tudo mais, mas também de equipe. Cara, eu preciso escalar o desenvolvimento do meu projeto, mas tudo num repositório só, uma equipe muito grande trabalhando ali no meu projeto. Cara, eu não tô conseguindo dar conta de gerenciar isso em relação a código e também a pessoa está complexo.
+
+27
+00:10:28.560 --> 00:10:51.960
+trabalhar com um modelo baseado em microserviços provavelmente vai fazer sentido nesse cenário, porque você vai conseguir escalar o seu time, criando vários times autônomos, criando aqui times independentes, e aí você vai conseguir também criar a independência de cada serviço que vai fazer parte da sua solução.
+
+28
+00:10:51.960 --> 00:11:07.080
+Então é uma arquitetura distribuída, orientada a serviços, e com isso eu tenho várias complexidades que são adicionadas, mas isso vai trazer aí uma facilidade muito maior na hora de a gente falar em escalabilidade.
+
+29
+00:11:07.080 --> 00:11:24.580
+A comunicação normalmente é feita via HTTP e gRPC, mas eu também vou ter as chamadas assíncronas utilizando mensageria. Então o microserviço vai funcionar dessa forma aqui, onde no meu e-commerce eu vou ter
+
+30
+00:11:24.580 --> 00:11:46.220
+cada módulo sendo tratado como realmente um serviço independente, com o seu próprio endpoint, com seu próprio código e também com a sua própria base de dados. E aí, o que acontece nesse modelo? Acontece que eu vou ter uma comunicação entre módulos
+
+31
+00:11:46.220 --> 00:12:14.260
+A comunicação aqui entre cada parte que vai compor o meu e-commerce sendo feita através de rede, porque a comunicação deixa de ser via in-process e passa a ser via HTTP ou gRPC ou mensageria e por aí vai. E aí com isso eu trago uma série de complexidades que é esse gerenciamento de comunicação.
+
+32
+00:12:14.260 --> 00:12:38.190
+Ah, Fabrício, mas é só, então, uma questão de comunicação? Cara, não. A comunicação, ela traz outras complexidades. Primeiro, o tráfego entre dezenas ou até centenas de outros serviços. Aqui, esse modelo é um modelo simples, vai. Coloquei aqui como um exemplo. Mas imagina sistemas maiores.
+
+33
+00:12:38.190 --> 00:13:05.410
+Imagina a quantidade de micro-serviços que o mercado livre tem. Imagina a quantidade de micro-serviços que a Netflix tem, que o Google, o Nubank e por aí vai. Então, toda essa comunicação fora de processo, feita ali por rede, HTTP, gRPC ou mensageria, vai trazer essa complexidade de tráfego entre dezenas ou centenas de serviços.
+
+34
+00:13:05.410 --> 00:13:22.220
+Além disso, eu tenho a questão do versionamento de tudo isso. Cada microserviço que vai fazer parte dessa solução vai ter o seu versionamento, vai ser atualizado, vai ser criado novas melhorias, novas correções de bugs.
+
+35
+00:13:22.220 --> 00:13:43.430
+novos contratos de comunicação e tudo isso eu vou ter que saber gerenciar real time em tempo real eu vou ter que me preocupar em atualizar cada microserviço no quente porque eu não posso criar uma indisponibilidade eu também não posso parar tudo
+
+36
+00:13:43.430 --> 00:13:59.290
+a parada toda para simplesmente atualizar um microserviço. Imagina o mercado livre que faz aí hoje mais de 30 mil deployments por dia parar tudo para simplesmente fazer um deploy. Cara, ficaria tudo ali indisponível
+
+37
+00:13:59.290 --> 00:14:16.020
+por muito tempo. E a gente sabe que tempo é dinheiro. Quanto mais tempo disponível, menos eles estão vendendo, menos eles estão faturando e isso gera prejuízo. Então tudo isso precisa ser feito em tempo real com roteamento de tráfego e isso traz
+
+38
+00:14:16.020 --> 00:14:40.540
+complexidade nesse versionamento de APIs e roteamento. Além disso, eu tenho também a questão da segurança. Quando a gente fala aqui de uma aplicação monolítica, eu tenho a preocupação de tráfego de dados em relação às requisições que vão ser feitas na minha aplicação, muito mais em relação ao meio externo, a requisição entre o usuário
+
+39
+00:14:40.540 --> 00:15:04.040
+e até chegar aqui na aplicação. Eu tenho que me preocupar com dados sendo criptografados entre o meu usuário e a aplicação, para não ter uma interceptação de dados, pegar dados sensíveis e por aí vai. Quando a gente fala num cenário como esse aqui de microserviços, essa comunicação aqui ela vai ser via rede, da mesma forma que
+
+40
+00:15:04.040 --> 00:15:27.260
+que é usuário aqui com a aplicação completa. Então, toda essa preocupação de criptografia, lidar com dados sensíveis, interceptação de dados, eu preciso me preocupar também. Então, segurança é um ponto ainda mais importante quando a gente fala em arquitetura de microservices. Eu tenho que me preocupar com MTLS,
+
+41
+00:15:27.260 --> 00:15:46.790
+que é a parte de criptografia, e também em relação à autenticação e autorização, normalmente utilizando o JWT. A gente vai ver isso mais na frente. E além de todo esse gerenciamento de tráfego, versionamento e segurança, tem a questão também de observabilidade.
+
+42
+00:15:46.790 --> 00:16:08.790
+Toda essa comunicação entre os microserviços, eu preciso saber o que está acontecendo, como é que está o tempo de resposta, quais são os endpoints mais acessados, como é que está o consumo de recurso de cada um desses microserviços, lidar com essa observabilidade, lidar com log, lidar com métrica.
+
+43
+00:16:08.790 --> 00:16:30.970
+lidar com tracing é complexo porque eu tô pegando os dados de diversos processos e eu preciso centralizar, eu preciso ser capaz de visualizar isso de uma forma que me dê a visibilidade. Observabilidade é uma questão de ter visibilidade do que tá acontecendo na sua aplicação e na sua infraestrutura. Então é
+
+44
+00:16:30.970 --> 00:16:54.250
+algo complexo. Quando você coloca ali processos a mais que você precisa monitorar, você traz também complexidade. Então, além disso, eu também tenho a questões de latência, timeout, retry e circuit breaker. O que são isso aqui? O que é isso tudo aí, Fabrício, que você está falando? Não sei. Tudo isso aqui são padrões
+
+45
+00:16:54.250 --> 00:17:18.620
+padrões de resiliência. Ou seja, cara, tudo isso aqui, toda essa comunicação que eu vou ter entre os meus microserviços, eu preciso ter tratativas caso um desses caras aqui fique indisponível ou tem ali a sua performance degradada, tem uma latência maior,
+
+46
+00:17:18.620 --> 00:17:43.540
+demore mais para responder. Digamos que, sei lá, por algum motivo o carrinho está indisponível. Como é que eu faço para lidar com essa indisponibilidade aqui no meu pedido? Ou aqui na tratativa do meu serviço de produto? Tudo isso são padrões de resiliência e aqui são alguns deles, o retry, o circuit breaker. E eu preciso lidar com esses padrões.
+
+47
+00:17:43.540 --> 00:18:06.930
+e também lidar com deploys progressivos. A gente falou aqui sobre versionamento de API, falamos aqui sobre atualização, e eu preciso me preocupar com esses modelos de deploy, fazer um Canary, fazer um Bluegreen, fazer um Shadow Deployment, ou seja, cara, lidar com microserviços é algo complexo. E aí tem um ponto muito importante,
+
+48
+00:18:06.930 --> 00:18:32.160
+Tudo isso que eu preciso resolver aqui, que traz essa arquitetura para mim aqui em relação à complexidade, tráfego, segurança, observabilidade, tudo isso são implementações que eu preciso fazer a nível de software na minha aplicação, mas são requisitos não funcionais.
+
+49
+00:18:32.160 --> 00:18:48.870
+Ou seja, são requisitos importantes, tráfego é importante, segurança é importante, observabilidade é importante, mas são requisitos que não agregam no valor a nível de negócio, ou seja,
+
+50
+00:18:48.870 --> 00:19:10.690
+Cara, eu preciso ter gerenciamento de tráfego, eu preciso ter segurança, eu preciso ter observabilidade, mas não tá relacionado ao meu negócio. São requisitos não funcionais e complexos. Imagina você ter que lidar em um ambiente como esse aqui, com tráfego, segurança e observabilidade. Você vai pensar assim, ah, pô Fabrício, tranquilo.
+
+51
+00:19:10.690 --> 00:19:27.190
+Mas lembra que microserviço, uma das vantagens dele é que cada microserviço vai ter ali uma stack, uma tecnologia, uma arquitetura, uma arquitetura, uma arquitetura,
+
+52
+00:19:27.190 --> 00:19:52.060
+para atender às necessidades daquele microserviço. Então, você vai ter que lidar muitas vezes com tráfego, segurança e observabilidade no microserviço em Java. Mas, ao mesmo tempo, tem um microserviço que é escrito em Go, que você vai ter que lidar também. Vai ter um microserviço em Python, .NET, PHP e por aí vai. Então, entende que são requisitos não funcionais
+
+53
+00:19:52.060 --> 00:20:09.940
+São requisitos importantes, mas que não afetam o meu negócio diretamente, ou melhor, não tem ali uma ligação direta com o meu negócio, com o meu e-commerce, e eu tenho que ainda lidar com várias tecnologias diferentes. Como é que eu faço para
+
+54
+00:20:09.940 --> 00:20:26.930
+padronizar isso tudo. É aí que entra o Service Mesh. O Service Mesh vai remover essa complexidade para a camada de infraestrutura. Então todos esses requisitos não funcionais de tráfego, segurança, observabilidade,
+
+55
+00:20:26.930 --> 00:20:45.370
+eu vou colocar na minha camada de infraestrutura. E aí eu vou ter uma única implementação de gerenciamento de tráfego, uma única implementação de segurança, uma única implementação de observabilidade que vai afetar todas as minhas aplicações.
+
+56
+00:20:45.370 --> 00:21:02.530
+Então não importa se é em Go, não importa se vai ser em Java, não importa se vai ser em .NET, se tiver no meu service mesh, se tiver na minha malha de serviço, eu vou conseguir gerenciar. Então meu microserviço de autenticação, produto, carrinho, pedido, todos esses vão ter
+
+57
+00:21:02.530 --> 00:21:23.210
+o gerenciamento desses requisitos não funcionais. Então percebe que Service Mesh não está implementando nada novo. Ele está movendo a complexidade. Ele está movendo o que antes era implementado na minha camada de software para a minha camada de infraestrutura.
+
+58
+00:21:23.210 --> 00:21:50.120
+Fabrício, significa que vai ser mais fácil? Não, significa que vai ser mais padronizado, que vai ser mais simples de gerenciar, mas é tão simples quanto a implementação. Depois que você domina, vai ser porque você vai conhecer a tecnologia, mas num primeiro momento não vai ser, porque a diferença é que você vai ter que pegar toda essa complexidade e colocar na infraestrutura ao invés de colocar
+
+59
+00:21:50.120 --> 00:22:16.030
+nas suas bibliotecas de projeto de software, certo? E aí, com isso, eu consigo ter a separação de responsabilidade do meu software. Eu vou focar no meu negócio. A minha aplicação vai cuidar especificamente em resolver os meus problemas de negócio, que é o melhor dos mundos, né? E o Service Mesh vai estar aqui na minha camada de infraestrutura.
+
+60
+00:22:16.030 --> 00:22:33.880
+E aí quando a gente fala em Surface Mesh, como ele é mais um conceito, eu tenho diversas ferramentas hoje que eu posso trabalhar com Surface Mesh. Se você for aqui no landscape da CNCF, que vai estar aí embaixo no vídeo, vai estar disponível para você acessar, você vai
+
+61
+00:22:33.880 --> 00:22:50.060
+Você vai ver que tem aqui diversas ferramentas de Service Mesh hoje no mercado. Eu tenho aqui o Linkerd, eu tenho o Kuma, eu tenho aqui o HashCorp Consul, eu tenho aqui esse KMesh aqui que eu nunca ouvi falar.
+
+62
+00:22:50.060 --> 00:23:08.610
+o Traffic Mesh e tem aqui o principal que nós vamos estudar aqui no curso que é o Istio. Hoje no mercado eu vou te dizer que os mais utilizados são esses dois o Istio e o Linkerd, certo? O Istio muito mais, certo? Então depois
+
+63
+00:23:08.610 --> 00:23:27.310
+Mas dá uma olhada aqui, entra aí no site da CNCF Landscape para você ver essas ferramentas. É legal você conhecer as outras opções também, mas vamos focar aqui no isho e entender mais sobre as características do isho, as vantagens dele e quem criou no próximo vídeo.
+

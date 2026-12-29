@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.260
+Um recurso muito importante que visa proteger o Cluster Kubernetes e a nossa aplicação é o Resource Request e Resource Limit.
+
+2
+00:00:09.620 --> 00:00:14.140
+Por que eu falo proteger tanto a aplicação quanto o Cluster Kubernetes?
+
+3
+00:00:14.820 --> 00:00:28.880
+Porque quando eu utilizo o Resource, quando eu configuro o Resource do nosso container lá dentro do pod, eu tenho que configurar request, que vai dizer o mínimo que eu preciso para executar a minha aplicação,
+
+4
+00:00:29.160 --> 00:00:30.680
+tanto memória quanto CPU.
+
+5
+00:00:31.100 --> 00:00:36.620
+Dá até para configurar outras coisas, mas vamos focar aqui na CPU e na memória.
+
+6
+00:00:37.180 --> 00:00:47.620
+Então, quando eu tenho essa configuração mínima, eu garanto que eu vou ter aquele mínimo de recurso necessário para executar a minha aplicação mínima eu garanto que eu vou ter aquele mínimo de recurso necessário para executar
+
+7
+00:00:47.620 --> 00:00:54.160
+a minha aplicação então eu tô protegendo a minha aplicação tô garantindo que ela vai ter os recursos
+
+8
+00:00:54.160 --> 00:01:00.640
+mínimos para executar a minha aplicação já quando eu configuro o Linux eu tô protegendo o meu
+
+9
+00:01:00.640 --> 00:01:08.520
+cluster porque digamos que eu tenha lá algum bug na minha aplicação que consuma infinito ali de CPU e memória.
+
+10
+00:01:08.520 --> 00:01:12.960
+Eu vou detonar o meu cluster, eu posso inclusive comprometer
+
+11
+00:01:12.960 --> 00:01:18.720
+outras aplicações. Então, é extremamente importante colocar
+
+12
+00:01:18.720 --> 00:01:24.780
+o request pra garantir o mínimo pra aplicação ser executada e
+
+13
+00:01:24.780 --> 00:01:31.000
+um limite pra que não extrapole o máximo que aquela aplicação pode consumir
+
+14
+00:01:31.000 --> 00:01:35.600
+e proteger também as outras aplicações e o cluster Kubernetes.
+
+15
+00:01:36.100 --> 00:01:43.000
+Então, bora ver como funciona a configuração de request e de limits do resource.
+
+16
+00:01:43.540 --> 00:01:44.020
+Vamos lá.
+
+17
+00:01:44.580 --> 00:01:47.980
+Aqui, para o nosso exemplo, eu não vou utilizar a nossa
+
+18
+00:01:47.980 --> 00:01:56.440
+aplicação, porque existe um projeto do Google que é um container exatamente para esse fim didático,
+
+19
+00:01:56.440 --> 00:02:10.360
+explicar sobre o consumo de resource e eu vou utilizar ele sem problema nenhum. Vou abrir aqui, opa, vou criar aqui, ó, deployment resource.yaml.
+
+20
+00:02:10.840 --> 00:02:28.880
+Vou criar aqui o deployment para ele, api version apps v1, kind, no caso aqui vai ser um deployment vou colocar o autocomplete porque vocês já conhecem
+
+21
+00:02:28.880 --> 00:02:37.100
+aí a estrutura de um deployment eu vou colocar aqui para me adiantar utilizar aqui resource
+
+22
+00:02:37.100 --> 00:02:48.180
+container match label vou colocar aqui resource container também colocar aqui colocar o nome do container
+
+23
+00:02:48.180 --> 00:03:16.940
+não tem problema nenhum e aqui eu vou utilizar a imagem que é grgcr.io barra kubernetes-e2e-test-images-resource-consumer 1.4
+
+24
+00:03:16.940 --> 00:03:28.580
+Essa aqui é a imagem lá do Google para esse fim de ensinar como utilizar o resource container-port eu vou colocar aqui 8080 vou
+
+25
+00:03:28.580 --> 00:03:38.480
+também colocar um campo novo aqui que vocês nunca viram ainda que é o comand o comand eu coloco para
+
+26
+00:03:38.480 --> 00:03:48.460
+executar algum comando dentro desse container então aqui, eu vou colocar consumer e aqui eu coloco em
+
+27
+00:03:48.460 --> 00:04:05.500
+formato de array. Boto aqui ó, no caso port 8080 e ok. O que ele vai fazer? Ele vai criar esse container e vai executar esse comando
+
+28
+00:04:05.500 --> 00:04:13.980
+consumer-port 8080. Faz exatamente isso. Deixa eu inventar aqui corretamente.
+
+29
+00:04:15.820 --> 00:04:19.960
+E agora eu vou colocar aqui... Ah, já está aqui em cima.
+
+30
+00:04:21.340 --> 00:04:26.040
+Vou colocar aqui os meus requests e os limits
+
+31
+00:04:26.040 --> 00:04:27.420
+aqui já está com o limit
+
+32
+00:04:27.420 --> 00:04:29.140
+vou colocar o request
+
+33
+00:04:29.140 --> 00:04:31.140
+vou pegar aqui em cima
+
+34
+00:04:31.140 --> 00:04:34.340
+vou mudar esses valores porque está muito alto
+
+35
+00:04:34.340 --> 00:04:35.960
+então aqui
+
+36
+00:04:35.960 --> 00:04:38.280
+eu tenho dentro do resources
+
+37
+00:04:38.280 --> 00:04:39.740
+sempre o request
+
+38
+00:04:39.740 --> 00:04:41.820
+que é o mínimo que eu preciso
+
+39
+00:04:41.820 --> 00:04:43.880
+para executar minha aplicação
+
+40
+00:04:43.880 --> 00:04:47.440
+é o quanto que eu vou ter garantido para
+
+41
+00:04:47.440 --> 00:04:53.680
+utilizar na minha aplicação e aqui o quanto eu tenho de limite ao máximo que eu vou utilizar
+
+42
+00:04:54.760 --> 00:05:10.620
+bom então aqui eu vou colocar sei lá 32 de request colocar aqui sem microns de CPU, aqui eu posso botar no máximo 1000, quando eu coloco 1000 eu
+
+43
+00:05:10.620 --> 00:05:33.260
+estou utilizando um core do meu CPU, de um CPU, quando eu tô colocando aqui 2000 estou utilizando 10% de uma CPU beleza agora eu vou colocar aqui 64 e aqui não tá bom pode ser 500
+
+44
+00:05:33.900 --> 00:05:40.580
+e embaixo eu vou fazer aqui o service para poder acessar um detalhe muito importante é que eu posso
+
+45
+00:05:40.580 --> 00:05:47.240
+colocar vários manifestos dentro de um arquivo só aqui por exemplo colocar aqui três
+
+46
+00:05:47.240 --> 00:05:55.840
+traços Opa aqui ó três traços e eu consigo colocar logo aqui embaixo particularmente eu não gosto
+
+47
+00:05:55.840 --> 00:06:02.680
+muito de utilizar essa forma porque eu não consigo ali separar bonitinho a minha estrutura para poder
+
+48
+00:06:02.680 --> 00:06:07.260
+executar o meu deploy como aqui o fim é demonstrativo, não tem problema,
+
+49
+00:06:07.260 --> 00:06:20.000
+mas no dia a dia evita fazer dessa forma. API version apps v1, vou colocar aqui logo também, kind
+
+50
+00:06:25.320 --> 00:06:33.180
+beleza pronto
+
+51
+00:06:33.180 --> 00:06:35.480
+certo
+
+52
+00:06:35.480 --> 00:06:37.160
+deixa eu só copiar aqui
+
+53
+00:06:37.160 --> 00:06:39.780
+coloco aqui
+
+54
+00:06:39.780 --> 00:06:41.380
+service
+
+55
+00:06:41.380 --> 00:06:46.000
+coloco aqui
+
+56
+00:06:48.000 --> 00:06:50.000
+o container, o source container
+
+57
+00:06:52.000 --> 00:06:54.000
+aqui no caso eu vou utilizar
+
+58
+00:06:54.000 --> 00:06:56.000
+80
+
+59
+00:06:56.000 --> 00:06:58.000
+target port 8080
+
+60
+00:06:58.000 --> 00:07:00.000
+a porta do serviço
+
+61
+00:07:00.000 --> 00:07:02.000
+vai ser 80, apontando
+
+62
+00:07:02.000 --> 00:07:04.000
+para 8080 que é aqui
+
+63
+00:07:04.000 --> 00:07:08.640
+no meu container consequentemente do meu pode e agora
+
+64
+00:07:08.640 --> 00:07:31.000
+eu vou fazer o depois desse cara vir aqui ó cubicetel a pai f depoimento beleza e o lá o bcp rget pode falar não pode rodando de boa pra ver o consumo de cpu desse
+
+65
+00:07:31.000 --> 00:07:38.120
+cara eu vou ter que executar aqui um comando chamado cubicpr top pode com ele
+
+66
+00:07:38.120 --> 00:07:45.600
+eu vou ver quanto que esse cara aqui quando que se pode está consumindo. Primeiro deixa eu limpar aqui.
+
+67
+00:07:46.880 --> 00:07:48.780
+Cube CTR.
+
+68
+00:07:49.580 --> 00:07:50.540
+Top.
+
+69
+00:07:50.980 --> 00:07:51.640
+Opa.
+
+70
+00:07:52.260 --> 00:07:55.100
+Pod.
+
+71
+00:07:55.480 --> 00:07:56.140
+Ah lá.
+
+72
+00:08:01.280 --> 00:08:05.280
+Eu vejo quanto que esse meu pod está consumindo de recurso. Ele tá consumindo zero de CPU e um
+
+73
+00:08:05.280 --> 00:08:09.540
+mega de memória. Se esse comando não funcionar no seu
+
+74
+00:08:09.540 --> 00:08:14.760
+Cluster Kubernetes é porque falta você instalar o que é
+
+75
+00:08:14.760 --> 00:08:20.280
+esse projeto aqui ó, vamos ver aqui,
+
+76
+00:08:21.600 --> 00:08:30.500
+aqui ó, esse cara aqui precisa estar instalado no seu cluster
+
+77
+00:08:30.500 --> 00:08:36.380
+kubernetes, é bem simples de instalar, no caso aqui normalmente esses serviços de
+
+78
+00:08:36.380 --> 00:08:42.080
+kubernetes na nuvem já vem, no caso aqui o scaleway já vem, então não tem problema, mas se você
+
+79
+00:08:42.080 --> 00:08:45.820
+tiver trabalhando com on-premises e não veio, não está disponível se você tiver trabalhando com o premise não veio não tá disponível você
+
+80
+00:08:45.820 --> 00:08:54.280
+precisa instalar seguindo aqui esse manual ok então aqui tá instalado tem problema e esse
+
+81
+00:08:54.280 --> 00:09:01.060
+container aqui eu posso alterar a quantidade de consumo dele fazendo algumas chamadas em
+
+82
+00:09:01.060 --> 00:09:06.300
+post passando lá quanto que eu quero que ele consuma por um intervalo de tempo, e a gente vai brincar
+
+83
+00:09:06.300 --> 00:09:07.640
+aqui um pouquinho pra ver
+
+84
+00:09:07.640 --> 00:09:09.620
+esse consumo aqui e ver
+
+85
+00:09:09.620 --> 00:09:12.360
+que ele não vai ultrapassar
+
+86
+00:09:12.360 --> 00:09:14.220
+quando eu setar um valor maior
+
+87
+00:09:14.220 --> 00:09:16.360
+que esse, vou mandar pra lá
+
+88
+00:09:16.360 --> 00:09:17.840
+mas ele não vai alterar
+
+89
+00:09:17.840 --> 00:09:20.880
+ele vai segurar esse recurso
+
+90
+00:09:20.880 --> 00:09:22.760
+nesse range que eu coloquei
+
+91
+00:09:22.760 --> 00:09:24.280
+ali até o limite
+
+92
+00:09:24.280 --> 00:09:27.920
+ok? então vamos lá lá deixa eu abrir aqui um
+
+93
+00:09:27.920 --> 00:09:35.300
+Bash eu poderia executar um curl primeiro passo então aqui é ver o service kubectl get service
+
+94
+00:09:37.280 --> 00:10:13.240
+tá aqui sem external IP ah tem que colocar como balance pô faz certo que dá certo né, aqui type load balance, beleza, vem aqui de novo, vamos dar uma olhada, agora sim, então agora eu vou fazer aqui o
+
+95
+00:10:13.240 --> 00:11:12.600
+crow para mudar o valor lá do pod consumindo recurso, esse aqui é o crow, data, megabytes colocar aqui primeiro consumindo sei lá 20 megas e por um tempo aqui sec, botar aqui 30 segundos, vai, agora http://51, 150, ah, só copiar aqui, copiar, colar, barra, consume, executo, tá lá.
+
+96
+00:11:13.080 --> 00:11:17.240
+Vou executar aqui 20 megas por 30 segundos.
+
+97
+00:11:17.240 --> 00:11:28.000
+Vamos dar uma olhada aqui, cubir CTL, top pod, tá lá, consumindo ali 22 megas
+
+98
+00:11:28.000 --> 00:11:32.000
+antes ele estava consumindo, se não me engano eram 2
+
+99
+00:11:32.000 --> 00:11:36.000
+deixa eu ver se tem aqui no outro cursor
+
+100
+00:11:36.000 --> 00:11:40.000
+que tem também um pouquinho que consome do
+
+101
+00:11:40.000 --> 00:11:44.000
+sistema operacional, que simula, dos recursos
+
+102
+00:11:44.000 --> 00:11:46.060
+fora aplicação
+
+103
+00:11:46.060 --> 00:11:53.500
+então tem um pouquinho 2 megas a mais e também cpu bora fazer agora com a cpu
+
+104
+00:11:53.500 --> 00:12:23.120
+vou copiar aqui esse cara também bota aqui consume cpu e agora que eu vou botar me corte eu vou botar 130 e aqui eu vou botar agora
+
+105
+00:12:22.000 --> 00:12:25.900
+vamos ver agora
+
+106
+00:12:32.500 --> 00:12:37.500
+demora um tempinho, já até passaram os 30 segundos e ele voltou aí para 1 mega vamos botar aqui novamente então também a memória
+
+107
+00:12:39.120 --> 00:12:42.120
+quero ver consumindo os dois
+
+108
+00:12:42.120 --> 00:12:51.540
+vou fazer o top novamente. Pra aumentar.
+
+109
+00:12:52.680 --> 00:12:58.100
+Beleza aqui ó, eu tenho aqui vinte e sete megas e aqui cento
+
+110
+00:12:58.100 --> 00:13:01.860
+e oitenta e oito, porque ele tá consumindo aquela variação ali
+
+111
+00:13:01.860 --> 00:13:09.120
+do próprio recurso que tem a mais fora aplicação mas aqui ó tá de
+
+112
+00:13:09.120 --> 00:13:26.060
+boa consumindo aqui os 130 e os 20 que eu coloquei e agora vou tentar colocar um valor maior do que o limite. Deixa eu ver aqui qual foi o limite que eu coloquei.
+
+113
+00:13:27.600 --> 00:13:28.740
+Deixa eu ver.
+
+114
+00:13:31.740 --> 00:13:32.460
+Foi...
+
+115
+00:13:32.460 --> 00:13:33.420
+500.
+
+116
+00:13:34.680 --> 00:13:35.200
+Certo.
+
+117
+00:13:35.740 --> 00:13:36.800
+Deixa eu colocar de memória.
+
+118
+00:13:36.860 --> 00:13:38.900
+A memória foi 64.
+
+119
+00:13:39.100 --> 00:13:41.000
+Vou tentar aqui 80.
+
+120
+00:13:41.920 --> 00:13:43.020
+Deixa eu colocar lá.
+
+121
+00:13:43.240 --> 00:13:44.020
+80.
+
+122
+00:14:12.960 --> 00:14:36.240
+Deixa eu pegar aqui comando de memória aqui ó ele não muda e não muda de jeito nenhum porque está batendo ali meu limite deixa eu tentar agora sem pegar aqui o ataque sem não 64 50 50 e já vai deixar
+
+123
+00:14:36.240 --> 00:14:40.240
+ainda não mudou
+
+124
+00:14:49.960 --> 00:14:51.440
+e aí ó até o time aqui do da CPU já foi mas foi para 53 de boa
+
+125
+00:14:58.940 --> 00:14:59.000
+e a um clube então tá aí no limite não tem problema nenhum vai funcionar numa boa
+

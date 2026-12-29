@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.720
+Agora nós vamos ver o Canary Deployment, que consiste em entregar de forma bem gradativa,
+
+2
+00:00:07.860 --> 00:00:11.620
+com uma amostragem bem baixa, no ambiente já de produção,
+
+3
+00:00:12.320 --> 00:00:22.220
+e conforme estiver dando certo, aumentar esse número de amostragens até ter 100% da minha nova versão no ar.
+
+4
+00:00:22.780 --> 00:00:27.560
+Então vamos lá, eu tenho aqui novamente aquele projeto
+
+5
+00:00:27.560 --> 00:00:35.600
+base, aquele deploy base que usamos nos exemplos anteriores e eu também vou fazer algumas alterações
+
+6
+00:00:35.600 --> 00:00:52.180
+aqui igual eu fiz no blue-green, eu vou ter que criar um outro deployment também, agora eu vou também agora vou colocar aqui ó o v1 colocar aqui o v1 certo vou colocar aqui também no meu match
+
+7
+00:00:52.180 --> 00:01:06.560
+label o version opa version colocar aqui também o v1 e agora também aqui embaixo eu vou colocar o V1, certo?
+
+8
+00:01:08.060 --> 00:01:12.960
+Feito isso eu vou mudar aqui o nome do meu arquivo
+
+9
+00:01:12.960 --> 00:01:14.680
+Beleza
+
+10
+00:01:14.680 --> 00:01:18.260
+Copio e colo, eu vou ter que fazer uma cópia
+
+11
+00:01:18.260 --> 00:01:23.100
+Eu vou ter que rodar aqui o V2 também em paralelo
+
+12
+00:01:23.100 --> 00:01:27.940
+Eu vou ter ali o V1 e o V2 e vou ter que controlar ali o número de
+
+13
+00:01:27.940 --> 00:01:31.920
+réplicas, vou até já começar aqui com o número de réplicas do v2
+
+14
+00:01:31.920 --> 00:01:35.620
+com 1, vou mudar aqui
+
+15
+00:01:35.620 --> 00:01:39.460
+o v1 em todos esses caras botando pro
+
+16
+00:01:39.460 --> 00:01:43.900
+v2, aqui mantém v2 e v1 porque é
+
+17
+00:01:43.900 --> 00:01:50.920
+do API version, aqui no Cephs eu não mudo porque ele vai coletar os
+
+18
+00:01:50.920 --> 00:02:06.740
+pods das duas versões eu quero que ele faça isso diferente do que eu fiz no AB e o ingress também executar aqui, kubectl apply f, vou colocar
+
+19
+00:02:06.740 --> 00:02:08.740
+o deployment da versão 1
+
+20
+00:02:08.740 --> 00:02:10.480
+o meu ingress
+
+21
+00:02:10.480 --> 00:02:11.660
+e o meu
+
+22
+00:02:11.660 --> 00:02:13.340
+service
+
+23
+00:02:13.340 --> 00:02:16.600
+beleza, executo aqui
+
+24
+00:02:16.600 --> 00:02:18.820
+criou, kubectl
+
+25
+00:02:18.820 --> 00:02:20.060
+get pods
+
+26
+00:02:20.060 --> 00:02:22.400
+tá lá criando, eu vou
+
+27
+00:02:22.400 --> 00:02:24.660
+executar aqui o meu
+
+28
+00:02:24.660 --> 00:02:30.820
+comando do curl como eu fiz as outras vezes, está lá pegando versão 1 de boa
+
+29
+00:02:30.820 --> 00:02:51.360
+e agora vamos dar uma olhada lá no grafana, o grafana já está começando a coletar aqui os dados lineares e a gente ver essa troca de versão gradativa utilizando o Canary Deployment.
+
+30
+00:02:51.800 --> 00:02:56.060
+Aqui, beleza, já está aí com uma mostragem bacana.
+
+31
+00:02:56.700 --> 00:03:06.140
+Eu vou agora fazer o processo de atualização da minha versão. Vou voltar aqui para o meu VS Code e vou fazer o deployment
+
+32
+00:03:06.140 --> 00:03:07.840
+aqui da minha
+
+33
+00:03:07.840 --> 00:03:10.260
+aplicação, no caso
+
+34
+00:03:10.260 --> 00:03:11.960
+aqui do meu V2,
+
+35
+00:03:12.080 --> 00:03:14.380
+utilizando aqui a imagem 2.
+
+36
+00:03:14.980 --> 00:03:16.080
+Eu vou fazer ao mesmo tempo
+
+37
+00:03:16.080 --> 00:03:18.120
+o seguinte, eu vou diminuir a quantidade
+
+38
+00:03:18.120 --> 00:03:19.540
+de réplicas aqui do
+
+39
+00:03:19.540 --> 00:03:21.740
+V1, porque eu quero colocar
+
+40
+00:03:21.740 --> 00:03:24.000
+10%, então eu quero colocar
+
+41
+00:03:24.000 --> 00:03:29.380
+9 de 1, no caso aqui do V1, porque eu quero colocar 10%. Então, eu quero colocar 9 de 1, no caso aqui do V1.
+
+42
+00:03:29.800 --> 00:03:33.960
+E aqui, eu vou colocar 1, totalizando aqui 10 réplicas.
+
+43
+00:03:34.040 --> 00:03:38.860
+Então, eu vou ter 10% de carga indo para o V2.
+
+44
+00:03:39.360 --> 00:03:43.600
+Para isso, eu já faço aqui o Apply do meu V1,
+
+45
+00:03:43.600 --> 00:03:47.940
+que vai fazer a alteração no número de réplicas,
+
+46
+00:03:47.940 --> 00:03:53.820
+e eu também faço aqui do meu v2, criando o meu deployment aí com a versão 2.
+
+47
+00:03:54.220 --> 00:04:00.900
+Aplico, aí configurou aqui e criou, executo aqui, kubectl, get pods,
+
+48
+00:04:01.360 --> 00:04:08.940
+tá lá, terminou o 1 e já criou aqui o da minha v2 vamos ver o comportamento
+
+49
+00:04:08.940 --> 00:04:16.320
+e já tá aqui rodando se eu colocar aqui o meu clã ele vai alternando em algum
+
+50
+00:04:16.320 --> 00:04:26.920
+momento ele vai achar aqui um v2 da vida que passou aqui um v2 v1 uma porrada de V1 Depois V2 E ele vai fazer esse balanceamento
+
+51
+00:04:26.920 --> 00:04:29.820
+Aqui já deu uma aumentada
+
+52
+00:04:29.820 --> 00:04:31.440
+Aqui no V2
+
+53
+00:04:31.440 --> 00:04:33.820
+E no V1 aqui deu uma diminuída
+
+54
+00:04:33.820 --> 00:04:35.640
+Aqui ó
+
+55
+00:04:35.640 --> 00:04:38.080
+Quantidade de requisições vai aumentando
+
+56
+00:04:38.080 --> 00:04:39.840
+E ele vai ficar aí
+
+57
+00:04:39.840 --> 00:04:42.160
+Em 10% mais ou menos
+
+58
+00:04:42.160 --> 00:04:43.220
+Vai dar uma oscilada
+
+59
+00:04:43.220 --> 00:04:50.520
+Mas vai ficar aí mais ou menos em 10% a minha V2 e 90% na minha V1.
+
+60
+00:04:51.160 --> 00:04:57.640
+Então, beleza, está lá rodando, está tudo ok, eu posso ir aumentando esse cara aos poucos.
+
+61
+00:04:58.320 --> 00:05:03.660
+Deixa ele estabilizar aqui e eu vou aumentar gradativamente.
+
+62
+00:05:03.660 --> 00:05:08.940
+Olha lá, deu uma diminuída aqui, deixa ele dar uma estabilizar aqui e eu vou aumentar gradativamente e a de uma diminuída aqui deixa ele dar uma
+
+63
+00:05:08.940 --> 00:05:18.960
+estabilizada e vamos ver aqui ó e a aumento aumentou um pouquinho daqui a pouco ele estabiliza
+
+64
+00:05:18.960 --> 00:05:27.500
+ela já deu uma estabilizada nos valores aqui ó no próximo mês já ficou estável eu vou aumentar um pouquinho
+
+65
+00:05:27.500 --> 00:06:08.400
+vou botar agora 7030 vou botar aqui quantidade do meu V2 e aqui 7 do meu V1. gráfico eu já vou ter aqui um aumento olhando aqui nas requisições o número de v2 já vai aumentar aqui
+
+66
+00:06:08.400 --> 00:06:17.100
+em relação ao v1 já deu uma aumentada vamos dar uma olhada aqui já tá aumentando um pouquinho
+
+67
+00:06:17.100 --> 00:06:28.880
+vai aumentar gradativamente aqui ó já aumentou já tá aumentando e isso estou em produção estou executando em produção os dois em paralelo e
+
+68
+00:06:28.880 --> 00:06:35.240
+fazendo os testes vendo se tá tudo certo seu comportamento tá ok está tudo certinho uma boa
+
+69
+00:06:35.240 --> 00:06:49.300
+ela já bateu aqui deixa ele estabilizar aqui no gráfico aumentou um pouco foi aumentando estabilizou aqui aí aumentou quando eu chavei para aumentar 70 30
+
+70
+00:06:49.300 --> 00:07:14.040
+a beleza a coco de novo um pouquinho maior a está estabilizando a diminuindo aqui agora eu acho que estabilizou deixa ver como é que vai ficar aqui o próximo já está mais linear certo de uma equivalência aqui só mudou um pouquinho
+
+71
+00:07:14.040 --> 00:07:18.660
+né vamos ver aqui o próximo oscilou um
+
+72
+00:07:18.660 --> 00:07:28.340
+pouquinho está pegando ainda as amostras já deu uma já deu uma equilibrada aqui nas requisições. Eu vou aumentar agora para
+
+73
+00:07:28.340 --> 00:07:43.940
+5050. Vou botar aqui 5 e aqui 5 também. Então agora é 5050. Apliquei, dou um get pos, vai terminar.
+
+74
+00:07:50.680 --> 00:07:58.360
+do get pod vai terminar aqui eu já tenho a 5 e aqui eu vou ter 5 também deixei terminar de eliminar aqui eliminando ainda dois
+
+75
+00:08:08.760 --> 00:08:10.280
+tá morando para eliminar esses caras deixa eu ver como é que tá o gráfico lá
+
+76
+00:08:24.600 --> 00:08:33.980
+e já tá aumentando de novo deixa eu ver se ele já eliminou 5050 aqui ó v2 com 5 e aqui com 5 também o número de requisições aqui vai fazer uma troca mais uniforme e vamos
+
+77
+00:08:33.980 --> 00:08:42.560
+dar uma olhada aqui como é que tá lá tá praticamente igual a 50 e 50 deixa ele
+
+78
+00:08:41.140 --> 00:08:41.520
+50, 50.
+
+79
+00:08:43.820 --> 00:08:47.900
+Deixa ele... Deixa passar mais tempo pra ele ficar mais equivalente.
+
+80
+00:08:48.920 --> 00:08:51.060
+Dá uma estabilizada no meu direcção.
+
+81
+00:08:51.160 --> 00:08:51.480
+Aqui, ó.
+
+82
+00:08:51.860 --> 00:08:53.760
+A mudança é muito pequena, né?
+
+83
+00:08:54.860 --> 00:08:59.300
+É mais ali por conta do algoritmo de balanceamento.
+
+84
+00:08:59.300 --> 00:09:03.340
+Vai ter sempre ali um dia um pouquinho mais, um pouquinho menos.
+
+85
+00:09:04.440 --> 00:09:08.080
+Mas a amostragem ali é basicamente 50%
+
+86
+00:09:08.080 --> 00:09:12.280
+olha lá, está mais ou menos aqui
+
+87
+00:09:12.280 --> 00:09:14.380
+em 50%
+
+88
+00:09:14.380 --> 00:09:16.160
+beleza?
+
+89
+00:09:18.400 --> 00:09:21.860
+mais uniforme
+
+90
+00:09:21.860 --> 00:09:30.560
+agora eu posso fazer a troca para 7030 de novo só que botando aqui sete da
+
+91
+00:09:30.560 --> 00:09:46.840
+versão nova e três da versão é mais antiga eu aplico e vai trocar aqui também ó já tá matando opa, já está matando também e agora ele vai mostrar
+
+92
+00:09:46.840 --> 00:09:48.500
+aqui o 2
+
+93
+00:09:48.500 --> 00:09:51.160
+predominante no gráfico
+
+94
+00:09:51.160 --> 00:09:52.780
+ele não vai nem mostrar mais a barra
+
+95
+00:09:52.780 --> 00:09:53.800
+do verde, porque
+
+96
+00:09:53.800 --> 00:09:56.980
+o verde já vai estar com menos
+
+97
+00:09:56.980 --> 00:09:58.380
+aqui já está acontecendo
+
+98
+00:09:58.380 --> 00:09:59.380
+isso agora
+
+99
+00:09:59.380 --> 00:10:02.500
+se eu tirar a barra
+
+100
+00:10:02.500 --> 00:10:04.520
+botar a linha, a linha já vai
+
+101
+00:10:04.520 --> 00:10:09.940
+mostrar aqui a troca desse cara.
+
+102
+00:10:12.660 --> 00:10:17.520
+No caso aqui está com barrilhinha, mas o verde já não está mais aparecendo na barra.
+
+103
+00:10:18.100 --> 00:10:22.860
+Se eu tirar a barra, o verde já está aqui bem menor.
+
+104
+00:10:22.860 --> 00:10:29.000
+Por quê? Porque o verde é a minha versão 1. Está com 30% enquanto o outro está com 70%.
+
+105
+00:10:30.160 --> 00:10:45.580
+Agora eu vou fazer a troca aqui total. Vou chavear aqui o meu 1 para 0. Eu posso botar aqui quantidade 0 de réplicas e eu posso colocar aqui 10 vem aqui aplico
+
+106
+00:10:45.580 --> 00:10:47.380
+apliquei
+
+107
+00:10:47.380 --> 00:10:50.700
+está terminando com os outros 3
+
+108
+00:10:50.700 --> 00:10:52.720
+e aqui eu só tenho
+
+109
+00:10:52.720 --> 00:10:53.960
+v2
+
+110
+00:10:53.960 --> 00:10:55.920
+olhar no gráfico
+
+111
+00:10:55.920 --> 00:10:58.260
+já vai eliminar o número
+
+112
+00:10:58.260 --> 00:11:00.340
+de requisições do meu
+
+113
+00:11:00.340 --> 00:11:01.820
+verde
+
+114
+00:11:01.820 --> 00:11:03.000
+da minha v1
+
+115
+00:11:03.000 --> 00:11:07.980
+vai diminuindo gradativamente.
+
+116
+00:11:07.980 --> 00:11:13.120
+E eu consigo fazer essa entrega da minha nova versão aos poucos,
+
+117
+00:11:13.280 --> 00:11:15.660
+com amostragem, gradativamente,
+
+118
+00:11:16.000 --> 00:11:21.120
+até que chega um momento que, cara, não tem mais a versão anterior,
+
+119
+00:11:21.300 --> 00:11:23.180
+só tem a versão mais atual.
+
+120
+00:11:23.500 --> 00:11:26.760
+Olha lá, já está dimin diminuindo vai chegar um ponto
+
+121
+00:11:26.760 --> 00:11:36.080
+aqui que não vai ter mais nada botar aqui a barra aqui eu consigo ver essa mudança gradual
+
+122
+00:11:48.000 --> 00:11:49.000
+ele vai diminuindo até chegar até quase zero vai chegar aqui com zero se eu olhar aqui
+
+123
+00:11:56.200 --> 00:11:57.040
+nas minhas requisições tudo com v2 porque já não tem ela já não tem mais a v1
+
+124
+00:12:11.580 --> 00:12:28.220
+então meu deployment aqui o canary foi feito com sucesso eu posso chegar agora aqui no meu kubectl executar kubectl delete f deployment v1 deleto acabou já não tenho mais ele aqui kubectl get all só tem a minha v2 aqui meu deployment da v2 e os meus pods concluindo o canary deployment bota aqui
+
+125
+00:12:28.220 --> 00:12:31.340
+tira as barras lá já tá zerado a minha versão 1
+

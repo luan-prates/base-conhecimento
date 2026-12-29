@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.340
+Bom, a primeira forma que eu vou mostrar aqui para você de instalação e configuração do Ingress Controller
+
+2
+00:00:05.340 --> 00:00:11.820
+vai ser da forma local, para você conseguir fazer aqui todo o conteúdo, estudar, desenvolver,
+
+3
+00:00:12.280 --> 00:00:15.380
+sem ter que gastar ali com o ambiente de cloud.
+
+4
+00:00:15.380 --> 00:00:21.020
+Mas é claro que é importante você também fazer ali a configuração no ambiente de cloud
+
+5
+00:00:21.020 --> 00:00:30.320
+para você ver realmente como funciona, porque no final das contas, você vai rodar no ambiente externo, no ambiente de cloud para você ver realmente como funciona porque no final das contas você vai rodar no ambiente externo no ambiente de cloud ou então no
+
+6
+00:00:30.320 --> 00:00:35.760
+seu data center certo então vamos fazer aqui a configuração primeiro local
+
+7
+00:00:35.760 --> 00:00:40.520
+pra isso eu vou fazer o seguinte eu vou criar aqui um cluster kubernetes
+
+8
+00:00:40.520 --> 00:00:49.120
+utilizando o kind ah fabrício eu posso utilizar o k3d pode mas o k3d ele já vem com o
+
+9
+00:00:49.120 --> 00:00:55.120
+ingress controller configurado ele vem com o traffic configurado e aqui no caso a gente vai
+
+10
+00:00:55.120 --> 00:01:00.820
+trabalhar com o nginx ingress controller dá para você utilizar o traffic dá sem problema nenhum
+
+11
+00:01:00.820 --> 00:01:05.820
+mas eu quero que você participe aqui de todo o fluxo de instalação
+
+12
+00:01:05.820 --> 00:01:10.880
+então nesse caso aqui específico eu recomendo você utilizar o kind certo
+
+13
+00:01:10.880 --> 00:01:15.000
+então a primeira coisa que eu vou fazer aqui é criar o arquivo de configuração
+
+14
+00:01:15.000 --> 00:01:22.000
+do kind então eu vou abrir aqui o vs code pra fazer aqui o setup do kind com
+
+15
+00:01:22.000 --> 00:01:28.460
+alta disponibilidade expondo aqui as portas para mim e eu consigo
+
+16
+00:01:28.460 --> 00:01:30.860
+aqui fazer o setup tranquilo.
+
+17
+00:01:30.860 --> 00:01:37.400
+Então aqui eu vou criar um arquivo, kind config.yml, certo?
+
+18
+00:01:38.260 --> 00:01:42.920
+E aqui eu já tenho o arquivo de configuração, esse arquivo aqui.
+
+19
+00:01:43.080 --> 00:01:47.260
+Eu vou colocar esse arquivo aí embaixo na plataforma para
+
+20
+00:01:47.260 --> 00:01:53.140
+você utilizar como base mas aqui eu só criei um curso da kubernetes com alta disponibilidade
+
+21
+00:01:53.140 --> 00:02:01.840
+certo com três control planes e três worker nodes e aqui no caso eu vou fazer o mapeamento de porta
+
+22
+00:02:01.840 --> 00:02:05.000
+da porta 30 mil que a primeira porta que é utilizada no
+
+23
+00:02:05.000 --> 00:02:09.360
+node post com a porta 80 da minha máquina local
+
+24
+00:02:09.360 --> 00:02:15.000
+o que eu coloquei aqui 80 porque como a gente vai trabalhar aqui com http com
+
+25
+00:02:15.000 --> 00:02:28.640
+https é eu vou utilizar que a porta padrão na http essa a gente vai ver no próximo capítulo mas aqui eu vou utilizar a
+
+26
+00:02:28.640 --> 00:02:35.720
+porta padrão porque eu quero ter um comportamento o mais similar possível que eu teria no ambiente
+
+27
+00:02:35.720 --> 00:02:41.840
+de cloud a Fabrício eu não posso utilizar a porta 80 porque eu não tenho privilégio na minha máquina
+
+28
+00:02:41.840 --> 00:02:46.540
+não tem problema você pode colocar aqui a porta 8080 mas quando você
+
+29
+00:02:46.540 --> 00:02:52.240
+colocar o domínio na colocar em um endereço no final você vai ter que colocar é dois pontos
+
+30
+00:02:52.240 --> 00:02:59.140
+8080 porque você vai estar apontando para uma porta que não é a padrão do http certo então
+
+31
+00:02:59.140 --> 00:03:05.880
+esse arquivo vai estar aí embaixo e agora eu vou fazer aqui a criação do meu Cluster Kubernetes.
+
+32
+00:03:05.880 --> 00:03:19.820
+Então, kind create cluster, já acostumado com K3D, vou botar aqui o name de meu cluster,
+
+33
+00:03:20.320 --> 00:03:20.740
+certo?
+
+34
+00:03:30.980 --> 00:03:40.160
+certo e vou passar aqui o config que vai ser o kind config traço o kind traço config.yaml executa aqui eu não tô com o docker rodando vamos resolver isso aqui agora agora sim não executa
+
+35
+00:03:40.160 --> 00:03:46.480
+aqui o comando novamente e ele vai aqui criar o meu cluster kubernetes leva um tempinho porque eu
+
+36
+00:03:46.480 --> 00:03:53.980
+tô utilizando aqui seis containers né para criar o meu cluster se você tiver uma máquina com menos
+
+37
+00:03:53.980 --> 00:04:00.880
+recursos não conseguir criar aqui tantos containers não tem problema tira aqui dois control planes e
+
+38
+00:04:00.880 --> 00:04:08.000
+deixa aqui tira um worker node ou deixa só um control plane, só é interessante, só é importante
+
+39
+00:04:08.000 --> 00:04:15.620
+você deixar aqui só o extra port mapping, certo? Não é interessante, é obrigatório, senão ele não vai funcionar.
+
+40
+00:04:16.040 --> 00:04:22.300
+Então, pelo menos esse aqui você tem que deixar. Então, por enquanto, ele está aqui fazendo,
+
+41
+00:04:22.440 --> 00:04:26.660
+deixa ele terminar e a gente volta para poder fazer aqui a instalação
+
+42
+00:04:26.660 --> 00:04:34.220
+bom aqui ó ele terminou de fazer a criação agora eu tenho que fazer a instalação do ingress
+
+43
+00:04:34.220 --> 00:04:41.360
+controller aqui no caso eu vou utilizar o nginx ingress controller você pode utilizar no seu dia
+
+44
+00:04:41.360 --> 00:04:50.980
+a dia outros ingress controller também como eu já antes. Aí para seguir a instalação você vai fazer ali a instalação conforme diz lá na documentação,
+
+45
+00:04:50.980 --> 00:04:57.400
+mas como eu disse a gente vai utilizar esse carinha aqui ó o Nginx Ingress Controller.
+
+46
+00:04:57.400 --> 00:05:06.560
+É importante o seguinte você observar quando for fazer a instalação do NGINX English Controler porque existem dois NGINX
+
+47
+00:05:06.560 --> 00:05:14.100
+English Controllers tem esse aqui que é criado pela comunidade que mantém o Kubernetes também
+
+48
+00:05:14.100 --> 00:05:20.880
+né ele foi o primeiro criado que nada mais é do que um NGINX adaptado para o English Controller
+
+49
+00:05:20.880 --> 00:05:26.720
+e tem também o NGINX controller da própria empresa enginex então você
+
+50
+00:05:26.720 --> 00:05:32.540
+tem que ver qual que você vai utilizar de qualquer forma vou colocar aqui embaixo tá o link desse
+
+51
+00:05:32.540 --> 00:05:49.480
+projeto aí embaixo na plataforma para você entrar e seguir com a instalação como eu tô instalando aqui no ambiente do kind aqui onde eu tô trabalhando com o modelo entre aspas
+
+52
+00:05:49.480 --> 00:05:56.680
+on-premises eu tenho que fazer o setup como se eu tivesse fazendo o setup no ambiente bare metal
+
+53
+00:05:56.680 --> 00:06:07.160
+então para isso eu vou vir aqui em deployment certo e aqui ó eu tenho várias formas de fazer a instalação do Nginx Ingress Controller
+
+54
+00:06:07.160 --> 00:06:10.780
+E já mostra aqui o setup pra vários ambientes, aqui, ó
+
+55
+00:06:10.780 --> 00:06:19.620
+Com Dockerdash Top, com Rancherdash Top, Minikube, Micro K8s, AWS, GKE, Ejo, Digital Ocean
+
+56
+00:06:19.620 --> 00:06:21.100
+Que a gente vai usar daqui a pouquinho
+
+57
+00:06:21.100 --> 00:06:29.900
+E eu tenho aqui, ó, Bare Metal, que é o ambiente onde ele utiliza, né? O né? Pra expor o
+
+58
+00:06:29.900 --> 00:06:36.560
+controle e ele pega aqui ó, uma das portas entre a trinta mil e a trinta e dois mil setecentos e
+
+59
+00:06:36.560 --> 00:06:47.740
+sessenta e sete que são as portas padrões do do certo? Então, pra aplicar a instalação para instalar esse cara eu vou simplesmente pegar
+
+60
+00:06:47.740 --> 00:06:57.100
+aqui na e vou executar kubectl apply-f e pegar aqui o endereço que ele vai fazer a instalação
+
+61
+00:06:57.100 --> 00:07:06.780
+para mim mas tem um detalhe muito importante como a gente está trabalhando aqui com o kind e eu fiz ali o port bind, eu vinculei a porta 30 mil do meu
+
+62
+00:07:06.780 --> 00:07:13.380
+container com a porta 80 da minha máquina local para poder simular o ambiente da melhor forma
+
+63
+00:07:13.380 --> 00:07:20.580
+que local eu tenho que fazer um ajuste nesse setup para ele pegar a porta 30 mil senão ele vai pegar
+
+64
+00:07:20.580 --> 00:07:25.760
+aqui do range 30 mil até 32.767.
+
+65
+00:07:26.320 --> 00:07:27.260
+E a gente não quer isso.
+
+66
+00:07:27.340 --> 00:07:28.060
+Então eu vou fazer o seguinte.
+
+67
+00:07:28.180 --> 00:07:29.220
+Eu vou pegar esse cara.
+
+68
+00:07:29.620 --> 00:07:30.940
+Eu poderia pegar aqui, tá?
+
+69
+00:07:31.140 --> 00:07:32.000
+Colocar no browser.
+
+70
+00:07:32.840 --> 00:07:35.300
+E baixar aqui o arquivo.
+
+71
+00:07:35.560 --> 00:07:36.720
+Mas eu não vou fazer isso não.
+
+72
+00:07:36.720 --> 00:07:41.300
+Eu vou pegar aqui e vou executar o wget, certo?
+
+73
+00:07:41.820 --> 00:07:43.760
+Para baixar o arquivo aqui para mim.
+
+74
+00:07:43.960 --> 00:07:45.480
+E vou abrir aqui no VS Code.
+
+75
+00:07:45.760 --> 00:07:48.680
+Até também para a gente ver o que tem aqui no arquivo.
+
+76
+00:07:48.900 --> 00:07:55.940
+Se você reparar, eu tenho aqui vários objetos que estão sendo criados aqui no Cluster Kubernetes.
+
+77
+00:07:56.420 --> 00:07:58.840
+Alguns que a gente ainda nem viu, mas a gente vai ver.
+
+78
+00:07:58.840 --> 00:08:08.160
+Por exemplo, o Service Account, o Role, tem aqui também o cluster role bind tem aqui embaixo também outra aqui ó
+
+79
+00:08:08.160 --> 00:08:15.000
+cluster role tem o cluster role bind aqui embaixo a gente vai ver todos esses caras role bind tem
+
+80
+00:08:15.000 --> 00:08:28.820
+o cluster role bind tem diversos objetos esse aqui são mais ligados à segurança mas a gente vai ver mais pra frente então aqui eu nada mais nada mais estou fazendo aqui do que um
+
+81
+00:08:28.820 --> 00:08:35.300
+deploy no meu cluster kubernetes eu tô rodando uma aplicação no cluster kubernetes que vai atuar como
+
+82
+00:08:35.300 --> 00:08:48.580
+ingress control então todas as preocupações que você tem normalmente com um ambiente de aplicações, quando você vai rodar a sua aplicação em um ambiente específico,
+
+83
+00:08:48.660 --> 00:08:52.480
+você vai ter aqui com o Nginx também, certo?
+
+84
+00:08:52.560 --> 00:08:56.820
+Então, eu vou vir aqui embaixo, vou procurar aqui o insert,
+
+85
+00:08:56.940 --> 00:09:02.120
+no caso eu tenho o deploy, o controle, você vê que nada mais é do que um deployment,
+
+86
+00:09:02.460 --> 00:09:07.680
+no caso, lógico, eu estou rodando o Nginx Ingress Controller
+
+87
+00:09:07.680 --> 00:09:16.860
+então aqui tem uma complexidade no setup mas basicamente eu tô fazendo aqui todo o deploy
+
+88
+00:09:16.860 --> 00:09:26.980
+de uma aplicação e aqui ó eu tenho cadê aqui ó config map para fazer configuração. Eu tenho aqui dois services. Eu tenho o service do Nginx Ingress Controller
+
+89
+00:09:26.980 --> 00:09:31.580
+e eu tenho aqui o service do Webhook de admissão.
+
+90
+00:09:32.160 --> 00:09:35.580
+Então, aqui no service do Ingress Controller,
+
+91
+00:09:35.860 --> 00:09:38.900
+realmente do pod que vai atuar como Ingress Controller,
+
+92
+00:09:38.900 --> 00:09:40.640
+eu vou fazer uma alteração.
+
+93
+00:09:41.020 --> 00:09:44.660
+Ele já está aqui configurado para ser um NodePort, certo?
+
+94
+00:09:48.220 --> 00:09:58.960
+E aqui na porta 80, a porta http eu vou adicionar aqui ó o Node Port para ele utilizar a porta 30.000 para ele utilizar aqui a
+
+95
+00:09:58.960 --> 00:10:06.720
+porta que eu configurei como Port bind aqui na minha máquina certo para garantir que eu vou conseguir utilizar sem
+
+96
+00:10:06.720 --> 00:10:14.400
+problemas então agora eu venho aqui Kubectl apply-f deploy que é o arquivo que eu baixei
+
+97
+00:10:14.400 --> 00:10:26.120
+é o arquivo aqui deploy que tem o nginx e aí eu executo aqui ele vai fazer toda a instalação aqui olha quantos elementos ele instalou então agora eu venho aqui
+
+98
+00:10:26.120 --> 00:10:35.240
+com o bctl get all a um ponto importante que ele não vai mostrar porque aqui em cima ele coloca
+
+99
+00:10:35.240 --> 00:10:52.780
+tudo no namespace ingress enginex então eu vou vir aqui com bctl get all menos n ingressEngineX executo tá lá ó ele tá fazendo aqui toda a execução ó ele já executou
+
+100
+00:10:52.780 --> 00:10:59.800
+aqui alguns pods secundários para fazer aqui algumas ações e aqui o do ingressController
+
+101
+00:10:59.800 --> 00:11:06.580
+ele tá rodando aqui agora já tá aqui rodando já tá funcionando, e aqui ó, tá a configuração do meu service
+
+102
+00:11:06.580 --> 00:11:08.460
+ó, apontando pra porta 30 mil
+
+103
+00:11:08.460 --> 00:11:09.900
+então agora
+
+104
+00:11:09.900 --> 00:11:12.800
+se eu abrir aqui um browser
+
+105
+00:11:12.800 --> 00:11:14.360
+né, aqui
+
+106
+00:11:14.360 --> 00:11:16.500
+localhost
+
+107
+00:11:16.500 --> 00:11:18.360
+esse cara
+
+108
+00:11:18.360 --> 00:11:20.260
+tem que apontar pro Nginx
+
+109
+00:11:20.260 --> 00:11:22.280
+e aí eu consegui apontar aqui
+
+110
+00:11:22.280 --> 00:11:24.480
+pro Nginx, certo?
+
+111
+00:11:25.040 --> 00:11:29.300
+ah Fabrício, mas putz, você só está mostrando aqui um not found e tal, não está errado?
+
+112
+00:11:29.520 --> 00:11:35.680
+Não, no setup inicial é assim que ele vai realmente se comportar, por quê?
+
+113
+00:11:36.100 --> 00:11:40.840
+Porque eu rodei aqui a instalação de um Nginx, que vai atuar como Ingress Controller,
+
+114
+00:11:41.000 --> 00:11:44.680
+que é basicamente um proxy reverso no Kubernetes.
+
+115
+00:11:47.440 --> 00:11:53.000
+Só que aqui eu não tenho nenhuma regra de rota configurada e não tá apontando para lugar nenhum então aqui ele tá
+
+116
+00:11:53.000 --> 00:11:59.320
+realmente configurado da maneira correta falta eu colocar ali as regras de rota não configurar
+
+117
+00:11:59.320 --> 00:12:06.540
+aí os índios que vão fazer ali o redirecionamento certo então essa parte aqui já foi agora um
+
+118
+00:12:06.540 --> 00:12:11.040
+ponto muito importante só pra gente revisar um pouquinho conhecimento quando
+
+119
+00:12:11.040 --> 00:12:16.260
+a gente trabalha com um domínio quando a gente tem ali o nosso endereço ea gente
+
+120
+00:12:16.260 --> 00:12:29.260
+digita lá www.meu domínio ponto com.br o que acontece na real? Eu tenho aqui a minha máquina, a minha máquina local, certo?
+
+121
+00:12:30.100 --> 00:12:33.840
+E o que vai acontecer aqui quando eu digito o endereço?
+
+122
+00:12:33.940 --> 00:12:43.900
+Quando eu digito lá, sei lá, fabricio.com.br.
+
+123
+00:12:44.160 --> 00:12:45.600
+Esse domínio nem é meu, tá gente?
+
+124
+00:12:45.720 --> 00:12:48.060
+Mas, enfim, coloquei aqui um domínio.
+
+125
+00:12:48.440 --> 00:12:51.260
+Quando eu tenho esse domínio aqui,
+
+126
+00:12:51.640 --> 00:12:57.100
+quando eu digito esse domínio e eu vou acessar lá o portal pelo meu browser,
+
+127
+00:12:57.520 --> 00:12:59.060
+o que vai rolar aqui?
+
+128
+00:12:59.740 --> 00:13:02.380
+A minha máquina, o meu browser,
+
+129
+00:13:02.380 --> 00:13:07.880
+ele vai tentar resolver esse nome para buscar o IP do servidor,
+
+130
+00:13:08.020 --> 00:13:12.500
+o IP do site que eu preciso acessar que está vinculado a esse domínio.
+
+131
+00:13:12.500 --> 00:13:21.420
+E para isso, eu vou acessar o DNS, que é o Domain Name Service,
+
+132
+00:13:28.700 --> 00:13:38.300
+o Domain Name Service, onde eu vou buscar em vários servidores ali no servidor que possui os domínios primeiro.br, primeiro aqui o .br, aqui eu tô simplificando bastante tá galera,
+
+133
+00:13:38.300 --> 00:13:47.500
+e aí o domínio .br aí vai falar não aqui eu tenho no ponto com ponto com ponto br na e por aí
+
+134
+00:13:47.500 --> 00:13:54.700
+vai até achar lá o endereço e aí ele vai pegar o ip não meu endereço ip para poder
+
+135
+00:13:54.700 --> 00:13:58.840
+acessar o site como está trabalhando de forma local
+
+136
+00:13:58.840 --> 00:14:09.600
+eu não vou ter o domínio registrado ali é pra no meu dns não vou ter esse domínio registrado ali no meu DNS eu não vou ter esse domínio registrado em lugar nenhum nesse
+
+137
+00:14:09.600 --> 00:14:18.600
+cenário eu vou utilizar aqui o registro de domínio no meu arquivo host na minha própria máquina local
+
+138
+00:14:18.600 --> 00:14:25.760
+e aí ele primeiro antes de ir para fora ele vai sempre no arquivo host e dá prioridade
+
+139
+00:14:25.760 --> 00:14:31.720
+porque está configurado no arquivo host antes de ir para os serviços de dns
+
+140
+00:14:31.720 --> 00:14:36.200
+então o que eu vou fazer aqui como eu estou trabalhando localmente eu vou
+
+141
+00:14:36.200 --> 00:14:41.600
+utilizar esse meu arquivo host local quando a gente trabalha com o ambiente
+
+142
+00:14:41.600 --> 00:14:47.600
+windows esse arquivo host se encontra aqui em C dois pontos contra
+
+143
+00:14:47.600 --> 00:14:55.720
+barra Windows contra barra system32 contra barra drivers contra barra etc contra barra host isso
+
+144
+00:14:55.720 --> 00:15:01.880
+no diretório ou melhor isso no sistema operacional Windows quando a gente trabalha com Linux ele se
+
+145
+00:15:01.880 --> 00:15:05.460
+encontra aqui em barra etc barra host e no ambiente Mac em barra etc barra roces e no ambiente mac
+
+146
+00:15:05.460 --> 00:15:14.340
+em barra privates barra etc barra roces então se eu abrir aqui o meu vs code em
+
+147
+00:15:14.340 --> 00:15:19.680
+modo administrador é importante rodar aqui em modo administrador
+
+148
+00:15:19.680 --> 00:15:25.120
+você pode utilizar qualquer editor de texto, você pode utilizar VS Code, você pode utilizar
+
+149
+00:15:25.120 --> 00:15:31.400
+bloco de notas, você pode utilizar o que for, mas é importante você executar em
+
+150
+00:15:31.400 --> 00:15:37.040
+modo administrador, porque esse arquivo ele faz parte do sistema operacional.
+
+151
+00:15:37.040 --> 00:15:42.760
+A mesma coisa acontece no Linux e a mesma coisa no Mac. Então eu vou abrir aqui,
+
+152
+00:15:42.760 --> 00:15:47.880
+certo? E aqui eu vou colocar o endereço do arquivo,
+
+153
+00:15:47.920 --> 00:15:52.060
+e ele vai abrir aqui para mim. Para você adicionar um novo host,
+
+154
+00:15:52.080 --> 00:15:56.520
+eu até já adicionei aqui, o fabrício.com.br,
+
+155
+00:15:56.900 --> 00:16:00.300
+é só você colocar o endereço IP que você quer trabalhar,
+
+156
+00:16:00.920 --> 00:16:03.980
+eu dou um tab aqui, dou um espaço e coloco aqui
+
+157
+00:16:03.980 --> 00:16:07.260
+o domínio. Ah,io até trabalhar com subdomínio
+
+158
+00:16:07.260 --> 00:16:19.600
+beleza você vai colocar aqui é meu subdomínio.com.br e por aí vai certo então se eu pegar agora aqui o
+
+159
+00:16:19.600 --> 00:16:25.640
+domínio e colocar para cá não é colocar aqui ele já vai apontar, né? Pro
+
+160
+00:16:25.640 --> 00:16:31.700
+se eu remover esse cara ele vai deixar de funcionar. Se eu
+
+161
+00:16:31.700 --> 00:16:36.440
+botar aqui ó e atualizar ele daqui a pouco ele não vai
+
+162
+00:16:36.440 --> 00:16:40.460
+achar aqui. Deixa eu salvar, eu salvei aqui, salvei aqui,
+
+163
+00:16:40.460 --> 00:16:46.680
+beleza? No caso aqui o navegador está com o cash mas deixou abrir aqui uma
+
+164
+00:16:46.680 --> 00:16:54.240
+uma aba anônima na pra gente está eu colocar aqui ela ele já não acha pra mim
+
+165
+00:16:54.240 --> 00:17:00.000
+vai entrar aqui no site realmente quem pertence o fabrício ponto com.br
+
+166
+00:17:00.000 --> 00:17:07.740
+certo então é importante você quando for trabalhar localmente você editar o seu
+
+167
+00:17:07.740 --> 00:17:13.020
+arquivo host mas tem um detalhe muito importante aqui que isso cara acontece
+
+168
+00:17:13.020 --> 00:17:17.280
+comigo direto na muitas vezes acontece aqui comigo quando principalmente quando
+
+169
+00:17:17.280 --> 00:17:22.080
+estou fazendo o teste aqui no meu ambiente trabalhar com o arquivo host
+
+170
+00:17:22.080 --> 00:17:26.620
+ajuda bastante mas você tem que lembrar de fazer ali
+
+171
+00:17:26.620 --> 00:17:32.120
+depois a exclusão daquela linha daquele registro e acaba que muitas vezes a gente
+
+172
+00:17:32.120 --> 00:17:37.560
+não lembra a gente esquece que colocou ali quando vai utilizar esse domínio no
+
+173
+00:17:37.560 --> 00:17:43.280
+ambiente produtivo cara dá ruim na nossa máquina a gente não entende porque quando
+
+174
+00:17:43.280 --> 00:17:47.200
+vai ver é simplesmente o arquivo host que foi alterado.
+
+175
+00:17:47.200 --> 00:18:00.200
+Então, no meu dia a dia, eu não gosto de trabalhar com o arquivo host, a não ser que eu precise realmente utilizar um domínio muito específico.
+
+176
+00:18:07.500 --> 00:18:15.160
+específico. Nesses cenários de testes aqui, onde eu vou trabalhar com o Ingress Control, eu vou fazer aqui os meus estudos, trabalhando com domínios e subdomínios, eu gosto de utilizar esse carinha
+
+177
+00:18:15.160 --> 00:18:27.140
+aqui, o nip.io. O nip.io, ele é um serviço que faz aqui a utilização que você consegue é simular domínios baseado
+
+178
+00:18:27.140 --> 00:18:31.220
+no ip que você quer trabalhar basicamente se você colocar aqui o
+
+179
+00:18:31.220 --> 00:18:37.160
+endereço ip que você quer acessar ponto nip ponto eu ele já vai fazer essa
+
+180
+00:18:37.160 --> 00:18:43.040
+resolução de domínio pra você e já vai trabalhar com o dns apontando para esse
+
+181
+00:18:43.040 --> 00:18:46.760
+endereço ip isso funciona para os subdomínios.
+
+182
+00:18:46.760 --> 00:18:56.380
+Então aqui eu posso colocar app.ip.nip.io que ele já vai apontar direto aqui para o IP 10.8.0.1.
+
+183
+00:18:56.380 --> 00:19:06.260
+Então cara, no dia a dia quando você quer estudar, quer trabalhar com configurações de domínios e subdomínios, esse cara ajuda bastante.
+
+184
+00:19:06.440 --> 00:19:13.520
+Então, você pode escolher, você pode eleger um domínio que você queira trabalhar e colocar no teu arquivo host,
+
+185
+00:19:13.900 --> 00:19:16.880
+ou você pode trabalhar aqui com o nip.io.
+
+186
+00:19:16.880 --> 00:19:21.720
+Eu vou utilizar o nip.io para demonstração aqui para você.
+
+187
+00:19:21.920 --> 00:19:27.200
+O único ponto, a única desvantagem aqui do nip.io é que você tem
+
+188
+00:19:27.200 --> 00:19:34.580
+que estar conectado à internet porque ele vai para fora aí vai na internet buscar resolução de nome e
+
+189
+00:19:34.580 --> 00:19:41.120
+depois ele volta com o ip mas se você tá assistindo esse vídeo você tá com conexão à internet então
+
+190
+00:19:41.120 --> 00:19:47.500
+eu recomendo que você utilize esse cara também beleza vai te ajudar muito e você não
+
+191
+00:19:47.500 --> 00:19:57.800
+vai complicar ali o seu ambiente local então se eu pegar aqui por exemplo e colocar o meu IP 127.
+
+192
+00:19:57.800 --> 00:20:06.420
+0.0.1 que é o endereço de loopback e colocar aqui ponto nip ponto io esse cara ele vai
+
+193
+00:20:06.420 --> 00:20:11.820
+funcionar ele vai apontar lá para o meu nginx se eu colocar aqui um subdomínio
+
+194
+00:20:11.820 --> 00:20:21.440
+colocar aqui é fabrício ponto 127.0.0.1.nip.io ele vai ter o mesmo
+
+195
+00:20:21.440 --> 00:20:29.980
+comportamento então eu recomendo que você utilize aqui o nip.io para você não mexer aí no seu
+
+196
+00:20:29.980 --> 00:20:32.240
+ambiente local, certo?
+
+197
+00:20:32.620 --> 00:20:34.800
+Mas, cara, aí é você que sabe.
+
+198
+00:20:34.800 --> 00:20:40.680
+Eu vou trabalhar aqui com o nip.io ou com o meu próprio domínio quando estiver trabalhando
+
+199
+00:20:40.680 --> 00:20:41.980
+com ambiente de nuvem.
+

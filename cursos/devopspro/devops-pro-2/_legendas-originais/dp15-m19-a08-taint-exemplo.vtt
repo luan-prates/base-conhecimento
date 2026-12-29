@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.080
+Olhando os conceitos de pod-affinity e pod-anti-affinity, dá pra gente melhorar um pouquinho esse deploy da nossa API.
+
+2
+00:00:07.800 --> 00:00:15.180
+Porque como eu tenho o MongoDB e a minha API, eu quero criar uma regra de afinidade com o MongoDB.
+
+3
+00:00:15.600 --> 00:00:27.280
+Assim eu vou ter pelo menos uma réplica de anti afinidade, porque aí eu garanto que os pods
+
+4
+00:00:27.280 --> 00:00:30.700
+eles vão ser replicados em nós diferentes.
+
+5
+00:00:30.700 --> 00:00:35.320
+Claro eu vou colocar isso como opcional, eu tenho que colocar isso como opcional, porque
+
+6
+00:00:35.320 --> 00:00:36.840
+não pode ser obrigatório.
+
+7
+00:00:36.840 --> 00:00:49.540
+Porque caso eu tenha que ter uma outra réplica no mesmo nó, eu posso deixar passar numa boa que é melhor eu ter mais uma réplica no mesmo nó do que não
+
+8
+00:00:49.540 --> 00:00:57.340
+esquerdular ele por isso é preferencial então vou alterar aqui o deployment para utilizar o
+
+9
+00:00:57.340 --> 00:01:09.620
+pod anti-affinity ou affinity deixa eu pegar aqui vou criar a regra a minha tentação aqui e eu vou colocar
+
+10
+00:01:09.620 --> 00:01:25.620
+primeiro o pode afim de aí eu vou colocar no caso que foi e eu vou colocar colocar aqui o peso dele o peso dele vai ser
+
+11
+00:01:25.620 --> 00:01:27.760
+no caso 1
+
+12
+00:01:27.760 --> 00:01:29.840
+porque eu quero que ele tenha
+
+13
+00:01:29.840 --> 00:01:32.260
+menos prioridade
+
+14
+00:01:32.260 --> 00:01:34.900
+do que a replicação
+
+15
+00:01:34.900 --> 00:01:36.420
+a distribuição
+
+16
+00:01:36.420 --> 00:01:38.380
+das minhas APIs
+
+17
+00:01:38.380 --> 00:01:40.980
+a afinidade com o Mongo
+
+18
+00:01:40.980 --> 00:01:42.220
+tem um peso menor
+
+19
+00:01:42.220 --> 00:01:46.000
+então vou botar aqui
+
+20
+00:01:46.000 --> 00:01:55.900
+edit opa botei errado aqui no caso um
+
+21
+00:02:02.320 --> 00:02:03.180
+Vou colocar aqui pod-affinity-turn.
+
+22
+00:02:11.360 --> 00:02:13.360
+Topology aqui vai ser kubernetes.io barra hostname.
+
+23
+00:02:17.980 --> 00:02:21.740
+E eu vou colocar aqui o meu label selector. O match expressions.
+
+24
+00:02:24.140 --> 00:02:24.800
+Aqui.
+
+25
+00:02:30.560 --> 00:02:41.240
+No caso vai ser o app colocar aqui o app pegar o nome desse cara no caso é o mongodb
+
+26
+00:03:15.280 --> 00:03:15.960
+o perito botar aqui essa indentação ok
+
+27
+00:03:15.960 --> 00:03:19.340
+agora como eu vou criar o
+
+28
+00:03:19.340 --> 00:03:21.280
+anti-affinity e a estrutura
+
+29
+00:03:21.280 --> 00:03:23.320
+é basicamente a mesma, só muda aqui
+
+30
+00:03:23.320 --> 00:03:24.680
+em cima o nome
+
+31
+00:03:24.680 --> 00:03:27.160
+no caso vai para anti-affinity,
+
+32
+00:03:27.160 --> 00:03:49.000
+eu vou copiar esse cara e Vou pegar aqui
+
+33
+00:03:49.000 --> 00:03:55.380
+Ok, aqui no caso vai ter pelo 2
+
+34
+00:03:55.380 --> 00:03:59.240
+AppIn
+
+35
+00:03:59.240 --> 00:04:02.400
+No caso aqui eu vou utilizar a API
+
+36
+00:04:02.400 --> 00:04:04.120
+Vou botar essa ali porque eu quero
+
+37
+00:04:04.120 --> 00:04:07.760
+Um antiafinidade com ele mesmo
+
+38
+00:04:07.760 --> 00:04:24.500
+ok, tão simples quanto isso aqui, agora eu aplico, kubectl apply f, opa, r e aplica esse cara
+
+39
+00:04:26.400 --> 00:04:33.480
+e aplica esse cara e vai criar aqui beleza pubctl get pods
+
+40
+00:04:33.480 --> 00:04:39.500
+tá lá ó os dois estão rodando vamos dar uma olhada com mais detalhes
+
+41
+00:04:39.500 --> 00:04:49.820
+o aid aqui ó estão no mesmo nó utilizando o mesmo nó porque como eu só tenho uma réplica da API e tá
+
+42
+00:04:49.820 --> 00:05:01.960
+seguindo aqui a afinidade vou dar um confere lá kubectl get services pegar aqui esse cidadão
+
+43
+00:05:14.760 --> 00:05:50.680
+esse cidadão, abrir aqui uma tela, tá, Swagger, minha aplicação não tá rodando, vem aqui, não get, tá aqui, listando de boa. Agora vou aumentar a quantidade de réplicas, vou ver aqui nesse cara e aqui tá alterando de boa cubi ctr get pod off wide
+
+44
+00:05:52.520 --> 00:06:04.000
+e deixa eu abrir mais isso aqui para ver com mais detalhes deixa eu limpar para focar realmente nisso
+
+45
+00:06:03.920 --> 00:06:06.400
+um par pra focar realmente nisso ó
+
+46
+00:06:06.400 --> 00:06:10.040
+aqui ó, ele já começou
+
+47
+00:06:10.040 --> 00:06:12.300
+a fazer uma distribuição
+
+48
+00:06:12.300 --> 00:06:13.220
+diferente, ó
+
+49
+00:06:13.220 --> 00:06:14.820
+eu tenho, cadê o
+
+50
+00:06:14.820 --> 00:06:17.240
+MongoDB, tá aqui
+
+51
+00:06:17.240 --> 00:06:19.480
+na
+
+52
+00:06:19.480 --> 00:06:21.360
+AB34
+
+53
+00:06:21.360 --> 00:06:23.920
+ó, eu tenho até alguns aqui
+
+54
+00:06:23.920 --> 00:06:27.320
+na AB34 mas não tenho até alguns aqui na AB34, mas não são todos.
+
+55
+00:06:28.920 --> 00:06:34.040
+Aqui, AB34, A034.
+
+56
+00:06:36.600 --> 00:06:39.040
+Mas ele está seguindo a anti-afinidade.
+
+57
+00:06:39.740 --> 00:06:47.000
+Só que, como é preferencial, ele vai lá e distribui também em outros casos
+
+58
+00:06:47.000 --> 00:06:53.800
+precisa ele não vai te seguir só risca mas por exemplo que eu botei muitos mas
+
+59
+00:06:53.800 --> 00:06:59.400
+deixa eu diminuir aqui eu botei muitos aqui tem poucos nós
+
+60
+00:06:59.400 --> 00:07:08.900
+se não me engano tem quatro nós vamos dar, deixa eu conferir aqui. Pub Ctr, GetNodes, tem quatro nós.
+
+61
+00:07:10.300 --> 00:07:10.940
+É isso aí.
+
+62
+00:07:11.860 --> 00:07:13.980
+Mas como é preferencial, ele vai fazer.
+
+63
+00:07:14.460 --> 00:07:20.320
+Só que deixa eu colocar aqui, por exemplo, vou ter que diminuir aqui primeiro para ele redistribuir.
+
+64
+00:07:20.740 --> 00:07:30.140
+Porque, voltando aqui, isso é durante o scheduling e ignorando a execução ou seja essa
+
+65
+00:07:30.140 --> 00:07:38.360
+regra só conta no momento em que eu faço o agendamento depois ele ignora depois está rodando
+
+66
+00:07:38.360 --> 00:07:48.220
+não faz diferença então eu tenho que me preocupar nisso no momento em que eu tô agendando que vai ser criado
+
+67
+00:07:49.620 --> 00:08:12.480
+executar aqui novamente matar esse cara no caso que eu reapliquei deixa eu botar aqui no caso 1 tá certo agora eu aplico
+
+68
+00:08:15.240 --> 00:08:30.940
+e aí novamente que que ele vai fazer vai ficar no mesmo nó se eu criar agora uma réplica, botar aqui uma réplica, esse cara botar dois, ele já vai para outro nó.
+
+69
+00:08:42.780 --> 00:08:47.660
+eu tenho um rodando em outro nó.
+
+70
+00:08:50.180 --> 00:08:51.320
+Aqui, o Mongo está em um nó,
+
+71
+00:08:53.380 --> 00:08:53.800
+a API está no mesmo nó que ele,
+
+72
+00:08:56.100 --> 00:08:56.560
+e agora tem esse que está em outro.
+
+73
+00:08:58.040 --> 00:09:05.160
+Se eu aumentar para 4, ele vai colocar um em cada nó.
+
+74
+00:09:13.160 --> 00:09:14.140
+Aqui, ó.
+
+75
+00:09:14.800 --> 00:09:16.200
+A0, 34.
+
+76
+00:09:17.940 --> 00:09:18.740
+D4, C4.
+
+77
+00:09:18.920 --> 00:09:20.140
+AB, 34.
+
+78
+00:09:20.560 --> 00:09:32.720
+CE, 8, 4, 4. 4CE844 aí mais que mais que 4 ele vai começar a ignorar a minha preferência aí ele vai ter que
+
+79
+00:09:32.720 --> 00:09:40.640
+colocar em outros também aí o que que ele vai levar em consideração a regra de afinidade então
+
+80
+00:09:40.640 --> 00:09:46.720
+provavelmente esse quinto nó esse quinto essa qu réplica, vai para o mesmo nó que o Mongo.
+
+81
+00:09:50.480 --> 00:09:51.440
+Vamos ver.
+
+82
+00:09:51.960 --> 00:09:54.000
+Aqui, olha que interessante.
+
+83
+00:09:54.220 --> 00:09:55.080
+Eu tenho o Mongo.
+
+84
+00:09:56.340 --> 00:09:58.640
+Eu tenho as minhas APIs.
+
+85
+00:09:59.280 --> 00:10:05.940
+E como eu coloquei a quinta, eu tenho aqui duas réplicas no mesmo nó.
+
+86
+00:10:06.160 --> 00:10:07.540
+Eu comecei a replicar
+
+87
+00:10:07.540 --> 00:10:10.420
+e ele colocou a regra de afinidade
+
+88
+00:10:10.420 --> 00:10:13.080
+em consideração.
+
+89
+00:10:13.940 --> 00:10:15.700
+Já que a segunda regra,
+
+90
+00:10:15.860 --> 00:10:18.060
+que é de ficar próximo,
+
+91
+00:10:18.060 --> 00:10:19.280
+de ficar afastado,
+
+92
+00:10:19.400 --> 00:10:20.780
+não posso seguir.
+
+93
+00:10:21.280 --> 00:10:23.940
+Todos os nós já tem pelo menos uma réplica
+
+94
+00:10:23.940 --> 00:10:30.760
+do pode, aí ele considera a outra preferência, que é ficar próximo do meu nó do MongoDB.
+
+95
+00:10:31.460 --> 00:10:39.180
+Então, notem o poder que isso me dá na hora de montar o design de distribuição
+
+96
+00:10:39.180 --> 00:10:41.580
+da minha aplicação no Cluster Kubernetes.
+
+97
+00:10:41.580 --> 00:10:45.920
+E com isso, eu tenho ganhos em resiliência, performance,
+
+98
+00:10:46.020 --> 00:10:47.960
+que eu posso colocar os pods
+
+99
+00:10:47.960 --> 00:10:50.000
+no mesmo nó para garantir
+
+100
+00:10:50.000 --> 00:10:52.140
+menos latência, posso garantir
+
+101
+00:10:52.140 --> 00:10:54.100
+resiliência, posso fazer distribuição
+
+102
+00:10:54.100 --> 00:10:55.680
+por região, posso,
+
+103
+00:10:56.020 --> 00:10:58.360
+cara, controlar totalmente
+
+104
+00:10:58.360 --> 00:11:00.240
+para onde o meu pod
+
+105
+00:11:00.240 --> 00:11:01.340
+vai ser agendado.
+

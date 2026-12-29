@@ -104,3 +104,9 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -1,0 +1,846 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.320
+Fala aí, galera! Beleza? Seja bem-vindo, seja bem-vinda à nossa aula aqui no canal.
+
+2
+00:00:07.860 --> 00:00:14.640
+Hoje o objetivo é mostrar para você como montar uma pipeline CICG do absoluto zero,
+
+3
+00:00:14.840 --> 00:00:20.020
+utilizando todo o conhecimento que você adquire na formação DevOps Pro
+
+4
+00:00:20.020 --> 00:00:26.020
+para montar essa pipeline que você pode utilizar num ambiente de produção tranquilamente,
+
+5
+00:00:26.140 --> 00:00:29.900
+porque nós vamos seguir aqui as principais práticas de mercado.
+
+6
+00:00:30.040 --> 00:00:33.080
+Vamos executar testes na integração contínua,
+
+7
+00:00:33.160 --> 00:00:36.320
+nós vamos fazer deploy em um ambiente de homologação
+
+8
+00:00:36.320 --> 00:00:39.140
+ou um ambiente preliminar, vamos dizer assim.
+
+9
+00:00:39.600 --> 00:00:42.000
+Vamos executar testes end-to-end,
+
+10
+00:00:42.120 --> 00:00:44.800
+vamos executar testes de ponta a ponta
+
+11
+00:00:44.800 --> 00:00:47.620
+para garantir que essa
+
+12
+00:00:47.620 --> 00:00:53.860
+nova versão está atendendo aos requisitos para fazer deploy em produção e depois nós vamos
+
+13
+00:00:53.860 --> 00:00:59.860
+colocar esse cara para rodar no ambiente de produção. Então nós vamos utilizar aqui múltiplos
+
+14
+00:00:59.860 --> 00:01:07.800
+ambientes para executar a aplicação, vamos montar a pipeline utilizando os principais estágios
+
+15
+00:01:07.800 --> 00:01:11.200
+de verificação de tarefas de uma pipeline CI, CD
+
+16
+00:01:11.200 --> 00:01:14.040
+e tudo isso seguindo as boas práticas.
+
+17
+00:01:14.240 --> 00:01:18.000
+A gente vai fazer isso de forma modular, reaproveitável,
+
+18
+00:01:18.200 --> 00:01:21.580
+utilizando os principais recursos do GitHub Actions.
+
+19
+00:01:21.580 --> 00:01:27.840
+Então, se você quer aprender, cola aqui que essa aula está maneiríssima, certo?
+
+20
+00:01:28.000 --> 00:01:36.120
+Bom, vamos lá, pessoal. Vamos entender aqui primeiro o que a gente vai fazer e quais são os passos que a gente
+
+21
+00:01:36.120 --> 00:01:46.220
+vai executar aqui nessa aula, certo? Eu vou compartilhar aqui a minha tela beleza compartilhar aqui ok então aqui
+
+22
+00:01:46.220 --> 00:01:54.400
+com a tela já compartilhada aqui no caso que a gente vai fazer tá eu vou entrar
+
+23
+00:01:54.400 --> 00:02:00.220
+aqui tá eu vou mostrar primeiro pra você o diagrama de passo a passo que nós
+
+24
+00:02:00.220 --> 00:02:05.080
+vamos fazer aqui certo porque o objetivo o objetivo da Pipeline CICD,
+
+25
+00:02:05.200 --> 00:02:07.200
+só para a gente complementar aqui,
+
+26
+00:02:07.960 --> 00:02:11.200
+o que é uma Pipeline CICD?
+
+27
+00:02:11.300 --> 00:02:16.020
+A Pipeline CICD é uma automação que você vai criar
+
+28
+00:02:16.020 --> 00:02:21.340
+para fazer todo o processo de entrega da sua aplicação,
+
+29
+00:02:21.500 --> 00:02:24.920
+desde o commit do código até o deploy no ambiente.
+
+30
+00:02:25.500 --> 00:02:32.000
+Então, a Pip CI e CD vai começar no commit do código do desenvolvedor,
+
+31
+00:02:32.060 --> 00:02:37.560
+da desenvolvedora, e vai terminar com ele fazendo o deploy no ambiente.
+
+32
+00:02:37.560 --> 00:02:41.540
+Então, a pipeline de CI, que é a integração contínua,
+
+33
+00:02:41.980 --> 00:02:43.940
+ela vai fazer o quê?
+
+34
+00:02:44.020 --> 00:02:47.220
+Qual é o objetivo da pipeline de integração contínua, ela vai fazer o quê? Qual é o objetivo da pipeline de integração contínua?
+
+35
+00:02:47.580 --> 00:02:51.100
+Pegar um código novo, com novas features,
+
+36
+00:02:51.420 --> 00:02:55.220
+com correções de bugs, enfim, com novidades
+
+37
+00:02:55.220 --> 00:02:59.120
+para gerar uma nova versão de um novo produto
+
+38
+00:02:59.120 --> 00:03:04.800
+e incorporar esse código nesse projeto já existente,
+
+39
+00:03:04.900 --> 00:03:06.620
+nesse código que já existe.
+
+40
+00:03:07.120 --> 00:03:09.760
+E aí o objetivo da pipeline de CI
+
+41
+00:03:09.760 --> 00:03:15.460
+é fazer a garantia de que toda a qualidade necessária
+
+42
+00:03:15.460 --> 00:03:17.320
+para se gerar uma nova versão,
+
+43
+00:03:17.720 --> 00:03:19.720
+ela está sendo obedecida.
+
+44
+00:03:19.860 --> 00:03:22.680
+Eu vou pegar essas alterações de código
+
+45
+00:03:22.680 --> 00:03:28.320
+e verificar se está comprometendo a qualidade ou não do meu projeto.
+
+46
+00:03:28.480 --> 00:03:35.000
+Então, eu vou executar testes, análise de vulnerabilidade, vou verificar se meu código está compilando.
+
+47
+00:03:35.000 --> 00:03:39.220
+Tudo isso que é necessário para garantir uma nova release, uma nova versão.
+
+48
+00:03:39.740 --> 00:03:45.200
+E aí, já com a release criada, com essa nova versão criada,
+
+49
+00:03:48.980 --> 00:03:49.160
+eu vou fazer o deploy dessa aplicação no ambiente.
+
+50
+00:03:53.100 --> 00:03:57.860
+Eu posso fazer a automação para fazer o deploy direto num ambiente de homologação, de teste, por aí vai,
+
+51
+00:03:57.980 --> 00:04:01.520
+e deixar quieto, fazer o processo de deploy em produção
+
+52
+00:04:01.520 --> 00:04:03.140
+de forma manual.
+
+53
+00:04:03.560 --> 00:04:07.240
+Mas não é a maneira mais eficiente de fazer deploy
+
+54
+00:04:07.240 --> 00:04:09.280
+no seu ambiente de produção.
+
+55
+00:04:09.540 --> 00:04:12.040
+O ideal é que você faça automatizado também.
+
+56
+00:04:12.580 --> 00:04:16.980
+E aí, para isso, você precisa também garantir a qualidade
+
+57
+00:04:16.980 --> 00:04:22.780
+dessa aplicação no ambiente que está sendo executado.
+
+58
+00:04:22.780 --> 00:04:26.040
+Então, você vai fazer o deploy aqui em
+
+59
+00:04:26.040 --> 00:04:27.940
+homologação, fazer os testes
+
+60
+00:04:27.940 --> 00:04:30.140
+necessários nesse ambiente que deve
+
+61
+00:04:30.140 --> 00:04:31.860
+ser o mais próximo
+
+62
+00:04:31.860 --> 00:04:33.780
+possível ao de produção
+
+63
+00:04:33.780 --> 00:04:36.260
+e aí você, com tudo certo,
+
+64
+00:04:36.360 --> 00:04:38.020
+vai fazer aqui o deploy no
+
+65
+00:04:38.020 --> 00:04:40.660
+ambiente de produção. Então, basicamente,
+
+66
+00:04:41.040 --> 00:04:42.080
+essa é a função
+
+67
+00:04:42.080 --> 00:04:43.840
+da pipeline de CICD.
+
+68
+00:04:44.220 --> 00:04:46.300
+E é isso que a gente vai fazer aqui hoje.
+
+69
+00:04:46.640 --> 00:04:51.180
+Então, aqui, vamos só voltar no nosso diagrama
+
+70
+00:04:51.180 --> 00:04:55.540
+para entender quais são as etapas que a gente vai executar nesse projeto.
+
+71
+00:04:55.920 --> 00:05:00.340
+A primeira etapa é a criação da pipeline de integração contínua.
+
+72
+00:05:00.340 --> 00:05:05.760
+Eu sempre falo para vocês que se você vai começar a criar uma pipeline,
+
+73
+00:05:06.000 --> 00:05:11.020
+você está começando, você quer já entregar um valor rápido no seu projeto,
+
+74
+00:05:11.180 --> 00:05:18.180
+começa pela pipeline de CI, porque normalmente é uma pipeline que é mais simples de implementar,
+
+75
+00:05:18.240 --> 00:05:20.920
+porque você está criando ali uma nova versão da aplicação,
+
+76
+00:05:20.920 --> 00:05:26.300
+você está criando uma nova release e ela não tem muito impacto no ambiente de produção
+
+77
+00:05:26.300 --> 00:05:33.500
+que você não tá fazendo depois direto ali em produção em um ambiente então começa pela
+
+78
+00:05:33.500 --> 00:05:42.620
+integração contínua certo a Fabrício mais cara é no meu trabalho não tem todas essas etapas aqui que
+
+79
+00:05:42.620 --> 00:05:45.720
+você tá mostrando e tal beleza vocêleza, você está pegando aqui
+
+80
+00:05:45.720 --> 00:05:48.020
+um fluxo completo, você está pegando
+
+81
+00:05:48.020 --> 00:05:49.480
+aqui uma pipeline completa.
+
+82
+00:05:49.840 --> 00:05:52.020
+Não tem como implementar tudo isso de uma
+
+83
+00:05:52.020 --> 00:05:54.120
+vez? Cara, analisa
+
+84
+00:05:54.120 --> 00:05:56.280
+as etapas que você consegue implementar
+
+85
+00:05:56.280 --> 00:05:57.380
+nesse momento,
+
+86
+00:05:57.780 --> 00:05:59.740
+amadurece o processo de
+
+87
+00:05:59.740 --> 00:06:01.800
+entrega e o processo de release
+
+88
+00:06:01.800 --> 00:06:03.900
+na empresa, otimiza o
+
+89
+00:06:03.900 --> 00:06:05.360
+processo, revisa,
+
+90
+00:06:05.940 --> 00:06:11.140
+coloca as etapas de segurança também e aí você inclui aqui na pipeline.
+
+91
+00:06:11.380 --> 00:06:13.520
+O importante é você começar.
+
+92
+00:06:13.800 --> 00:06:18.400
+Você precisa começar de um ponto e, é claro, ir depois evoluindo.
+
+93
+00:06:18.400 --> 00:06:22.400
+Então, o que a gente vai fazer aqui na integração contínua?
+
+94
+00:06:23.240 --> 00:06:28.760
+Primeiro, nós vamos fazer o build a gente vai garantir que o
+
+95
+00:06:28.760 --> 00:06:37.520
+projeto ele tá compilando na primeira coisa que você tem que verificar se você vai fazer o depósito
+
+96
+00:06:37.520 --> 00:06:48.340
+de uma aplicação em um ambiente é verificar se esse código compila ele não ele não compila, cara, já está errado, você não vai nem continuar o processo de criação de uma release,
+
+97
+00:06:48.500 --> 00:06:51.080
+porque não está compilando, certo?
+
+98
+00:06:51.940 --> 00:06:55.560
+Depois, nós vamos verificar aqui a parte de qualidade.
+
+99
+00:06:55.920 --> 00:06:59.520
+Então, nós vamos executar testes, fazer análise de código,
+
+100
+00:06:59.520 --> 00:07:04.680
+tudo que é necessário para garantir que a aplicação não só compila,
+
+101
+00:07:01.880 --> 00:07:03.940
+que é necessário para garantir que a aplicação não só
+
+102
+00:07:03.940 --> 00:07:05.620
+compila, mas ela
+
+103
+00:07:05.620 --> 00:07:07.480
+está funcionando, seguindo
+
+104
+00:07:07.480 --> 00:07:09.760
+os padrões de
+
+105
+00:07:09.760 --> 00:07:11.480
+qualidade que a gente
+
+106
+00:07:11.480 --> 00:07:14.080
+especificou. Se os testes de unidade
+
+107
+00:07:14.080 --> 00:07:15.440
+estão funcionando,
+
+108
+00:07:15.920 --> 00:07:17.040
+se está tendo
+
+109
+00:07:17.040 --> 00:07:19.980
+o teste de integração está funcionando
+
+110
+00:07:19.980 --> 00:07:21.720
+também, se eu consigo integrar
+
+111
+00:07:21.720 --> 00:07:23.260
+com serviços externos,
+
+112
+00:07:23.680 --> 00:07:26.100
+análise de código, verificar se
+
+113
+00:07:26.100 --> 00:07:27.620
+está ali obedecendo
+
+114
+00:07:27.620 --> 00:07:29.920
+os padrões de qualidade
+
+115
+00:07:29.920 --> 00:07:32.100
+de código, para isso a gente vai utilizar
+
+116
+00:07:32.100 --> 00:07:33.500
+aqui o Sonar Cube.
+
+117
+00:07:34.180 --> 00:07:35.920
+Então, aqui
+
+118
+00:07:35.920 --> 00:07:38.040
+a gente vai passar por essa etapa
+
+119
+00:07:38.040 --> 00:07:40.000
+de teste e QA
+
+120
+00:07:40.000 --> 00:07:42.200
+para garantir essa qualidade.
+
+121
+00:07:42.660 --> 00:07:44.160
+Beleza? Depois
+
+122
+00:07:44.160 --> 00:07:48.940
+passou, está tudo certo, está com o nível de qualidade correto.
+
+123
+00:07:49.360 --> 00:07:50.080
+O que eu vou fazer?
+
+124
+00:07:50.240 --> 00:07:54.340
+Eu vou fazer aqui a criação da minha release.
+
+125
+00:07:54.520 --> 00:07:59.800
+Eu vou fazer todo o processo que vai garantir a criação dessa minha nova versão.
+
+126
+00:08:00.380 --> 00:08:08.660
+Mas não vou deixar de verificar a qualidade também, porque, no caso, eu vou verificar se eu tenho...
+
+127
+00:08:08.660 --> 00:08:12.780
+se todos os padrões que eu determinei de qualidade
+
+128
+00:08:12.780 --> 00:08:16.560
+para o meu arquivo Dockerfile vão ser seguidos.
+
+129
+00:08:16.860 --> 00:08:23.100
+Aqui, no caso, a gente vai trabalhar com um projeto com Docker e Kubernetes.
+
+130
+00:08:23.760 --> 00:08:29.120
+Vou fazer aqui a verificação de qualidade também na minha imagem
+
+131
+00:08:29.120 --> 00:08:36.200
+ver se tem alguma vulnerabilidade tudo mais e aí sim eu vou subir aqui esse projeto do docker
+
+132
+00:08:36.200 --> 00:08:46.720
+o meu docker regis que aí a partir desse momento aqui eu tenho uma crise criada, certo? E aí depois a gente vai fazer o processo de entrega contínua,
+
+133
+00:08:46.960 --> 00:08:49.640
+onde eu vou pegar essa minha nova release,
+
+134
+00:08:49.740 --> 00:08:51.420
+essa nova imagem que eu criei,
+
+135
+00:08:51.800 --> 00:08:55.320
+vou fazer o deploy aqui no ambiente de homologação,
+
+136
+00:08:56.120 --> 00:08:58.840
+vou executar aqui os testes necessários
+
+137
+00:08:58.840 --> 00:09:03.320
+para verificar também a qualidade da aplicação e do ambiente,
+
+138
+00:09:03.320 --> 00:09:05.400
+ver se está atendendo os requisitos,
+
+139
+00:09:05.580 --> 00:09:08.060
+para colocar depois em produção.
+
+140
+00:09:08.340 --> 00:09:10.380
+Então, é isso aqui que a gente vai fazer.
+
+141
+00:09:11.060 --> 00:09:20.500
+Galera, eu não vou entrar aqui em pontos de detalhes técnicos do GitHub e do GitHub Actions,
+
+142
+00:09:20.620 --> 00:09:23.160
+porque isso tem lá na formação DevOps Pro.
+
+143
+00:09:23.700 --> 00:09:26.260
+Eu vou falar aqui os tópicos da formação
+
+144
+00:09:26.260 --> 00:09:28.120
+DevOps Pro para você acessar,
+
+145
+00:09:28.420 --> 00:09:30.240
+mas o objetivo aqui é realmente
+
+146
+00:09:30.240 --> 00:09:32.300
+montar essa
+
+147
+00:09:32.300 --> 00:09:34.080
+pipeline. Então, eu
+
+148
+00:09:34.080 --> 00:09:36.200
+entendo que você ou já assistiu
+
+149
+00:09:36.200 --> 00:09:38.200
+às aulas ou tem um conhecimento já
+
+150
+00:09:38.200 --> 00:09:39.820
+preliminar de GitHub
+
+151
+00:09:39.820 --> 00:09:42.040
+e de GitHub Actions,
+
+152
+00:09:42.160 --> 00:09:44.220
+certo? Eu já dei aqui um
+
+153
+00:09:44.220 --> 00:09:48.660
+spoiler, soltei aqui um spoiler sobre como a gente vai trabalhar aqui,
+
+154
+00:09:49.160 --> 00:09:52.440
+no caso, trabalhando com Docker e com Kubernetes.
+
+155
+00:09:53.240 --> 00:09:57.180
+Então, eu tenho alguns requisitos também de ambiente aqui
+
+156
+00:09:57.180 --> 00:09:58.280
+que eu preciso criar.
+
+157
+00:09:58.720 --> 00:10:00.880
+Para montar aqui esse projeto,
+
+158
+00:10:01.000 --> 00:10:03.840
+para a gente montar aqui essa automação,
+
+159
+00:10:04.060 --> 00:10:07.720
+é importante o seguinte, você tem que ter aqui
+
+160
+00:10:07.720 --> 00:10:11.100
+alguns recursos criados.
+
+161
+00:10:11.300 --> 00:10:16.160
+Eu, no caso aqui, todo o meu ambiente está sendo criado no Azure,
+
+162
+00:10:16.420 --> 00:10:21.240
+mas você pode fazer aqui a criação desse ambiente em qualquer lugar.
+
+163
+00:10:21.400 --> 00:10:27.520
+Você pode criar no Azure, você pode criar na AWS, você pode criar no Google, você pode criar
+
+164
+00:10:27.520 --> 00:10:31.760
+on-premise, você pode ter o seu self-runner utilizando
+
+165
+00:10:31.760 --> 00:10:35.720
+o GitHub Actions, você pode ter na DigitalOcean,
+
+166
+00:10:35.840 --> 00:10:39.260
+não tem problema nenhum. O importante é que você tenha
+
+167
+00:10:39.260 --> 00:10:43.100
+um cluster Kubernetes, que é onde a gente vai trabalhar aqui
+
+168
+00:10:43.100 --> 00:10:46.240
+para fazer o deploy da aplicação.
+
+169
+00:10:47.240 --> 00:10:51.900
+Você vai utilizar um Docker HASH, no caso aqui eu vou utilizar o Docker Hub,
+
+170
+00:10:52.300 --> 00:10:57.440
+e é importante ter também o SonarQube sendo executado.
+
+171
+00:10:57.440 --> 00:11:02.520
+Você pode utilizar o SonarQube como serviço de plataforma,
+
+172
+00:11:02.740 --> 00:11:09.720
+utilizando o Sonar kill be cloud ou você pode montar também é um
+
+173
+00:11:09.720 --> 00:11:27.920
+servidor com o sonar kill be rodando eu no caso aqui eu tenho táê cadê eu tenho uma vm eu tenho uma máquina virtual que está
+
+174
+00:11:27.920 --> 00:11:35.520
+rodando aqui o o sonar cube certo inclusive já tá aqui você pode é
+
+175
+00:11:35.520 --> 00:11:50.680
+acessar criar esse servidor certo ou você pode utilizar o sonar cube cloud beleza então vamos lá deixa eu agora voltar aqui e o projeto que a gente
+
+176
+00:11:50.680 --> 00:12:00.340
+vai utilizar é um projeto escrito em dotnet em c sharp certo que é uma aplicação de review de filmes
+
+177
+00:12:00.340 --> 00:12:05.580
+certo a gente vai subir essa aplicação n Nela, deixa eu abrir ela aqui.
+
+178
+00:12:06.080 --> 00:12:08.280
+Nela aqui, eu tenho...
+
+179
+00:12:08.280 --> 00:12:10.100
+Deixa eu fazer um zoom aqui.
+
+180
+00:12:10.600 --> 00:12:15.780
+Mas nessa aplicação, eu tenho aqui os três testes que nós vamos utilizar.
+
+181
+00:12:15.780 --> 00:12:21.080
+O teste de unidade, o teste de integração e o teste end-to-end.
+
+182
+00:12:21.320 --> 00:12:25.780
+Aqui, no caso, esse teste end-to-end, ele está sendo utilizado aqui
+
+183
+00:12:25.780 --> 00:12:28.480
+o Selenium WebDriver.
+
+184
+00:12:28.840 --> 00:12:30.100
+Ah, mas pô Fabrício, eu uso
+
+185
+00:12:30.100 --> 00:12:31.640
+outra ferramenta de teste
+
+186
+00:12:31.640 --> 00:12:34.140
+end-to-end e tal. Não tem problema.
+
+187
+00:12:34.340 --> 00:12:36.040
+Aqui o importante é você entender
+
+188
+00:12:36.040 --> 00:12:38.240
+o conceito, como
+
+189
+00:12:38.240 --> 00:12:40.580
+você pode colocar a execução
+
+190
+00:12:40.580 --> 00:12:42.260
+de teste end-to-end na sua
+
+191
+00:12:42.260 --> 00:12:44.160
+pipeline. A
+
+192
+00:12:44.160 --> 00:12:46.920
+ferramenta que você vai estar utilizando aqui em end-to-end
+
+193
+00:12:46.920 --> 00:12:52.260
+é mais uma questão de mudança de comandos.
+
+194
+00:12:52.720 --> 00:12:55.360
+O importante é você entender aqui a estrutura
+
+195
+00:12:55.360 --> 00:12:58.140
+de como montar a sua pipeline.
+
+196
+00:12:58.720 --> 00:13:03.280
+Aqui nós temos um teste de unidade e um teste de integração.
+
+197
+00:13:04.020 --> 00:13:08.120
+Aqui, no caso, eu só tenho um teste de unidade e um teste de integração. Aqui, no caso, eu só tenho um teste de unidade e um teste de integração,
+
+198
+00:13:08.280 --> 00:13:11.520
+porque essa aplicação aqui é muito mais demonstrativa.
+
+199
+00:13:11.640 --> 00:13:15.520
+É claro que aqui o teu teste de unidade vai ser muito maior.
+
+200
+00:13:15.720 --> 00:13:22.180
+Você vai ter vários casos de testes aqui de unidade e integração, a mesma coisa.
+
+201
+00:13:23.020 --> 00:13:25.780
+Mas como aqui a ideia é demonstrar o processo,
+
+202
+00:13:26.340 --> 00:13:32.480
+eu quero que você foque nas etapas de construção da pipeline.
+
+203
+00:13:32.800 --> 00:13:33.040
+Beleza?
+
+204
+00:13:33.160 --> 00:13:35.780
+Então, tem que ter aí um cluster Kubernetes,
+
+205
+00:13:36.280 --> 00:13:38.940
+você precisa ter o SonarKeyu rodando,
+
+206
+00:13:39.080 --> 00:13:40.580
+seja Cloud ou não,
+
+207
+00:13:41.200 --> 00:13:44.880
+e também ter um Docker Registry, certo?
+
+208
+00:13:44.880 --> 00:13:45.200
+No caso aqui, a gente vai utilizar o Docker Hub. Ok? Então, vamos lá. ou não e também ter um docker registry, certo?
+
+209
+00:13:48.680 --> 00:13:49.000
+No caso aqui, a gente vai utilizar o docker hub, ok?
+
+210
+00:13:49.680 --> 00:13:49.800
+Então, vamos lá.
+
+211
+00:13:53.320 --> 00:13:53.760
+Vamos para a criação aqui da nossa pipeline. Ok.
+

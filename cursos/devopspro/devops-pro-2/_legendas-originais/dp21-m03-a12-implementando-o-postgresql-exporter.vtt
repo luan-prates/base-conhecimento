@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:23.560
+Continuando aqui a nossa implementação, até agora nós conseguimos trabalhar com a criação das métricas da nossa aplicação web. Trabalhamos com o Sumari, com o Strogram, com o Gauge, com o Counter. Utilizamos a biblioteca do Prometheus para o Python para instrumentar a nossa aplicação web e criamos também algumas métricas
+
+2
+00:00:23.560 --> 00:00:38.690
+a mais, seguindo os requisitos do projeto. Então, nesse momento, a nossa aplicação web é monitorável. Nós conseguimos monitorá-la utilizando o Prometheus. Temos lá o endpoint e tudo mais.
+
+3
+00:00:38.690 --> 00:01:01.610
+Só que, como é que funciona a nossa aplicação web? A nossa aplicação web, ela tem aqui a parte web feita aqui em Python, certo? E eu também tenho o que? Eu tenho um banco de dados. Eu tenho aqui também um Postgre, o nosso database,
+
+4
+00:01:01.610 --> 00:01:31.540
+que é o PostgreSQL. E o que acontece? Esse cara, até esse momento, não é monitorável. Por quê? Porque eu não comecei a coletar as métricas desse banco de dados. Eu não consigo coletar ainda as métricas desse banco de dados. Então, a próxima fase do nosso desafio de instrumentação é justamente fazer
+
+5
+00:01:31.540 --> 00:01:49.260
+essa coleta de métricas do nosso banco de dados. Só que tem um detalhe muito importante. O Postgre, ele não implementa, por padrão, os endpoints do Prometheus. Ele não disponibiliza um endpoint barra metrics
+
+6
+00:01:49.260 --> 00:02:16.160
+para eu poder coletar as métricas do Postgre, isso não é nativo dele. Significa que eu não vou conseguir coletar as métricas do Postgre? De forma nenhuma eu consigo fazer isso, mas o que eu vou ter que fazer? Eu vou ter que adicionar aqui mais um recurso do Prometheus, que a gente já viu nas últimas aulas, que é o Exporter. O Exporter vai ser um processo intermediário entre
+
+7
+00:02:16.160 --> 00:02:31.160
+o PostgreSQL e o Prometheus então aqui ó eu vou ter esse exporter certo coletando aqui as métricas do Postgre e
+
+8
+00:02:31.160 --> 00:03:01.080
+Esse exporter ele vai disponibilizar um barra matrix para que o Prometheus colete ali as métricas. Então nesse cenário aqui nós vamos utilizar o exporter. Então casos como esse em que eu tenho um processo tem uma aplicação que não dá suporte nativo ao Prometheus ali disponibilizando o barra matrix eu vou utilizar um exporter. Então PostgreSQL, MongoDB,
+
+9
+00:03:01.080 --> 00:03:26.140
+Summit, Hub, Jenkins, todos esses casos que não tem esse endpoint você vai utilizar um exporter e eu quero mostrar aqui para você na documentação do próprio Prometheus aqui algumas opções que você tem aqui disponíveis de exporters. Se a gente olhar aqui eu tenho vários exporters hoje disponíveis. Deixa eu dar um zoom aqui maior.
+
+10
+00:03:26.140 --> 00:03:44.600
+para vocês conseguirem ver. Então aqui ó eu tenho o exporter para Elasticsearch, eu tenho um exporter aqui para MongoDB, eu tenho para MySQL, OpenTSDB, mas não é só para banco de dados, aqui é específico para banco de dados, eu tenho aqui ó relacionados
+
+11
+00:03:44.600 --> 00:04:12.330
+Então aqui ele mostra para mim aqui também algumas ferramentas de storage que eu consigo ter um exporter. Eu posso colocar aqui para Jenkins, para Jira, para Bitbucket. Tem aqui outros serviços de FinOps, o AWS Cost Exporter, o Azure Cost Exporter, o Kubernetes Cost Exporter. Tem diversas ferramentas aqui disponíveis. Eu tenho aqui o Akamai e Alibaba.
+
+12
+00:04:12.330 --> 00:04:28.730
+e por aí vai. Então, putz cara, você quer monitorar ali um serviço e ele não tem disponibilizado esse endpoint, o barra matrix lá para coletar as métricas. Entra aqui na documentação do Prometheus
+
+13
+00:04:28.730 --> 00:04:49.050
+e verifica se tem já um exporter implementado. Ou na comunidade. Procura lá no GitHub se já existe um projeto para fazer essa coleta. Pô, Fabrício, não tem. Aí você pode implementar. No caso aqui, a gente não vai cobrir no escopo do curso a criação de um exporter.
+
+14
+00:04:49.050 --> 00:05:12.440
+mas é relativamente simples de fazer. E cara, sinceramente, você provavelmente não vai precisar fazer, a não ser que o seu cenário seja muito específico, certo? Então vamos seguir aqui, agora, o nosso próximo desafio no Tech Commerce. Deixa eu abrir aqui, no caso, deixa eu abrir aqui o nosso documento, aqui ó.
+
+15
+00:05:12.440 --> 00:05:36.500
+o Oxigri Exporter. Deixa eu só colocar ele aqui, que vai ficar mais fácil de visualizar. Colocar ele aqui, já definido no Notion, onde vai ficar. No caso, vai ficar disponível aí para vocês na plataforma, aqui o desafio. Então aqui ó, é a nossa próxima fase do desafio de instrumentação. A primeira,
+
+16
+00:05:36.500 --> 00:06:02.790
+A gente já concluiu que foi a parte de exposição das métricas e instrumentação da nossa aplicação. E agora a gente tem aqui a parte de visibilidade do banco de dados. E aí tem todo o contexto, a evolução do problema. Após implementar com sucesso as métricas de aplicação com counter, Gauss e Instagram, você recebe uma nova demanda crítica aqui da Sarah, que é a nossa CTO do TechCommerce. Ela falou aqui,
+
+17
+00:06:02.790 --> 00:06:23.310
+Parabéns pelas métricas da aplicação, agora temos visibilidade da aplicação em Flash, mas ainda estamos no escuro sobre o Postgre, que é o que a gente falou agora. Putz, o Postgre tá rodando, mas a gente não tem ali as métricas dele. Quando a aplicação fica lenta, não sabemos se é o código Python ou o banco de dados. Cenário comum, né? Isso aí...
+
+18
+00:06:23.310 --> 00:06:38.320
+acontece com a gente com uma certa frequência. A gente não sabe se é a aplicação, não sabe se é o banco de dados. Como é que eu faço para saber realmente onde está o problema? Instrumentando, tendo ali as métricas de todas as pontas da aplicação e do banco de dados.
+
+19
+00:06:38.320 --> 00:07:07.880
+O João, Product Manager, falou aqui, ó, as métricas do carrinho são fantásticas, mas eu quero entender, quando o usuário adiciona um produto, o que acontece no banco? Quantas inserções são feitas? Como isso afeta o cash? Então eu tenho aqui alguns desafios relacionados à parte técnica e ao negócio também, que, cara, o banco de dados, a falta de visibilidade do banco de dados, faz com que a gente acabe não enxergando. E aí, o diagnóstico atual, nós temos aqui as métricas da aplicação.
+
+20
+00:07:07.880 --> 00:07:26.040
+o eCommerce Cart Editions Total, que foi o que a gente implementou, o eCommerce Errors Total, o eCommerce Active Sessions também, para ver as sessões ativas, e o eCommerce Request Duration Seconds, para ter o tempo de resposta HTTP. E o que está faltando?
+
+21
+00:07:26.040 --> 00:07:44.060
+as métricas do banco, que é justamente o Cache Performance, que é o Hit Ration por tabela, o QProductsRapid versus o OrderItems. Aqui eu vou saber exatamente a quantidade de chamadas que eu faço, a performance nas chamadas, nas minhas tabelas.
+
+22
+00:07:44.060 --> 00:08:02.740
+as operações de CRUD, o INSERT e o UPDATE e a correlação entre eles diretamente. Quando eu adiciono um item no carrinho, quando eu faço a adição no carrinho, eu tenho um INSERT também na tabela de pedidos, de itens de pedido. Eu preciso ter essa visibilidade.
+
+23
+00:08:02.740 --> 00:08:28.290
+o impacto aqui no cache e também os padrões de acesso. Então, para isso, eu preciso ter aqui implementado o PostgreExporter. E o PostgreExporter vai funcionar da mesma forma que eu coloquei aqui no diagrama. Eu vou ter aqui o Exporter capturando aqui do meu banco de dados as métricas e eu vou expor eles aqui para o Prometheus.
+
+24
+00:08:28.290 --> 00:08:53.520
+Beleza? E aí aqui embaixo, cara, eu tenho aqui as métricas que a gente vai trabalhar, que a gente vai utilizar aqui. Aí eu tenho aqui as métricas do PromQR, né? Eu tenho aqui as queries, mas aqui o importante nem é a parte de comandos em si, as consultas do PromQR, exatamente. O importante agora é expor essas métricas. Eu só quero saber agora
+
+25
+00:08:53.520 --> 00:09:06.090
+se eu consigo consultar essas métricas utilizando o exporter, ok? É isso que a gente vai implementar agora. As consultas, pronqueria e tudo mais a gente vai ver no próximo capítulo.
+

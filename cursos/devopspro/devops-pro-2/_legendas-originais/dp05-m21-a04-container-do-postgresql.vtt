@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.040
+Bom, então agora vamos criar aqui os containers.
+
+2
+00:00:03.520 --> 00:00:05.100
+Começar a criar os containers.
+
+3
+00:00:05.280 --> 00:00:11.700
+Como eu disse, primeiro eu vou criar aqui o container do PostgreSQL.
+
+4
+00:00:12.440 --> 00:00:18.940
+Mas esse cara, o container do PostgreSQL, ele vai trabalhar com volume.
+
+5
+00:00:18.940 --> 00:00:27.520
+Eu vou mapear aqui um storage no diretório lá do meu container do Postgre para não perder as informações.
+
+6
+00:00:27.520 --> 00:00:31.980
+Então, antes de criar aqui o container, eu vou criar o volume.
+
+7
+00:00:32.240 --> 00:00:39.080
+Eu posso trabalhar com o volume do tipo bind mount, onde eu pego aqui o diretório da minha máquina
+
+8
+00:00:39.080 --> 00:00:45.700
+e vinculo no container, ou eu posso trabalhar criando um volume gerenciado no docker
+
+9
+00:00:45.700 --> 00:00:51.100
+como eu estou trabalhando aqui no ambiente 100% linux apesar de estar
+
+10
+00:00:51.100 --> 00:00:57.040
+utilizando aqui o windows com o wsr eu instalei aqui o docker direto no wsr
+
+11
+00:00:57.040 --> 00:01:01.300
+eu não teria problema não teria dificuldade aqui em utilizar o bind mount
+
+12
+00:01:01.300 --> 00:01:05.400
+porque eu não vou ter aquela comunicação de rede caso estivesse
+
+13
+00:01:05.400 --> 00:01:11.640
+utilizando ali um diretório Windows e tal mas eu não vou fazer isso aqui tá eu não vou fazer isso
+
+14
+00:01:11.640 --> 00:01:17.160
+eu vou trabalhar com gerenciado de qualquer forma porque eu não quero mapear um diretório aqui e
+
+15
+00:01:17.160 --> 00:01:21.960
+tem que me preocupar com gerenciamento de repente deletar sem querer eu não quero isso vou trabalhar
+
+16
+00:01:21.960 --> 00:01:27.940
+com gerenciado pelo Docker então para isso eu vou vir aqui, docker-volume-ls, listar aqui os volumes
+
+17
+00:01:27.940 --> 00:01:31.200
+Aqui eu não tenho nenhum que eu deixei aqui criado
+
+18
+00:01:31.200 --> 00:01:42.100
+Eu vou criar aqui com o docker-volume-create o volume kubenews-underscore-vol
+
+19
+00:01:42.100 --> 00:01:51.160
+Executo aqui, beleza, vou vou listar tá lá criado né ele tá criado aqui no meus diretórios
+
+20
+00:01:51.160 --> 00:01:57.700
+aqui no diretório gerenciado pelo doc então agora eu vou utilizar esse volume no meu container e
+
+21
+00:01:57.700 --> 00:02:13.280
+para isso eu vou criar o meu container aqui no caso como eu tô rodando uma aplicação no ambiente local, eu vou desenvolver, no caso aqui a gente vai trabalhar com, a gente está estudando a criação de containers,
+
+22
+00:02:13.280 --> 00:02:26.000
+eu vou criar esse container do Postgre aqui, esse carinha, com um port bind, fazendo com que eu consiga acessar diretamente aqui o postgree
+
+23
+00:02:26.000 --> 00:02:31.840
+também da minha máquina, utilizando ali o debiver ou outro client de postgree.
+
+24
+00:02:32.300 --> 00:02:38.160
+Mas você pode, no caso aí também, não fazer aqui o publish, não fazer o port bind,
+
+25
+00:02:38.160 --> 00:02:40.900
+porque quem vai acessar é a aplicação.
+
+26
+00:02:41.180 --> 00:02:44.700
+Mas, se você está desenvolvendo, se você está testando a aplicação,
+
+27
+00:02:45.240 --> 00:02:49.140
+recomendo que você faça para você fazer ali as consultas SQL e tal,
+
+28
+00:02:49.240 --> 00:02:51.300
+utilizar a ferramenta que você gosta para isso.
+
+29
+00:02:51.880 --> 00:02:53.860
+Então, no caso aqui, eu vou fazer.
+
+30
+00:02:54.300 --> 00:02:55.140
+Então, vamos lá.
+
+31
+00:02:55.880 --> 00:02:59.060
+Comando aqui para criação, docker container run,
+
+32
+00:02:59.540 --> 00:03:03.340
+menos d para ele executar em background esse container,
+
+33
+00:03:03.620 --> 00:03:07.860
+menos p para fazer aqui o publish, o bind de porta.
+
+34
+00:03:08.400 --> 00:03:13.260
+A porta do Postgre é a 5, 4, 3, 2.
+
+35
+00:03:13.720 --> 00:03:20.460
+Então, eu vou utilizar aqui na minha máquina 5, 4, 3, 2 também, para ele funcionar como se tivesse localhost.
+
+36
+00:03:20.460 --> 00:03:27.200
+Vou colocar aqui a 5, 4, 3, 2 2 que é a porta do container e agora como eu vou
+
+37
+00:03:27.200 --> 00:03:32.480
+trabalhar com outros containers se conectando a esse container
+
+38
+00:03:32.480 --> 00:03:38.180
+eu preciso especificar o nome eu preciso especificar aqui o name desse container
+
+39
+00:03:38.180 --> 00:03:49.580
+para poder fazer a resolução na rede baseado no nome e não por IP, porque já falei ali no capítulo de Docker Network que não é uma boa prática.
+
+40
+00:03:49.580 --> 00:03:54.580
+Então, aqui eu vou botar kubenews underscore db.
+
+41
+00:03:55.900 --> 00:03:56.380
+Certo?
+
+42
+00:03:56.900 --> 00:03:57.340
+Beleza.
+
+43
+00:03:57.620 --> 00:03:58.640
+Especifiquei aqui.
+
+44
+00:03:59.380 --> 00:04:03.980
+Vou colocar agora as variáveis de ambiente de configuração desse container.
+
+45
+00:04:04.420 --> 00:04:07.800
+Onde é que eu sei disso? Quais são essas configurações?
+
+46
+00:04:08.200 --> 00:04:11.860
+Eu busco aqui na imagem, no Docker Hub, eu tenho lá
+
+47
+00:04:11.860 --> 00:04:16.420
+documentado post-gri, no caso post-gri-s,
+
+48
+00:04:16.560 --> 00:04:20.120
+que é o SQL, e aqui embaixo, cadê,
+
+49
+00:04:20.120 --> 00:04:24.060
+cadê, cadê, cadê, cadê, aqui, eu tenho as variáveis
+
+50
+00:04:24.060 --> 00:04:25.820
+de ambiente que vão ser utilizadas.
+
+51
+00:04:26.140 --> 00:04:28.360
+Eu vou até copiar aqui para ficar mais fácil, né?
+
+52
+00:04:28.440 --> 00:04:30.760
+Para eu não fazer cagadinha.
+
+53
+00:04:31.160 --> 00:04:33.760
+Então, aqui eu vou colocar postGrid password.
+
+54
+00:04:34.240 --> 00:04:37.380
+Aí eu insiro aqui PG123.
+
+55
+00:04:37.800 --> 00:04:41.940
+Vou passar aqui o próximo que vai ser o user, certo?
+
+56
+00:04:42.340 --> 00:04:43.460
+Vou botar aqui o user.
+
+57
+00:04:45.560 --> 00:04:47.760
+Que aí, no caso, eu vou colocar kubenews,
+
+58
+00:04:48.160 --> 00:04:50.040
+vai ser o nome aqui do meu usuário.
+
+59
+00:04:50.360 --> 00:04:51.960
+Vou passar aqui o próximo,
+
+60
+00:04:52.100 --> 00:04:53.640
+a próxima variável de ambiente,
+
+61
+00:04:54.100 --> 00:04:56.040
+que vai ser aqui o postgdb,
+
+62
+00:04:56.160 --> 00:04:57.620
+que eu também vou colocar,
+
+63
+00:04:57.800 --> 00:04:59.820
+opa, que eu também vou colocar
+
+64
+00:04:59.820 --> 00:05:02.300
+kubenews,
+
+65
+00:05:02.300 --> 00:05:04.380
+dessa forma aqui. Então, passei
+
+66
+00:05:04.380 --> 00:05:17.200
+aqui os parâmetros, passei aqui o usuário, a senha e aqui também o database inicial, o database que vai ser criado assim que eu executar a criação do container.
+
+67
+00:05:25.860 --> 00:05:25.940
+eu preciso vincular esse cara na network aqui que eu criei,
+
+68
+00:05:29.820 --> 00:05:30.060
+na network que foi criada lá o kubenews.net,
+
+69
+00:05:34.140 --> 00:05:34.640
+para poder fazer com que eu conecte esses containers, certo?
+
+70
+00:05:39.380 --> 00:05:39.560
+Eu poderia utilizar o comando docker network connect,
+
+71
+00:05:42.320 --> 00:05:45.860
+colocar ali a rede, colocar o id do container, mas, putz, eu já estou executando, eu quero vincular esse cara,
+
+72
+00:05:45.860 --> 00:05:53.540
+eu vou já inserir aqui direto, vem aqui, network, e aí, putz, deixa eu confirmar aqui o nome,
+
+73
+00:05:53.620 --> 00:06:02.220
+que agora já me deu branco, docker network ls, aqui ó, kubenews net, é isso mesmo, coloco aqui,
+
+74
+00:06:09.940 --> 00:06:10.320
+net, é isso mesmo, coloco aqui, beleza. Já conectei ele na rede que foi criada lá do tipo read. E agora,
+
+75
+00:06:29.900 --> 00:06:39.320
+que eu especifiquei a network, eu vou mapear aqui o volume, eu criei, o kubenews vol. Eu posso fazer com o "-v", ou posso botar o mount. Vamos botar aqui o mount, vamos botar aqui o caminho mais completo, complexo, sei lá. Vou
+
+76
+00:06:39.320 --> 00:06:49.520
+colocar aqui então o type como volume, você pode fazer com o "-v", não tem problema nenhum, eu vou colocar aqui com o Mount mesmo,
+
+77
+00:06:49.520 --> 00:07:01.140
+e aí eu vou especificar aqui o SANS, sendo o kubenewsVol, e o Target, que vai ser o diretório lá do container que eu vou mapear,
+
+78
+00:07:02.000 --> 00:07:02.840
+que eu vou mapear, vai ser o barra var
+
+79
+00:07:02.840 --> 00:07:05.620
+barra lib
+
+80
+00:07:05.620 --> 00:07:07.920
+barra
+
+81
+00:07:07.920 --> 00:07:09.440
+postgri
+
+82
+00:07:09.440 --> 00:07:11.160
+sql
+
+83
+00:07:11.160 --> 00:07:13.720
+barra data. Vai ser
+
+84
+00:07:13.720 --> 00:07:15.380
+esse carinha aqui.
+
+85
+00:07:15.760 --> 00:07:18.140
+Se você quisesse colocar ali com menos v,
+
+86
+00:07:18.500 --> 00:07:20.120
+você faria como? Menos v,
+
+87
+00:07:20.540 --> 00:07:21.860
+colocando aqui o nome,
+
+88
+00:07:22.180 --> 00:07:23.740
+e colocando aqui
+
+89
+00:07:23.740 --> 00:07:26.540
+o volume que estaria no target
+
+90
+00:07:26.540 --> 00:07:30.440
+Você pode fazer dessa forma aqui
+
+91
+00:07:30.440 --> 00:07:33.800
+Ou dessa forma aqui
+
+92
+00:07:33.800 --> 00:07:36.220
+Eu vou manter aqui com o mount
+
+93
+00:07:36.220 --> 00:07:38.500
+Beleza, especifiquei
+
+94
+00:07:38.500 --> 00:07:41.980
+Agora eu vou colocar aqui o nome da imagem
+
+95
+00:07:41.980 --> 00:07:47.440
+Que vai ser a imagem post-ri sql e aí eu posso
+
+96
+00:07:47.440 --> 00:07:51.820
+escolher uma tag dessas aqui para poder trabalhar
+
+97
+00:07:51.820 --> 00:08:03.160
+no caso eu vou utilizar aqui postgri s e eu vou colocar a 12.17 executo como eu
+
+98
+00:08:03.160 --> 00:08:09.660
+não tenho aqui a imagem local ele vai baixar a imagem e vai executar aqui para
+
+99
+00:08:09.660 --> 00:08:16.680
+mim vai criar e o container para mim assim que ele baixar aqui a imagem foi lá eu viro aqui agora
+
+100
+00:08:16.680 --> 00:08:26.340
+docker container ls opa ls tá lá rodando eu posso agora também fazer um teste no caso aqui, vou utilizar o
+
+101
+00:08:26.340 --> 00:08:26.840
+debiver
+
+102
+00:08:26.840 --> 00:08:29.280
+verifico aqui
+
+103
+00:08:29.280 --> 00:08:31.060
+se tá tudo certo
+
+104
+00:08:31.060 --> 00:08:34.360
+aqui no caso
+
+105
+00:08:34.360 --> 00:08:36.040
+eu fecho aqui
+
+106
+00:08:36.040 --> 00:08:37.160
+eu já tenho aqui
+
+107
+00:08:37.160 --> 00:08:40.560
+a configuração, vou até excluir
+
+108
+00:08:40.560 --> 00:08:42.260
+a gente fazer aqui do zero
+
+109
+00:08:42.260 --> 00:08:44.340
+vou criar a conexão com o post.jsql
+
+110
+00:08:45.060 --> 00:08:45.780
+no caso aqui localhost mesmo porque eu fiz o port bind excluir, a gente fazia aqui do zero. Vou criar a conexão com o post.gsql.
+
+111
+00:08:47.860 --> 00:08:48.260
+No caso aqui, localhost mesmo,
+
+112
+00:08:49.700 --> 00:08:50.120
+porque eu fiz o port bind.
+
+113
+00:08:51.960 --> 00:08:53.960
+Vou colocar aqui, no caso, o banco de dados é o kubenews.
+
+114
+00:08:54.760 --> 00:08:55.920
+O usuário
+
+115
+00:08:55.920 --> 00:08:57.960
+vai ser também aqui, ó, kubenews.
+
+116
+00:09:00.220 --> 00:09:01.520
+E aqui, a senha,
+
+117
+00:09:01.940 --> 00:09:03.960
+a senha vai ser, a senha
+
+118
+00:09:03.960 --> 00:09:09.440
+que eu coloquei, que foi PG123, certo?
+
+119
+00:09:09.560 --> 00:09:10.940
+Vamos fazer o teste de conexão.
+
+120
+00:09:11.280 --> 00:09:16.140
+Olha lá, conectou, concluí, está aqui, o banco de dados criado, beleza.
+
+121
+00:09:16.900 --> 00:09:27.440
+Tabela, o resto vai ser criado ali conforme eu for executar a aplicação. Então, próximo passo aqui, que era criar o banco de dados
+
+122
+00:09:27.440 --> 00:09:32.040
+com o diretório aqui mapeado, vinculado à Network Bridge,
+
+123
+00:09:32.360 --> 00:09:32.820
+está feito.
+
+124
+00:09:32.920 --> 00:09:34.720
+Agora, vamos executar a aplicação.
+

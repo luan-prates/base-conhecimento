@@ -151,3 +151,11 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 1 aulas
+
+**Comece por estas:**
+
+- [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 08:32, 6 menções

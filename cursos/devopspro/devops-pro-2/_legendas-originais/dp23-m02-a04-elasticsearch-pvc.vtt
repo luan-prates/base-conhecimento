@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:02.160 --> 00:00:06.340
+Fala pessoal, bem-vindos a mais uma aula. Na nossa aula passada,
+
+2
+00:00:06.340 --> 00:00:08.640
+nós fizemos o deploy do nosso cluster QuickStart,
+
+3
+00:00:08.840 --> 00:00:11.480
+justamente dos recursos do Elasticsearch e Kibana,
+
+4
+00:00:11.560 --> 00:00:14.220
+e validamos o acesso em todos eles. Então,
+
+5
+00:00:14.260 --> 00:00:18.300
+conseguimos fazer alguns curl commands com as APIs do Elasticsearch,
+
+6
+00:00:18.380 --> 00:00:20.200
+utilizando o kubectl port-forward.
+
+7
+00:00:21.210 --> 00:00:25.290
+E no caso do Kibana, nós fizemos uma abordagem um pouquinho mais desafiadora,
+
+8
+00:00:25.310 --> 00:00:27.950
+que implementamos uma lógica de ingress utilizando o
+
+9
+00:00:27.950 --> 00:00:29.590
+nosso K3D em nosso ambiente local,
+
+10
+00:00:29.830 --> 00:00:33.370
+utilizando como auxílio o /etc/hosts para conseguir fazer isso.
+
+11
+00:00:33.730 --> 00:00:36.350
+Então, conseguimos acessar a nossa UI do Kibana
+
+12
+00:00:36.350 --> 00:00:38.210
+e até mesmo conseguimos interagir com
+
+13
+00:00:38.210 --> 00:00:40.910
+o nosso cluster de Elasticsearch a partir do
+
+14
+00:00:40.910 --> 00:00:44.330
+Kibana para validar toda essa conectividade. Perfeito.
+
+15
+00:00:44.960 --> 00:00:47.680
+Então, agora a gente pode estar se perguntando, então, legal, Guilherme,
+
+16
+00:00:47.720 --> 00:00:49.760
+meu ambiente está pronto, quais são os próximos passos?
+
+17
+00:00:50.400 --> 00:00:51.880
+Então, não exatamente.
+
+18
+00:00:52.810 --> 00:00:53.990
+A gente tem aqui um Quick Start,
+
+19
+00:00:54.190 --> 00:00:57.970
+mas isso ainda não é o ideal para a gente considerar
+
+20
+00:00:57.970 --> 00:01:02.890
+que nós temos um ambiente pronto para receber dados de observabilidade, pronto, tá bom?
+
+21
+00:01:03.710 --> 00:01:06.490
+Primeiramente, vamos começar com o ponto principal dessa aula,
+
+22
+00:01:06.590 --> 00:01:09.470
+que seria a questão de Persistent Volume Claims,
+
+23
+00:01:09.470 --> 00:01:13.030
+que é justamente a persistência dos nossos dados, tá bom?
+
+24
+00:01:13.110 --> 00:01:14.750
+Se vocês forem ver no nosso template,
+
+25
+00:01:14.930 --> 00:01:18.850
+a gente não definiu em lugar nenhum essa questão de Persistent Volume Claims.
+
+26
+00:01:18.850 --> 00:01:21.630
+Então, como é que isso aí funciona no Operator do ECK?
+
+27
+00:01:22.390 --> 00:01:26.050
+Para isso, a gente pode ir nas configurações oficiais, tá bom?
+
+28
+00:01:26.890 --> 00:01:30.150
+Elasticsearch Configuration. Aqui a gente tem configurações básicas,
+
+29
+00:01:30.150 --> 00:01:33.630
+até mesmo configurações avançadas que a gente pode utilizar para customizar
+
+30
+00:01:33.630 --> 00:01:36.510
+o nosso deploy do Elasticsearch utilizando o ECK.
+
+31
+00:01:36.710 --> 00:01:41.990
+Mas o ponto principal da nossa aula aqui é focar em Volume Claims Templates, tá bom?
+
+32
+00:01:42.660 --> 00:01:47.000
+Então vamos vir aqui, e aqui a gente começa entendendo o seguinte. Por padrão,
+
+33
+00:01:47.260 --> 00:01:51.940
+o operator cria um Persistent Volume Claim no seu storage class padrão,
+
+34
+00:01:52.200 --> 00:01:56.520
+com a capacidade de apenas 1GB para cada um dos pods de Elasticsearch,
+
+35
+00:01:56.580 --> 00:01:58.160
+justamente para prevenir data loss.
+
+36
+00:01:59.020 --> 00:02:03.030
+Porém... No ambiente produtivo, 1 giga para um data node,
+
+37
+00:02:03.150 --> 00:02:05.950
+por exemplo, está longe de ser nosso ambiente ideal,
+
+38
+00:02:06.150 --> 00:02:08.130
+está longe de ser nossa capacidade ideal.
+
+39
+00:02:08.410 --> 00:02:11.510
+E vamos supor que em um ambiente complexo de Kubernetes,
+
+40
+00:02:11.910 --> 00:02:15.650
+você ainda possa ter diversas opções de storage class para você selecionar.
+
+41
+00:02:15.710 --> 00:02:18.070
+Então você tem um storage class, por exemplo,
+
+42
+00:02:18.070 --> 00:02:20.210
+com provisionamento de armazenamento local,
+
+43
+00:02:20.210 --> 00:02:23.690
+como é o caso aqui do K3D que eu vou estar mostrando para vocês em mais detalhes.
+
+44
+00:02:23.870 --> 00:02:25.590
+Mas você também pode ter, por exemplo,
+
+45
+00:02:25.670 --> 00:02:28.990
+utilizar os recursos da cloud, como anexar EBS na AWS,
+
+46
+00:02:29.190 --> 00:02:31.350
+diretamente no seu cluster. Então,
+
+47
+00:02:31.390 --> 00:02:33.330
+você vai ter um storage class para SSD,
+
+48
+00:02:33.650 --> 00:02:37.950
+você vai ter um storage class para discos magnéticos. Então,
+
+49
+00:02:38.010 --> 00:02:41.350
+é muito interessante e é muito comum que você tenha diversos
+
+50
+00:02:41.350 --> 00:02:45.710
+storage classes e que você queira definir diferentes storage classes para diferentes,
+
+51
+00:02:45.870 --> 00:02:47.190
+Por exemplo, tipos de nodes.
+
+52
+00:02:48.140 --> 00:02:51.020
+Voltando para a analogia dos data tiers, o nó hot,
+
+53
+00:02:51.380 --> 00:02:55.060
+então todos os meus pods que estão vinculados ao nó hot,
+
+54
+00:02:55.080 --> 00:02:56.240
+eu gostaria de, por exemplo,
+
+55
+00:02:56.240 --> 00:03:01.080
+atacar ele a um StorageClass vinculado a discos de SSD. Mas, por exemplo,
+
+56
+00:03:01.160 --> 00:03:03.400
+os meus nós não fazem sentido,
+
+57
+00:03:03.480 --> 00:03:06.160
+então eu gostaria de ter a flexibilidade de ir no meu
+
+58
+00:03:06.160 --> 00:03:11.180
+manifesto e poder atachar eles a um StorageClass com discos magnéticos.
+
+59
+00:03:11.560 --> 00:03:15.280
+Então, como é que eu configuro isso, Guilherme, aqui no nosso ambiente?
+
+60
+00:03:16.060 --> 00:03:20.220
+Então, para isso, a gente tem o nosso VolumeClaimTemplates,
+
+61
+00:03:20.280 --> 00:03:23.460
+que é justamente uma opção ali dentro do nosso YAML,
+
+62
+00:03:23.520 --> 00:03:27.240
+onde a gente pode setar exatamente que tipo de storage,
+
+63
+00:03:27.360 --> 00:03:29.760
+a quantidade de storage que nós gostaríamos de utilizar,
+
+64
+00:03:29.960 --> 00:03:33.760
+tá bom? É importante sempre manter o nome ElasticsearchData,
+
+65
+00:03:33.920 --> 00:03:37.900
+tá bom? Para o nome desse VolumeClaimTemplate,
+
+66
+00:03:38.080 --> 00:03:42.100
+porque o ElasticsearchData é exatamente o nome que está mapeado
+
+67
+00:03:46.120 --> 00:03:47.560
+de índices, de charts,
+
+68
+00:03:47.800 --> 00:03:52.160
+o path onde o Elasticsearch vai armazenar efetivamente esses dados dentro do pod.
+
+69
+00:03:52.380 --> 00:03:55.400
+Então, é justamente esse nome que está associado com esse path.
+
+70
+00:03:55.540 --> 00:03:58.480
+Então, é importante que isso não seja modificado, tá bom?
+
+71
+00:03:58.520 --> 00:04:01.100
+Ele que está associado com o volume mount referente ao data path.
+
+72
+00:04:02.040 --> 00:04:07.720
+Então, perfeito. Como é que eu posso fazer isso para o nosso exemplo atual? Então, bora lá.
+
+73
+00:04:08.720 --> 00:04:11.180
+Primeiramente, vamos tentar entender de novo o nosso exemplo atual.
+
+74
+00:04:11.560 --> 00:04:13.100
+A gente tem aqui esse YAML,
+
+75
+00:04:13.160 --> 00:04:15.860
+correto? Eu já deixei aqui comentado algumas coisas,
+
+76
+00:04:16.060 --> 00:04:17.540
+mas vamos explorar um pouquinho mais.
+
+77
+00:04:17.880 --> 00:04:23.640
+Eu falei para vocês que são criados alguns PersistentVolumes automaticamente.
+
+78
+00:04:23.860 --> 00:04:29.600
+Vamos checar se isso é realmente verdade? Primeira coisa, qctl get storage class.
+
+79
+00:04:31.540 --> 00:04:35.520
+Se a gente vem aqui no nosso StorageClass do nosso cluster Kubernetes,
+
+80
+00:04:35.860 --> 00:04:38.580
+com K3D ele faz o deploy de um Storage
+
+81
+00:04:38.580 --> 00:04:44.550
+Class automaticamente que utiliza o Rancher Local Path Provisioner. Como isso funciona?
+
+82
+00:04:44.810 --> 00:04:48.190
+Ele vai armazenar isso utilizando os diretórios dos
+
+83
+00:04:48.190 --> 00:04:50.950
+próprios hosts ali dos nossos Kubernetes,
+
+84
+00:04:51.290 --> 00:04:53.890
+só que ele vai fazer uma abstração para você,
+
+85
+00:04:53.950 --> 00:04:57.710
+para que você possa utilizar esses host gears como se fossem,
+
+86
+00:04:57.710 --> 00:05:01.230
+por exemplo, discos prontos para uso.
+
+87
+00:05:01.490 --> 00:05:03.750
+Então ele vai criar essa camada de abstração para que nós
+
+88
+00:05:03.750 --> 00:05:07.170
+possamos utilizá-lo da mesma forma como se comportaria,
+
+89
+00:05:07.210 --> 00:05:10.070
+por exemplo, um StorageClass GBS rodando no EKS.
+
+90
+00:05:10.730 --> 00:05:14.910
+Então isso é muito útil, principalmente para esses deploys aqui de forma local.
+
+91
+00:05:15.590 --> 00:05:17.810
+Então isso aqui já é deployado automaticamente quando a
+
+92
+00:05:17.810 --> 00:05:19.270
+gente cria o nosso cluster com K3D.
+
+93
+00:05:19.970 --> 00:05:23.110
+Legal, então a gente já tem um StorageClass definido e ele é o nosso padrão.
+
+94
+00:05:23.790 --> 00:05:28.230
+Então vamos ver se o nosso operador realmente acabou criando os nossos PVCs,
+
+95
+00:05:28.270 --> 00:05:31.350
+então a gente pode checar isso com kubectl get pvc.
+
+96
+00:05:32.630 --> 00:05:36.550
+Vendo aqui, a gente vai realmente ver que três PVCs foram criados,
+
+97
+00:05:36.550 --> 00:05:38.590
+um para cada um dos pods que foram criados,
+
+98
+00:05:38.630 --> 00:05:41.690
+e você vai ver que a capacidade deles é justamente de 1 GB,
+
+99
+00:05:41.870 --> 00:05:44.990
+exatamente como descrito na nossa documentação.
+
+100
+00:05:45.730 --> 00:05:50.010
+Só que isso, como eu mencionei anteriormente, está longe do cenário ideal.
+
+101
+00:05:50.050 --> 00:05:51.590
+e se eu quisesse aumentar, por exemplo,
+
+102
+00:05:51.630 --> 00:05:54.730
+a quantidade de disco que precise ser utilizado?
+
+103
+00:05:55.300 --> 00:06:00.600
+A gente pode vir aqui e adicionar aqui no nosso campo Volume Clean Templates.
+
+104
+00:06:01.740 --> 00:06:03.880
+definir um nome que tem que ser o ElasticsearchData,
+
+105
+00:06:03.940 --> 00:06:05.140
+como eu mencionei anteriormente,
+
+106
+00:06:05.240 --> 00:06:07.960
+aqui o Axis Mode a gente vai colocar ReadWriteOnce,
+
+107
+00:06:08.180 --> 00:06:11.660
+e aqui a gente vai definir, embaixo de recursos,
+
+108
+00:06:12.020 --> 00:06:14.920
+exatamente a capacidade que nós vamos alocar para
+
+109
+00:06:14.920 --> 00:06:17.340
+cada um dos pods que forem criados.
+
+110
+00:06:17.380 --> 00:06:19.420
+Então, lembrando que essa setting aqui,
+
+111
+00:06:19.520 --> 00:06:22.360
+ela vai ser aplicada para cada um dos pods. Então,
+
+112
+00:06:22.400 --> 00:06:27.080
+se você definiu quatro pods, vão ser criados quatro Persistent Volume Clients, um para cada um dos pods.
+
+113
+00:06:29.170 --> 00:06:32.830
+O Elasticsearch é um deploy stateful, tá bom? Então,
+
+114
+00:06:32.950 --> 00:06:36.030
+o estado de cada um dos pods individualmente
+
+115
+00:06:36.030 --> 00:06:39.230
+precisa ser tratado realmente de forma separada,
+
+116
+00:06:39.230 --> 00:06:42.030
+eles não funcionam como um deployment regular. Então,
+
+117
+00:06:42.070 --> 00:06:47.770
+por isso que nesse contexto o PVC é taxado individualmente para cada um desses pods, tá bom? Então,
+
+118
+00:06:47.810 --> 00:06:52.170
+deixem isso em mente que conforme maior a quantidade de nós,
+
+119
+00:06:52.250 --> 00:06:55.410
+maior vai ser a quantidade de PVCs criados aqui no seu ambiente.
+
+120
+00:06:56.110 --> 00:06:58.510
+Aqui no caso, como a gente está trabalhando de forma local,
+
+121
+00:06:58.650 --> 00:07:00.170
+eu não vou citar um valor muito grande,
+
+122
+00:07:00.350 --> 00:07:02.190
+tá bom? Para exemplificar,
+
+123
+00:07:02.310 --> 00:07:07.060
+mas a gente pode fazer aqui um teste com esse recurso aqui.
+
+124
+00:07:07.700 --> 00:07:09.860
+Provavelmente a gente vai tomar um erro inicial.
+
+125
+00:07:10.640 --> 00:07:12.180
+É bem esperado, tá bom?
+
+126
+00:07:14.270 --> 00:07:16.210
+Perfeito, justamente porque é o seguinte,
+
+127
+00:07:16.270 --> 00:07:21.510
+esse meu volume claim aqui, ele só
+
+128
+00:07:22.430 --> 00:07:25.390
+vai me permitir fazer essa expansão de volume.
+
+129
+00:07:26.200 --> 00:07:30.020
+caso o meu storage class permitisse isso. E no meu caso,
+
+130
+00:07:30.180 --> 00:07:33.580
+ele não permite, tá bom? Então, é esperado esse erro.
+
+131
+00:07:33.640 --> 00:07:37.580
+Então, para eu fazer efetivamente essa mudança aqui nesse contexto,
+
+132
+00:07:37.820 --> 00:07:40.520
+eu teria que primeiramente matar o meu cluster atual.
+
+133
+00:07:41.830 --> 00:07:44.090
+Eu estou escrevendo só K porque eu criei um alias,
+
+134
+00:07:44.150 --> 00:07:45.710
+tá bom? Toda vez que eu escrevo K,
+
+135
+00:07:45.850 --> 00:07:51.810
+ele escreve kubectl, tudo bem? Então, eu vou colocar aqui kdelete -f
+
+136
+00:07:52.450 --> 00:07:54.170
+quickstart.
+
+137
+00:07:56.560 --> 00:08:00.420
+Vou fazer a mesma coisa aqui para o Kibana, nesse caso, tá bom?
+
+138
+00:08:01.280 --> 00:08:02.760
+O Kibana QuickStart.
+
+139
+00:08:04.460 --> 00:08:07.520
+E vou recriar aqui o meu recurso,
+
+140
+00:08:07.520 --> 00:08:12.000
+mas agora com o meu Persistent Volume Client definido como 5 GB.
+
+141
+00:08:12.300 --> 00:08:16.400
+Então se a gente fizer um kubectl apply -f
+
+142
+00:08:17.710 --> 00:08:21.090
+quickstart, a gente vai criar o nosso cluster aqui novamente.
+
+143
+00:08:21.530 --> 00:08:25.510
+Eu já vou começar também a fazer o deploy do meu Kibana QuickStart, perfeito?
+
+144
+00:08:26.560 --> 00:08:28.020
+Então se eu fizer aqui...
+
+145
+00:08:28.880 --> 00:08:31.420
+Só para mostrar para vocês que
+
+146
+00:08:35.830 --> 00:08:37.750
+aqui no meu
+
+147
+00:08:38.420 --> 00:08:42.860
+ZSHRC, eu tenho alguns alias aqui, está vendo?
+
+148
+00:08:43.280 --> 00:08:45.760
+Que eu criei para otimizar esse meu processo.
+
+149
+00:08:45.880 --> 00:08:48.960
+Então, toda vez que eu chamo K, ele vai responder como kubectl.
+
+150
+00:08:50.140 --> 00:08:52.140
+KGP vai ser kubectl get pods.
+
+151
+00:08:53.710 --> 00:08:56.090
+A KGPW vai ser Cube CTL Get Pods Watch.
+
+152
+00:08:56.250 --> 00:08:58.790
+Então eu criei alguns desses alias aqui para facilitar
+
+153
+00:08:58.790 --> 00:09:00.450
+a minha vida aqui no dia a dia,
+
+154
+00:09:00.490 --> 00:09:02.510
+tá? Então se vocês me verem, por exemplo, rodando isso daqui,
+
+155
+00:09:02.690 --> 00:09:06.530
+é justamente um Cube CTL Get Pods por debaixo dos panos, tá bom?
+
+156
+00:09:07.250 --> 00:09:11.510
+Então eu vou rodar aqui um Cube CTL Get Pods Watch para ver aqui e
+
+157
+00:09:11.510 --> 00:09:13.890
+monitorar aqui como vai ser o deploy do meu
+
+158
+00:09:13.890 --> 00:09:16.030
+ambiente com essas mudanças que foram feitas.
+
+159
+00:09:16.670 --> 00:09:18.410
+Então vamos aguardar um pouco.
+
+160
+00:09:19.560 --> 00:09:21.740
+Para ver se ele vai aplicar essa mudança com o
+
+161
+00:09:21.740 --> 00:09:23.780
+meu novo Persistent Volume Claim para os meus pods.
+
+162
+00:09:24.340 --> 00:09:28.760
+Parece que os clusters de Elasticsearch estão rodando agora com sucesso.
+
+163
+00:09:29.920 --> 00:09:32.040
+Vamos ver se o meu Kibana também já está rodando.
+
+164
+00:09:32.040 --> 00:09:34.380
+Ele ainda não está rodando definitivamente.
+
+165
+00:09:34.380 --> 00:09:39.130
+O Redness Probe dele ainda está... Perfeito, agora foi. Então, legal.
+
+166
+00:09:39.790 --> 00:09:44.550
+Como é um novo cluster, ele tem uma nova senha também. Então... Opa,
+
+167
+00:09:46.090 --> 00:09:47.130
+perdão.
+
+168
+00:09:51.970 --> 00:09:53.190
+Então, vamos ver aqui.
+
+169
+00:09:54.120 --> 00:09:57.850
+A gente vai precisar pegar a senha novamente. Tá bom?
+
+170
+00:09:58.370 --> 00:10:00.270
+E aqui eu vou dar um echo password.
+
+171
+00:10:09.140 --> 00:10:11.300
+Aqui com a minha nova senha que foi criada.
+
+172
+00:10:12.250 --> 00:10:13.610
+Então, se
+
+173
+00:10:14.700 --> 00:10:18.680
+eu tentar acessar agora a minha URL do Kibana, você vai ver que ele teve um logout.
+
+174
+00:10:19.600 --> 00:10:21.980
+Perfeito. E agora eu vou usar com a minha nova senha.
+
+175
+00:10:23.240 --> 00:10:26.160
+E aqui eu já consigo acessar meu cluster normalmente. Legal?
+
+176
+00:10:26.980 --> 00:10:30.080
+Mas olha que legal. A gente vai fazer duas verificações aqui agora.
+
+177
+00:10:30.560 --> 00:10:33.620
+A primeira verificação vai ser aqui nos nossos PVCs.
+
+178
+00:10:33.740 --> 00:10:35.720
+Então se eu der um kubectl get pvc,
+
+179
+00:10:35.900 --> 00:10:40.270
+agora eu posso ver que meus três PVCs foram criados com 5 gigas,
+
+180
+00:10:40.270 --> 00:10:42.910
+obedecendo exatamente as regras definidas no meu YAML.
+
+181
+00:10:43.230 --> 00:10:46.330
+Mas uma outra forma também de validar isso é
+
+182
+00:10:46.330 --> 00:10:49.670
+você vir aqui na própria API do Elasticsearch,
+
+183
+00:10:49.850 --> 00:10:53.650
+você pode fazer isso via curl, pode fazer isso via kibana,
+
+184
+00:10:53.790 --> 00:10:56.510
+e rodar um catch allocation. Deixa
+
+185
+00:11:00.830 --> 00:11:02.150
+eu colocar aqui um
+
+186
+00:11:03.010 --> 00:11:04.610
+traço V.
+
+187
+00:11:11.560 --> 00:11:16.340
+Perfeito, aqui na verdade ele está me mostrando o valor total da minha VM, perdão,
+
+188
+00:11:16.340 --> 00:11:21.660
+porque nesse caso aqui a minha VM não está configurada com XFS, ou seja,
+
+189
+00:11:21.680 --> 00:11:27.440
+não tem um sistema de cotas individual para cada um dos meus pods, tá bom?
+
+190
+00:11:27.480 --> 00:11:31.600
+Então ele vai estar mostrando de uma maneira geral, então perdão sobre isso, mas
+
+191
+00:11:32.240 --> 00:11:37.880
+aqui fica de maneira clara que agora o meu novo capacity agora é de 5 GB por PVC. Tá bom?
+
+192
+00:11:38.740 --> 00:11:40.800
+Era isso que eu tinha aqui para essa aula.
+
+193
+00:11:40.880 --> 00:11:44.760
+Você pode agora configurar o seu PVC da forma como você bem entender,
+
+194
+00:11:44.940 --> 00:11:49.800
+tá bom? Conforme for melhor para o seu caso de uso. E aguardo vocês na próxima aula.
+

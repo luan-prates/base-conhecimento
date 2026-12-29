@@ -1,0 +1,514 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.520
+Show de bola! Então vamos falar aqui de configuração de aplicação.
+
+2
+00:00:03.740 --> 00:00:09.240
+Normalmente, quando a gente coloca uma aplicação para ser executada no ambiente,
+
+3
+00:00:09.460 --> 00:00:15.180
+eu preciso de alguns parâmetros para fazer essa aplicação funcionar.
+
+4
+00:00:15.520 --> 00:00:19.360
+É uma connection string, uma string de conexão com banco de dados,
+
+5
+00:00:19.720 --> 00:00:27.020
+o endereço de um serviço que eu vou acessar externamente, o token muitas vezes para autenticar
+
+6
+00:00:27.020 --> 00:00:34.460
+com esse serviço externo, com esse outro micro serviço e uma boa prática é você utilizar
+
+7
+00:00:34.460 --> 00:00:42.380
+variáveis de ambiente para fazer essa configuração. São variáveis que você vai definir na sua
+
+8
+00:00:42.380 --> 00:00:46.320
+aplicação e que você vai especificar isso no momento de configurar,
+
+9
+00:00:46.400 --> 00:00:48.700
+no momento de setup da aplicação.
+
+10
+00:00:48.700 --> 00:00:54.060
+Eu espero que você não faça isso direto no código.
+
+11
+00:00:54.220 --> 00:00:57.220
+Coloque lá os parâmetros no código. Por quê?
+
+12
+00:00:57.380 --> 00:01:02.700
+Primeiro que você pode estar colocando ali dados sensíveis de acesso a um banco de dados,
+
+13
+00:01:02.760 --> 00:01:06.540
+a um serviço externo no código, onde qualquer pessoa pode ver.
+
+14
+00:01:06.900 --> 00:01:15.400
+Fora o trabalho de você ter que sempre recompilar, reconstruir aquela aplicação para colocar para rodar no ambiente.
+
+15
+00:01:15.400 --> 00:01:26.900
+Então, normalmente a gente cria variáveis de ambiente e essas variáveis de ambiente também normalmente são definidas em arquivos texto quando a gente vai configurar
+
+16
+00:01:26.900 --> 00:01:32.540
+o nosso ambiente mas a gente vai ver aqui é outras abordagens que a gente pode fazer e como fazer isso
+
+17
+00:01:32.540 --> 00:01:38.720
+no kubernetes como exemplo eu tenho aqui uma aplicação que eu desenvolvi especialmente para
+
+18
+00:01:38.720 --> 00:01:45.540
+esse capítulo aqui para te ajudar a entender melhor sobre isso. O nome da aplicação é App Variáveis de Ambiente.
+
+19
+00:01:45.540 --> 00:01:49.460
+A minha imaginação não é muito boa para colocar nome de aplicações.
+
+20
+00:01:50.040 --> 00:01:54.720
+O link dele aqui no GitHub vai estar aqui embaixo, na plataforma.
+
+21
+00:01:55.340 --> 00:01:59.220
+E você pode fazer aqui um clone ou então fazer um fork,
+
+22
+00:01:59.320 --> 00:02:03.980
+caso você queira mexer direto na aplicação, mas você não vai precisar.
+
+23
+00:02:04.160 --> 00:02:07.580
+A gente só vai mexer realmente no arquivo de configuração.
+
+24
+00:02:07.960 --> 00:02:11.420
+Já tem a imagem de container pronta que você vai utilizar aqui.
+
+25
+00:02:11.760 --> 00:02:16.060
+Esse processo de construção a gente não vai falar aqui, certo?
+
+26
+00:02:16.520 --> 00:02:20.200
+Essa aplicação já está aqui na minha máquina local.
+
+27
+00:02:20.360 --> 00:02:21.160
+Já fiz um clone.
+
+28
+00:02:21.380 --> 00:02:22.980
+Eu vou abrir aqui o VS Code.
+
+29
+00:02:22.980 --> 00:02:28.760
+Essa aplicação é escrita em NodeJS e aí eu tô
+
+30
+00:02:28.760 --> 00:02:35.000
+utilizando aqui a forma do NodeJS de lidar com variáveis de ambiente com essa parte de
+
+31
+00:02:35.000 --> 00:02:46.540
+parametrização mas toda linguagem de programação né toda plataforma de desenvolvimento ela tem ali é um tópico na tem um recurso para isso para você
+
+32
+00:02:46.540 --> 00:02:53.320
+criar essas variáveis e configurar esses parâmetros aí você vai verificar ali no .net tem uma forma no
+
+33
+00:02:53.320 --> 00:03:00.820
+Java tem uma forma no Python no Go no PHP e por aí vai certo aqui essa aplicação é uma aplicação
+
+34
+00:03:00.820 --> 00:03:10.140
+muito simples é uma aplicação web certo que pega aqui três parâmetros de configuração que eu exibo aqui na tela.
+
+35
+00:03:10.280 --> 00:03:14.540
+O nome da aplicação, a versão da aplicação e o autor da aplicação.
+
+36
+00:03:14.540 --> 00:03:20.960
+E aí, eu capturo isso aqui com o app name, app version e o app autor.
+
+37
+00:03:21.740 --> 00:03:24.820
+Que vai ser aqui, no caso, o autor, certo?
+
+38
+00:03:29.480 --> 00:03:36.860
+o app autor que vai ser aqui no caso o autor certo a primeira forma que eu tenho de definir esses parâmetros aqui de configuração fora aqui no código que você não vai fazer é utilizar aqui
+
+39
+00:03:36.860 --> 00:03:45.440
+o nosso arquivo.env é um arquivo onde eu coloco aqui o nome das variáveis e defino aqui o valor.
+
+40
+00:03:45.760 --> 00:03:49.420
+Então, se eu quiser rodar aqui localmente na minha máquina,
+
+41
+00:03:49.420 --> 00:03:54.980
+eu posso pegar aqui e colocar, por exemplo, aplicação aula,
+
+42
+00:03:55.820 --> 00:03:59.520
+versão, vou botar aqui 1.5, só para ficar um pouco diferente,
+
+43
+00:04:00.060 --> 00:04:03.180
+e o autor eu vou botar Fabrício, certo?
+
+44
+00:04:03.520 --> 00:04:11.060
+Salvo aqui o arquivo e vou executar no ambiente da forma que eu executaria aqui normalmente, certo?
+
+45
+00:04:11.360 --> 00:04:15.800
+Venho aqui, coloco aqui um CRE e executo aqui, ó.
+
+46
+00:04:15.800 --> 00:04:18.480
+Ah não, deixa eu entrar aqui no diretório, né?
+
+47
+00:04:18.600 --> 00:04:21.580
+CRC, beleza, tá aqui na minha aplicação.
+
+48
+00:04:21.960 --> 00:04:25.720
+Se eu der um ls-a, está aqui o meu arquivo .env.
+
+49
+00:04:25.720 --> 00:04:30.760
+E aí eu executo aqui como eu executo uma aplicação em Node.
+
+50
+00:04:31.000 --> 00:04:32.740
+Baixo aqui as dependências.
+
+51
+00:04:32.940 --> 00:04:34.900
+npm install.
+
+52
+00:04:35.120 --> 00:04:36.700
+Para baixar aqui as dependências.
+
+53
+00:04:37.260 --> 00:04:41.180
+E depois eu executo aqui o Node server.js.
+
+54
+00:04:41.300 --> 00:04:44.080
+A aplicação vai estar rodando aqui na 3000.
+
+55
+00:04:44.640 --> 00:04:45.100
+Eu vou abrir aqui o browser. server.js, a aplicação vai estar rodando aqui na 3000, certo?
+
+56
+00:04:48.840 --> 00:04:48.880
+Eu vou abrir aqui o browser, certo?
+
+57
+00:04:58.200 --> 00:05:04.860
+E coloco aqui, localhost, boto aqui a porta 3000, e aí, beleza, está aqui a minha aplicação rodando. Aplicação aula 1.5, Fabrício, da mesma forma que eu especifiquei, certo?
+
+58
+00:05:05.280 --> 00:05:06.460
+Só que o que acontece?
+
+59
+00:05:06.620 --> 00:05:12.980
+Quando eu faço dessa forma aqui, utilizando o arquivo .env,
+
+60
+00:05:13.400 --> 00:05:17.300
+eu, beleza, consigo parametrizar da forma que eu quiser,
+
+61
+00:05:17.760 --> 00:05:20.560
+mas quando a gente trabalha em containers,
+
+62
+00:05:20.740 --> 00:05:22.740
+quando a gente trabalha com ambiente de containers,
+
+63
+00:05:23.100 --> 00:05:24.880
+o que acaba acontecendo aqui?
+
+64
+00:05:25.820 --> 00:05:32.720
+Eu tenho que me preocupar com um arquivo aqui de configuração e ou eu vou ter que toda vez
+
+65
+00:05:32.720 --> 00:05:40.160
+reconstruir essa imagem para cada ambiente na pegar e alterar o arquivo e reconstruir a imagem
+
+66
+00:05:40.160 --> 00:05:48.040
+para utilizar em um ambiente específico ou eu tenho que me preocupar em especificar um volume, se você já
+
+67
+00:05:48.040 --> 00:05:54.880
+conhece docker, já veio do curso de docker, eu tenho que pegar um arquivo e fazer um bind mount,
+
+68
+00:05:54.880 --> 00:06:02.020
+tenho que enfim vou ter que me preocupar com esse arquivo mapeado no meu container, isso acaba sendo
+
+69
+00:06:02.020 --> 00:06:06.140
+um esforço maior para mim, uma complexidade, uma falha de
+
+70
+00:06:06.140 --> 00:06:08.000
+segurança, porque eu estou trabalhando com
+
+71
+00:06:08.000 --> 00:06:09.900
+arquivo e esses dados sensíveis
+
+72
+00:06:09.900 --> 00:06:12.040
+vão estar aqui também.
+
+73
+00:06:12.680 --> 00:06:13.940
+Então, trabalhar com
+
+74
+00:06:13.940 --> 00:06:16.040
+arquivo de configuração para os
+
+75
+00:06:16.040 --> 00:06:17.920
+ambientes não é uma boa prática.
+
+76
+00:06:18.300 --> 00:06:19.840
+Inclusive, isso é
+
+77
+00:06:19.840 --> 00:06:22.440
+falado no 12 Factor Apps.
+
+78
+00:06:22.560 --> 00:06:24.240
+Para quem não conhece, o 12 Factor
+
+79
+00:06:24.240 --> 00:06:29.220
+Apps são as 12 principais práticas para se construir
+
+80
+00:06:29.220 --> 00:06:37.440
+aplicações baseadas em microserviços. E um dos fatores lá é justamente você fazer a configuração do seu ambiente
+
+81
+00:06:37.440 --> 00:06:46.160
+da maneira correta, sem utilizar arquivos aqui para isso, certo? Eu vou colocar o link também do Trial Factor Apps.
+
+82
+00:06:46.280 --> 00:06:49.600
+Vale a pena você dar uma estudada nos 12 fatores.
+
+83
+00:06:50.200 --> 00:06:51.220
+Ajuda bastante.
+
+84
+00:06:51.380 --> 00:06:56.600
+Você abre muita cabeça na hora de você pensar em desenvolver o seu software
+
+85
+00:06:56.600 --> 00:06:58.100
+e gerenciar o seu software.
+
+86
+00:06:58.100 --> 00:07:05.840
+E no Trial Factor Apps, ele define lá que a melhor prática para você trabalhar com variáveis de ambiente,
+
+87
+00:07:06.000 --> 00:07:10.380
+para você trabalhar aqui com a configuração da sua aplicação,
+
+88
+00:07:10.560 --> 00:07:14.720
+é utilizar o recurso de variáveis de ambiente do sistema operacional.
+
+89
+00:07:15.140 --> 00:07:24.460
+Aqui no Linux, eu vou limpar aqui e vou definir a minha variável de ambiente aqui no meu terminal,
+
+90
+00:07:24.580 --> 00:07:26.340
+para poder utilizar aqui
+
+91
+00:07:26.340 --> 00:07:28.600
+e executar a aplicação.
+
+92
+00:07:28.600 --> 00:07:34.120
+No Linux, para você visualizar as variáveis de ambiente, você pode colocar aqui o env,
+
+93
+00:07:34.420 --> 00:07:34.640
+certo?
+
+94
+00:07:34.700 --> 00:07:39.720
+Você vai ver todas as variáveis definidas aqui no seu terminal, certo?
+
+95
+00:07:40.360 --> 00:07:45.960
+E para você especificar uma variável de ambiente, é só você utilizar aqui o export.
+
+96
+00:07:46.400 --> 00:07:51.680
+E aí, eu vou definir aqui todas essas variáveis aqui que eu preciso.
+
+97
+00:07:51.880 --> 00:07:54.600
+Vou botar aqui o app name, certo?
+
+98
+00:07:55.440 --> 00:07:59.660
+Vou botar aqui aplicação aula.
+
+99
+00:08:00.400 --> 00:08:03.800
+E aí, eu vou botar aula, sei lá, env.
+
+100
+00:08:04.200 --> 00:08:07.720
+Vou botar aqui para ficar diferente, executo, beleza.
+
+101
+00:08:08.260 --> 00:08:18.540
+Vou pegar aqui o version, o app version, vou fazer aqui a mesma coisa, vou usar aqui o export, mesma coisa.
+
+102
+00:08:19.180 --> 00:08:23.140
+Defini aqui como 2.0, beleza.
+
+103
+00:08:30.620 --> 00:08:39.080
+como 2.0 beleza botar aqui também o export o app auto e aí eu vou mudar aqui pra veronês pra ficar diferentão certo e aí eu verifico com o env vamos ver se tá aqui a app name
+
+104
+00:08:39.080 --> 00:08:50.020
+aplicação app version 2.0 então tá aqui tá tudo aqui o que eu preciso então é agora se eu executar de novo
+
+105
+00:08:50.020 --> 00:08:57.940
+aplicação ela não vai pegar aqui do arquivo. Enviar pegada variável de ambiente e aí eu não preciso
+
+106
+00:08:57.940 --> 00:09:08.400
+me preocupar com arquivo bem ou mal essa variável ataque no ambiente então é mais difícil de pegar né então a gente consegue
+
+107
+00:09:08.400 --> 00:09:17.700
+trabalhar de uma forma melhor se eu ver aqui node server.js beleza lá porta 3000 se eu executar aqui
+
+108
+00:09:17.700 --> 00:09:25.920
+de novo a aplicação aqui 2.0 e aqui veronese Aqui eu acabei fazendo besteirinha.
+
+109
+00:09:27.040 --> 00:09:29.400
+Eu vou fazer aqui corretamente.
+
+110
+00:09:30.100 --> 00:09:31.140
+Deixa eu pegar aqui.
+
+111
+00:09:31.400 --> 00:09:32.600
+Aplicação aula env.
+
+112
+00:09:32.660 --> 00:09:34.420
+Eu tenho que botar aqui aspas.
+
+113
+00:09:35.120 --> 00:09:36.660
+Faz certo que dá certo.
+
+114
+00:09:38.600 --> 00:09:39.620
+Fala sério.
+
+115
+00:09:39.840 --> 00:09:41.780
+Vamos executar aqui de novo.
+
+116
+00:09:42.280 --> 00:09:43.920
+Agora ele vai pegar.
+
+117
+00:09:44.220 --> 00:09:44.720
+Beleza.
+
+118
+00:09:44.840 --> 00:09:46.440
+Pegou. Aplicação aula env 2.0 e o Verones. vamos executar aqui de novo aí agora ele vai pegar lá beleza pegou a aplicação
+
+119
+00:09:46.440 --> 00:09:53.920
+aulaenv 2.0 e o veronês legal então a gente tá agora trabalhando da maneira
+
+120
+00:09:53.920 --> 00:10:00.040
+correta né no nosso ambiente aqui mas pô tô rodando aqui no meu ambiente não tô
+
+121
+00:10:00.040 --> 00:10:06.180
+rodando no ambiente local eu quero agora entender como fazer isso no ambiente kubernetes
+
+122
+00:10:06.180 --> 00:10:11.820
+com o docker sozinho você já provavelmente sabe porque você assistiu
+
+123
+00:10:11.820 --> 00:10:16.680
+a aula de docker onde eu passo o "-e", na hora de executar o docker container run
+
+124
+00:10:16.680 --> 00:10:21.560
+mas no kubernetes não é da mesma forma porque a gente está falando do ambiente
+
+125
+00:10:21.560 --> 00:10:27.280
+muito mais complexo eu preciso definir isso no meu manifesto,
+
+126
+00:10:27.300 --> 00:10:31.520
+na hora de solicitar a execução da minha aplicação no ambiente Kubernetes.
+
+127
+00:10:31.600 --> 00:10:33.780
+E tem algumas formas de fazer isso.
+
+128
+00:10:34.220 --> 00:10:35.660
+E eu vou te mostrar isso agora.
+

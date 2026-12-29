@@ -1,0 +1,478 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Agora que a gente tem aqui o Cluster Kubernetes funcional, tá funcionando, a gente fez um teste aqui, fizemos o deploy e funcionou.
+
+2
+00:00:07.480 --> 00:00:10.560
+Vamos entender um pouquinho mais por debaixo dos panos.
+
+3
+00:00:10.940 --> 00:00:20.440
+Se a gente olhar aqui e executar o kubectl get namespace, você vai ver que eu tenho diversos namespaces aqui.
+
+4
+00:00:21.840 --> 00:00:23.640
+aqui. Esse do Tiguera e
+
+5
+00:00:23.640 --> 00:00:26.000
+Calico, o API Server e o
+
+6
+00:00:26.000 --> 00:00:28.080
+System, são referentes ao
+
+7
+00:00:28.080 --> 00:00:30.060
+próprio Calico, a instalação que a gente fez
+
+8
+00:00:30.060 --> 00:00:31.840
+aqui do CNI.
+
+9
+00:00:32.560 --> 00:00:33.900
+Mas, se a gente
+
+10
+00:00:33.900 --> 00:00:35.680
+vir aqui, Cube System
+
+11
+00:00:35.680 --> 00:00:37.840
+e executar Cube CTL
+
+12
+00:00:37.840 --> 00:00:39.620
+get all
+
+13
+00:00:39.620 --> 00:00:41.300
+menos n
+
+14
+00:00:41.300 --> 00:00:43.940
+Cube System, eu vou
+
+15
+00:00:43.940 --> 00:00:51.940
+conseguir ver os principais serviços, os principais processos para gerenciamento do cluster Kubernetes.
+
+16
+00:00:52.100 --> 00:01:06.340
+Aqui eu tenho o core DNS para resolução de nomes dentro do cluster Kubernetes, eu falo sobre isso nome do service, domínio do service. Eu tenho aqui o ETCD.
+
+17
+00:01:06.800 --> 00:01:13.300
+Então, você vê que o ETCD está sendo executado aqui no meu control plane.
+
+18
+00:01:13.540 --> 00:01:16.080
+No caso aqui, ele está rodando como um pod.
+
+19
+00:01:16.580 --> 00:01:18.000
+Eu tenho aqui o API server.
+
+20
+00:01:18.940 --> 00:01:20.800
+Eu tenho o controller manager.
+
+21
+00:01:21.240 --> 00:01:27.000
+Eu tenho o kubeproxy, que no caso aqui está sendo executado em cada uma das máquinas,
+
+22
+00:01:27.100 --> 00:01:38.560
+se a gente vir aqui, o getall-n-o-wide, você vai ver aqui que cada um desses pods,
+
+23
+00:01:38.780 --> 00:01:46.000
+deixa eu diminuir aqui um pouquinho para ficar melhor da gente enxergar mas você vai ver aqui ó que cada um desses pods
+
+24
+00:01:46.000 --> 00:01:52.360
+aqui do cubiprox estão sendo executados em máquinas diferentes cada um está sendo executado
+
+25
+00:01:52.360 --> 00:01:59.880
+em uma máquina eu tenho aqui ó o cubi schedule também e aqui eu tenho o deployment o dimon 7
+
+26
+00:01:59.880 --> 00:02:05.760
+que vai fazer o gerenciamento tudo isso eu falo no kubernetes aplicações então você consegue ver
+
+27
+00:02:05.760 --> 00:02:11.880
+aqui os processos sendo executados o cálculo também que a gente viu antes quando a gente
+
+28
+00:02:11.880 --> 00:02:19.440
+viu lá pelo name Space do cálculo agora vamos ver algumas configurações importantes aqui que
+
+29
+00:02:19.440 --> 00:02:26.240
+eu tenho na minha máquina não é no curso kubernetes, mas na máquina que executa o control plane.
+
+30
+00:02:26.720 --> 00:02:35.660
+Se você entrar aqui no diretório barra etc barra Kubernetes, eu tenho vários arquivos e diretórios
+
+31
+00:02:35.660 --> 00:02:39.360
+referentes à configuração do meu Cluster Kubernetes.
+
+32
+00:02:40.040 --> 00:02:46.860
+Aqui, admin.conf, por exemplo, é o meu arquivo de configuração do kubectl desse cluster.
+
+33
+00:02:46.860 --> 00:02:57.320
+Então, se a gente abrir aqui, cat admin.conf, eu tenho exatamente o arquivo que eu utilizei para configurar o meu kubectl.
+
+34
+00:02:57.460 --> 00:03:03.200
+Então, admin.conf é esse arquivo de configuração do kubectl.
+
+35
+00:03:06.900 --> 00:03:13.680
+arquivo de configuração do kubectl eu tenho o kubelet config também o arquivo de configuração para o kubelet se comunicar com o cluster kubernetes eu tenho o controller manager que
+
+36
+00:03:13.680 --> 00:03:19.980
+tem aqui o mesmo objetivo só que é o controller manager para ele se conectar com cluster eu tenho
+
+37
+00:03:19.980 --> 00:03:30.140
+aqui o scheduler que é para fazer a comunicação com do scheduler com o cluster kubernetes eu tenho aqui
+
+38
+00:03:30.140 --> 00:03:39.320
+também o diretório pki que são os certificados é onde tem aqui os certificados do cluster kubernetes
+
+39
+00:03:39.320 --> 00:03:49.500
+então aqui ó você vê todos os certificados e chaves do Cluster Kubernetes, o API Server com ETCD, o API Server com Kubelet, o API Server.
+
+40
+00:03:50.280 --> 00:03:56.120
+Eu tenho aqui a autoridade certificadora do Cluster Kubernetes, eu tenho aqui também do ETCD.
+
+41
+00:03:56.820 --> 00:04:02.480
+Então, tudo que é certificado do Cluster Kubernetes fica dentro desse diretório PKI.
+
+42
+00:04:02.660 --> 00:04:07.440
+A gente vai ver depois mais sobre certificados certo agora um
+
+43
+00:04:07.440 --> 00:04:16.020
+outro também muito importante é esse carinha aqui ó é esse diretório manifestes se eu entrar aqui no
+
+44
+00:04:16.020 --> 00:04:25.580
+diretório manifestes você vai ver que eu tenho aqui ó alguns arquivos eAML. Eu tenho aqui o etcd.yaml, eu tenho o
+
+45
+00:04:25.580 --> 00:04:27.580
+kube-api-server.yaml,
+
+46
+00:04:27.940 --> 00:04:30.800
+eu tenho o kube-controller-manager.yaml
+
+47
+00:04:30.800 --> 00:04:33.280
+e o kube-scheduler.yaml.
+
+48
+00:04:33.520 --> 00:04:34.300
+O que é esse
+
+49
+00:04:34.300 --> 00:04:36.220
+diretório manifestos e por que
+
+50
+00:04:36.220 --> 00:04:37.900
+ele é importante na
+
+51
+00:04:37.900 --> 00:04:40.460
+execução e no gerenciamento
+
+52
+00:04:40.460 --> 00:04:41.900
+do cluster Kubernetes?
+
+53
+00:04:42.360 --> 00:04:45.620
+Quando a gente está executando os containers no Cluster Kubernetes,
+
+54
+00:04:45.840 --> 00:04:49.360
+quando a gente está criando os pods, os deployments no Cluster Kubernetes,
+
+55
+00:04:49.360 --> 00:04:54.000
+eu vou fazer essa execução, essa criação,
+
+56
+00:04:54.140 --> 00:05:00.160
+utilizando o kubectl apply ou kubectl create e por aí vai.
+
+57
+00:05:00.500 --> 00:05:03.720
+Então, eu estou sempre me comunicando com o API server
+
+58
+00:05:03.720 --> 00:05:07.340
+para poder fazer a criação de um pod, certo?
+
+59
+00:05:07.800 --> 00:05:14.280
+Mas, pô, beleza Fabrício, mas e esses pods que são criados aqui pelo system, né?
+
+60
+00:05:14.320 --> 00:05:33.060
+Se eu vir aqui, kubectl, get, get all, eu boto aqui só get pod, mas que estão lá no Kubisystem, como é que eles são criados se eu não fiz a criação aqui desses componentes do ETCD, do API Server,
+
+61
+00:05:33.360 --> 00:05:47.960
+e como é que eu faço para alterar as configurações, já que se eu alterar aqui, eu vou perder, o meu cluster Kubernetes vai ficar fora do ar. O que acontece? Esses arquivos de manifesto
+
+62
+00:05:47.960 --> 00:05:51.820
+dentro do etcd kubernetes manifestos
+
+63
+00:05:51.820 --> 00:05:55.700
+são arquivos que o kubelet fica
+
+64
+00:05:55.700 --> 00:05:59.980
+olhando dentro desse diretório e ele
+
+65
+00:05:59.980 --> 00:06:04.180
+garante a criação e execução aqui nesse
+
+66
+00:06:04.180 --> 00:06:08.520
+ambiente, no ambiente aqui local então
+
+67
+00:06:08.520 --> 00:06:16.500
+isso significa que esse é tcd aqui que tá sendo executado no control plane e a especificação desse
+
+68
+00:06:16.500 --> 00:06:35.180
+carinha aqui ó desse é tcd aqui. E amo se eu abrir aqui ó é tcd Opa é tcd.yaml, eu tenho a especificação aqui do pod que está em execução e ele vai executar nessa máquina aqui.
+
+69
+00:06:35.560 --> 00:06:45.760
+Então sempre que eu quiser executar um pod dentro de um nó específico, eu posso fazer dessa forma. Não é recomendado, tá? A não ser que seja
+
+70
+00:06:45.760 --> 00:06:47.300
+um pod de
+
+71
+00:06:47.300 --> 00:06:50.020
+execução desse caso
+
+72
+00:06:50.020 --> 00:06:52.180
+aqui do control plane.
+
+73
+00:06:53.000 --> 00:06:53.880
+Mas qualquer
+
+74
+00:06:53.880 --> 00:06:55.920
+arquivo de manifesto que eu coloque nesse
+
+75
+00:06:55.920 --> 00:06:58.020
+diretório e tenha especificação
+
+76
+00:06:58.020 --> 00:06:59.900
+de um pod, o Kubelet vai
+
+77
+00:06:59.900 --> 00:07:01.820
+criar aqui para mim. Então, se eu
+
+78
+00:07:01.820 --> 00:07:03.820
+alterar aqui qualquer um
+
+79
+00:07:03.820 --> 00:07:06.160
+desses arquivos, ele
+
+80
+00:07:06.160 --> 00:07:08.200
+vai restartar esse pod,
+
+81
+00:07:08.260 --> 00:07:10.220
+ele vai executar novamente aqui,
+
+82
+00:07:10.300 --> 00:07:12.200
+ele vai destruir e vai executar
+
+83
+00:07:12.200 --> 00:07:13.840
+novamente. Então, dessa forma,
+
+84
+00:07:14.260 --> 00:07:16.560
+a gente consegue fazer algumas alterações
+
+85
+00:07:16.560 --> 00:07:17.820
+no API Server,
+
+86
+00:07:18.080 --> 00:07:19.980
+no ETCD, no Controller Manager,
+
+87
+00:07:20.140 --> 00:07:21.680
+no KubeSchedule e por aí vai.
+
+88
+00:07:21.980 --> 00:07:24.000
+Eu altero aqui o manifesto e
+
+89
+00:07:24.000 --> 00:07:25.160
+o Kubelet vai re kubelet ele vai
+
+90
+00:07:25.160 --> 00:07:28.040
+reexecutar, ele vai parar o pod
+
+91
+00:07:28.040 --> 00:07:30.040
+e vai executar aqui novamente
+
+92
+00:07:30.040 --> 00:07:31.860
+pra mostrar pra você
+
+93
+00:07:31.860 --> 00:07:33.340
+isso funcionando
+
+94
+00:07:33.340 --> 00:07:35.580
+eu vou fazer o seguinte, eu vou
+
+95
+00:07:35.580 --> 00:07:38.240
+criar aqui um novo arquivo
+
+96
+00:07:38.240 --> 00:07:39.960
+esse arquivo, esse manifesto
+
+97
+00:07:39.960 --> 00:07:41.920
+ele vai tá aí na documentação
+
+98
+00:07:41.920 --> 00:07:44.060
+vai tá aí embaixo pra você copiar e colar
+
+99
+00:07:44.060 --> 00:07:46.600
+mas eu vou criar aqui um
+
+100
+00:07:46.600 --> 00:07:57.100
+nginx.yaml, certo? E aí beleza, vou criar aqui o arquivo, vou colar aqui o conteúdo e nada mais é do que um
+
+101
+00:07:57.100 --> 00:08:06.260
+pod, tá? Aqui ó, especifiquei aqui um pod, botei o nome de nginx kubelet e estou utilizando aqui a imagem nginx, certo?
+
+102
+00:08:06.880 --> 00:08:15.820
+E aí eu vou salvar aqui e aí em alguns momentos, depois de um tempinho, ele vai estar aqui em execução.
+
+103
+00:08:16.000 --> 00:08:19.980
+Já está aqui, nginx kubelet cp.
+
+104
+00:08:20.340 --> 00:08:24.060
+E já criou aqui para mim esse pod.
+
+105
+00:08:24.160 --> 00:08:28.500
+Então eu tenho o pod do nginx que eu criei, do deployment que eu criei.
+
+106
+00:08:28.760 --> 00:08:34.620
+E eu tenho agora aqui mais um que é o que eu especifiquei lá no arquivo, no diretório.
+
+107
+00:08:34.680 --> 00:08:38.340
+Na verdade é tc kubernetes manifest.
+
+108
+00:08:38.460 --> 00:08:41.520
+Se eu alterar aqui, ele vai alterar também.
+
+109
+00:08:41.740 --> 00:08:43.680
+Deixa eu alterar aqui, por exemplo.
+
+110
+00:08:44.240 --> 00:08:47.320
+Eu vou mudar aqui o nome botar aqui ó
+
+111
+00:08:47.320 --> 00:08:55.000
+teste enginex kubrat se eu salvar aqui vamos ver o que ele vai fazer get pode falar e já
+
+112
+00:08:55.000 --> 00:09:02.200
+restartou aqui e tá em execução então toda vez que eu for fazer alguma alteração no API server
+
+113
+00:09:02.200 --> 00:09:06.080
+e nos meus componentes eu vou alterar direto aqui no diretório
+
+114
+00:09:06.080 --> 00:09:08.040
+etc.kubernet.manifest.
+
+115
+00:09:08.100 --> 00:09:09.640
+A gente vai ver mais sobre
+
+116
+00:09:09.640 --> 00:09:12.600
+esse diretório, sobre a parte de certificado
+
+117
+00:09:12.600 --> 00:09:14.220
+nos próximos capítulos, mas
+
+118
+00:09:14.220 --> 00:09:16.200
+é importante você já saber
+
+119
+00:09:16.200 --> 00:09:16.580
+disso.
+

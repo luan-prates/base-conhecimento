@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Bom, estou de bola. Então agora vamos falar sobre gerenciamento de input.
+
+2
+00:00:03.820 --> 00:00:04.580
+Porque o que acontece?
+
+3
+00:00:05.540 --> 00:00:11.480
+Até agora a gente trabalhou com dados que o próprio GitHub entrega para a gente,
+
+4
+00:00:11.480 --> 00:00:14.820
+utilizando lá o contexto, utilizando o contexto do GitHub,
+
+5
+00:00:15.460 --> 00:00:19.700
+utilizando a declaração de variáveis de ambiente,
+
+6
+00:00:20.000 --> 00:00:22.720
+utilizando variables, utilizando secrets.
+
+7
+00:00:22.900 --> 00:00:28.940
+Basicamente a gente trabalhou com os contextos do próprio GitHub e do GitHub Actions.
+
+8
+00:00:28.940 --> 00:00:35.620
+Mas agora, eu quero trabalhar especificamente com dados que eu vou imputar
+
+9
+00:00:35.620 --> 00:00:40.940
+ou que o usuário vai imputar ali quando quiser executar essa automação,
+
+10
+00:00:41.800 --> 00:00:44.900
+quando quiser executar aqui o meu workflow.
+
+11
+00:00:45.380 --> 00:00:47.100
+E por que isso é importante?
+
+12
+00:00:47.260 --> 00:00:53.740
+Por que entender como trabalhar com o input de dados é importante quando a gente constrói
+
+13
+00:00:53.740 --> 00:00:54.980
+aqui um workflow?
+
+14
+00:00:55.340 --> 00:00:59.260
+Porque quando a gente trabalha com o input de informações, quando a gente consegue
+
+15
+00:00:59.260 --> 00:01:05.040
+inserir informações dinamicamente num workflow, numa pipeline,
+
+16
+00:01:09.700 --> 00:01:09.880
+isso faz com que eu consiga reaproveitar melhor esse meu workflow,
+
+17
+00:01:12.380 --> 00:01:12.500
+eu consiga criar um reaproveitamento.
+
+18
+00:01:14.300 --> 00:01:18.480
+Eu posso, por exemplo, criar um workflow simplesmente para fazer deploy em vários ambientes diferentes.
+
+19
+00:01:18.800 --> 00:01:22.760
+E aí, como é que eu vou especificar em qual ambiente que eu vou fazer o deploy?
+
+20
+00:01:22.760 --> 00:01:27.460
+Eu vou gerar um input e vou passar no input o tipo de ambiente,
+
+21
+00:01:27.560 --> 00:01:32.700
+o ambiente que eu vou colocar, se eu vou trabalhar com produção, se eu vou trabalhar com homologação e por aí vai.
+
+22
+00:01:32.820 --> 00:01:40.060
+Então, trabalhar com input, saber trabalhar corretamente com input de informações na construção de um workflow,
+
+23
+00:01:40.440 --> 00:01:49.220
+vai fazer com que você se diferencie como um profissional que é capaz de reaproveitar as suas automações, as suas pipelines,
+
+24
+00:01:49.480 --> 00:01:57.000
+porque isso vai fazer com que você economize tempo, economize esforço e economize também recursos do projeto.
+
+25
+00:01:57.780 --> 00:02:05.400
+E eu quero que você seja esse profissional diferenciado, por isso a gente vai falar aqui sobre input mas é importante o
+
+26
+00:02:05.400 --> 00:02:11.160
+seguinte quando a gente vai declarar um input você vai ter que declarar alguns
+
+27
+00:02:11.160 --> 00:02:16.520
+parâmetros aqui do input você vai ter que declarar o tipo de input qual o tipo
+
+28
+00:02:16.520 --> 00:02:21.900
+de valor que você vai colocar e que você vai passar como parâmetro para iniciar
+
+29
+00:02:21.900 --> 00:02:26.540
+o workflow e eu tenho alguns tipos aqui diferentes eu posso ter aqui
+
+30
+00:02:26.540 --> 00:02:34.940
+string que é o campo texto eu posso ter numérico que vai ser ali um valor numérico eu posso ter
+
+31
+00:02:34.940 --> 00:02:46.600
+valores booleanos certo que a gente vai poder trabalhar com valores verdadeiros ou falsos e eu posso escolher também um outro parâmetro que é o
+
+32
+00:02:46.600 --> 00:02:53.980
+choice o choice ele é um parâmetro onde eu vou ter basicamente ali é uma combo box eu vou ter
+
+33
+00:02:53.980 --> 00:03:08.460
+ali algumas opções que eu posso marcar e passar ali para iniciar o meu workflow e eu posso também trabalhar com inputs baseados em ambientes, em environments, ou seja,
+
+34
+00:03:08.900 --> 00:03:14.740
+eu posso fazer com que cada ambiente que eu queira trabalhar, homologação, produção, desenvolvimento,
+
+35
+00:03:15.140 --> 00:03:21.860
+tenha inputs diferentes. Mas a gente vai ver isso depois, tá? A gente vai ver mais como trabalhar
+
+36
+00:03:21.860 --> 00:03:26.600
+com environment num capítulo a parte porque trabalhar com
+
+37
+00:03:26.600 --> 00:03:33.020
+environment é tão importante faz com que você consiga entregar tanto valor no seu dia a dia
+
+38
+00:03:33.020 --> 00:03:39.440
+transitar entre ambientes no GitHub Actions que eu decidi colocar isso num capítulo a parte então
+
+39
+00:03:39.440 --> 00:03:47.440
+a gente vai ver isso mais para frente aqui a gente vai falar sobre o string sobre o boolean o number e o choice certo
+
+40
+00:03:47.440 --> 00:03:54.400
+esses quatro aqui a gente vai ver na prática como criar e além do campo type é o tipo que são esses
+
+41
+00:03:54.400 --> 00:04:00.060
+quatro tipos diferentes eu vou ter ali o campo required que próprio nome dele já diz né se eu
+
+42
+00:04:00.060 --> 00:04:27.380
+vou colocar ele é que ele obrigatório ou não eu vou colocar um valor default eu vou colocar se ele vai ser qual vai ser o valor default caso eu não faça input desse valor esse campo esse parâmetro ele é opcional quando eu declaro ali um input que deve ser inserido no workflow eu tenho a descrição é o description e eu tenho no caso do choice eu tenho as options quais são as opções aí na hora de
+
+43
+00:04:27.380 --> 00:04:35.540
+criar ali o meu de definir ali o meu input então tem esses campos que você tem que declarar na hora
+
+44
+00:04:35.540 --> 00:04:41.480
+de colocar o input a gente vai ver tudo isso na prática então vamos lá eu vou fazer aqui o
+
+45
+00:04:41.480 --> 00:04:45.140
+seguinte eu vou vir aqui em actionsions e criar uma Action do zero.
+
+46
+00:04:54.000 --> 00:04:54.260
+De novo, ele pode mostrar aqui para a gente alguns templates, baseado no conteúdo que tem aqui no meu repositório.
+
+47
+00:04:58.820 --> 00:04:59.000
+Eu não tenho nada, então ele vai me mostrar aqui basicamente só o de deploy.
+
+48
+00:05:06.480 --> 00:05:17.220
+Eu não tenho nenhum código, então ele não me faz sugestão de Node, Go, nada disso. Então eu vou vir aqui ó setup a workflow yourself né eu quero configurar o workflow eu mesmo e ele vai criar aqui o meu template aqui
+
+49
+00:05:17.220 --> 00:05:27.080
+iniciar o meu arquivo iniciar o meu main.yaml certo então aqui no caso eu vou deixar que a criação do arquivo dá um
+
+50
+00:05:27.080 --> 00:05:31.580
+comitê aqui no arquivo vazio e eu vou fazer o seguinte eu vou apertar aqui o
+
+51
+00:05:31.580 --> 00:05:35.900
+ponto opa vir aqui no código vamos lá de novo
+
+52
+00:05:35.900 --> 00:05:40.580
+vou apertar aqui o ponto para abrir o editor aqui pra mim o editor de texto
+
+53
+00:05:40.580 --> 00:05:48.340
+vou trabalhar aqui direto com o editor certo e agora eu vou fazer o seguinte na
+
+54
+00:05:48.340 --> 00:05:55.900
+tá aqui eu tenho o meu arquivo o id me e aqui eu tenho o meu arquivo vazio não meu mãe. E é
+
+55
+00:05:55.900 --> 00:06:08.220
+amor vazio eu vou deixar só ele aqui em evidência deixa eu ver aqui no retorno se tá ok o tamanho tá ok eu acho que tá ok bom legal então aqui eu vou ter agora
+
+56
+00:06:08.220 --> 00:06:15.660
+na a criação vou declarar aqui o meu workflow então vou começar aqui pelo nome não vou botar
+
+57
+00:06:15.660 --> 00:06:27.380
+aqui name e aí eu vou botar aqui exemplo é input certo vou colocar aqui o run name E aí eu vou fazer aqui algo diferente
+
+58
+00:06:27.380 --> 00:06:28.120
+Run name
+
+59
+00:06:28.120 --> 00:06:30.920
+Eu coloco sempre o run name
+
+60
+00:06:30.920 --> 00:06:33.440
+Quando eu quero dar um nome específico aqui
+
+61
+00:06:33.440 --> 00:06:36.360
+Para a execução desse meu workflow
+
+62
+00:06:36.360 --> 00:06:38.380
+O name é o nome do workflow
+
+63
+00:06:38.380 --> 00:06:42.080
+Run name é o nome quando eu estou executando ele
+
+64
+00:06:42.080 --> 00:06:43.080
+O nome que é gerado
+
+65
+00:06:43.080 --> 00:06:44.680
+E aí eu posso fazer aqui o seguinte
+
+66
+00:06:44.680 --> 00:06:45.580
+Olha só Eu posso utilizar contexto aqui para definir o run name nome quando eu tô executando ele o nome que é gerado e aí eu posso fazer aqui o seguinte olha
+
+67
+00:06:45.580 --> 00:06:53.740
+só eu posso utilizar contexto aqui para definir o run-name posso botar aqui ó exemplo workflow
+
+68
+00:06:53.740 --> 00:07:10.920
+para input certo e botar aqui assim input executado opa executado por e aí eu posso utilizar aqui o próprio contexto que o GitHub me dá e colocar
+
+69
+00:07:10.920 --> 00:07:20.160
+aqui ó GitHub. Hector ele vai me mostrar aqui quem tá executando esse workflow então aqui no
+
+70
+00:07:20.160 --> 00:07:25.760
+meu caso vai aparecer o meu usuário só que é bem legal posso colocar o run number posso colocar aqui
+
+71
+00:07:25.760 --> 00:07:32.720
+diversas informações então vou colocar o name run name vou botar aqui o on na qual evento que
+
+72
+00:07:32.720 --> 00:07:38.660
+eu vou disparar e aqui no caso como a gente vai trabalhar com input aqui a gente vai trabalhar
+
+73
+00:07:38.660 --> 00:07:47.000
+diretamente aqui com a inserção dos dados é eu vou colocar aqui o workflow dispatch, certo?
+
+74
+00:07:47.220 --> 00:07:51.060
+Vou colocar aqui o workflow dispatch, porque eu vou executar manualmente.
+
+75
+00:07:51.520 --> 00:07:57.100
+Mas, Fabrício, se eu quiser colocar para executar automaticamente um workflow, chamar
+
+76
+00:07:57.100 --> 00:07:58.220
+o outro, calma.
+
+77
+00:07:58.380 --> 00:08:04.880
+A gente vai ver aqui em outro capítulo, mas eu quero que primeiro você se prenda ao conceito
+
+78
+00:08:04.880 --> 00:08:07.260
+do input, a inserção aqui dos
+
+79
+00:08:07.260 --> 00:08:13.880
+dados, depois a gente vai evoluir e fazer o reaproveitamento. Então, aqui o manual vai
+
+80
+00:08:13.880 --> 00:08:28.340
+atender a gente tranquilamente. Então, vamos trabalhar com o workflow dispatch, porque eu só vou executar aqui manualmente e aí depois aqui do workflow dispatch eu vou declarar dentro dele
+
+81
+00:08:28.340 --> 00:08:36.380
+os meus inputs é aqui que eu declaro as minhas entradas de dados quais dados que eu vou inserir
+
+82
+00:08:36.380 --> 00:08:42.520
+para poder utilizar aqui no workflow e aí eu vou colocar aqui alguns eu vou colocar aqui por
+
+83
+00:08:42.520 --> 00:08:45.220
+exemplo a versão que que quando eu vou fazer
+
+84
+00:08:45.220 --> 00:08:51.940
+de algo então vou criar uma nova release faz sentido ali eu ter uma versão na colocar ali
+
+85
+00:08:51.940 --> 00:08:59.320
+a versão da minha aplicação a minha versão vai ser do tipo string né porque eu vou trabalhar com
+
+86
+00:08:59.320 --> 00:09:06.660
+uma string vou botar aqui ele como required e você vê que o autocomplete aqui já me ajuda
+
+87
+00:09:06.660 --> 00:09:09.200
+então ele vai ter aqui um required
+
+88
+00:09:09.200 --> 00:09:11.320
+eu vou colocar um valor default
+
+89
+00:09:11.320 --> 00:09:14.180
+eu vou botar aqui como default, por exemplo
+
+90
+00:09:14.180 --> 00:09:17.140
+aqui a versão dev
+
+91
+00:09:17.140 --> 00:09:20.440
+se eu não colocar nenhuma versão aqui, não definir nada
+
+92
+00:09:20.440 --> 00:09:23.280
+ele vai utilizar aqui o dev
+
+93
+00:09:23.280 --> 00:09:26.120
+certo? e eu vou botar aqui a description a
+
+94
+00:09:26.120 --> 00:09:32.840
+description eu vou botar aqui como a descrição do que eu desse input e aí eu
+
+95
+00:09:32.840 --> 00:09:40.400
+vou colocar aqui versão da nova em livre na pode colocar algo desse tipo aqui
+
+96
+00:09:40.400 --> 00:09:46.480
+beleza aqui eu estou trabalhando com o tipo string mas eu tenho também o tipo
+
+97
+00:09:46.480 --> 00:09:53.440
+number então vamos colocar aqui também um número card simulando aqui um número
+
+98
+00:09:53.440 --> 00:10:01.660
+então vou botar aqui número card dessa forma aqui e aí ah não tá
+
+99
+00:10:01.660 --> 00:10:06.480
+orientado errado faz certo que dá certo é aqui e aí eu vou colocar aqui o
+
+100
+00:10:06.480 --> 00:10:13.620
+time dele como não bora certo vai ser aqui no médico vou botar aí também aqui
+
+101
+00:10:13.620 --> 00:10:22.140
+como equipe como verdadeiro na ele tá com um rica e vai ser obrigatório eu não
+
+102
+00:10:22.140 --> 00:10:27.020
+vou botar aqui nenhum valor de for eu vou botar aqui a desculpa botar
+
+103
+00:10:27.020 --> 00:10:50.820
+aqui a description como sei lá é número número do card o card da tarefa desse comit, vamos simular que eu queira mostrar o card, fechar o card que faz parte dessa tarefa, algo desse tipo, certo?
+
+104
+00:10:50.820 --> 00:10:59.420
+E aqui eu vou botar um booleano, simulando aqui que ele deve ou não fazer deploy, certo?
+
+105
+00:10:59.720 --> 00:11:05.320
+E aí eu vou inserir aqui, botar type igual a boolean.
+
+106
+00:11:06.120 --> 00:11:06.520
+Certo?
+
+107
+00:11:06.560 --> 00:11:09.280
+Vou declarar ele aqui como booleano.
+
+108
+00:11:09.280 --> 00:11:13.280
+E aqui coloco também o required como verdadeiro.
+
+109
+00:11:15.000 --> 00:11:15.180
+Certo?
+
+110
+00:11:35.900 --> 00:11:48.160
+valor melhor que é específica se deve ou não fazer deploy algo desse tipo aqui beleza e aqui eu posso botar por último o ambiente e aí o ambiente é interessante eu não deixar que o usuário ou quem vai consumir aqui esse workflow
+
+111
+00:11:48.160 --> 00:11:52.840
+ele coloque ali qualquer valor porque digamos que eu tenho ali três ambientes
+
+112
+00:11:52.840 --> 00:11:57.820
+teste ou bota aqui desenvolvimento homologação e produção eu tenho esses
+
+113
+00:11:57.820 --> 00:12:03.220
+três ambientes se o usuário bota lá teste e aí eu não tenho esse ambiente aí eu vou
+
+114
+00:12:03.220 --> 00:12:05.820
+botar erro seria legal né
+
+115
+00:12:05.820 --> 00:12:13.620
+eu já tenho aqui algo validando essa informação o restringir aqui qual vai ser a informação que
+
+116
+00:12:13.620 --> 00:12:26.160
+vai ser inserida e aí eu coloco aqui no caso o tipo é choice certo e aqui eu vou botar o required igual a verdadeiro, certo?
+
+117
+00:12:26.620 --> 00:12:37.240
+E aí, vamos lá, description, eu vou inserir aqui como ambiente de deploy, certo?
+
+118
+00:12:37.760 --> 00:12:48.140
+Coloco aqui, e aí, como eu estou trabalhando com o tipo choice, eu tenho que colocar as options. E aí eu coloco aqui, option, que vão ser as opções.
+
+119
+00:12:48.740 --> 00:12:51.880
+Eu coloco aqui, desenvolvimento.
+
+120
+00:12:52.460 --> 00:12:56.100
+E aí depois eu coloco aqui, homologação.
+
+121
+00:12:56.100 --> 00:13:00.040
+E depois eu coloco aqui, produção.
+
+122
+00:13:00.940 --> 00:13:01.460
+Beleza?
+
+123
+00:13:02.660 --> 00:13:03.380
+Show de bola.
+
+124
+00:13:03.820 --> 00:13:09.480
+Então aqui, só aqui a gente já declarou os nossos inputs faltou aqui
+
+125
+00:13:09.480 --> 00:13:16.980
+a não tá aqui em cima versão número do card fazer depois e o ambiente beleza Fabrício como é que eu
+
+126
+00:13:16.980 --> 00:13:27.500
+faço o controle desses caras calma a gente ainda vai ver isso então aqui ó depois eu vou declarar aqui os meus jogos e aqui como a gente vai só trabalhar
+
+127
+00:13:27.500 --> 00:13:36.120
+visualizando essas informações eu vou colocar aqui só para ele gerar o meu a minha saída então
+
+128
+00:13:36.120 --> 00:13:45.980
+eu vou colocar aqui ó é valores é do input só para exibir aqui as informações e aí eu vou colocar aqui o run zone
+
+129
+00:13:45.980 --> 00:13:51.180
+vamos lá, Ubuntu latest, certo?
+
+130
+00:13:51.800 --> 00:13:54.380
+vou inserir aqui os steps
+
+131
+00:13:54.380 --> 00:13:56.940
+os meus passos de execução
+
+132
+00:13:56.940 --> 00:14:01.040
+e aqui eu vou fazer dois steps diferentes
+
+133
+00:14:01.040 --> 00:14:03.100
+eu vou executar duas ações diferentes
+
+134
+00:14:03.100 --> 00:14:06.980
+eu vou pegar esses inputs individualmente,
+
+135
+00:14:07.160 --> 00:14:15.240
+cada um desses caras, e eu também vou exibir aqui o contexto input. Lembra que a gente viu antes
+
+136
+00:14:15.240 --> 00:14:27.460
+sobre contexto, que eu tenho contexto lá do GitHub, eu tenho contexto do Runner, eu tenho do job, eu tenho diversos contextos que o GitHub Actions me fornece
+
+137
+00:14:27.460 --> 00:14:34.240
+e eu tenho também o contexto de input que eu falei que ia mostrar depois, pois é, eu vou mostrar aqui agora
+
+138
+00:14:34.240 --> 00:14:51.040
+que é com o contexto de
+
+139
+00:14:51.040 --> 00:15:08.240
+input completo a gente vai ver aqui tudo beleza e aí eu vou executar aqui com eco e o eco aqui no caso ele vai exibir aqui utilizando aquela função
+
+140
+00:15:08.240 --> 00:15:18.720
+toJson o meu contexto aqui que vai ser o inputs onde eu vou ter aqui todos os meus inputs
+
+141
+00:15:18.720 --> 00:15:32.840
+e eu vou utilizar também aqui um outro onde eu vou exibição vou botar aqui exibindo na verdade os valores individualmente
+
+142
+00:15:32.840 --> 00:15:53.980
+certo beleza vou executar aqui o comando run aqui eu vou botar uma pipe que eu vou executar diversos comandos e eu coloco aqui o eco é esses são os valores passados no input
+
+143
+00:15:53.980 --> 00:16:10.100
+botar aqui nos inputs certo beleza coloca aqui eco e aí eu vou botar a versão é e aí eu inseri aqui
+
+144
+00:16:10.100 --> 00:16:17.380
+individualmente utilizando o contexto em putz ponto e aí eu vou botar aqui
+
+145
+00:16:17.380 --> 00:16:29.420
+primeiro a versão e aqui eu vou copiar e colar tá para ficar mais fácil são quatro né eu vou colocar aqui é deixa
+
+146
+00:16:29.420 --> 00:16:55.300
+eu botar aqui o card né e botar aqui o card é e aí eu vou botar aqui o número do card botar aqui é deve fazer depois eu coloco aqui na fazer depois colocar aqui
+
+147
+00:16:55.300 --> 00:17:05.400
+também é o ambiente é definir qual vai ser o ambiente que eu selecionei. Boto aqui o ambiente.
+
+148
+00:17:05.920 --> 00:17:06.060
+E é isso.
+
+149
+00:17:10.840 --> 00:17:11.240
+Dessa forma eu consigo inserir os valores e apresentar aqui.
+
+150
+00:17:11.800 --> 00:17:12.100
+É claro.
+
+151
+00:17:13.800 --> 00:17:13.940
+Ah Fabrício, mas eu vou fazer só isso?
+
+152
+00:17:14.260 --> 00:17:21.100
+Não. Aqui eu quero mostrar para você como funciona a coleta e a captura desses inputs.
+
+153
+00:17:21.260 --> 00:17:26.540
+Depois a gente vai entender como montar fluxos baseados nesses inputs a gente
+
+154
+00:17:26.540 --> 00:17:33.980
+vai fazer aqui muita coisa mas vamos um passo de cada vez então vem aqui adiciono e aí eu vou
+
+155
+00:17:33.980 --> 00:17:45.360
+botar aqui ó exemplo de input certo vem aqui adiciono beleza dou um commit agora vamos voltar lá pro repositório
+
+156
+00:17:45.360 --> 00:17:47.720
+e agora
+
+157
+00:17:47.720 --> 00:17:49.300
+eu vou fazer aqui o seguinte
+
+158
+00:17:49.300 --> 00:17:51.720
+eu vou vir aqui em actions
+
+159
+00:17:51.720 --> 00:17:54.140
+aqui não tem nada
+
+160
+00:17:54.140 --> 00:17:55.540
+tem aqui o create main
+
+161
+00:17:55.540 --> 00:17:57.620
+que foi aquele commit inicial que eu fiz
+
+162
+00:17:57.620 --> 00:17:59.040
+mas ele não tinha nada
+
+163
+00:17:59.040 --> 00:18:01.340
+aqui nem conta esse cara
+
+164
+00:18:01.340 --> 00:18:04.200
+e aqui ele não disparou
+
+165
+00:18:04.200 --> 00:18:09.540
+sozinho, por quê? porque o evento que eu coloquei aqui né no
+
+166
+00:18:09.540 --> 00:18:20.640
+meu no meu workflow foi o workflow dispatch apenas ou seja ele só vai ser executado se eu executar
+
+167
+00:18:20.640 --> 00:18:27.320
+ele aqui manualmente então posso ver aqui ó exemplo input e executar workflow mas
+
+168
+00:18:27.320 --> 00:18:36.020
+olha só que interessante mudou é um modo que ele exibe aqui a execução no workflow porque ele agora
+
+169
+00:18:36.020 --> 00:18:48.600
+aí tá me mostrando os inputs as informações que eu tenho queir para poder executar aqui esse workflow. E aí ele me mostra aqui a versão, ele me mostra aqui o default dev,
+
+170
+00:18:48.940 --> 00:18:53.900
+o número do card, aqui eu devo especificar ou não se deve fazer deploy,
+
+171
+00:18:54.240 --> 00:18:56.220
+e aqui o ambiente de deploy.
+
+172
+00:18:56.440 --> 00:19:00.120
+Olha lá, igualzinho eu especifiquei que eu quero como input.
+
+173
+00:19:00.120 --> 00:19:07.000
+Então aqui eu posso colocar, por exemplo, versão 1.0, 1.0.0.
+
+174
+00:19:07.760 --> 00:19:11.660
+Posso botar aqui o número do card como, sei lá, 34.
+
+175
+00:19:12.320 --> 00:19:15.440
+Eu quero que ele faça deploy e vai ser em homologação.
+
+176
+00:19:15.640 --> 00:19:18.460
+Aí se eu executar, vamos ver o que vai acontecer.
+
+177
+00:19:19.820 --> 00:19:22.660
+Aqui ele já começa a disparar.
+
+178
+00:19:23.120 --> 00:19:27.240
+Ele vai mostrar aqui o job que eu declarei, que é o valor input.
+
+179
+00:19:28.180 --> 00:19:31.800
+E aqui, ele vai fazer a execução.
+
+180
+00:19:32.060 --> 00:19:35.800
+Ele me mostra a primeira task, a primeira action.
+
+181
+00:19:35.800 --> 00:19:37.420
+E aí, olha só que legal.
+
+182
+00:19:37.580 --> 00:19:41.180
+Ele mostra para mim exatamente todos os inputs.
+
+183
+00:19:41.320 --> 00:19:49.460
+Ambiente, homologação, fazer deploy verdadeiro, número do card 34 e a versão 1.0.0.
+
+184
+00:19:49.640 --> 00:19:57.160
+E aqui embaixo ele me mostra individualmente, ele executa o comando, esses são os valores passados nos inputs,
+
+185
+00:19:57.520 --> 00:20:10.500
+a versão é versão 1.0.0, 34, verdadeiroiro homologação então é dessa forma que eu declaro os meus inputs eu vou declarar
+
+186
+00:20:10.500 --> 00:20:19.800
+aqui sempre nessa estrutura aqui na utilizando a declaração de input o tipo o nome dele aqui
+
+187
+00:20:19.800 --> 00:20:25.360
+no IAML e aqui os campos type required default Required, Default, Description.
+
+188
+00:20:27.940 --> 00:20:28.140
+E aqui, mesma coisa em todos eles.
+
+189
+00:20:32.760 --> 00:20:32.880
+E na hora de manipular, eu vou utilizar o contexto de input.
+
+190
+00:20:36.020 --> 00:20:38.860
+Pegando aqui pelo nome que eu declarei. De novo, vou executar aqui mais uma vez.
+
+191
+00:20:39.160 --> 00:20:39.820
+Para você ver.
+
+192
+00:20:40.640 --> 00:20:42.480
+Vem aqui, exemplo de input.
+
+193
+00:20:43.700 --> 00:20:48.760
+Aqui eu vou deixar o dev. Vou botar aqui 10, vou botar aqui como falso,
+
+194
+00:20:48.940 --> 00:20:56.560
+e aqui eu vou botar a produção, executo de novo, ele vai vir aqui, vai estar em execução, posso vir aqui,
+
+195
+00:20:56.560 --> 00:20:59.620
+e ele vai executar.
+
+196
+00:20:59.760 --> 00:21:07.700
+É importante o seguinte, o input eu posso pegar essa informação a partir de qualquer job, certo?
+
+197
+00:21:07.700 --> 00:21:13.980
+Então se eu tivesse mais um job aqui, eu poderia pegar o input também tranquilamente da mesma forma.
+
+198
+00:21:14.500 --> 00:21:19.000
+O input ele vale para o contexto do workflow inteiro.
+
+199
+00:21:19.480 --> 00:21:24.720
+Então você pode utilizar ali em vários workflows separados se você quiser também.
+
+200
+00:21:24.720 --> 00:21:25.240
+você pode utilizar em vários workflows separados se você quiser também.
+
+201
+00:21:27.780 --> 00:21:28.380
+Aqui, produção, falso, 10, deve.
+
+202
+00:21:32.040 --> 00:21:32.480
+Aqui, mesma coisa e me mostra todas as informações.
+
+203
+00:21:37.800 --> 00:21:41.680
+Então, é assim que eu trabalho com o input de informações no workflow. Vamos agora entender como é que eu posso gerar saída,
+
+204
+00:21:41.780 --> 00:21:48.320
+como é que eu posso exibir informações de resultado do meu workflow utilizando o output.
+

@@ -1,0 +1,1354 @@
+WEBVTT
+
+1
+00:00:01.970 --> 00:00:07.490
+Fala pessoal, bem-vindos a mais uma aula e nesta aula faremos a instalação dos nossos APM Agents.
+
+2
+00:00:07.670 --> 00:00:11.570
+Só recapitulando, na nossa aula passada nós fizemos o deploy do nosso APM Server,
+
+3
+00:00:11.810 --> 00:00:15.370
+que foi feito como uma integração aqui no nosso Fleet. Então,
+
+4
+00:00:15.430 --> 00:00:19.310
+se a gente acessar a nossa policy que está configurada com Fleet Server, que é o Deployment Agent,
+
+5
+00:00:19.610 --> 00:00:22.030
+a gente vai ver que agora tem uma integração adicional,
+
+6
+00:00:22.030 --> 00:00:23.430
+que é justamente a do APM Server.
+
+7
+00:00:23.870 --> 00:00:27.670
+Então, agora, além desse agent se comportar como Fleet Server,
+
+8
+00:00:27.810 --> 00:00:30.530
+fazendo gerenciamento dos outros Elastic Agents e de
+
+9
+00:00:30.530 --> 00:00:32.470
+coletar métricas de Kafka e Postgres,
+
+10
+00:00:32.610 --> 00:00:35.490
+ele também vai agora atuar como APM Server. Ou seja,
+
+11
+00:00:35.750 --> 00:00:38.650
+na nossa arquitetura aqui, ele vai conseguir fazer...
+
+12
+00:00:39.510 --> 00:00:43.070
+justamente receber todos os eventos que foram coletados por todos os
+
+13
+00:00:43.070 --> 00:00:48.150
+APM Agents e fazer a ingestão desses eventos como documentos no Elasticsearch. Legal?
+
+14
+00:00:48.670 --> 00:00:51.770
+Legal. A gente também criou um service no Kubernetes, na porta 8200,
+
+15
+00:00:52.170 --> 00:00:55.050
+que é justamente a porta onde o serviço do APM Server funciona.
+
+16
+00:00:55.350 --> 00:00:58.790
+Então, nós criamos um service para que nós possamos receber agora requests
+
+17
+00:00:58.790 --> 00:01:03.270
+nessa porta e poder criar todo esse fluxo de ingestão. Então, agora,
+
+18
+00:01:03.470 --> 00:01:06.590
+o passo que está faltando é fazer justamente a instalação dos nossos APM Agents,
+
+19
+00:01:06.650 --> 00:01:09.510
+que nada mais são que bibliotecas de instrumentação que a gente vai
+
+20
+00:01:09.510 --> 00:01:11.630
+instalar na nossa aplicação para fazer a coleta desses dados.
+
+21
+00:01:12.130 --> 00:01:14.510
+Legal, se a gente for aqui na documentação oficial da Elastic,
+
+22
+00:01:15.060 --> 00:01:17.540
+a gente vai ver que nós possuímos diferentes
+
+23
+00:01:17.540 --> 00:01:20.040
+APM Agents para diferentes linguagens de programação,
+
+24
+00:01:20.100 --> 00:01:22.540
+tá bom? Então, dependendo do seu caso de uso,
+
+25
+00:01:22.660 --> 00:01:26.500
+muito provavelmente vai ter um APM Agent que vai poder cobrir
+
+26
+00:01:26.500 --> 00:01:30.160
+toda a necessidade das tecnologias que estão sendo utilizadas naquele seu projeto.
+
+27
+00:01:30.520 --> 00:01:34.340
+No nosso caso, a gente vai utilizar... o APM Agent do Python.
+
+28
+00:01:34.780 --> 00:01:36.260
+E se a gente for ver aqui no menu lateral,
+
+29
+00:01:36.540 --> 00:01:40.060
+a gente vai conseguir ver todas as tecnologias suportadas por esse APM Agent.
+
+30
+00:01:40.540 --> 00:01:42.660
+Olha que interessante, ele conseguiria, por exemplo,
+
+31
+00:01:42.680 --> 00:01:45.680
+fazer instrumentação de Django, Flask, Tornado,
+
+32
+00:01:45.800 --> 00:01:49.500
+de RPC e até mesmo de FastAPI que está sendo muito utilizado hoje em dia.
+
+33
+00:01:49.700 --> 00:01:52.660
+Só que o nosso foco aqui vai ser o Flask,
+
+34
+00:01:52.740 --> 00:01:56.780
+que é justamente o framework que foi utilizado nesta nossa aplicação. Olha que interessante.
+
+35
+00:01:57.020 --> 00:01:58.800
+Então agora ele vai te mostrar o passo a passo do
+
+36
+00:01:58.800 --> 00:02:00.940
+que precisa ser feito para instrumentar a sua aplicação.
+
+37
+00:02:01.780 --> 00:02:04.020
+O legal disso é que a gente também conseguiria
+
+38
+00:02:04.020 --> 00:02:07.320
+ter essa mesma visibilidade dentro do próprio Kibana.
+
+39
+00:02:07.440 --> 00:02:09.400
+Eu quero mostrar para vocês dentro do próprio Kibana
+
+40
+00:02:09.400 --> 00:02:11.100
+primeiramente e depois a gente volta aqui.
+
+41
+00:02:11.620 --> 00:02:17.020
+Então, se a gente for lá no nosso Kibana e vir aqui na aba de Applications,
+
+42
+00:02:17.040 --> 00:02:20.420
+que é justamente onde vai mostrar todos esses serviços
+
+43
+00:02:20.420 --> 00:02:23.120
+que foram instrumentados ali pelos nossos APM Agents,
+
+44
+00:02:23.160 --> 00:02:24.620
+a gente pode clicar em Add Data.
+
+45
+00:02:25.690 --> 00:02:28.570
+Aqui, por padrão, existem diversos métodos de coleta.
+
+46
+00:02:28.630 --> 00:02:30.310
+A gente pode utilizar o OpenTelemetry,
+
+47
+00:02:30.310 --> 00:02:32.910
+a gente pode utilizar o Synthetic Monitor. No nosso caso,
+
+48
+00:02:32.990 --> 00:02:36.060
+a gente vai utilizar o Elastic APM. Clicando aqui,
+
+49
+00:02:36.120 --> 00:02:39.760
+o primeiro passo é justamente fazer a instalação do nosso APM Server, que nós já temos.
+
+50
+00:02:40.020 --> 00:02:42.820
+Então, se a gente clicar aqui em Check APM Server Status,
+
+51
+00:02:43.080 --> 00:02:46.680
+A gente vai ver que nós já temos nosso APM Server rodando com sucesso.
+
+52
+00:02:47.160 --> 00:02:48.260
+Perfeito. E olha aqui embaixo.
+
+53
+00:02:48.460 --> 00:02:51.480
+Aqui embaixo ele já vai te mostrar diferentes linguagens de
+
+54
+00:02:51.480 --> 00:02:53.800
+programação e ele vai mostrar exatamente qual é o
+
+55
+00:02:53.800 --> 00:02:56.640
+setup que você precisa fazer de acordo com a sua linguagem
+
+56
+00:02:56.640 --> 00:02:58.420
+para que você possa instalar o seu APM Agent.
+
+57
+00:02:58.760 --> 00:03:00.260
+Se a gente clicar aqui em Flask...
+
+58
+00:03:00.670 --> 00:03:02.250
+A gente vai ver justamente ele dando o nosso
+
+59
+00:03:02.250 --> 00:03:05.150
+passo a passo para conseguir fazer essa comunicação.
+
+60
+00:03:05.750 --> 00:03:07.370
+Legal. Então, vamos vir aqui.
+
+61
+00:03:08.160 --> 00:03:11.380
+A gente, primeiramente, tem que fazer a instalação da nossa biblioteca,
+
+62
+00:03:11.400 --> 00:03:12.540
+Elastic APM Flask.
+
+63
+00:03:13.220 --> 00:03:15.340
+Perfeito. Na nossa aplicação, será que nós já temos isso?
+
+64
+00:03:15.420 --> 00:03:16.620
+Vamos revisar a nossa aplicação.
+
+65
+00:03:17.040 --> 00:03:20.890
+E aqui na nossa aplicação, no código fonte dela... no caso da nossa aplicação web,
+
+66
+00:03:21.070 --> 00:03:26.090
+a gente vai ver aqui que a gente tem, perdão, não aqui, perdão, aqui no nível acima,
+
+67
+00:03:26.090 --> 00:03:27.750
+a gente vai ter o nosso requirements.txt.
+
+68
+00:03:28.090 --> 00:03:30.310
+E se a gente notar no nosso requirements.txt,
+
+69
+00:03:30.330 --> 00:03:32.950
+nós já fazemos a instalação do nosso Elastic APM,
+
+70
+00:03:33.010 --> 00:03:35.470
+que é justamente o primeiro pré-requisito. Então,
+
+71
+00:03:35.530 --> 00:03:36.750
+no build dessas imagens,
+
+72
+00:03:36.850 --> 00:03:40.690
+o Dockerfile vai ler esse requirements.txt e vai
+
+73
+00:03:40.690 --> 00:03:42.270
+fazer a instalação de todas essas libs,
+
+74
+00:03:42.330 --> 00:03:45.570
+incluindo já o nosso Elastic APM. Então, legal. Então,
+
+75
+00:03:45.590 --> 00:03:46.990
+significa que no nosso caso de uso,
+
+76
+00:03:47.070 --> 00:03:49.290
+nós já temos esse primeiro passo sendo executado.
+
+77
+00:03:49.570 --> 00:03:52.850
+O próximo passo é configurar o agent na nossa aplicação.
+
+78
+00:03:53.570 --> 00:03:57.790
+Quando eu mencionei anteriormente que nós precisamos fazer a inserção de código,
+
+79
+00:03:57.850 --> 00:04:00.630
+no nível de código da aplicação, não é nada complexo.
+
+80
+00:04:00.630 --> 00:04:03.270
+Se a gente for ver por debaixo dos panos, o que é isso daqui?
+
+81
+00:04:03.410 --> 00:04:08.130
+É simplesmente a instalação, o import da nossa biblioteca do Elastic APM.
+
+82
+00:04:08.470 --> 00:04:11.370
+E aqui, normalmente, a gente vai definir um app Flask, correto?
+
+83
+00:04:11.590 --> 00:04:15.410
+E o que vai definir que o nosso Elastic APM vai instrumentar
+
+84
+00:04:15.410 --> 00:04:18.250
+essa nossa aplicação Flask é justamente essa quarta linha aqui,
+
+85
+00:04:18.290 --> 00:04:20.730
+na qual a gente vai definir uma variável chamada APM,
+
+86
+00:04:20.770 --> 00:04:23.710
+e nessa variável ela vai receber aqui o método do Elastic
+
+87
+00:04:23.710 --> 00:04:26.110
+APM que vai ter como parâmetro a nossa aplicação Flask.
+
+88
+00:04:26.590 --> 00:04:28.650
+Basicamente, com essa linha de comando,
+
+89
+00:04:28.670 --> 00:04:32.230
+já é o suficiente para que o nosso agent colete todas as métricas,
+
+90
+00:04:32.230 --> 00:04:37.160
+traces da nossa aplicação Flask e já mande isso para o nosso Elasticsearch. Legal, Guilherme,
+
+91
+00:04:37.200 --> 00:04:40.540
+mas você não explicou como que ele vai saber para onde mandar essas informações.
+
+92
+00:04:40.880 --> 00:04:44.460
+E é justamente aqui que a gente vai ter um bloco de configuração chamado AppConfig.
+
+93
+00:04:44.660 --> 00:04:47.500
+Basicamente é isso, onde a gente vai definir algumas informações importantes.
+
+94
+00:04:48.280 --> 00:04:50.240
+Primeira coisa que ele vai definir é o nosso Service Name.
+
+95
+00:04:50.500 --> 00:04:55.520
+O nosso Service Name é justamente o nome que a gente vai dar para a nossa aplicação, tá bom?
+
+96
+00:04:56.100 --> 00:04:58.260
+E esse nome já foi dado previamente,
+
+97
+00:04:58.260 --> 00:05:02.580
+porque quando a gente coletou os nossos logs via Kubernetes...
+
+98
+00:05:03.260 --> 00:05:09.140
+E no ingest pipeline que é utilizado lá, ele vai definir o nome do nosso recurso,
+
+99
+00:05:09.160 --> 00:05:10.240
+o nome do nosso, por exemplo,
+
+100
+00:05:10.260 --> 00:05:13.660
+do nosso deployment que foi criado, como o nosso service name.
+
+101
+00:05:13.900 --> 00:05:14.940
+Ou seja,
+
+102
+00:05:15.040 --> 00:05:19.780
+para que a gente possa fazer depois a correlação entre os dados que foram
+
+103
+00:05:19.780 --> 00:05:22.300
+coletados via Kubernetes integration e esses dados que
+
+104
+00:05:22.300 --> 00:05:23.800
+vão ser coletados agora via APM,
+
+105
+00:05:23.960 --> 00:05:27.320
+é importante que o service name dos dois bata para que a
+
+106
+00:05:27.320 --> 00:05:29.700
+gente consiga fazer o match e a correlação desses dados.
+
+107
+00:05:30.020 --> 00:05:31.340
+Então, nesse caso...
+
+108
+00:05:31.740 --> 00:05:34.340
+O service name vai ser exatamente o mesmo nome
+
+109
+00:05:34.340 --> 00:05:36.260
+do recurso que você deployou no Kubernetes.
+
+110
+00:05:36.480 --> 00:05:38.720
+Então, vai ser o nome do seu deployment Web ou vai
+
+111
+00:05:38.720 --> 00:05:40.860
+ser o nome do nosso deployment Worker nesse caso.
+
+112
+00:05:41.060 --> 00:05:43.600
+Perfeito? Justamente nesse quesito de correlação é
+
+113
+00:05:43.600 --> 00:05:45.140
+importante se atentar a esses detalhes.
+
+114
+00:05:45.720 --> 00:05:47.280
+Próxima coisa, Secret Token.
+
+115
+00:05:47.840 --> 00:05:52.800
+Atualmente, o nosso APM Server não tem nenhum Secret Token configurado. O que significa?
+
+116
+00:05:53.080 --> 00:05:55.460
+Significa que qualquer agent que começar a tentar
+
+117
+00:05:55.460 --> 00:05:57.680
+mandar request para o nosso APM Server...
+
+118
+00:05:57.980 --> 00:06:00.900
+todos eles vão ser aceitos com sucesso e você vai começar a receber dados.
+
+119
+00:06:01.040 --> 00:06:02.840
+Mas isso, de certa forma, é um pouco perigoso,
+
+120
+00:06:02.880 --> 00:06:07.160
+porque isso pode sobrecarregar o nosso APM Server com tráfego indesejado,
+
+121
+00:06:07.180 --> 00:06:08.340
+até mesmo uma questão de segurança.
+
+122
+00:06:08.680 --> 00:06:11.960
+Isso pode comprometer um pouco a integridade do seu serviço. Então,
+
+123
+00:06:12.060 --> 00:06:14.080
+a gente consegue definir um Secret Token.
+
+124
+00:06:14.100 --> 00:06:15.860
+Eu vou mostrar para vocês o passo a passo de
+
+125
+00:06:15.860 --> 00:06:20.430
+como fazer isso na nossa integração do APM Server. Legal? Outra coisa,
+
+126
+00:06:20.470 --> 00:06:22.910
+o nosso server URL é justamente o nome do nosso
+
+127
+00:06:22.910 --> 00:06:25.470
+serviço que está rodando o nosso APM Server.
+
+128
+00:06:25.710 --> 00:06:28.590
+Então, no nosso caso, a gente criou um serviço chamado APM Server,
+
+129
+00:06:28.650 --> 00:06:29.730
+como a gente pode notar aqui.
+
+130
+00:06:30.010 --> 00:06:35.380
+Se a gente for na nossa namespace eck e a gente der um kubectl get services,
+
+131
+00:06:35.700 --> 00:06:39.100
+nós vamos ver que nós temos um serviço criado chamado APM Server.
+
+132
+00:06:39.380 --> 00:06:45.980
+E como ele está rodando na nossa namespace eck, seria apmserver.eck.svc. Legal?
+
+133
+00:06:46.750 --> 00:06:48.410
+E aqui o environment, isso aqui é bem interessante.
+
+134
+00:06:48.990 --> 00:06:52.890
+Isso aqui vai fazer uma analogia com aquele namespace dos nossos data streams,
+
+135
+00:06:53.090 --> 00:06:56.110
+que é justamente onde a gente consegue configurar, por exemplo,
+
+136
+00:06:56.170 --> 00:06:59.170
+se esse dado que está sendo coletado é de um ambiente produtivo,
+
+137
+00:06:59.250 --> 00:07:01.690
+ou de um ambiente de staging, ou de um ambiente de dev.
+
+138
+00:07:01.990 --> 00:07:04.490
+Ou se você quiser segregar por departamentos. Então,
+
+139
+00:07:04.530 --> 00:07:06.290
+por exemplo, esse dado que está sendo coletado aqui,
+
+140
+00:07:06.410 --> 00:07:09.670
+ele é do departamento de finanças ou de recursos humanos.
+
+141
+00:07:09.850 --> 00:07:12.390
+Então, é como você vai querer segregar esse seu dado
+
+142
+00:07:12.390 --> 00:07:14.370
+aqui dentro do Elastic Stack após a coleta.
+
+143
+00:07:15.520 --> 00:07:18.060
+Esses são os passos principais para que a gente consiga fazer a
+
+144
+00:07:18.060 --> 00:07:21.860
+coleta e a instrumentação das nossas aplicações utilizando o APM Agent.
+
+145
+00:07:22.260 --> 00:07:24.920
+Então, bora lá. Vamos ver agora na prática como isso vai funcionar.
+
+146
+00:07:25.280 --> 00:07:28.600
+A primeira coisa que a gente tem que fazer é definir um Secret Token para a gente.
+
+147
+00:07:28.920 --> 00:07:31.800
+Então, como a gente faz isso? Se a gente vier aqui em Fleet e
+
+148
+00:07:33.400 --> 00:07:37.220
+clicar na nossa policy que está sendo utilizada e clicar na nossa integração do APM,
+
+149
+00:07:37.320 --> 00:07:40.530
+se a gente descer aqui para... Agent Authorization,
+
+150
+00:07:40.570 --> 00:07:41.970
+a gente pode definir um Secret Token.
+
+151
+00:07:42.170 --> 00:07:44.630
+Aqui no caso de vocês, o seu vai estar em branco, tá bom?
+
+152
+00:07:44.710 --> 00:07:47.230
+Vai estar assim. No meu caso, eu já fiz essa modificação,
+
+153
+00:07:47.270 --> 00:07:48.930
+mas eu vou explicar passo a passo o que foi feito.
+
+154
+00:07:49.310 --> 00:07:51.610
+Se a gente voltar no nosso manifesto que foi utilizado
+
+155
+00:07:51.610 --> 00:07:53.150
+para fazer o deploy de toda a nossa stack,
+
+156
+00:07:53.390 --> 00:07:56.670
+a gente vai ver aqui uma Secret chamada E-Commerce
+
+157
+00:07:56.670 --> 00:07:59.270
+Secrets e ela tem um token aqui definido,
+
+158
+00:07:59.330 --> 00:08:01.510
+Sample APM Secret Token Replace Me.
+
+159
+00:08:01.800 --> 00:08:03.940
+E é justamente isso daqui que a gente vai mexer agora,
+
+160
+00:08:04.180 --> 00:08:06.680
+tá bom? Você pode colocar qualquer valor que você quiser,
+
+161
+00:08:06.720 --> 00:08:08.600
+isso seria a sua senha, vamos dizer assim.
+
+162
+00:08:08.700 --> 00:08:12.000
+Você poderia colocar um valor como um hash para maior segurança,
+
+163
+00:08:12.040 --> 00:08:14.140
+mas você poderia colocar até mesmo um valor mais simples.
+
+164
+00:08:14.440 --> 00:08:16.840
+É recomendado o uso de um hash, tá bom? Nesse caso,
+
+165
+00:08:16.860 --> 00:08:18.720
+para que você tenha uma senha mais complexa.
+
+166
+00:08:18.960 --> 00:08:20.880
+Aqui no caso, eu vou deixar esse valor mesmo,
+
+167
+00:08:20.940 --> 00:08:24.160
+sempre o APM Secret Token Replacement. Então você copiaria esse valor.
+
+168
+00:08:25.130 --> 00:08:27.810
+Viria aqui na nossa integração do APM,
+
+169
+00:08:27.870 --> 00:08:31.310
+copiaria e colocaria ele aqui em Secret Token. Após isso,
+
+170
+00:08:31.350 --> 00:08:34.270
+você dá um Save Integration e esse Secret Token agora
+
+171
+00:08:34.270 --> 00:08:35.990
+vai ser aplicado na camada do APM Server.
+
+172
+00:08:36.190 --> 00:08:38.990
+Isso significa que qualquer outro APM Agent que tentar
+
+173
+00:08:38.990 --> 00:08:40.730
+se comunicar com o nosso APM Server,
+
+174
+00:08:40.870 --> 00:08:47.230
+ele vai precisar desse token para de fato conseguir fazer a autenticação. Legal? Perfeito. Configurado isso,
+
+175
+00:08:47.370 --> 00:08:50.330
+vamos agora para a nossa aplicação e vamos entender como isso aqui está funcionando.
+
+176
+00:08:50.990 --> 00:08:53.350
+Vamos primeiramente para a nossa aplicação web.
+
+177
+00:08:54.410 --> 00:08:58.170
+Se a gente for aqui no código fonte dela no init, olha que interessante,
+
+178
+00:08:58.490 --> 00:09:02.510
+a gente vai ver aqui um bloco de configuração de APM.
+
+179
+00:09:02.910 --> 00:09:06.390
+Então eu vou tentar explicar para você como a nossa aplicação está configurada
+
+180
+00:09:06.390 --> 00:09:09.790
+e como você poderia fazer para qualquer outra aplicação que você tivesse, tá bom?
+
+181
+00:09:10.430 --> 00:09:12.650
+Primeira coisa para notar é que a gente vai estar
+
+182
+00:09:12.650 --> 00:09:15.650
+fazendo aqui o import de Elastic APM Config.
+
+183
+00:09:16.580 --> 00:09:20.900
+Correto? E configure stdoutlogin. O que é isso no final das contas?
+
+184
+00:09:20.900 --> 00:09:25.700
+A gente aqui tem o nosso, no diretório shared, a gente tem aqui apmlogin,
+
+185
+00:09:25.700 --> 00:09:29.700
+perfeito? Esse arquivo aqui é justamente onde a gente está definindo o nosso APM,
+
+186
+00:09:29.760 --> 00:09:31.600
+tá bom? Então, olha que interessante.
+
+187
+00:09:32.590 --> 00:09:35.850
+Aqui nesse arquivo, o que a gente tem? Vão ser duas coisas,
+
+188
+00:09:35.930 --> 00:09:37.650
+a gente não vai entrar no assunto de login ainda,
+
+189
+00:09:37.810 --> 00:09:41.130
+a gente vai entrar nisso num outro momento aqui em outras aulas,
+
+190
+00:09:41.210 --> 00:09:43.650
+mas o ponto principal aqui são as configurações.
+
+191
+00:09:43.670 --> 00:09:45.990
+A gente definiu uma função aqui para definir
+
+192
+00:09:45.990 --> 00:09:47.750
+todas as configurações da nossa aplicação,
+
+193
+00:09:47.790 --> 00:09:49.970
+justamente esse service name, server URL,
+
+194
+00:09:50.270 --> 00:09:52.390
+secret token, environment, tá bom?
+
+195
+00:09:52.530 --> 00:09:54.470
+E a gente definiu uma flag adicional chamada enabled,
+
+196
+00:09:54.770 --> 00:09:57.370
+que eu vou explicar para vocês como está funcionando nesse exato momento.
+
+197
+00:09:57.810 --> 00:10:00.750
+Mas aqui são os quatro pontos principais que a gente precisa definir.
+
+198
+00:10:01.170 --> 00:10:03.330
+Que é justamente o que a nossa aplicação pede.
+
+199
+00:10:03.470 --> 00:10:05.650
+E você vai ver que todos eles aqui, basicamente,
+
+200
+00:10:05.810 --> 00:10:08.970
+estão sendo definidos via variável de ambiente. Perfeito?
+
+201
+00:10:09.710 --> 00:10:13.410
+Legal. Então, a gente tem esse bloco de configuração. E na nossa aplicação aqui,
+
+202
+00:10:13.470 --> 00:10:17.890
+dentro do diretório web, no init, a gente vai fazer a chamada dessa configuração.
+
+203
+00:10:18.310 --> 00:10:20.070
+E aqui é onde a gente vai definir, de fato,
+
+204
+00:10:20.190 --> 00:10:23.090
+o nosso OPM. Então, a gente vai chamar aqui essa configuração.
+
+205
+00:10:23.390 --> 00:10:26.970
+E aqui a gente está passando um service name, chamado web, nesse caso.
+
+206
+00:10:27.730 --> 00:10:29.890
+que seria definido como se fosse o nosso
+
+207
+00:10:29.890 --> 00:10:31.990
+valor default daquela nossa variável de ambiente,
+
+208
+00:10:32.130 --> 00:10:35.250
+caso ele não seja setado via variável de ambiente. Legal.
+
+209
+00:10:35.850 --> 00:10:38.010
+A gente criou uma variável chamada apm -config,
+
+210
+00:10:38.050 --> 00:10:41.310
+e aqui a gente está falando o seguinte, agora no app -config,
+
+211
+00:10:41.310 --> 00:10:43.870
+justamente como estava descrito lá na documentação,
+
+212
+00:10:43.890 --> 00:10:46.470
+se a gente vier aqui agora na documentação pública,
+
+213
+00:10:47.180 --> 00:10:51.000
+ele pede para criar um app .config chamado Elastic APM. Então,
+
+214
+00:10:51.040 --> 00:10:53.140
+a gente está fazendo justamente isso aqui nesse bloco. Então,
+
+215
+00:10:53.160 --> 00:10:55.780
+a gente está criando o app .config Elastic APM e a gente
+
+216
+00:10:55.780 --> 00:10:57.740
+está falando que os valores de configuração que vão ser
+
+217
+00:10:57.740 --> 00:11:01.240
+passados aqui é justamente o que a gente armazenou na nossa variável
+
+218
+00:11:01.240 --> 00:11:04.300
+APM config que a gente exportou daquele nosso outro arquivo,
+
+219
+00:11:04.360 --> 00:11:06.320
+beleza? Então, entendendo esse fluxo aqui,
+
+220
+00:11:06.420 --> 00:11:09.520
+a gente está setando todas as configurações necessárias para que
+
+221
+00:11:09.520 --> 00:11:11.980
+o APM agent saiba para onde enviar os
+
+222
+00:11:11.980 --> 00:11:14.060
+dados e qual vai ser o service name que ele
+
+223
+00:11:14.060 --> 00:11:16.140
+vai utilizar para fazer a ingestão desses dados.
+
+224
+00:11:16.890 --> 00:11:21.370
+Legal. Aqui a gente criou uma variável chamada APM on. O que isso significa?
+
+225
+00:11:22.170 --> 00:11:24.030
+Ao invés da gente ter que, por exemplo,
+
+226
+00:11:24.210 --> 00:11:26.610
+remover esse código inteiro para caso a gente
+
+227
+00:11:26.610 --> 00:11:28.590
+não quisesse utilizar a instrumentação do APM,
+
+228
+00:11:28.630 --> 00:11:33.210
+como é o caso atualmente, a gente criou uma variável chamada APM agent enabled,
+
+229
+00:11:33.510 --> 00:11:35.670
+que é justamente para que a gente fale o seguinte.
+
+230
+00:11:36.130 --> 00:11:38.390
+Caso a gente tenha essa variável de ambiente,
+
+231
+00:11:38.550 --> 00:11:40.830
+se eu voltar aqui no nosso arquivo do APM login,
+
+232
+00:11:41.050 --> 00:11:42.950
+é justamente essa variável aqui, enabled.
+
+233
+00:11:43.810 --> 00:11:44.910
+Electric APM enabled.
+
+234
+00:11:45.500 --> 00:11:49.020
+Ela está por default como false. Então, o que a gente está fazendo?
+
+235
+00:11:49.120 --> 00:11:52.400
+Se estiver como false, eu quero desabilitar qualquer instrumentação.
+
+236
+00:11:52.420 --> 00:11:59.750
+Então, no caso, não será aplicado. Aqui a gente vai ter um if, aqui, em PM, ou a gente vai ter um if,
+
+237
+00:11:59.810 --> 00:12:01.890
+que é justamente onde a gente vai fazer a definição da nossa PM.
+
+238
+00:12:01.990 --> 00:12:05.170
+Se essa variável estiver enabled, se estiver como true,
+
+239
+00:12:05.430 --> 00:12:09.680
+isso significa que vai ocorrer a instrumentação da nossa aplicação. Ou seja,
+
+240
+00:12:09.800 --> 00:12:11.960
+aqui a gente vai definir a nossa variável ASCII APM
+
+241
+00:12:11.960 --> 00:12:14.160
+e passar como parâmetro o nosso app Flask.
+
+242
+00:12:14.520 --> 00:12:15.560
+Do contrário,
+
+243
+00:12:15.580 --> 00:12:18.640
+eu quero que você faça simplesmente a aplicação Flask rodando normalmente,
+
+244
+00:12:18.820 --> 00:12:20.120
+sem nenhuma instrumentação,
+
+245
+00:12:20.140 --> 00:12:23.520
+sem nenhuma coleta de métricas de traces de APM. Legal,
+
+246
+00:12:23.620 --> 00:12:25.560
+e é justamente isso que a gente está fazendo aqui nesse exato momento.
+
+247
+00:12:25.880 --> 00:12:28.680
+A gente aplicou essa lógica para a gente não ter que reescrever tudo isso aqui
+
+248
+00:12:28.680 --> 00:12:33.440
+do zero quando a gente fosse ter que fazer a habilitação do APM da nossa aplicação.
+
+249
+00:12:33.950 --> 00:12:37.650
+Perfeito. Tanto o worker, tanto a nossa aplicação web segue essa mesma lógica.
+
+250
+00:12:37.730 --> 00:12:40.410
+E basicamente é isso que a gente precisa de configuração aqui, tá bom?
+
+251
+00:12:40.510 --> 00:12:44.950
+É justamente fazer o import da nossa biblioteca do APM e colocar o e-litrica-pm app.
+
+252
+00:12:45.290 --> 00:12:46.390
+Basicamente, com isso,
+
+253
+00:12:46.450 --> 00:12:51.990
+a nossa instrumentação vai passar a ser instrumentada com sucesso. Perfeito. Entendido isso,
+
+254
+00:12:52.990 --> 00:12:55.430
+a gente vai poder fazer agora a definição onde
+
+255
+00:12:55.430 --> 00:12:56.850
+a gente vai setar essas variáveis de ambiente.
+
+256
+00:12:57.190 --> 00:13:00.250
+É justamente aqui no nosso arquivo k8s stack, tá bom?
+
+257
+00:13:00.350 --> 00:13:01.830
+Se a gente for ver aqui na nossa secret,
+
+258
+00:13:02.010 --> 00:13:05.430
+a gente... Nas secrets aqui, que se chama e-commerce secrets,
+
+259
+00:13:05.870 --> 00:13:08.390
+a gente vai definir o nosso secret token,
+
+260
+00:13:08.550 --> 00:13:12.430
+correto? E a gente também vai definir a URL do nosso APM server,
+
+261
+00:13:12.610 --> 00:13:15.890
+que é justamente para onde nós vamos mandar esses dados que vão ser coletados.
+
+262
+00:13:16.170 --> 00:13:19.550
+E aqui a gente vai setar APM server, esse aqui é SVC,
+
+263
+00:13:19.650 --> 00:13:21.430
+que é justamente o nome do nosso serviço e
+
+264
+00:13:21.430 --> 00:13:23.130
+a namespace em que ele está sendo executado.
+
+265
+00:13:23.590 --> 00:13:25.130
+A gente não habilitou SSL,
+
+266
+00:13:25.210 --> 00:13:28.050
+então todo esse tráfego aqui vai ser via HTTP mesmo, tá bom?
+
+267
+00:13:28.750 --> 00:13:32.390
+Legal. E o resto da configuração? O resto da configuração vai ser feito aqui.
+
+268
+00:13:32.800 --> 00:13:35.600
+A gente tem um config map chamado e-commerce config e
+
+269
+00:13:35.600 --> 00:13:37.580
+aqui a gente tem todas as outras variáveis de ambiente.
+
+270
+00:13:38.100 --> 00:13:41.360
+As variáveis de ambiente que serão utilizadas serão o APM enabled,
+
+271
+00:13:41.580 --> 00:13:45.140
+que no caso atualmente está como false. A gente vai mudar isso para true.
+
+272
+00:13:46.060 --> 00:13:47.600
+Tá bom? Essa vai ser a principal mudança.
+
+273
+00:13:48.060 --> 00:13:51.120
+E aqui a gente vai definir o nosso environment. Eu defini aqui como development,
+
+274
+00:13:51.260 --> 00:13:53.740
+mas você poderia definir com o valor que você quiser,
+
+275
+00:13:53.760 --> 00:13:58.080
+lembrando que isso aqui seria a mesma semelhança com o namespace de um data stream,
+
+276
+00:13:58.220 --> 00:14:01.780
+para você definir e segregar por ambiente os dados que estão sendo coletados.
+
+277
+00:14:02.020 --> 00:14:04.240
+E aqui a gente vai definir o service name e o
+
+278
+00:14:04.240 --> 00:14:07.200
+service da nossa aplicação web e da nossa aplicação worker.
+
+279
+00:14:07.660 --> 00:14:09.700
+Como isso aqui vai ser aplicado no final das contas,
+
+280
+00:14:09.720 --> 00:14:12.680
+se nós formos aqui no nosso deployment, aqui,
+
+281
+00:14:15.640 --> 00:14:17.460
+por exemplo, do nosso web,
+
+282
+00:14:18.060 --> 00:14:20.180
+A gente vai ver aqui que a gente vai ter as variáveis de ambiente,
+
+283
+00:14:20.440 --> 00:14:23.080
+que a gente vai pegar desse config map dessa secret, tá bom?
+
+284
+00:14:23.100 --> 00:14:25.980
+Então aqui na secret a gente vai pegar justamente a
+
+285
+00:14:25.980 --> 00:14:29.080
+nossa URL e o valor do nosso token,
+
+286
+00:14:29.220 --> 00:14:32.600
+tá bom? A gente vai pegar isso aqui da nossa secret. E o service name,
+
+287
+00:14:32.680 --> 00:14:36.220
+por exemplo, aqui nesse caso a gente vai pegar do nosso config map, legal?
+
+288
+00:14:36.700 --> 00:14:38.540
+Então é justamente aqui que a gente vai fazer
+
+289
+00:14:38.540 --> 00:14:40.640
+a definição desses valores de variáveis de ambiente
+
+290
+00:14:40.640 --> 00:14:43.540
+para que a gente possa referenciar esses valores que
+
+291
+00:14:43.540 --> 00:14:46.060
+a gente setou previamente dentro da nossa aplicação.
+
+292
+00:14:46.550 --> 00:14:48.370
+Então aqui vai ser a mesma coisa para o web e
+
+293
+00:14:48.370 --> 00:14:50.130
+vai ser a mesma coisa para o nosso worker,
+
+294
+00:14:50.290 --> 00:14:53.010
+onde eles vão ter exatamente o mesmo padrão, APM server.
+
+295
+00:14:53.230 --> 00:14:56.650
+E o foco de tudo para habilitar, como eu tinha dito anteriormente,
+
+296
+00:14:56.710 --> 00:15:01.970
+o foco é justamente aqui o valor dessa variável que elege que é APM enabled.
+
+297
+00:15:02.250 --> 00:15:04.190
+Então agora a instrumentação vai passar a acontecer.
+
+298
+00:15:04.790 --> 00:15:07.270
+Legal, vamos checar se isso aqui vai funcionar com sucesso.
+
+299
+00:15:07.750 --> 00:15:13.690
+Se eu fizer agora um kubectl apply -f k8s stack.
+
+300
+00:15:15.560 --> 00:15:21.000
+Vai aparecer configured, só que se eu der um kubens agora em commerce, por
+
+301
+00:15:21.640 --> 00:15:23.720
+Padrão, os nossos pods vão continuar rodando.
+
+302
+00:15:23.740 --> 00:15:25.800
+Isso não vai trigar um restart dos nossos pods.
+
+303
+00:15:26.160 --> 00:15:29.040
+Então, a gente pode fazer o seguinte. A gente pode fazer um kubectl
+
+304
+00:15:30.070 --> 00:15:33.630
+rollout restart no
+
+305
+00:15:34.330 --> 00:15:35.850
+nosso deploy web.
+
+306
+00:15:46.700 --> 00:15:50.440
+Não é esse nome que está. Vamos ver aqui. kubectl get deploy.
+
+307
+00:15:51.510 --> 00:15:55.310
+Ah, perfeito. É e-commerce web e e-commerce worker. Perfeito. Então, vamos lá.
+
+308
+00:15:55.870 --> 00:16:00.750
+Deploy e-commerce web
+
+309
+00:16:01.330 --> 00:16:02.910
+e e-commerce worker.
+
+310
+00:16:03.870 --> 00:16:06.490
+Legal, então a gente vai fazer um rollout restart em ambos
+
+311
+00:16:06.490 --> 00:16:09.290
+para que agora essas configurações passem a ser aplicadas.
+
+312
+00:16:09.610 --> 00:16:12.730
+Então aqui a gente vai ver que isso trigou aqui o restart mesmo desses pods,
+
+313
+00:16:12.970 --> 00:16:15.010
+tá bom? Se nós formos ver agora,
+
+314
+00:16:15.070 --> 00:16:19.250
+temos novos pods rodando há 15 segundos e há 12 segundos para o web e para o worker.
+
+315
+00:16:19.530 --> 00:16:20.630
+E a partir de agora,
+
+316
+00:16:20.690 --> 00:16:24.150
+o APM já vai começar a rodar. Lembrando que a gente tem o nosso load gen.
+
+317
+00:16:24.350 --> 00:16:27.090
+Ou seja, nesse exato momento que a aplicação está de pé,
+
+318
+00:16:27.230 --> 00:16:29.510
+a gente tem uma aplicação que está mandando requests o
+
+319
+00:16:29.510 --> 00:16:33.230
+tempo inteiro para forçar um fluxo de comunicação ali. Legal?
+
+320
+00:16:33.370 --> 00:16:36.370
+Então, tipo, para que a gente gere dados de métricas efetivamente,
+
+321
+00:16:36.470 --> 00:16:39.750
+como simulando usuários ativos na nossa plataforma.
+
+322
+00:16:40.290 --> 00:16:42.050
+Então, se a gente vier aqui agora...
+
+323
+00:16:43.500 --> 00:16:46.980
+No nosso Elastic Stack, a gente pode esperar um tempinho,
+
+324
+00:16:47.000 --> 00:16:50.000
+mas se a gente clicar agora em Applications, vamos
+
+325
+00:16:50.740 --> 00:16:53.980
+dar aqui um refresh, porque a nossa aba já está com a nossa sessão encerrada.
+
+326
+00:16:54.680 --> 00:16:57.220
+Vamos aqui dar um refresh. Agora, olha que legal,
+
+327
+00:16:57.360 --> 00:17:00.280
+a gente já vai ver duas aplicações aqui sendo monitoradas.
+
+328
+00:17:00.280 --> 00:17:03.280
+A gente vai ver nossa aplicação Web e nossa aplicação Worker.
+
+329
+00:17:03.530 --> 00:17:07.870
+Perfeito? Então agora nós já temos o nosso APM agent rodando e ele já
+
+330
+00:17:07.870 --> 00:17:10.850
+está coletando métricas e instrumentando duas aplicações que
+
+331
+00:17:10.850 --> 00:17:12.390
+são os nossos worker e web,
+
+332
+00:17:12.550 --> 00:17:15.770
+completando o nosso fluxo aqui de ingestão de dados de traces,
+
+333
+00:17:16.030 --> 00:17:17.790
+métricas e logs no nosso ambiente.
+
+334
+00:17:18.110 --> 00:17:23.190
+Nós iremos explorar nas próximas aulas que tipo de insights a gente pode tirar
+
+335
+00:17:23.190 --> 00:17:25.230
+desses recursos que estão agora aqui na nossa
+
+336
+00:17:25.230 --> 00:17:27.250
+UI do Kibana disponíveis para consulta.
+
+337
+00:17:27.270 --> 00:17:29.290
+Perfeito? Era isso que eu tinha para essa aula, pessoal,
+
+338
+00:17:29.470 --> 00:17:30.750
+aguardo vocês na próxima aula.
+

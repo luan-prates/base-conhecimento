@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.240
+Bom, legal. Então agora, como segundo exemplo, a gente vai utilizar o volume como um NFS.
+
+2
+00:00:06.400 --> 00:00:09.020
+Mas como é que vai funcionar esse esquema?
+
+3
+00:00:09.020 --> 00:00:10.880
+De novo, deixa eu pegar aqui.
+
+4
+00:00:11.380 --> 00:00:15.180
+Eu tenho o meu cluster Kubernetes, certo?
+
+5
+00:00:15.240 --> 00:00:21.440
+Vou ter aqui o meu cluster e nele eu vou ter os meus worker nodes, certo?
+
+6
+00:00:31.840 --> 00:00:32.060
+que é nodes, certo? Mas fora do cluster Kubernetes, eu vou ter um servidor que vai hospedar aqui um NFS server,
+
+7
+00:00:38.180 --> 00:00:38.220
+ou seja, um Network File System Server. Nada mais é do que um servidor de sistema de arquivos,
+
+8
+00:00:47.560 --> 00:00:54.680
+onde eu consigo compartilhar diretórios e acessar via rede então com o nfs server aqui eu vou mapear um diretório certo e esse diretório ele vai ser acessível por qualquer worker node
+
+9
+00:00:54.680 --> 00:01:00.280
+aqui do meu cluster kubernetes para poder criar ali os volumes é importante o
+
+10
+00:01:00.280 --> 00:01:06.180
+seguinte você tem que entender uma parada que pode fazer diferença no seu dia a dia
+
+11
+00:01:06.180 --> 00:01:14.460
+é o nfs é legal porque você consegue rodar o volume você consegue acessar o volume de qualquer
+
+12
+00:01:14.460 --> 00:01:26.000
+worker Node ou seja ele tem ali o acesso read write many certo mas eu tenho um problema aqui que é a latência. É a questão da velocidade.
+
+13
+00:01:27.760 --> 00:01:29.780
+Opa! Velocidade.
+
+14
+00:01:30.520 --> 00:01:30.960
+Certo?
+
+15
+00:01:31.360 --> 00:01:32.800
+O que vai acontecer aqui?
+
+16
+00:01:33.200 --> 00:01:37.020
+Como o acesso ao sistema de arquivo é baseado em rede,
+
+17
+00:01:37.020 --> 00:01:41.980
+e rede tende a ser muito mais lento do que um acesso a disco direto,
+
+18
+00:01:42.580 --> 00:01:45.920
+esse acesso aqui não vai ser tão performático.
+
+19
+00:01:46.300 --> 00:01:51.460
+Você pode utilizar, sem problema nenhum, tem vários casos que o NFS atende muito bem,
+
+20
+00:01:52.000 --> 00:01:54.960
+mas isso tem que estar em mente para você, certo?
+
+21
+00:01:55.040 --> 00:01:58.860
+Nem em todos os casos você vai utilizar esse tipo de volume.
+
+22
+00:01:58.860 --> 00:02:05.660
+Banco de dados, por exemplo, não recomendo, porque o que você mais utiliza em banco de dados é leitura
+
+23
+00:02:05.660 --> 00:02:12.860
+escrita em disco então eu utilizaria um outro tipo de volume não o NFS certo mas
+
+24
+00:02:12.860 --> 00:02:18.220
+com isso em mente vamos agora implementar essa abordagem utilizando
+
+25
+00:02:18.220 --> 00:02:24.000
+NFS mapeado no cluster kubernetes o primeiro passo vai ser criar o nosso
+
+26
+00:02:24.000 --> 00:02:28.340
+servidor NFS e depois utilizar ele no kubernetes
+

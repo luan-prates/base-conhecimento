@@ -1,0 +1,902 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.160
+Bom, vamos lá. Para criar o Helm Chart, eu tenho aqui o manifesto da aplicação que estou utilizando aí com vocês como exemplo no decorrer aí do curso, certo?
+
+2
+00:00:12.520 --> 00:00:26.460
+E eu tenho aqui funcionando, esse cara está 100% e agora a ideia é transformar ele num chart para poder distribuir de forma mais fácil nos clusters Kubernetes.
+
+3
+00:00:26.460 --> 00:00:31.980
+A primeira coisa que eu vou fazer é criar o template do Helm Chart e para isso eu posso
+
+4
+00:00:31.980 --> 00:00:41.620
+executar aqui por linha de comando, Helm create API produto.
+
+5
+00:00:41.620 --> 00:00:50.480
+Ele vai criar para mim uma pasta aqui ó com todo o template do chart eu tenho aqui o velhos
+
+6
+00:00:50.480 --> 00:00:57.220
+e monta aqui um padrão para mim eu tenho aqui a especificação de chart no caso que ela já tá com
+
+7
+00:00:57.220 --> 00:01:05.280
+nome tá com a descrição tá com tipo versão version, tudo certinho.
+
+8
+00:01:07.320 --> 00:01:09.400
+Esse values aqui, eu vou deletar, vou limpar aí,
+
+9
+00:01:09.440 --> 00:01:11.140
+que eu não vou utilizar essa estrutura.
+
+10
+00:01:11.760 --> 00:01:13.520
+O realm ignore, eu vou deixar,
+
+11
+00:01:13.840 --> 00:01:15.720
+que é a parte de...
+
+12
+00:01:15.720 --> 00:01:17.580
+como se fosse o git ignore
+
+13
+00:01:17.580 --> 00:01:18.880
+e o docker ignore.
+
+14
+00:01:18.880 --> 00:01:21.000
+Ele não deixa cópia de certos
+
+15
+00:01:21.000 --> 00:01:21.680
+arquivos.
+
+16
+00:01:22.780 --> 00:01:27.620
+Junto também, eu tenho os templates. Esse cara aqui, eu vou eu tenho os templates esse cara que eu vou deletar esse
+
+17
+00:01:27.620 --> 00:01:34.460
+cara vou deletar esses aqui também só quero realmente a estrutura de páscoa o resto vou
+
+18
+00:01:34.460 --> 00:01:47.320
+criado zero e chato aqui também e o novo eu vou deletar vou limpar esse cara. O notes mostra aquelas notas depois que você faz a instalação
+
+19
+00:01:47.320 --> 00:01:56.620
+do ArrayEase. Por enquanto vou deixar só aqui ó, instalado. Beleza. Depois a gente vai brincar com
+
+20
+00:01:56.620 --> 00:02:09.360
+esse cara também. Mas vou pegar agora esses deployments aqui, esses manifestos e vou colar dentro dos templates. E agora eu vou começar a
+
+21
+00:02:09.360 --> 00:02:18.360
+trabalhar em cima desses manifestos para transformar ele em template. Vou mudar aqui um pouco como tá
+
+22
+00:02:18.360 --> 00:02:27.980
+esses arquivos em emus para suportar os templates do Helm. Então vamos começar aqui pelo Mongo deployment. Vamos começar
+
+23
+00:02:27.980 --> 00:02:33.740
+do Mongo depois a gente parte para API. Primeira coisa que eu tenho que mudar aqui que vai ser
+
+24
+00:02:33.740 --> 00:02:42.200
+dinâmica é o nome. O nome do meu deployment vai ser dinâmico porque se eu colocar aqui fixo esse
+
+25
+00:02:42.200 --> 00:02:46.720
+nome eu não vou poder criar várias releases caso eu queira então
+
+26
+00:02:46.720 --> 00:02:51.820
+eu vou ter que mudar esse comportamento vou ter que botar um template aí o ideal para colocar
+
+27
+00:02:51.820 --> 00:03:08.040
+aqui só dá até abrir aqui as chaves é utilizar o nome da release então eu vou utilizar aqui o objeto release e vou buscar aqui o campo name que aí
+
+28
+00:03:08.040 --> 00:03:15.540
+eu vou utilizar o nome que eu colocar na release vou concatenar aqui com mongodb deployment e vai
+
+29
+00:03:15.540 --> 00:03:26.420
+ficar o nome desse deployment vamos dizer que eu coloque aqui sei lá minha API minha, traço MongoDB Traço deployment Caso eu crie uma outra release
+
+30
+00:03:26.420 --> 00:03:29.060
+Sei lá, botar minha API maneira
+
+31
+00:03:29.060 --> 00:03:30.940
+Vai ficar lá, minha API maneira
+
+32
+00:03:30.940 --> 00:03:32.560
+Traço MongoDB
+
+33
+00:03:32.560 --> 00:03:33.800
+Traço deployment
+
+34
+00:03:33.800 --> 00:03:35.980
+Com isso eu consigo criar
+
+35
+00:03:35.980 --> 00:03:38.180
+Vários deployments
+
+36
+00:03:38.180 --> 00:03:39.600
+Várias releases
+
+37
+00:03:39.600 --> 00:03:42.400
+Com o mesmo chart
+
+38
+00:03:42.400 --> 00:03:44.680
+E não vai ficar um conflitando com o outro
+
+39
+00:03:44.680 --> 00:03:46.660
+Mesmo que eu coloque no mesmo namespace
+
+40
+00:03:46.660 --> 00:03:54.880
+porque os nomes são diferentes então beleza resolvi aqui a parte do nome do deployment
+
+41
+00:03:54.880 --> 00:04:00.460
+um outro cara que eu vou ter que mudar também vai ser o match labels eu vou ter que colocar
+
+42
+00:04:00.460 --> 00:04:06.540
+baseado em template porque mesmo princípio, se eu colocar aqui várias releases
+
+43
+00:04:06.540 --> 00:04:08.300
+eu vou começar a ter conflito ali
+
+44
+00:04:08.300 --> 00:04:10.760
+porque os selectors, as labels
+
+45
+00:04:10.760 --> 00:04:12.900
+e os selectors vão ser iguais
+
+46
+00:04:12.900 --> 00:04:14.520
+então, o que eu vou fazer?
+
+47
+00:04:14.640 --> 00:04:16.540
+mesma coisa, vou copiar aqui também
+
+48
+00:04:16.540 --> 00:04:17.180
+a release
+
+49
+00:04:17.180 --> 00:04:21.100
+vou mudar aqui, colocar um traço
+
+50
+00:04:21.100 --> 00:04:22.800
+e a mesma coisa
+
+51
+00:04:22.800 --> 00:04:24.580
+aqui na label, a label também
+
+52
+00:04:24.580 --> 00:04:26.080
+vai ter o mesmo princípio.
+
+53
+00:04:26.080 --> 00:04:30.380
+Vou colocar release name traço MongoDB.
+
+54
+00:04:31.060 --> 00:04:31.700
+Beleza.
+
+55
+00:04:32.600 --> 00:04:36.300
+Agora, o nome aqui do container pode ser esse também.
+
+56
+00:04:36.620 --> 00:04:37.700
+Não tem problema nenhum.
+
+57
+00:04:38.460 --> 00:04:44.620
+E uma boa prática aqui, a imagem do Mongo vai ser sempre essa imagem aqui.
+
+58
+00:04:44.680 --> 00:04:47.260
+Vai ser a imagem do Mongo vai ser sempre essa imagem aqui você a imagem do Mongo DB né o
+
+59
+00:04:47.260 --> 00:04:55.240
+nome da imagem repositório da imagem vai ser sempre o Mongo DB mas a tag pode ser que eu
+
+60
+00:04:55.240 --> 00:05:06.640
+queira mudar porque sei lá vai que sair uma versão nova e uma imagem nova uma versão nova dessa imagem e putz eu não quero usar 4.2.8
+
+61
+00:05:06.640 --> 00:05:07.740
+sei lá, quero usar 5
+
+62
+00:05:07.740 --> 00:05:10.440
+eu teria que mudar aqui o chart
+
+63
+00:05:10.440 --> 00:05:12.380
+atualizar o arquivo de chart
+
+64
+00:05:12.380 --> 00:05:14.000
+não é muito interessante
+
+65
+00:05:14.000 --> 00:05:15.740
+porque esse
+
+66
+00:05:15.740 --> 00:05:18.440
+valor, a tag da imagem
+
+67
+00:05:18.440 --> 00:05:20.500
+é uma coisa que muda muito
+
+68
+00:05:20.500 --> 00:05:22.900
+mais frequentemente
+
+69
+00:05:22.900 --> 00:05:24.460
+do que a estrutura
+
+70
+00:05:24.460 --> 00:05:26.600
+da minha aplicação ali, da minha release.
+
+71
+00:05:26.900 --> 00:05:29.640
+Então, esse cara vai para o VELOS.
+
+72
+00:05:29.640 --> 00:05:41.520
+Então, eu vou vir aqui e vou utilizar aqui o objeto VELOS e vou colocar, sei lá, mongodb.tag.
+
+73
+00:05:41.860 --> 00:05:49.180
+Então, estou criando aqui um valor ali no meu arquivo de velos sempre que eu crio um valor
+
+74
+00:05:49.180 --> 00:06:18.060
+eu já pego esse cara e vou colocar lá no meu velos também meu arquivo bota aqui Mongo tag aí eu vou colocar lá a versão que é 4.2.8 4.2.8 beleza tá aí já resolvi também essa parte
+
+75
+00:06:18.060 --> 00:06:29.120
+aqui do meu veloz aqui na tag do meu mongo beleza então agora vamos vamos adiantar aqui vamos continuar o container port eu poderia
+
+76
+00:06:29.120 --> 00:06:36.800
+colocar lá poderia mas vou deixar esse aqui vou deixar fixo eu quero sempre usar porta padrão mas
+
+77
+00:06:36.800 --> 00:06:49.840
+poderia também colocar no veloz o request também poderia botar lá otimizado, mas aqui eu vou simplificar, não vou colocar, sem problema e aqui o ambiente, as variáveis de
+
+78
+00:06:49.840 --> 00:06:57.100
+ambiente. Esses aqui, os valores que eu seto por faz sentido
+
+79
+00:06:57.100 --> 00:07:00.940
+adicionar aqui como um valor, por quê? Porque esse cara pode
+
+80
+00:07:00.940 --> 00:07:07.080
+mudar. Eu posso querer colocar valores diferentes então eu vou colocar aqui
+
+81
+00:07:07.080 --> 00:07:10.840
+o meu ponto values
+
+82
+00:07:10.840 --> 00:07:14.020
+vou botar dentro do MongoDB também
+
+83
+00:07:14.020 --> 00:07:15.820
+vai estar na configuração do MongoDB
+
+84
+00:07:15.820 --> 00:07:17.160
+meu values
+
+85
+00:07:17.160 --> 00:07:19.360
+vou botar aqui credentials
+
+86
+00:07:19.360 --> 00:07:21.880
+vou botar separadinho lá
+
+87
+00:07:21.880 --> 00:07:24.580
+e vou colocar username
+
+88
+00:07:24.580 --> 00:07:25.760
+certo? vou copiar esse cara Eu vou botar separadinho lá. E vou colocar username.
+
+89
+00:07:26.260 --> 00:07:26.680
+Certo?
+
+90
+00:07:28.340 --> 00:07:29.380
+Vou copiar esse cara.
+
+91
+00:07:34.020 --> 00:07:35.040
+Vou colocar aqui embaixo só mudando o user password.
+
+92
+00:07:36.240 --> 00:07:37.400
+Então, beleza?
+
+93
+00:07:41.340 --> 00:07:49.240
+Esses valores eu também tenho que colocar lá no meu VELUS. Porque eu vou mudar ele caso eu queira no meu velho então coloca aqui meu velho
+
+94
+00:07:49.240 --> 00:08:09.100
+botar credentials eu vou botar aqui também username tá aqui mongo user tá aqui user password vou colocar mongotwd
+
+95
+00:08:09.100 --> 00:08:15.000
+beleza então aqui coloquei usuário e senha que eu vou utilizar como padrão
+
+96
+00:08:15.000 --> 00:08:30.340
+posso sobre escrever caso eu queira criar uma relíquia customizada e aqui toquei. Coloquei aqui o que eu tinha que fazer na criação desse template do deployment do MongoDB.
+
+97
+00:08:30.600 --> 00:08:36.360
+Agora eu vou para o service, porque eu preciso também otimizar o meu service.
+
+98
+00:08:37.180 --> 00:08:43.140
+Primeira coisa é aqui novamente o nome do meu service.
+
+99
+00:08:43.140 --> 00:08:48.100
+Vou pegar aqui uma colinha utilizar aqui o rio
+
+100
+00:08:48.100 --> 00:08:55.840
+vive nem me certo e aqui o selector vai mudar também porque porque eu peguei
+
+101
+00:08:55.840 --> 00:09:09.240
+aqui o selector da minha lei bom também vai ter que mudar eu vou utilizar essa esse selector aqui certo beleza aqui eu fixei
+
+102
+00:09:09.240 --> 00:09:17.520
+o target port também vou fixar também o service port então aqui tá de boa não
+
+103
+00:09:17.520 --> 00:09:26.800
+tem mais nenhuma alteração e agora o parto pro o meu API deployment, que vai ser o deployment da minha API.
+
+104
+00:09:26.800 --> 00:09:39.180
+E agora eu vou colocar a mesma estrutura aqui, mudar também para que eu consiga criar várias releases sem ter conflito de nome, sem ter conflito de nada.
+
+105
+00:09:39.860 --> 00:09:43.940
+Vou vir aqui, mesma coisa do MongoDB.
+
+106
+00:09:48.100 --> 00:10:07.700
+vou vir aqui mesma coisa do mongodb botar aqui o nome e utilizar o objeto release.name copio aqui porque eu vou utilizar aqui embaixo também o meu igualzinho eu fiz lá no meu MongoDB.
+
+107
+00:10:08.500 --> 00:10:11.420
+E agora, a imagem, mesma coisa.
+
+108
+00:10:11.760 --> 00:10:14.820
+Vou alterar aqui a imagem que eu vou utilizar.
+
+109
+00:10:15.560 --> 00:10:18.480
+A única diferença que eu vou fazer aqui em relação ao MongoDB
+
+110
+00:10:18.480 --> 00:10:23.260
+é que a imagem do MongoDB, o repositório,
+
+111
+00:10:23.780 --> 00:10:27.920
+ele dificilmente vai ser alterado porque tá lá
+
+112
+00:10:27.920 --> 00:10:36.620
+o mungo DB é uma imagem oficial que eu uso então não vai mudar né mas esse cara aqui pode ser que
+
+113
+00:10:36.620 --> 00:10:46.460
+mude porque sei lá vou fazer o deploy da aplicação no meu cliente o Meu cliente não necessariamente vai utilizar o mesmo docker registro
+
+114
+00:10:46.460 --> 00:10:47.240
+que eu uso.
+
+115
+00:10:47.780 --> 00:10:49.900
+Ele pode utilizar um outro namespace,
+
+116
+00:10:50.540 --> 00:10:52.160
+um outro repositório,
+
+117
+00:10:52.260 --> 00:10:53.040
+uma outra tag.
+
+118
+00:10:53.500 --> 00:10:56.020
+Então esse cara aqui, eu vou mudar todo.
+
+119
+00:10:56.460 --> 00:10:58.260
+Eu vou botar para mudar ele todinho.
+
+120
+00:10:59.200 --> 00:10:59.660
+Então,
+
+121
+00:10:59.660 --> 00:11:01.600
+eu vou fazer a alteração
+
+122
+00:11:01.600 --> 00:11:03.740
+para pegar a imagem lá do meu
+
+123
+00:11:03.740 --> 00:11:09.660
+VELUS. Vou colocar aqui o objeto VELOZ pegar
+
+124
+00:11:09.660 --> 00:11:28.160
+aqui os campos API.IMG então beleza vou fazer agora a mesma coisa que eu fiz lá com o meu MongoDB. Eu vou criar aqui um campo image e aqui eu vou colocar
+
+125
+00:11:28.160 --> 00:11:32.340
+o valor da imagem. O valor da imagem
+
+126
+00:11:32.340 --> 00:11:36.360
+vai ser lá o meu Fabrício Veronese
+
+127
+00:11:36.360 --> 00:11:39.380
+barra pede logo
+
+128
+00:11:39.380 --> 00:11:42.900
+catálogo
+
+129
+00:11:42.900 --> 00:11:45.020
+v1.0.0 catálogo v
+
+130
+00:11:45.020 --> 00:11:48.720
+1.0.0
+
+131
+00:11:48.720 --> 00:11:50.360
+beleza
+
+132
+00:11:50.360 --> 00:11:52.660
+está aqui a minha imagem
+
+133
+00:11:52.660 --> 00:11:54.160
+sem problemas
+
+134
+00:11:54.160 --> 00:11:57.140
+agora o que eu vou fazer
+
+135
+00:11:57.140 --> 00:11:58.820
+vou verificar
+
+136
+00:11:58.820 --> 00:12:00.480
+aqui o image pool
+
+137
+00:12:00.480 --> 00:12:02.920
+policy, não tem problema
+
+138
+00:12:02.920 --> 00:12:04.120
+vai ficar esse
+
+139
+00:12:04.120 --> 00:12:27.080
+container port 80, também não vou mudar, esses caras aqui, o resource também não vou mudar, você pode até alterar aí no seu caso para exercitar, mas aqui nesse exemplo eu não vou alterar, e eu vou mudar aqui as variáveis de ambiente, eu tenho o mongo user, mongo password, o host, que vai ser o nome do serviço, e o nome do Mongo user, Mongo password, o host que vai ser o nome do serviço e o nome do database.
+
+140
+00:12:27.080 --> 00:12:39.980
+Eu vou colocar aqui o meu user, o user ele é o mesmo que eu usei lá no meu deployment do Mongo,
+
+141
+00:12:39.980 --> 00:12:54.720
+então vou copiar esse cara, vem aqui ó, copio o usa que ele já vai pegar do mesmo do mesmo e aqui o mesmo coisa certo vem aqui
+
+142
+00:12:54.720 --> 00:13:02.260
+beleza tá com tranquilo agora o Mongo Host é o nome do meu
+
+143
+00:13:02.260 --> 00:13:09.600
+service o nome do meu service também tá aqui no meu mongo db service eu
+
+144
+00:13:09.600 --> 00:13:17.940
+vou copiar esse cara e vou utilizar aqui esse valor assim eu garanto que eu vou sempre no
+
+145
+00:13:17.940 --> 00:13:29.540
+service correto então beleza tranquilo já configurei aqui eu posso colocar também o meu database vou colocar aqui
+
+146
+00:13:29.540 --> 00:13:50.640
+o mongo deixa eu pegar aqui eu só vou alterar aqui mongodb vou botar database name e aqui eu vou adicionar no meu veloz deixa eu pegar esse cara aqui beleza
+
+147
+00:13:50.640 --> 00:14:00.000
+database name e vou colocar aqui o admin beleza aqui padrão sem problema
+
+148
+00:14:00.000 --> 00:14:07.860
+e agora eu vou pro meu service já tá tudo configurado aqui certinho vou para o meu
+
+149
+00:14:07.860 --> 00:14:15.300
+service fazer alteração também nele deixou agora aqui para o service e vou fazer aquela
+
+150
+00:14:15.300 --> 00:14:34.000
+mesma alteração que eu fiz no mongodb vou vir aqui e usar . release ponto name assim eu garanto que vai ter o cara só com um nome e aqui mesma
+
+151
+00:14:34.000 --> 00:14:41.240
+coisa deixa eu até conferir aqui é isso mesmo é isso mesmo as portas eu vou deixar aqui fixa
+
+152
+00:14:41.240 --> 00:14:46.400
+porque eu fixei também e aqui eu quero fazer uma alteração para suportar
+
+153
+00:14:46.400 --> 00:14:57.400
+outros service types eu vou botar aqui o veloz.api.serviceType
+
+154
+00:14:57.400 --> 00:15:02.560
+que assim que vai acontecer eu não necessariamente vou utilizar o load
+
+155
+00:15:02.560 --> 00:15:05.320
+balance se eu quiser por exemplo utilizar
+
+156
+00:15:05.320 --> 00:15:10.920
+cluster ip eu posso usar só o cluster ip se eu quiser utilizar a no de porte também
+
+157
+00:15:10.920 --> 00:15:19.480
+posso utilizar no de porte tem problema nenhum então aqui eu vou colocar também otimizável
+
+158
+00:15:19.480 --> 00:15:25.620
+aqui utilizando o véu isso coloco aqui o o service type e eu vou colocar load
+
+159
+00:15:25.620 --> 00:15:27.060
+balancer
+
+160
+00:15:27.060 --> 00:15:29.980
+beleza, está aqui
+
+161
+00:15:29.980 --> 00:15:32.000
+tranquilo utilizando o load balancer
+
+162
+00:15:32.000 --> 00:15:33.660
+agora, beleza
+
+163
+00:15:33.660 --> 00:15:35.740
+montei aqui o meu
+
+164
+00:15:35.740 --> 00:15:37.720
+chart, já está criado
+
+165
+00:15:37.720 --> 00:15:39.040
+né
+
+166
+00:15:39.040 --> 00:15:42.020
+então ok, já está pronto para ser
+
+167
+00:15:42.020 --> 00:15:43.940
+utilizado, como eu estou
+
+168
+00:15:43.940 --> 00:15:48.220
+utilizando ele local local eu não tô ainda
+
+169
+00:15:48.220 --> 00:15:55.000
+colocando em um repositório nem nada disso ao invés de eu pegar e apontar para o repositório
+
+170
+00:15:55.000 --> 00:16:07.200
+e o nome do chart eu vou apontar para pasta então se eu vier aqui ó não é esse eu tenho aqui ó minha pasta api produto eu posso até deletar esses caras aqui já
+
+171
+00:16:07.980 --> 00:16:17.400
+deixa eu deletar aqui beleza que aí fica só a pasta beleza então para fazer a instalação eu vou executar o que
+
+172
+00:16:17.400 --> 00:16:29.240
+realme install vou colocar aqui um nome minha api e eu boto aqui a minha pasta que tem o chart, que é o API produto.
+
+173
+00:16:29.700 --> 00:16:34.600
+Dessa forma aqui, ele vai executar lá no meu Kubernetes e vai fazer a instalação.
+
+174
+00:16:34.600 --> 00:16:39.960
+Só que como eu estou desenvolvendo, estou dando uma olhada aqui ainda, estou desenvolvendo esse cara,
+
+175
+00:16:40.420 --> 00:16:43.500
+eu não quero executar lá no meu Kubernetes.
+
+176
+00:16:43.580 --> 00:16:45.720
+Eu quero só verificar o retorno,
+
+177
+00:16:45.820 --> 00:16:49.320
+eu quero ver qual o arquivo que vai ser gerado para eu ver se está tudo certo,
+
+178
+00:16:49.440 --> 00:16:56.540
+se está tudo certinho para poder ver se está funcionando, validar o que eu criei.
+
+179
+00:16:57.000 --> 00:17:08.340
+Então para isso eu preciso colocar duas flags aqui, eu boto dry run e eu coloco também o que é assim ele só vai validar se tá
+
+180
+00:17:08.340 --> 00:17:12.420
+correto e vai me gerar o que estaria executando lá no meu
+
+181
+00:17:12.420 --> 00:17:17.160
+curso do Cibernet. Executo aqui, ah lá, ele gera aqui pra
+
+182
+00:17:17.160 --> 00:17:23.340
+mim a saída, ó, gera todos os arquivos já com a implementação
+
+183
+00:17:23.340 --> 00:17:29.720
+dos no aí beleza, gerou aqui o output só que
+
+184
+00:17:29.720 --> 00:17:37.160
+eu quero verificar o arquivo vou verificar o arquivo aqui certinho eu vou botar aqui ó teste.yaml
+
+185
+00:17:38.360 --> 00:17:49.120
+executo aqui ó ele gera o output eu consigo dar uma olhada no arquivo, olha lá, consigo ver aqui ó, aqui é a
+
+186
+00:17:49.120 --> 00:17:57.520
+saída dele né, é o que ele me mostra que foi feito a execução, no caso ele bota pend install,
+
+187
+00:17:57.520 --> 00:18:07.000
+revision, bonitinho aqui, e aqui são os valores que eu utilizei nessa release, nessa instalação,
+
+188
+00:18:07.300 --> 00:18:08.800
+que são os valores default.
+
+189
+00:18:09.260 --> 00:18:13.320
+Eu coloquei aqui tudo default, não alterei nada na execução,
+
+190
+00:18:13.940 --> 00:18:15.320
+então ele gerou dessa forma.
+
+191
+00:18:15.320 --> 00:18:22.380
+E aqui eu tenho o output de cada arquivo que estava lá no meu template.
+
+192
+00:18:22.500 --> 00:18:25.460
+Eu tenho o do né?
+
+193
+00:18:25.460 --> 00:18:31.160
+Da minha API, tenho também o do MongoDB, tenho aqui o
+
+194
+00:18:31.160 --> 00:18:36.320
+deployment da minha API e aqui ó, já com resultado, ó, botando
+
+195
+00:18:36.320 --> 00:18:41.900
+minha API certinho, nome da imagem, aqui ó, os valores aqui
+
+196
+00:18:41.900 --> 00:18:47.520
+de instalação, aqui ó, ó esse daqui ó já não apareceu o mongo
+
+197
+00:18:47.520 --> 00:18:52.960
+database tá vendo tá vazio tem que verificar porque que não apareceu
+
+198
+00:18:52.960 --> 00:18:59.760
+aqui ó eu executasse já estaria errado deixa eu dar uma olhada aqui no velo
+
+199
+00:18:59.760 --> 00:19:10.560
+database name mongo ah rapaz eu botei aqui tá dentro de credencios vou colocar aqui dessa forma aqui ó já
+
+200
+00:19:10.560 --> 00:19:19.080
+consigo validar o problema se você executar novamente ó gerou o output agora tá certinho
+
+201
+00:19:19.080 --> 00:19:26.180
+lá já botou aqui certinho o valor do database vem aqui ó verifico beleza agora tá
+
+202
+00:19:26.180 --> 00:19:30.800
+tudo certo só coloquei lá um instalado tá tudo certo beleza
+
+203
+00:19:30.800 --> 00:19:34.880
+posso executar se eu quiser mas também posso verificar caso eu
+
+204
+00:19:34.880 --> 00:19:38.780
+mude aqui alguma coisa vamos pegar aqui por exemplo o API
+
+205
+00:19:38.780 --> 00:19:50.500
+service type vir aqui botar esse cara eu vou mudar aqui o set a gente viu antes vou pegar
+
+206
+00:19:50.500 --> 00:20:02.000
+aqui o set vou colocar api.servicetype vou colocar sei lá cluster ip
+
+207
+00:20:02.000 --> 00:20:08.880
+aqui eu estou mudando o valor do meu service type sem alterar no arquivo criar um arquivo
+
+208
+00:20:08.880 --> 00:20:14.580
+setar lá de valores eu tô setando aqui na mão e ele vai sobrescrever porque ele tem também a
+
+209
+00:20:14.580 --> 00:20:22.680
+prioridade máxima na hora de sobrescrever algo o set é o que sobrescreve acima de todos executo aqui
+
+210
+00:20:24.240 --> 00:20:25.000
+cima de todos. Executo aqui.
+
+211
+00:20:29.540 --> 00:20:36.020
+Gerou novamente, olha lá, já até mudou aqui pra mim, ó. O agora tá como cluster IP. Aqui, ó. Tá como cluster IP. Se eu
+
+212
+00:20:36.020 --> 00:20:42.680
+vier aqui, olha lá, mudou o para cluster IP. Então, beleza,
+
+213
+00:20:42.680 --> 00:20:48.520
+tá funcionando de boa. Agora, Agora é a hora da verdade, vou executar esse cara real.
+
+214
+00:20:48.520 --> 00:21:08.000
+Vou vir aqui e executo. Beleza, já rodou a instalação. Se eu executar um realme list, ele vai me mostrar a instalação executo kubectl getall
+
+215
+00:21:09.260 --> 00:21:18.320
+ele tá aqui ó fazendo a instalação do meu da minha api da minha aplicação toda
+
+216
+00:21:18.320 --> 00:21:30.680
+esperar que ele terminar vamos ver, ainda está aqui em container create, se eu quisesse esperar, deixa eu até
+
+217
+00:21:30.680 --> 00:21:37.220
+desinstalar esse cara para poder mostrar isso também que é legal, vou botar aqui uninstall
+
+218
+00:21:51.580 --> 00:21:59.380
+se eu quiser esperar que ele termine eu coloco aqui ó um wait ele vai executar e vai ficar ali aguardando tudo tá em pé para poder liberar o cursor para mim aí só vai liberar para mim quando
+
+219
+00:21:59.380 --> 00:22:07.140
+tiver tudo rodando bonitinho sem tá ainda em container creative só liberar quando tiver tudo pronto
+
+220
+00:22:07.140 --> 00:22:32.480
+olha lá deployed se eu ver aqui get all olha lá tá tudo rodando já certinho vou pegar aqui o external ip abrir aqui no browser a gente dá uma olhada no que rolou beleza tá aqui
+
+221
+00:22:32.480 --> 00:22:43.520
+rodando a ver aqui está rodando retornou aqui pra mim 200 certinho então já tem
+
+222
+00:22:43.520 --> 00:22:46.600
+aqui minha aplicação sendo instalado
+
+223
+00:22:46.600 --> 00:22:54.340
+utilizando o Helm só que essa forma aqui ela é bem simples né te colocou só alguns elementos
+
+224
+00:22:54.340 --> 00:23:01.240
+aqui não tá com as melhores práticas aqui eu ainda tenho o Envy aqui rodando deveria
+
+225
+00:23:01.240 --> 00:23:06.820
+ter um config map vamos dar uma evoluída nesse cara agora nos próximos vídeos
+

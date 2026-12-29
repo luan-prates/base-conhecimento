@@ -1,0 +1,742 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.780
+Antes de falar para você sobre Kubernetes, eu quero falar com você sobre containerização.
+
+2
+00:00:05.520 --> 00:00:09.660
+Por que a gente utiliza containerização? Como é que era a vida antes de containerização?
+
+3
+00:00:10.160 --> 00:00:14.500
+O que é o Docker, afinal de contas? E aonde a gente chegou?
+
+4
+00:00:14.840 --> 00:00:20.920
+Qual o nível de complexidade que a gente chegou para precisar de um orquestrador de containers como o Kubernetes?
+
+5
+00:00:21.420 --> 00:00:26.300
+Além disso, eu vou falar para você algumas curiosidades sobre o Kubernetes e
+
+6
+00:00:26.300 --> 00:00:33.860
+mostrar para você a CNCF, que é a empresa, a fundação na verdade, que está por trás do Kubernetes. Vamos lá!
+
+7
+00:00:33.860 --> 00:00:39.740
+Como é que é o desenvolvimento de software sem a utilização de containers? O processo inicia com
+
+8
+00:00:39.740 --> 00:00:45.460
+o desenvolvedor criando o seu ambiente na sua máquina. Então, eu instalo o meu .NET,
+
+9
+00:00:45.820 --> 00:00:46.840
+o meu RabbitMQ,
+
+10
+00:00:47.240 --> 00:00:48.220
+o meu MySQL,
+
+11
+00:00:48.980 --> 00:00:51.000
+todos os elementos que fazem parte
+
+12
+00:00:51.000 --> 00:00:52.740
+do desenvolvimento daquele projeto.
+
+13
+00:00:52.840 --> 00:00:53.620
+Quando eu mudo de projeto,
+
+14
+00:00:53.720 --> 00:00:54.940
+eu tenho que desinstalar,
+
+15
+00:00:55.240 --> 00:00:57.360
+instalar o que vai ser utilizado no projeto.
+
+16
+00:00:57.520 --> 00:00:59.880
+Ou seja, mudar entre os projetos
+
+17
+00:00:59.880 --> 00:01:02.940
+é algo extremamente difícil e trabalhoso.
+
+18
+00:01:02.940 --> 00:01:07.100
+Logo depois, o desenvolvedor vai criar a aplicação, vai desenvolver, testar,
+
+19
+00:01:07.640 --> 00:01:12.540
+e o resultado final vai ser um pacote, um executável,
+
+20
+00:01:13.000 --> 00:01:17.840
+ou pacote de entrega da linguagem de programação que você estiver utilizando,
+
+21
+00:01:17.840 --> 00:01:22.720
+e esse pacote é entregue para o operador, para o SysAdmin,
+
+22
+00:01:22.820 --> 00:01:26.600
+que vai fazer o deploy disso lá no seu ambiente de
+
+23
+00:01:26.600 --> 00:01:34.040
+produção, homologação e teste para a equipe de QA lá fazer a homologação e os testes. Esse pacote
+
+24
+00:01:34.040 --> 00:01:41.300
+vai ser entregue provavelmente junto com os manuais para a montagem do ambiente todo e o operador vai
+
+25
+00:01:41.300 --> 00:01:46.720
+receber isso e jogar isso para o servidor lá de uma oração, de teste, de produção.
+
+26
+00:01:46.720 --> 00:01:54.480
+Só que nem tudo são flores, porque junto com essa aplicação, outras aplicações também são executadas nesse servidor
+
+27
+00:01:54.480 --> 00:02:04.420
+e é muito comum as aplicações conflitarem entre si, os ambientes gerarem conflitos e nada funciona.
+
+28
+00:02:04.420 --> 00:02:04.700
+gerar conflitos e nada funciona.
+
+29
+00:02:10.100 --> 00:02:11.340
+Aí vem aquela clássica frase do desenvolvedor que diz que a minha máquina funciona.
+
+30
+00:02:17.660 --> 00:02:24.060
+Pensando em resolver esse problema de ambiente, foram criados os containers. Mas para a gente entender melhor os containers, vamos fazer uma comparação com o nosso cenário real.
+
+31
+00:02:24.820 --> 00:02:28.160
+No nosso cenário, os containers representam o quê?
+
+32
+00:02:28.500 --> 00:02:30.460
+É uma caixa de transporte.
+
+33
+00:02:30.740 --> 00:02:33.320
+Normalmente você não sabe que está sendo transportado ali.
+
+34
+00:02:33.940 --> 00:02:36.920
+Quem está transportando não sabe que está sendo transportado,
+
+35
+00:02:37.420 --> 00:02:40.600
+porque ele segue um padrão, um formato retangular.
+
+36
+00:02:40.820 --> 00:02:42.420
+Alguns são mais compridos, outros não.
+
+37
+00:02:43.060 --> 00:02:46.720
+Mas o transporte dele é bem padronizado.
+
+38
+00:02:47.140 --> 00:02:52.640
+Você tem o transporte por caminhões, ou quando você quer transportar um grande volume, uma
+
+39
+00:02:52.640 --> 00:02:57.960
+distância maior, você utiliza navios, cargueiros para transportar esses containers.
+
+40
+00:02:58.820 --> 00:03:03.920
+E o transporte é bem padronizado, assim como também o armazenamento dele.
+
+41
+00:03:03.920 --> 00:03:07.040
+Vai lá, empilha tudo no porto, está lá tudo empilhado,
+
+42
+00:03:07.140 --> 00:03:09.700
+você não sabe o que está sendo armazenado ali,
+
+43
+00:03:10.340 --> 00:03:16.540
+mas está tudo dentro daquelas caixas ali de uma forma bem homogênea e padronizada.
+
+44
+00:03:16.780 --> 00:03:20.460
+Os containers no mundo de tecnologia funcionam da mesma forma.
+
+45
+00:03:21.120 --> 00:03:27.800
+São containers, são caixas, são invóables, vamos dizer assim, que isolam processos, esses
+
+46
+00:03:27.800 --> 00:03:33.000
+processos não necessariamente eu sei o que está sendo executado ali, pode ser um MySQL, pode ser
+
+47
+00:03:33.000 --> 00:03:42.200
+uma aplicação Java, uma aplicação .NET, um MongoDB, qualquer coisa, e eu consigo utilizar ele em
+
+48
+00:03:42.200 --> 00:03:47.020
+qualquer ambiente, eu consigo ter um transporte padrão desse container,
+
+49
+00:03:47.280 --> 00:03:49.620
+dessa containerização,
+
+50
+00:03:50.120 --> 00:03:55.260
+e executar em qualquer serviço que faça a execução de containers.
+
+51
+00:03:55.640 --> 00:03:59.880
+Então, eu consigo executar o mesmo container na minha máquina local
+
+52
+00:03:59.880 --> 00:04:04.540
+quanto em qualquer ambiente produtivo que execute containers.
+
+53
+00:04:04.540 --> 00:04:07.700
+Assim, eu ganho o isolamento desse processo,
+
+54
+00:04:07.920 --> 00:04:11.040
+que eu também não sei o que necessariamente está sendo executado ali,
+
+55
+00:04:11.440 --> 00:04:13.420
+mas ele está isolado em um ambiente,
+
+56
+00:04:14.180 --> 00:04:16.160
+e eu também ganho idempotência.
+
+57
+00:04:16.500 --> 00:04:19.680
+O mesmo container que foi executado na minha máquina local
+
+58
+00:04:19.680 --> 00:04:21.800
+vai ter o mesmo comportamento,
+
+59
+00:04:22.280 --> 00:04:23.460
+tanto na minha máquina local,
+
+60
+00:04:23.820 --> 00:04:28.060
+quanto no ambiente de nuvem que eu estiver executando ele.
+
+61
+00:04:28.260 --> 00:04:32.640
+É muito comum a confusão entre containerização e virtualização,
+
+62
+00:04:33.160 --> 00:04:37.100
+mas os dois possuem diferenças significativas.
+
+63
+00:04:37.100 --> 00:04:40.100
+Na virtualização, eu tenho uma camada de infraestrutura,
+
+64
+00:04:40.800 --> 00:04:42.860
+que é o meu hardware em si, a minha máquina.
+
+65
+00:04:43.340 --> 00:04:45.940
+Eu tenho uma camada de virtualização, que é o Hyper hardware em si, a minha máquina. Eu tenho uma camada de virtualização que
+
+66
+00:04:45.940 --> 00:04:53.560
+é o Hyper-V, VirtualBox, VMware e nessa camada ele é responsável por virtualizar a minha
+
+67
+00:04:53.560 --> 00:04:59.980
+infraestrutura e sempre que eu for criar uma máquina eu crio uma camada de infraestrutura
+
+68
+00:04:59.980 --> 00:05:09.080
+virtual que eu vou setar lá quanto de recurso cada máquina vai ter, instala o sistema operacional e em cima desse sistema operacional as minhas aplicações.
+
+69
+00:05:10.200 --> 00:05:16.360
+E aqui eu posso colocar quantas aplicações, quantas máquinas virtuais eu quiser.
+
+70
+00:05:16.560 --> 00:05:22.000
+Nesse cenário, eu tenho aí os sistemas operacionais rodando dentro da minha camada de infraestrutura,
+
+71
+00:05:22.980 --> 00:05:25.600
+o que acaba me gerando mais manutenção, porque
+
+72
+00:05:25.600 --> 00:05:27.780
+eu tenho que cuidar de todos
+
+73
+00:05:27.780 --> 00:05:30.000
+esses sistemas operacionais, atualizar
+
+74
+00:05:30.000 --> 00:05:31.960
+todos eles, todos esses sistemas
+
+75
+00:05:31.960 --> 00:05:33.680
+operacionais, eles consomem
+
+76
+00:05:33.680 --> 00:05:35.840
+recurso, então cada máquina virtual
+
+77
+00:05:35.840 --> 00:05:37.820
+já tem um mínimo de consumo ali
+
+78
+00:05:37.820 --> 00:05:39.940
+porque eu tenho que colocar o sistema operacional
+
+79
+00:05:39.940 --> 00:05:41.540
+facilita a minha gestão
+
+80
+00:05:41.540 --> 00:05:43.800
+melhor do que colocar tudo em uma máquina
+
+81
+00:05:43.800 --> 00:05:51.000
+só, mas falta uma melhoria para poder criar um gerenciamento mais simplificado.
+
+82
+00:05:51.100 --> 00:05:52.680
+É aí que entra o container.
+
+83
+00:05:52.860 --> 00:06:01.200
+Com container, eu tenho a camada de infraestrutura, eu tenho a camada de sistema operacional, porque eu tenho que ter um sistema operacional executando.
+
+84
+00:06:01.200 --> 00:06:05.100
+E em cima do sistema operacional eu tenho um
+
+85
+00:06:05.100 --> 00:06:09.960
+container runtime que no caso aqui eu utilizo o docker que é o mais utilizado
+
+86
+00:06:09.960 --> 00:06:13.680
+hoje em dia em cima desse container runtime eu tenho a execução dos meus
+
+87
+00:06:13.680 --> 00:06:19.620
+containers com a diferença que dentro do container eu executo processos eu não
+
+88
+00:06:19.620 --> 00:06:26.360
+vou ter aplicação inteira na máquina virtual como eu poderia ter eu vou ter só alguns processos e
+
+89
+00:06:26.360 --> 00:06:32.180
+esses processos eles vão se comunicar ou não através de redes que eu consigo criar para os
+
+90
+00:06:32.180 --> 00:06:39.560
+containers então eu posso ter um .NET Core, posso ter um Java, Node, Postgre, posso ter um load balancer,
+
+91
+00:06:39.560 --> 00:06:46.520
+posso ter um Jenkins para montar uma pipeline CI e CD, tudo isso dentro do container. E o container não tem sistema operacional.
+
+92
+00:06:46.860 --> 00:06:50.240
+As chamadas que ele precisa para o sistema operacional
+
+93
+00:06:50.240 --> 00:06:53.680
+são utilizando o sistema operacional do host
+
+94
+00:06:53.680 --> 00:06:56.680
+que está hosteando o container runtime.
+
+95
+00:06:57.000 --> 00:07:00.260
+Aqui eu tenho um gráfico que eu tirei lá do site do Docker,
+
+96
+00:07:00.600 --> 00:07:08.760
+onde mostra bastante detalhado a diferença entre eles dois. Você vê que aqui na
+
+97
+00:07:08.760 --> 00:07:14.940
+virtualização eu tenho um sistema operacional e aqui em containerização eu não tenho. A principal
+
+98
+00:07:14.940 --> 00:07:21.900
+ferramenta hoje de execução de containers e criação de containers é o Docker, mas container é algo que
+
+99
+00:07:21.900 --> 00:07:29.340
+já existe há muito tempo no Linux. O que o Docker fez foi criar um invoco, criar um ferramental em volta
+
+100
+00:07:29.340 --> 00:07:33.220
+para facilitar o gerenciamento de containers.
+
+101
+00:07:34.340 --> 00:07:36.020
+Mas como funciona isso?
+
+102
+00:07:36.020 --> 00:07:39.800
+Toda aplicação que eu quiser criar containers a partir dela,
+
+103
+00:07:40.200 --> 00:07:43.120
+eu tenho que ter a minha aplicação e o Dockerfile.
+
+104
+00:07:43.320 --> 00:07:48.300
+O Dockerfile funciona como uma receita para a criação do meu container,
+
+105
+00:07:48.440 --> 00:07:52.680
+da minha imagem que vai ser criada para depois virar um container.
+
+106
+00:07:53.200 --> 00:07:59.220
+Então, através do dockerfile e do meu código, eu vou criar uma imagem docker.
+
+107
+00:07:59.220 --> 00:08:03.640
+Essa imagem docker precisa ser distribuída, porque se ficar só na minha máquina,
+
+108
+00:08:03.820 --> 00:08:08.900
+eu vou ter que criar essa imagem toda vez que eu quiser criar em algum ambiente um container.
+
+109
+00:08:09.400 --> 00:08:15.080
+Para isso, existe o Docker Hub, que são repositórios de imagens Docker.
+
+110
+00:08:15.300 --> 00:08:17.640
+Eu também tenho outras opções além do Docker Hub.
+
+111
+00:08:17.740 --> 00:08:23.320
+Eu tenho o Azure Container Registry, eu tenho o Elastic Container Registry da AWS, tem uma
+
+112
+00:08:23.320 --> 00:08:24.460
+porrada de opção por aí.
+
+113
+00:08:24.480 --> 00:08:25.180
+o Elastic Container Registro da AWS, tem uma porrada de opção por aí.
+
+114
+00:08:27.960 --> 00:08:28.280
+Então, quando eu crio essa imagem na minha máquina,
+
+115
+00:08:33.040 --> 00:08:33.540
+eu envio ela para um hub desses para poder facilitar a minha distribuição.
+
+116
+00:08:38.180 --> 00:08:38.400
+Então, a partir desse hub, eu consigo distribuir o meu container,
+
+117
+00:08:41.440 --> 00:08:46.300
+a minha imagem Docker, na verdade, para qualquer lugar. A partir dessa imagem Docker, eu posso criar o meu container.
+
+118
+00:08:46.560 --> 00:08:51.520
+Então, a gente sai de um cenário em que a aplicação é executada toda dentro de um servidor
+
+119
+00:08:51.520 --> 00:08:56.360
+e passa a ser executada em vários containers com eles se comunicando.
+
+120
+00:08:56.560 --> 00:09:00.080
+Eu vou ter um container para minha API, um container para o meu banco de dados
+
+121
+00:09:00.080 --> 00:09:07.760
+e eles vão se comunicar e eu consigo trabalhar de forma mais isolada com esses processos.
+
+122
+00:09:07.840 --> 00:09:11.940
+Mas para cada solução nasce um outro problema.
+
+123
+00:09:12.460 --> 00:09:18.500
+E esse problema nasce quando eu começo a trabalhar com cenário de microserviços,
+
+124
+00:09:18.840 --> 00:09:24.340
+onde eu tenho vários microserviços, como por exemplo aqui que eu tenho de identificação, catálogo, pedidos,
+
+125
+00:09:24.340 --> 00:09:25.320
+serviços, como por exemplo aqui que eu tenho de identificação, catálogo, pedidos,
+
+126
+00:09:28.220 --> 00:09:28.740
+cesta de compras, marketing, localização,
+
+127
+00:09:31.920 --> 00:09:32.260
+eu tenho um API Gateway na frente aqui para gerenciar isso,
+
+128
+00:09:36.240 --> 00:09:40.080
+eu tenho o RabbitMQ aqui para fazer todo o trabalho de mensageria, e esses processos precisam ser
+
+129
+00:09:40.080 --> 00:09:43.780
+escalados horizontalmente, ou seja, eu preciso criar réplicas deles
+
+130
+00:09:43.780 --> 00:09:48.020
+em cenários em que eu tenho um volume grande de requisições
+
+131
+00:09:48.020 --> 00:09:52.260
+para que eu consiga fazer, além de réplicas, para fazer
+
+132
+00:09:52.260 --> 00:09:56.380
+esse processamento, eu tenho que ter algo na frente, um serviço
+
+133
+00:09:56.380 --> 00:09:59.960
+ou de balance, para balancear essas requisições
+
+134
+00:09:59.960 --> 00:10:04.220
+e a distribuição entre os processos para processar essas requisições.
+
+135
+00:10:05.680 --> 00:10:07.800
+E o Docker não me dá isso.
+
+136
+00:10:08.640 --> 00:10:13.580
+No Docker, eu só tenho aqui esse cenário em que eu tenho vários containers
+
+137
+00:10:13.580 --> 00:10:18.700
+com vários processos rodando, em que eles criam o meu microserviço.
+
+138
+00:10:19.100 --> 00:10:24.060
+Mas essa escalabilidade de criar as réplicas, por exemplo, do meu API Gateway,
+
+139
+00:10:24.180 --> 00:10:27.980
+criar a réplica de autenticação, criar uma réplica de uma API,
+
+140
+00:10:28.460 --> 00:10:31.680
+criar uma réplica do banco de dados, o Docker não me dá isso.
+
+141
+00:10:31.780 --> 00:10:35.800
+Ele me dá o isolamento do processo. Criar essas réplicas,
+
+142
+00:10:35.800 --> 00:10:39.620
+criar esse balanceamento, esse mecanismo de Service Discovery,
+
+143
+00:10:40.080 --> 00:10:43.420
+eu preciso de uma outra ferramenta que o Docker não me dá.
+
+144
+00:10:44.280 --> 00:10:46.840
+Eu preciso de um orquestrador de
+
+145
+00:10:46.840 --> 00:10:53.980
+containers e aí que entra o kubernetes com kubernetes eu consigo ter toda essa escalabilidade
+
+146
+00:10:53.980 --> 00:11:01.300
+pois ele consegue criar as réplicas para mim de containers eu tenho a resiliência pois o kubernetes
+
+147
+00:11:01.300 --> 00:11:07.900
+ele tem mecanismos de monitoramento dos meus containers em que caso algum trave ou algum caia,
+
+148
+00:11:08.260 --> 00:11:11.320
+eu tenho ali o processo de criação de um novo container
+
+149
+00:11:11.320 --> 00:11:12.980
+para entrar no lugar desse que morreu.
+
+150
+00:11:13.460 --> 00:11:19.780
+E ele garante que o meu estado desejado, digamos, 10 réplicas,
+
+151
+00:11:19.880 --> 00:11:21.880
+vai ser mantido dentro do cluster.
+
+152
+00:11:21.880 --> 00:11:27.600
+Ele vai sempre tentar manter o número de réplicas que eu quero daquele container.
+
+153
+00:11:28.180 --> 00:11:31.860
+E junto com isso ele me dá estratégias de atualização, onde eu consigo
+
+154
+00:11:31.860 --> 00:11:35.720
+fazer deploys, garantindo a distribuição da atualização
+
+155
+00:11:35.720 --> 00:11:40.320
+de um container, garantindo um downtime zero. Consigo fazer esse processo
+
+156
+00:11:40.320 --> 00:11:44.000
+de uma forma muito simples com o Kubernetes. Eu consigo
+
+157
+00:11:44.000 --> 00:11:46.960
+fazer rollback, caso essa nova versão
+
+158
+00:11:46.960 --> 00:11:54.100
+tenha dado problema e faz o rollback dessa atualização eu tenho execuções agendadas eu
+
+159
+00:11:54.100 --> 00:12:00.340
+tenho um cronjob eu tenho um job para fazer essas execuções de processos em batch e eu tenho também
+
+160
+00:12:00.340 --> 00:12:06.480
+o mecanismo de service discovery sempre que um serviço é escalado, é criada uma réplica dele,
+
+161
+00:12:07.000 --> 00:12:10.200
+ele é registrado no Service Discovery,
+
+162
+00:12:10.440 --> 00:12:11.720
+no mecanismo de Service,
+
+163
+00:12:12.280 --> 00:12:15.740
+e a minha aplicação não vai direto no container,
+
+164
+00:12:15.920 --> 00:12:18.300
+ela vai nesse serviço e ele vai me dar
+
+165
+00:12:18.300 --> 00:12:20.820
+o endereço do container que está
+
+166
+00:12:20.820 --> 00:12:22.960
+executando esse processo.
+
+167
+00:12:23.520 --> 00:12:26.760
+Além disso, ele vai me dar também um balanceamento,
+
+168
+00:12:27.040 --> 00:12:31.360
+ele não vai ficar mandando sempre o mesmo processo, ele vai fazer o balanceamento de carga para mim.
+
+169
+00:12:33.100 --> 00:12:40.580
+Isso tudo é um cenário perfeito num processo de DevOps, onde eu preciso ter um ambiente de operação
+
+170
+00:12:40.580 --> 00:12:49.080
+que seja homogêneo, que execute vários ambientes e padronize a minha manutenção, a minha operação.
+
+171
+00:12:49.480 --> 00:12:57.940
+Então, eu consigo, no mesmo local, executar processos em Node, em Java, em Go, em .NET,
+
+172
+00:12:58.320 --> 00:13:02.040
+consigo executar um banco de dados, tudo isso no mesmo ambiente.
+
+173
+00:13:02.460 --> 00:13:09.180
+Então, o Kubernetes entra como ferramenta ideal para o cenário de operação no mundo DevOps.
+
+174
+00:13:10.280 --> 00:13:15.180
+Algumas curiosidades sobre o Kubernetes é que ele foi criado pelo Google em 2014,
+
+175
+00:13:15.980 --> 00:13:18.880
+ele foi originado de um projeto chamado Borg,
+
+176
+00:13:19.560 --> 00:13:23.320
+ele foi doado em 2015 para a Cloud Native Compiling Foundation,
+
+177
+00:13:23.640 --> 00:13:28.480
+que é uma fundação que cuida de projetos open source para a criação de soluções cloud.
+
+178
+00:13:29.160 --> 00:13:36.220
+E uma característica muito bacana dela é que essas soluções rodam de forma agnóstica,
+
+179
+00:13:36.220 --> 00:13:41.680
+eu posso rodar em qualquer ambiente, posso rodar em um ambiente AWS, em um ambiente Azure,
+
+180
+00:13:42.100 --> 00:13:45.960
+em um ambiente IBM, qualquer ambiente, cenários on-premise também.
+
+181
+00:13:46.760 --> 00:13:52.000
+Seu nome vem de um grego, kubernits, que significa timoneiro ou piloto,
+
+182
+00:13:52.740 --> 00:13:58.120
+e as sete pontas do M simbolizam o seu nome de desenvolvimento lá no Google,
+
+183
+00:13:58.520 --> 00:14:06.000
+que é Project Seven of Nine, ou seja, tinham nove projetos para resolver esse problema de orquestração
+
+184
+00:14:06.000 --> 00:14:08.480
+e o Kubernetes era o sétimo desses 9
+
+185
+00:14:08.480 --> 00:14:10.720
+e acabou sendo o que foi escolhido
+

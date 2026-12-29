@@ -189,3 +189,17 @@ Nenhuma aula com foco neste tema.
 - [Airlines: Transform e Load](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a09-airlines-transform-e-load.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 15:20, 12 menções
 - [Cacheamento e Multipages](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a03-cacheamento-e-multipages.md) — Criando Aplicativos Web com Streamlit, 07:06, 6 menções
 - [Detalhes do Setup com Docker Compose](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a12-detalhes-do-setup-com-docker-compose.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 13:06, 5 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 7 aulas
+
+**Comece por estas:**
+
+- [Como funciona a construção com Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a03-como-funciona-a-construcao-com-dockerfile.md) — Docker 2.0, 12:37, 25 menções
+- [Arquitetura do ArgoCD](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m02-introducao-argocd/dp18-m02-a03-arquitetura-do-argocd.md) — GitOps com ArgoCD, 04:34, 6 menções
+- [Instalação do ArgoCD - Manifestos](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m02-introducao-argocd/dp18-m02-a04-instalacao-do-argocd-manifestos.md) — GitOps com ArgoCD, 09:39, 11 menções
+- [Operadores Aritméticos](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m04-promql/dp21-m04-a06-operadores-aritmeticos.md) — Prometheus & Grafana, 04:47, 5 menções
+- [Implementando o PostgreSQL Exporter](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m03-coleta-de-metricas-na-pratica/dp21-m03-a12-implementando-o-postgresql-exporter.md) — Prometheus & Grafana, 09:06, 16 menções
+- [Self-Consistency](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a06-self-consistency.md) — Inteligência Artificial, 11:39, 18 menções
+- [Chain-of-Thought Prompting](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a04-chain-of-thought-prompting.md) — Inteligência Artificial, 25:43, 11 menções

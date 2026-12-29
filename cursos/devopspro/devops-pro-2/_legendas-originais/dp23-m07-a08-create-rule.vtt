@@ -1,0 +1,910 @@
+WEBVTT
+
+1
+00:00:01.970 --> 00:00:05.670
+Fala pessoal, bem-vindos a mais uma aula e nesta aula nós faremos a
+
+2
+00:00:05.670 --> 00:00:09.410
+criação de algumas Kibana Rules aqui dentro da nossa Elastic Stack.
+
+3
+00:00:09.910 --> 00:00:11.390
+Então vamos lá, vamos começar.
+
+4
+00:00:11.970 --> 00:00:15.930
+Primeira coisa que a gente tem que entender é que para fazer a criação de uma Rule,
+
+5
+00:00:16.090 --> 00:00:21.590
+a gente primeiro precisa fazer a criação de um outro componente que é um Connector. Por quê?
+
+6
+00:00:22.310 --> 00:00:26.230
+Porque para definir uma rule, no final de tudo eu preciso ter uma action,
+
+7
+00:00:26.370 --> 00:00:27.630
+correto? E essa action,
+
+8
+00:00:27.770 --> 00:00:29.610
+para que eu possa fazer, por exemplo,
+
+9
+00:00:29.790 --> 00:00:32.770
+o envio de um e-mail ou enviar uma mensagem no canal Slack,
+
+10
+00:00:33.030 --> 00:00:37.930
+eu preciso ter algum conector que vai me conectar com esse meu recipiente, tá bom?
+
+11
+00:00:38.210 --> 00:00:40.050
+Então a gente vem aqui na aba Connectors,
+
+12
+00:00:40.110 --> 00:00:43.580
+e aqui justamente onde a gente pode configurar o nosso connector.
+
+13
+00:00:44.260 --> 00:00:47.920
+Só que tem um pequeno ponto que precisa ser mencionado, tá bom?
+
+14
+00:00:48.360 --> 00:00:51.780
+Por padrão, como a gente está utilizando a versão open source,
+
+15
+00:00:52.440 --> 00:00:55.480
+a gente não tem todos os conectores liberados,
+
+16
+00:00:55.520 --> 00:00:59.420
+a gente só tem dois conectores liberados, que no caso um é um index, ou seja,
+
+17
+00:00:59.580 --> 00:01:02.990
+a ação no final das contas vai ser escrever
+
+18
+00:01:02.990 --> 00:01:07.230
+o resultado desse alerta em um index no próprio Elasticsearch,
+
+19
+00:01:07.430 --> 00:01:12.370
+ou enviar um evento que vai ser armazenado no próprio log do Kibana,
+
+20
+00:01:12.510 --> 00:01:15.550
+tá bom? Eu sei que esse aqui não é o melhor cenário,
+
+21
+00:01:15.610 --> 00:01:18.530
+tá bom? O ideal seria que a gente consiga mandar, por exemplo,
+
+22
+00:01:18.550 --> 00:01:21.210
+um e-mail, ou enviar aqui para um canal do Teams.
+
+23
+00:01:22.030 --> 00:01:24.890
+Todas essas opções aqui existem, tá bom? Aqui no Elastic Stack,
+
+24
+00:01:25.070 --> 00:01:27.530
+porém elas requerem algum nível de licenciamento,
+
+25
+00:01:27.790 --> 00:01:30.050
+tá bom? E a gente não vai fazer isso no momento.
+
+26
+00:01:30.570 --> 00:01:32.550
+Só lembrando uma coisa pontual,
+
+27
+00:01:32.590 --> 00:01:37.170
+é possível fazer o uso de uma licença trial por 30 dias, tá bom?
+
+28
+00:01:37.230 --> 00:01:39.710
+A gente vai mostrar no final do curso como isso
+
+29
+00:01:39.710 --> 00:01:42.050
+poderia ser possível aqui dentro do nosso ambiente.
+
+30
+00:01:42.370 --> 00:01:45.370
+Mas o foco é fazer a abordagem aqui de todos os
+
+31
+00:01:45.370 --> 00:01:47.790
+métodos que nós temos disponíveis na versão open source.
+
+32
+00:01:48.050 --> 00:01:50.460
+Então, legal. Como a gente está colocando na versão open source,
+
+33
+00:01:50.520 --> 00:01:52.460
+nós vamos criar aqui um conector server log.
+
+34
+00:01:53.020 --> 00:01:58.000
+A gente vai definir um nome para ele. Eu vou colocar aqui Kibana server log.
+
+35
+00:02:03.080 --> 00:02:04.340
+E é isso. Perfeito.
+
+36
+00:02:05.150 --> 00:02:08.630
+O conector foi criado com sucesso. Corta.
+
+37
+00:02:15.170 --> 00:02:17.770
+Perfeito. Agora que nós temos o nosso conector criado,
+
+38
+00:02:17.810 --> 00:02:20.690
+a gente pode seguir com a criação dos nossos alerts,
+
+39
+00:02:20.850 --> 00:02:22.510
+das nossas rules. Então vamos lá.
+
+40
+00:02:23.470 --> 00:02:26.190
+Vamos tentar fazer a criação da nossa primeira rule aqui.
+
+41
+00:02:26.860 --> 00:02:28.980
+Como a gente também já está com o ambiente de
+
+42
+00:02:28.980 --> 00:02:32.160
+APM bem consolidado e a gente consegue simular erros,
+
+43
+00:02:32.180 --> 00:02:36.920
+vamos focar aqui no nosso APM inicialmente. Então vamos aqui no ErrorCount.
+
+44
+00:02:37.870 --> 00:02:41.510
+A gente vai usar aqui um filtro de todos os serviços,
+
+45
+00:02:41.530 --> 00:02:43.210
+a gente vai procurar em todos os ambientes.
+
+46
+00:02:43.810 --> 00:02:47.530
+A gente vai agrupar por todas as chaves, tá bom, aqui.
+
+47
+00:02:48.720 --> 00:03:02.680
+E o nosso threshold não vai ser 25 erros, vamos ser 5. 10 minutos.
+
+48
+00:03:05.910 --> 00:03:07.330
+Então, o que a gente vai fazer?
+
+49
+00:03:07.730 --> 00:03:11.390
+A gente vai pesquisar nos nossos dados que estão sendo armazenados no Elasticsearch
+
+50
+00:03:11.390 --> 00:03:17.440
+por qualquer serviço que tenha acima de 5 erros nos últimos 10 minutos.
+
+51
+00:03:17.700 --> 00:03:19.660
+Tá bom? E como a gente pode ver aqui,
+
+52
+00:03:19.780 --> 00:03:23.200
+a gente tem um serviço web que já está batendo esse threshold,
+
+53
+00:03:23.400 --> 00:03:26.120
+ele já dá um preview aqui pra gente. Legal.
+
+54
+00:03:26.660 --> 00:03:28.300
+Beleza, é justamente isso que a gente quer.
+
+55
+00:03:28.420 --> 00:03:30.840
+A gente vai fazer o agrupamento desses alertas
+
+56
+00:03:30.840 --> 00:03:32.800
+por service name e service environment.
+
+57
+00:03:33.550 --> 00:03:36.530
+Isso é bem interessante, esse group by, porque é o seguinte,
+
+58
+00:03:37.080 --> 00:03:41.960
+o Kibana, a partir do momento que ele emitir um alerta,
+
+59
+00:03:41.960 --> 00:03:46.220
+ele vai guardar a informação de quem foi que emitiu esse alerta,
+
+60
+00:03:46.220 --> 00:03:48.880
+qual foi o serviço e qual foi o environment que foi emitido,
+
+61
+00:03:48.900 --> 00:03:53.040
+para quê? A partir do momento que esse alerta pare de acontecer,
+
+62
+00:03:53.180 --> 00:03:57.520
+então que ele consulte aquele dado e aquele serviço,
+
+63
+00:03:57.520 --> 00:04:00.760
+por exemplo, não está mais com o threshold acima do...
+
+64
+00:04:01.340 --> 00:04:02.460
+do definido aqui na rule,
+
+65
+00:04:02.600 --> 00:04:08.100
+para que ele consiga identificar exatamente quem foi recuperado,
+
+66
+00:04:08.100 --> 00:04:13.760
+quem conseguiu sair dessa situação de problemas aqui. Então, por exemplo,
+
+67
+00:04:13.820 --> 00:04:15.960
+nesse caso aqui com uma alta quantidade de erros,
+
+68
+00:04:16.040 --> 00:04:18.920
+qual foi o serviço que conseguiu se recuperar dessa situação
+
+69
+00:04:18.920 --> 00:04:20.860
+e que agora não está mais apresentando erros,
+
+70
+00:04:20.980 --> 00:04:22.180
+tá bom? Então,
+
+71
+00:04:22.220 --> 00:04:25.500
+esse group by é bem interessante para que a gente possa ter visibilidade sobre isso.
+
+72
+00:04:25.780 --> 00:04:27.500
+Aqui a gente vai definir o nosso rule schedule,
+
+73
+00:04:27.800 --> 00:04:29.700
+que é de quanto em quanto tempo isso aqui vai rodar.
+
+74
+00:04:30.540 --> 00:04:34.240
+Eu vou deixar um minuto aqui por padrão e a gente vai adicionar uma ação,
+
+75
+00:04:34.240 --> 00:04:37.560
+que é justamente aqui o nosso Kibana Server Log, nesse caso.
+
+76
+00:04:38.170 --> 00:04:39.910
+A gente vai ter um log de...
+
+77
+00:04:41.790 --> 00:04:45.470
+Error, por exemplo, para que fique um pouco mais nítido o que a gente quer.
+
+78
+00:04:45.670 --> 00:04:47.330
+A gente vai ter mais ou menos esse padrão,
+
+79
+00:04:47.430 --> 00:04:49.910
+tá? A gente poderia definir diferentes padrões, não tem problema.
+
+80
+00:04:50.250 --> 00:04:53.990
+E aqui é bem interessante que ele utiliza um conceito de mustache variables,
+
+81
+00:04:54.450 --> 00:04:58.450
+tá? Se vocês estiverem vendo aqui esse context reason, context service name,
+
+82
+00:04:58.550 --> 00:05:01.950
+tudo isso daqui são variáveis que vão ser substituídas a partir do
+
+83
+00:05:01.950 --> 00:05:06.130
+momento que algum documento der match o culture showed definido aqui nessa rule.
+
+84
+00:05:06.550 --> 00:05:07.970
+Aqui a gente pode ver uma lista.
+
+85
+00:05:08.730 --> 00:05:13.190
+de outras variáveis que poderiam ser utilizadas dessa mesma maneira, tá bom? Então,
+
+86
+00:05:13.230 --> 00:05:16.110
+a gente consegue ter uma lista e ter uma descrição sobre o que são essas variáveis.
+
+87
+00:05:16.430 --> 00:05:19.590
+Aqui eu vou deixar os valores padrão definidos, tá? Então,
+
+88
+00:05:19.630 --> 00:05:22.730
+ele vai gerar um log de erro aqui no meu Kibana,
+
+89
+00:05:22.810 --> 00:05:29.250
+a partir do momento que essa rule for acionada. Legal. Vou colocar aqui os detalhes.
+
+90
+00:05:29.250 --> 00:05:31.850
+Então, o nome da minha rule vai ser Error Count Threshold Rule.
+
+91
+00:05:31.910 --> 00:05:35.070
+Vou deixar por padrão. Eu posso deixar um investigation guide.
+
+92
+00:05:35.170 --> 00:05:37.450
+Então, para a pessoa que estou... Por exemplo,
+
+93
+00:05:37.470 --> 00:05:40.350
+se tiver algum time responsável por gerenciar e monitorar essa RU,
+
+94
+00:05:40.390 --> 00:05:42.650
+eu poderia deixar um passo a passo do que precisaria
+
+95
+00:05:42.650 --> 00:05:47.350
+ser feito caso esse threshold tenha sido atingido, tá bom?
+
+96
+00:05:47.610 --> 00:05:49.470
+Então, isso é bem interessante e eu também posso deixar
+
+97
+00:05:49.470 --> 00:05:52.450
+aqui algum dashboard que possa estar correlacionado com isso.
+
+98
+00:05:52.530 --> 00:05:56.810
+Eu vou deixar aqui justamente o nosso dashboard que nós criamos anteriormente,
+
+99
+00:05:56.870 --> 00:06:01.370
+o EPM Observability, legal? Então, eu vou aqui dar um Create RU.
+
+100
+00:06:06.370 --> 00:06:08.590
+Perfeito, a nossa rule está habilitada.
+
+101
+00:06:08.650 --> 00:06:11.070
+Aqui a gente tem a definição da nossa rule que foi criada,
+
+102
+00:06:11.150 --> 00:06:14.370
+Aqui a gente tem o Last Response, ela ainda não foi executada,
+
+103
+00:06:14.390 --> 00:06:15.650
+Tá bom? Então, se a gente ficar dando refresh,
+
+104
+00:06:16.010 --> 00:06:20.570
+Olha que legal, agora ela já foi executada e ela já está com o alerta ativo,
+
+105
+00:06:20.610 --> 00:06:23.550
+Porque já teve algum alerta que bateu esse threshold
+
+106
+00:06:23.550 --> 00:06:26.970
+de 5 erros que nós tínhamos definido.
+
+107
+00:06:27.290 --> 00:06:28.430
+Vamos checar isso daqui?
+
+108
+00:06:29.150 --> 00:06:31.030
+Então, vamos lá no
+
+109
+00:06:31.600 --> 00:06:33.620
+nosso servidor.
+
+110
+00:06:34.890 --> 00:06:38.550
+Se a gente for ver os logs aqui do nosso Kibana, olha
+
+111
+00:06:42.010 --> 00:06:45.210
+que legal, nós temos um log entry aqui de error.
+
+112
+00:06:45.470 --> 00:06:47.210
+Vamos ver isso aqui em mais detalhes.
+
+113
+00:06:53.850 --> 00:06:56.750
+Legal, vamos ver exatamente o que a gente definiu.
+
+114
+00:06:56.930 --> 00:06:58.990
+Então, a gente vai ter aqui uma mensagem de erro,
+
+115
+00:06:59.090 --> 00:07:03.350
+especificando que, na verdade, o error count nesse meu caso já foi de
+
+116
+00:07:03.350 --> 00:07:08.410
+53 nos últimos 10 minutos para o serviço web no ambiente de desenvolvimento.
+
+117
+00:07:08.800 --> 00:07:14.320
+E ele foi configurado para alertar a partir do momento que tivesse mais de 5 erros, tá bom?
+
+118
+00:07:14.900 --> 00:07:19.180
+Ele está falando que ele bateu com as condições definidas.
+
+119
+00:07:19.660 --> 00:07:23.540
+E aqui ele está dando um resumo do que aconteceu. Bem legal.
+
+120
+00:07:23.580 --> 00:07:25.860
+E aqui ele está dando exatamente o link que a gente
+
+121
+00:07:25.860 --> 00:07:28.560
+precisaria acessar para acessar o nosso dashboard que foi criado,
+
+122
+00:07:28.600 --> 00:07:30.140
+Tá bom? Então, olha que interessante.
+
+123
+00:07:30.660 --> 00:07:33.040
+Ele já fez tudo o que eu precisava aqui.
+
+124
+00:07:33.550 --> 00:07:37.130
+Para que eu tivesse a visibilidade sobre o que aconteceu no meu ambiente.
+
+125
+00:07:37.410 --> 00:07:38.830
+Isso daqui poderia estar muito bem,
+
+126
+00:07:38.850 --> 00:07:42.370
+por exemplo, no corpo de uma mensagem de e-mail, num canal do Slack.
+
+127
+00:07:42.730 --> 00:07:45.530
+Então, toda a informação já estaria totalmente sumarizada,
+
+128
+00:07:45.690 --> 00:07:49.050
+deixando pronto e claro o que está acontecendo
+
+129
+00:07:49.050 --> 00:07:51.110
+e quais seriam os passos para troubleshooting.
+
+130
+00:07:51.250 --> 00:07:53.990
+Legal? Então, esse é o objetivo aqui da nossa rule.
+
+131
+00:07:55.190 --> 00:07:57.710
+Se a gente voltar aqui e der mais um refresh, olha que interessante.
+
+132
+00:07:58.910 --> 00:08:01.890
+Ele não está criando mais alertas.
+
+133
+00:08:02.430 --> 00:08:07.010
+Ele está mantendo apenas um alerta ativo. Vamos ver se esse alerta se recupera.
+
+134
+00:08:07.430 --> 00:08:21.920
+Então, vamos lá, vamos fazer um teste. Vamos acessar nossa aplicação de e-commerce. Vamos ir aqui.
+
+135
+00:08:23.960 --> 00:08:27.560
+Vamos desativar a simulação de erros.
+
+136
+00:08:30.310 --> 00:08:36.270
+E aqui na minha rule, eu vou mudar ela para ela olhar agora só um minuto para trás.
+
+137
+00:08:36.470 --> 00:08:38.350
+Tá bom? Para que seja trigada.
+
+138
+00:08:41.810 --> 00:08:43.850
+Beleza, tudo bem. Vamos mudar para 5 minutos.
+
+139
+00:08:44.750 --> 00:08:46.970
+Mas eu vou aumentar aqui a quantidade de erros para
+
+140
+00:08:46.970 --> 00:08:51.700
+que ele considere realmente um problema para 100,
+
+141
+00:08:51.860 --> 00:08:53.500
+Tá bom? Então, vamos lá.
+
+142
+00:08:54.270 --> 00:08:55.530
+Vamos mudar isso daqui.
+
+143
+00:08:57.410 --> 00:09:00.390
+Lembrando que eu já tenho um alerta ativo, correto? Aqui.
+
+144
+00:09:03.150 --> 00:09:05.710
+Vamos esperar um pouquinho a execução da nossa rule agora
+
+145
+00:09:05.710 --> 00:09:07.610
+para ver se esse alerta vai continuar ativo.
+
+146
+00:09:07.630 --> 00:09:12.370
+Olha que interessante. O nosso alerta agora apareceu como recovered. Por quê?
+
+147
+00:09:13.140 --> 00:09:14.400
+Porque o que aconteceu?
+
+148
+00:09:15.440 --> 00:09:19.500
+De início, ele estava alertando justamente porque ele estava batendo
+
+149
+00:09:19.500 --> 00:09:23.000
+sempre esse threshold em todas as novas execuções da minha rule.
+
+150
+00:09:23.160 --> 00:09:25.160
+Então, a minha rule foi lá,
+
+151
+00:09:25.240 --> 00:09:27.660
+Ela está executando a cada um minuto. Ela executou,
+
+152
+00:09:27.720 --> 00:09:30.800
+Ela viu que aquele serviço estava com uma quantidade de
+
+153
+00:09:30.800 --> 00:09:33.240
+erros maior que o threshold e criou o alerta.
+
+154
+00:09:33.340 --> 00:09:37.220
+Na próxima execução, ela fez essa checagem novamente,
+
+155
+00:09:37.600 --> 00:09:41.200
+Viu que esse serviço continuava acima do threshold definido.
+
+156
+00:09:41.550 --> 00:09:43.150
+Só que já tinha um alerta criado para ele,
+
+157
+00:09:43.230 --> 00:09:47.150
+Então ele simplesmente manteve aquele alerta como ativo. Legal?
+
+158
+00:09:47.770 --> 00:09:50.550
+Então, ele foi fazendo isso para cada nova execução,
+
+159
+00:09:50.690 --> 00:09:54.150
+Até que chegou o momento que, quando ele fez a checagem,
+
+160
+00:09:54.150 --> 00:09:56.230
+Aquele serviço não estava mais acima do TrueShield,
+
+161
+00:09:56.270 --> 00:09:58.190
+Até porque a gente definiu um TrueShield maior agora,
+
+162
+00:09:58.290 --> 00:10:01.690
+E por conta disso, aquele alerta que estava considerado como ativo antes,
+
+163
+00:10:01.810 --> 00:10:04.190
+Foi considerado agora como Recovered.
+
+164
+00:10:04.290 --> 00:10:08.430
+Vamos ver aqui nos nossos logs do Kibana, se vai aparecer alguma coisa.
+
+165
+00:10:13.130 --> 00:10:16.930
+Nos nossos logs do Kibana não apareceu nada referente a isso, a esse Recovered,
+
+166
+00:10:16.930 --> 00:10:19.670
+Porque a gente não configurou isso. E olha que interessante.
+
+167
+00:10:21.400 --> 00:10:28.800
+Vamos aqui ver uma coisa no nosso Actions. Olha que legal.
+
+168
+00:10:30.320 --> 00:10:32.200
+A gente, nas nossas Actions,
+
+169
+00:10:32.260 --> 00:10:35.560
+A gente consegue definir quando que elas vão ser efetivamente...
+
+170
+00:10:37.290 --> 00:10:41.870
+Trigadas, tá bom? Então a gente pode configurar aqui, por exemplo, diversos métodos.
+
+171
+00:10:41.990 --> 00:10:44.790
+A gente pode configurar aqui onCheckIntervals,
+
+172
+00:10:44.870 --> 00:10:49.030
+onCustomActionIntervals também. O que isso significa?
+
+173
+00:10:49.910 --> 00:10:52.870
+Isso significa o seguinte, no momento o que eu estou fazendo?
+
+174
+00:10:53.590 --> 00:10:58.090
+AllStatusChange, certo? Então não tinha nenhum alerta e foi criado um alerta novo.
+
+175
+00:10:58.770 --> 00:11:03.140
+Então mudou, mudou de um... De um alerta inexistente para um alerta ativo agora.
+
+176
+00:11:03.420 --> 00:11:06.960
+Então foi nessa hora que minha rule foi trigada e minha ação também foi trigada.
+
+177
+00:11:07.060 --> 00:11:09.600
+E é assim que eu tive a minha entrada de log lá no Kibana.
+
+178
+00:11:10.360 --> 00:11:14.760
+Porém, aquele alerta continuou ativo, correto? Ou seja,
+
+179
+00:11:14.860 --> 00:11:18.700
+Na próxima execução ele não vai me emitir uma nova ação.
+
+180
+00:11:18.940 --> 00:11:20.940
+Ele vai continuar ativo e está tudo certo.
+
+181
+00:11:21.720 --> 00:11:26.060
+E aqui eu poderia até mesmo configurar uma outra action. Olha que legal.
+
+182
+00:11:28.880 --> 00:11:41.380
+Você vê essa aqui em Settings. Corta.
+
+183
+00:12:03.760 --> 00:12:06.360
+E ele continua ativo. Legal. Então,
+
+184
+00:12:06.400 --> 00:12:10.460
+Por isso que ele não ficou me emitindo nenhum outro alerta. Beleza?
+
+185
+00:12:10.520 --> 00:12:14.540
+E aqui tem uma outra parte que é muito importante, que é o three-should match.
+
+186
+00:12:15.360 --> 00:12:20.360
+Então, a gente está falando o seguinte. Ele só vai triggar quando o meu...
+
+187
+00:12:20.640 --> 00:12:22.680
+Status mudar, ou seja, quando, por exemplo,
+
+188
+00:12:22.720 --> 00:12:27.480
+Eu não tiver nenhum alerta e foi criado um novo alerta agora para um serviço novo,
+
+189
+00:12:27.540 --> 00:12:30.240
+Para que está em um determinado ambiente, por exemplo,
+
+190
+00:12:30.260 --> 00:12:33.100
+Vamos supor que agora fosse o worker no ambiente de development,
+
+191
+00:12:33.520 --> 00:12:38.680
+Só que ele só vai rodar quando o threshold da minha rule bater, ou seja,
+
+192
+00:12:38.920 --> 00:12:43.320
+Quando eu tiver aqui a minha quantidade de
+
+193
+00:12:43.320 --> 00:12:46.100
+erros no meu serviço maior do que 100.
+
+194
+00:12:46.510 --> 00:12:50.330
+Então eu só faria uma outra ação caso eu estivesse
+
+195
+00:12:50.330 --> 00:12:52.230
+Criando um novo alerta e ele batesse esse threshold.
+
+196
+00:12:53.170 --> 00:12:56.230
+Só que eu também poderia fazer uma outra coisa.
+
+197
+00:12:56.330 --> 00:12:59.730
+Eu poderia adicionar uma outra ação aqui de que manda server log.
+
+198
+00:13:00.130 --> 00:13:01.670
+Poderia mudar aqui a minha mensagem.
+
+199
+00:13:02.170 --> 00:13:04.970
+Mas eu não vou fazer isso agora porque o intuito não é esse.
+
+200
+00:13:05.210 --> 00:13:07.650
+Eu posso vir aqui em Settings e deixar.
+
+201
+00:13:07.650 --> 00:13:10.210
+OnStatusChange da mesma maneira como está acima.
+
+202
+00:13:10.310 --> 00:13:13.610
+Então eu posso adicionar mais de uma ação de uma mesma rule. Isso também é bem interessante.
+
+203
+00:13:14.470 --> 00:13:17.430
+Só que, ao invés de deixar aqui como threshold match,
+
+204
+00:13:17.710 --> 00:13:20.030
+eu vou virar aqui e colocar recovered.
+
+205
+00:13:20.710 --> 00:13:22.930
+Ou seja, o que eu posso fazer aqui?
+
+206
+00:13:23.270 --> 00:13:27.710
+Eu posso enviar um e-mail quando o meu threshold der match, ou seja,
+
+207
+00:13:27.730 --> 00:13:31.270
+quando eu tiver algum serviço com uma quantidade de erros maior
+
+208
+00:13:31.270 --> 00:13:33.770
+do que o valor definido aqui nessa minha rule,
+
+209
+00:13:33.870 --> 00:13:37.990
+na condição da minha rule. Legal. Ele vai e manda uma mensagem.
+
+210
+00:13:38.420 --> 00:13:39.740
+E eu posso criar um outro template,
+
+211
+00:13:39.920 --> 00:13:43.480
+uma outra mensagem, poderia mesmo ser um outro e-mail, nesse caso,
+
+212
+00:13:43.480 --> 00:13:46.400
+se a gente tivesse um conector vinculado a um e-mail, para que,
+
+213
+00:13:46.480 --> 00:13:50.240
+caso aquele alerta que estava ativo se recupere,
+
+214
+00:13:50.380 --> 00:13:53.040
+eu vou mandar um outro e-mail para você informando,
+
+215
+00:13:53.100 --> 00:13:56.980
+não precisa mais se preocupar, aquele serviço agora não está dando mais erro,
+
+216
+00:13:57.020 --> 00:14:01.700
+está tudo certo, você pode desconsiderar. Ele já foi recuperado com sucesso. Então,
+
+217
+00:14:01.760 --> 00:14:06.620
+na mesma rule, eu poderia conseguir configurar situações onde a minha...
+
+218
+00:14:07.050 --> 00:14:11.010
+o meu threshold é batido por algum evento e ao
+
+219
+00:14:11.010 --> 00:14:13.130
+mesmo tempo quando ele é recuperado daquela situação.
+
+220
+00:14:13.490 --> 00:14:17.730
+Legal? Então eu conseguiria ter uma visibilidade por completo para que o meu time, por exemplo,
+
+221
+00:14:17.790 --> 00:14:21.250
+tenha de uma maneira clara e visível sobre o
+
+222
+00:14:21.250 --> 00:14:23.770
+que está acontecendo com aquele meu serviço específico.
+
+223
+00:14:23.950 --> 00:14:25.310
+Melhores pessoas fazendo isso aqui,
+
+224
+00:14:25.350 --> 00:14:28.130
+eu poderia simplesmente salvar e numa próxima situação
+
+225
+00:14:28.130 --> 00:14:29.590
+na qual o serviço se recuperasse,
+
+226
+00:14:29.610 --> 00:14:33.170
+eu também seria notificado nos logs do Kibana. Legal, pessoal?
+
+227
+00:14:33.190 --> 00:14:35.930
+Era isso que eu tinha por hoje. Aguardo vocês na próxima aula.
+

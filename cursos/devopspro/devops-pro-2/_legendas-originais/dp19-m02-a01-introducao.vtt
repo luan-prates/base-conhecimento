@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.980
+Fala aí, galera, beleza? Seja bem-vindo, seja bem-vinda a mais esse capítulo aqui do nosso curso de Open Telemetry.
+
+2
+00:00:08.320 --> 00:00:14.440
+E nesse capítulo aqui, nós vamos falar sobre a instrumentação com o Open Telemetry.
+
+3
+00:00:14.540 --> 00:00:27.440
+Nós vamos instrumentar aqui uma aplicação mais especificamente em relação a métricas. Então o objetivo aqui desse capítulo é que você saia daqui sendo capaz de
+
+4
+00:00:27.440 --> 00:00:34.580
+instrumentar aplicações em relação a métricas utilizando o OpenTelemetry. Mas para isso a gente
+
+5
+00:00:34.580 --> 00:00:39.860
+vai ter aqui é muito mais do que simplesmente código. Eu quero passar aqui com você também
+
+6
+00:00:39.860 --> 00:00:45.900
+sobre os conceitos de métricas. Então eu vou falar aqui com você sobre o que são métricas,
+
+7
+00:00:46.180 --> 00:00:49.460
+os tipos de métricas, e aí sim nós vamos ver
+
+8
+00:00:49.460 --> 00:00:56.040
+como instrumentar uma aplicação utilizando as métricas e o OpenTelemetry.
+
+9
+00:00:56.360 --> 00:01:01.100
+E aqui, nesse capítulo, nós vamos ver essas métricas no Prometheus,
+
+10
+00:01:01.100 --> 00:01:07.760
+mas você vai ver que é possível você configurar em outras ferramentas também.
+
+11
+00:01:07.980 --> 00:01:15.520
+É só você mudar o seu exporter. A gente vai ver isso mais em detalhes.
+
+12
+00:01:15.700 --> 00:01:20.460
+Mas aqui, nesse capítulo, nós vamos falar sobre o Prometheus.
+
+13
+00:01:20.460 --> 00:01:30.260
+E como exemplo, nós vamos utilizar aqui também uma aplicação que eu vou disponibilizar aí no repositório, vai estar aí embaixo na plataforma.
+
+14
+00:01:30.700 --> 00:01:35.080
+Deixa eu mostrar ela aqui para você, deixa eu pegar ela aqui, certo?
+
+15
+00:01:35.460 --> 00:01:38.660
+Deixa eu abrir aqui, compartilhar aqui a tela.
+
+16
+00:01:39.140 --> 00:01:46.100
+Aqui ó, essa aplicação aqui. Essa aplicação é uma aplicação que eu coloquei o nome aqui de
+
+17
+00:01:46.100 --> 00:01:48.360
+App Telemetria, que o objetivo dela
+
+18
+00:01:48.360 --> 00:01:50.340
+é ser uma aplicação
+
+19
+00:01:50.340 --> 00:01:52.300
+de exemplo para as nossas aulas
+
+20
+00:01:52.300 --> 00:01:54.100
+de Open Telemetry, de
+
+21
+00:01:54.100 --> 00:01:56.880
+Telemetria, também de observabilidade.
+
+22
+00:01:57.000 --> 00:01:58.240
+Você vai ver mais aqui
+
+23
+00:01:58.240 --> 00:02:00.100
+exemplos com ela
+
+24
+00:02:00.100 --> 00:02:02.480
+nos nossos cursos.
+
+25
+00:02:03.060 --> 00:02:04.240
+E aqui
+
+26
+00:02:04.240 --> 00:02:06.560
+é uma aplicação muito simples, tá?
+
+27
+00:02:06.660 --> 00:02:09.100
+É uma aplicação escrita em Python.
+
+28
+00:02:09.460 --> 00:02:14.060
+Então, sim, a gente vai utilizar aqui a linguagem Python.
+
+29
+00:02:14.160 --> 00:02:17.840
+Nós vamos utilizar aqui uma aplicação em Python.
+
+30
+00:02:18.200 --> 00:02:22.380
+Ah, Fabrício, mas e outras aplicações e outras tecnologias?
+
+31
+00:02:22.380 --> 00:02:26.840
+Cara, você pode muito bem pegar aqui o conceito e
+
+32
+00:02:26.840 --> 00:02:32.720
+adaptar em outra linguagem. O importante é você entender os conceitos, você entender aqui os
+
+33
+00:02:32.720 --> 00:02:40.100
+pacotes que nós vamos utilizar, porque você vai ter ali um que vai suprir a mesma necessidade na
+
+34
+00:02:40.100 --> 00:02:48.520
+linguagem que você vai utilizar, seja .NET, Node e por aí vai. Então aqui a gente vai utilizar
+
+35
+00:02:48.520 --> 00:02:56.080
+Python, certo? E a aplicação aqui ela é muito simples. Deixa eu mostrar aqui, vou abrir aqui
+
+36
+00:02:56.080 --> 00:03:17.880
+e a gente vai entrar. Aula e aí aqui app, cadê? App telemetria, vamos lá. Aqui aula, telemetria vamos lá aqui aula telemetria cd aula não está aqui porque eu não tinha feito
+
+37
+00:03:17.880 --> 00:03:31.700
+com ele mas vamos lá sem problema eu vou pegar aqui a aplicação certo vamos lá aqui beleza e eu vou pegar aqui e vou dar um bit clone
+
+38
+00:03:31.700 --> 00:03:48.500
+certo beleza a clone E aí agora sim vou abrir aqui a aplicação ou vou abrir aqui local e aí vamos ver aqui como é que é a aplicação. Como eu disse, é uma aplicação escrita em Python.
+
+39
+00:03:48.800 --> 00:03:59.200
+Então, aqui a gente vai utilizar o Python para isso, certo? Então, vamos lá. Aqui, beleza. Está aqui.
+
+40
+00:03:59.580 --> 00:04:33.080
+Então, a nossa aplicação é uma aplicação escrita em Python e ela nada mais faz do que, primeiro, ela disponibiliza aqui um endpoint para ver o JSON, vai transformar o payload, o JSON, adicionando aqui mais o nome da aplicação.
+
+41
+00:04:33.560 --> 00:04:45.760
+E caso eu coloque aqui um parâmetro chamado app, URL destino, ele vai fazer uma chamada aqui a um outro serviço. E aí quem é esse serviço?
+
+42
+00:04:45.960 --> 00:04:46.640
+Ele mesmo.
+
+43
+00:04:46.820 --> 00:04:49.580
+Então basicamente o que essa aplicação faz?
+
+44
+00:04:49.760 --> 00:04:55.620
+Ela pode chamar ela mesma de forma recursiva em endereços diferentes.
+
+45
+00:04:56.420 --> 00:05:00.900
+Então aqui por exemplo, eu tenho essa aplicação que eu vou chamar de app A.
+
+46
+00:05:00.900 --> 00:05:09.900
+E aí essa mesma aplicação vai chamar uma outra instância dela, que pode ser aqui o app B.
+
+47
+00:05:09.900 --> 00:05:18.900
+Então, essa aplicação aqui, por mais que ela seja bem simples, ela simula aqui um cenário, entre aspas, de micro serviços,
+
+48
+00:05:19.500 --> 00:05:26.380
+que eu vou fazer ali várias chamadas, vou criar ali uma requisição passando por diversos processos diferentes
+
+49
+00:05:26.380 --> 00:05:28.380
+e aqui, para o nosso cenário,
+
+50
+00:05:28.800 --> 00:05:30.140
+vai ser ideal
+
+51
+00:05:30.140 --> 00:05:31.640
+para mostrar sobre
+
+52
+00:05:31.640 --> 00:05:33.800
+métrica, sobre tracing,
+
+53
+00:05:34.180 --> 00:05:35.460
+sobre log, sobre
+
+54
+00:05:35.460 --> 00:05:38.060
+observabilidade. Então, aqui é
+
+55
+00:05:38.060 --> 00:05:40.280
+para você entender a aplicação.
+
+56
+00:05:40.700 --> 00:05:42.220
+Como eu disse, ela é
+
+57
+00:05:42.220 --> 00:05:44.360
+escrita em Python, mas
+
+58
+00:05:44.360 --> 00:05:48.700
+se você quiser rodar uma aplicação como eu disse ela é escrita em Python mas se você quiser rodar uma aplicação instrumental
+
+59
+00:05:48.700 --> 00:05:57.580
+a outra linguagem você pode vir aqui ó open telemetry.io e verificar aqui no seu SDK na
+
+60
+00:05:57.580 --> 00:06:08.100
+linguagem que você quer trabalhar de novo os conceitos aqui eles são iguais não os tipos de métricas o modo de instrumentar os componentes que
+
+61
+00:06:08.100 --> 00:06:14.460
+vão fazer parte ali a estrutura é basicamente a mesma é só você conferir na documentação e fazer
+
+62
+00:06:14.460 --> 00:06:27.660
+ali a adaptação certo legal então esse aqui é o projeto na o objetivo do projeto é esse aqui. Então, agora, vamos começar a realmente entender o que é métrica
+
+63
+00:06:27.660 --> 00:06:30.780
+para a gente ir instrumentando aqui a aplicação, beleza?
+
+64
+00:06:30.960 --> 00:06:31.320
+Vamos lá.
+

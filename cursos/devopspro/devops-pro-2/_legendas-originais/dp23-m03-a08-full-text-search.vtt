@@ -1,0 +1,1350 @@
+WEBVTT
+
+1
+00:00:02.290 --> 00:00:04.570
+Fala pessoal, bem-vindos a mais uma aula,
+
+2
+00:00:04.670 --> 00:00:07.350
+e nessa aula vamos falar sobre um tema muito importante,
+
+3
+00:00:07.630 --> 00:00:11.430
+que é o Full Text Search, ou Inverted Index,
+
+4
+00:00:11.590 --> 00:00:15.170
+Index Invertido. Por que esse tema é tão importante?
+
+5
+00:00:15.490 --> 00:00:19.050
+Porque ele é justamente uma das razões principais na escolha
+
+6
+00:00:19.050 --> 00:00:22.890
+do Elasticsearch para esse tipo de caso de uso de observabilidade,
+
+7
+00:00:22.970 --> 00:00:25.530
+principalmente para a questão de análise de logs.
+
+8
+00:00:26.480 --> 00:00:29.200
+Então, Guilherme, por favor, me explique em mais detalhes. Com certeza,
+
+9
+00:00:29.320 --> 00:00:31.980
+eu vou estar explicando em mais detalhes aqui agora o que isso
+
+10
+00:00:31.980 --> 00:00:35.800
+significa e como isso funciona na prática utilizando o Elasticsearch.
+
+11
+00:00:36.600 --> 00:00:39.460
+Então, vamos lá. Quando a gente pensa num banco de dados,
+
+12
+00:00:39.660 --> 00:00:41.200
+vamos pensar num banco de dados relacional,
+
+13
+00:00:41.240 --> 00:00:45.460
+por exemplo. E a gente quer armazenar uma grande quantidade de logs.
+
+14
+00:00:46.080 --> 00:00:49.740
+Logs tendem a ser textos grandes sem necessariamente...
+
+15
+00:00:50.520 --> 00:00:53.800
+uma formatação bem definida, principalmente quando a gente fala sobre stack traces,
+
+16
+00:00:54.060 --> 00:00:56.140
+e que a gente gostaria às vezes de achar
+
+17
+00:00:56.140 --> 00:01:00.040
+por termos específicos dentro das mensagens de erro,
+
+18
+00:01:00.160 --> 00:01:03.740
+dentro das mensagens de sucesso. Às vezes a gente gostaria de fazer algum filtro,
+
+19
+00:01:03.740 --> 00:01:07.740
+por exemplo, fazendo uma analogia ao SQL, utilizando o comando LIKE,
+
+20
+00:01:07.940 --> 00:01:10.300
+para conseguir fazer uma busca dentro desse
+
+21
+00:01:10.300 --> 00:01:12.820
+texto por algumas palavras-chave específicas.
+
+22
+00:01:13.220 --> 00:01:17.100
+Só que... Isso, quando a gente vai falar num banco de dados relacional,
+
+23
+00:01:17.240 --> 00:01:21.760
+não é uma operação muito performática, porque, no final das contas,
+
+24
+00:01:21.760 --> 00:01:25.260
+o que você estaria fazendo por debaixo dos panos se chama full table scan.
+
+25
+00:01:25.600 --> 00:01:30.640
+Você estaria varrendo toda a sua tabela para tentar achar algum documento
+
+26
+00:01:30.640 --> 00:01:34.240
+que dê match com aquele padrão de busca que você está procurando.
+
+27
+00:01:34.680 --> 00:01:39.580
+E isso tende a ter muitos problemas de performance e também o alto uso de recursos,
+
+28
+00:01:39.820 --> 00:01:43.920
+principalmente quando tem muitas queries como essa sendo executadas simultaneamente.
+
+29
+00:01:44.750 --> 00:01:48.090
+Então, o Elasticsearch vem para solucionar esse problema
+
+30
+00:01:48.090 --> 00:01:50.230
+justamente com a feature de Full Text Search.
+
+31
+00:01:50.530 --> 00:01:51.830
+Como é que isso funciona?
+
+32
+00:01:52.430 --> 00:01:55.230
+Então, para campos do tipo texto,
+
+33
+00:01:55.470 --> 00:01:59.810
+que é justamente o tipo específico no qual esse padrão aqui é utilizado,
+
+34
+00:02:00.500 --> 00:02:05.340
+Todos esses dados que são armazenados, eles não são armazenados da forma bruta.
+
+35
+00:02:05.420 --> 00:02:09.840
+Eles são armazenados num padrão que nós conhecemos como índice invertido.
+
+36
+00:02:09.940 --> 00:02:13.080
+Como é que isso funciona na prática? Então vamos lá.
+
+37
+00:02:13.900 --> 00:02:15.220
+A gente tem aqui, por exemplo,
+
+38
+00:02:15.300 --> 00:02:20.240
+um documento com o texto tomato soup with fresh basil. A gente tem aqui outro,
+
+39
+00:02:20.480 --> 00:02:22.360
+fresh tomato and cheese salad.
+
+40
+00:02:22.580 --> 00:02:27.180
+E nós temos o terceiro documento com spice vegetable soup. Perfeito.
+
+41
+00:02:27.740 --> 00:02:32.300
+Ao invés de armazenar todo esse texto de forma bruta no Elasticsearch,
+
+42
+00:02:32.500 --> 00:02:35.540
+o processo que é feito é um pouquinho diferente.
+
+43
+00:02:36.000 --> 00:02:39.180
+O Elasticsearch utiliza uma feature chamada Analyzer,
+
+44
+00:02:39.280 --> 00:02:43.700
+na qual ele vai quebrar essa mensagem aqui em tokens,
+
+45
+00:02:43.880 --> 00:02:49.260
+antes de fazer a inserção desses dados. Então aqui ele vai quebrar, por exemplo...
+
+46
+00:02:50.020 --> 00:02:51.820
+tomato soup with fresh basil.
+
+47
+00:02:52.000 --> 00:02:55.520
+Ele vai quebrar cada uma dessas palavras em um token individual.
+
+48
+00:02:56.060 --> 00:02:57.500
+E olha que coisa interessante.
+
+49
+00:02:58.260 --> 00:03:02.980
+Nesse analyzer, ele vai utilizar um recurso para, primeiramente,
+
+50
+00:03:03.110 --> 00:03:07.870
+transformar tudo isso em letra minúscula. Tá bom? Se você for ver aqui,
+
+51
+00:03:08.010 --> 00:03:10.890
+A gente tá usando uma capital letter aqui pro tomate,
+
+52
+00:03:11.150 --> 00:03:13.750
+mas isso aqui é transformado em letras minúsculas.
+
+53
+00:03:14.690 --> 00:03:16.050
+E outro ponto,
+
+54
+00:03:17.330 --> 00:03:21.270
+palavras como advérbios, principalmente na língua inglesa,
+
+55
+00:03:21.270 --> 00:03:23.230
+tanto na língua portuguesa como, por exemplo, aqui,
+
+56
+00:03:23.350 --> 00:03:25.850
+o with, será removido,
+
+57
+00:03:25.850 --> 00:03:30.370
+porque eles não são uma palavra tão relevante no contexto de busca,
+
+58
+00:03:30.550 --> 00:03:34.490
+tá bom? Então, como você pode ver aqui, tomato soup with fresh basil,
+
+59
+00:03:34.690 --> 00:03:37.250
+o que vai ser armazenado de fato são tokens,
+
+60
+00:03:37.330 --> 00:03:41.830
+são essas palavras aqui, tomato soup, fresh e basil, perfeito?
+
+61
+00:03:42.690 --> 00:03:44.910
+E tudo isso aqui vai ser armazenado no que
+
+62
+00:03:44.910 --> 00:03:47.490
+nós chamamos dessa estrutura de índice invertido.
+
+63
+00:03:47.530 --> 00:03:50.670
+Como é que ele funciona? As palavras vão ser armazenadas,
+
+64
+00:03:50.690 --> 00:03:53.550
+esses tokens vão ser armazenados individualmente aqui.
+
+65
+00:03:54.130 --> 00:03:56.850
+E aqui, relacionado a esse token,
+
+66
+00:03:57.030 --> 00:04:00.390
+vai ter um índice que vai indicar
+
+67
+00:04:00.390 --> 00:04:03.310
+em qual documento aquele token está presente.
+
+68
+00:04:04.470 --> 00:04:08.310
+Isso é muito legal, tá bom? Então aqui principalmente a palavra fresh tomato,
+
+69
+00:04:08.550 --> 00:04:13.450
+que aparece em mais de uma ocorrência, isso aqui é sensacional. Por quê?
+
+70
+00:04:14.030 --> 00:04:17.910
+Porque na hora que eu for fazer uma busca por esse termo específico,
+
+71
+00:04:17.910 --> 00:04:21.490
+ele não vai varrer a minha tabela inteira para tentar achar
+
+72
+00:04:21.490 --> 00:04:23.790
+os documentos que não correspondem a essa minha busca.
+
+73
+00:04:24.010 --> 00:04:26.930
+Não. A partir do momento que eu pesquiso por aquele termo,
+
+74
+00:04:26.950 --> 00:04:30.210
+vamos supor que eu pesquise por tomato, perfeito?
+
+75
+00:04:30.390 --> 00:04:32.230
+Ao invés dele varrer minha tabela inteira,
+
+76
+00:04:32.510 --> 00:04:37.170
+ele vai vir aqui nesse meu índice invertido, achou a palavra TOMATO, legal.
+
+77
+00:04:37.430 --> 00:04:39.890
+A partir do momento que ele acha a palavra TOMATO,
+
+78
+00:04:39.890 --> 00:04:44.190
+ele vai ver aqui em quais documentos esse token está presente,
+
+79
+00:04:44.470 --> 00:04:50.110
+e só vai retornar aqueles documentos específicos
+
+80
+00:04:50.110 --> 00:04:52.670
+nos quais o meu token estava presente,
+
+81
+00:04:52.770 --> 00:04:55.190
+ou seja, ele vai conseguir fazer um skip.
+
+82
+00:04:55.770 --> 00:04:59.630
+De vários documentos que precisariam ser lidos simplesmente porque eu tenho
+
+83
+00:04:59.630 --> 00:05:03.470
+o índice invertido aqui me especificando exatamente onde eu preciso procurar.
+
+84
+00:05:03.850 --> 00:05:08.690
+Isso é muito performático e é assim que o Elasticsearch consegue alcançar queries
+
+85
+00:05:08.690 --> 00:05:11.470
+rodando em questões de milissegundos com queries
+
+86
+00:05:11.470 --> 00:05:14.330
+extremamente complexas com full text search,
+
+87
+00:05:14.550 --> 00:05:18.430
+pesquisando por termos específicos em meios a textos gigantescos.
+
+88
+00:05:18.690 --> 00:05:21.730
+Então o índice invertido é o coração do motor de busca
+
+89
+00:05:21.730 --> 00:05:25.530
+do Elasticsearch quando a gente fala sobre full text search. Legal?
+
+90
+00:05:26.450 --> 00:05:29.290
+Então, isso aqui é o tema principal,
+
+91
+00:05:29.470 --> 00:05:32.290
+então vamos tentar dar um exemplo prático de como isso funciona,
+
+92
+00:05:32.470 --> 00:05:35.010
+tá bom? Lembrando que eu gostaria de mencionar uma coisa.
+
+93
+00:05:35.390 --> 00:05:38.610
+Nesses analyzers aqui, eu mencionei que ele remove,
+
+94
+00:05:38.730 --> 00:05:41.530
+por exemplo, a palavra with, ele transforma tudo em minúsculo,
+
+95
+00:05:41.530 --> 00:05:44.730
+mas no Elasticsearch... Tudo isso é customizado,
+
+96
+00:05:44.830 --> 00:05:47.550
+você pode criar suas próprias lógicas de analyzer para
+
+97
+00:05:47.550 --> 00:05:49.790
+criar tokens da forma como você quiser.
+
+98
+00:05:50.110 --> 00:05:54.390
+Existem analyzers que podem ser utilizados para adaptar isso à língua portuguesa.
+
+99
+00:05:54.470 --> 00:05:58.170
+Então o Elasticsearch fornece uma gama de variedades pela
+
+100
+00:05:58.170 --> 00:06:00.190
+qual você pode aplicar esse conceito e
+
+101
+00:06:00.190 --> 00:06:03.030
+Otimizar as suas buscas de full-text search com
+
+102
+00:06:03.030 --> 00:06:05.710
+tokens adequados para determinados casos de uso.
+
+103
+00:06:05.950 --> 00:06:10.680
+Perfeito? Então vamos lá. Vamos fazer aqui um teste.
+
+104
+00:06:11.480 --> 00:06:16.090
+Então... A gente tem uma API chamada PostAnalyzer.
+
+105
+00:06:19.960 --> 00:06:26.410
+Na qual a gente consegue colocar aqui, por exemplo, um texto. Por exemplo,
+
+106
+00:06:26.530 --> 00:06:35.360
+tomato soup with fresh basil. Olha que legal.
+
+107
+00:06:35.960 --> 00:06:37.500
+Aqui no meu canto direito,
+
+108
+00:06:37.700 --> 00:06:41.580
+ele vai mostrar exatamente como o Elasticsearch está quebrando esses tokens.
+
+109
+00:06:42.240 --> 00:06:46.300
+No caso, com o analyzer default dele, ele permanece com a palavra with.
+
+110
+00:06:46.560 --> 00:06:48.200
+Mas como você pode ver aqui,
+
+111
+00:06:48.700 --> 00:06:52.960
+ele realmente transformou esse tomato que estava em maiúsculo em minúsculo.
+
+112
+00:06:53.040 --> 00:06:56.540
+Isso significa que quando eu for armazenar o dado
+
+113
+00:06:56.540 --> 00:06:59.990
+de um campo texto aqui no meu Elasticsearch,
+
+114
+00:07:00.130 --> 00:07:03.490
+é assim que ele vai ser armazenado por debaixo dos panos.
+
+115
+00:07:03.570 --> 00:07:06.510
+Então, se eu tivesse aqui, por exemplo, um
+
+116
+00:07:07.050 --> 00:07:08.810
+novo índice chamado,
+
+117
+00:07:09.870 --> 00:07:15.190
+por exemplo, AnalyzerTest.
+
+118
+00:07:16.140 --> 00:07:20.380
+Se eu começar com o teste, ele vai dar match no meu index template de data strings.
+
+119
+00:07:20.520 --> 00:07:21.700
+Não é o que eu quero no momento.
+
+120
+00:07:22.360 --> 00:07:24.240
+Perfeito. Vou colocar aqui um documento.
+
+121
+00:07:28.970 --> 00:07:34.580
+Perdão. Vamos primeiro fazer o seguinte. Analyzer. Test. Vou
+
+122
+00:07:35.420 --> 00:07:36.460
+colocar aqui um mapping.
+
+123
+00:07:40.840 --> 00:07:45.290
+Properties. Vou colocar aqui, por exemplo, text.
+
+124
+00:07:46.150 --> 00:07:48.680
+Texto, por exemplo. O tipo.
+
+125
+00:07:49.940 --> 00:07:51.800
+Text. Lembrando que...
+
+126
+00:07:52.110 --> 00:07:56.390
+Esse conceito aqui é aplicado quando a gente define um campo com o tipo text, perfeito?
+
+127
+00:07:56.690 --> 00:07:58.890
+Então a gente vai criar aqui um mapping e aqui
+
+128
+00:07:58.890 --> 00:08:01.010
+a gente vai fazer a inserção do nosso documento.
+
+129
+00:08:01.010 --> 00:08:02.050
+Então a gente vai colocar aqui texto.
+
+130
+00:08:06.220 --> 00:08:11.670
+Então a gente vai colocar aqui esse texto. Legal?
+
+131
+00:08:12.230 --> 00:08:13.810
+Perfeito, meu documento foi inserido.
+
+132
+00:08:13.970 --> 00:08:17.750
+E assim que ele foi inserido é justamente aquela lógica que eu mencionei para você.
+
+133
+00:08:17.790 --> 00:08:20.710
+Ele vai quebrar em tokens e cada um daqueles
+
+134
+00:08:20.710 --> 00:08:23.790
+tokens vai ser armazenado num índice invertido. Legal?
+
+135
+00:08:24.670 --> 00:08:27.660
+Guilherme! Mas legal, foi armazenado no índice invertido,
+
+136
+00:08:27.740 --> 00:08:32.520
+mas realmente isso também é aplicado na hora da busca?
+
+137
+00:08:32.840 --> 00:08:38.780
+Sim, esse analyzer, esse processo de conversão em token, que eu mencionei aqui,
+
+138
+00:08:38.880 --> 00:08:40.900
+que é justamente pegar o texto aqui que está
+
+139
+00:08:40.900 --> 00:08:45.440
+sendo utilizado e quebrar em tokens aqui,
+
+140
+00:08:45.540 --> 00:08:47.640
+também é aplicado na hora da busca,
+
+141
+00:08:47.700 --> 00:08:50.900
+justamente para que ele consiga fazer o match exatamente com
+
+142
+00:08:50.900 --> 00:08:53.220
+o token que foi inserido no índice invertido.
+
+143
+00:08:53.950 --> 00:08:57.090
+Guilherme, tem como eu checar isso? Tem sim. Vamos fazer o seguinte.
+
+144
+00:08:57.390 --> 00:09:01.090
+Você percebe que tomato está escrito aqui com T maiúsculo, correto?
+
+145
+00:09:01.350 --> 00:09:06.530
+Só que eu não necessariamente preciso fazer uma busca utilizando T maiúsculo.
+
+146
+00:09:06.610 --> 00:09:07.610
+Olha que louco.
+
+147
+00:09:07.670 --> 00:09:14.040
+Vamos lá. Se eu fizer um get, analyzer test, search, e
+
+148
+00:09:15.070 --> 00:09:18.620
+colocar um tipo de query aqui chamado, perdão, query,
+
+149
+00:09:18.900 --> 00:09:21.420
+e eu vou colocar um tipo de query chamado match.
+
+150
+00:09:22.140 --> 00:09:28.880
+Isso daqui seria equivalente ao WHERE no SELECT statement, no SQL, beleza?
+
+151
+00:09:29.580 --> 00:09:34.760
+Então, isso aqui é o equivalente. Então, a gente vem aqui e coloca o campo texto.
+
+152
+00:09:35.810 --> 00:09:40.110
+E agora, eu quero fazer uma busca simplesmente pelo termo tomato.
+
+153
+00:09:40.900 --> 00:09:45.320
+Só que olha que legal, eu não estou especificando ele em letra maiúscula.
+
+154
+00:09:45.340 --> 00:09:47.200
+Só que eu não preciso. Por quê?
+
+155
+00:09:47.260 --> 00:09:49.680
+Porque aqui nesse exato momento, o que vai acontecer?
+
+156
+00:09:50.470 --> 00:09:53.590
+Esse meu tomato aqui vai ser convertido num token,
+
+157
+00:09:53.750 --> 00:09:56.990
+que por padrão aqui vai ser já convertido para minúsculo,
+
+158
+00:09:57.010 --> 00:10:00.910
+exatamente como foi feito com esse daqui, a gente pode ver aqui novamente.
+
+159
+00:10:01.570 --> 00:10:05.370
+Se você for ver, ele é convertido para minúsculo esse token que é gerado.
+
+160
+00:10:05.870 --> 00:10:07.250
+E quando eu vou fazer o match,
+
+161
+00:10:07.510 --> 00:10:10.790
+os dois tokens na verdade vão estar em minúsculo.
+
+162
+00:10:10.990 --> 00:10:13.450
+E ele então vai achar esse token e vai me
+
+163
+00:10:13.450 --> 00:10:16.490
+trazer os documentos correspondentes na qual aquele token existe.
+
+164
+00:10:17.140 --> 00:10:18.900
+Essa é a lógica que vai ser aplicada por
+
+165
+00:10:18.900 --> 00:10:21.840
+debaixo dos panos quando eu fizer essa consulta. Então,
+
+166
+00:10:21.880 --> 00:10:24.460
+eu vou fazer uma consulta com o T minúsculo mesmo,
+
+167
+00:10:24.540 --> 00:10:29.060
+vai ser aplicado esse analyzer, ele vai gerar um token chamado tomato,
+
+168
+00:10:29.120 --> 00:10:32.900
+ele vai procurar aqui na minha base de índice invertido, e vai achar,
+
+169
+00:10:32.900 --> 00:10:35.580
+opa, tomato está no documento com o ID tal.
+
+170
+00:10:35.680 --> 00:10:37.600
+No meu caso aqui é um ID randômico,
+
+171
+00:10:37.700 --> 00:10:40.920
+mas ele vai me retornar justamente esse documento. Então vamos lá.
+
+172
+00:10:42.760 --> 00:10:48.120
+Basta executar a minha query, que ele vai me trazer o meu documento com sucesso,
+
+173
+00:10:48.180 --> 00:10:52.320
+apesar de eu ter escolhido aqui com um T minúsculo. Então,
+
+174
+00:10:52.400 --> 00:10:56.540
+é bem legal esse conceito aqui de Full Text Search no Elasticsearch,
+
+175
+00:10:56.720 --> 00:11:02.700
+pois ele... ele abre uma gama para diversos casos de uso. Então,
+
+176
+00:11:02.780 --> 00:11:04.820
+a gente tem até recursos mais avançados que a
+
+177
+00:11:04.820 --> 00:11:05.960
+gente não vai explorar aqui no momento,
+
+178
+00:11:06.180 --> 00:11:08.960
+até mesmo para Fuzziness, que, por exemplo,
+
+179
+00:11:08.980 --> 00:11:13.180
+caso algum usuário tenha algum erro de digitação de alguns caracteres,
+
+180
+00:11:13.180 --> 00:11:15.440
+ele ainda aceita e tenta trazer um resultado
+
+181
+00:11:15.440 --> 00:11:18.340
+relevante mesmo considerando um erro de caractere.
+
+182
+00:11:18.440 --> 00:11:22.120
+Então, ele é a prova de erros nesse tipo de cenário. Então,
+
+183
+00:11:22.160 --> 00:11:24.220
+ele fornece uma gama de...
+
+184
+00:11:24.580 --> 00:11:27.300
+de opções que podem ser utilizadas quando a gente
+
+185
+00:11:27.300 --> 00:11:29.660
+está fazendo essas buscas com full text search.
+
+186
+00:11:29.940 --> 00:11:33.480
+Tudo isso graças ao poder desse índice invertido e dessa dinâmica.
+
+187
+00:11:33.580 --> 00:11:35.600
+Mas falta um ponto importante nisso.
+
+188
+00:11:36.780 --> 00:11:41.380
+Existem situações em que o índice invertido não será tão apropriado. Então, por exemplo,
+
+189
+00:11:41.560 --> 00:11:44.740
+eu não consigo vir aqui, existe uma forma,
+
+190
+00:11:44.880 --> 00:11:48.280
+eu vou dar um exemplo prático aqui para vocês,
+
+191
+00:11:48.280 --> 00:11:51.620
+de fazer, por exemplo, uma espécie de group by de um...
+
+192
+00:11:51.770 --> 00:11:56.570
+De um SQL aqui no Elasticsearch utilizando um termo chamado aggregations, tá bom?
+
+193
+00:11:57.810 --> 00:11:59.150
+Então se eu viesse aqui...
+
+194
+00:12:00.430 --> 00:12:03.390
+Eu vou remover essa query, tá bom?
+
+195
+00:12:03.890 --> 00:12:09.690
+Se eu viesse aqui e colocasse eggs de aggregations e colocasse aqui um nome,
+
+196
+00:12:09.770 --> 00:12:14.530
+por exemplo, pra... O nome dela vai ser... Deixa
+
+197
+00:12:15.070 --> 00:12:18.220
+eu ver aqui, por exemplo... Fruits, beleza?
+
+198
+00:12:18.480 --> 00:12:20.800
+Então eu vou adicionar aqui um novo documento.
+
+199
+00:12:27.490 --> 00:12:29.170
+Vou adicionar um novo documento.
+
+200
+00:12:30.350 --> 00:12:35.370
+Que vai simplesmente ter a palavra, por exemplo, Apple. Legal?
+
+201
+00:12:37.280 --> 00:12:45.820
+Eu vou remover meu documento antigo. Então eu vou vir aqui. Delete. Analyzer. Doc. 1.
+
+202
+00:12:46.340 --> 00:12:50.160
+Então no momento do meu índice, eu só tenho um documento que é Apple. Legal?
+
+203
+00:12:50.500 --> 00:12:53.920
+E eu quero fazer uma agregação. Eu vou adicionar mais um documento aqui.
+
+204
+00:12:55.140 --> 00:13:00.820
+Que seria... Nesse caso, poderia ser Grapes. Beleza?
+
+205
+00:13:01.960 --> 00:13:05.000
+Acionei mais um documento. E agora eu quero fazer uma agregação, um group by,
+
+206
+00:13:05.080 --> 00:13:07.940
+para trazer todas as minhas frutas que foram criadas aqui.
+
+207
+00:13:08.440 --> 00:13:12.080
+Então eu vou vir aqui, eu vou escolher um tipo chamado terms aqui no Elasticsearch,
+
+208
+00:13:12.120 --> 00:13:14.000
+que é justamente essa função de group by.
+
+209
+00:13:14.640 --> 00:13:15.860
+E eu vou colocar aqui o campo,
+
+210
+00:13:16.040 --> 00:13:18.100
+qual que é o campo no qual eu quero fazer essa agregação.
+
+211
+00:13:18.500 --> 00:13:19.860
+E eu vou escolher o campo texto.
+
+212
+00:13:20.600 --> 00:13:22.800
+Só que isso aqui vai me gerar um erro.
+
+213
+00:13:23.620 --> 00:13:27.220
+Por que que vai me gerar um erro? Porque o campo...
+
+214
+00:13:27.640 --> 00:13:31.560
+aqui do tipo text, ele não é otimizado para esse tipo de task.
+
+215
+00:13:31.800 --> 00:13:35.640
+Porque eu não tenho um valor único aqui que foi inserido.
+
+216
+00:13:35.680 --> 00:13:37.580
+Eu tenho meus tokens que foram quebrados.
+
+217
+00:13:38.120 --> 00:13:41.260
+Então, eu não tenho aqui um valor bruto no qual
+
+218
+00:13:41.260 --> 00:13:46.200
+eu possa agregar para trazer somente as ocorrências daquele valor específico.
+
+219
+00:13:46.320 --> 00:13:48.760
+Eu quero buscar aquele valor exato,
+
+220
+00:13:48.760 --> 00:13:52.640
+não ele de forma quebrada como token. Então, nesse contexto aqui...
+
+221
+00:13:52.920 --> 00:13:55.940
+O tipo text não é muito adequado e pode trazer,
+
+222
+00:13:55.960 --> 00:13:58.140
+na verdade, alguma série de limitações para a gente.
+
+223
+00:13:58.320 --> 00:14:01.400
+Então como que a gente pode passar por essas limitações?
+
+224
+00:14:01.560 --> 00:14:03.320
+E é isso que eu vou explicar agora para vocês.
+
+225
+00:14:04.790 --> 00:14:08.730
+É por isso que aqui no Elasticsearch a gente tem o conceito de subfield.
+
+226
+00:14:09.270 --> 00:14:10.630
+O que é o subfield?
+
+227
+00:14:10.930 --> 00:14:13.810
+É um campo adicional gerado a partir de outro campo
+
+228
+00:14:13.810 --> 00:14:17.450
+com um tipo ou analyzer diferente do original.
+
+229
+00:14:18.340 --> 00:14:21.080
+Ele permite o mesmo valor de formas diferentes.
+
+230
+00:14:21.200 --> 00:14:23.840
+Ele permite o mesmo valor que eu coloquei para o meu campo,
+
+231
+00:14:23.940 --> 00:14:25.960
+só que com tipos diferentes.
+
+232
+00:14:26.180 --> 00:14:31.160
+É como se eu tivesse uma coluna no banco de dados na qual eu armazenasse um valor.
+
+233
+00:14:31.660 --> 00:14:34.820
+E a partir do momento que eu armazenar aquele valor, ele salva automaticamente,
+
+234
+00:14:34.840 --> 00:14:38.180
+por exemplo, como tipo float e como tipo integer.
+
+235
+00:14:39.020 --> 00:14:43.860
+De uma vez só. E eu posso consultar essa mesma informação utilizando os dois tipos.
+
+236
+00:14:44.280 --> 00:14:46.900
+Então é exatamente isso que eu consigo fazer aqui com o Elasticsearch.
+
+237
+00:14:47.600 --> 00:14:51.280
+Como é que isso funciona? Então, aqui no Elasticsearch eu tenho o tipo text,
+
+238
+00:14:51.400 --> 00:14:54.200
+que é justamente o que eu mencionei para vocês sobre essa
+
+239
+00:14:54.200 --> 00:14:56.880
+questão do full text search e do índice invertido.
+
+240
+00:14:57.300 --> 00:14:58.760
+Porém, eu também tenho o tipo keyword,
+
+241
+00:14:59.020 --> 00:15:01.480
+que é justamente como uma string comum.
+
+242
+00:15:01.600 --> 00:15:04.700
+Ele vai armazenar o valor exato que eu estou inserindo ali.
+
+243
+00:15:05.120 --> 00:15:07.520
+Ele não vai quebrar em tokens, não vai quebrar nada do tipo,
+
+244
+00:15:07.560 --> 00:15:09.600
+ele vai armazenar o valor bruto do jeito que ele está.
+
+245
+00:15:10.220 --> 00:15:13.700
+Então, por mais que ele não seja muito bom para buscas...
+
+246
+00:15:14.930 --> 00:15:18.070
+De full text search. Ele é excelente para cenários de agregação.
+
+247
+00:15:18.310 --> 00:15:19.830
+Então como é que a gente pode fazer isso?
+
+248
+00:15:21.950 --> 00:15:23.690
+A gente vai vir aqui no nosso mapeamento.
+
+249
+00:15:24.770 --> 00:15:26.390
+Aqui no caso eu vou colocar, por exemplo,
+
+250
+00:15:26.690 --> 00:15:29.530
+Frutas agora. Para adaptar o nosso caso de uso.
+
+251
+00:15:30.160 --> 00:15:32.380
+E aqui eu vou adicionar uma cláusula chamada fields.
+
+252
+00:15:34.390 --> 00:15:37.690
+E agora eu vou adicionar um campo novo. Eu vou adicionar o meu campo.
+
+253
+00:15:38.970 --> 00:15:41.970
+Eu posso chamar ele de keyword, eu posso dar qualquer nome, tá bom?
+
+254
+00:15:42.090 --> 00:15:47.210
+Eu vou dar o nome dele de keyword só pra deixar isso de uma maneira mais explícita.
+
+255
+00:15:47.710 --> 00:15:53.460
+E o mais importante agora é o type dele. O type dele vai ser do tipo keyword.
+
+256
+00:15:55.320 --> 00:15:56.600
+Perfeito, criei meu mapping.
+
+257
+00:15:56.800 --> 00:16:02.420
+Agora vamos adicionar aqui um novo documento ao meu índice.
+
+258
+00:16:03.730 --> 00:16:06.730
+Vamos agora analisar uma coisa. Olha que legal.
+
+259
+00:16:09.540 --> 00:16:11.080
+Eu adicionei tudo minúsculo, certo?
+
+260
+00:16:12.050 --> 00:16:15.690
+Então, se eu fizer aqui, vamos fazer uma busca aqui no Elasticsearch.
+
+261
+00:16:16.130 --> 00:16:18.410
+Se eu fizer uma query no
+
+262
+00:16:26.570 --> 00:16:28.410
+campo frutas,
+
+263
+00:16:30.240 --> 00:16:33.180
+que foi o que eu criei. Aqui no menos, ignora aqui,
+
+264
+00:16:33.280 --> 00:16:35.420
+tá bom. Agora a gente está usando esse contexto.
+
+265
+00:16:36.700 --> 00:16:39.680
+E agora, se eu pesquisar aqui por grapes, por exemplo.
+
+266
+00:16:40.420 --> 00:16:57.190
+Isso aqui vai funcionar perfeitamente, certo? Opa. Corta. Cometi um erro aqui,
+
+267
+00:16:57.270 --> 00:17:01.370
+na verdade eu deixei aqui como texto que deveria ser frutas, perfeito,
+
+268
+00:17:01.530 --> 00:17:03.110
+se eu fizer essa busca aqui agora,
+
+269
+00:17:03.210 --> 00:17:05.390
+vai funcionar corretamente,
+
+270
+00:17:05.450 --> 00:17:07.990
+ele me trouxe grapes inclusive. Se eu deixar
+
+271
+00:17:07.990 --> 00:17:10.090
+tudo com letra maiúscula também vai funcionar,
+
+272
+00:17:10.130 --> 00:17:13.950
+porque lembrando o analyzer vai ser aplicado. Isso aqui vai ser quebrado em tokens,
+
+273
+00:17:14.130 --> 00:17:16.790
+isso aqui vai ser transformado em letras minúsculas e vai dar
+
+274
+00:17:16.790 --> 00:17:19.390
+um match exatamente com aquele token que foi inserido,
+
+275
+00:17:19.510 --> 00:17:22.130
+então assim a consulta também funciona.
+
+276
+00:17:23.140 --> 00:17:29.320
+Porém, se agora eu mudar o campo aqui de frutas para frutas.keyword, isso
+
+277
+00:17:31.050 --> 00:17:34.450
+aqui já não vai funcionar com letra maiúscula. Por quê?
+
+278
+00:17:35.510 --> 00:17:40.630
+Porque, olha que legal, toda vez que eu armazenar um valor no campo frutas,
+
+279
+00:17:40.630 --> 00:17:44.710
+com esse subfield que eu criei aqui no meu mapping,
+
+280
+00:17:44.830 --> 00:17:48.370
+esse mesmo valor vai ser armazenado na minha coluna,
+
+281
+00:17:48.370 --> 00:17:52.350
+no meu campo frutas.keyword, que é o meu subfield.
+
+282
+00:17:52.850 --> 00:17:56.570
+Então, toda vez que eu armazenar um valor no campo frutas, que é do tipo text,
+
+283
+00:17:56.770 --> 00:17:59.610
+esse mesmo valor também vai ser armazenado automaticamente
+
+284
+00:17:59.610 --> 00:18:00.970
+na sua versão no ponto keyword.
+
+285
+00:18:01.430 --> 00:18:03.570
+Então, eu posso utilizar ele nas duas versões.
+
+286
+00:18:04.090 --> 00:18:05.630
+Aqui, por que ele está dando erro?
+
+287
+00:18:05.910 --> 00:18:09.230
+Porque o campo keyword espera buscas exatas. Como eu te disse,
+
+288
+00:18:09.310 --> 00:18:11.470
+ele não quebra em tokens, ele não faz nada do tipo.
+
+289
+00:18:11.930 --> 00:18:14.030
+Então, ele armazena o valor bruto.
+
+290
+00:18:14.270 --> 00:18:17.390
+E aqui no valor bruto, eu armazenei tudo em letra minúscula.
+
+291
+00:18:17.410 --> 00:18:19.510
+Então, se eu tentar pesquisar em letra maiúscula,
+
+292
+00:18:19.510 --> 00:18:22.130
+é esperado que isso falhe e não me traga nenhum resultado.
+
+293
+00:18:22.570 --> 00:18:24.850
+Justamente como aconteceu aqui. Então,
+
+294
+00:18:24.890 --> 00:18:27.330
+se eu quiser consertar isso utilizando o campo keyword,
+
+295
+00:18:27.630 --> 00:18:29.650
+eu preciso utilizar tudo grapes,
+
+296
+00:18:29.890 --> 00:18:33.350
+tudo em minúsculo, e assim ele vai me trazer o resultado. Se eu colocar,
+
+297
+00:18:33.430 --> 00:18:34.990
+por exemplo, grapes com G maiúsculo,
+
+298
+00:18:35.030 --> 00:18:39.290
+ele não irá funcionar porque não é a busca exata que está sendo feita.
+
+299
+00:18:39.390 --> 00:18:42.890
+Porque para dar um match exato, precisaria ser tudo minúsculo. Perfeito?
+
+300
+00:18:43.600 --> 00:18:46.580
+Então essa é a principal diferença, mas legal Guilherme,
+
+301
+00:18:46.640 --> 00:18:49.200
+É mais limitado esse keyword, mas por que ele é útil?
+
+302
+00:18:49.860 --> 00:18:54.560
+Justamente no quesito de agregação. Então vamos lá, voltar ao nosso exemplo inicial.
+
+303
+00:18:55.320 --> 00:18:57.400
+Eu vou dar um nome aqui de frutas.
+
+304
+00:18:58.060 --> 00:19:02.140
+Vocês não precisam entender essa sintaxe da agregação no momento,
+
+305
+00:19:02.180 --> 00:19:06.940
+vocês só precisam entender no momento que isso é semelhante a um group by de um SQL, perfeito?
+
+306
+00:19:08.100 --> 00:19:09.620
+Então aqui eu vou dar um terms.
+
+307
+00:19:12.080 --> 00:19:15.080
+E aqui eu vou pesquisar por field. E agora eu vou pesquisar.
+
+308
+00:19:15.100 --> 00:19:18.640
+Se eu pesquisar por fruta direto, eu vou tomar o mesmo erro de antes.
+
+309
+00:19:18.800 --> 00:19:22.060
+Porque o campo frutas foi mapeado no tipo text.
+
+310
+00:19:22.360 --> 00:19:24.720
+E ele vai criar aqueles tokens que eu mencionei.
+
+311
+00:19:25.220 --> 00:19:28.260
+Porém, eu quero fazer uma busca exata.
+
+312
+00:19:28.280 --> 00:19:31.240
+Por um termo específico de forma bruta. Exata.
+
+313
+00:19:31.600 --> 00:19:34.800
+Então aqui eu posso utilizar o nosso campo frutas.keyword.
+
+314
+00:19:34.900 --> 00:19:39.640
+Que é onde eu sei que essa informação vai estar armazenada dessa forma. Então eu venho aqui.
+
+315
+00:19:40.260 --> 00:19:43.660
+E aqui ele me trouxe. Aqui que eu só tenho uma fruta no momento,
+
+316
+00:19:43.740 --> 00:19:48.480
+que é grapes. Se eu tivesse mais uma, por exemplo, posso adicionar aqui apple.
+
+317
+00:19:50.080 --> 00:19:54.790
+E eu posso adicionar aqui strawberry, por exemplo.
+
+318
+00:19:55.510 --> 00:20:00.950
+Se eu executar essa mesma query, ele vai me trazer os três... Opa, perdão.
+
+319
+00:20:01.670 --> 00:20:07.080
+Se eu executar essa query, ela vai me trazer aqui os três valores de agregação.
+
+320
+00:20:07.620 --> 00:20:10.720
+Perfeito? Justamente porque eu estou utilizando esse campo keyword,
+
+321
+00:20:10.920 --> 00:20:12.760
+hoje eu vou estar fazendo essas buscas exatas.
+
+322
+00:20:13.280 --> 00:20:18.170
+Então... O mais importante aqui dessa aula é entender a questão do
+
+323
+00:20:18.170 --> 00:20:23.170
+full text search e como os dados são armazenados para otimizar essas consultas.
+
+324
+00:20:23.500 --> 00:20:25.440
+utilizando o poder do índice invertido,
+
+325
+00:20:25.520 --> 00:20:28.520
+e também é importante entender o conceito do subfield,
+
+326
+00:20:28.740 --> 00:20:31.180
+onde eu tenho uma informação que é
+
+327
+00:20:31.180 --> 00:20:34.580
+armazenada de duas formas diferentes automaticamente,
+
+328
+00:20:34.660 --> 00:20:39.400
+para que você possa utilizá-la nas duas versões em casos de uso específicos,
+
+329
+00:20:39.400 --> 00:20:41.580
+na qual full text search, o tipo text,
+
+330
+00:20:41.760 --> 00:20:43.360
+vai ser muito melhor otimizado,
+
+331
+00:20:43.460 --> 00:20:47.900
+só que para agregações ou coisas relacionadas que necessitam...
+
+332
+00:20:48.330 --> 00:20:52.150
+que você busque pelo termo exato para que você atinja a relevância necessária,
+
+333
+00:20:52.210 --> 00:20:54.350
+o campo keyword vai se encaixar muito melhor.
+
+334
+00:20:54.550 --> 00:20:58.490
+São duas formas diferentes de armazenar string dentro do Elasticsearch e
+
+335
+00:20:58.490 --> 00:21:01.470
+que podem ser adaptadas para diversos casos de uso.
+
+336
+00:21:01.710 --> 00:21:03.250
+Isso é o que eu tinha para passar para vocês hoje,
+
+337
+00:21:03.350 --> 00:21:05.330
+pessoal. Aguardo vocês na próxima aula.
+

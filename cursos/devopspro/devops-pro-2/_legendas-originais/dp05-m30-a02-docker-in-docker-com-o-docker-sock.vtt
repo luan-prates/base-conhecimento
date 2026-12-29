@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.260
+A primeira forma que eu tenho de trabalhar com o Docker em Docker é utilizando o Docker Sock,
+
+2
+00:00:06.400 --> 00:00:14.340
+onde eu crio um container, isolo o processo e ele interage com o próprio Docker Daemon que criou ele.
+
+3
+00:00:14.540 --> 00:00:17.560
+É mais ou menos dessa forma aqui. Deixa eu compartilhar aqui a tela.
+
+4
+00:00:18.100 --> 00:00:22.320
+E eu vou ter aqui o seguinte, eu tenho aqui um Docker Host, certo?
+
+5
+00:00:22.560 --> 00:00:28.240
+Esse carinha aqui, Docker Host, que é a máquina que executa o docker daemon.
+
+6
+00:00:28.600 --> 00:00:32.020
+Deixa eu botar esse carinha aqui como marronzinho aqui, certo?
+
+7
+00:00:32.020 --> 00:00:35.560
+E aí, dentro dele, opa, faz certo que dá certo.
+
+8
+00:00:35.900 --> 00:00:40.020
+Dentro dele, eu vou ter aqui o meu docker daemon,
+
+9
+00:00:40.340 --> 00:00:43.420
+certo? Vou ter aqui o meu docker daemon.
+
+10
+00:00:43.780 --> 00:00:48.280
+E aí, dentro do docker da daemon eu crio os meus containers
+
+11
+00:00:48.280 --> 00:00:51.080
+vou ter aqui um container rodando
+
+12
+00:00:51.080 --> 00:00:54.060
+beleza? deixa eu mudar aqui
+
+13
+00:00:54.060 --> 00:00:58.640
+vou ter aqui o meu container rodando
+
+14
+00:00:58.640 --> 00:01:00.300
+e mais containers
+
+15
+00:01:00.300 --> 00:01:03.740
+deixa eu diminuir aqui um pouquinho
+
+16
+00:01:03.740 --> 00:01:09.060
+eu vou ter aqui vários containers sendo executados
+
+17
+00:01:09.060 --> 00:01:16.980
+aqui no ambiente um desses containers ele por algum motivo precisa interagir ali com esse
+
+18
+00:01:16.980 --> 00:01:26.660
+próprio docker da vinheta linguagem de programação como a gente viu utilizando o SDK ou via API REST. O que vai acontecer aqui?
+
+19
+00:01:26.960 --> 00:01:34.200
+Esse container que precisa interagir, vou colocar ele aqui como, sei lá, esse rosa ou vermelho, muito claro, não sei.
+
+20
+00:01:34.680 --> 00:01:37.880
+Mas esse container precisa manipular o Docker Demon.
+
+21
+00:01:38.040 --> 00:01:46.580
+Precisa criar containers, precisa criar volumes, precisa, enfim, precisa executar comandos e instruções no docker-demon.
+
+22
+00:01:46.800 --> 00:01:51.140
+Essa vai ser a abordagem que é utilizando o docker-soc.
+
+23
+00:01:51.200 --> 00:01:52.140
+O que vai acontecer?
+
+24
+00:01:52.620 --> 00:02:00.940
+Eu vou compartilhar o meu arquivo docker-soc, que vai estar lá em var, barra, run, barra,
+
+25
+00:02:01.280 --> 00:02:07.180
+docker.soc, como um volume nesse container, certo?
+
+26
+00:02:07.360 --> 00:02:09.000
+E aí, o que vai acontecer?
+
+27
+00:02:09.440 --> 00:02:13.320
+O container vai conseguir manipular o próprio Docker Demon,
+
+28
+00:02:13.420 --> 00:02:16.280
+vai poder fazer todas as operações necessárias.
+
+29
+00:02:16.400 --> 00:02:19.760
+O que acontece nesse modelo de docker em docker?
+
+30
+00:02:19.760 --> 00:02:24.880
+Esse modelo, ele não é 100% isolado, isso é um problema, né?
+
+31
+00:02:23.620 --> 00:02:23.720
+Esse modelo, ele não é 100% isolado.
+
+32
+00:02:24.440 --> 00:02:24.800
+Isso é um problema.
+
+33
+00:02:32.740 --> 00:02:33.020
+Porque eu, na verdade, eu estou executando de forma isolada o processo que vai manipular o daemon.
+
+34
+00:02:35.260 --> 00:02:35.560
+Mas não é um outro daemon que eu criei.
+
+35
+00:02:39.540 --> 00:02:40.020
+É o próprio daemon que eu tenho no meu Docker Host. Certo?
+
+36
+00:02:40.160 --> 00:02:43.840
+Então, esse cara, ele não é 100% isolado.
+
+37
+00:02:44.140 --> 00:02:49.160
+Mas, por outro lado, eu não preciso executar ele num modo privilegiado.
+
+38
+00:02:49.420 --> 00:02:54.020
+Lembra quando eu falei lá em execução de containers com segurança
+
+39
+00:02:54.020 --> 00:02:58.160
+sobre o modo privilegiado com as capabilities do Linux?
+
+40
+00:02:58.400 --> 00:03:02.440
+Pois é, aqui eu não preciso executar de forma privilegiada
+
+41
+00:03:02.440 --> 00:03:05.280
+porque eu não preciso de todas as capabilities
+
+42
+00:03:05.280 --> 00:03:12.780
+ali do Linux habilitada. Então se eu preciso de uma abordagem onde eu preciso executar a aplicação
+
+43
+00:03:12.780 --> 00:03:20.040
+que vai interagir ali com o daemon sem criar um outro ambiente isolado com outro daemon,
+
+44
+00:03:20.040 --> 00:03:25.100
+esse cara pode ser uma boa abordagem, porque ele é mais seguro,
+
+45
+00:03:25.220 --> 00:03:30.380
+porque eu não executo de forma privilegiada, mas ele não é 100% isolado.
+
+46
+00:03:30.620 --> 00:03:32.460
+E eu também tenho um problema que é o seguinte,
+
+47
+00:03:32.820 --> 00:03:36.860
+caso alguém entre dentro desse container e invada esse container,
+
+48
+00:03:37.540 --> 00:03:42.040
+essa pessoa vai ter ali total controle sobre o meu host,
+
+49
+00:03:42.040 --> 00:03:46.300
+sobre o meu docker daemon e o meu docker host. Então é
+
+50
+00:03:46.300 --> 00:03:52.000
+importante saber dessas vulnerabilidades mas também saber dos benefícios e como
+
+51
+00:03:52.000 --> 00:03:56.560
+fazer. É simplesmente compartilhando aqui o docker só que você vai
+
+52
+00:03:56.560 --> 00:04:01.420
+conseguir utilizar essa abordagem de docker em docker.
+
+53
+00:04:01.420 --> 00:04:06.300
+Bom, entendido aqui como ele funciona vamos ver na prática como fazer.
+

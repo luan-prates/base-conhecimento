@@ -1,0 +1,618 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.100
+Então você já sabe agora como trabalhar com os elementos básicos de rede da AWS.
+
+2
+00:00:05.260 --> 00:00:09.100
+Sabe criar uma VPC, sabe criar uma subnet, tabelas de rota,
+
+3
+00:00:09.200 --> 00:00:11.940
+conexão com a internet utilizando o Internet Gateway,
+
+4
+00:00:11.940 --> 00:00:17.300
+o NAT Gateway para você fazer uma conexão apenas de saída com a internet
+
+5
+00:00:17.300 --> 00:00:22.400
+para trazer um pouco mais de segurança para os elementos dentro da sua rede.
+
+6
+00:00:22.940 --> 00:00:28.240
+Mas agora a gente tem que aprofundar mais nesse elemento de segurança.
+
+7
+00:00:28.400 --> 00:00:33.820
+Porque muitos profissionais deixam de lado esse requisito de segurança,
+
+8
+00:00:34.140 --> 00:00:36.260
+ninguém vai acessar, está tudo certo.
+
+9
+00:00:36.800 --> 00:00:50.500
+Pode acreditar em mim, eu já vi cenários de aplicações importantes, de instituições bancárias, inclusive os elementos de segurança, ou melhor, os elementos de segurança serem ignorados.
+
+10
+00:00:50.600 --> 00:01:10.760
+E eu não quero que você cometa esse erro, porque eu quero que você se destaque no mercado como um profissional capaz de criar soluções seguras, confiáveis, resilientes, de alto nível na área de DevOps e de Cloud. Então, vamos falar um pouquinho sobre Security Group e Network ACL.
+
+11
+00:01:11.060 --> 00:01:14.960
+Mas antes, eu quero o seguinte, eu quero bater um papo com você
+
+12
+00:01:14.960 --> 00:01:20.280
+sobre como funciona esse lance de trafegar dados em rede.
+
+13
+00:01:20.280 --> 00:01:28.080
+E esse conhecimento aqui não vai funcionar apenas na AWS ou no Azure, não, isso aqui é rede,
+
+14
+00:01:28.460 --> 00:01:36.900
+funciona em qualquer ambiente de rede computacional, pode ser ambiente on-premise, ambiente de nuvem,
+
+15
+00:01:36.900 --> 00:01:48.980
+vai funcionar ali da mesma forma. Então vamos lá, deixa eu desenhar aqui para ficar melhor. Quando eu vou me comunicar via rede com outra máquina, como é que funciona esse processo?
+
+16
+00:01:48.980 --> 00:01:54.440
+Com outro dispositivo, pode ser um servidor, pode ser uma aplicação móvel, enfim.
+
+17
+00:01:54.940 --> 00:02:03.360
+Eu tenho sempre ali a minha máquina, que aí, novamente, pode ser um celular também, o princípio é parecido, certo?
+
+18
+00:02:07.500 --> 00:02:14.400
+também o princípio é parecido certo então toda vez que eu vou fazer uma chamada para uma máquina remota que aqui no caso eu vou botar aqui um servidor eu tenho algumas informações que são
+
+19
+00:02:14.400 --> 00:02:26.420
+enviadas a primeira delas né são os dados de origem na origem e destino onde eu vou colocar aqui a minha origem que no caso vai ter
+
+20
+00:02:26.420 --> 00:02:36.060
+um endereço IP da minha máquina que pode ser 54.67.15.30 vai pode ser 39 vai é o
+
+21
+00:02:36.060 --> 00:02:41.840
+endereço ali da minha máquina de origem e também a porta que eu utilizei para
+
+22
+00:02:41.840 --> 00:02:47.460
+enviar ali essa informação no meu caso aqui eu vou botar uma porta
+
+23
+00:02:47.460 --> 00:02:53.620
+alta daqui a pouquinho eu explico porque mas essa aqui são as informações da minha
+
+24
+00:02:53.620 --> 00:03:00.240
+origem e eu tenho também as informações de destino onde eu tenho ali é
+
+25
+00:03:00.240 --> 00:03:06.580
+justamente o endereço ip da máquina que eu vou solicitar informações.
+
+26
+00:03:06.800 --> 00:03:12.300
+No caso aqui do servidor web, vamos botar aqui que isso aqui é um Nginx.
+
+27
+00:03:12.800 --> 00:03:20.420
+Eu quero me comunicar com um Nginx para solicitar o acesso a uma página.
+
+28
+00:03:20.420 --> 00:03:33.140
+Eu vou colocar aqui o endereço também na de destino a 127.45.67.30
+
+29
+00:03:33.140 --> 00:03:39.080
+galera isso aqui é um ip que eu botei aqui randomicamente e junto eu tenho que
+
+30
+00:03:39.080 --> 00:03:48.040
+colocar também a porta de destino que no caso caso aqui, porta 80, um servidor HTTP, eu estou acessando aí uma página web, a porta
+
+31
+00:03:48.040 --> 00:03:52.040
+padrão, quando a gente trabalha com HTTP é
+
+32
+00:03:52.040 --> 00:03:56.520
+a 80, eu tenho a 443 também, quando eu trabalho com HTTPS
+
+33
+00:03:56.520 --> 00:04:00.040
+tudo depende do serviço que você vai acessar, se você
+
+34
+00:04:00.040 --> 00:04:04.060
+for acessar ali uma máquina via SSH, você vai utilizar a porta 22
+
+35
+00:04:04.060 --> 00:04:11.900
+se você for acessar uma máquina via SSH, você vai utilizar a porta 22. Se você for acessar um servidor DNS, você vai utilizar 53 e por aí vai.
+
+36
+00:04:12.100 --> 00:04:16.120
+Mas a comunicação de rede é dessa forma.
+
+37
+00:04:16.120 --> 00:04:21.580
+Você vai ter origem com IP, a porta de origem e também a de destino.
+
+38
+00:04:21.760 --> 00:04:23.700
+IP e a porta de destino.
+
+39
+00:04:23.960 --> 00:04:26.760
+Essa comunicação vai ser feita lá com o servidor,
+
+40
+00:04:27.040 --> 00:04:29.220
+que vai ter ali aquele endereço IP.
+
+41
+00:04:29.400 --> 00:04:34.520
+Deixa eu até colocar aqui o endereço IP da máquina junto.
+
+42
+00:04:34.980 --> 00:04:38.940
+Eu tenho aqui esse endereço, que vai ser o endereço IP.
+
+43
+00:04:39.400 --> 00:04:44.040
+O servidor vai receber essa requisição da página web
+
+44
+00:04:44.040 --> 00:04:46.620
+e vai devolver a informação.
+
+45
+00:04:47.200 --> 00:04:49.520
+Novamente, mesmas informações.
+
+46
+00:04:49.720 --> 00:04:53.760
+Eu vou ter aqui a origem e vou ter também o destino.
+
+47
+00:04:53.840 --> 00:04:59.720
+Aqui no caso, a origem vai ser esse IP, o IP do servidor.
+
+48
+00:05:00.260 --> 00:05:06.820
+Aqui a porta que ele vai utilizar também vai ser aqui uma porta aleatória, né?
+
+49
+00:05:06.840 --> 00:05:08.500
+Que vai enviar para a máquina.
+
+50
+00:05:09.000 --> 00:05:13.240
+E aqui o destino vai ser aqui um...
+
+51
+00:05:13.240 --> 00:05:16.780
+Aqui a porta é...
+
+52
+00:05:17.780 --> 00:05:18.440
+Vai ser...
+
+53
+00:05:18.440 --> 00:05:21.280
+Ou melhor, vai ser aqui o IP, né?
+
+54
+00:05:21.340 --> 00:05:22.440
+De origem.
+
+55
+00:05:23.220 --> 00:05:26.740
+Aqui eu vou colocar uma porta alta também, vamos botar
+
+56
+00:05:26.740 --> 00:05:31.780
+55 mil, certo? E aqui
+
+57
+00:05:31.780 --> 00:05:36.260
+eu vou colocar uma porta aleatória
+
+58
+00:05:36.260 --> 00:05:40.460
+que vai ser a porta utilizada para o destino. Por que isso acontece?
+
+59
+00:05:40.940 --> 00:05:44.360
+Quando a gente vai fazer essa comunicação, eu vou
+
+60
+00:05:44.360 --> 00:05:59.320
+fazer a chamada para a porta do serviço, mas quando eu vou devolver essa chamada, eu utilizo um range de portas que é o que a gente chama de portas efêmeras.
+
+61
+00:06:00.520 --> 00:06:01.320
+Portas efêmeras.
+
+62
+00:06:02.000 --> 00:06:02.320
+portas efêmeras.
+
+63
+00:06:09.600 --> 00:06:15.780
+Então, se eu for devolver uma resposta que eu recebi da porta, da minha porta 80, no meu serviço HTTP, eu não vou utilizar a porta 80 também, porque, cara, essa porta
+
+64
+00:06:15.780 --> 00:06:23.260
+é reservada para receber as requisições que eu vou receber ali para as páginas web
+
+65
+00:06:23.260 --> 00:06:28.700
+do servidor aqui do enginex então quando eu devolvo uma requisição
+
+66
+00:06:28.700 --> 00:06:35.300
+uma resposta quando eu dou um response daquele daquela requisição foi feita eu vou utilizar um
+
+67
+00:06:35.300 --> 00:06:42.500
+range de portas efêmeras certo qual é a porta que ele vai utilizar depende do sistema operacional
+
+68
+00:06:42.500 --> 00:06:48.000
+cada sistema operacional cada serviço utiliza um range diferente. Eu tenho aqui a documentação
+
+69
+00:06:48.000 --> 00:06:51.880
+da AWS, onde ele me mostra aqui quais
+
+70
+00:06:51.880 --> 00:06:55.900
+são as portas efêmeras. Aqui, portas efêmeras. Eu vou colocar
+
+71
+00:06:55.900 --> 00:06:59.820
+o link dessa documentação aí para você ver
+
+72
+00:06:59.820 --> 00:07:03.780
+melhor. Mas aqui, no caso do Linux,
+
+73
+00:07:03.780 --> 00:07:08.220
+deixa eu ver aqui, portas efêmeras. Aqui, no caso do Linux deixa eu ver aqui portas efêmeras aqui ó no caso do Linux
+
+74
+00:07:08.220 --> 00:07:26.020
+incluindo aqui o Amazon Linux né ele utiliza a 32.768 até a 61 mil é o elástico load balance 65.535. O sistema operacional Windows Server
+
+75
+00:07:26.020 --> 00:07:28.540
+dá 1.025 até a
+
+76
+00:07:28.540 --> 00:07:34.480
+5.000. E aqui o Windows Server 2008 para cima
+
+77
+00:07:34.480 --> 00:07:38.660
+49.152 até, enfim, tem aqui
+
+78
+00:07:38.660 --> 00:07:42.460
+o intervalo de portas. Então, tudo depende
+
+79
+00:07:42.460 --> 00:07:46.480
+da porta, a porta e depende do sistema operacional do
+
+80
+00:07:46.480 --> 00:07:51.280
+serviço que você está utilizando mas guarda esse conceito de porta efêmera
+
+81
+00:07:51.280 --> 00:07:55.680
+que é importante que a gente vai falar daqui a pouquinho mas basicamente
+
+82
+00:07:55.680 --> 00:08:00.960
+comunicação de rede é feita dessa forma você vai fazer a requisição por uma
+
+83
+00:08:00.960 --> 00:08:05.460
+porta o servidor o serviço vai te devolver ali,
+
+84
+00:08:10.180 --> 00:08:14.220
+utilizando uma porta efêmera, né, pro destino, e inclusive aqui, ó, a requisição de origem é feita também por uma porta efêmera,
+
+85
+00:08:14.300 --> 00:08:19.220
+você vai endereçar ali a origem de uma porta efêmera pro destino ali,
+
+86
+00:08:19.360 --> 00:08:26.000
+a porta do serviço, e aqui no caso, ele vai devolver da mesma forma
+
+87
+00:08:26.000 --> 00:08:32.900
+e vai utilizar uma porta alta também certo ou uma porta especificada enfim
+
+88
+00:08:32.900 --> 00:08:39.560
+bom legal só que o que acontece todas essas portas né eles são canais de
+
+89
+00:08:39.560 --> 00:08:48.340
+acesso ao servidor a sua máquina e muitas vezes na hackers ou profissionais que tem ali é um objetivo
+
+90
+00:08:48.340 --> 00:08:57.400
+malicioso utiliza as portas abertas nos servidores nas máquinas para atacar uma vulnerabilidade do
+
+91
+00:08:57.400 --> 00:09:11.120
+sistema operacional uma vulnerabilidade da aplicação então não é uma boa prática você deixar as portas das suas máquinas abertas assim para qualquer um conseguir acessar.
+
+92
+00:09:11.400 --> 00:09:32.120
+E é aí que entra um conceito muito importante de segurança que é o firewall. aqui como um porteiro. Ele vai ficar ali na frente, recebendo essas chamadas das máquinas para os servidores
+
+93
+00:09:32.120 --> 00:09:40.600
+ou vice-versa, e vai fazer o meio de campo verificando se aquela porta pode ser acessada.
+
+94
+00:09:40.600 --> 00:09:46.720
+Deixa eu acertar aqui. Ele vai verificar se aquela porta pode ser acessada.
+
+95
+00:09:46.840 --> 00:09:55.180
+E além disso, ele vai verificar se essa porta pode ser acessada pela origem.
+
+96
+00:09:55.360 --> 00:10:05.380
+Então, quando eu trabalho com o file, eu consigo definir não só o acesso às portas, mas quem pode acessar.
+
+97
+00:10:09.880 --> 00:10:10.200
+Então, se eu quero fazer um acesso via SSH num servidor,
+
+98
+00:10:11.820 --> 00:10:12.100
+fazer um acesso remoto,
+
+99
+00:10:16.300 --> 00:10:16.440
+eu posso restringir os IPs que vão poder acessar essa máquina.
+
+100
+00:10:20.380 --> 00:10:20.540
+Eu posso colocar aqui, só o meu IP pode acessar essa máquina aqui,
+
+101
+00:10:22.220 --> 00:10:22.720
+pode acessar a porta 22.
+
+102
+00:10:25.760 --> 00:10:25.880
+E aí, quando eu fizer o acesso, o firewall vai bater.
+
+103
+00:10:26.780 --> 00:10:26.900
+Quem é esse IP?
+
+104
+00:10:27.980 --> 00:10:28.360
+Esse IP tem autorização?
+
+105
+00:10:28.540 --> 00:10:28.660
+Tem.
+
+106
+00:10:29.080 --> 00:10:29.180
+Então, beleza.
+
+107
+00:10:31.100 --> 00:10:31.320
+Vai lá e pode acessar.
+
+108
+00:10:35.680 --> 00:10:35.960
+E a mesma coisa acontece no processo inverso aqui.
+
+109
+00:10:43.720 --> 00:10:44.520
+Quando o servidor vai devolver a resposta de uma requisição, de uma chamada, o firewall vai verificar.
+
+110
+00:10:44.640 --> 00:10:46.600
+Espera aí. Você pode fazer esse fluxo de retorno? resposta de uma requisição de uma chamada o firewall vai verificar peraí você pode
+
+111
+00:10:46.600 --> 00:10:54.040
+fazer esse fluxo de retorno você pode utilizar essa porta que você tá querendo utilizar para
+
+112
+00:10:54.040 --> 00:11:07.640
+devolver a resposta para o servidor então todo o fluxo de rede ele tem um processo de inbound e tem um processo de outbound, certo?
+
+113
+00:11:08.100 --> 00:11:14.200
+Onde eu tenho o fluxo de entrada, onde eu estou enviando a informação, e o fluxo de
+
+114
+00:11:14.200 --> 00:11:18.180
+saída, quando eu estou devolvendo uma requisição.
+
+115
+00:11:18.360 --> 00:11:25.220
+E o firewall, ele gerencia os dois fluxos, o fluxo de entrada e o fluxo de saída.
+
+116
+00:11:25.820 --> 00:11:32.660
+Então é muito importante você só liberar as portas que são realmente necessárias
+
+117
+00:11:32.660 --> 00:11:39.560
+no processo, na aplicação, na solução que você está entregando ou que você está desenvolvendo, certo?
+
+118
+00:11:39.900 --> 00:11:45.880
+É importante também o seguinte, você entender que eu tenho dois tipos de firewall.
+
+119
+00:11:45.880 --> 00:11:51.940
+Eu tenho o firewall que trabalha de forma stateful, certo?
+
+120
+00:11:55.880 --> 00:11:57.700
+Stateful, certo?
+
+121
+00:11:58.060 --> 00:12:04.480
+E eu tenho também, deixa eu botar aqui maior, e eu tenho também o stateless.
+
+122
+00:12:25.120 --> 00:12:32.460
+O stateless, certo? Eu tenho esses dois tipos. O stateful, ele vai trabalhar da seguinte forma, toda vez que eu coloco uma regra de permissão de entrada, ele já entende que aquela resposta, a requisição de saída ela vai ter permissão de acesso livre ou seja putz eu
+
+123
+00:12:32.460 --> 00:12:38.420
+fiz aqui uma requisição para a porta 80 do servidor o firewall vai bater cara
+
+124
+00:12:38.420 --> 00:12:46.380
+essa origem aqui ela tem permissão para fazer essa chamada na porta 80? Tem. Então vai bater no servidor, beleza.
+
+125
+00:12:46.860 --> 00:12:56.000
+Quando o servidor devolver a resposta, ele já sabe que essa resposta é da origem feita lá pela requisição
+
+126
+00:12:56.000 --> 00:13:11.760
+para a porta 80, ele vai liberar o acesso numa boa. Ele fala, não, beleza, entrou, vai sair, tranquilo. Isso para firewalls que tem ali o uso stateful, onde ele trabalha de forma stateful.
+
+127
+00:13:12.020 --> 00:13:17.300
+Quando a gente fala em firewall que trabalha de maneira stateless,
+
+128
+00:13:17.500 --> 00:13:20.180
+quando a gente fala de regras de segurança stateless,
+
+129
+00:13:20.520 --> 00:13:23.680
+eu preciso definir tanto a entrada quanto a saída.
+
+130
+00:13:23.780 --> 00:13:27.980
+Ele não armazena ali a regra de saída.
+
+131
+00:13:28.080 --> 00:13:30.700
+Ele não leva em consideração que o que entra pode sair
+
+132
+00:13:30.700 --> 00:13:35.300
+ou o que sai pode entrar também, porque isso também pode acontecer.
+
+133
+00:13:36.060 --> 00:13:40.400
+O servidor vai aplicar ali uma instalação,
+
+134
+00:13:41.120 --> 00:13:43.220
+eu vou aplicar ali um patch de segurança,
+
+135
+00:13:43.600 --> 00:13:48.200
+onde eu tenho que acessar um serviço que está fora da minha rede
+
+136
+00:13:48.200 --> 00:13:50.140
+ou então acessar um DNS, enfim
+
+137
+00:13:50.140 --> 00:13:53.440
+eu vou fazer essa requisição de saída
+
+138
+00:13:53.440 --> 00:13:57.660
+eu vou verificar a chamada no DNS ou no HTTP
+
+139
+00:13:57.660 --> 00:14:00.860
+e eu tenho que ter isso aqui registrado no firewall também
+
+140
+00:14:00.860 --> 00:14:03.320
+e quando eu trabalho de forma stateful
+
+141
+00:14:03.320 --> 00:14:08.260
+ele vai verificar que eu fiz essa requisição de saída para a porta
+
+142
+00:14:08.260 --> 00:14:12.000
+80 ou para 53, a resposta pode entrar.
+
+143
+00:14:12.120 --> 00:14:16.280
+Mas quando eu trabalho com stateless, ele não pode, ele não
+
+144
+00:14:16.280 --> 00:14:19.920
+funciona dessa forma armazenando a regra também de saída. Eu preciso
+
+145
+00:14:19.920 --> 00:14:24.060
+definir os dois, entrada e saída, inbound e outbound.
+
+146
+00:14:24.060 --> 00:14:29.600
+Então, é importante você entender, quando você está trabalhando com um serviço de firewall,
+
+147
+00:14:29.960 --> 00:14:32.920
+se ele é stateful ou se ele é stateless,
+
+148
+00:14:33.040 --> 00:14:37.980
+porque isso faz toda a diferença na hora de você configurar o serviço, certo?
+
+149
+00:14:38.400 --> 00:14:42.160
+Então, entendido como é que funciona esse fluxo de rede,
+
+150
+00:14:42.500 --> 00:14:45.280
+entendido como é que funciona esse fluxo de rede entendido como é que funciona o firewall
+
+151
+00:14:45.280 --> 00:14:51.580
+cara vamos entender agora como trabalhar com o security group e com o network a
+
+152
+00:14:51.580 --> 00:14:56.260
+sério você vai ver que entendendo isso aqui você vai conseguir utilizar com
+
+153
+00:14:56.260 --> 00:15:01.060
+muito mais eficiência principalmente se você entender o conceito de stateful e
+
+154
+00:15:01.060 --> 00:15:06.280
+de stateless então bora lá começando pelo security group
+

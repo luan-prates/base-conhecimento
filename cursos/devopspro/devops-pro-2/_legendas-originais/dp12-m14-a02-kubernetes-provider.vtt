@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+O primeiro que eu vou mostrar agora é o Terraform,
+
+2
+00:00:03.420 --> 00:00:08.360
+o provider que vai comunicar a sua infraestrutura como código com o cluster Kubernetes.
+
+3
+00:00:08.800 --> 00:00:14.060
+E esse cara vai fazer com que você crie vários elementos de Kubernetes
+
+4
+00:00:14.060 --> 00:00:16.600
+utilizando a sintaxe do Terraform.
+
+5
+00:00:16.660 --> 00:00:22.080
+Eu vou entrar na documentação dele, que fica muito mais fácil de mostrar para você.
+
+6
+00:00:22.900 --> 00:00:29.840
+Entrando aqui embaixo na lista, ele tem aqui a documentação dele.
+
+7
+00:00:29.840 --> 00:00:34.180
+Inclusive, ele fala para você gerenciar todos os seus recursos Kubernetes,
+
+8
+00:00:34.300 --> 00:00:41.420
+incluindo deployment, services, custom resources, policy, cotas e muito mais.
+
+9
+00:00:41.980 --> 00:00:46.560
+Se você entrar aqui na documentação, tem o guide que a gente vai
+
+10
+00:00:46.560 --> 00:00:52.900
+entrar e ele mostra aqui todos os elementos que eu posso criar. Posso criar Chrome Job, posso criar
+
+11
+00:00:52.900 --> 00:01:02.380
+certificados, posso criar aqui networks, tudo eu posso fazer aqui. Aí entra um ponto que eu
+
+12
+00:01:02.380 --> 00:01:06.980
+particularmente qual é a minha opinião em relação a esse provider, certo?
+
+13
+00:01:06.980 --> 00:01:09.300
+Vou até mudar aqui a câmera para ficar melhor.
+
+14
+00:01:09.720 --> 00:01:15.920
+Mas esse provider aqui, ele é interessante, bem legal, batuta, maneiríssimo.
+
+15
+00:01:16.080 --> 00:01:19.980
+Mas assim, não recomendo muito utilizar o Kubernetes provider.
+
+16
+00:01:21.020 --> 00:01:24.460
+Particularmente porque, isso aí é uma opinião minha, tá?
+
+17
+00:01:24.720 --> 00:01:26.220
+Você escuta aqui e
+
+18
+00:01:26.220 --> 00:01:31.120
+decide se vai implementar ou não o kubernetes já trabalha de uma forma
+
+19
+00:01:31.120 --> 00:01:37.160
+declarativa onde você tem os manifestos cria todos os seus objetos e aplica no
+
+20
+00:01:37.160 --> 00:01:42.240
+kubernetes na minha cabeça na minha visão não faz muito sentido eu pegar o
+
+21
+00:01:42.240 --> 00:01:46.720
+arquivo yaml que já é o padrão do Kubernetes, amplamente utilizado no mercado,
+
+22
+00:01:47.020 --> 00:01:51.220
+onde todo mundo conhece, e converter para a linguagem HCL,
+
+23
+00:01:51.340 --> 00:01:55.800
+a linguagem do Terraform, e aplicar esse cara em um projeto.
+
+24
+00:01:56.460 --> 00:02:00.800
+É meio como se eu estivesse mudando a padronização de mercado.
+
+25
+00:02:00.980 --> 00:02:03.340
+E eu, Fabrício Veronese, particularmente,
+
+26
+00:02:03.660 --> 00:02:07.160
+caso não tenha nenhum impacto no meu projeto,
+
+27
+00:02:07.300 --> 00:02:13.440
+eu gosto de seguir as práticas de mercado, seguir as práticas em comum, até porque fica muito mais
+
+28
+00:02:13.440 --> 00:02:20.720
+fácil treinar a equipe, pegar uma galera que já conhece e adotar as práticas que já são adotadas
+
+29
+00:02:20.720 --> 00:02:26.700
+em outros lugares. E não é comum a adoção do Kubernetes Provider
+
+30
+00:02:26.700 --> 00:02:29.340
+para criar deployments, para criar services.
+
+31
+00:02:30.340 --> 00:02:32.900
+Então, eu assim, não recomendo muito.
+
+32
+00:02:33.020 --> 00:02:35.760
+Mas, cara, eu quero apresentar para você
+
+33
+00:02:35.760 --> 00:02:38.460
+porque o meu papel aqui é te mostrar opções.
+
+34
+00:02:38.680 --> 00:02:42.600
+Você adota ali caso ache necessário ou não, certo?
+
+35
+00:02:42.700 --> 00:02:47.200
+Então, vamos lá. Vamos utilizar esse esse carinha eu tenho aqui já um
+
+36
+00:02:47.200 --> 00:02:53.800
+cluster kubernetes aqui o kubectl get nodes ele vai estar aqui os nós do cluster kubernetes estão
+
+37
+00:02:53.800 --> 00:03:02.440
+lá na digitalocean esses nós né o cluster kubernetes está rodando aqui ó k8s-aula show de bola né criada
+
+38
+00:03:02.440 --> 00:03:07.080
+14 minutos atrás eu acabei de criar e a gente vai trabalhar com esse cara,
+
+39
+00:03:07.080 --> 00:03:13.160
+a gente vai trabalhar com esse cluster kubernetes, eu já estou aqui com o kubectl configurado,
+
+40
+00:03:13.160 --> 00:03:20.780
+tá tudo tranquilo, mas vamos criar esse cara, criar o deployment de uma aplicação utilizando
+
+41
+00:03:20.780 --> 00:03:27.740
+o service e fazendo algumas coisinhas a mais no decorrer aqui, utilizando o Terraform.
+
+42
+00:03:27.740 --> 00:03:35.000
+Então vou voltar aqui para o meu VS Code, vou abrir ele aqui, tem várias janelas aqui abertas
+
+43
+00:03:35.000 --> 00:03:41.060
+de arquivos para eu excluir, não tem problema, vamos excluir ele aqui e eu vou criar aqui o main.tf,
+
+44
+00:03:41.060 --> 00:03:50.140
+certo? Novamente toda a documentação do provider me mostra como fazer a conexão todos os resources
+
+45
+00:03:50.140 --> 00:03:58.720
+não tem porque você decorar isso que a gente vai fazer então vai na documentação do provider aqui
+
+46
+00:03:58.720 --> 00:04:06.760
+ó documentação e aqui em cima eu tenho aqui ó o guide de como começar a utilizar o Kubernetes Provider.
+
+47
+00:04:07.100 --> 00:04:09.200
+Você não precisa decorar.
+
+48
+00:04:09.340 --> 00:04:13.420
+Você pode consultar aqui a documentação tranquilamente.
+
+49
+00:04:14.300 --> 00:04:15.960
+Você não vai estar fazendo errado.
+
+50
+00:04:16.220 --> 00:04:18.300
+Isso é uma prática muito comum, certo?
+
+51
+00:04:18.440 --> 00:04:22.060
+Então, aqui, eu vou botar em Use Provider.
+
+52
+00:04:22.900 --> 00:04:24.780
+Ele vai me dar aqui o bloco inicial.
+
+53
+00:04:24.780 --> 00:04:25.100
+É com o Terraform Settings. Como eu não estou fazendo nada aqui, não estou utilizando nada, eu vou botar em useProvider, ele vai me dar aqui o bloco inicial,
+
+54
+00:04:28.400 --> 00:04:28.460
+com terraform settings, como eu não estou fazendo nada aqui,
+
+55
+00:04:33.000 --> 00:04:33.140
+não estou utilizando nada, eu já posso colocar aqui direto,
+
+56
+00:04:36.980 --> 00:04:37.340
+requiresProvider, posso colocar aqui o provider, numa boa.
+
+57
+00:04:40.760 --> 00:04:41.700
+Eu vou até fazer o seguinte, eu vou criar aqui primeiro o Kubernetes,
+
+58
+00:04:46.960 --> 00:04:56.440
+dentro de uma outra pasta aqui, porque depois a gente vai utilizar o real me vai ficar melhor de ver aqui funcionando então aqui kubernetes beleza e as configurações para
+
+59
+00:04:56.440 --> 00:05:07.980
+definir o acesso do meu curso kubernetes né já que antes eu tava configurando o provider para conectar o meu cloud provider lá na DigitalOcean,
+
+60
+00:05:08.480 --> 00:05:14.320
+eu aqui vou configurar o provider para conectar com o cluster Kubernetes.
+
+61
+00:05:14.860 --> 00:05:16.720
+E eu tenho algumas formas de fazer isso.
+
+62
+00:05:16.860 --> 00:05:27.380
+Eu posso utilizar aqui o config path, onde eu vou definir o meu arquivo kubiconfig para conectar o cluster ou eu posso colocar aqui
+
+63
+00:05:27.380 --> 00:05:35.400
+o host, o client certificate, o client key e o cluster CA certificate para poder fazer
+
+64
+00:05:35.400 --> 00:05:36.060
+a conexão.
+
+65
+00:05:36.440 --> 00:05:37.500
+Qual que você vai utilizar?
+
+66
+00:05:37.880 --> 00:05:48.060
+Aquele que você se sentir mais confortável em utilizar, aquele que você tá ali utilizando da melhor forma você pode
+
+67
+00:05:48.060 --> 00:05:54.160
+pegar o certificado pode pegar o kubiconfig o que for melhor para você vai funcionar
+
+68
+00:05:54.160 --> 00:06:09.520
+de boa tá o setup aqui você que escolhe não tem certo também não tem errado então Então aqui, no meu caso, eu vou pegar aqui o Kubernetes utilizando o config.path.
+
+69
+00:06:09.820 --> 00:06:14.280
+Ele já está pegando aqui o padrão do kubectl, que é o que eu estou utilizando.
+
+70
+00:06:14.760 --> 00:06:17.740
+Então já vou colocar aqui também, certo?
+
+71
+00:06:19.360 --> 00:06:25.000
+E a gente vai já trabalhar aqui colocando os elementos.
+
+72
+00:06:25.540 --> 00:06:27.540
+Certo? Aqui no caso já garanti a conexão.
+
+73
+00:06:28.060 --> 00:06:31.500
+Se eu vir aqui no terminal, deixa eu dar um ls aqui.
+
+74
+00:06:32.260 --> 00:06:37.820
+Viro aqui em kubernetes, dou um ls, main.tf, dou um clear aqui.
+
+75
+00:06:38.360 --> 00:06:40.680
+Terraform init.
+
+76
+00:06:41.580 --> 00:06:52.760
+Tá lá, inicializou beleza e agora eu vou criar aqui o deploy da aplicação eu vou utilizar o
+
+77
+00:06:52.760 --> 00:07:00.340
+web page color se você já tá ali na formação há um tempo assistiu às aulas de kubernetes você já
+
+78
+00:07:00.340 --> 00:07:08.340
+sabe qual é esse caso você já conhece o webcaller eu utilizo ele nas primeiras aulas
+
+79
+00:07:08.340 --> 00:07:14.100
+explicando sobre deployment, pod se você não assistiu essas aulas e não sabe o que eu tô
+
+80
+00:07:14.100 --> 00:07:22.260
+falando volta lá e assiste então agora eu vou voltar aqui pro vs code e vou criar aqui o meu
+
+81
+00:07:22.260 --> 00:07:26.560
+deployment para criar o meu deployment eu vou novamente na documentação e vou criar aqui o meu deployment. Para criar o meu deployment, eu vou novamente na documentação
+
+82
+00:07:26.560 --> 00:07:34.340
+e vou consultar aqui os resources, já que o deployment vai ser um resource aqui no meu projeto Terraform,
+
+83
+00:07:34.420 --> 00:07:40.340
+vai ser um recurso, um elemento de infraestrutura no meu projeto. Então, eu fecho aqui o Guides e eu vou
+
+84
+00:07:40.340 --> 00:07:45.680
+procurar aqui na documentação. Se eu olhar aqui, olha que interessante.
+
+85
+00:07:46.100 --> 00:07:52.840
+Ele me mostra os elementos baseados no API version.
+
+86
+00:07:52.840 --> 00:08:01.060
+Eu tenho aqui o apps, tenho aqui o autoscale em v1, tenho aqui manifestos, tenho aqui policy.
+
+87
+00:08:01.620 --> 00:08:12.380
+Ele me mostra mais ou menos baseado no API version. Então aqui, se eu vir aqui em apps, v1, olha aqui, eu tenho
+
+88
+00:08:12.380 --> 00:08:20.200
+o da mon set, eu tenho o deployment, eu tenho o stateful set, eu tenho os elementos que eu posso criar, fazem parte desse
+
+89
+00:08:20.200 --> 00:08:27.020
+API version. No caso aqui, eu vou utilizar o bare net deployment que é justamente o deployment
+
+90
+00:08:27.020 --> 00:08:35.540
+que eu quero criar então olha aqui ele tem toda a estrutura aqui de resource como montar eu vou
+
+91
+00:08:35.540 --> 00:08:41.660
+pegar e vou seguir essa estrutura aqui no caso eu vou copiar esse cara vou pegar essa estrutura toda
+
+92
+00:08:41.660 --> 00:08:45.620
+para utilizar como base eu não vou utilizar isso aqui tudo
+
+93
+00:08:45.620 --> 00:08:59.020
+certo mas eu vou utilizar como base aqui no caso vou botar web underscore page certo e aqui eu vou
+
+94
+00:08:59.020 --> 00:09:11.640
+mudar aqui os nomes no caso aqui eu vou colocar web page opa web page aqui no caso eu não preciso ter a label aqui no meu deployment
+
+95
+00:09:11.640 --> 00:09:18.180
+então vou tirar quantidade de réplicas eu vou colocar aqui uma só o label eu vou
+
+96
+00:09:18.180 --> 00:09:26.220
+colocar aqui app e vou utilizar o mesmo aqui, web page. Vai ficar a mesma coisa.
+
+97
+00:09:26.860 --> 00:09:27.200
+Certo?
+
+98
+00:09:28.320 --> 00:09:30.980
+Aqui o meu template.
+
+99
+00:09:31.460 --> 00:09:33.300
+Que vai ser a estrutura do pod.
+
+100
+00:09:33.620 --> 00:09:36.020
+Vou utilizar aqui o web page também.
+
+101
+00:09:36.200 --> 00:09:39.820
+Lembrando que o selector e a label aqui do meu template.
+
+102
+00:09:39.980 --> 00:09:42.380
+Que vai ser o template de criação do pod.
+
+103
+00:09:42.660 --> 00:09:43.800
+Precisa ser igual.
+
+104
+00:09:44.020 --> 00:09:45.840
+Inclusive eu já ia fazer besteira aqui.
+
+105
+00:09:46.000 --> 00:09:47.400
+Já não ia ser igual aqui.
+
+106
+00:09:48.620 --> 00:09:51.160
+E aqui é a especificação do meu container.
+
+107
+00:09:52.160 --> 00:09:58.660
+Eu vou colocar aqui o nome do meu container como web.page.
+
+108
+00:09:58.660 --> 00:09:59.860
+Certo?
+
+109
+00:10:12.960 --> 00:10:19.820
+aqui eu vou colocar Fabrício Veronese barra web traço page aqui no caso vai ser o blue aqui o resource eu não vou colocar não vou utilizar aqui resource vou fazer aqui um
+
+110
+00:10:19.820 --> 00:10:27.800
+basicão livenessprobe eu também não vou fazer vou deixar aqui aquele arroz com feijão
+
+111
+00:10:27.800 --> 00:10:51.380
+mesmo vai ser bem simples esse meu Opa esse eu tirei aqui, peraí, deixa eu ver aqui, que aqui tem um,
+
+112
+00:10:51.380 --> 00:11:01.920
+um a mais, um a menos, deixa eu ver aqui, ah, um a menos, agora sim, faz certo que dá certo, agora eu vou vir aqui,
+
+113
+00:11:05.240 --> 00:11:06.280
+Agora eu vou vir aqui, Terraform FMT.
+
+114
+00:11:07.720 --> 00:11:08.380
+Formatei esse cara.
+
+115
+00:11:08.820 --> 00:11:09.660
+Está lá.
+
+116
+00:11:11.340 --> 00:11:11.740
+Formatou, bonitinho.
+
+117
+00:11:12.340 --> 00:11:12.700
+Show de bola.
+
+118
+00:11:20.140 --> 00:11:23.280
+Então aqui, se você reparar, eu basicamente peguei ali a estrutura de manifesto em emu de um deploy no Kubernetes, um deploy simples,
+
+119
+00:11:23.780 --> 00:11:28.600
+e transformei aqui para a linguagem Hcl, para a linguagem do terraform
+
+120
+00:11:28.600 --> 00:11:36.680
+certo? e aí cara vou aplicar esse cara terraform terraform plan vamos ver esse carinha rodando
+
+121
+00:11:36.680 --> 00:11:47.980
+tá lá ó ele vai me mostrar o que que vai ser criado nos elementos de um cluster ou de um deployment do cluster e agora eu desço aqui
+
+122
+00:11:47.980 --> 00:11:59.620
+terraform apply quer aplicar quero manda bala e ele vai criar aqui para mim bom tá aqui então
+
+123
+00:11:59.620 --> 00:12:08.660
+terminou de criar aqui né já já fiz aqui o deployment, vamos dar uma conferida nesse cara, kubectl get pods,
+
+124
+00:12:09.760 --> 00:12:30.740
+ou get po, tem aqui o meu pod rodando pegar ele aqui para não fazer besteira pod opa
+
+125
+00:12:30.740 --> 00:12:45.480
+pod barra aqui né 8080 80 executar a lá eu fiz o forward e aí eu consigo abrir aqui, localhost 8080, está lá.
+
+126
+00:12:45.980 --> 00:12:50.040
+Minha página está rodando, funcionando numa boa.
+
+127
+00:12:50.440 --> 00:12:56.580
+Só que a gente sabe que só o deployment não resolve.
+
+128
+00:12:56.780 --> 00:13:02.480
+Aqui eu criei o deployment, vai criar lá o replicassete, vai criar o pod,
+
+129
+00:13:02.560 --> 00:13:07.860
+vai criar os elementos para gerenciar o deploy de uma aplicação, mas eu preciso do service
+
+130
+00:13:07.860 --> 00:13:11.980
+também para expor para mim essa aplicação para o mundo
+
+131
+00:13:11.980 --> 00:13:16.300
+externo, para fazer com que eu consiga acessar a aplicação externamente.
+
+132
+00:13:16.700 --> 00:13:19.060
+Então, eu vou criar também o service aqui.
+
+133
+00:13:19.800 --> 00:13:23.860
+Novamente, eu vou criar um outro resource e eu vou pegar toda a
+
+134
+00:13:23.860 --> 00:13:26.120
+ideia, toda aquela estrutura
+
+135
+00:13:26.120 --> 00:13:35.720
+em YAML e colocar na linguagem hcl na linguagem do terraform vou voltar aqui na documentação vamos
+
+136
+00:13:35.720 --> 00:13:50.560
+lá e aí eu venho aqui ó em core v1 certo e aqui ó eu tenho cadê cadê cadê o meu certo ó o bernet serve clico aqui aí vai me dar justamente
+
+137
+00:13:50.560 --> 00:13:56.500
+a estrutura inclusive ele tem aqui o pode também de exemplo no caso aqui eu vou pegar só o serviço
+
+138
+00:13:56.500 --> 00:14:12.440
+vou colar aqui vou utilizar esse cara é como cola na vou então ver aqui, web underscore page underscore service. Vou mudar aqui o nome,
+
+139
+00:14:12.440 --> 00:14:22.380
+vou botar aqui web page, vou copiar aqui o nome, colar. Esse carinha aqui daqui a pouco mexo,
+
+140
+00:14:22.340 --> 00:14:22.960
+Esse carinha aqui daqui a pouco mexo.
+
+141
+00:14:25.200 --> 00:14:26.400
+Esse session affinity eu não quero.
+
+142
+00:14:29.140 --> 00:14:30.140
+A porta eu vou utilizar a 80.
+
+143
+00:14:33.440 --> 00:14:34.340
+E vou apontar para a porta 80 também.
+
+144
+00:14:37.120 --> 00:14:39.540
+E aqui no caso o type vai ser o load balance mesmo. Porque eu estou trabalhando com a digital ocean.
+
+145
+00:14:39.740 --> 00:14:43.740
+Ele vai criar para mim um...
+
+146
+00:14:43.740 --> 00:14:47.760
+Eu vou criar para mim um, eu vou criar para mim um Cephs do tipo load balance. Poderia utilizar
+
+147
+00:14:47.760 --> 00:14:55.880
+cluster IP, NodePort tranquilamente, sem problema nenhum. Agora, aqui já defini tudo, né? E eu
+
+148
+00:14:55.880 --> 00:15:05.740
+preciso definir aqui o selector, né? Que é justamente a chave valor que tem nos pods que eu vou expor.
+
+149
+00:15:06.020 --> 00:15:10.700
+As labels que eu tenho nos pods que eu vou expor.
+
+150
+00:15:10.920 --> 00:15:13.980
+No caso, só tem um pod aqui porque eu só estou trabalhando com uma réplica.
+
+151
+00:15:14.320 --> 00:15:21.100
+Mas eu tenho que pegar esse carinha aqui e colocar lá no service.
+
+152
+00:15:21.100 --> 00:15:28.760
+Se eu fizer dessa forma aqui, copiando e colando vai funcionar vai vai funcionar mas
+
+153
+00:15:28.760 --> 00:15:36.920
+né qualquer alteração que eu faço aqui no manifesto aqui na do projeto no resource que
+
+154
+00:15:36.920 --> 00:15:46.420
+representa o manifesto do meu depoimento eu teria que replicar aqui copiando e colando eu não vou fazer isso eu vou já que eu tô no terra
+
+155
+00:15:46.420 --> 00:15:53.380
+form eu vou referenciar que o valor diretamente na já que eu posso fazer isso na pegando aqui o
+
+156
+00:15:53.380 --> 00:16:06.800
+recurso que no caso não vai ser pode vai ser depois né colocando o nome aqui do tipo do recurso o nome do recurso, example, e aqui eu vou pegar justamente o metadata,
+
+157
+00:16:07.320 --> 00:16:08.580
+labels, app,
+
+158
+00:16:08.680 --> 00:16:10.640
+aí no caso, metadata,
+
+159
+00:16:11.380 --> 00:16:12.180
+dentro do,
+
+160
+00:16:13.640 --> 00:16:16.600
+aqui no caso está no metadata do pod,
+
+161
+00:16:16.740 --> 00:16:18.320
+eu não vou querer fazer isso,
+
+162
+00:16:18.400 --> 00:16:20.280
+eu vou querer entrar aqui no template,
+
+163
+00:16:20.980 --> 00:16:23.600
+eu tenho que botar aqui o template,
+
+164
+00:16:31.920 --> 00:16:41.660
+ponto zero, ponto metadata, Eu tenho que botar aqui o template.0.metadata.labels.app Eu estou pegando justamente esse carinha aqui, esse template aqui, pegando o metadata dele e pegando aqui as labels.
+
+165
+00:16:42.620 --> 00:16:43.760
+e pegando aqui as labels, certo?
+
+166
+00:16:44.840 --> 00:16:44.940
+Dessa forma aqui.
+
+167
+00:16:47.240 --> 00:16:47.460
+Eu estou pegando a referência desse valor,
+
+168
+00:16:49.720 --> 00:16:50.100
+ou melhor, o valor desse resource,
+
+169
+00:16:52.260 --> 00:16:52.900
+e colocando aqui no meu selector.
+
+170
+00:16:53.180 --> 00:16:53.280
+Certo?
+
+171
+00:16:54.180 --> 00:16:54.560
+Então, vamos lá.
+
+172
+00:16:57.300 --> 00:16:57.680
+Vou fazer aqui terraform apply.
+
+173
+00:16:58.660 --> 00:16:59.240
+Será que vai funcionar?
+
+174
+00:17:00.420 --> 00:17:00.640
+Deixa eu ver aqui.
+
+175
+00:17:01.960 --> 00:17:04.180
+Template 0.
+
+176
+00:17:12.360 --> 00:17:19.620
+Deixa eu ver. O que eu fiz aqui de errado template aqui beleza a faltou aqui ó faltou o spec não entrei na hierarquia correta aqui é o nome do
+
+177
+00:17:19.620 --> 00:17:26.620
+resource faltou entrar aqui no spec para depois entrar no template, então deixa eu acertar
+
+178
+00:17:26.620 --> 00:17:27.620
+aqui
+
+179
+00:17:27.620 --> 00:17:38.240
+spec.0, faz certo que dá certo, aqui apply, vamos ver, agora foi, dou um yes e vamos ver
+
+180
+00:17:38.240 --> 00:17:45.300
+o que esse cara vai fazer, ele está aqui criando, você lembra que o deployment
+
+181
+00:17:45.300 --> 00:17:47.200
+ele foi rapidinho
+
+182
+00:17:47.200 --> 00:17:49.780
+ele foi lá e criou o deployment rapidinho
+
+183
+00:17:49.780 --> 00:17:52.380
+aqui ele já vai demorar um pouquinho
+
+184
+00:17:52.380 --> 00:17:53.000
+por quê?
+
+185
+00:17:53.300 --> 00:17:55.360
+porque como eu estou trabalhando com terraform
+
+186
+00:17:55.360 --> 00:17:59.240
+ele espera que o recurso todo seja criado
+
+187
+00:17:59.240 --> 00:18:02.520
+e aí o que acontece nesse caso aqui?
+
+188
+00:18:03.060 --> 00:18:09.420
+ele está aqui fazendo a criação só que só vai é finalizar
+
+189
+00:18:09.420 --> 00:18:17.520
+a criação a partir do momento que eu tiver lá o externo ip do meu de balança e se você já
+
+190
+00:18:17.520 --> 00:18:28.760
+trabalhou já utilizou a distorção e outros serviços de cloud também, você sabe que esse carinha demora um pouquinho para alocar aqui.
+
+191
+00:18:29.060 --> 00:18:30.360
+Então, a gente vai fazer o seguinte.
+
+192
+00:18:30.900 --> 00:18:38.760
+Eu vou fazer aqui um kubectl get service para ver aqui.
+
+193
+00:18:39.100 --> 00:18:50.660
+Olha lá, ele está em pending ainda, o external IP, eu vou executar aqui um watch, botando aqui kubectl get service,
+
+194
+00:18:51.760 --> 00:19:00.300
+para a gente acompanhar aqui como ele só vai concluir aqui a criação desse recurso do web
+
+195
+00:19:00.300 --> 00:19:08.820
+page service, quando o external IP aqui alocar o IP. Demora aí mais ou menos em 5 minutos, vamos
+
+196
+00:19:08.820 --> 00:19:19.280
+esperar ele fazer aqui. Bom, ele terminou aqui, como você vê, ele provisionou aqui o IP externo,
+
+197
+00:19:19.340 --> 00:19:26.180
+o serviço aqui do load balance, e aqui foi encerrado ali mais ou menos mesmo tempo
+
+198
+00:19:26.180 --> 00:19:33.180
+ele ficou consultando ali o estado se eu pegar esse ip aqui agora colocar aqui
+
+199
+00:19:33.180 --> 00:19:41.600
+vamos lá então agora eu tenho aqui a minha aplicação rodando na exposta ali
+
+200
+00:19:41.600 --> 00:19:45.920
+com o service se eu quiser agora eu posso fazer uma alteração aqui
+
+201
+00:19:45.920 --> 00:19:48.040
+ó, de réplicas
+
+202
+00:19:48.040 --> 00:19:49.720
+eu posso pegar esse cara aqui
+
+203
+00:19:49.720 --> 00:19:52.000
+e aumentar
+
+204
+00:19:52.000 --> 00:19:54.000
+pra 10, e aí
+
+205
+00:19:54.000 --> 00:19:55.980
+eu venho pra cá, ó
+
+206
+00:19:55.980 --> 00:19:57.260
+terraform
+
+207
+00:19:57.260 --> 00:20:00.140
+apply, e aí eu venho aqui
+
+208
+00:20:00.140 --> 00:20:01.900
+ó, yes, ele vai
+
+209
+00:20:01.900 --> 00:20:03.920
+modificar ali pra mim, ele vai
+
+210
+00:20:03.920 --> 00:20:08.940
+modificar, vai fazer a esticar da aplicação eu
+
+211
+00:20:08.940 --> 00:20:19.920
+viro aqui ó opa cubi CTL get pods tal ele tá criando como ele tá criando aqui ainda ao terra
+
+212
+00:20:19.920 --> 00:20:27.740
+forma ele ainda bota tá modificando tá modificando ele só vai declarar como pronto quando tiver tudo
+
+213
+00:20:27.740 --> 00:20:36.980
+rodando provavelmente aqui ó liberou certo então aqui ele vai ficar esperando até tudo realmente
+
+214
+00:20:36.980 --> 00:20:48.820
+tá rodando se eu vir aqui agora com o ctrl guest pods aqui ó eu tenho várias réplicas rodando se eu vir aqui e atualizá-la ele tá balanceando
+
+215
+00:20:48.820 --> 00:21:05.620
+a carga no service também se eu vir aqui no terminal ctr get réplica set ele só tem aqui um replica set. Inclusive, olha que interessante.
+
+216
+00:21:06.080 --> 00:21:09.000
+Isso aqui passa a ser uma desvantagem.
+
+217
+00:21:09.940 --> 00:21:11.540
+Porque entende o seguinte.
+
+218
+00:21:11.680 --> 00:21:14.780
+Kubectl get deployments.
+
+219
+00:21:15.860 --> 00:21:21.040
+Eu botei aqui o meu web page.
+
+220
+00:21:21.500 --> 00:21:22.940
+Aqui com a quantidade.
+
+221
+00:21:24.820 --> 00:21:31.240
+E será que agora... vamos fazer um teste eu vir aqui e mudar para
+
+222
+00:21:31.240 --> 00:21:50.560
+green e ver o que que vai acontecer terraform apply ver aqui a mudança isso aqui eu fazer dessa forma acaba sendo uma desvantagem porque ele fica ali esperando tudo
+
+223
+00:21:50.560 --> 00:22:27.240
+tá pronto aí trava e o console para mim e agora vamos ver aqui ó CTR get pods vamos ver lá trocou aqui vamos dar uma olhada agora o bictr get depoie a beleza tudo alterado vamos dar uma olhada aqui, kubectl get replica 7
+
+224
+00:22:27.240 --> 00:22:37.960
+kubectl, botei vários, kubectl get replica 7
+
+225
+00:22:37.960 --> 00:22:46.720
+ele mudou igual a gente fez mas ele fica ali travado acaba sendo um problema fora
+
+226
+00:22:46.720 --> 00:22:51.720
+essa parte de sintaxe que particularmente eu não gosto
+

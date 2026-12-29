@@ -139,3 +139,18 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Jupyter MCP: conectando o Claude ao Notebook](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a04-jupyter-mcp-conectando-o-claude-ao-notebook.md) — Análise de dados em 10 minutos com Claude Code, 04:58, 18 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 8 aulas
+
+**Comece por estas:**
+
+- [Arquitetura do MCP](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a03-arquitetura-do-mcp.md) — Inteligência Artificial, 09:27, 49 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a01-introducao.md) — Inteligência Artificial, 02:35, 12 menções
+- [Repositórios MCP](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a05-repositorios-mcp.md) — Inteligência Artificial, 13:46, 45 menções
+- [Tipos de MCPs](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a04-tipos-de-mcps.md) — Inteligência Artificial, 08:02, 22 menções
+- [O que é Model Context Protocol ?](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a02-o-que-e-model-context-protocol.md) — Inteligência Artificial, 11:35, 23 menções
+- [Recomendações de MCPs](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a06-recomendacoes-de-mcps.md) — Inteligência Artificial, 09:13, 16 menções
+- [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 29:20, 41 menções
+- [MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a08-mcp-na-pratica.md) — Inteligência Artificial, 16:36, 22 menções

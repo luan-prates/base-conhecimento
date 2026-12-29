@@ -1,0 +1,702 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.120
+Bom, show de bola. Então vamos aqui para o nosso exemplo prático do Demon Set no Kubernetes.
+
+2
+00:00:05.340 --> 00:00:12.180
+Aqui eu vou utilizar o Xporter do Prometheus que vai coletar as métricas de cada nó do cluster Kubernetes
+
+3
+00:00:12.180 --> 00:00:16.320
+e enviaria para o Prometheus, que no caso aqui eu não tenho o Prometheus,
+
+4
+00:00:16.440 --> 00:00:26.260
+aqui o foco vai ser realmente o Xporter, que vai simplesmente coletar as métricas e a gente vai visualizar. Eu não vou explicar muito aqui sobre o Xporter,
+
+5
+00:00:26.400 --> 00:00:32.380
+o Prometheus, porque não é o foco aqui. O foco é o Kubernetes. Lá no nosso curso de Prometheus,
+
+6
+00:00:32.580 --> 00:00:39.200
+eu explico mais no detalhe como fazer isso, inclusive no Cluster Kubernetes. Mas aqui vai
+
+7
+00:00:39.200 --> 00:00:51.340
+servir para você ter uma ideia do porquê utilizar o Demononset. Eu estou utilizando aqui um cluster Kubernetes criado na DigitalOcean, simplesmente porque
+
+8
+00:00:51.340 --> 00:00:56.860
+eu quero aumentar e diminuir o número de nós aqui do cluster dinamicamente para você
+
+9
+00:00:56.860 --> 00:00:59.860
+ver a criação dos pods aqui na prática.
+
+10
+00:01:00.040 --> 00:01:06.600
+Mas você pode montar o seu ambiente local sem problema nenhum vai funcionar da mesma forma
+
+11
+00:01:06.600 --> 00:01:14.940
+certo então aqui eu também tenho o meu borde na do da digital ocean a gente vai trocar aqui aumentar
+
+12
+00:01:14.940 --> 00:01:28.880
+os worker nodes daqui a pouquinho mas vamos lá é a primeiro passo aqui vai ser criar o da mão 7 que vai fazer aqui o deploy do processo do exporter no cluster então vou vir
+
+13
+00:01:28.880 --> 00:01:42.680
+aqui e vou botar aqui é exporter prometeu ponto e amo certo vou botar aqui opa prometeu. E amo
+
+14
+00:01:42.680 --> 00:01:49.620
+lembrando que o manifesto é o arquivo yaml, que é a estrutura, não vai ser muito diferente do deploy,
+
+15
+00:01:50.340 --> 00:01:58.400
+só vou mudar aqui alguns parâmetros. Então, aqui, no caso, eu vou botar o API version, certo?
+
+16
+00:01:58.400 --> 00:02:06.600
+Vou botar aqui, API version apps v1. Novamente, se você quiser ver qual é o API version apps v1, novamente se você quiser ver qual é o API version
+
+17
+00:02:06.600 --> 00:02:08.560
+é só ir lá, kubectl
+
+18
+00:02:08.560 --> 00:02:10.440
+api resources e você consegue
+
+19
+00:02:10.440 --> 00:02:12.140
+visualizar, mas como
+
+20
+00:02:12.140 --> 00:02:14.540
+o da mon set, assim como o deployment
+
+21
+00:02:14.540 --> 00:02:16.240
+já está em versão final
+
+22
+00:02:16.240 --> 00:02:18.460
+esse cara não vai mudar
+
+23
+00:02:18.460 --> 00:02:20.500
+nas próximas versões, beleza?
+
+24
+00:02:21.100 --> 00:02:22.300
+então, API version
+
+25
+00:02:22.300 --> 00:02:23.960
+apps barra v1
+
+26
+00:02:23.960 --> 00:02:29.380
+kind, eu vou colocar aqui o daimon7
+
+27
+00:02:29.380 --> 00:02:33.140
+Que é como ele escreve, mas na verdade é o daimon7
+
+28
+00:02:33.140 --> 00:02:36.120
+E é importante, presta atenção aqui
+
+29
+00:02:36.120 --> 00:02:39.660
+O D e o S são maiúsculos
+
+30
+00:02:39.660 --> 00:02:42.860
+É comum a galera errar assim
+
+31
+00:02:42.860 --> 00:02:47.460
+Colocando o S como minúsculo, não faça isso, bota aqui
+
+32
+00:02:47.460 --> 00:02:51.960
+Dimonset com S maiúsculo também, metadata
+
+33
+00:02:51.960 --> 00:02:56.080
+colocar aqui o nome, e aí eu vou botar
+
+34
+00:02:56.080 --> 00:02:59.220
+aqui Prometheus Node
+
+35
+00:02:59.220 --> 00:03:04.000
+Exporter, certo? Dessa forma aqui, e
+
+36
+00:03:04.000 --> 00:03:06.000
+aqui eu vou colocar o spec.
+
+37
+00:03:06.120 --> 00:03:08.240
+Você vê que a estrutura inicial
+
+38
+00:03:08.240 --> 00:03:10.260
+é basicamente a mesma de
+
+39
+00:03:10.260 --> 00:03:12.240
+qualquer objeto que a gente já criou
+
+40
+00:03:12.240 --> 00:03:13.360
+no Kubernetes.
+
+41
+00:03:13.820 --> 00:03:16.060
+Agora, o que eu vou fazer? Eu vou botar toda a
+
+42
+00:03:16.060 --> 00:03:18.240
+especificação do da mon set.
+
+43
+00:03:18.240 --> 00:03:20.540
+E ele funciona parecido
+
+44
+00:03:20.540 --> 00:03:22.240
+aqui com o
+
+45
+00:03:23.100 --> 00:03:24.400
+deployment. Eu vou colocar
+
+46
+00:03:24.400 --> 00:03:28.760
+aqui o selector baseado no match labels, certo?
+
+47
+00:03:28.820 --> 00:03:31.580
+E aí eu vou colocar aqui o app como...
+
+48
+00:03:31.580 --> 00:03:36.360
+Eu vou até copiar aqui para eu meter os nodes exporter, certo?
+
+49
+00:03:36.460 --> 00:03:37.580
+Da mesma forma.
+
+50
+00:03:37.580 --> 00:03:47.860
+E agora eu tenho que definir também o template que vai ser aqui o template do meu pod certo então aqui vai
+
+51
+00:03:47.860 --> 00:03:54.220
+ter a mesma estrutura metadata é igualzinho a gente fez com o deployment
+
+52
+00:03:54.220 --> 00:04:01.620
+aqui vou ter que copiar aqui também certo aqui ó dessa forma e a metadata
+
+53
+00:04:01.620 --> 00:04:12.500
+faz certo dá certo né labels e aí sim eu coloco aqui o elemento chave valor, a definição aqui da minha label.
+
+54
+00:04:13.100 --> 00:04:19.920
+E aqui, junto com o metadata, eu vou colocar o spec, que é a especificação aqui do meu pod.
+
+55
+00:04:20.080 --> 00:04:32.540
+Eu vou montar aqui o template do meu pod e colocar aqui os containers. No caso aqui eu vou colocar um container só, que vai ser o meu Prometheus Node Exporter.
+
+56
+00:04:32.540 --> 00:04:37.000
+Vou colocar aqui o mesmo nome, Prometheus Node Exporter.
+
+57
+00:04:37.180 --> 00:04:39.700
+Vou botar aqui Node Exporter.
+
+58
+00:04:40.720 --> 00:04:48.460
+A imagem eu vou definir aqui também como o prom barra a no hoje é
+
+59
+00:04:48.460 --> 00:04:55.720
+exporter certo eu vou colocar aqui ver um ponto 7.0
+
+60
+00:04:55.720 --> 00:05:01.640
+eu vou deixar aqui até seguindo as boas práticas de versionamento da imagem para
+
+61
+00:05:01.640 --> 00:05:12.900
+poder garantir que vai estar sempre funcionando não importa a atualização que o prometeu tenha esse exemplo vai sempre funcionar e aqui eu vou definir as portas
+
+62
+00:05:12.900 --> 00:05:20.220
+de acesso na em como o export ele é um processo que coleta as métricas do meu nome e expõe uma
+
+63
+00:05:20.220 --> 00:05:28.940
+porta http aqui para o prometeu coletar ele vai utilizar aqui uma porta http e aí eu vou colocar
+
+64
+00:05:28.940 --> 00:05:39.080
+aqui na a definição container porte porta 80 não é a porta 9100 na força do hábito né de colocar a
+
+65
+00:05:39.080 --> 00:05:49.240
+porta 8080 é mais faz certo que dá certo container porte na aqui eu vou botar o protocolo na TCP poderia
+
+66
+00:05:49.240 --> 00:05:57.040
+não colocar porque já é o padrão e agora tem um detalhe como o prometeu aqui o Node
+
+67
+00:05:57.040 --> 00:06:07.360
+exporter ele vai coletar as métricas do meu nó eu vou mapear alguns volumes aqui que ele vai utilizar para coletar essas métricas em cada nó do cluster.
+
+68
+00:06:07.860 --> 00:06:15.060
+Então, aqui também é importante você ver que todo o template do pod que eu faço no deployment,
+
+69
+00:06:15.060 --> 00:06:19.300
+todos os recursos eu vou poder utilizar aqui também.
+
+70
+00:06:19.480 --> 00:06:26.160
+Eu posso mapear volume, eu posso colocar liveness probe, eu posso colocar redness, tudo, tudo que a gente
+
+71
+00:06:26.160 --> 00:06:28.280
+viu de estrutura do pod, você pode
+
+72
+00:06:28.280 --> 00:06:29.980
+definir aqui
+
+73
+00:06:29.980 --> 00:06:31.040
+também, certo?
+
+74
+00:06:32.380 --> 00:06:34.020
+Você só não vai colocar
+
+75
+00:06:34.020 --> 00:06:35.960
+ali, talvez, o selector, né?
+
+76
+00:06:35.980 --> 00:06:37.620
+Porque você vai colocar pra rodar
+
+77
+00:06:37.620 --> 00:06:40.280
+em todos os nós do cluster,
+
+78
+00:06:40.580 --> 00:06:42.000
+mas você pode definir todos
+
+79
+00:06:42.000 --> 00:06:43.700
+que tem ali rodando num
+
+80
+00:06:43.700 --> 00:06:48.280
+worker node específico e aqui a gente vai
+
+81
+00:06:48.280 --> 00:06:55.540
+colocar as definições de volume a única coisa que eu não coloquei aqui na é a quantidade de réplicas
+
+82
+00:06:55.540 --> 00:07:07.700
+porque porque eu não vou colocar no meio de réplicas que as réplicas vão ser definidos pela quantidade de worker nodes. Então, agora eu vou pegar aqui o volume mounts.
+
+83
+00:07:08.000 --> 00:07:09.020
+Deixa eu pegar aqui.
+
+84
+00:07:10.000 --> 00:07:10.920
+Volume mounts.
+
+85
+00:07:11.160 --> 00:07:12.000
+Eu vou fazer o seguinte.
+
+86
+00:07:12.380 --> 00:07:15.700
+Aqui, eu vou pegar a minha colinha que eu tenho aqui.
+
+87
+00:07:16.480 --> 00:07:19.820
+Esse arquivo vai estar aí embaixo na plataforma,
+
+88
+00:07:19.940 --> 00:07:21.420
+para vocês verem a estrutura.
+
+89
+00:07:21.420 --> 00:07:25.280
+Para eu não errar aqui a estrutura de mapeamento.
+
+90
+00:07:25.620 --> 00:07:30.220
+Então, vou colocar aqui certinho, para garantir que não vai ter erro.
+
+91
+00:07:31.020 --> 00:07:37.360
+Então, aqui eu tenho o mapeamento dos volumes e os volumes criados aqui, da mesma forma
+
+92
+00:07:37.360 --> 00:07:42.960
+que a gente fez no capítulo de volume.
+
+93
+00:07:42.960 --> 00:07:47.180
+Então, aqui eu basicamente criei o meu DemonSet,
+
+94
+00:07:47.320 --> 00:07:52.000
+defini aqui a estrutura do DemonSet e o template do meu pod.
+
+95
+00:07:52.300 --> 00:07:55.220
+Agora, eu vou fazer o seguinte, eu vou vir aqui,
+
+96
+00:07:55.640 --> 00:08:02.140
+kubectl, kubectl, get pod, para ver que não tem nada aqui rodando,
+
+97
+00:08:02.140 --> 00:08:03.860
+e vou executar aqui o apply.
+
+98
+00:08:09.720 --> 00:08:17.700
+pode para ver que não tem nada aqui rodando e vou executar aqui o apply, kubectl apply-f no caso é o xporter prometeus ele vai criar aqui para mim agora se eu vir aqui ó kubectl get pod olha lá eu
+
+99
+00:08:17.700 --> 00:08:28.100
+tenho três pods rodando por quê porque eu tenho aqui né três nós no meu cluster. Três nós, aqui eu tenho três pods.
+
+100
+00:08:28.100 --> 00:08:35.300
+Se eu vir aqui, CREA, CUBE CTL, GET POD, menos o WIDE,
+
+101
+00:08:35.580 --> 00:08:40.740
+você vai ver que cada um vai estar em um worker node diferente.
+
+102
+00:08:40.940 --> 00:08:50.920
+Eu vou estar aqui rodando em worker nodes diferentes, 4B, 4R e 4W. Se eu vir aqui agora,
+
+103
+00:08:50.920 --> 00:09:06.640
+Kubectl get pod, eu consigo pegar aqui o nome do meu pod
+
+104
+00:09:06.640 --> 00:09:08.420
+Barra
+
+105
+00:09:08.420 --> 00:09:10.500
+A porta 9100
+
+106
+00:09:10.500 --> 00:09:12.820
+9100
+
+107
+00:09:12.820 --> 00:09:14.420
+Se eu executar aqui
+
+108
+00:09:14.420 --> 00:09:16.120
+Olha lá, já faz o mapeamento
+
+109
+00:09:16.120 --> 00:09:18.280
+Eu vou abrir aqui
+
+110
+00:09:18.280 --> 00:09:20.200
+Localhost
+
+111
+00:09:20.200 --> 00:09:22.300
+9100
+
+112
+00:09:22.300 --> 00:09:24.240
+E a gente vai ver aqui
+
+113
+00:09:24.240 --> 00:09:25.560
+Aqui, ó
+
+114
+00:09:25.560 --> 00:09:27.400
+O exporter funcionando
+
+115
+00:09:27.400 --> 00:09:29.120
+Onde eu tenho aqui as métricas
+
+116
+00:09:29.120 --> 00:09:31.560
+Que o Prometheus vai coletar
+
+117
+00:09:31.560 --> 00:09:34.080
+Eu não vou aprofundar aqui, como eu disse
+
+118
+00:09:34.080 --> 00:09:35.900
+Mas a gente conseguiu
+
+119
+00:09:35.900 --> 00:09:38.060
+Criar aqui um exemplo de dimon set
+
+120
+00:09:38.060 --> 00:09:39.480
+Agora vamos ver esse cara
+
+121
+00:09:39.480 --> 00:09:41.400
+Funcionando aqui na prática
+
+122
+00:09:41.400 --> 00:09:43.960
+Eu vou fazer o seguinte, eu vou executar aqui um watch
+
+123
+00:09:43.960 --> 00:09:48.580
+Na kubectl get pods,
+
+124
+00:09:49.480 --> 00:09:50.600
+deixa eu ver aqui,
+
+125
+00:09:51.440 --> 00:09:52.440
+get pods,
+
+126
+00:09:53.600 --> 00:09:56.660
+e aí eu vou rodar ele aqui infinitamente.
+
+127
+00:09:57.400 --> 00:10:02.820
+E aí, deixa só ele estabilizar aqui, já foi.
+
+128
+00:10:02.820 --> 00:10:05.840
+E agora eu vou fazer o seguinte, eu vouizar aqui, já foi e agora eu vou fazer o seguinte eu vou vir aqui
+
+129
+00:10:05.840 --> 00:10:08.560
+deixa eu aumentar
+
+130
+00:10:08.560 --> 00:10:10.660
+aqui a quantidade de
+
+131
+00:10:10.660 --> 00:10:12.200
+nós, eu vou vir aqui
+
+132
+00:10:12.200 --> 00:10:14.160
+view resource details
+
+133
+00:10:14.160 --> 00:10:16.660
+vou vir aqui em
+
+134
+00:10:16.660 --> 00:10:18.700
+resize alt scale pra aumentar
+
+135
+00:10:18.700 --> 00:10:20.980
+aqui a quantidade de nós, eu vou aumentar agora
+
+136
+00:10:20.980 --> 00:10:22.640
+pra 6, certo?
+
+137
+00:10:22.700 --> 00:10:24.480
+e aqui eu vou salvar
+
+138
+00:10:24.480 --> 00:10:25.160
+e aí, vou vir aqui agora, eu defini que Eu vou aumentar agora para 6. Certo? E aqui eu vou salvar.
+
+139
+00:10:26.320 --> 00:10:26.700
+E aí, vou ver aqui.
+
+140
+00:10:33.180 --> 00:10:33.400
+Agora, eu defini que o meu Cluster Kubernetes vai ter aqui, na verdade, 6 nós.
+
+141
+00:10:33.760 --> 00:10:33.780
+Aqui, olha.
+
+142
+00:10:34.800 --> 00:10:35.260
+Ele está criando aqui.
+
+143
+00:10:36.220 --> 00:10:36.600
+Leva um tempo.
+
+144
+00:10:39.620 --> 00:10:39.700
+Mas daqui a pouquinho você vai ver aqui eles aparecendo.
+
+145
+00:10:40.580 --> 00:10:42.380
+Vou até fazer o seguinte. Eu vou limpar aqui.
+
+146
+00:10:43.180 --> 00:10:46.840
+E eu vou botar o get pods, get nodes
+
+147
+00:10:46.840 --> 00:10:52.060
+para ele listar não só os pods mas também os nodes então eu vou fazer o seguinte
+
+148
+00:10:52.060 --> 00:10:58.240
+eu vou botar aqui só o monitor e vou acelerar aqui para o momento em que ele
+
+149
+00:10:58.240 --> 00:11:37.700
+vai fazer essa alteração vai adicionar aqui e vai ver aqui você vai ver aqui e criando Aqui, olha só que maneiro.
+
+150
+00:11:37.860 --> 00:11:39.820
+Ele fez aqui o processo,
+
+151
+00:11:40.000 --> 00:11:41.740
+eu criei aqui os worker nodes,
+
+152
+00:11:41.740 --> 00:11:43.600
+deixa eu diminuir aqui um pouquinho.
+
+153
+00:11:44.120 --> 00:11:49.860
+Aqui, ele criou os worker nodes e ele criou aqui o pod também,
+
+154
+00:11:50.140 --> 00:11:52.640
+os pods para cada worker node.
+
+155
+00:11:52.800 --> 00:11:57.540
+Agora, eu vou fazer aqui o processo inverso.
+
+156
+00:11:57.540 --> 00:12:06.060
+Eu vou vir aqui no meu gerenciador aqui da Digital Ocean e eu vou diminuir agora.
+
+157
+00:12:06.380 --> 00:12:10.060
+Você vai ver o processo acontecendo agora, diminuindo.
+
+158
+00:12:10.160 --> 00:12:13.660
+Vou botar aqui 3 de novo e aí eu vou colocar aqui.
+
+159
+00:12:14.240 --> 00:12:16.600
+Deixa eu ver se ele já está começando a fazer.
+
+160
+00:12:17.360 --> 00:12:18.460
+Beleza, já botei.
+
+161
+00:12:18.580 --> 00:12:20.700
+Agora vou botar aqui o monitor de novo
+
+162
+00:12:20.700 --> 00:12:22.960
+e você vai ver o processo acontecendo.
+
+163
+00:12:23.880 --> 00:12:28.220
+Aqui, ele já começou o processo de remoção dos nós na que
+
+164
+00:12:28.220 --> 00:12:35.600
+já botou pra é desabilitar o processo de esquerda e ou seja e não recebe mais nada é esses nós e
+
+165
+00:12:35.600 --> 00:12:42.280
+depois eles vão sair e os podes aqui vão ser eliminados também aqui ó foi eliminado já tá
+
+166
+00:12:42.280 --> 00:12:46.800
+aqui ó já removeu daqui a pouquinho eles vão sumir aqui do...
+
+167
+00:12:46.800 --> 00:12:49.220
+Os pods vão sumir aqui do cluster.
+
+168
+00:12:49.660 --> 00:12:51.160
+Aqui, ó, acabou de sumir.
+
+169
+00:12:51.380 --> 00:12:55.780
+Então, ele foi lá e diminuiu aqui a quantidade de pods,
+
+170
+00:12:55.900 --> 00:12:58.140
+porque eu diminui aqui o nodes também.
+
+171
+00:12:58.140 --> 00:13:02.120
+Então, eu espero que tenha ficado claro aqui o funcionamento.
+
+172
+00:13:02.420 --> 00:13:04.340
+Ele é bem simples, né?
+
+173
+00:13:04.680 --> 00:13:08.240
+O funcionamento ele é bem simples o funcionamento do mon set então a
+
+174
+00:13:08.240 --> 00:13:13.740
+quantidade de nós vão ser a quantidade de podes que você vai ter ali do processo bem
+
+175
+00:13:13.740 --> 00:13:16.440
+diferente do que acontece com o deployment
+

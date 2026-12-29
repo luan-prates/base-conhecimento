@@ -1,0 +1,854 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.600
+Bom, para melhorar esse chart que a gente está criando,
+
+2
+00:00:03.180 --> 00:00:08.060
+eu preciso dar uma melhorada aqui nessa parte de configuração,
+
+3
+00:00:08.140 --> 00:00:11.420
+porque eu estou utilizando uma prática aqui ruim,
+
+4
+00:00:11.700 --> 00:00:15.740
+que é setar as variáveis de ambiente direto no deployment.
+
+5
+00:00:15.740 --> 00:00:19.860
+Por mais que eu esteja aqui utilizando VELs,
+
+6
+00:00:20.360 --> 00:00:22.620
+beleza, eu seto o valor aqui em NEMO,
+
+7
+00:00:23.080 --> 00:00:24.220
+não é a melhor prática.
+
+8
+00:00:24.960 --> 00:00:28.400
+E ainda tem um outro porém aqui eu sou
+
+9
+00:00:28.400 --> 00:00:38.120
+obrigado a colocar o valor os valores aqui no velhos certo só que eu posso querer utilizar
+
+10
+00:00:38.120 --> 00:00:46.100
+alguns simples que eu já tenho ali no meu ambiente meu operador ali do ali do Cluster Kubernetes pode ter criado o secret
+
+11
+00:00:46.100 --> 00:00:48.380
+e falar, cara, olha só, usa esse secret
+
+12
+00:00:48.380 --> 00:00:50.460
+aqui. Pô, eu vou falar pra ele o quê?
+
+13
+00:00:50.580 --> 00:00:52.200
+Não, tem que passar aqui no VELUS?
+
+14
+00:00:52.300 --> 00:00:54.260
+Não, eu tenho que dar uma otimizada
+
+15
+00:00:54.260 --> 00:00:56.100
+aqui no meu chart pra
+
+16
+00:00:56.100 --> 00:00:58.220
+poder suportar também
+
+17
+00:00:58.220 --> 00:01:00.060
+o uso de secrets
+
+18
+00:01:00.060 --> 00:01:01.440
+já existentes.
+
+19
+00:01:02.000 --> 00:01:04.280
+É isso que a gente vai fazer agora, utilizando
+
+20
+00:01:04.280 --> 00:01:08.400
+operadores condicionais na criação de
+
+21
+00:01:08.400 --> 00:01:16.200
+templates com o Helme então nós vamos utilizar aqui esses condicionais para dizer olha eu vou
+
+22
+00:01:16.200 --> 00:01:27.140
+utilizar um secret já existente ou não usa um secret que você vai criar agora utilizando esses valores aí que estão nos velos Além disso
+
+23
+00:01:27.140 --> 00:01:34.340
+nós vamos ver alguns outros recursos aqui são bem bacanas mas para começar eu vou levar em
+
+24
+00:01:34.340 --> 00:01:49.240
+consideração que eu vou criar um Secret então para criar um Secret eu preciso ter aqui um template que vai ser um YAML com o template aqui do secret no caso vai ser o mongodb
+
+25
+00:01:49.240 --> 00:02:15.360
+secret.yaml eu vou pegar a estrutura do secret que é a mesma que a gente estava trabalhando antes, que é o api-version v1, o kind secret, metadata,
+
+26
+00:02:15.360 --> 00:02:27.020
+vou colocar aqui o name, o name eu tenho que fazer aqui o uso de objeto do release. Para poder garantir que vai ser único.
+
+27
+00:02:28.600 --> 00:02:29.340
+Beleza.
+
+28
+00:02:31.340 --> 00:02:34.180
+Aqui, mongodb-secret.
+
+29
+00:02:34.180 --> 00:02:39.260
+O type aqui vai ser opaque.
+
+30
+00:02:41.760 --> 00:02:42.820
+Certo.
+
+31
+00:02:43.580 --> 00:02:44.180
+Data.
+
+32
+00:03:09.860 --> 00:03:19.680
+certo data eu vou colocar o mongo underscore init root username copiar aqui também embaixo E beleza, eu tenho aqui as duas chaves Vou colocar agora o VELUS VELUS.mongodb.credentials.username
+
+33
+00:03:19.680 --> 00:03:32.580
+Certo, estou pegando aqui do meu V o username, até aqui nada de diferente, só que eu tenho um problema nesse ponto aqui,
+
+34
+00:03:32.580 --> 00:03:39.780
+eu estou setando o values aqui com um valor, botando lá o mongo user, botando o valor que eu quero,
+
+35
+00:03:40.280 --> 00:03:45.220
+e para setar aqui o secret, eu preciso colocar em base64.
+
+36
+00:03:47.560 --> 00:03:48.300
+Eu preciso encodar ele para base64.
+
+37
+00:03:55.060 --> 00:04:03.080
+Para fazer isso, eu vou utilizar o recurso aqui de pipe e functions. O pipe pega esse resultado aqui e joga para a função que vai estar rodando.
+
+38
+00:04:10.020 --> 00:04:18.720
+joga para a função que vai estar rodando e joga e joga para a função que vai estar aqui configurada que no caso vai ser o base64 encode e aí eu vou pegar esse valor aqui lá do veloz e vou botar
+
+39
+00:04:18.720 --> 00:04:28.520
+para base64 e também vou colocar aqui uma outra função que vai ser o coach. Que ele vai botar, entre aspas, o resultado.
+
+40
+00:04:29.140 --> 00:04:31.320
+Para simbolizar aqui a string.
+
+41
+00:04:32.180 --> 00:04:34.620
+Deixa eu copiar aqui esse cara.
+
+42
+00:04:34.620 --> 00:04:37.380
+A estrutura é praticamente a mesma.
+
+43
+00:04:37.720 --> 00:04:41.480
+E eu só pego aqui o campo que é diferente.
+
+44
+00:04:42.440 --> 00:04:42.960
+Beleza.
+
+45
+00:04:43.300 --> 00:04:49.180
+Estou utilizando aqui o secret secret criado agora eu preciso
+
+46
+00:04:49.180 --> 00:05:08.000
+colocar lá no depoimento do Mongo para utilizar o secret ao invés de colocar por variável de E vou colocar o EnvyFrom Beleza, EnvyFrom
+
+47
+00:05:08.000 --> 00:05:11.260
+Coloco aqui o SecretRef
+
+48
+00:05:11.260 --> 00:05:14.380
+Ok
+
+49
+00:05:14.380 --> 00:05:16.440
+Coloco aqui o Name
+
+50
+00:05:16.440 --> 00:05:16.940
+Opa
+
+51
+00:05:16.940 --> 00:05:18.640
+Coloco aqui o Name
+
+52
+00:05:18.640 --> 00:05:22.280
+O Name vai ser o nome lá do Secret
+
+53
+00:05:22.280 --> 00:05:24.380
+Copio aqui
+
+54
+00:05:24.380 --> 00:05:31.500
+E beleza Já está pegando lá do secret copio aqui e beleza já tá pegando lá do secret deixa eu testar esse cara
+
+55
+00:05:31.500 --> 00:06:06.500
+vou botar aqui um helm install minha api botar aqui o ap API produto que é o chart, vou executar, ah ele tá falando que já tem aqui e eu run debug vou trocar aqui o install também para upgrade
+
+56
+00:06:06.500 --> 00:06:31.340
+upgrade executo beleza aqui gerou certo vamos ver o secret aqui ó o secret já tá ó a base 64 e entre aspas beleza até aqui tá tudo certo não vou executar
+
+57
+00:06:31.340 --> 00:06:38.380
+ainda que tem coisa para fazer eu terminei essa parte agora também preciso alterar aqui na API
+
+58
+00:06:38.380 --> 00:06:47.080
+ó que na API eu pego os valores também do mongo DB certo e tem aqui alguns valores que eu pego também setando
+
+59
+00:06:47.080 --> 00:07:19.560
+aqui direto no caso eu vou criar aqui para o API api-version v1 kind config-map metadata coloco aqui o name
+
+60
+00:07:28.500 --> 00:07:36.000
+release.name coloca aqui api-configmap
+
+61
+00:07:36.000 --> 00:07:39.200
+data
+
+62
+00:07:39.200 --> 00:08:33.400
+colocar aqui mongo underscore host e aqui eu já fica certinho, easyname, agora vou colocar o values.api.mongodb database
+
+63
+00:08:33.400 --> 00:08:38.980
+certo aqui, config map criado
+
+64
+00:08:38.980 --> 00:08:42.220
+agora eu vou alterar lá o deployment
+
+65
+00:08:42.220 --> 00:08:48.860
+para alterar o deployment eu vou alterar essa parte de gerenciamento dos ambientes.
+
+66
+00:08:49.600 --> 00:08:50.800
+Vou pegar aqui o env,
+
+67
+00:08:51.240 --> 00:08:56.200
+eu tenho o user e o password que eu não vou utilizar aqui.
+
+68
+00:08:57.000 --> 00:08:58.640
+Eu vou pegar direto do MongoDB.
+
+69
+00:08:58.640 --> 00:09:02.240
+Então, esse cara aqui, eu dou uma limada.
+
+70
+00:09:03.200 --> 00:09:12.000
+E agora, eu vou pegar o config map para esses dois aqui no caso esses dois eu
+
+71
+00:09:12.000 --> 00:09:22.440
+vou colocar o na verdade eu até tirei errado esses carros aqui somem e esse aqui vai para o env from
+
+72
+00:09:22.160 --> 00:09:25.540
+env from env from
+
+73
+00:09:25.540 --> 00:09:27.400
+que eu vou pegar do config map
+
+74
+00:09:27.400 --> 00:09:29.860
+config map
+
+75
+00:09:29.860 --> 00:09:31.880
+ref
+
+76
+00:09:31.880 --> 00:09:35.300
+e eu boto aqui o
+
+77
+00:09:35.300 --> 00:09:36.420
+name
+
+78
+00:09:36.420 --> 00:09:37.600
+name
+
+79
+00:09:37.600 --> 00:09:39.860
+ponto
+
+80
+00:09:39.860 --> 00:09:42.140
+release ponto
+
+81
+00:09:42.140 --> 00:09:43.820
+name
+
+82
+00:09:43.820 --> 00:09:45.740
+tá aqui a api config map release.name Vou botar aqui
+
+83
+00:09:45.740 --> 00:09:46.300
+API
+
+84
+00:09:46.300 --> 00:09:49.000
+config map
+
+85
+00:09:49.000 --> 00:09:51.320
+Beleza. Então aqui
+
+86
+00:09:51.320 --> 00:09:52.920
+eu já apontei
+
+87
+00:09:52.920 --> 00:09:55.460
+o meu config map, o host
+
+88
+00:09:55.460 --> 00:09:56.560
+e o database.
+
+89
+00:09:57.320 --> 00:09:59.480
+Agora esses dois eu tenho que mudar
+
+90
+00:09:59.480 --> 00:10:01.100
+os velos que eu vou pegar
+
+91
+00:10:01.100 --> 00:10:03.120
+desse secret aqui
+
+92
+00:10:03.120 --> 00:10:10.380
+que é o MongoDB secret vou pegar esse cara e vou botar
+
+93
+00:10:10.380 --> 00:10:31.400
+aqui no caso o value from secret key ref para ele pegar lá do secret vou pegar aqui o que e vou colocar aqui o mongo pegar aqui o nome
+
+94
+00:10:31.400 --> 00:10:38.660
+correto o meu certo no caso aqui o user eu tô pegando os do ciclo de vou pegar esse aqui username
+
+95
+00:10:38.660 --> 00:10:49.300
+né botar aqui e o nem aqui do meu ciclo eu vou pegar lá o nome do secret que vai ser esse cara aqui
+
+96
+00:10:50.740 --> 00:11:00.820
+beleza você tem aqui o value from aqui eu faço a mesma coisa só que no caso eu vou alterar para o password
+
+97
+00:11:12.900 --> 00:11:19.080
+password beleza fiz aqui pegando username password você tem o monguser password aqui eu peguei do config map os valores vão ser iguais né as chaves são iguais então não tem problema aqui são
+
+98
+00:11:19.080 --> 00:11:25.600
+diferentes então tem que usar o value from pegando pelo secret key half sem problema, então
+
+99
+00:11:25.600 --> 00:11:28.120
+beleza, alterei aqui
+
+100
+00:11:28.120 --> 00:11:30.000
+vou fazer a
+
+101
+00:11:30.000 --> 00:11:31.900
+execução aqui
+
+102
+00:11:31.900 --> 00:11:33.760
+para ver se está funcionando o debug
+
+103
+00:11:33.760 --> 00:11:36.400
+vou rodar aqui o upgrade
+
+104
+00:11:36.400 --> 00:11:37.540
+dry run
+
+105
+00:11:37.540 --> 00:11:41.780
+opa
+
+106
+00:11:41.780 --> 00:11:44.420
+deu algum erro aqui, deixa eu ver
+
+107
+00:11:44.420 --> 00:12:22.880
+mongodatabase, deu nulo, no object new, config map data, deixa eu dar uma ol aqui do secret do value tá errado, é mongodb, é values mongodb e aqui o database name, tá, ele tava pegando o values errado
+
+108
+00:12:31.700 --> 00:12:34.820
+e tava pegando o values errado agora sim tá certo gerou aqui corretamente deixa eu pegar aqui
+
+109
+00:12:46.640 --> 00:12:49.300
+deixa eu ver aqui o valor aqui o circuit já tava certo aqui é o valor computado O config map Que o config map está pegando
+
+110
+00:12:49.300 --> 00:12:51.260
+Minha API Mongo Service
+
+111
+00:12:51.260 --> 00:12:52.060
+Ok
+
+112
+00:12:52.060 --> 00:12:54.200
+Database admin
+
+113
+00:12:54.200 --> 00:12:56.780
+API não muda nada, o service
+
+114
+00:12:56.780 --> 00:12:58.600
+API service não muda nada
+
+115
+00:12:58.600 --> 00:12:59.820
+Mongo Service também não
+
+116
+00:12:59.820 --> 00:13:01.520
+API deployment
+
+117
+00:13:01.520 --> 00:13:04.500
+Aí tem aqui
+
+118
+00:13:04.500 --> 00:13:13.560
+O config map ref aqui também no database também tá certo beleza
+
+119
+00:13:13.560 --> 00:13:29.500
+tranquilo tranquilo e aqui também tá de boa e deixa eu dar uma olhada aqui no secret ref aqui do mongo tá certinho
+
+120
+00:13:29.500 --> 00:13:37.120
+beleza então agora já está gerando da maneira que eu quero utilizando o secret
+
+121
+00:13:37.120 --> 00:13:42.400
+mas no caso eu também tem que dar suporte caso já tenha o secret aqui do
+
+122
+00:13:42.400 --> 00:13:47.580
+meu mongo db o config map aqui da API eu não vou considerar,
+
+123
+00:13:47.680 --> 00:13:50.480
+vou considerar só aqui o secret do mongo DB,
+
+124
+00:13:50.940 --> 00:13:53.400
+que no caso eu já posso ter configurado,
+
+125
+00:13:53.500 --> 00:13:56.840
+posso estar utilizando alguma outra configuração,
+
+126
+00:13:57.380 --> 00:14:04.240
+enfim, eu quero poder utilizar um secret separado.
+
+127
+00:14:04.240 --> 00:14:09.180
+Então para isso eu vou ter que colocar a estrutura condicional no
+
+128
+00:14:09.180 --> 00:14:16.140
+meu template aqui do deployment. Eu vou alterar aqui o meu template do meu deployment utilizando
+
+129
+00:14:16.140 --> 00:14:26.240
+a estrutura condicional e no caso vai ser aqui o if. Eu vou colocar aqui o if e vou também colocar uma função chamada empty
+
+130
+00:14:26.240 --> 00:14:27.640
+no empty
+
+131
+00:14:27.640 --> 00:14:29.640
+eu vou verificar
+
+132
+00:14:29.640 --> 00:14:31.440
+se esse cara
+
+133
+00:14:31.440 --> 00:14:33.660
+está vazio ou não
+
+134
+00:14:33.660 --> 00:14:37.480
+velos.mongodb
+
+135
+00:14:37.480 --> 00:14:38.700
+ponto
+
+136
+00:14:38.700 --> 00:14:40.780
+opa
+
+137
+00:14:40.780 --> 00:14:41.900
+exist
+
+138
+00:14:41.900 --> 00:14:44.740
+secret
+
+139
+00:14:44.740 --> 00:14:50.100
+então aqui eu tenho estrutura condicional
+
+140
+00:14:50.100 --> 00:14:52.200
+esse cara eu vou ter que colocar
+
+141
+00:14:52.200 --> 00:14:53.180
+no meu values
+
+142
+00:14:53.180 --> 00:14:56.000
+aqui, ó
+
+143
+00:14:56.000 --> 00:15:00.080
+no caso do
+
+144
+00:15:00.080 --> 00:15:01.820
+MongoDB, existe secret
+
+145
+00:15:01.820 --> 00:15:04.000
+no caso aqui eu não preciso colocar
+
+146
+00:15:04.000 --> 00:15:06.360
+também, ele é opcional posso colocar
+
+147
+00:15:06.360 --> 00:15:29.320
+aqui ó nome do secret deixar aqui comentado e beleza coloquei esse cara posso colocar o else e o end
+
+148
+00:15:29.320 --> 00:15:32.460
+aí aqui é a minha estrutura
+
+149
+00:15:32.460 --> 00:15:33.820
+de
+
+150
+00:15:33.820 --> 00:15:35.320
+opa
+
+151
+00:15:35.320 --> 00:15:38.000
+minha estrutura
+
+152
+00:15:38.000 --> 00:15:39.400
+condicional
+
+153
+00:15:39.400 --> 00:15:42.020
+vou copiar esse cara
+
+154
+00:15:42.020 --> 00:15:44.580
+eu vou utilizar aqui
+
+155
+00:15:44.580 --> 00:15:50.320
+uma estrutura parecida e no caso que não seja
+
+156
+00:15:50.320 --> 00:16:31.620
+vazio eu vou pegar aqui o valor né lá do meu do meu values pegar aqui values ponto opa ponto values ponto mongodb ponto exist secret ok rodou aqui de boa certo agora vamos testar realmente deixa eu botar aqui o upgrade dry run
+
+157
+00:16:50.080 --> 00:16:54.920
+aqui 32 32 a fim das contas aqui
+
+158
+00:17:05.300 --> 00:17:08.580
+vamos ver agora no caso ele estava vizinha então ele vai utilizar o gerado mesmo só que aqui você vê que ficou um espaço
+
+159
+00:17:08.580 --> 00:17:11.140
+exatamente onde está o if
+
+160
+00:17:11.140 --> 00:17:17.580
+isso porque eu não coloquei aqui para ele ignorar e remover essa estrutura
+
+161
+00:17:17.580 --> 00:17:19.580
+eu boto aqui um traço no início
+
+162
+00:17:19.580 --> 00:17:21.660
+ele vai tirar para mim
+
+163
+00:17:21.660 --> 00:17:26.580
+agora executo novamente ele vai tirar pra mim opa agora
+
+164
+00:17:26.580 --> 00:17:28.140
+executo novamente
+
+165
+00:17:28.140 --> 00:17:31.720
+ele vai ficar aqui
+
+166
+00:17:31.720 --> 00:17:33.940
+juntinho
+
+167
+00:17:33.940 --> 00:17:36.660
+ele corta aquela linha
+
+168
+00:17:36.660 --> 00:17:37.660
+onde estava o if
+
+169
+00:17:37.660 --> 00:17:39.860
+beleza, aqui já criou
+
+170
+00:17:39.860 --> 00:17:42.660
+está com o gerado
+
+171
+00:17:42.660 --> 00:17:43.960
+deixa eu mudar aqui
+
+172
+00:17:43.960 --> 00:17:51.820
+deixa eu botar aqui no meu velos um outro valor eu vou fazer até
+
+173
+00:17:51.820 --> 00:18:15.900
+melhor vou executar aqui com opa fazer aqui com o upgrade vou colocar aqui ó sete o exist secret vou colocar aqui mongodb.exists secret vou colocar aqui um secret eu to colocando
+
+174
+00:18:15.900 --> 00:18:26.360
+o nome lá do secret executo a lá ele já mudou a lá porque eu setei um valor para o secret e ele colocou direto aqui um secret.
+
+175
+00:18:26.760 --> 00:18:29.700
+Então não está funcionando, minha estrutura de decisão está funcionando.
+
+176
+00:18:30.360 --> 00:18:31.800
+Só que tem um problema aqui.
+
+177
+00:18:33.140 --> 00:18:35.340
+O secret está sendo gerado.
+
+178
+00:18:35.920 --> 00:18:36.220
+Cadê?
+
+179
+00:18:36.980 --> 00:18:38.820
+Aqui, o secret está sendo gerado.
+
+180
+00:18:39.020 --> 00:18:40.400
+Eu não quero gerar esse secret.
+
+181
+00:18:40.700 --> 00:18:42.480
+Vai criar um secret lá de bobeira?
+
+182
+00:18:43.060 --> 00:18:46.600
+O que eu vou fazer colocar a mesma estrutura lá
+
+183
+00:18:46.600 --> 00:19:01.060
+dentro do meu secret cadê tá aqui só caiu coloca aqui ó vem aqui pá beleza e coloca aqui também
+
+184
+00:19:11.920 --> 00:19:32.240
+também um end aqui no final. O que é que ele vai fazer? Se tiver esse valor, setado lá o valor do secret, ele nem gera nada. Vamos testar novamente. Aqui, ó, gerou um secret secret deixa eu procurar aqui o secret service service config map e lá sem secret
+
+185
+00:19:32.240 --> 00:19:50.880
+beleza então funcionou agora eu mudo aqui também lá no config map eu tenho que colocar a mesma condicional no meu env aqui utilizando o
+
+186
+00:19:50.880 --> 00:20:06.040
+utilizando o secret do MongoDB então vou colocar aqui embaixo do key vou colocar também um if
+
+187
+00:20:06.040 --> 00:20:08.380
+deixa eu pegar a condicional lá do
+
+188
+00:20:08.380 --> 00:20:10.920
+do mongo deployment
+
+189
+00:20:10.920 --> 00:20:12.400
+aqui
+
+190
+00:20:12.400 --> 00:20:15.120
+beleza
+
+191
+00:20:15.120 --> 00:20:17.040
+coloco aqui
+
+192
+00:20:17.040 --> 00:20:17.780
+a condicional
+
+193
+00:20:17.780 --> 00:20:21.300
+e aqui o name vai ser diferente
+
+194
+00:20:21.300 --> 00:20:24.740
+no caso vai ser diferente
+
+195
+00:20:24.740 --> 00:20:31.760
+caso ele coloque o secret
+
+196
+00:20:31.760 --> 00:20:53.720
+botar aqui o end beleza colocar um name aqui e um name aqui embaixo também, essa estrutura vai ser alterada aqui embaixo também, então eu já confio para cá,
+
+197
+00:21:10.260 --> 00:21:25.900
+ver se está certo, está certo e eu só vou mudar aqui o valor do name, no caso vou usar o mesmo aqui do mongodb, aqui também e beleza, está configurado, agora vou executar novamente
+
+198
+00:21:27.440 --> 00:21:35.880
+aqui no caso utilizando defuna sem o ciclo chegou o ciclo e te ver aqui tá
+
+199
+00:21:35.880 --> 00:21:50.120
+também utilizando que ref do ciclo e ti aqui cadê o secret? o secret está aqui, então beleza, o secret está funcionando e agora com
+
+200
+00:21:50.120 --> 00:22:10.680
+secret setado, aqui com secret, então aqui também, pegando o jogo de um secret e aqui não tem secret criado beleza funcionou do jeito que eu gostaria
+
+201
+00:22:10.680 --> 00:22:18.240
+deixou agora botar esse cara para rodar real não vou alterar aqui o valor vou utilizar
+
+202
+00:22:18.240 --> 00:22:26.420
+um secret criado não tem secret existente vou fazer esse upgrade aqui ó ele atualizou foi para revision
+
+203
+00:22:26.420 --> 00:22:37.460
+2 então beleza vamos testar esse cara deixa eu abrir lá kubectl get all abrir no browser
+
+204
+00:23:51.000 --> 00:23:56.000
+aplicação, deixa eu abrir aqui o Chrome, Swagger, carregou, kubectl, get pods, tá rodando, está ok, certo, o erro está aqui é DB
+
+205
+00:23:56.000 --> 00:24:09.440
+deixa eu trocar aqui também faz certo que dá certo beleza
+
+206
+00:24:12.880 --> 00:24:45.460
+save agora eu vou fazer aqui novamente o upgrade beleza kubectl, get pods, ele está criando aqui novamente, está aqui recriando, beleza, agora eu vou fazer o teste novamente, vamos lá, deixa eu abrir aqui.
+
+207
+00:24:46.180 --> 00:24:47.460
+Beleza.
+
+208
+00:24:48.300 --> 00:24:52.140
+Testa aqui.
+
+209
+00:24:53.560 --> 00:24:53.880
+Agora funcionou.
+
+210
+00:24:56.020 --> 00:24:57.320
+Era a variável de ambiente que estava errada.
+
+211
+00:24:59.520 --> 00:25:00.100
+Tive que mudar aqui para init db.
+
+212
+00:25:11.020 --> 00:25:11.420
+Então beleza, já estou utilizando aqui Secrets e ConfigMap, agora eu vou inserir aqui Ingress para poder utilizar o meu domínio para acessar a minha API.
+
+213
+00:25:15.960 --> 00:25:17.000
+E vamos ver aqui alguns outros recursos que eu tenho de template com o Helm.
+

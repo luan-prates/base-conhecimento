@@ -20,6 +20,10 @@ Conhecimento dos cursos, organizado por tema.
 - [AI Designer](cursos/asimov/ai-designer/00-ai-designer.md) — 113 aulas
 - [Analista de Dados](cursos/asimov/analista-de-dados/00-analista-de-dados.md) — 623 aulas
 
+### DevOps Pro
+
+- [DevOps Pro 2.0](cursos/devopspro/devops-pro-2/00-devops-pro-2.md) — 1199 aulas
+
 ## Conceitos
 
 - [Observabilidade de agentes](conceitos/observabilidade-de-agentes.md) — É conseguir reconstruir o que o agente fez, por que fez, quanto custou e se o resultado prestou, sem precisar reproduzir o caso.
@@ -29,43 +33,43 @@ Conhecimento dos cursos, organizado por tema.
 
 ### Fundamentos de IA
 
-- [Fundamentos de LLM](temas/fundamentos-de-llm.md) — 48 UniPDS, 265 Full Cycle, 31 Asimov Academy
-- [Prompt Engineering](temas/prompt-engineering.md) — 4 UniPDS, 85 Full Cycle, 8 Asimov Academy
-- [Embeddings e bancos vetoriais](temas/embeddings-e-bancos-vetoriais.md) — 4 UniPDS, 29 Full Cycle, 2 Asimov Academy
-- [RAG](temas/rag.md) — 8 UniPDS, 71 Full Cycle, 2 Asimov Academy
-- [Fine-tuning](temas/fine-tuning.md) — 21 UniPDS, 33 Full Cycle, 5 Asimov Academy
+- [Fundamentos de LLM](temas/fundamentos-de-llm.md) — 48 UniPDS, 265 Full Cycle, 31 Asimov Academy, 4 DevOps Pro
+- [Prompt Engineering](temas/prompt-engineering.md) — 4 UniPDS, 85 Full Cycle, 8 Asimov Academy, 14 DevOps Pro
+- [Embeddings e bancos vetoriais](temas/embeddings-e-bancos-vetoriais.md) — 4 UniPDS, 29 Full Cycle, 2 Asimov Academy, 0 DevOps Pro
+- [RAG](temas/rag.md) — 8 UniPDS, 71 Full Cycle, 2 Asimov Academy, 0 DevOps Pro
+- [Fine-tuning](temas/fine-tuning.md) — 21 UniPDS, 33 Full Cycle, 5 Asimov Academy, 1 DevOps Pro
 
 ### Agentes
 
-- [Agentes de IA](temas/agentes.md) — 13 UniPDS, 61 Full Cycle, 6 Asimov Academy
-- [LangChain e LangGraph](temas/langchain-e-langgraph.md) — 11 UniPDS, 49 Full Cycle, 7 Asimov Academy
-- [MCP](temas/mcp.md) — 37 UniPDS, 101 Full Cycle, 4 Asimov Academy
-- [A2A](temas/a2a.md) — 0 UniPDS, 20 Full Cycle, 0 Asimov Academy
+- [Agentes de IA](temas/agentes.md) — 13 UniPDS, 61 Full Cycle, 6 Asimov Academy, 3 DevOps Pro
+- [LangChain e LangGraph](temas/langchain-e-langgraph.md) — 11 UniPDS, 49 Full Cycle, 7 Asimov Academy, 0 DevOps Pro
+- [MCP](temas/mcp.md) — 37 UniPDS, 101 Full Cycle, 4 Asimov Academy, 8 DevOps Pro
+- [A2A](temas/a2a.md) — 0 UniPDS, 20 Full Cycle, 0 Asimov Academy, 0 DevOps Pro
 
 ### Desenvolvimento com IA
 
-- [Claude Code](temas/claude-code.md) — 1 UniPDS, 62 Full Cycle, 25 Asimov Academy
-- [Skills e subagentes](temas/skills-e-subagentes.md) — 9 UniPDS, 203 Full Cycle, 31 Asimov Academy
-- [Spec-Driven Development](temas/spec-driven-development.md) — 5 UniPDS, 49 Full Cycle, 0 Asimov Academy
-- [Design docs, PRD e ADR](temas/design-docs-prd-e-adr.md) — 0 UniPDS, 84 Full Cycle, 0 Asimov Academy
-- [Avaliação e testes](temas/avaliacao-e-testes.md) — 7 UniPDS, 151 Full Cycle, 0 Asimov Academy
+- [Claude Code](temas/claude-code.md) — 1 UniPDS, 62 Full Cycle, 25 Asimov Academy, 2 DevOps Pro
+- [Skills e subagentes](temas/skills-e-subagentes.md) — 9 UniPDS, 203 Full Cycle, 31 Asimov Academy, 0 DevOps Pro
+- [Spec-Driven Development](temas/spec-driven-development.md) — 5 UniPDS, 49 Full Cycle, 0 Asimov Academy, 0 DevOps Pro
+- [Design docs, PRD e ADR](temas/design-docs-prd-e-adr.md) — 0 UniPDS, 84 Full Cycle, 0 Asimov Academy, 0 DevOps Pro
+- [Avaliação e testes](temas/avaliacao-e-testes.md) — 7 UniPDS, 151 Full Cycle, 0 Asimov Academy, 1 DevOps Pro
 
 ### Arquitetura e operação
 
-- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 482 Full Cycle, 4 Asimov Academy
-- [Cache](temas/cache.md) — 2 UniPDS, 188 Full Cycle, 3 Asimov Academy
-- [Protocolos de comunicação](temas/protocolos-de-comunicacao.md) — 2 UniPDS, 184 Full Cycle, 0 Asimov Academy
-- [Docker e Kubernetes](temas/docker-e-kubernetes.md) — 20 UniPDS, 683 Full Cycle, 41 Asimov Academy
-- [DevOps e CI/CD](temas/devops-e-ci-cd.md) — 42 UniPDS, 166 Full Cycle, 2 Asimov Academy
-- [Observabilidade](temas/observabilidade.md) — 10 UniPDS, 169 Full Cycle, 0 Asimov Academy
+- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 482 Full Cycle, 4 Asimov Academy, 61 DevOps Pro
+- [Cache](temas/cache.md) — 2 UniPDS, 188 Full Cycle, 3 Asimov Academy, 7 DevOps Pro
+- [Protocolos de comunicação](temas/protocolos-de-comunicacao.md) — 2 UniPDS, 184 Full Cycle, 0 Asimov Academy, 7 DevOps Pro
+- [Docker e Kubernetes](temas/docker-e-kubernetes.md) — 20 UniPDS, 683 Full Cycle, 41 Asimov Academy, 657 DevOps Pro
+- [DevOps e CI/CD](temas/devops-e-ci-cd.md) — 42 UniPDS, 166 Full Cycle, 2 Asimov Academy, 250 DevOps Pro
+- [Observabilidade](temas/observabilidade.md) — 10 UniPDS, 169 Full Cycle, 0 Asimov Academy, 141 DevOps Pro
 
 ### Segurança e produto
 
-- [Segurança e governança](temas/seguranca-e-governanca.md) — 19 UniPDS, 30 Full Cycle, 0 Asimov Academy
-- [UX e UI](temas/ux-e-ui.md) — 18 UniPDS, 41 Full Cycle, 13 Asimov Academy
+- [Segurança e governança](temas/seguranca-e-governanca.md) — 19 UniPDS, 30 Full Cycle, 0 Asimov Academy, 0 DevOps Pro
+- [UX e UI](temas/ux-e-ui.md) — 18 UniPDS, 41 Full Cycle, 13 Asimov Academy, 0 DevOps Pro
 
 ### Carreira e gestão
 
-- [Gestão de projetos](temas/gestao-de-projetos.md) — 15 UniPDS, 1 Full Cycle, 0 Asimov Academy
-- [Liderança](temas/lideranca.md) — 1 UniPDS, 97 Full Cycle, 0 Asimov Academy
-- [Carreira e entrevistas](temas/carreira-e-entrevistas.md) — 33 UniPDS, 33 Full Cycle, 1 Asimov Academy
+- [Gestão de projetos](temas/gestao-de-projetos.md) — 15 UniPDS, 1 Full Cycle, 0 Asimov Academy, 0 DevOps Pro
+- [Liderança](temas/lideranca.md) — 1 UniPDS, 97 Full Cycle, 0 Asimov Academy, 2 DevOps Pro
+- [Carreira e entrevistas](temas/carreira-e-entrevistas.md) — 33 UniPDS, 33 Full Cycle, 1 Asimov Academy, 1 DevOps Pro

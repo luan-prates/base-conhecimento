@@ -1,0 +1,822 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.020
+Muito legal, você já entendeu muito mais como é que é a parte de imagens de container,
+
+2
+00:00:06.160 --> 00:00:10.900
+imagens docker, utilizando o Docker Commit, já inspecionou a imagem,
+
+3
+00:00:11.360 --> 00:00:15.020
+viu como é que funciona mais ou menos por debaixo dos panos,
+
+4
+00:00:15.160 --> 00:00:19.720
+viu o histórico de imagem, mas vamos um pouquinho mais a fundo nisso aqui.
+
+5
+00:00:19.720 --> 00:00:24.660
+Já que a imagem é, na verdade, um file system,
+
+6
+00:00:24.640 --> 00:00:25.120
+Já que a imagem é, na verdade, um file system,
+
+7
+00:00:29.740 --> 00:00:32.300
+por que não utilizar o file system da imagem para executar como um container,
+
+8
+00:00:32.540 --> 00:00:36.100
+utilizando o Unshare, o chroot, como a gente já fez antes,
+
+9
+00:00:36.300 --> 00:00:38.660
+só que utilizando esse file system da imagem?
+
+10
+00:00:39.560 --> 00:00:41.620
+Será que funciona? Vamos fazer essa parada?
+
+11
+00:00:41.620 --> 00:00:46.980
+Então, vou compartilhar aqui a minha tela e a gente vai fazer o seguinte.
+
+12
+00:00:47.260 --> 00:00:55.500
+Primeira coisa, eu vou criar um diretório aqui para a gente poder trabalhar. Eu vou criar aqui o imagem temp, certo?
+
+13
+00:00:55.500 --> 00:01:05.340
+Um diretório aqui temporário, certo? Aqui vazio, beleza. E agora eu vou fazer o seguinte eu vou pegar a imagem conversão
+
+14
+00:01:05.340 --> 00:01:11.240
+temperatura que a gente criou e vou transformar ela em um arquivo compactado
+
+15
+00:01:11.240 --> 00:01:17.760
+em um arquivo .tar e vamos ver o que vai rolar eu vou utilizar para isso o
+
+16
+00:01:17.760 --> 00:01:25.020
+comando doc image save eu quero salvar aqui uma imagem. Qual vai ser a imagem?
+
+17
+00:01:27.380 --> 00:01:28.360
+Conversão temperatura.
+
+18
+00:01:28.760 --> 00:01:29.040
+Certo?
+
+19
+00:01:35.180 --> 00:01:35.560
+E aí eu vou direcionar aqui o resultado para a imagem ponto TAR.
+
+20
+00:01:35.860 --> 00:01:36.020
+Certo?
+
+21
+00:01:38.900 --> 00:01:39.060
+Pô, Fabrício, você está pegando a imagem e compactando ela?
+
+22
+00:01:40.080 --> 00:01:40.820
+É isso aí que eu estou fazendo.
+
+23
+00:01:42.160 --> 00:01:42.640
+Se eu der um LS, está lá.
+
+24
+00:01:43.840 --> 00:01:45.580
+Imagem ponto TAR. E agora, o que eu vou fazer?
+
+25
+00:01:45.720 --> 00:01:48.360
+eu vou pegar esse ponto tar
+
+26
+00:01:48.360 --> 00:01:51.040
+que é a compactação da minha imagem
+
+27
+00:01:51.040 --> 00:01:53.360
+e vou descompactar esse cara
+
+28
+00:01:53.360 --> 00:01:57.000
+para a gente ver a estrutura de arquivo que é criada
+
+29
+00:01:57.000 --> 00:01:59.560
+e aí, eu vou utilizar aqui
+
+30
+00:01:59.560 --> 00:02:00.760
+comando docker, o que?
+
+31
+00:02:00.900 --> 00:02:02.220
+eu vou utilizar aqui o tar
+
+32
+00:02:02.220 --> 00:02:04.600
+menos xgf
+
+33
+00:02:04.600 --> 00:02:05.920
+e vou utilizar aqui a imagem tar xgf e vou utilizar aqui
+
+34
+00:02:05.920 --> 00:02:08.360
+a imagem tar. Ele descompactou,
+
+35
+00:02:08.460 --> 00:02:10.140
+mas, putz, ele criou
+
+36
+00:02:10.140 --> 00:02:11.540
+aqui uma estrutura
+
+37
+00:02:11.540 --> 00:02:14.320
+de diretório diferente.
+
+38
+00:02:14.900 --> 00:02:16.000
+Vamos abrir aqui o
+
+39
+00:02:16.000 --> 00:02:18.120
+VS Code e ver o que ele criou.
+
+40
+00:02:18.940 --> 00:02:20.080
+Se eu abrir aqui
+
+41
+00:02:20.080 --> 00:02:21.040
+o VS Code,
+
+42
+00:02:21.560 --> 00:02:24.160
+eu tenho alguns arquivos
+
+43
+00:02:24.160 --> 00:02:29.240
+e tenho aqui alguns diretórios. É importante você entender o seguinte,
+
+44
+00:02:29.820 --> 00:02:36.720
+esse aqui é um padrão de construção de imagens de containers, inclusive esse padrão aqui, esse formato,
+
+45
+00:02:36.820 --> 00:02:45.360
+esses arquivos, esses metadados, são daquele padrão determinado pela OCI, pela Open Container Initiative.
+
+46
+00:02:45.960 --> 00:02:52.880
+Então, se você fizer esse processo com qualquer ferramenta de criação de imagens de containers,
+
+47
+00:02:53.080 --> 00:02:59.640
+de execução de containers que seguem os padrões da OCI, vai ter aqui esse formato.
+
+48
+00:02:59.640 --> 00:03:05.880
+E aí eu tenho um arquivo de repositório, onde eu tenho aqui as informações do repositório da imagem.
+
+49
+00:03:06.280 --> 00:03:10.900
+Eu tenho aqui um arquivo de manifesto no formato JSON.
+
+50
+00:03:11.220 --> 00:03:16.240
+Deixa eu até pegar aqui, ó, View, Command e dar uma formatada aqui.
+
+51
+00:03:16.780 --> 00:03:18.180
+Vou botar aqui um Format Document.
+
+52
+00:03:18.600 --> 00:03:19.800
+E olha só que interessante.
+
+53
+00:03:20.480 --> 00:03:27.300
+Eu tenho aqui informações de configuração, que é esse arquivo config.json, que a gente vai ver daqui a pouquinho.
+
+54
+00:03:27.720 --> 00:03:31.860
+Eu tenho aqui as tags de repositório e eu tenho as layers.
+
+55
+00:03:32.280 --> 00:03:46.040
+E se você reparar, aqui, olha só, cada layer está aqui num arquivo tar nesses diretórios aqui. Então, eu tenho o diretório inferior aqui,
+
+56
+00:03:46.400 --> 00:03:49.260
+o D3, E6, B3 e tal.
+
+57
+00:03:49.420 --> 00:03:52.080
+Aqui, eu tenho o TAR aqui,
+
+58
+00:03:52.980 --> 00:03:56.820
+que é, na verdade, a compactação dessa minha layer,
+
+59
+00:03:57.160 --> 00:03:59.640
+a minha layer aqui compactada,
+
+60
+00:03:59.740 --> 00:04:02.180
+todo o file system dessa layer está aí,
+
+61
+00:04:02.260 --> 00:04:04.020
+nesse layer.tar.
+
+62
+00:04:04.480 --> 00:04:07.920
+Eu tenho aqui também o da camada superior,
+
+63
+00:04:07.920 --> 00:04:17.220
+né, que tá aqui também, e aqui eu tenho outro arquivo JSON com as informações de configuração.
+
+64
+00:04:17.220 --> 00:04:33.000
+Tá aqui, deixa eu ver aqui o meu arquivo. Novamente vou dar um view aqui, formato document, e aqui eu tenho as informações, muitas informações que inclusive estavam lá no image inspect,
+
+65
+00:04:33.260 --> 00:04:45.680
+todas as informações de construção da minha imagem, e eu tenho aqui também o histórico de construção da minha imagem. Tudo que eu vi também no history está aqui também. Então eu
+
+66
+00:04:45.680 --> 00:04:51.440
+tenho os dados da minha imagem e eu tenho também aqui o diretório com as minhas layers, onde eu
+
+67
+00:04:51.440 --> 00:04:58.320
+tenho aqui também as informações, eu tenho o JSON com as informações de cada layer, se eu vir aqui,
+
+68
+00:04:58.320 --> 00:05:06.140
+viu? Vou botar aqui, formatar lá, as informações de cada layer e eu tenho aqui todo o file system da minha layer.
+
+69
+00:05:06.280 --> 00:05:08.280
+Eu tenho aqui o layer.tar
+
+70
+00:05:08.280 --> 00:05:10.660
+e eu tenho aqui o layer.tar também.
+
+71
+00:05:10.860 --> 00:05:13.080
+E aí você vê também aqui o tamanho.
+
+72
+00:05:13.340 --> 00:05:17.260
+Você vê aqui como é que esse aqui, o D3, é 6.
+
+73
+00:05:17.740 --> 00:05:19.280
+Ele é menor, porque ele é o primeiro.
+
+74
+00:05:19.440 --> 00:05:19.800
+Por quê?
+
+75
+00:05:20.120 --> 00:05:22.260
+Porque ele é o file system lá do Ubuntu.
+
+76
+00:05:22.620 --> 00:05:24.660
+Lembra quando eu listei lá a minha imagem?
+
+77
+00:05:24.660 --> 00:05:26.380
+Deixa eu até listar aqui pra gente ver.
+
+78
+00:05:27.600 --> 00:05:28.800
+Acompanhar aqui juntos.
+
+79
+00:05:29.420 --> 00:05:29.920
+Vê aqui, ó.
+
+80
+00:05:29.960 --> 00:05:32.260
+Docker Image LS.
+
+81
+00:05:32.460 --> 00:05:32.980
+Aqui, ó.
+
+82
+00:05:33.160 --> 00:05:37.740
+A minha imagem, Ubuntu, ela tem aqui 77.8 MB.
+
+83
+00:05:38.020 --> 00:05:40.220
+Se você olhar aqui, eu tenho aqui, ó.
+
+84
+00:05:40.460 --> 00:05:42.400
+76.63, né?
+
+85
+00:05:42.420 --> 00:05:43.720
+Mais ou menos aí o mesmo tamanho.
+
+86
+00:05:44.160 --> 00:05:47.160
+Se eu pegar aqui, 352 megas.
+
+87
+00:05:47.160 --> 00:05:55.080
+Então, se eu somar aqui o tamanho dessa lei aqui superior, 269 mais aqui o 76,
+
+88
+00:05:55.360 --> 00:06:00.860
+dá mais ou menos ali o total da minha imagem aqui com versão temperatura.
+
+89
+00:06:01.080 --> 00:06:02.460
+Então, são as duas camadas.
+
+90
+00:06:02.940 --> 00:06:04.420
+Então, vamos fazer o seguinte.
+
+91
+00:06:07.440 --> 00:06:13.980
+Eu vou vir aqui na já tem aqui o arquivo temporário já tenho tudo aqui e eu vou fazer agora o seguinte eu vou criar
+
+92
+00:06:13.980 --> 00:06:22.740
+lá no meu diretório raiz aquela aquele diretório overlay com o lower o upper o work e o merge
+
+93
+00:06:22.740 --> 00:06:26.080
+também mesma coisa que eu fiz antes lá atrás, quando eu trabalhei
+
+94
+00:06:26.080 --> 00:06:28.020
+com overlay puro aqui no Linux
+
+95
+00:06:28.020 --> 00:06:30.060
+eu vou fazer aqui também porque
+
+96
+00:06:30.060 --> 00:06:32.540
+eu vou fazer o mesmo procedimento
+
+97
+00:06:32.540 --> 00:06:34.340
+e executar de forma
+
+98
+00:06:34.340 --> 00:06:36.200
+isolada, utilizando o unshare
+
+99
+00:06:36.200 --> 00:06:38.560
+pra botar pra executar num namespace
+
+100
+00:06:38.560 --> 00:06:40.140
+diferente, então
+
+101
+00:06:40.140 --> 00:06:41.760
+eu venho aqui, mkd
+
+102
+00:06:41.760 --> 00:06:44.280
+vou botar aqui o menos p
+
+103
+00:06:44.280 --> 00:06:47.500
+eu tenho que colocar aqui como su, mkd, vou botar aqui o "-p", eu tenho que colocar aqui como sudo,
+
+104
+00:06:47.980 --> 00:06:56.320
+mkd, "-p", barra overlay, vou botar aqui o... opa, quase que eu fiz besteira.
+
+105
+00:06:56.320 --> 00:07:02.900
+Vou botar aqui o lower, aí eu vou copiar aqui, o comando, né, pra aproveitar aqui e não digitar tanto depois,
+
+106
+00:07:03.040 --> 00:07:04.540
+mas criei aqui o lower.
+
+107
+00:07:07.620 --> 00:07:25.580
+comando né aproveitar que não digitar tanto depois mas tem aqui o laura vou utilizar aqui e criar também o upper vou também utilizar aqui e criar o meu work utilizar também aqui para o meu é mesmo botar aqui merged, opa, merged, certo?
+
+108
+00:07:25.940 --> 00:07:29.920
+Então, agora, se eu for lá no diretório raiz,
+
+109
+00:07:30.340 --> 00:07:33.080
+depois eu vou lá, mas se eu listar aqui,
+
+110
+00:07:33.820 --> 00:07:39.120
+na barra overlay, eu tenho aqui os quatro diretórios, certo?
+
+111
+00:07:39.680 --> 00:07:42.980
+Legal, então já consegui criar os diretórios,
+
+112
+00:07:42.980 --> 00:07:43.960
+agora o que eu vou fazer?
+
+113
+00:07:44.120 --> 00:07:51.640
+Eu vou pegar os arquivos .tar aqui de cada layer e vou colocar ali no diretório correto.
+
+114
+00:07:52.040 --> 00:08:00.700
+Esse primeiro aqui, o D3, E6, B3, F07, paralelo, é a camada inferior, que é a imagem do Ubuntu.
+
+115
+00:08:00.820 --> 00:08:03.760
+Então, eu vou colocar no diretório lower.
+
+116
+00:08:04.220 --> 00:08:09.560
+Então, vamos lá eu vou utilizar o comando eu
+
+117
+00:08:09.560 --> 00:08:25.260
+vou botar aqui como sudo botar aqui tá menos opa xvf no caso ali o meu arquivo vai ser o d3d3 D3 parallel layer, certo? Ponto tá.
+
+118
+00:08:25.980 --> 00:08:32.340
+E vou colocar lá no barra overlay lower, certo?
+
+119
+00:08:32.800 --> 00:08:34.200
+Vou descompactar lá.
+
+120
+00:08:34.520 --> 00:08:36.220
+Beleza, descompactei lá.
+
+121
+00:08:36.740 --> 00:08:39.560
+E vou fazer agora a mesma coisa.
+
+122
+00:08:39.560 --> 00:08:46.920
+Vou botar aqui sudo tar menos xvf.
+
+123
+00:08:47.800 --> 00:08:50.900
+Agora eu vou no outro, que é o 8b4.
+
+124
+00:08:52.900 --> 00:08:54.520
+8b4, certo?
+
+125
+00:08:54.960 --> 00:08:56.260
+Layer.tar.
+
+126
+00:08:56.260 --> 00:09:00.180
+E agora eu vou colocar lá no meu overlay.
+
+127
+00:09:01.700 --> 00:09:03.640
+Deu ruim aqui no meu teclado?
+
+128
+00:09:15.460 --> 00:09:29.600
+Deu ruim aqui. Vamos lá, sudo tar-xgf 8b4 layer e aí "-c", barra overlay, aqui no caso vai ser o upper. Executo,o beleza descompactei aqui o file system também e agora
+
+129
+00:09:29.600 --> 00:09:41.000
+eu vou fazer o seguinte eu vou lá no meu diretório barra overlay certo vou verificar aqui o meu upper
+
+130
+00:09:41.000 --> 00:09:51.100
+ou melhor o meu lower primeiro tá aqui ó eu tenho o file system do Ubuntu, onde eu tenho aqui os principais diretórios do sistema operacional,
+
+131
+00:09:51.580 --> 00:10:06.120
+se eu der um ls aqui no upper, aí eu tenho lá o da minha aplicação, tenho o que eu adicionei ali na camada de leitura escrita do container, e depois criei a imagem, instalação do Node.js, subi lá minha aplicação, copiei
+
+132
+00:10:06.120 --> 00:10:07.900
+lá minha aplicação, tem que é necessário
+
+133
+00:10:07.900 --> 00:10:09.660
+pra rodar a aplicação. Então,
+
+134
+00:10:09.920 --> 00:10:11.880
+beleza, já tenho ali os dois
+
+135
+00:10:11.880 --> 00:10:13.920
+diretórios. Agora, eu vou fazer
+
+136
+00:10:13.920 --> 00:10:16.380
+o seguinte, eu vou montar esse diretório
+
+137
+00:10:16.380 --> 00:10:18.160
+utilizando o overlay
+
+138
+00:10:18.160 --> 00:10:20.340
+pra juntar esses dois caras.
+
+139
+00:10:20.480 --> 00:10:22.120
+Então, mesma coisa que a gente
+
+140
+00:10:22.120 --> 00:10:35.580
+fez antes. Vou utilizar aqui sudo mount, botar aqui o "-t", overlay, e aí eu vou passar os parâmetros, "-o", lower, dir,
+
+141
+00:10:36.420 --> 00:10:45.520
+aí eu vou colocar aqui o barra overlay, barra lower, depois eu vou botar aqui o upperDir
+
+142
+00:10:45.520 --> 00:10:47.980
+e aí eu vou especificar
+
+143
+00:10:47.980 --> 00:10:50.600
+o barra overlay
+
+144
+00:10:50.600 --> 00:10:51.600
+na
+
+145
+00:10:51.600 --> 00:10:54.060
+upper, certo?
+
+146
+00:10:54.480 --> 00:10:56.560
+aí agora eu vou especificar
+
+147
+00:10:56.560 --> 00:10:57.040
+o meu
+
+148
+00:10:57.040 --> 00:10:58.900
+workDir
+
+149
+00:10:58.900 --> 00:11:02.080
+meu workDir aqui também
+
+150
+00:11:02.080 --> 00:11:04.300
+e aí eu vou botar o overlay
+
+151
+00:11:04.300 --> 00:11:08.660
+barra work, certo?
+
+152
+00:11:08.660 --> 00:11:18.200
+E agora eu vou botar aqui o overlay e especificar lá o overlay barra merge, né?
+
+153
+00:11:19.000 --> 00:11:20.160
+Merge, é isso aí.
+
+154
+00:11:20.660 --> 00:11:23.320
+Executo, vamos lá, beleza.
+
+155
+00:11:22.320 --> 00:11:24.300
+executo, vamos lá beleza, então ele
+
+156
+00:11:24.300 --> 00:11:26.800
+fez aqui a criação
+
+157
+00:11:26.800 --> 00:11:28.860
+desse file system
+
+158
+00:11:28.860 --> 00:11:30.580
+aqui no merged, pegando aqui
+
+159
+00:11:30.580 --> 00:11:32.600
+o lower e o upper
+
+160
+00:11:32.600 --> 00:11:34.720
+juntando, então se eu
+
+161
+00:11:34.720 --> 00:11:36.620
+vir aqui agora em
+
+162
+00:11:36.620 --> 00:11:37.300
+merged
+
+163
+00:11:37.300 --> 00:11:40.500
+ele é um ls, tá lá, eu tenho
+
+164
+00:11:40.500 --> 00:11:42.020
+o file system completo
+
+165
+00:11:42.020 --> 00:11:44.460
+igualzinho que eu tenho lá
+
+166
+00:11:44.460 --> 00:11:48.900
+na imagem da minha aplicação lá do conversão temperatura.
+
+167
+00:11:48.900 --> 00:11:53.700
+Eu tenho aqui todo o file system necessário para executar a minha aplicação.
+
+168
+00:11:54.200 --> 00:12:11.180
+Então agora eu poderia vir aqui, executar um sudo, share, botar aqui para isolar só o pid, vou botar aqui para ele criar um fork do meu processo,
+
+169
+00:12:11.180 --> 00:12:30.140
+botar um mount proc, certo? mount proc, isso aí, e aí eu vou executar aqui o chroot, só que agora passando o overlay barra merged, certo? E aí eu executo,
+
+170
+00:12:30.140 --> 00:12:39.140
+bom, aconteceu alguma coisa aqui, então se eu vir aqui o hls, olha lá, eu estou executando novamente
+
+171
+00:12:39.140 --> 00:12:46.620
+o meu processo de forma isolada com meu file isolado, utilizando todo o conteúdo da imagem que eu acabei de criar.
+
+172
+00:12:46.740 --> 00:12:49.480
+Só que agora, fora do Docker.
+
+173
+00:12:49.700 --> 00:12:53.380
+Eu estou executando a minha imagem só com o Linux,
+
+174
+00:12:53.600 --> 00:12:56.260
+utilizando as tecnologias do Linux.
+
+175
+00:12:56.400 --> 00:12:59.040
+O overlay, o namespace.
+
+176
+00:12:59.200 --> 00:13:02.220
+Aqui eu não estou utilizando o cgroups, porque eu não vou limitar,
+
+177
+00:13:02.720 --> 00:13:03.840
+mas poderia também.
+
+178
+00:13:04.660 --> 00:13:06.000
+Assim como a gente fez antes.
+
+179
+00:13:06.320 --> 00:13:14.300
+Então, agora, se eu vir aqui, eu posso verificar aqui com o node v, eu tenho o node instalado,
+
+180
+00:13:14.800 --> 00:13:25.100
+se eu vir aqui em barra app e executar node server js, olha lá, olha só.
+
+181
+00:13:26.140 --> 00:13:26.540
+Executei aqui.
+
+182
+00:13:27.800 --> 00:13:28.220
+Ele não está funcionando. Por quê?
+
+183
+00:13:30.700 --> 00:13:32.120
+Porque ele diz que já tem a porta 8080 sendo usada.
+
+184
+00:13:32.240 --> 00:13:33.580
+Provavelmente, o que acontece?
+
+185
+00:13:34.260 --> 00:13:36.440
+Eu estou ali com o container ainda
+
+186
+00:13:36.440 --> 00:13:38.260
+em execução. Se eu verificar aqui,
+
+187
+00:13:38.360 --> 00:13:39.900
+docker container.js.
+
+188
+00:13:40.180 --> 00:13:42.780
+Como eu não fiz isolamento a nível de rede,
+
+189
+00:13:43.180 --> 00:13:44.280
+em inputs,
+
+190
+00:13:44.500 --> 00:13:48.340
+está utilizando aqui a porta da minha máquina local.
+
+191
+00:13:49.380 --> 00:13:51.440
+Então, ele não inicializou.
+
+192
+00:13:51.580 --> 00:13:56.500
+Se eu vir aqui, docker container rm-f, beleza?
+
+193
+00:13:57.060 --> 00:13:58.520
+Ele vai matar ali.
+
+194
+00:13:58.520 --> 00:14:01.420
+Se eu executar aqui agora, olha lá, funcionou.
+
+195
+00:14:01.980 --> 00:14:09.600
+Deixa eu abrir aqui a página se eu der um refresh agora eu tô rodando com
+
+196
+00:14:09.600 --> 00:14:17.880
+FSV desktop então a gente conseguiu aí e mais a fundo no conhecimento de imagem de compactar
+
+197
+00:14:17.880 --> 00:14:27.880
+imagem pegar o file system juntar aqui também utilizando o overlay e executando com o namespace o
+
+198
+00:14:27.880 --> 00:14:49.900
+eu posso voltar aqui legal saio aqui na beleza sair agora eu vou voltar aqui um sudo, vou dar aqui um unmount no overlay, no merged, certo?
+
+199
+00:14:50.260 --> 00:14:50.660
+Opa!
+
+200
+00:14:51.920 --> 00:14:53.340
+Ah não, é unmount.
+
+201
+00:14:54.340 --> 00:14:56.920
+Vou botar aqui o unmount, beleza.
+
+202
+00:14:56.920 --> 00:15:15.400
+E agora eu posso remover aqui o overlay, beleza. Ahdo, bonitão, executo aqui, ok, legal, vamos lá para o meu diretório raiz de novo,
+
+203
+00:15:15.620 --> 00:15:28.540
+vamos remover aqui o imagem temp, beleza, beleza, legal. Então, conseguimos rodar aqui o nosso processo também fora do Docker,
+
+204
+00:15:28.800 --> 00:15:31.080
+utilizando o file system da imagem.
+
+205
+00:15:31.220 --> 00:15:32.220
+Então, vamos em frente.
+

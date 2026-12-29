@@ -1,0 +1,1002 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.060
+Bom, então agora que você entendeu o OpenTracing e o Jager,
+
+2
+00:00:04.220 --> 00:00:08.700
+vamos ver isso na prática com uma aplicação que eu construí aqui de exemplo.
+
+3
+00:00:08.700 --> 00:00:12.720
+Deixa eu entrar aqui no GitHub da aplicação, certo?
+
+4
+00:00:13.360 --> 00:00:16.260
+Deixa eu entrar aqui no GitHub do Kubedev.
+
+5
+00:00:17.500 --> 00:00:22.040
+E eu tenho aqui, ó, esse projeto aqui que é o Tracing Exemplo,
+
+6
+00:00:22.260 --> 00:00:29.160
+onde, na verdade, eu tenho cinco microserviços. Galera, isso aqui é só uma demonstração.
+
+7
+00:00:30.140 --> 00:00:39.740
+Essa aplicação poderia ser um processo único, porque está relacionado à geração de pessoas randômicas, de cadastro de pessoas,
+
+8
+00:00:39.740 --> 00:00:48.260
+mas aqui eu quebrei, exagerei aqui nos contextos para criar vários microserviços e criar essas comunicações externas.
+
+9
+00:00:48.380 --> 00:00:54.060
+Então, eu vou vir aqui, vou pegar aqui, clonar o projeto, certo?
+
+10
+00:00:54.180 --> 00:01:00.220
+E abrir para a gente ver o que forma essa minha solução, certo?
+
+11
+00:01:00.820 --> 00:01:04.280
+Eu vou colocar o link desse projeto também aí embaixo.
+
+12
+00:01:05.340 --> 00:01:06.420
+Vamos abrir aqui.
+
+13
+00:01:07.620 --> 00:01:08.260
+Beleza.
+
+14
+00:01:08.660 --> 00:01:09.000
+Está aqui.
+
+15
+00:01:09.180 --> 00:01:10.980
+Deixa eu dar um zoom para ficar melhor.
+
+16
+00:01:11.420 --> 00:01:13.260
+Opa, dei um zoom demais.
+
+17
+00:01:14.100 --> 00:01:14.740
+Tranquilo.
+
+18
+00:01:15.580 --> 00:01:20.900
+Bom, então aqui, como eu falei, o objetivo dessa aplicação é um cadastro de pessoa.
+
+19
+00:01:21.120 --> 00:01:30.000
+Vai gerar randomicamente uma pessoa física e para gerar essa pessoa eu tenho aqui o gerador de documento,
+
+20
+00:01:30.640 --> 00:01:48.560
+que toda pessoa precisa de documentos, e esse gerador de documento vai entregar o
+
+21
+00:01:48.560 --> 00:01:55.660
+gerador de pessoa esses documentos eu tenho também aqui um gerador de nome toda pessoa tem um nome e
+
+22
+00:01:55.660 --> 00:02:06.980
+vai vai ser chamado pelo gerador de pessoa e vai retornar aí o nome e um sobrenome. Eu vou colocar o diagrama da solução agora na tela,
+
+23
+00:02:07.700 --> 00:02:09.520
+só para você entender o fluxo.
+
+24
+00:02:09.640 --> 00:02:12.120
+Então, eu tenho o gerador de pessoa,
+
+25
+00:02:12.580 --> 00:02:14.580
+chamando o gerador de documento,
+
+26
+00:02:14.660 --> 00:02:16.200
+que chama o gerador de CPF,
+
+27
+00:02:16.380 --> 00:02:17.800
+e o gerador de RG.
+
+28
+00:02:17.800 --> 00:02:22.240
+E também o gerador de pessoa chama o gerador de nome.
+
+29
+00:02:22.720 --> 00:02:27.280
+A comunicação vai ser exatamente essa.
+
+30
+00:02:27.580 --> 00:02:31.080
+Aqui está o código de implementação, deixa eu mostrar aqui.
+
+31
+00:02:31.620 --> 00:02:33.760
+Eu escrevi essas aplicações em Python,
+
+32
+00:02:33.760 --> 00:02:37.220
+mas poderiam ser aplicações com linguagens diferentes.
+
+33
+00:02:37.380 --> 00:02:39.920
+O gerador de CPF poderia ser em Go,
+
+34
+00:02:40.320 --> 00:02:45.140
+o documento poderia ser em .NET, aí vai de cada um.
+
+35
+00:02:45.840 --> 00:02:49.380
+Sugiro, inclusive, que você pegue esse exemplo aqui
+
+36
+00:02:49.380 --> 00:02:54.060
+e escreva na sua linguagem de programação implementando o OpenTracing.
+
+37
+00:02:54.180 --> 00:02:58.220
+Vai te ajudar muito a exercitar a implementação.
+
+38
+00:02:58.340 --> 00:03:03.460
+Se você não sabe programar de infraestrutura e simplesmente quer montar a solução rodando,
+
+39
+00:03:03.660 --> 00:03:11.280
+não tem problema, pode utilizar esse aqui sem problema nenhum. Mas entenda o uso do Tracing, isso que é o mais
+
+40
+00:03:11.280 --> 00:03:17.820
+importante e que vai te botar aí rumo à elite dos profissionais de TI. Então aqui ó, eu
+
+41
+00:03:17.820 --> 00:03:28.300
+tenho aqui ó, o meu projeto, certo? Eu utilizo, como ele é em Python, eu utilizo aqui as bibliotecas que existem para o Python,
+
+42
+00:03:28.420 --> 00:03:36.340
+o OpenTracing, e eu tenho também aqui, deixa eu tirar essa parte aqui, e eu tenho aqui também o uso do Flask,
+
+43
+00:03:36.340 --> 00:03:45.820
+que é o Microframework para aplicações web, certo? E o importante importante aqui é ver dois, deixa eu
+
+44
+00:03:45.820 --> 00:03:47.880
+diminuir aqui o zoom, vai ficar
+
+45
+00:03:47.880 --> 00:03:50.120
+melhor de ver, o importante é ver o seguinte
+
+46
+00:03:50.120 --> 00:03:51.940
+aqui, ó, o arquivo, esse arquivo de
+
+47
+00:03:51.940 --> 00:03:53.980
+tracing, onde eu tenho o uso
+
+48
+00:03:53.980 --> 00:03:55.800
+do Flask Open Tracing
+
+49
+00:03:55.800 --> 00:03:58.160
+que é uma ferramenta que utiliza o Open Tracing
+
+50
+00:03:58.160 --> 00:03:59.440
+junto com o Flask
+
+51
+00:03:59.440 --> 00:04:01.900
+e aqui, ó, eu cadastro
+
+52
+00:04:01.900 --> 00:04:03.940
+o meu IEG
+
+53
+00:04:03.940 --> 00:04:07.080
+gera aqui a comunicaçãoro o meu IEG, gero aqui a comunicação com o meu IEG,
+
+54
+00:04:07.600 --> 00:04:09.780
+gero uma instância aqui de tracing,
+
+55
+00:04:10.000 --> 00:04:13.900
+e aqui na aplicação eu tenho aqui o uso do tracing,
+
+56
+00:04:13.900 --> 00:04:19.860
+então esse carinha aqui faz com que toda chamada que vá para a rota raiz
+
+57
+00:04:19.860 --> 00:04:22.040
+já cadastre o tracing para mim.
+
+58
+00:04:22.220 --> 00:04:23.600
+Mas olha que interessante,
+
+59
+00:04:23.800 --> 00:04:26.180
+aqui em seguida eu estou utilizando
+
+60
+00:04:26.180 --> 00:04:36.740
+o spam eu tô criando um spam aqui tô adicionando elementos certo tô injetando aqui dados aqui no
+
+61
+00:04:36.740 --> 00:04:56.060
+meu no meu spam tá vendo tô chamando aqui a aplicação e aqui eu estou colocando os eventos que eu gerei, as tags que eu utilizei aqui.
+
+62
+00:04:57.060 --> 00:05:03.640
+Aí aqui eu chamo o gerador de nome, gerador de documento e aqui, olha que interessante também,
+
+63
+00:05:03.640 --> 00:05:06.000
+eu estou colocando aqui um evento de
+
+64
+00:05:06.000 --> 00:05:11.860
+log aqui ó log para incluir no evento do IEG então vou ter tag e vou ter log também
+
+65
+00:05:11.860 --> 00:05:17.680
+aqui nesse meu trace estou colocando aqui ó log de warning cadastrei aqui a pessoa
+
+66
+00:05:17.680 --> 00:05:25.460
+e aqui eu depois retorno no template aqui nos outros eu tenho a mesma coisa aqui eu tenho aqui
+
+67
+00:05:25.460 --> 00:05:31.380
+o meu IEG cadastrado
+
+68
+00:05:31.380 --> 00:05:33.060
+e aqui eu tenho a mesma coisa
+
+69
+00:05:33.060 --> 00:05:34.880
+aqui no caso eu tenho um array de pessoas
+
+70
+00:05:34.880 --> 00:05:36.400
+aqui eu jogo o randômico
+
+71
+00:05:36.400 --> 00:05:37.380
+certo?
+
+72
+00:05:37.520 --> 00:05:40.060
+então essa aqui é a implementação base
+
+73
+00:05:40.060 --> 00:05:42.440
+eu utilizo aqui os spans
+
+74
+00:05:42.440 --> 00:05:45.740
+e utilizo aqui também os logs.
+
+75
+00:05:46.280 --> 00:05:46.740
+Beleza?
+
+76
+00:05:47.200 --> 00:05:53.000
+Aqui, no caso, no projeto, eu já tenho um Docker Compose, onde eu tenho todos os projetos.
+
+77
+00:05:53.800 --> 00:05:54.480
+Certo?
+
+78
+00:05:54.540 --> 00:06:03.660
+Aqui onde eu crio o meu projeto aqui, compilando, criando a minha imagem em Docker, dinamicamente.
+
+79
+00:06:04.020 --> 00:06:07.440
+Tem as variáveis de ambiente e aqui embaixo
+
+80
+00:06:07.440 --> 00:06:14.960
+tem aqui o meu Jager também, aqui eu estou utilizando o All-in-One.
+
+81
+00:06:14.960 --> 00:06:19.940
+Certo? Então vamos dar uma olhada aqui nessa aplicação rodando e ver como ela vai funcionar
+
+82
+00:06:19.940 --> 00:06:25.200
+junto com o OpenTracing e o IEG.
+
+83
+00:06:25.200 --> 00:06:26.540
+Vamos lá.
+
+84
+00:06:27.500 --> 00:06:28.200
+Docker.
+
+85
+00:06:28.760 --> 00:06:31.080
+Deixa eu ver se estou aqui no diretório certo.
+
+86
+00:06:31.720 --> 00:06:31.980
+Estou.
+
+87
+00:06:32.520 --> 00:06:33.180
+Docker.
+
+88
+00:06:33.980 --> 00:06:34.820
+Compose.
+
+89
+00:06:35.160 --> 00:06:35.540
+Up.
+
+90
+00:06:36.300 --> 00:06:37.240
+Menos D.
+
+91
+00:06:37.980 --> 00:06:38.840
+Menos, menos.
+
+92
+00:06:39.280 --> 00:06:39.620
+Build.
+
+93
+00:06:42.160 --> 00:06:44.960
+Ele vai começar a construir aqui para mim.
+
+94
+00:06:45.280 --> 00:06:48.740
+Show de bola. e aí vai começar a construir aqui para mim
+
+95
+00:06:53.740 --> 00:06:55.720
+show de bola foi aqui aumentar aqui um pouquinho
+
+96
+00:07:09.840 --> 00:07:19.440
+o doc topar pode ser peste não tem problema e aqui ó então já tem aqui rodando o meu IEG o gerador de CPF de RG documento pessoa e o gerador de pessoa ah não esse aqui é do mesmo gerador de pessoa documento RG CPF e aqui embaixo o nome e
+
+97
+00:07:19.440 --> 00:07:27.660
+aqui o meu IEG beleza já tá aqui rodando vamos dar uma olhada nesses caras. Deixa eu só abrir aqui o meu
+
+98
+00:07:27.660 --> 00:07:49.760
+Compose para ver a aposta de cada um gerador de pessoa ver aqui ó local host 5000
+
+99
+00:07:51.600 --> 00:08:05.140
+tá lá ó gerou aqui uma pessoa telferreira cpf rg vou aqui de novo atualizo aqui a página ele vai gerar um outro nome
+
+100
+00:08:05.140 --> 00:08:05.640
+para mim
+
+101
+00:08:05.640 --> 00:08:08.960
+se você rodar ele
+
+102
+00:08:08.960 --> 00:08:10.860
+aí na sua máquina
+
+103
+00:08:10.860 --> 00:08:12.840
+ele vai demorar
+
+104
+00:08:12.840 --> 00:08:14.660
+um tempo, pode demorar muito
+
+105
+00:08:14.660 --> 00:08:16.240
+pode demorar um pouco, por quê?
+
+106
+00:08:16.360 --> 00:08:18.280
+porque em alguns serviços
+
+107
+00:08:18.280 --> 00:08:20.920
+é até interessante mostrar aqui
+
+108
+00:08:20.920 --> 00:08:23.140
+em alguns serviços
+
+109
+00:08:23.140 --> 00:08:24.760
+eu coloquei
+
+110
+00:08:24.760 --> 00:08:25.980
+cadê
+
+111
+00:08:25.980 --> 00:08:27.900
+não está aqui
+
+112
+00:08:27.900 --> 00:08:32.160
+aqui, eu coloquei
+
+113
+00:08:32.160 --> 00:08:33.840
+um sleep, para que?
+
+114
+00:08:34.000 --> 00:08:35.320
+para justamente
+
+115
+00:08:35.320 --> 00:08:37.840
+gerar um tempo aleatório para ir
+
+116
+00:08:37.840 --> 00:08:40.280
+dar um wait e simular alguma latência
+
+117
+00:08:40.280 --> 00:08:41.900
+entre os serviços, se eu não tivesse
+
+118
+00:08:41.900 --> 00:08:44.080
+isso aqui, ele ia ser imediato
+
+119
+00:08:44.080 --> 00:08:46.240
+não ia ter graça graça gente não ia ver
+
+120
+00:08:46.240 --> 00:08:52.360
+diferença de um preço para o outro mas aqui ó aqui inclusive já chegou outro para mim ó Cecília
+
+121
+00:08:52.360 --> 00:09:05.100
+Ribeiro eu viro aqui ó local host vamos dar uma olhada agora no IEG 16686 tem aqui o meu IEG, agora rodando e olha que interessante eu tenho agora
+
+122
+00:09:05.100 --> 00:09:07.940
+todos os meus serviços aqui
+
+123
+00:09:07.940 --> 00:09:09.420
+registrando
+
+124
+00:09:09.420 --> 00:09:11.980
+os traces, então se eu vir aqui
+
+125
+00:09:11.980 --> 00:09:13.940
+em gerador de pessoa
+
+126
+00:09:13.940 --> 00:09:16.020
+e buscar
+
+127
+00:09:16.020 --> 00:09:17.580
+aqui os meus traces, olha aqui
+
+128
+00:09:17.580 --> 00:09:20.400
+eu tenho as duas chamadas que eu fiz
+
+129
+00:09:20.400 --> 00:09:22.140
+e todas essas chamadas
+
+130
+00:09:22.140 --> 00:09:24.280
+tem aqui, 5 spans
+
+131
+00:09:24.280 --> 00:09:27.120
+e o interessante é que eu
+
+132
+00:09:27.120 --> 00:09:34.680
+consigo ver diminuir um pouquinho aqui ó eu consigo ver a linha do tempo certo
+
+133
+00:09:34.680 --> 00:09:40.400
+quanto tempo cada requisição chamou e se eu voltar aqui no outro
+
+134
+00:09:40.400 --> 00:09:46.820
+a deixa eu ver se eu esse que eu fiz Deixa eu ver aqui no primeiro Aqui, esse tem 178
+
+135
+00:09:46.820 --> 00:09:49.160
+Deixa eu dar uma olhada aqui no CPF
+
+136
+00:09:49.160 --> 00:09:51.100
+Esse aqui tem 731
+
+137
+00:09:51.100 --> 00:09:52.820
+Deixa eu voltar aqui nesse
+
+138
+00:09:52.820 --> 00:09:55.860
+Esse aqui tem 651
+
+139
+00:09:55.860 --> 00:09:56.920
+O tempo é diferente
+
+140
+00:09:56.920 --> 00:09:58.880
+O tempo que leva é diferente
+
+141
+00:09:58.880 --> 00:10:01.740
+E se você abrir aqui
+
+142
+00:10:01.740 --> 00:10:03.320
+Cada spam
+
+143
+00:10:03.320 --> 00:10:04.660
+Certo?
+
+144
+00:10:05.060 --> 00:10:06.420
+Eu vou voltar aquia, voltar aqui
+
+145
+00:10:06.420 --> 00:10:07.600
+Eu tenho as tags
+
+146
+00:10:07.600 --> 00:10:08.980
+Vendo?
+
+147
+00:10:09.100 --> 00:10:11.380
+Então, o que ele representa aqui?
+
+148
+00:10:11.900 --> 00:10:14.480
+Esse cara aqui inteiro é o trace
+
+149
+00:10:14.480 --> 00:10:15.840
+Certo?
+
+150
+00:10:15.840 --> 00:10:18.580
+Esse carinha aqui é o trace
+
+151
+00:10:18.580 --> 00:10:19.260
+Inteiro
+
+152
+00:10:19.260 --> 00:10:21.700
+Que isso aqui é todo o fluxo de chamada que eu fiz
+
+153
+00:10:21.700 --> 00:10:27.500
+E cada bloco desse aqui colorido esse marrom esse aqui meio
+
+154
+00:10:27.500 --> 00:10:34.400
+bege azul e laranja são os pães esse cara que representa o fluxo inteiro que é o gerador de
+
+155
+00:10:34.400 --> 00:10:49.920
+pessoa que não deixa também de ser um spam certo mas eu tenho aqui outros pães menores que estão dentro desse fluxo. Você vê que aqui o gerador de documento faz a chamada para o gerador de CPF
+
+156
+00:10:49.920 --> 00:10:53.460
+e faz a chamada depois para o gerador de RG.
+
+157
+00:10:53.940 --> 00:10:56.140
+Posso vir aqui, olhar no código.
+
+158
+00:10:56.360 --> 00:10:57.820
+Vamos dar uma olhada no código.
+
+159
+00:10:58.740 --> 00:11:00.120
+Gerador de documento.
+
+160
+00:11:00.440 --> 00:11:02.980
+Aqui eu tenho justamente a mesma coisa.
+
+161
+00:11:03.140 --> 00:11:07.780
+Chamada ao CPF, pego o resultado e chamo aqui o RG.
+
+162
+00:11:08.200 --> 00:11:13.700
+Poderia fazer essa chamada aqui simultaneamente, abrindo outras threads para fazer de forma paralela?
+
+163
+00:11:14.280 --> 00:11:16.260
+Poderia, poderia fazer isso também.
+
+164
+00:11:16.400 --> 00:11:21.160
+Inclusive, se você quiser testar isso, fazendo um paralelo, uma boa.
+
+165
+00:11:21.260 --> 00:11:25.840
+Você vai otimizar tempo aqui e você vai conseguir ver isso acontecendo,
+
+166
+00:11:25.940 --> 00:11:30.540
+porque você vai ver esse verde e esse laranja, um embaixo do outro,
+
+167
+00:11:31.000 --> 00:11:35.380
+mas assim, eles sendo executados de forma paralela.
+
+168
+00:11:35.500 --> 00:11:36.860
+É bem interessante ver isso aqui.
+
+169
+00:11:36.980 --> 00:11:44.060
+Inclusive, isso aqui é fundamental quando você quer entender o fluxo dos seus microserviços,
+
+170
+00:11:44.480 --> 00:11:47.180
+porque você consegue ter toda essa rastreabilidade.
+
+171
+00:11:47.560 --> 00:11:50.160
+E olha que interessante, eu tenho aqui o log,
+
+172
+00:11:50.480 --> 00:11:53.660
+o log, botando aqui o evento, em que momento aconteceu,
+
+173
+00:11:54.240 --> 00:11:56.800
+carregando os dados de CPF.
+
+174
+00:11:57.220 --> 00:12:01.040
+Aí ele chama o CPF, depois aqui, carregando os dados de RG.
+
+175
+00:12:01.160 --> 00:12:06.060
+Você vê que bate exatamente, ele me mostra em qual
+
+176
+00:12:06.060 --> 00:12:08.200
+linha do tempo isso aconteceu
+
+177
+00:12:08.200 --> 00:12:10.000
+789.81
+
+178
+00:12:11.160 --> 00:12:12.000
+milissegundos
+
+179
+00:12:12.000 --> 00:12:15.020
+aqui, 1.44
+
+180
+00:12:15.020 --> 00:12:15.800
+segundos
+
+181
+00:12:15.800 --> 00:12:17.880
+então, esse entendimento
+
+182
+00:12:17.880 --> 00:12:20.480
+do fluxo é importantíssimo
+
+183
+00:12:20.480 --> 00:12:22.360
+muito mais importante
+
+184
+00:12:22.360 --> 00:12:24.000
+do que simplesmente a ferramenta
+
+185
+00:12:24.000 --> 00:12:25.280
+porque a ferramenta
+
+186
+00:12:25.280 --> 00:12:31.820
+você vai seguir ali ver a documentação então tudo certo entender esse fluxo também é que vai
+
+187
+00:12:31.820 --> 00:12:36.980
+diferenciar você certo você tá vendo isso agora que você tá vendo todo o fluxo da aplicação
+
+188
+00:12:36.980 --> 00:12:48.520
+acontecendo nesse momento e como eu falei eu consigo aqui ó filtrar aqui deixa eu voltar aqui eu consigo filtrar aqui na busca
+
+189
+00:12:48.520 --> 00:13:00.040
+por exemplo eu quero ver deixa eu ver aqui o kind server o spam vou colocar aqui ó componente flash
+
+190
+00:13:00.040 --> 00:13:08.760
+se eu vir aqui botar componente igual a flash eu vou filtrar é claro é que os dois utilizam
+
+191
+00:13:08.760 --> 00:13:15.300
+flash aqui mas eu consigo filtrar pelas tags eu consigo ver aqui look back a quanto tempo
+
+192
+00:13:15.300 --> 00:13:29.900
+atrás aconteceu então quero ver o que aconteceu das duas últimas horas consigo colocar aqui tempo de duração o limite de resultados consigo filtrar aqui para visualizar
+
+193
+00:13:29.900 --> 00:13:36.440
+os dados posso fazer também uma comparação olha que interessante vem aqui eu pego esse ID aqui
+
+194
+00:13:36.440 --> 00:13:49.520
+e vou entrar aqui no compare vou abrir aqui esses dois e eu quero comparar, eu consigo colocar aqui o trace ID desse cara, consigo colocar o trace ID desse cara e fazer uma comparação
+
+195
+00:13:49.520 --> 00:13:57.400
+e consigo aqui ter uma comparação dos dois traces, certo?
+
+196
+00:13:57.560 --> 00:14:04.360
+aqui tem a duração de cada um, a hora que eles foram executados, quantos spans foram transitados
+
+197
+00:14:04.360 --> 00:14:07.700
+isso aqui também é bastante interessante.
+
+198
+00:14:08.380 --> 00:14:18.400
+E um outro ponto que, putz, esse cara aqui vai te dar uma visualização muito irada dos seus microserviços.
+
+199
+00:14:18.400 --> 00:14:24.380
+Você vai ter uma visualização mais clara do fluxo dos seus processos.
+
+200
+00:14:29.600 --> 00:14:48.680
+mais clara do fluxo dos seus processos. Você pode vir aqui em System Architecture e visualizar aqui você consegue ver as chamadas
+
+201
+00:14:48.680 --> 00:14:51.340
+eu bati no gerador de pessoa
+
+202
+00:14:51.340 --> 00:14:54.440
+o gerador de pessoa chamou o gerador de documento
+
+203
+00:14:54.440 --> 00:14:58.000
+que chamou aqui o gerador de CPF, de RG
+
+204
+00:14:58.000 --> 00:15:00.300
+e aqui o gerador de nome
+
+205
+00:15:00.300 --> 00:15:03.900
+então você consegue ver justamente a arquitetura
+
+206
+00:15:03.900 --> 00:15:06.020
+dos seus microserviços,
+
+207
+00:15:06.080 --> 00:15:12.340
+o fluxo de chamadas dos seus microserviços, baseado nos seus tracings.
+
+208
+00:15:13.100 --> 00:15:24.900
+E ainda tem aqui essa visualização que mostra não só o fluxo de chamadas dos seus microserviços,
+
+209
+00:15:26.460 --> 00:15:28.480
+mas também a quantidade de vezes que foi feita essa chamada dos seus microserviços mas também a quantidade de vezes que foi
+
+210
+00:15:28.480 --> 00:15:30.180
+feita essa chamada. Então se eu vir aqui
+
+211
+00:15:30.180 --> 00:15:31.600
+tem dois. Se eu vir aqui
+
+212
+00:15:31.600 --> 00:15:32.860
+e aumentar
+
+213
+00:15:32.860 --> 00:15:36.120
+deixa eu ver aqui
+
+214
+00:15:36.120 --> 00:15:37.000
+o que houve
+
+215
+00:15:37.000 --> 00:15:39.700
+ah foi
+
+216
+00:15:39.700 --> 00:15:42.340
+aqui se eu der um
+
+217
+00:15:42.340 --> 00:15:42.940
+refresh
+
+218
+00:15:42.940 --> 00:15:48.240
+agora. Olha que interessante deu algum problema que
+
+219
+00:15:48.240 --> 00:15:53.000
+no gerador de nome aqui ó ele foi quatro vezes aqui no nome
+
+220
+00:15:53.000 --> 00:15:58.280
+depois ele não foi de documento que me deu aquele erro 500 e cara beleza não
+
+221
+00:15:58.280 --> 00:16:05.140
+tem problema a gente vai ver inclusive aqui olha olha que legal. Se eu voltar aqui e chamar,
+
+222
+00:16:05.780 --> 00:16:08.900
+olha aqui, eu tenho aqui um trace que gerou erro,
+
+223
+00:16:09.200 --> 00:16:11.700
+e eu consigo visualizar onde foi o erro.
+
+224
+00:16:12.140 --> 00:16:14.280
+Bateu no nome, então, putz,
+
+225
+00:16:14.280 --> 00:16:18.040
+deu algum problema aqui no gerador de nome.
+
+226
+00:16:18.540 --> 00:16:19.600
+Aqui, deu um erro.
+
+227
+00:16:20.220 --> 00:16:22.040
+Lisk index out of range.
+
+228
+00:16:22.560 --> 00:16:28.100
+Olha que interessante, eu tenho aqui um problema naquele
+
+229
+00:16:28.100 --> 00:16:35.800
+Array lá que eu criei tem alguma cagada aqui no código e aqui ó tem alguma cagada aqui no
+
+230
+00:16:35.800 --> 00:16:47.000
+código na hora de pegar esses Arrays que gerou exceção aqui mas olha eu consegui visualizar isso exatamente utilizando o IEG
+
+231
+00:16:47.000 --> 00:16:54.760
+certo? tá aqui ó e ele não continua o fluxo mas eu consigo visualizar aqui ó
+
+232
+00:16:54.760 --> 00:17:00.760
+vendo os erros se eu vir aqui ó e comparar esse cara
+
+233
+00:17:00.760 --> 00:17:09.720
+vamos comparar esses dois aqui vamos ver aqui ó vou pegar esse ID
+
+234
+00:17:09.720 --> 00:17:14.800
+vou botar ele aqui
+
+235
+00:17:14.800 --> 00:17:29.880
+beleza aqui também certo olha lá ele mostra a comparação aqui tem uma chamada a mais esse aqui não certo então aqui putz deu
+
+236
+00:17:29.880 --> 00:17:37.940
+erro aqui na hora sensacional ainda bem que eu deixei esse código aqui nem vou corrigir para
+
+237
+00:17:37.940 --> 00:17:49.840
+vocês terem essa rastreabilidade também certo então dá para ter essa visão voltando aqui em system architecture aqui ó ele mostra
+
+238
+00:17:49.840 --> 00:17:56.680
+teve quatro chamadas ao nome três chamadas ao gerador de documento aqui do CPF também
+
+239
+00:17:56.680 --> 00:18:06.260
+quem aí já viu o QIALI que é uma ferramenta que é utilizada junto com o Istio, como o Service Mesh, já viu algo parecido.
+
+240
+00:18:06.380 --> 00:18:09.260
+Claro que o QIALI te dá muito mais coisas,
+
+241
+00:18:09.480 --> 00:18:13.620
+porque ele também dá tráfego, dá o tempo,
+
+242
+00:18:14.160 --> 00:18:15.720
+ele é bem mais completo.
+
+243
+00:18:16.200 --> 00:18:19.720
+Mas você não precisa ter Istio,
+
+244
+00:18:19.780 --> 00:18:22.900
+não precisa ter QIALI para ter tracing,
+
+245
+00:18:23.060 --> 00:18:27.380
+para ter observabilidade na sua solução e nas suas aplicações.
+
+246
+00:18:27.380 --> 00:18:35.380
+Olha, isso aqui já ajuda muito você a enxergar o fluxo da sua aplicação e até o fluxo da sua arquitetura.
+
+247
+00:18:36.540 --> 00:18:44.900
+Então agora é o seguinte, eu mostrei aqui essa aplicação rodando no Docker Compose da forma mais simples, rodando aqui local.
+
+248
+00:18:47.000 --> 00:18:54.220
+aplicação rodando no docker-compose da forma mais simples rodando aqui local eu quero você montando agora essa mesma solução no ambiente kubernetes você vai pegar o Jager vai fazer
+
+249
+00:18:54.220 --> 00:19:02.020
+instalação do Jager sem all-in-one você vai utilizar Cassandra Elasticsearch como você viu aqui na instalação
+
+250
+00:19:02.020 --> 00:19:09.280
+com o Helm e pegar essa aplicação e botar no ambiente kubernetes me mostra na comunidade que eu
+

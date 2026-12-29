@@ -252,3 +252,55 @@ Nenhuma aula com foco neste tema.
 - [Airlines: Transform e Load](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a09-airlines-transform-e-load.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 15:20, 3 menções
 - [Primeira DAG com BashOperator](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m02-dags-e-operadores/da19-m02-a01-primeira-dag-com-bashoperator.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 19:24, 4 menções
 - [AircraftTypes: Extract e Paginação](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a02-aircrafttypes-extract-e-paginacao.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 23:21, 1 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 657 aulas
+
+**Comece por estas:**
+
+- [Arquitetura do Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a10-arquitetura-do-docker.md) — Docker 2.0, 06:42, 77 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a01-introducao.md) — Kubernetes 2.0 - Aplicações, 01:55, 15 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m29-docker-api-e-docker-sdk/dp05-m29-a01-introducao.md) — Docker 2.0, 06:16, 47 menções
+- [Docker Info](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a02-docker-info.md) — Docker 2.0, 03:03, 23 menções
+- [Instalação no Kubernetes](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m02-instalacao/dp09-m02-a02-instalacao-no-kubernetes.md) — Métricas e monitoramento com Prometheus, 23:52, 289 menções
+- [Docker descontinuado, e agora?](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a03-docker-descontinuado-e-agora.md) — Kubernetes, 05:07, 31 menções
+- [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a02-arquitetura-do-kubernetes.md) — Kubernetes, 04:01, 24 menções
+- [Docker in Docker com o docker.sock](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a02-docker-in-docker-com-o-docker-sock.md) — Docker 2.0, 04:06, 25 menções
+
+**Também falam do tema:**
+
+- [Introdução](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m04-utilizando-kubernetes-as-a-service/dp15-m04-a01-introducao.md) — Kubernetes, 01:10, 12 menções
+- [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 02:09, 12 menções
+- [O que é o EKS ?](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m12-elastic-kubernetes-service/dp14-m12-a02-o-que-e-o-eks.md) — DevOps na AWS, 03:42, 22 menções
+- [Docker inspect](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a05-docker-inspect.md) — Docker 2.0, 04:10, 19 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a01-introducao.md) — Docker 2.0, 04:44, 25 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a01-introducao.md) — Kubernetes 2.0 - Administração, 01:56, 15 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a01-introducao.md) — Docker 2.0, 05:26, 26 menções
+- [Docker in Docker com DinD na prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a05-docker-in-docker-com-dind-na-pratica.md) — Docker 2.0, 08:19, 39 menções
+- [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 05:02, 25 menções
+- [A evolução do docker compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a02-a-evolucao-do-docker-compose.md) — Docker 2.0, 05:58, 27 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a01-introducao.md) — Kubernetes 2.0 - Aplicações, 02:10, 12 menções
+- [MicroK8S](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m03-kubernetes-no-seu-ambiente-local/dp15-m03-a06-microk8s.md) — Kubernetes, 14:24, 26 menções
+- [Visual Studio Code](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m02-montando-o-seu-primeiro-ambiente/dp06-m02-a06-visual-studio-code.md) — Kubernetes 2.0 - Aplicações, 01:54, 9 menções
+- [Flexibilidade e Interfaces do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a07-flexibilidade-e-interfaces-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 06:34, 25 menções
+- [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a06-arquitetura-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 11:30, 42 menções
+- [Projetos Open Source do Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a12-projetos-open-source-do-docker.md) — Docker 2.0, 05:26, 21 menções
+- [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 06:04, 22 menções
+- [Docker Restart - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a02-docker-restart-introducao.md) — Docker 2.0, 04:53, 19 menções
+- [O que é e como funciona o Kubernetes HA?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a08-o-que-e-e-como-funciona-o-kubernetes-ha.md) — Kubernetes 2.0 - Aplicações, 02:57, 12 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m06-azure-kubernetes-service/dp17-m06-a01-introducao.md) — DevOps no Azure, 01:02, 8 menções
+- [Instalando o Multipass e MicroK8S](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m03-kubernetes-no-seu-ambiente-local/dp15-m03-a02-instalando-o-multipass-e-microk8s.md) — Kubernetes, 01:03, 8 menções
+- [E no Mac, como faço ?](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m02-instalacao-do-docker/dp05-m02-a07-e-no-mac-como-faco.md) — Docker 2.0, 01:56, 8 menções
+- [Nosso projeto rodando em container e criando containers](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a06-nosso-projeto-rodando-em-container-e-criando.md) — Docker 2.0, 07:12, 27 menções
+- [Kubeadm - Iniciando o Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a06-kubeadm-iniciando-o-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 07:16, 31 menções
+- [Docker Volume](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a06-docker-volume.md) — Docker 2.0, 08:28, 31 menções
+- [Formas de criar um Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a09-formas-de-criar-um-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 10:50, 38 menções
+- [Docker Restart - unless-stopped](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a04-docker-restart-unless-stopped.md) — Docker 2.0, 05:22, 15 menções
+- [Acessando a API do Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m29-docker-api-e-docker-sdk/dp05-m29-a02-acessando-a-api-do-docker.md) — Docker 2.0, 15:09, 53 menções
+- [Arquitetura do Docker mais a fundo](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a11-arquitetura-do-docker-mais-a-fundo.md) — Docker 2.0, 17:28, 54 menções
+- [Autenticando e Subindo a Imagem Docker](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m04-azure-container-registry/dp17-m04-a04-autenticando-e-subindo-a-imagem-docker.md) — DevOps no Azure, 08:29, 29 menções
+- [Bind Mount no Windows](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a04-bind-mount-no-windows.md) — Docker 2.0, 02:56, 10 menções
+- [Principais comandos com imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a15-principais-comandos-com-imagem.md) — Docker 2.0, 05:41, 20 menções
+
+Mais 617 aulas: use a busca.

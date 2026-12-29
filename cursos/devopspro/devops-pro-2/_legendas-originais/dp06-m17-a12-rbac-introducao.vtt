@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.780
+A gente já viu bastante sobre segurança aqui com o Kubernetes.
+
+2
+00:00:03.040 --> 00:00:08.380
+Vimos sobre Security Context, onde eu consigo especificar o usuário e grupo de usuário
+
+3
+00:00:08.380 --> 00:00:13.080
+que vai executar ali no container, capa bits, acesso privilegiado e por aí vai.
+
+4
+00:00:13.440 --> 00:00:16.700
+Vimos como funciona a criação de um usuário no cluster Kubernetes,
+
+5
+00:00:17.200 --> 00:00:24.260
+como criar um CSA account para executar a sua aplicação com permissões de acesso ao cluster Kubernetes.
+
+6
+00:00:24.280 --> 00:00:24.740
+a sua aplicação com permissões de acesso ao cluster Kubernetes.
+
+7
+00:00:30.200 --> 00:00:30.340
+Mas, em tudo isso, além da criação desses usuários do Service Account,
+
+8
+00:00:33.700 --> 00:00:33.980
+eu preciso também especificar os controles de acesso.
+
+9
+00:00:37.260 --> 00:00:37.460
+O que esse Service Account vai ter acesso no Kubernetes?
+
+10
+00:00:40.680 --> 00:00:48.320
+O que esse usuário vai ter acesso ao Kubernetes? É aí que entra o RBAC o whole based access control o controle de acesso
+
+11
+00:00:48.320 --> 00:00:55.580
+que eu vou dar para cada um desses meus elementos usuário e service account então quando eu
+
+12
+00:00:55.580 --> 00:01:02.600
+vou criar um usuário ou usuário de um processo eu vou utilizar o user ou o service account
+
+13
+00:01:02.600 --> 00:01:05.880
+quando eu vou definir as permissões de acesso
+
+14
+00:01:05.880 --> 00:01:12.840
+nessa que ele cara tem a autorização de executar algo no meu curso barat entra o
+
+15
+00:01:12.840 --> 00:01:18.000
+r bac e quando a gente fala do r bac eu tenho alguns elementos alguns
+
+16
+00:01:18.000 --> 00:01:27.420
+objetos que estão envolvidos nele eu tenho a roli o cluster role, eu tenho o role bind e tenho o cluster role bind.
+
+17
+00:01:27.560 --> 00:01:31.040
+Vamos começar pelo role e pelo cluster role.
+
+18
+00:01:31.280 --> 00:01:37.360
+O role e o cluster role, eles vão ter ali justamente as regras de acesso.
+
+19
+00:01:37.560 --> 00:01:39.480
+Você vai criar regras de acesso.
+
+20
+00:01:40.060 --> 00:01:46.680
+Através da role, você vai falar, cara, quem tiver acesso a essa role vai poder listar meus pods,
+
+21
+00:01:46.680 --> 00:01:54.060
+vai poder criar deployments, vai poder alterar os meus deployments ou meus services e por aí vai.
+
+22
+00:01:54.200 --> 00:01:58.180
+Na role, você vai criar as regras de acesso ao objeto.
+
+23
+00:01:58.640 --> 00:02:03.060
+E na role, você vai criar essas regras especificando o namespace.
+
+24
+00:02:04.860 --> 00:02:11.700
+criar essas regras especificando o namespace. Então quando a gente fala em permissões de acesso a objetos do Kubernetes pelo namespace, no
+
+25
+00:02:11.700 --> 00:02:18.060
+escopo do namespace, a gente vai criar uma role. A role cria permissões de
+
+26
+00:02:18.060 --> 00:02:25.640
+acesso aos objetos do Kubernetes baseado em namespace. Quando a gente fala em cluster role, a
+
+27
+00:02:25.640 --> 00:02:29.660
+cluster role ele tá vinculado ao cluster Kubernetes inteiro.
+
+28
+00:02:29.660 --> 00:02:33.560
+Então, quando eu quero determinar acesso a objetos
+
+29
+00:02:33.560 --> 00:02:37.760
+através de um namespace, você vai criar a role. Quando você
+
+30
+00:02:37.760 --> 00:02:41.180
+quiser botar o scope inteiro do cluster Kubernetes, você vai
+
+31
+00:02:41.180 --> 00:02:45.600
+utilizar o cluster role. E tanto a role quanto cluster role, você vai utilizar o Cluster Holog. E tanto a Holog quanto o Cluster Holog,
+
+32
+00:02:45.680 --> 00:02:48.500
+você vai ter que especificar alguns elementos
+
+33
+00:02:48.500 --> 00:02:51.100
+que eu até anotei aqui para falar todos para você,
+
+34
+00:02:51.220 --> 00:02:52.240
+para eu não esquecer.
+
+35
+00:02:52.400 --> 00:02:56.040
+A cabecinha é meio de vento, de vez em quando eu esqueço.
+
+36
+00:02:56.760 --> 00:02:58.800
+Mas para você entender direitinho,
+
+37
+00:02:59.120 --> 00:03:00.660
+o que você vai especificar?
+
+38
+00:03:00.760 --> 00:03:06.180
+Primeira coisa, você vai especificar o API Group. Lembra que eu falei lá, na hora de criar
+
+39
+00:03:06.180 --> 00:03:07.960
+o manifesto, eu tenho que sempre colocar o
+
+40
+00:03:07.960 --> 00:03:10.040
+API Version, colocar o grupo de
+
+41
+00:03:10.040 --> 00:03:11.560
+API que a gente vai acessar?
+
+42
+00:03:11.880 --> 00:03:13.860
+Exatamente. Quando você cria uma role,
+
+43
+00:03:13.980 --> 00:03:15.920
+quando você vai criar uma regra de acesso a um
+
+44
+00:03:15.920 --> 00:03:18.000
+objeto, você tem que especificar qual
+
+45
+00:03:18.000 --> 00:03:19.980
+vai ser o grupo de API que
+
+46
+00:03:19.980 --> 00:03:22.240
+essa role vai abranger,
+
+47
+00:03:22.240 --> 00:03:25.280
+que você vai trabalhar.
+
+48
+00:03:25.540 --> 00:03:31.980
+Porque, lembrando, que de novo eu posso ter o mesmo objeto em grupos de APIs diferentes,
+
+49
+00:03:32.100 --> 00:03:37.140
+porque eu posso estar trabalhando com o objeto em versão beta e trabalhando com o objeto
+
+50
+00:03:37.140 --> 00:03:38.460
+em versão final.
+
+51
+00:03:38.460 --> 00:03:43.500
+Então, é importante você especificar o grupo de API que você vai utilizar naquele
+
+52
+00:03:43.500 --> 00:03:44.060
+momento.
+
+53
+00:03:44.320 --> 00:03:45.100
+Outro ponto importante, você tem que colocar o resource, qual o de API que você vai utilizar naquele momento. Outro ponto
+
+54
+00:03:45.100 --> 00:03:49.220
+importante, você tem que colocar o resource, qual o recurso que você vai dar
+
+55
+00:03:49.220 --> 00:03:55.340
+permissão de acesso, criação e atualização. E eu tenho aqui, aí é o mais
+
+56
+00:03:55.340 --> 00:04:00.540
+complexo, que são os verbos. Qual é o tipo de acesso que você vai estar dando a um
+
+57
+00:04:00.540 --> 00:04:09.320
+objeto? E aí, eu anotei todos aqui para não esquecer, você vai ter aqui o acesso de lista, onde você consegue listar os objetos.
+
+58
+00:04:09.320 --> 00:04:14.200
+Quando você consegue dar lá um kubectl get tipo do objeto,
+
+59
+00:04:14.340 --> 00:04:17.660
+pois é, a permissão vai estar envolvida nesse verbo de list.
+
+60
+00:04:18.320 --> 00:04:23.400
+Tenho também o verbo get, onde você consegue dar a informação
+
+61
+00:04:23.400 --> 00:04:27.040
+de descrição daquele objeto.
+
+62
+00:04:27.140 --> 00:04:33.180
+Quando você vai executar um DESCRIBE ou até um GET, você tem que ter acesso ao verbo GET.
+
+63
+00:04:33.740 --> 00:04:39.640
+Então, quando você quer dar um acesso somente à leitura, você vai liberar o LIST e o GET.
+
+64
+00:04:40.140 --> 00:04:47.120
+Além disso, também tem o watch. O watch você consegue não só listar e visualizar um objeto,
+
+65
+00:04:47.260 --> 00:04:51.120
+mas você consegue visualizar ele em tempo real.
+
+66
+00:04:51.280 --> 00:04:54.800
+Você consegue executar um kubectl com um watch,
+
+67
+00:04:54.980 --> 00:05:00.280
+com um parâmetro watch, para você visualizar aquilo em tempo real.
+
+68
+00:05:00.440 --> 00:05:03.540
+Então, você precisa ter acesso a esse verbo também.
+
+69
+00:05:04.360 --> 00:05:08.480
+Além disso, eu tenho o verbo de create, que aí é para criar o objeto.
+
+70
+00:05:08.820 --> 00:05:13.380
+Eu tenho o update para poder atualizar, fazer alterações no objeto.
+
+71
+00:05:13.720 --> 00:05:19.980
+Eu tenho o patch, onde eu consigo incluir características em um objeto já existente.
+
+72
+00:05:20.200 --> 00:05:22.740
+É diferente do update que eu estou incluindo.
+
+73
+00:05:23.280 --> 00:05:26.460
+E eu tenho o delete, que vai excluir um objeto.
+
+74
+00:05:26.660 --> 00:05:30.560
+Então, quando você vai criar uma role ou um cluster role,
+
+75
+00:05:30.880 --> 00:05:34.480
+você vai especificar todos esses atributos de permissão.
+
+76
+00:05:34.800 --> 00:05:37.440
+O API group para especificar qual é o grupo de API
+
+77
+00:05:37.440 --> 00:05:39.360
+que você vai estar trabalhando naquele momento,
+
+78
+00:05:39.740 --> 00:05:42.260
+quais são os recursos que você vai dar permissão
+
+79
+00:05:42.260 --> 00:05:44.900
+e os verbos, quais são os tipos de acesso
+
+80
+00:05:44.900 --> 00:05:49.300
+que você vai dar àqueleão e os verbos quais são os tipos de acesso que você vai dar aquele objeto naquele grupo de api e um ponto também legal
+
+81
+00:05:49.300 --> 00:05:53.680
+importante aqui é que você pode especificar também o ressus e nem você
+
+82
+00:05:53.680 --> 00:06:00.880
+pode dar permissão a um objeto específico não só um tipo de objeto mas
+
+83
+00:06:00.880 --> 00:06:06.240
+um objeto específico então posso falar cara eu quero que o usuário
+
+84
+00:06:06.240 --> 00:06:14.040
+ou o cfc account ele tenha permissão de leitura ao meu deployment da minha
+
+85
+00:06:14.040 --> 00:06:19.320
+aplicação webcaller cara você consegue fazer isso especificando direto pelo
+
+86
+00:06:19.320 --> 00:06:24.780
+resource name colocando o nome lá do recurso certo então muito importante
+
+87
+00:06:24.780 --> 00:06:27.460
+você entender a função do role e do cluster role.
+
+88
+00:06:27.560 --> 00:06:34.180
+Você vai ter as regras de acesso que um usuário ou um service account vai ter.
+
+89
+00:06:34.660 --> 00:06:35.420
+Bom, legal.
+
+90
+00:06:35.620 --> 00:06:39.280
+E aí você tem essas regras, você tem o usuário, você tem o service account.
+
+91
+00:06:39.380 --> 00:06:40.360
+Como é que eu vinculo?
+
+92
+00:06:40.500 --> 00:06:43.020
+Como é que eu faço esse bind?
+
+93
+00:06:43.020 --> 00:06:48.260
+Como é que eu colo essas roles no meu service account ou no meu user.
+
+94
+00:06:48.540 --> 00:06:52.540
+É aí que entra o role bind e o cluster role bind.
+
+95
+00:06:52.960 --> 00:07:09.880
+O role bind vai ser utilizado para você vincular uma role em um usuário, um service account ou um grupo de usuário. E o cluster role bind vai ser utilizado para você vincular um cluster role em um usuário,
+
+96
+00:07:10.040 --> 00:07:12.080
+um service account ou um grupo de usuário.
+
+97
+00:07:12.080 --> 00:07:15.540
+Aqui a gente vai ver como utilizar com o service account,
+
+98
+00:07:15.740 --> 00:07:23.380
+mas no Kubernetes Administração você vai ver como fazer isso utilizando o user e também o grupo de usuário.
+
+99
+00:07:23.540 --> 00:07:23.860
+Fechou?
+
+100
+00:07:24.160 --> 00:07:27.140
+Então, esses conceitos são importantes que você tenha em mente.
+
+101
+00:07:27.140 --> 00:07:29.520
+Para você entender como você vai montar essa permissão.
+
+102
+00:07:29.820 --> 00:07:33.600
+É claro que o próximo vídeo que a gente vai fazer na prática vai ficar muito mais claro.
+
+103
+00:07:33.860 --> 00:07:38.640
+Mas é importante você entender os papéis de cada objeto.
+
+104
+00:07:38.960 --> 00:07:41.560
+E o que você precisa definir em cada um deles.
+
+105
+00:07:41.760 --> 00:07:42.000
+Certo?
+
+106
+00:07:42.380 --> 00:07:46.120
+Então, agora que a gente já falou sobre essa estrutura,
+
+107
+00:07:46.320 --> 00:07:48.140
+vamos para a prática fazer isso aqui
+
+108
+00:07:48.140 --> 00:07:50.040
+utilizando os manifestos
+
+109
+00:07:50.040 --> 00:07:52.520
+e eu tenho aqui um exemplo iradíssimo
+
+110
+00:07:52.520 --> 00:07:54.040
+que eu tenho certeza
+
+111
+00:07:54.040 --> 00:07:54.900
+que você vai curtir.
+

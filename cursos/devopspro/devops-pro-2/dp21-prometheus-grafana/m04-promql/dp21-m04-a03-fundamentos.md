@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Prometheus & Grafana"
+modulo: "PromQL"
+aula: 3
+titulo: "Fundamentos"
+duracao: "08:24"
+status: transcrita
+conteudo_id: 1380
+video_id: "17ce3b0f-e01c-480e-9ada-c0dfab59327b"
+temas: []
+---
+
+# Fundamentos
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Prometheus & Grafana](../dp21-prometheus-grafana.md) › [PromQL](dp21-m04-promql.md)
+
+← [Introdução](../m04-promql/dp21-m04-a02-introducao.md) · [Primeiros Passos](../m04-promql/dp21-m04-a04-primeiros-passos.md) →
+
+## Transcrição
+
+**[00:00]** Bom, então vamos começar aqui falando sobre o PromQR. O PromQR é a linguagem utilizada para consultar as métricas no Prometheus. Se você vai utilizar a API para consultar as suas métricas no Prometheus, se você vai utilizar ali o próprio painel do Prometheus ou o Grafana, não importa, você vai utilizar o PromQR. E aí você pode estar pensando, pô, Fabrício, mas por que utilizar uma linguagem específica do Prometheus? Por que não utilizar um SQL da vida? O SQL tem uma estrutura de linguagem de consulta para trabalhar com tabelas. Você vai consultar as tabelas, as informações, fazer join e tudo mais, mas ele tem um propósito diferente. O PROMQL vai trabalhar baseado em métrica e também em linha do tempo, já que quando nós vamos coletar as nossas métricas, nós armazenamos baseado também em linha do tempo. Então ele vai ter funcionalidades diferentes do SQL. Ele vai trabalhar com a consulta de métricas, com as funções baseadas em métricas e também com agregações de dados baseado em linha do tempo.
+
+**[01:09]** E você vai utilizar o PromQL sempre que você quiser consultar as suas métricas. Então, troubleshoot para você verificar o que está acontecendo, detectar a causa raiz de um problema, especificar alertas no Prometheus, você vai utilizar o PromQL para construir as consultas e criar criar as regras de envio de alertas para criação de dashboards e integração com API. De cara sim, o Promcary parece difícil, mas você vai ver aqui que é simples você trabalhar com ele, certo? A estrutura, a anatomia do Promcary é definida com alguns elementos. Eu vou mostrar tudo aqui pra você, mas não precisa gravar tudo de uma vez. A gente vai andar aqui, a gente vai navegar e ver como tudo isso funciona. A primeira coisa que você vai ter aqui no Prom Care, deixa eu compartilhar aqui a minha tela, é o metric selector.
+
+**[02:07]** Certo? É o seletor da métrica. É o nome da métrica que você vai trabalhar. Então, toda vez que você vai consultar uma métrica no Prometheus, você vai colocar o nome dessa métrica que você vai trabalhar. Depois aqui do MetricSelector, entre chaves aqui, eu vou ter o meu LabelSelector. O Label Selector são os seletores, são os filtros que eu vou utilizar ali para obter a minha métrica. Então, por exemplo, digamos que eu estou consultando ali a quantidade de requisições de uma aplicação. Putz, eu quero saber a quantidade de requisições que estão tendo ali na minha aplicação mas de um determinado HTTP status. Eu quero as consultas que estão retornando com sucesso. Então eu vou filtrar com HTTP status 200 e aí isso tudo vai estar no label selector. Eu vou selecionar as métricas baseadas no HTTP status 200 utilizando o label selector. Eu tenho também um outro componente que é o Range Selector, para obter amostragens de dados na minha linha do tempo, para conseguir ter amostra dos meus dados de métricas, para pegar aqui um range de valores. Então, esse cara vai estar aqui entre colchetes e vai estar aqui com o dado de tempo. Ele vai obter as amostras de métricas baseadas nesse tempo que vai estar aqui, certo? Além disso, eu vou ter também as funções que eu vou chamar aqui para manipular essas informações, então eu posso ter também as funções aqui sendo invocadas, certo? Fabrício, está muito complexo você mostrar isso tudo de uma vez. Calma, a gente vai indo aqui em cada um, vendo como cada um vai funcionar, mas é importante você ver essa
+
+**[04:05]** anatomia inicial, onde eu tenho o metric selector que vai ser o nome da minha métrica, eu vou ter o label selector que vai fazer o filtro, eu vou ter aqui também a seleção de tempo com range selector e eu vou ter aqui também as funções. Calma que tem mais coisa, mas eu quero que você entenda essa estrutura inicial. Agora a gente vai aqui um a um vendo a estrutura base e aí a gente vai chegar nesse nível de complexidade aqui. Mas antes é importante também a gente ter aqui as nossas métricas para trabalhar a gente obter aqui algumas métricas então vamos fazer o seguinte eu vou abrir aqui o meu código que vai estar disponível aí para você aqui no caso eu já tenho um manifesto para fazer o deploy da nossa aplicação aqui de exemplo, inclusive utilizando aqui o Postgre, utilizando aqui também o Sidecar, coletando as métricas do Postgre, e eu vou fazer o deploy desse cara aqui. Nesse momento, eu estou utilizando aqui um cluster Kubernetes que está rodando na DigitalOcean, utilizando um cluster Kubernetes gerenciado. Pô, Fabrício, eu posso utilizar o KIND? Posso utilizar o K3D na minha máquina para montar esse ambiente? Pode, sem problema nenhum. É só você fazer aqui o mesmo procedimento, criar o cluster Kubernetes, fazer a instalação do Prometheus que você já viu anteriormente nas outras aulas e botar tudo rodando e utilizar aqui Nesse cenário, no caso aqui eu tenho o kubectl get all, vem aqui ó a minha aplicação já tá rodando aqui ó com o post.exporter e aqui a aplicação, os dois tem aqui um IP externo
+
+**[05:58]** que eu estou rodando gerenciado, ele vai me fornecer. No caso do kind, você vai rodar localmente, fazendo port forward ou fazendo o bind de porta do container com a porta da sua máquina local. Aqui no caso, o Prometheus está rodando em um outro namespace. Aqui é o kubectl get all "-n monitoramento". Eu criei aqui tudo separado, seguindo as boas práticas de instalação do Prometheus. Então, aqui eu tenho o Prometheus e lá eu tenho a minha aplicação. Vou até pegar aqui o IP já do Prometheus e vou abrir aqui num outro navegador, para a gente ter aqui a consulta. Eu vou colocar aqui o IP, vou abrir, E aí, beleza, ele daqui a pouco vai inicializar. Já inicializou. E a gente vai utilizar aqui esse painel inicial de construção de Query. Aqui, também vou pegar a nossa aplicação. E vou executar aqui, ctrl, get all. E aí, eu vou pegar aqui o IP externo da nossa aplicação, deixa eu abrir aqui no outro navegador, colocar aqui ó disponível para você ver aqui ó opa provavelmente aqui ó um detalhe importante é tirar o s aqui do http porque a gente tá utilizando http e aí aqui no nosso caso o que que eu vou fazer eu vou utilizar aqui ó uma extensão do Chrome que é utilizado aqui o Auto Refresh Plans, esse cara ele vai ficar aqui fazendo Refresh na tela periodicamente, aqui no caso eu vou botar 2 segundos só pra gente gerar aqui umas métricas de consultas, você pode fazer isso via Script, utilizando Shell Script, você pode utilizar
+
+**[07:56]** Python, não tem problema nenhum. Eu vou disponibilizar essa extensão aí embaixo na plataforma, caso você queira instalar, e é esse cara aqui que eu utilizo normalmente nas aulas. Bom, então agora que você já está com tudo montado, vamos sair dessa anatomia da query do PROMQL e ir na prática agora entendendo os fundamentos e evoluindo aqui as nossas queries com PROMQL.
+
+---
+
+← [Introdução](../m04-promql/dp21-m04-a02-introducao.md) · [Primeiros Passos](../m04-promql/dp21-m04-a04-primeiros-passos.md) →

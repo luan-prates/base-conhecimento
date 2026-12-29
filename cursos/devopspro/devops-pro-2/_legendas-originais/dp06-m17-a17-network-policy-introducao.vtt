@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Bom, agora a gente vai falar sobre um assunto que é muito importante quando a gente fala em segurança do Kubernetes,
+
+2
+00:00:05.560 --> 00:00:11.900
+mas muitas vezes ele é ignorado, e eu sei porque eu já vi isso várias vezes em ambientes de produção,
+
+3
+00:00:12.640 --> 00:00:18.860
+e ele é ignorado muitas vezes por conta de falta de conhecimento em relação ao recurso,
+
+4
+00:00:18.860 --> 00:00:24.760
+mas também por questões de confusão mesmo, principalmente da galera de desenvolvimento,
+
+5
+00:00:24.880 --> 00:00:28.560
+porque envolve algo que é muito delicado, que é rede.
+
+6
+00:00:28.920 --> 00:00:31.780
+Então a gente vai falar aqui sobre Network Policy.
+
+7
+00:00:31.780 --> 00:00:38.020
+O que acontece por padrão no Kubernetes em relação à comunicação de rede?
+
+8
+00:00:38.120 --> 00:00:43.200
+Quando eu tenho aqui, num cluster Kubernetes, vários pods,
+
+9
+00:00:48.240 --> 00:00:57.440
+um cluster kubernetes, vários pods, deixa eu colocar aqui, vários pods aqui rodando no meu cluster kubernetes, por padrão, através dos services, eles são acessíveis por qualquer
+
+10
+00:00:57.440 --> 00:00:58.740
+outro pod.
+
+11
+00:00:58.740 --> 00:01:25.780
+Você consegue acessar os seus pods tranquilamente, é claro que através do service, deixa eu botar aqui SVC, você consegue acessar aqui os seus pods, né, de qualquer forma, livremente, sem problema nenhum. específico ele vai ter acesso tranquilamente a qualquer outro pode
+
+12
+00:01:25.780 --> 00:01:30.180
+através do certo ou através do endereço ip que cara você não vai fazer na frente
+
+13
+00:01:30.180 --> 00:01:34.940
+já falou isso aqui algumas vezes e o que acontece em relação a isso cara isso é
+
+14
+00:01:34.940 --> 00:01:40.100
+uma falha de segurança porque mesmo em o que o pote tiver em um outro nem
+
+15
+00:01:40.100 --> 00:01:45.380
+espécie se você colocar o dns DNS o domínio completo,
+
+16
+00:01:48.440 --> 00:01:49.980
+falei DNS, mas não, o domínio completo do
+
+17
+00:01:49.980 --> 00:01:52.340
+do service, o DNS
+
+18
+00:01:52.340 --> 00:01:54.200
+interno do Kubernetes, ele vai
+
+19
+00:01:54.200 --> 00:01:56.060
+resolver e vai conseguir
+
+20
+00:01:56.060 --> 00:01:58.380
+gerar o acesso, você vai conseguir pingar
+
+21
+00:01:58.380 --> 00:02:00.440
+acessar tranquilamente, mas isso é uma falha
+
+22
+00:02:00.440 --> 00:02:01.640
+de segurança, porque
+
+23
+00:02:01.640 --> 00:02:04.320
+se qualquer pod consegue
+
+24
+00:02:04.320 --> 00:02:05.820
+acessar qualquer pode no
+
+25
+00:02:05.820 --> 00:02:13.620
+kubernetes caso eu tenha uma invasão em uma aplicação é quem invadiu pode pingar
+
+26
+00:02:13.620 --> 00:02:18.840
+e outros recursos do meu cluster investigando ali dá pra você descobrir
+
+27
+00:02:18.840 --> 00:02:28.580
+os recursos que estão ativos e consegue pingar e fazer um certo estrago, alcançar vulnerabilidades e fazer um estrago aqui no meu ambiente.
+
+28
+00:02:28.800 --> 00:02:39.320
+Então é importante eu criar esses bloqueios para só liberar acesso entre pods que realmente faz sentido aí se comunicar.
+
+29
+00:02:39.480 --> 00:02:45.240
+Por exemplo, a minha aplicação backend comunicar com banco de dados e por aí vai não faz sentido
+
+30
+00:02:45.240 --> 00:02:51.760
+por exemplo eu ter os meus pods em um namespace que é uma aplicação específica se comunicando
+
+31
+00:02:51.760 --> 00:02:59.140
+com outro caso não seja necessário quando a gente fala em micro serviços que se comunicam beleza
+
+32
+00:02:59.140 --> 00:03:07.260
+mas de uma forma geral se não tem regra de negócio que envolva e se comunicarem não faz sentido
+
+33
+00:03:07.260 --> 00:03:15.960
+é aí que entra o network policy aqui ó network policy esse cara ele vai fazer com que
+
+34
+00:03:15.960 --> 00:03:22.920
+você crie as regras que vão bloquear e liberar os acessos aos pods no cluster
+
+35
+00:03:22.920 --> 00:03:25.420
+kubernetes e é importante o seguinte,
+
+36
+00:03:27.200 --> 00:03:27.380
+quando eu trabalho com o Network Policy,
+
+37
+00:03:30.060 --> 00:03:34.060
+ele basicamente é um firewall para os seus pods. Então, você vai trabalhar sempre com regras de Ingress,
+
+38
+00:03:35.060 --> 00:03:40.220
+regras em que eu vou enviar uma requisição para o meu pod
+
+39
+00:03:40.220 --> 00:03:42.820
+e ele vai receber regras de entrada,
+
+40
+00:03:42.940 --> 00:03:46.660
+ou seja, eu estou permitindo a entrada através de uma porta
+
+41
+00:03:46.660 --> 00:03:55.000
+vamos ver aqui que aqui seja uma aplicação web eu tô liberando é a entrada pela porta 80 ou também
+
+42
+00:03:55.000 --> 00:04:06.000
+eu posso colocar regras de égrafo as regras de égrafo é referente a saída. Eu estou liberando que o meu pod aqui, ele pode utilizar,
+
+43
+00:04:06.560 --> 00:04:12.940
+ele pode se comunicar externamente para a porta 80 de um outro pod.
+
+44
+00:04:13.060 --> 00:04:17.160
+Então, você pode trabalhar sempre com regras de Ingress e de Egress.
+
+45
+00:04:17.580 --> 00:04:17.820
+Certo?
+
+46
+00:04:17.940 --> 00:04:22.360
+E aí, vai aí da configuração do seu ambiente.
+
+47
+00:04:22.580 --> 00:04:27.460
+Então, entendido isso, o que é, na verdade, o Network Policy,
+
+48
+00:04:27.460 --> 00:04:29.200
+que nada mais é do que um firewall,
+
+49
+00:04:29.880 --> 00:04:33.380
+eu vou mostrar para você na prática no próximo vídeo.
+

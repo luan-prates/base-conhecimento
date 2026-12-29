@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.820
+Bom, então vamos ver aqui na prática como trabalhar com o Node Selector.
+
+2
+00:00:04.180 --> 00:00:07.480
+Eu tenho aqui uma aplicação, certo?
+
+3
+00:00:07.680 --> 00:00:09.340
+Aqui eu tenho o manifesto de uma aplicação.
+
+4
+00:00:09.500 --> 00:00:14.920
+É a aplicação WebColor, tão simples quanto isso, que a gente já fez aqui diversas vezes.
+
+5
+00:00:14.920 --> 00:00:28.340
+Inclusive eu botei aqui um resource request de propósito para ele ter ali alguns requisitos para endereçar os pods dentro dos meus worker nodes e eu vou fazer o seguinte,
+
+6
+00:00:28.340 --> 00:00:37.280
+eu vou fazer o deploy desse cara, kubectl apply-f deployment. O arquivo de manifesto, esse arquivo
+
+7
+00:00:37.280 --> 00:00:45.360
+que eu estou utilizando vai estar embaixo na plataforma. E aí se eu visualizar aqui agora com o kubectl get pods,
+
+8
+00:00:48.860 --> 00:00:49.520
+eu vou ter aqui a minha réplica sendo executada.
+
+9
+00:00:55.420 --> 00:00:59.580
+Vou executar aqui o kubectl get pods menos o wide, para a gente ver aqui em qual worker node ele foi endereçado.
+
+10
+00:00:59.740 --> 00:01:04.020
+Aqui, no caso, ele está no AKS, default, parará aqui 05.
+
+11
+00:01:04.460 --> 00:01:05.380
+Beleza? no caso ele está no AKS, default parará aqui 05, beleza?
+
+12
+00:01:10.480 --> 00:01:10.580
+Então aqui ele vai endereçar em qualquer worker node,
+
+13
+00:01:13.740 --> 00:01:19.960
+em qualquer máquina aqui do meu cluster Kubernetes. Se eu vir aqui e colocar, sei lá, 10 aqui e aplicar novamente,
+
+14
+00:01:20.180 --> 00:01:25.040
+ele vai fazer aqui a criação de todas as outras répteis
+
+15
+00:01:25.040 --> 00:01:29.360
+E vai endereçar aqui em qualquer worker node
+
+16
+00:01:29.360 --> 00:01:33.860
+E vai colocar lá em qualquer máquina que faz parte do meu cluster Kubernetes
+
+17
+00:01:33.860 --> 00:01:37.060
+Porque eu não tenho nenhum requisito especial
+
+18
+00:01:37.060 --> 00:01:41.760
+Não tenho nenhuma alteração aqui de seleção dos meus worker nodes
+
+19
+00:01:41.760 --> 00:01:43.740
+Agora eu vou fazer o seguinte
+
+20
+00:01:43.740 --> 00:01:51.160
+Eu tenho 6 worker nodes agora eu vou fazer o seguinte eu tenho seis worker nodes aqui eu tenho seis máquinas aqui formando o meu cluster
+
+21
+00:01:51.160 --> 00:01:58.420
+eu vou fazer o seguinte eu vou pegar aqui do 0 ao 2 0 1 e 2 e vou colocar o
+
+22
+00:01:58.420 --> 00:02:08.940
+disk type como ssd e nos outros três aqui eu vou colocar como HD Beleza então vamos lá vou utilizar aqui
+
+23
+00:02:08.940 --> 00:02:27.140
+o comando kubectl label certo Node e vou colocar a label nodes e vou colocar aqui cada uma das máquinas aqui do meu crosta kubernetes eu vou botar aqui o disk type
+
+24
+00:02:27.140 --> 00:03:07.820
+certo como ssd certo beleza aí alterou aqui vamos botar aqui o 1 beleza adicionei aqui também, vou botar aqui o 2, e aí ok, foi lá, jáar agora aqui o 4, beleza?
+
+25
+00:03:08.460 --> 00:03:11.360
+E aqui o 5, certo?
+
+26
+00:03:11.420 --> 00:03:14.780
+Então, coloquei aqui label em cada worker node.
+
+27
+00:03:15.060 --> 00:03:17.520
+Para verificar se realmente eu coloquei em todos,
+
+28
+00:03:17.520 --> 00:03:24.540
+eu posso executar aqui o kubectl describe node, certo?
+
+29
+00:03:24.620 --> 00:03:29.840
+E ele vai mostrar aqui para mim né todos né vai mostrar todos aqui eu
+
+30
+00:03:29.840 --> 00:03:38.420
+posso verificar ou eu posso fazer aqui o seguinte ctrl describe node e rodar aqui um grep onde eu
+
+31
+00:03:38.420 --> 00:03:45.520
+coloco aqui o disk disk type certo e aí ele vai mostrar aqui para mim.
+
+32
+00:03:45.520 --> 00:03:52.340
+Eu tenho três máquinas com SSD e três com o HD, certo?
+
+33
+00:03:52.760 --> 00:03:53.460
+Então, ok.
+
+34
+00:03:54.260 --> 00:03:55.720
+Agora eu vou fazer aqui o seguinte.
+
+35
+00:03:56.000 --> 00:04:00.980
+Eu vou voltar aqui no meu manifesto e eu vou adicionar o Node Selector
+
+36
+00:04:00.980 --> 00:04:06.960
+para a gente trabalhar aqui e fazer a distribuição desses pods otimizando aqui pra
+
+37
+00:04:06.960 --> 00:04:16.620
+utilizar o node selector. Vamos supor que esse meu pod aqui, ele tem como requisito executar,
+
+38
+00:04:17.340 --> 00:04:26.600
+ou melhor, ser executado em um ambiente onde eu tenho um disco SSD, porque consome muito I.O.U, como por exemplo um banco de dados,
+
+39
+00:04:26.720 --> 00:04:32.160
+então eu preciso de alta performance e eu quero rodar ele em uma máquina que tenha SSD.
+
+40
+00:04:32.160 --> 00:04:34.160
+Eu vou utilizar o Node Selector.
+
+41
+00:04:34.800 --> 00:04:42.060
+Para isso eu venho aqui e coloco Node Selector, aí tem que estar no mesmo nível aqui dos containers,
+
+42
+00:04:42.060 --> 00:04:42.180
+no mesmo nível aqui dos containers,
+
+43
+00:04:43.840 --> 00:04:44.320
+que é uma configuração do pod,
+
+44
+00:04:45.740 --> 00:04:47.620
+e você vai colocar aqui disk type,
+
+45
+00:04:48.600 --> 00:04:50.140
+botar aqui como
+
+46
+00:04:50.140 --> 00:04:52.360
+SSD. Pô, Fabrício,
+
+47
+00:04:52.400 --> 00:04:54.140
+é só isso? É tão simples quanto
+
+48
+00:04:54.140 --> 00:04:55.600
+isso, né? Como eu disse,
+
+49
+00:04:56.020 --> 00:04:57.680
+é a forma mais simples de você
+
+50
+00:04:57.680 --> 00:05:00.120
+selecionar os nós que você vai
+
+51
+00:05:00.120 --> 00:05:01.980
+executar a sua aplicação
+
+52
+00:05:01.980 --> 00:05:04.100
+no Kubernetes. Então, eu venho
+
+53
+00:05:04.100 --> 00:05:05.760
+aqui agora, e agora agora vou fazer o seguinte
+
+54
+00:05:05.760 --> 00:05:16.980
+kubectl apply-f deployment e eu vou combinar aqui com a execução do watch pra gente ver essa troca
+
+55
+00:05:16.980 --> 00:05:30.220
+acontecendo kubectl get pod e eu vou colocar aqui o "-o wide", pra gente ver ele fazendo essa alteração aqui.
+
+56
+00:05:30.220 --> 00:05:41.080
+Vamos lá, ele aplicou, e agora a gente vê aqui, ele terminando, e criando essa nova versão agora com o Node Selector.
+
+57
+00:05:52.240 --> 00:06:10.440
+o node selector e se você reparar ele vai começar a executar as minhas réplicas somente naqueles worker nodes que eu tenho lá ó aqui ó que eu tenho né o a label como o disk type ssd e aí olha só que interessante você vê que mesmo eu colocando o selector e eu
+
+58
+00:06:10.440 --> 00:06:19.500
+tendo aqui ó alguns pods entrando em pending ou seja eu não tenho nenhuma máquina que obedeça
+
+59
+00:06:19.500 --> 00:06:26.840
+a todos os requisitos para rodar esse pod ele vai ficar aqui pendente ele não vai executar em nenhum
+
+60
+00:06:26.840 --> 00:06:31.940
+outro worker node ah fabrício mas eu tenho os worker nodes lá que tem recurso
+
+61
+00:06:31.940 --> 00:06:37.640
+computacional disponível tudo bem não importa não interessa ele não tem aqui
+
+62
+00:06:37.640 --> 00:06:47.920
+né esse essa label aqui disk type como ssd e como eu defini aqui o resource request eu defini aqui
+
+63
+00:06:47.920 --> 00:06:56.440
+recurso mínimo para ele se pode ser executado ele vai ver que cara não tem nenhuma máquina que tenha
+
+64
+00:06:56.440 --> 00:07:09.940
+essa disponibilidade não tem nenhum nó aqui no meu curso da kubernetes que tem essa disponibilidade ele vai ficar aqui em pending e aí ou eu coloco label em alguma máquina
+
+65
+00:07:09.940 --> 00:07:17.180
+aqui em algum worker node para ele obedecer esse requisito ou eu vou ter que realmente
+
+66
+00:07:17.180 --> 00:07:28.760
+esperar ou diminuir aqui a quantidade de réplicas eu no caso caso posso vir aqui, botar 8 e aí ele vai
+
+67
+00:07:28.760 --> 00:07:37.040
+fazer aqui a redução de réplicas e vai ficar aqui tudo certo. Mas se eu aumentar
+
+68
+00:07:37.040 --> 00:07:49.120
+ele vai entrar em pending porque não tem nenhum worker node que obedeça todos os requisitos de recurso computacional e também ter o node
+
+69
+00:07:49.120 --> 00:07:55.960
+selector então de novo onde é que você vai utilizar esse recurso quando você quiser especificar um
+
+70
+00:07:55.960 --> 00:08:05.960
+perfil de máquina para executar o seu pod e essa forma aqui é a forma mais simples, mas também é a forma menos flexível de você trabalhar,
+
+71
+00:08:06.120 --> 00:08:14.000
+porque se você não tiver nenhuma máquina que tenha essas condições, ele simplesmente não vai executar.
+
+72
+00:08:14.340 --> 00:08:18.260
+Agora vamos fazer o seguinte, vamos ver como trabalhar com o Node Affinity,
+
+73
+00:08:18.260 --> 00:08:28.240
+que é uma forma muito mais flexível e também rebuscada, onde você consegue colocar muito mais recursos muito mais inteligência
+
+74
+00:08:28.240 --> 00:08:35.840
+na hora de decidir a forma de executar sua aplicação no kubernetes baseado no nós do seu
+

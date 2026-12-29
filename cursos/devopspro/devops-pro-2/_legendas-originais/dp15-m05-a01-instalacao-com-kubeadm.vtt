@@ -1,0 +1,1130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.860
+A primeira forma que nós vamos ver é a criação do Cluster Kubernetes On-Premise utilizando o KubeADM.
+
+2
+00:00:06.040 --> 00:00:10.120
+O KubeADM é uma ferramenta criada pelo próprio projeto Kubernetes
+
+3
+00:00:10.120 --> 00:00:17.780
+que tem como objetivo facilitar a criação do Cluster Kubernetes utilizando máquinas virtuais ou máquinas bare metal.
+
+4
+00:00:17.960 --> 00:00:22.820
+Então, se você quer montar o Cluster Kubernetes utilizando o modelo On-Premise,
+
+5
+00:00:23.000 --> 00:00:26.780
+o KubeADM é uma das principais utilizadas no mercado.
+
+6
+00:00:27.220 --> 00:00:35.320
+Aqui na página da documentação do KubeADM, eu tenho os requisitos mínimos para instalar o meu Cluster Kubernetes,
+
+7
+00:00:35.440 --> 00:00:38.240
+para criar o meu Cluster Kubernetes utilizando essa ferramenta.
+
+8
+00:00:38.620 --> 00:00:46.120
+Então, a primeira coisa aqui é que eu tenho que ter uma máquina Linux, eu tenho que ter um conjunto de máquinas Linux.
+
+9
+00:00:46.300 --> 00:00:49.280
+Lembrando que a arquitetura do Cluster Kubernetes
+
+10
+00:00:49.280 --> 00:00:52.680
+é formada pelo control plane e o worker node.
+
+11
+00:00:53.100 --> 00:00:57.820
+Aqui eu vou utilizar um control plane e dois worker nodes.
+
+12
+00:00:58.360 --> 00:01:02.800
+Lembrando também que esse modelo, onde eu tenho só um control plane,
+
+13
+00:01:03.180 --> 00:01:11.640
+ele não tem alta disponibilidade, porque se o control plane cair, o cluster kubernetes vai ficar fora não vai funcionar
+
+14
+00:01:11.640 --> 00:01:16.980
+corretamente para montar um ambiente com alta disponibilidade eu vou falar sobre
+
+15
+00:01:16.980 --> 00:01:22.380
+isso lá na frente no módulo de administração do cluster kubernetes mas
+
+16
+00:01:22.380 --> 00:01:26.140
+agora eu vou focar num modelo sem alta
+
+17
+00:01:26.140 --> 00:01:28.180
+disponibilidade para que você monte o seu
+
+18
+00:01:28.180 --> 00:01:29.680
+lab, monte o seu ambiente.
+
+19
+00:01:29.960 --> 00:01:32.900
+Você pode até utilizar num ambiente de desenvolvimento.
+
+20
+00:01:33.220 --> 00:01:34.380
+O objetivo é
+
+21
+00:01:34.380 --> 00:01:36.140
+criar um ambiente onde
+
+22
+00:01:36.140 --> 00:01:38.300
+ele não é 100%
+
+23
+00:01:38.300 --> 00:01:40.080
+seguro em questão de
+
+24
+00:01:40.080 --> 00:01:42.120
+disponibilidade. Então se você
+
+25
+00:01:42.120 --> 00:01:44.780
+precisa de alta disponibilidade
+
+26
+00:01:44.780 --> 00:01:46.600
+garantir que caso
+
+27
+00:01:46.600 --> 00:01:51.220
+alguma máquina caia o cluster kubernetes se mantém em pé no ambiente de produção
+
+28
+00:01:51.220 --> 00:01:56.720
+por exemplo o modelo com alta disponibilidade é o recomendado certo
+
+29
+00:01:56.720 --> 00:02:01.900
+aqui nós vamos montar o modelo básico arroz com feijão para começar a dar o
+
+30
+00:02:01.900 --> 00:02:09.880
+start então eu tenho que ter aqui uma máquina Linux, 2 GB ou mais de memória RAM,
+
+31
+00:02:10.360 --> 00:02:19.960
+2 CPUs, conexão de rede entre as máquinas, aqui embaixo tem as portas, aqui embaixo na documentação,
+
+32
+00:02:19.960 --> 00:02:25.340
+aqui eu tenho também as portas, caso as portas tem que estar abertas
+
+33
+00:02:25.340 --> 00:02:28.380
+mas no caso aqui eu vou deixar tudo aberto
+
+34
+00:02:28.380 --> 00:02:30.140
+certo, não vou me preocupar com
+
+35
+00:02:30.140 --> 00:02:32.900
+firewall novamente, aqui arroz com feijão
+
+36
+00:02:32.900 --> 00:02:34.660
+mais detalhes
+
+37
+00:02:34.660 --> 00:02:36.800
+sobre como montar com alta disponibilidade
+
+38
+00:02:36.800 --> 00:02:38.060
+utilizando boas práticas
+
+39
+00:02:38.060 --> 00:02:39.380
+mais na frente
+
+40
+00:02:39.380 --> 00:02:42.240
+e aqui também eu tenho que ter
+
+41
+00:02:42.240 --> 00:02:44.800
+host único
+
+42
+00:02:44.800 --> 00:02:46.400
+endereço MAC único,
+
+43
+00:02:47.380 --> 00:02:49.980
+product UUID também para cada nó,
+
+44
+00:02:50.780 --> 00:02:54.520
+as portas, no caso aqui a gente vai deixar tudo aberto,
+
+45
+00:02:54.920 --> 00:02:57.240
+e também o swap desabilitado.
+
+46
+00:02:57.240 --> 00:03:01.340
+Como eu vou subir na nuvem, o swap já é desabilitado por padrão,
+
+47
+00:03:01.640 --> 00:03:06.000
+mas caso você vai rodar no seu data center, em máquinas
+
+48
+00:03:06.000 --> 00:03:12.060
+virtuais na sua máquina, você precisa desabilitar o swap, certo? Junto com o
+
+49
+00:03:12.060 --> 00:03:17.480
+vídeo aí embaixo, eu vou colocar não só o link para essa documentação, mas também
+
+50
+00:03:17.480 --> 00:03:24.180
+um PDF com passo a passo do que eu vou executar aqui. Então, comandos, copiar os
+
+51
+00:03:24.180 --> 00:03:28.700
+comandos que eu vou começar a executar nas máquinas não
+
+52
+00:03:28.700 --> 00:03:35.060
+precisa se preocupar não precisa copiar aqui do vídeo que eu vou colocar passo a passo certo
+
+53
+00:03:35.060 --> 00:03:41.600
+inclusive eu vou copiar os comandos desse PDF também beleza então vamos lá deixa eu abrir aqui
+
+54
+00:03:41.600 --> 00:03:46.000
+a DigitalOcean certo você vai fazer o seu cadastro na digitalocean
+
+55
+00:03:46.000 --> 00:03:54.640
+vai utilizar a AWS Azure você precisa ter três máquinas com 2 gigas de RAM e 2 CPUs pelo menos
+
+56
+00:03:54.640 --> 00:04:02.980
+eu vou criar utilizando o Ubuntu certo vou utilizar o Ubuntu 20.04 recomendo que você faça exatamente
+
+57
+00:04:02.980 --> 00:04:06.420
+como estou fazendo aqui no caso como eu vou trabalhar aqui
+
+58
+00:04:06.420 --> 00:04:13.020
+com a digitalocean o primeiro passo é cadastrar a minha chave pública ssh já que eu vou ter que
+
+59
+00:04:13.020 --> 00:04:25.100
+conectar via ssh as máquinas aqui na minha parte de segurança então vou ver aqui ó insere deixa eu Deixa eu aumentar aqui um pouquinho. Beleza, tá.
+
+60
+00:04:25.720 --> 00:04:26.940
+Vou vir aqui, Security.
+
+61
+00:04:27.600 --> 00:04:30.520
+E eu vou cadastrar a minha chave SSH.
+
+62
+00:04:30.520 --> 00:04:34.860
+Se eu abrir aqui o meu terminal e vir aqui em...
+
+63
+00:04:34.860 --> 00:04:39.380
+Deixa eu abrir aqui em RS barra SSH.
+
+64
+00:04:39.820 --> 00:04:44.240
+Aqui, eu tenho a minha chave IDRSA público.
+
+65
+00:04:44.760 --> 00:04:48.100
+Eu tenho aqui também a minha chave privada. Minha chave pública e minha chave ó IDRSA público eu tenho aqui também a minha chave privada minha
+
+66
+00:04:48.100 --> 00:04:53.140
+chave pública minha chave privada aqui é uma outra chave que eu utilizo nos meus projetos terraform
+
+67
+00:04:53.140 --> 00:05:00.040
+então eu vou utilizar esse aqui então o que que eu vou fazer eu preciso pegar o conteúdo dessa
+
+68
+00:05:00.040 --> 00:05:08.460
+minha chave pública se você tem alguma dúvida em relação a SSsh lá no módulo de linux eu falo sobre ssh como criar
+
+69
+00:05:08.460 --> 00:05:17.880
+essas chaves como funciona dá uma olhada lá antes de continuar aqui então vou ver aqui a id rsa pub
+
+70
+00:05:17.880 --> 00:05:28.680
+vou pegar esse conteúdo aqui vou copiar e vou adicionar aqui a minha chave vou colar e botar aqui ó notebook
+
+71
+00:05:28.680 --> 00:05:35.600
+vou botar aqui aula certo vou adicionar essa chave beleza adicionei a chave então
+
+72
+00:05:35.600 --> 00:05:41.760
+agora eu vou conseguir utilizar essa chave ssh para poder acessar as minhas
+
+73
+00:05:41.760 --> 00:05:46.480
+máquinas agora eu venho aqui drogas e vou criar as três
+
+74
+00:05:46.480 --> 00:05:51.120
+máquinas e e te até aqui embaixo e drogas
+
+75
+00:05:51.120 --> 00:05:59.280
+eu vou escolher aqui ó o mundo 2004 e aqui no caso eu vou definir o setup da
+
+76
+00:05:59.280 --> 00:06:08.100
+máquina eu vou utilizar aqui o mais barato, regular Intel, botar isso aqui de quinze dólares por mês, dois gigas, dois CPUs, que é o que eu
+
+77
+00:06:08.100 --> 00:06:12.660
+preciso. Se você for rodar aí um colocar mais carga, colocar
+
+78
+00:06:12.660 --> 00:06:17.640
+algum problema que pesa, que precisa de recurso, você precisa
+
+79
+00:06:17.640 --> 00:06:21.060
+criar os com mais recurso computacional. Certo? Aqui eu
+
+80
+00:06:21.060 --> 00:06:24.420
+vou seguir o padrão da documentação mesmo. Beleza, ó,
+
+81
+00:06:24.420 --> 00:06:25.660
+quinze dólares por mês
+
+82
+00:06:25.660 --> 00:06:26.980
+no caso vezes 3
+
+83
+00:06:26.980 --> 00:06:28.460
+porque eu estou subindo 3 máquinas
+
+84
+00:06:28.460 --> 00:06:32.080
+ou 0.022 centos por hora
+
+85
+00:06:32.080 --> 00:06:33.300
+então é o que eu falei
+
+86
+00:06:33.300 --> 00:06:34.960
+você está querendo montar aqui
+
+87
+00:06:34.960 --> 00:06:35.800
+está querendo estudar
+
+88
+00:06:35.800 --> 00:06:37.480
+sobe e depois derruba
+
+89
+00:06:37.480 --> 00:06:41.140
+você vai pagar aqui o que você gastou em horas
+
+90
+00:06:41.140 --> 00:06:43.240
+beleza, selecionei aqui
+
+91
+00:06:43.240 --> 00:06:48.760
+vem aqui em Nova York agora aqui a região
+
+92
+00:06:48.760 --> 00:06:53.400
+no Nova York agora aqui embaixo tem autenticação posso botar por senha ou a
+
+93
+00:06:53.400 --> 00:06:59.080
+minha chave SSH recomendo que você utilize o SSH no caso aqui já tá marcado
+
+94
+00:06:59.080 --> 00:07:05.880
+a chave que eu adicionei agora e aqui eu dou o nome das máquinas. Eu vou até colocar aqui que eu quero
+
+95
+00:07:05.880 --> 00:07:23.340
+três droplets. Vou botar aqui, ó, K8S, CTRL e aqui embaixo eu boto Node01 e aqui embaixo Node02, certo?
+
+96
+00:07:23.560 --> 00:07:27.380
+Beleza, vou botar aqui o projeto Fabrício Veronese, que eu tenho aqui
+
+97
+00:07:27.380 --> 00:07:33.980
+dois projetos, no caso você só vai ter um projeto aqui que vai ser o seu nome e crio o droplet,
+
+98
+00:07:33.980 --> 00:07:39.380
+ele vai agora fazer o processo de criação das três máquinas para mim.
+
+99
+00:07:54.760 --> 00:07:54.820
+Bom, então aqui as três máquinas criadas com os IPs públicos, certo?
+
+100
+00:08:00.180 --> 00:08:00.560
+E agora eu vou abrir aqui o meu terminal e vou acessar as minhas máquinas.
+
+101
+00:08:05.680 --> 00:08:09.960
+Aqui no caso, eu tenho aqui um ambiente N lindo que estou utilizando o time mas você pode utilizar qualquer ferramenta de terminal qualquer
+
+102
+00:08:09.960 --> 00:08:16.880
+ferramenta para acessar é ver se as máquinas é eu gosto do time porque você
+
+103
+00:08:16.880 --> 00:08:22.320
+vai ver aqui ó eu consigo abrir vários terminais então que eu vou fazer aqui
+
+104
+00:08:22.320 --> 00:08:32.460
+opa bicho besteira aqui vamos lá aqui então que eu vou fazer aqui? opa, fiz besteira aqui, vamos lá, ah, tá aqui então o que eu vou fazer aqui? eu vou abrir três terminais e vou colocar um terminal para cada máquina
+
+105
+00:08:32.460 --> 00:08:37.600
+porque alguns comandos aqui eu vou ter que fazer várias vezes, eu tenho que executar em todas as máquinas
+
+106
+00:08:37.600 --> 00:08:39.280
+então isso aqui ajuda muito
+
+107
+00:08:39.280 --> 00:08:46.780
+se você está no ambiente Windows, existe o MOBA Xperperia vou colocar o link em baixo onde você pode
+
+108
+00:08:46.780 --> 00:08:53.800
+utilizar também mas pode utilizar o boot qualquer ferramenta importante que você acesse as máquinas
+
+109
+00:08:53.800 --> 00:09:11.700
+o caso é que isso aqui ajuda para não ter que criar várias janelas digitar várias vezes certo então vou ver aqui vou entrar primeiro na primeira máquina ssh root deixa eu pegar aqui o ip do control plane
+
+110
+00:09:11.700 --> 00:10:07.800
+colo aqui certo vamos ver se conecta beleza conectou pegar aqui agora o worker node, deixa eu dar um zoom aqui, SS yes ok foi deixa eu abrir aqui aumentar beleza e agora se você tiver utilizando o Tilex também vou ver aqui ó
+
+111
+00:10:07.800 --> 00:10:14.160
+sincronizar entrada beleza e mostra aqui esse tecladinho se eu desmarcar aqui não sincroniza
+
+112
+00:10:14.160 --> 00:10:21.660
+aqui ó botão aí sincroniza certo você pode utilizar aí qualquer ferramenta de terminal
+
+113
+00:10:21.660 --> 00:10:25.980
+sem problema beleza bom então já tô aqui com acesso às três máquinas,
+
+114
+00:10:26.080 --> 00:10:28.480
+vou começar a instalação
+
+115
+00:10:28.480 --> 00:10:30.360
+aqui dos requisitos
+
+116
+00:10:30.360 --> 00:10:32.260
+para rodar o meu cluster Kubernetes.
+
+117
+00:10:32.720 --> 00:10:33.740
+Primeiro ponto,
+
+118
+00:10:34.020 --> 00:10:36.440
+aqui, é a instalação
+
+119
+00:10:36.440 --> 00:10:38.100
+do meu container runtime,
+
+120
+00:10:38.680 --> 00:10:40.220
+que vai ser o cara que vai
+
+121
+00:10:40.220 --> 00:10:42.100
+executar os containers que
+
+122
+00:10:42.100 --> 00:10:44.220
+vão ser solicitados ali pelo
+
+123
+00:10:44.220 --> 00:10:47.540
+Kubernetes, que o Kubelet vai solicitar a execução.
+
+124
+00:10:48.280 --> 00:10:50.460
+Aqui eu vou utilizar o container.g.
+
+125
+00:10:50.760 --> 00:10:56.300
+Você pode utilizar o cryo também, mas o container.g é o mais utilizado hoje em dia.
+
+126
+00:10:56.300 --> 00:11:00.660
+Então, vou utilizar ele aqui nesse nosso setup.
+
+127
+00:11:00.980 --> 00:11:04.680
+Lembrando que os comandos vão estar aí embaixo, no PDF, manual também,
+
+128
+00:11:04.880 --> 00:11:05.680
+então não se preocupe. Aqui, no caso, eu vou realmente copiar e colar os comandos vão estar embaixo no pdf manual também então não se
+
+129
+00:11:05.680 --> 00:11:10.620
+preocupe aqui no caso vou realmente copiar e colar os comandos você pode fazer a mesma
+
+130
+00:11:10.620 --> 00:11:21.800
+coisa pegando aí os arquivos agora vou colar aqui o comando para habilitar aqui os módulos do kernel
+
+131
+00:11:21.800 --> 00:11:30.140
+que eu vou utilizar no caso vou utilizar o overlay e o brnet filter então eu vou habilitar esses módulos do kernel
+
+132
+00:11:30.140 --> 00:11:38.000
+certo? executei aqui certo? já vou executar aqui novamente outro comando para
+
+133
+00:11:38.000 --> 00:11:51.220
+habilitar nesse momento certo? vou adicionar aqui as configurações do módulo do kernel, adicionei aqui também e agora eu vou
+
+134
+00:11:51.220 --> 00:12:08.880
+reiniciar com o sysctl, certo? para aplicar aqui sem aplicar essas configurações sem reiniciar na verdade aí beleza e aplicou da um clima que beleza então os módulos
+
+135
+00:12:08.880 --> 00:12:16.260
+do que eu já estão aqui é adicionados e agora vou fazer realmente a instalação
+
+136
+00:12:16.260 --> 00:12:28.100
+do contêiner de executar aqui ó um apt update seguido de um apt install containerd nas três máquinas
+
+137
+00:12:28.100 --> 00:12:36.620
+lembrando que tudo isso está descrito, esses comandos estão todos no pdf aí embaixo
+
+138
+00:12:36.620 --> 00:12:45.360
+deixa eu terminar, esperar encerrar aqui a instalação. Aqui já encerrou. Aqui também.
+
+139
+00:12:45.580 --> 00:12:46.580
+Deixa só aqui em cima.
+
+140
+00:12:46.740 --> 00:12:47.180
+Beleza.
+
+141
+00:12:47.600 --> 00:12:50.840
+Então, já tenho o ContainerD instalado na minha máquina.
+
+142
+00:12:51.280 --> 00:12:55.060
+Agora, eu vou definir as configurações do ContainerD.
+
+143
+00:12:55.180 --> 00:12:57.500
+Eu vou utilizar a configuração padrão.
+
+144
+00:12:57.500 --> 00:13:02.440
+Então, eu vou criar aqui o primeiro diretório etc ContainerD.
+
+145
+00:13:02.960 --> 00:13:04.360
+E eu vou utilizar aqui.
+
+146
+00:13:04.620 --> 00:13:07.560
+Deixa eu primeiro pegar só o comando.rio é tc containerd e eu vou utilizar aqui ó deixa eu primeiro pegar só o comando que
+
+147
+00:13:07.560 --> 00:13:14.760
+é esse carinha aqui ó containerd config default e carrega aqui um output com as configurações
+
+148
+00:13:14.760 --> 00:13:27.640
+padrões para o containerd no caso eu vou pegar esse essa saída né esse output e vou colocar no arquivo de configuração config.tomr
+
+149
+00:13:27.640 --> 00:13:31.520
+executo, beleza, e já faz aqui para mim
+
+150
+00:13:31.520 --> 00:13:34.600
+então já tenho as configurações definidas
+
+151
+00:13:34.600 --> 00:13:37.600
+agora, executo o
+
+152
+00:13:37.600 --> 00:13:40.740
+systemctl para restartar
+
+153
+00:13:40.740 --> 00:13:41.760
+o container g
+
+154
+00:13:41.760 --> 00:13:48.820
+roda aqui, beleza, e vai restartar o container.g, agora eu vou vir aqui
+
+155
+00:13:48.820 --> 00:14:09.320
+systemctl status container.g e verifico, container.g está rodando, beleza, então ok, container. de resolvido. Agora que eu tenho o container runtime rodando aqui no meu ambiente,
+
+156
+00:14:09.740 --> 00:14:13.640
+eu vou instalar o kubedm, o kubectl e o kubelet.
+
+157
+00:14:13.980 --> 00:14:18.820
+Lembrando o seguinte, kubectl é a ferramenta que eu vou interagir com o Cluster Kubernetes.
+
+158
+00:14:19.340 --> 00:14:27.260
+O kubelet é o elemento responsável por gerenciar os containers no meu nó. Ele que vai executar os containers, ou melhor,
+
+159
+00:14:27.440 --> 00:14:29.760
+ele que vai solicitar a execução dos containers
+
+160
+00:14:29.760 --> 00:14:30.760
+pelo container runtime
+
+161
+00:14:30.760 --> 00:14:36.120
+e vai verificar ali o status de cada container dos meus pods.
+
+162
+00:14:36.480 --> 00:14:40.540
+E o kubedm é a ferramenta que vai me ajudar a gerenciar o setup,
+
+163
+00:14:40.680 --> 00:14:44.020
+vai fazer com que eu consiga fazer esse setup inicial.
+
+164
+00:14:44.460 --> 00:14:45.580
+A gente vai vai ver o que
+
+165
+00:14:45.580 --> 00:14:52.540
+ele faz no passo a passo então vou executar aqui os comandos de instalação
+
+166
+00:14:52.540 --> 00:14:59.320
+primeira coisa eu vou executar aqui um comando para atualizar o repositório e
+
+167
+00:14:59.320 --> 00:15:07.800
+instalar elementos componentes que eu preciso aqui para fazer a instalação. O apt-transport, o ca-certify e o curl.
+
+168
+00:15:08.660 --> 00:15:12.320
+Eu não sei se eles já estão instalados aqui na máquina, de qualquer forma eu executo.
+
+169
+00:15:13.200 --> 00:15:16.520
+Aqui no caso já estavam, beleza.
+
+170
+00:15:17.380 --> 00:15:19.320
+Não tem problema, certo?
+
+171
+00:15:19.320 --> 00:15:25.220
+E agora eu vou fazer aqui o passo a passo
+
+172
+00:15:25.220 --> 00:15:27.000
+para adicionar o repositório
+
+173
+00:15:27.000 --> 00:15:29.200
+onde tem esses componentes
+
+174
+00:15:29.200 --> 00:15:30.860
+para fazer a instalação, o kubedm
+
+175
+00:15:30.860 --> 00:15:32.580
+o kubelet e o
+
+176
+00:15:32.580 --> 00:15:34.880
+kubectl, vou adicionar
+
+177
+00:15:34.880 --> 00:15:37.300
+aqui o token
+
+178
+00:15:37.300 --> 00:15:38.660
+do repositório
+
+179
+00:15:38.660 --> 00:15:41.480
+vou adicionar o repositório
+
+180
+00:15:41.480 --> 00:15:42.620
+certo
+
+181
+00:15:42.620 --> 00:15:49.280
+beleza, adicionado e agora eu vou fazer aqui o passo a passo de instalação.
+
+182
+00:15:49.280 --> 00:16:01.560
+Primeira coisa é atualizar os repositórios aqui do meu apt-get, meu apt também. Aqui, beleza, atualizou.
+
+183
+00:16:09.600 --> 00:16:15.060
+aqui beleza atualizou fazer aqui agora a instalação do Kubelet do kubadm do kubectl aqui eu não estou especificando a versão deles eu vou utilizar a última versão então eu vou
+
+184
+00:16:15.060 --> 00:16:26.560
+instalar a última versão do kubernetes certo essa aqui é a instalação agora ele vai fazer o processo aqui tudo de instalação dos três
+
+185
+00:16:56.800 --> 00:17:02.140
+beleza fez aqui a instalação dos três e agora eu vou marcar aqui os três com o hold certo você faz aqui como um hold para que isso para que eu não atualize sem querer esses três elementos eu
+
+186
+00:17:02.140 --> 00:17:07.940
+não vou querer de maneira nenhuma atualizar acidentalmente esses três,
+
+187
+00:17:08.060 --> 00:17:09.280
+porque pode dar problema para mim.
+
+188
+00:17:09.400 --> 00:17:12.620
+Então, eu executo aqui um mark hold, certo?
+
+189
+00:17:12.740 --> 00:17:15.180
+Para não acontecer nenhuma cagada.
+
+190
+00:17:15.720 --> 00:17:19.880
+E, beleza, eu tenho agora aqui o Kubelet,
+
+191
+00:17:19.880 --> 00:17:23.220
+o Kubedm e o Kubectl instalados.
+
+192
+00:17:23.380 --> 00:17:27.900
+Chega a hora de inicializar o meu cluster kubernetes, certo?
+
+193
+00:17:28.360 --> 00:17:35.320
+Aqui, como eu tenho apenas um control plane, eu vou desmarcar aqui os inputs, porque eu só quero aqui, ó,
+
+194
+00:17:35.320 --> 00:17:40.880
+o comando no control plane, porque esse comando agora, deixa eu até baixar aqui um pouquinho,
+
+195
+00:17:41.060 --> 00:17:47.160
+agora essa parte aqui é do control plane, depois eu volto nos worker nodes.
+
+196
+00:17:47.160 --> 00:18:00.900
+E o comando para inicializar o meu cluster kubernetes é o kubemadm init, certo? Esse comando vai inicializar o meu
+
+197
+00:18:00.900 --> 00:18:25.000
+cluster kubernetes. Eu tenho que passar, eu posso na verdade passar alguns parâmetros adicionais aqui e um que é muito importante principalmente se você tem aí várias conexões de rede na sua máquina, vários adaptadores de rede na sua máquina, que é o caso aqui da máquina aqui na DigitalOcean, onde eu tenho o IP público e o IP privado.
+
+198
+00:18:26.160 --> 00:18:28.460
+Deixa eu ver aqui, cadê?
+
+199
+00:18:29.420 --> 00:18:29.960
+Vamos lá, está aqui.
+
+200
+00:18:32.240 --> 00:18:32.680
+Então, eu tenho o IP público e o IP privado.
+
+201
+00:18:35.800 --> 00:18:35.940
+Por padrão, ele utiliza o IP privado.
+
+202
+00:18:42.800 --> 00:18:47.260
+Então, eu preciso adicionar aqui o IP público nos certificados do Kubernetes, porque um dos processos de instalação aqui de
+
+203
+00:18:47.260 --> 00:18:52.660
+inicialização do kubernetes é a criação dos certificados para poder acessar o meu cluster
+
+204
+00:18:52.660 --> 00:18:59.880
+e caso eu não adicione esse opa vamos lá caso eu não adicione esse ip eu não vou
+
+205
+00:18:59.880 --> 00:19:08.820
+conseguir conectar então o que eu vou fazer aqui eu vou abrir aqui e vou adicionar aqui
+
+206
+00:19:08.820 --> 00:19:22.320
+um comando que é o API server cert sans certo dessa forma eu adiciono o meu IP público também
+
+207
+00:19:22.320 --> 00:19:27.080
+no certificado você pode não só utilizar IP mas você pode utilizar
+
+208
+00:19:27.080 --> 00:19:32.840
+domínio eu até recomendo que você utilize domínio que aí fica mais fácil você altera ali o IP no DNS e fica tudo certo
+
+209
+00:19:32.840 --> 00:19:46.720
+então tá aqui eu cubi a dm init passo aqui e agora eu inicio o meu cluster kubernetes opa, api server ah esqueci aqui
+
+210
+00:19:46.720 --> 00:19:48.140
+é o eixo
+
+211
+00:19:48.140 --> 00:19:49.500
+tem um eixo traçante
+
+212
+00:19:49.500 --> 00:19:51.600
+é api server
+
+213
+00:19:51.600 --> 00:19:53.920
+cert extrações, beleza
+
+214
+00:19:53.920 --> 00:19:56.600
+faz certo que dá certo
+
+215
+00:19:56.600 --> 00:19:57.860
+aí aqui ele vai mostrar
+
+216
+00:19:57.860 --> 00:19:59.460
+todo o processo
+
+217
+00:19:59.460 --> 00:20:01.500
+de criação do meu cluster
+
+218
+00:20:01.500 --> 00:20:04.120
+deixa eu terminar aqui que aí eu vou
+
+219
+00:20:04.120 --> 00:20:05.980
+voltar e ver tudo que
+
+220
+00:20:05.980 --> 00:20:20.760
+ele executou junto com você.
+
+221
+00:20:20.760 --> 00:20:28.540
+Finalizada aqui a instalação, a inicialização do meu cluster Kubernetes, vamos dar uma olhada aqui no que ele faz.
+
+222
+00:20:29.740 --> 00:20:37.200
+Aqui o primeiro passo é o pre-flight, onde ele verifica os setups, vê se está tudo certo para fazer a instalação.
+
+223
+00:20:37.740 --> 00:20:43.980
+Aqui ele gera os certificados do cluster Kubernetes, mais detalhes sobre essa parte de certificados.
+
+224
+00:20:46.420 --> 00:20:53.380
+do cluster kubernetes mais detalhes sobre essa parte de certificados eu vou falar no módulo de gestão kubernetes mas aqui ele faz o passo de criação dos certificados criação do kubiconfig
+
+225
+00:20:53.380 --> 00:21:08.760
+inicialização do kubelet certo inicialização instalação aqui ó dos control planes certo do meu control plane e aqui embaixo ele faz a parte de configuração aqui cadê
+
+226
+00:21:08.760 --> 00:21:19.020
+cadê bootstrap token enfim aqui também ó adiciona o core dns kubeproxy certo então todas essas etapas
+
+227
+00:21:19.020 --> 00:21:27.800
+aqui nós vamos ver com mais detalhes na gestão do cluster kubernetes no módulo lá na frente certo bom beleza
+
+228
+00:21:27.800 --> 00:21:34.640
+aí aqui embaixo ele diz ó para começar a usar o cluster você precisa rodar esses comandos aqui
+
+229
+00:21:34.640 --> 00:21:45.640
+embaixo e o que que são esses comandos é a configuração do kubectl eu vou criar aqui ó o O diretório, opa, pagou aqui, vamos acertar aqui, peraí.
+
+230
+00:21:46.600 --> 00:21:50.160
+Voltando aqui, aqui, o que acontece?
+
+231
+00:21:50.700 --> 00:21:57.820
+Eu vou criar o diretório .kub, que é o diretório padrão do kubectl, das configurações de kubectl,
+
+232
+00:21:58.120 --> 00:22:07.920
+e vou copiar aqui do etc kubernetes admin conf para o meu arquivo config. Esse diretório aqui, esse arquivo aqui é o
+
+233
+00:22:07.920 --> 00:22:15.000
+diretório, é o arquivo com as configurações para acessar o cluster kubernetes que foi criado agora
+
+234
+00:22:15.000 --> 00:22:22.020
+e depois aqui eu mudo a propriedade do arquivo, certo? Então vou executar aqui os comandos
+
+235
+00:22:53.620 --> 00:23:06.420
+aqui os comandos, executar aqui, deixa eu texto comando seu vir agora o clube ctr getnodes eu tenho o meu cluster Kubernetes. Eu posso já começar a utilizar o Kubernetes.
+
+236
+00:23:07.340 --> 00:23:09.060
+Só que não, ainda não está pronto.
+
+237
+00:23:09.060 --> 00:23:13.500
+Porque aqui eu só tenho o meu control plane.
+
+238
+00:23:13.580 --> 00:23:18.720
+Eu preciso adicionar essas máquinas do meu cluster, no meu cluster.
+
+239
+00:23:19.000 --> 00:23:24.400
+Eu tenho aqui também, aqui em cima, um comando que é criado,
+
+240
+00:23:24.500 --> 00:23:28.580
+que é o comando de join que é o comando para unir os
+
+241
+00:23:28.580 --> 00:23:34.820
+worker nodes nesse meu control plane para fazer isso então para adicionar os meus worker nodes
+
+242
+00:23:34.820 --> 00:23:48.640
+eu vou copiar aqui esse comando subir aqui e vou executar nas minhas duas máquinas executo aqui ó ele vai fazer todo o processo agora só que para
+
+243
+00:23:48.640 --> 00:24:15.380
+adicionar os worker nodes já foi dá uma olh posso agora, a partir daqui, trabalhar direto da minha máquina local nesse cluster Kubernetes,
+
+244
+00:24:15.380 --> 00:24:26.560
+porque a instalação principal já foi feita. E para fazer isso, eu vou fazer o seguinte, eu vou fechar aqui esses dois terminais aqui de baixo e vou sair aqui
+
+245
+00:24:26.560 --> 00:24:33.000
+desse meu dessa minha máquina, vou dar um exit e agora fazer o seguinte eu vou pegar o
+
+246
+00:24:33.000 --> 00:24:51.640
+kubectl config, o kubectl config lá da máquina e vou copiar para minha máquina local eu vou utilizar aqui o comando scop put pegar a minha máquina ip aqui
+
+247
+00:24:51.640 --> 00:25:00.160
+na minha máquina control plane cadê control plane tá aqui control plane pegar aqui o ip
+
+248
+00:25:26.160 --> 00:25:27.340
+vou vir aqui, dois pontos, o arquivo está lá noou, vou abrir aqui o VS Code,
+
+249
+00:25:33.960 --> 00:25:34.040
+barra .cube, barra config, para que?
+
+250
+00:25:40.240 --> 00:25:47.560
+Para conferir o seguinte, aqui eu tenho que lembrar de ter o IP público, para poder acessar, no caso, conferir já tá aqui com IP público no seu caso
+
+251
+00:25:47.560 --> 00:25:55.240
+tem que verificar se tá com IP público ou privado se tiver o privado você coloca o público aqui tá
+
+252
+00:25:55.240 --> 00:26:08.220
+tudo certo vem aqui pubctl opa get podes não podes não get nodes beleza já tem acesso ao meu curso da cobranete mas tem um detalhe aqui
+
+253
+00:26:08.220 --> 00:26:15.900
+olha eu olhar aqui no estado está como not ready que acontece aqui o meu curso da cobranete ele
+
+254
+00:26:15.900 --> 00:26:28.260
+está criado mas eu preciso ter o meu cmi o meu contém internet o orc interfe ou melhor, eu preciso ter o software que vai atuar como container network
+
+255
+00:26:28.260 --> 00:26:34.260
+comunicando com o Kubernetes para gerenciar toda a parte de rede dos meus containers.
+
+256
+00:26:34.460 --> 00:26:40.000
+Lógico que a comunicação é, como a gente já viu, com o CNU, container network interface.
+
+257
+00:26:41.180 --> 00:26:47.140
+Então, aqui, no caso, eu vou utilizar o Callculo mas você pode utilizar o cálculo o
+
+258
+00:26:47.140 --> 00:26:54.820
+flanel webnet tem uma porrada de opções mas aqui novamente vou utilizar o cálculo então
+
+259
+00:26:54.820 --> 00:27:09.360
+vou copiar aqui o comando certo ele vai fazer a instalação do cálculo Lembrando que vai estar no pdf em baixo então fica tranquilo beleza e
+
+260
+00:27:09.360 --> 00:27:17.600
+agora eu vou fazer o seguinte ó vou botar aqui um lote o bctl e getnodes
+
+261
+00:27:18.600 --> 00:27:28.000
+aqui ó aqui no caso ele já está como o, o control plane, vamos ver aqui os outros dois, já
+
+262
+00:27:28.000 --> 00:27:36.580
+está como ready, então agora eu já posso começar a utilizar o cluster kubernetes, certo?
+
+263
+00:27:36.580 --> 00:28:15.600
+Agora eu vou aqui, tenho aqui o meu arquivo do rotten potatoes eu vou executar aqui em kubectl apply-f deployment aplicar aqui eu estou com o bernard, ctrl, get podice, container creating, eu tenho aqui 1, 2, 3, 4 réplicas do meu
+
+264
+00:28:15.600 --> 00:28:29.720
+projeto web e aqui o mongodb, para acessar, ctrl, get all, eu vou ver aqui o meu certo só meu certo é do tipo no de porte eu não vou ter aqui o externo
+
+265
+00:28:29.720 --> 00:28:36.080
+ip mesmo colocar como de bala que eu não tô conectado a um serviço de nuvem diretamente
+
+266
+00:28:36.080 --> 00:28:47.440
+utilizando da rede seja certo utilizando um ambiente on-premise e aqui ó eu tenho a porta do node port no caso a 30 mil
+
+267
+00:28:47.440 --> 00:28:55.760
+então eu pego aqui o ip do control plane e coloco aqui 30 mil
+
+268
+00:28:55.760 --> 00:29:10.260
+tá lá minha aplicação rodando lembrando o seguinte ele tá aqui com o 30 mil porque eu especifiquei aqui deixa eu dar um zoom aqui eu especifiquei
+
+269
+00:29:10.260 --> 00:29:31.820
+aqui ó no meu manifesto eu botectl get-service, caso não coloque
+
+270
+00:29:31.820 --> 00:29:45.900
+ele vai gerar para mim aleatório, cadê aqui, no caso ele manteve, deixa eu deletar, pubctl o ctr delete-f deployment
+
+271
+00:29:45.900 --> 00:29:51.420
+eu salvei aqui, agora eu vou dar um apply novamente
+
+272
+00:29:51.420 --> 00:29:59.440
+vai criar, pegar aqui um get-cf novamente, agora ele está utilizando 30.988
+
+273
+00:29:59.440 --> 00:30:26.000
+se eu vir aqui no meu projeto, não vaiar em que na 30 mil 988 tudo rodando, vamos voltar lá 3988
+
+274
+00:30:26.000 --> 00:30:28.000
+ué
+
+275
+00:30:30.000 --> 00:30:32.000
+3988
+
+276
+00:30:34.000 --> 00:30:36.000
+agora foi
+
+277
+00:30:36.000 --> 00:30:38.000
+estava inicializando lá
+
+278
+00:30:38.000 --> 00:30:40.000
+beleza, então aqui
+
+279
+00:30:40.000 --> 00:30:42.000
+está rodando, funcionando
+
+280
+00:30:42.000 --> 00:30:44.000
+já tem aqui um cluster kubernetes
+
+281
+00:30:44.000 --> 00:30:46.000
+funcional com o
+
+282
+00:30:46.000 --> 00:30:47.040
+kubiadm
+

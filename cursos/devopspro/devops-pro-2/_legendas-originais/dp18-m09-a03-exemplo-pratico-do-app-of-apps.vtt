@@ -1,0 +1,1358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.260
+Bom, então vamos botar aqui na prática o conceito do App of Apps em ação
+
+2
+00:00:05.260 --> 00:00:07.400
+para você ver como funciona.
+
+3
+00:00:07.800 --> 00:00:11.520
+Aqui no caso, o que a gente vai fazer aqui nesse exemplo?
+
+4
+00:00:11.800 --> 00:00:17.260
+E já para te adiantar, eu vou utilizar o mesmo exemplo do App of Apps
+
+5
+00:00:17.260 --> 00:00:21.640
+também no Application Set para você ver de uma forma bem clara
+
+6
+00:00:21.640 --> 00:00:28.100
+como é implementado cada um e também a diferença entre os dois, vantagens e desvantagens.
+
+7
+00:00:28.340 --> 00:00:30.980
+Utilizando o mesmo exemplo, fica muito mais claro.
+
+8
+00:00:31.300 --> 00:00:34.980
+Inclusive, você vai ver aonde é melhor de fazer
+
+9
+00:00:34.980 --> 00:00:38.820
+no cenário que a gente está utilizando nesse momento.
+
+10
+00:00:38.940 --> 00:00:40.880
+Mas o que a gente vai fazer aqui?
+
+11
+00:00:41.340 --> 00:00:48.760
+Eu vou utilizar o mesmo padrão hierárquico que eu desenhei aqui só que aqui
+
+12
+00:00:48.760 --> 00:00:55.120
+no cenário mais simples é um exemplo eu vou fazer o seguinte eu vou utilizar inclusive o mesmo
+
+13
+00:00:55.120 --> 00:01:08.860
+conceito do nosso capítulo anterior de multi cluster eu vou pegar a nossa aplicação, WebColor, e eu vou colocar ela para rodar em dois ambientes Kubernetes diferentes.
+
+14
+00:01:08.860 --> 00:01:15.720
+Então eu vou criar aqui WebColor para rodar no cluster 0.1.1, certo?
+
+15
+00:01:16.140 --> 00:01:22.260
+E também vou fazer a mesma coisa aqui para rodar no ambiente 0.2.
+
+16
+00:01:22.560 --> 00:01:26.280
+Então eu vou utilizar duas applications da mesma forma que a gente
+
+17
+00:01:26.280 --> 00:01:28.120
+fez antes. Mas
+
+18
+00:01:28.120 --> 00:01:30.460
+agora, o que eu vou fazer?
+
+19
+00:01:30.940 --> 00:01:32.140
+Eu vou utilizar
+
+20
+00:01:32.140 --> 00:01:33.920
+aqui uma outra
+
+21
+00:01:33.920 --> 00:01:36.060
+application que vai ser a
+
+22
+00:01:36.060 --> 00:01:38.440
+application WebColor.
+
+23
+00:01:38.720 --> 00:01:40.140
+E aí vai ficar muito
+
+24
+00:01:40.140 --> 00:01:41.960
+mais fácil de gerenciar
+
+25
+00:01:41.960 --> 00:01:43.780
+a orquestração
+
+26
+00:01:43.780 --> 00:01:48.860
+dessas minhas duas applications no Argo CD.
+
+27
+00:01:49.360 --> 00:01:50.340
+Então, vamos lá.
+
+28
+00:01:50.560 --> 00:01:55.600
+O que eu vou ter que ter aqui para poder rodar esse ambiente, para rodar esse cenário?
+
+29
+00:01:55.860 --> 00:02:02.500
+Primeira coisa, eu preciso ter três clusters Kubernetes, como eu tinha no cenário anterior.
+
+30
+00:02:02.500 --> 00:02:07.480
+Você pode criar no AKS, no EKS, DigitalOcean, tanto faz.
+
+31
+00:02:07.580 --> 00:02:10.420
+Eu vou colocar o link aí também de novo da DigitalOcean.
+
+32
+00:02:10.900 --> 00:02:12.720
+E local, mesma coisa.
+
+33
+00:02:12.840 --> 00:02:18.240
+Você tem que ter como requisito aí comunicação de rede entre os clusters Kubernetes.
+
+34
+00:02:18.420 --> 00:02:20.640
+Eles precisam ser acessíveis.
+
+35
+00:02:21.040 --> 00:02:27.500
+Aqui no caso, eu já tenho o Ard aqui ó com os dois clusters aqui configurados
+
+36
+00:02:27.500 --> 00:02:33.720
+então faz aí a configuração também qualquer dúvida é só você voltar lá no capítulo e aqui deixa eu
+
+37
+00:02:33.720 --> 00:03:06.000
+ver não tenho nenhuma application e só para você ver aqui eu tenho aqui o contexto com os três clusters Kubernetes, certo? Deixa eu ver aqui, beleza, vamos lá, aqui ó, fork do projeto original, que eu vou colocar aí embaixo
+
+38
+00:03:06.000 --> 00:03:10.240
+também, aqui, K8S Deployment do WebColor.
+
+39
+00:03:10.240 --> 00:03:17.200
+Então, a gente vai utilizar aqui essa estrutura que a gente já utilizou aqui em vários outros
+
+40
+00:03:17.200 --> 00:03:18.620
+capítulos do curso.
+
+41
+00:03:18.800 --> 00:03:26.900
+Outro ponto importante também é o seguinte, eu vou precisar aqui de um outro repositório e aí eu criei aqui
+
+42
+00:03:26.900 --> 00:03:34.580
+o aula app of apps você pode colocar o nome que você quiser porque isso vamos pensar que o
+
+43
+00:03:34.580 --> 00:03:41.000
+seguinte vamos voltar aqui para o nosso desenho cara eu tô querendo fazer o depoio do web color
+
+44
+00:03:41.000 --> 00:03:49.840
+é depoido da nossa aplicação web color que tá aqui no repositório WebColor aqui né aqui
+
+45
+00:03:49.840 --> 00:03:57.700
+no WebColor deploy mas é uma boa prática você pegar aqui a definição das suas applications e
+
+46
+00:03:57.700 --> 00:04:07.400
+colocar em um outro repositório então esse carinha aqui né essa definição aqui, deixa eu colocar ele aqui para trás.
+
+47
+00:04:07.920 --> 00:04:17.940
+Esses carinhas aqui, eles vão ficar em um repositório Git app of apps.
+
+48
+00:04:17.940 --> 00:04:27.160
+E aí essa application aqui e essa aqui, elas vão apontar lá para o outro repositório,
+
+49
+00:04:27.440 --> 00:04:30.900
+que é o repositório WebColor.
+
+50
+00:04:31.300 --> 00:04:31.760
+Sacou?
+
+51
+00:04:32.760 --> 00:04:36.680
+Aqui, ele vai trabalhar dessa forma aqui.
+
+52
+00:04:37.140 --> 00:04:40.300
+Então, eu tenho aqui tudo organizado.
+
+53
+00:04:40.380 --> 00:04:46.880
+Eu vou ter o repositório para as minhas applications e o repositório para a minha aplicação em si ou para as minhas
+
+54
+00:04:47.380 --> 00:04:52.020
+aplicações não coloca tudo no mesmo repositório não que senão fica uma bagunça
+
+55
+00:04:52.680 --> 00:04:58.560
+então vamos começar aqui eu vou fazer o seguinte aqui como eu vou testar local na
+
+56
+00:04:59.120 --> 00:05:04.320
+estrutura da application e tudo mais eu vou pegar aqui esse meu repositório
+
+57
+00:05:04.940 --> 00:05:07.060
+e eu vou executar aqui um git clone.
+
+58
+00:05:07.460 --> 00:05:10.640
+Então, git clone, vou colocar aqui.
+
+59
+00:05:11.020 --> 00:05:16.740
+Você vai utilizar aí o repositório que achar melhor, que for melhor aí para você.
+
+60
+00:05:17.360 --> 00:05:30.140
+E eu vou fazer o seguinte, eu no meu repositório e vou abrir aqui o vs code para
+
+61
+00:05:30.140 --> 00:05:39.200
+começar a editar então o primeiro ponto eu vou criar aqui primeiro para testar o repositório
+
+62
+00:05:39.200 --> 00:05:45.280
+com as applications do meu projeto onde eu vou rodar a minha aplicação
+
+63
+00:05:52.800 --> 00:05:53.860
+então eu vou colocar aqui o web color ou então o web colors vamos dizer assim e vou fazer o seguinte
+
+64
+00:05:58.140 --> 00:05:59.320
+vou colocar aqui o arquivo é ep
+
+65
+00:06:04.800 --> 00:06:15.520
+botar aqui só ep é botar aqui app web color, botar app wc e eu vou botar cluster01.yml, certo? Ok. Aí fiz isso,
+
+66
+00:06:16.100 --> 00:06:22.860
+vou fazer aqui, primeiro vou botar aqui o application e aí eu vou criar aqui a minha
+
+67
+00:06:22.860 --> 00:06:29.900
+estrutura de application. Eu vou fazer o seguinte, eu vou copiar e colar aqui um YAML pronto
+
+68
+00:06:29.900 --> 00:06:33.080
+Porque isso aqui a gente já fez, cara
+
+69
+00:06:33.080 --> 00:06:37.360
+Eu estou careca de fazer aqui essa application aqui com vocês
+
+70
+00:06:37.360 --> 00:06:39.360
+Então eu vou copiar e colar
+
+71
+00:06:39.360 --> 00:06:47.440
+Vou deixar essa estrutura aí para vocês utilizarem como exemplo também então eu vou colocar aqui ó
+
+72
+00:06:47.440 --> 00:06:56.080
+webcolor k8s1 que vai ser a nossa o nosso primeiro cluster ou vou botar aqui seguindo o padrão que eu
+
+73
+00:06:56.080 --> 00:07:08.580
+botei aqui no arquivo vou botar o cluster um dessa forma aqui eu vou só confirmar aqui o repositório ver se ele tá com repositório correto
+
+74
+00:07:08.580 --> 00:07:30.740
+Ok no caso aqui ó ele tá HTTPS beleza E aí eu vou colocar path não vai ser aqui o k8s vai ser o não vai ser o k8s sim que eu vou
+
+75
+00:07:30.740 --> 00:07:38.060
+estar apontando para cá beleza aí começa a com trabalha com vários repositórios é assim já às
+
+76
+00:07:38.060 --> 00:07:47.320
+vezes uma confusão normal e aqui eu vou botar para o web color beleza na unem space vou apontar aqui pro meu serve que no
+
+77
+00:07:47.320 --> 00:07:51.240
+caso não vai ser esse eu vou pegar o server correto
+
+78
+00:07:51.240 --> 00:07:56.800
+vamos lá deixa eu pegar aqui em séries cluster vou botar aqui no k8s muito vou
+
+79
+00:07:56.800 --> 00:08:09.540
+pegar esse carinha aqui vamos lá ok vamos lá aqui o project vai ser o default não vou mexer aqui em project não faz sentido colocar
+
+80
+00:08:09.540 --> 00:08:17.460
+nesse escopo aqui mas você pode trabalhar com project da mesma forma e aqui beleza sync options
+
+81
+00:08:17.460 --> 00:08:26.820
+sync policy tudo certo e aí vamos lá vamos testar esse carinha Eu vou fazer o seguinte Eu vou executar ele aqui
+
+82
+00:08:26.820 --> 00:08:28.220
+RS
+
+83
+00:08:28.220 --> 00:08:30.220
+WebColors
+
+84
+00:08:30.220 --> 00:08:32.120
+E aí eu vou aplicar aqui
+
+85
+00:08:32.120 --> 00:08:33.380
+Kubectl
+
+86
+00:08:33.380 --> 00:08:34.460
+Apply
+
+87
+00:08:34.460 --> 00:08:35.880
+Menos F
+
+88
+00:08:35.880 --> 00:08:39.600
+Aqui vamos ver o que vai acontecer
+
+89
+00:08:39.600 --> 00:08:40.340
+Beleza?
+
+90
+00:08:40.460 --> 00:08:42.340
+Deixa eu até ver se eu estou no contexto certo
+
+91
+00:08:42.340 --> 00:08:42.900
+Estou aqui
+
+92
+00:08:42.900 --> 00:08:47.420
+Você tem que estar no cluster aula para ele funcionar.
+
+93
+00:08:47.780 --> 00:08:48.720
+E aí vamos lá.
+
+94
+00:08:48.880 --> 00:08:49.420
+Funcionou.
+
+95
+00:08:49.640 --> 00:08:52.480
+Então ele começou aqui a fazer a sincronização.
+
+96
+00:08:53.440 --> 00:08:53.740
+Certo?
+
+97
+00:08:54.280 --> 00:08:54.840
+Beleza.
+
+98
+00:08:55.660 --> 00:08:56.640
+Está aqui criando.
+
+99
+00:08:57.300 --> 00:09:01.880
+E agora eu vou fazer a mesma coisa aqui para o cluster 2.
+
+100
+00:09:02.000 --> 00:09:04.220
+Então eu vou basicamente copiar e colar.
+
+101
+00:09:04.620 --> 00:09:06.060
+Então vamos lá
+
+102
+00:09:06.060 --> 00:09:15.180
+vem aqui beleza vamos só mudar aqui para o dois Ok aqui eu vou mudar para o dois também e agora
+
+103
+00:09:15.180 --> 00:09:45.260
+eu também vou mudar aqui o nome do cluster beleza clusters aqui dois Ok E aí vou jogar para cá, opa, faz certo que dá certo, ok, certinho, então agora aplicando aqui de novo, ele vai criar uma outra aqui, application. Ok?
+
+104
+00:09:45.700 --> 00:09:46.040
+Certo?
+
+105
+00:09:46.260 --> 00:09:46.700
+Olha lá.
+
+106
+00:09:47.140 --> 00:09:47.360
+Beleza.
+
+107
+00:09:49.260 --> 00:09:49.900
+Está aqui dessa forma.
+
+108
+00:09:52.640 --> 00:09:56.920
+Só que, o que acontece aqui? Essas duas applications foram criadas.
+
+109
+00:09:57.200 --> 00:09:58.360
+Estão aqui funcionando.
+
+110
+00:09:58.920 --> 00:10:01.580
+Mas ninguém gerencia elas.
+
+111
+00:10:01.840 --> 00:10:07.180
+E concorda comigo que, mesmo que sejam applications diferentes,
+
+112
+00:10:07.420 --> 00:10:11.880
+elas estão no mesmo contexto porque é a mesma aplicação,
+
+113
+00:10:12.360 --> 00:10:15.800
+só que eu estou rodando num ambiente diferente.
+
+114
+00:10:15.800 --> 00:10:20.400
+Porque eu estou trabalhando com ambiente multicluster, multiregião e por aí vai.
+
+115
+00:10:20.500 --> 00:10:23.740
+Mesmo conceito lá do capítulo de multicluster.
+
+116
+00:10:24.240 --> 00:10:26.240
+E aí, o que acontece?
+
+117
+00:10:26.580 --> 00:10:30.020
+Agora a gente vai botar o app of apps aqui em ação.
+
+118
+00:10:30.160 --> 00:10:30.460
+Para quê?
+
+119
+00:10:30.460 --> 00:10:35.740
+Para eu ter aqui uma application para poder gerenciar essas duas aqui.
+
+120
+00:10:35.940 --> 00:10:38.800
+Porque a qualquer momento eu posso chegar aqui.
+
+121
+00:10:39.360 --> 00:10:40.120
+Kubectl.
+
+122
+00:10:40.600 --> 00:10:41.240
+Delete.
+
+123
+00:10:43.840 --> 00:10:44.480
+Application.
+
+124
+00:10:58.720 --> 00:11:08.880
+Vira aqui. cl delete na application vir aqui na vir aqui assim menos n argo cd e cara deletar ali a application e cara ela não vai voltar lá foi foi embora não vai voltar então aqui eu não tenho um gerenciamento dessas applications
+
+125
+00:11:08.880 --> 00:11:16.740
+aqui e elas fazem parte da mesma solução que eu posso fazer aqui mesma coisa e aí já era então
+
+126
+00:11:16.740 --> 00:11:26.000
+vamos criar aqui o app of apps para criar essa estrutura estrutura que hierárquica. E aí, para isso, vamos fazer o seguinte. Eu vou
+
+127
+00:11:26.000 --> 00:11:28.800
+colocar aqui no repositório,
+
+128
+00:11:28.940 --> 00:11:30.460
+vou botar aqui junto no meu
+
+129
+00:11:30.460 --> 00:11:32.560
+repositório, uma nova
+
+130
+00:11:32.560 --> 00:11:34.860
+application. Então, vamos lá.
+
+131
+00:11:35.780 --> 00:11:36.480
+Deixa eu
+
+132
+00:11:36.480 --> 00:11:37.560
+criar aqui
+
+133
+00:11:37.560 --> 00:11:39.720
+dessa forma.
+
+134
+00:11:39.720 --> 00:11:41.600
+Deixa eu pegar aqui. Eu vou
+
+135
+00:11:41.600 --> 00:11:44.140
+criar aqui do lado de fora.
+
+136
+00:11:44.460 --> 00:11:49.000
+Eu vou botar aqui app web
+
+137
+00:11:49.000 --> 00:12:02.320
+colors dessa forma aqui ok app colors.yaml e aí eu vou fazer o seguinte eu vou pegar aqui uma
+
+138
+00:12:02.320 --> 00:12:05.740
+mesma estrutura de application vou até pegar essa aqui mesmo tá vou pegar essa uma mesma estrutura de application. Vou até pegar essa aqui mesmo.
+
+139
+00:12:06.860 --> 00:12:11.060
+Vou pegar essa aqui que a gente está utilizando.
+
+140
+00:12:11.900 --> 00:12:14.060
+E aí eu vou fazer o seguinte.
+
+141
+00:12:14.220 --> 00:12:17.480
+Eu vou alterar aqui o repositório.
+
+142
+00:12:17.660 --> 00:12:18.080
+Por quê?
+
+143
+00:12:18.920 --> 00:12:23.900
+Porque esse repositório aqui é o repositório da aplicação WebColor.
+
+144
+00:12:23.900 --> 00:12:26.640
+Eu quero botar para esse repositório aqui é o repositório da aplicação WebColor. Eu quero botar para esse repositório
+
+145
+00:12:26.640 --> 00:12:34.460
+aqui. O mesmo repositório, na verdade, que vai estar o arquivo dessa application. Então,
+
+146
+00:12:34.460 --> 00:12:43.640
+eu vou vir aqui e vou pegar a URL desse repositório aqui. Então, no caso, vai ser o HTTPS,
+
+147
+00:12:53.020 --> 00:13:05.540
+diretório aqui então no caso vai ser o https aula ep of apps certo dessa forma aqui ok E aí o pep aqui na verdade, o que eu vou fazer?
+
+148
+00:13:05.700 --> 00:13:11.620
+Eu vou colocar aqui no próprio cluster Kubernetes que tem o Argo CD.
+
+149
+00:13:12.020 --> 00:13:18.240
+Porque esse cara aqui eu quero aplicar no cluster Kubernetes do Argo CD.
+
+150
+00:13:18.240 --> 00:13:21.420
+Eu não quero aplicar nos outros clusters Kubernetes.
+
+151
+00:13:21.620 --> 00:13:23.280
+Por quê? Porque vão estar as aplicações.
+
+152
+00:13:23.480 --> 00:13:26.540
+Esse cara aqui, ele não vai gerenciar a aplicação,
+
+153
+00:13:26.740 --> 00:13:29.860
+ele vai gerenciar as minhas applications aqui.
+
+154
+00:13:30.220 --> 00:13:32.460
+E então, agora, o que eu vou fazer?
+
+155
+00:13:33.660 --> 00:13:36.120
+Eu vou pegar aqui o endereço,
+
+156
+00:13:37.200 --> 00:13:39.840
+aqui do cluster local,
+
+157
+00:13:40.560 --> 00:13:41.100
+aqui,
+
+158
+00:13:41.100 --> 00:13:43.480
+dessa forma.
+
+159
+00:13:44.560 --> 00:13:51.520
+Vamos lá, aqui, faz certo, dá certo. Se não não dá ruim aqui né E aí beleza outro ponto
+
+160
+00:13:51.520 --> 00:13:59.620
+importante aqui também é claro na botar aqui ao invés de nem Space webcorp vou botar o argo CD
+
+161
+00:13:59.620 --> 00:14:08.940
+porque as applications precisam estar no nem Space argo CD E aí ok ó eu botei o prune botei o self-help botei
+
+162
+00:14:08.940 --> 00:14:32.460
+aqui tudo que é necessário E aí agora quel, e aí ele vai aplicar aqui.
+
+163
+00:14:33.020 --> 00:14:36.900
+Ok, aplicou, vamos ver o que vai acontecer aqui.
+
+164
+00:14:37.820 --> 00:14:40.640
+Ele vai dar erro, ele está aqui com erro. Por quê?
+
+165
+00:14:41.060 --> 00:14:47.080
+Porque eu criei todas as applications, apontei lá para o repositório mas se eu olhar
+
+166
+00:14:47.080 --> 00:14:52.380
+aqui a application aqui na verdade o repositório aqui que a application tá apontando não tem
+
+167
+00:14:52.380 --> 00:15:05.840
+nada porque eu fiz tudo aqui local tá tudo aqui no meu vs code então agora eu vou fazer Então vem aqui, ó Commit App Off
+
+168
+00:15:05.840 --> 00:15:07.080
+Opa
+
+169
+00:15:07.080 --> 00:15:08.080
+App
+
+170
+00:15:08.080 --> 00:15:09.060
+Off
+
+171
+00:15:09.060 --> 00:15:10.200
+Apps
+
+172
+00:15:10.200 --> 00:15:11.680
+Certo?
+
+173
+00:15:12.120 --> 00:15:12.700
+E aí, beleza
+
+174
+00:15:12.700 --> 00:15:13.660
+Adicionei aqui
+
+175
+00:15:13.660 --> 00:15:14.740
+Do um commit
+
+176
+00:15:14.740 --> 00:15:17.400
+Vou subir esse cara
+
+177
+00:15:17.400 --> 00:15:20.360
+Vamos lá, ele vai pedir aqui minha senha
+
+178
+00:15:20.360 --> 00:15:22.740
+Certo?
+
+179
+00:15:23.740 --> 00:15:34.640
+Aí pediu de novo aqui A minha senha certo e aí pediu de novo aqui a minha senha ok e aí agora eu tenho vamos configurar o
+
+180
+00:15:34.640 --> 00:15:45.700
+repositório vamos lá aqui ó tá tudo aqui e aí agora vamos fazer o seguinte vamos ver aqui como é que ficou vou fazer aqui o refresh
+
+181
+00:15:45.700 --> 00:15:47.820
+vamos lá, refresh aqui
+
+182
+00:15:47.820 --> 00:15:49.760
+do meu apps, e aí
+
+183
+00:15:49.760 --> 00:15:51.880
+vamos lá, dou um close
+
+184
+00:15:51.880 --> 00:15:53.580
+aqui, e olha lá
+
+185
+00:15:53.580 --> 00:15:55.860
+olha só que interessante, ele criou
+
+186
+00:15:55.860 --> 00:15:57.920
+aqui já o meu webcolor
+
+187
+00:15:57.920 --> 00:16:00.060
+de novo, tá aqui
+
+188
+00:16:00.060 --> 00:16:01.640
+e agora
+
+189
+00:16:01.640 --> 00:16:03.260
+deixa eu ver aqui novamente
+
+190
+00:16:03.260 --> 00:16:05.300
+ah, o que eu fiz ali fiz beste Ah, o que eu fiz ali?
+
+191
+00:16:05.580 --> 00:16:06.860
+Hum, fiz besteira
+
+192
+00:16:06.860 --> 00:16:08.500
+O que eu fiz aqui?
+
+193
+00:16:09.180 --> 00:16:12.280
+Eu, deixa eu ver aqui a nomenclatura
+
+194
+00:16:12.280 --> 00:16:14.140
+Eu não alterei o nome, vamos lá
+
+195
+00:16:14.140 --> 00:16:16.280
+Tá aqui, ó, ele tá com o cluster 1
+
+196
+00:16:16.280 --> 00:16:20.840
+Então, na verdade, aqui, ó, o cluster 1, né, tá com a aplicação
+
+197
+00:16:20.840 --> 00:16:23.820
+Deu erro aqui, deu uma recursividade louca aqui
+
+198
+00:16:23.820 --> 00:16:27.800
+Então, aqui, aqui ó web colors aqui eu vou na
+
+199
+00:16:27.800 --> 00:16:37.700
+verdade botar web colors né faz certo que dá certo eu vou até botar aqui ó web colors eu vou deixar
+
+200
+00:16:37.700 --> 00:16:46.060
+isso no vídeo para vocês verem o perigo que é o copy paste que, tem que tomar cuidado com isso, então eu vou renomear aqui o web
+
+201
+00:16:46.060 --> 00:16:47.720
+colors, certo?
+
+202
+00:16:48.520 --> 00:16:50.120
+e agora eu já vou
+
+203
+00:16:50.120 --> 00:16:51.720
+aplicar aqui, tá?
+
+204
+00:16:51.940 --> 00:16:54.140
+kubectl, apply de novo
+
+205
+00:16:54.140 --> 00:16:55.820
+aí ele vai criar
+
+206
+00:16:55.820 --> 00:16:57.780
+ali, beleza, não tem problema
+
+207
+00:16:57.780 --> 00:17:00.220
+e aí eu já posso subir
+
+208
+00:17:00.220 --> 00:17:01.520
+aqui pro repositório
+
+209
+00:17:01.520 --> 00:17:03.600
+beleza
+
+210
+00:17:03.600 --> 00:17:12.820
+e aí eu vou subir aqui esse cara, git push, para subir
+
+211
+00:17:12.820 --> 00:17:20.700
+lá, aqui, beleza? E aí vamos lá, vamos voltar aqui para as minhas applications, e aí eu tenho aqui o
+
+212
+00:17:20.700 --> 00:17:25.000
+cluster 1, vamos voltar aqui para o principal, e agora tá tudo certo. Eu tenho aqui o cluster 1, vamos voltar aqui para o principal e agora está tudo certo.
+
+213
+00:17:25.180 --> 00:17:31.640
+Eu tenho aqui o WebColors, que é a minha application que gerencia aqui as outras duas.
+
+214
+00:17:31.900 --> 00:17:37.500
+Se eu entrar aqui no WebColors, eu tenho o WebColors, que é a application gerenciando
+
+215
+00:17:37.500 --> 00:17:38.880
+as outras duas applications.
+
+216
+00:17:38.880 --> 00:17:42.540
+Eu posso, inclusive, acessar aqui, certo?
+
+217
+00:17:42.840 --> 00:17:46.280
+E ele já me direciona direto para a
+
+218
+00:17:46.280 --> 00:17:48.360
+application que ele está orquestrando lá
+
+219
+00:17:48.360 --> 00:17:50.500
+que eu cliquei. Ou eu posso acessar por aqui
+
+220
+00:17:50.500 --> 00:17:52.320
+também. Eu posso navegar por aqui.
+
+221
+00:17:52.840 --> 00:17:54.600
+E aí, agora tem um pulo
+
+222
+00:17:54.600 --> 00:17:56.380
+do gato. Se eu vir aqui agora
+
+223
+00:17:56.380 --> 00:17:58.980
+e executar kubectl
+
+224
+00:17:58.980 --> 00:18:00.160
+delete
+
+225
+00:18:00.160 --> 00:18:03.060
+application
+
+226
+00:18:03.060 --> 00:18:04.580
+colocar aqui o nome
+
+227
+00:18:04.580 --> 00:18:10.380
+da application, qualquer uma das duas né eu pegar aqui ó o web
+
+228
+00:18:10.380 --> 00:18:20.220
+color cluster um e executar aqui excluir vamos lá e menos n argo cd vamos lá deixa eu até colocar
+
+229
+00:18:20.220 --> 00:18:26.980
+aqui ó a application aqui do lado aqui a janela aqui no fundo Para a gente ver o que vai acontecer
+
+230
+00:18:26.980 --> 00:18:29.920
+Vou botar aqui embaixo e vou executar
+
+231
+00:18:29.920 --> 00:18:31.980
+Eu executo o Alderite
+
+232
+00:18:31.980 --> 00:18:33.360
+O que vai acontecer?
+
+233
+00:18:33.640 --> 00:18:34.940
+Ele vai deletar
+
+234
+00:18:34.940 --> 00:18:37.120
+Só que essa minha
+
+235
+00:18:37.120 --> 00:18:39.620
+Application aqui, o WebColors
+
+236
+00:18:39.620 --> 00:18:41.440
+Ela está gerenciando
+
+237
+00:18:41.440 --> 00:18:43.480
+Aqui a aplicação
+
+238
+00:18:43.480 --> 00:18:46.300
+O WebColor Cluster 1.
+
+239
+00:18:46.560 --> 00:18:48.300
+Então ele não deixa excluir.
+
+240
+00:18:48.300 --> 00:18:49.920
+Se eu der um refresh.
+
+241
+00:18:50.440 --> 00:18:52.780
+Ele já criou novamente.
+
+242
+00:18:53.100 --> 00:18:54.120
+Inclusive ele botou aqui.
+
+243
+00:18:54.300 --> 00:18:55.760
+Alguns segundos atrás.
+
+244
+00:18:56.420 --> 00:18:58.880
+E vou fazer aqui a mesma coisa com o 2.
+
+245
+00:18:59.020 --> 00:19:02.960
+Você vê que não deu nem tempo de atualizar a tela.
+
+246
+00:19:03.060 --> 00:19:03.900
+Foi muito rápido.
+
+247
+00:19:04.440 --> 00:19:06.900
+Deixa eu agora limpar aqui.
+
+248
+00:19:07.080 --> 00:19:09.920
+E agora eu vou botar aqui o 2.
+
+249
+00:19:10.180 --> 00:19:12.080
+E aí vamos ver o que vai acontecer aqui.
+
+250
+00:19:12.200 --> 00:19:13.420
+Está com 19 minutos.
+
+251
+00:19:13.520 --> 00:19:14.440
+Vamos executar aqui.
+
+252
+00:19:15.000 --> 00:19:15.420
+Vamos lá.
+
+253
+00:19:15.580 --> 00:19:15.800
+Olha lá.
+
+254
+00:19:15.880 --> 00:19:17.820
+Ele deletou e criou de novo.
+
+255
+00:19:17.820 --> 00:19:23.920
+Então agora eu tenho essa proteção extra aqui em relação às duas applications.
+
+256
+00:19:24.140 --> 00:19:25.200
+Aí você pode estar falando,
+
+257
+00:19:25.320 --> 00:19:28.040
+pô Fabrício, mas se eu deletar essa application aqui principal?
+
+258
+00:19:28.220 --> 00:19:29.440
+Aí realmente já era.
+
+259
+00:19:29.800 --> 00:19:33.920
+Mas você consegue criar práticas aqui com pipelines
+
+260
+00:19:33.920 --> 00:19:36.260
+para poder executar, atualizar,
+
+261
+00:19:36.400 --> 00:19:39.420
+que tenha ali o controle dessa application.
+
+262
+00:19:39.420 --> 00:19:43.380
+E aí você vai gerenciar uma application só.
+
+263
+00:19:43.440 --> 00:19:45.980
+Você vai cuidar de uma application só em relação a isso.
+
+264
+00:19:46.260 --> 00:19:51.000
+Não precisa cuidar de todas porque uma vai cuidar das outras.
+
+265
+00:19:51.360 --> 00:19:56.000
+E aí caso eu faça uma alteração no repositório.
+
+266
+00:19:56.200 --> 00:19:57.760
+Vamos ver aqui o que vai acontecer.
+
+267
+00:19:58.600 --> 00:19:59.160
+Vamos lá.
+
+268
+00:19:59.300 --> 00:20:03.600
+Vai acontecer a mesma coisa que aconteceu lá no capítulo de multiclusters.
+
+269
+00:20:03.600 --> 00:20:04.780
+Se eu vir aqui agora.
+
+270
+00:20:06.040 --> 00:20:07.740
+Faço aqui um commit, beleza
+
+271
+00:20:07.740 --> 00:20:10.300
+né, vem aqui
+
+272
+00:20:10.300 --> 00:20:11.660
+dou um refresh
+
+273
+00:20:11.660 --> 00:20:14.140
+certo, e ela vai
+
+274
+00:20:14.140 --> 00:20:16.080
+aplicar aqui nos dois
+
+275
+00:20:16.080 --> 00:20:18.300
+ela já está fazendo aqui a sincronização
+
+276
+00:20:18.300 --> 00:20:20.120
+então aqui não vai
+
+277
+00:20:20.120 --> 00:20:22.100
+afetar essas duas applications
+
+278
+00:20:22.100 --> 00:20:24.200
+na verdade eu vou ter um gerenciamento a mais
+
+279
+00:20:24.200 --> 00:20:25.360
+porque, inclusive eu posso. Na verdade, eu vou ter um gerenciamento a mais. Por quê?
+
+280
+00:20:26.980 --> 00:20:27.520
+Inclusive, eu posso fazer o seguinte.
+
+281
+00:20:29.020 --> 00:20:29.340
+Eu posso pegar aqui.
+
+282
+00:20:30.460 --> 00:20:30.560
+Vamos fazer um teste.
+
+283
+00:20:34.100 --> 00:20:34.240
+Eu vou simular aqui eu criando mais uma application.
+
+284
+00:20:36.480 --> 00:20:37.000
+Na verdade, eu vou criar mais uma application.
+
+285
+00:20:39.780 --> 00:20:42.340
+Mas como eu não tenho outro cluster, eu vou fazer o seguinte. Eu vou criar aqui uma 3.
+
+286
+00:20:43.300 --> 00:20:43.780
+Certo?
+
+287
+00:20:43.840 --> 00:20:45.180
+Vou criar aqui um 3. Vou mudar aqui aqui uma 3, certo? Vou criar aqui um 3.
+
+288
+00:20:45.680 --> 00:20:49.860
+Vou mudar aqui para o 3, porque vamos fazer certo, para dar certo.
+
+289
+00:20:50.340 --> 00:20:53.760
+E aqui eu vou fazer o seguinte, eu vou criar aqui um outro webcolor,
+
+290
+00:20:53.760 --> 00:21:00.180
+aqui o namespace, eu vou criar aqui um webcolor cluster 3,
+
+291
+00:21:00.320 --> 00:21:02.540
+para poder fazer aqui no mesmo cluster,
+
+292
+00:21:02.980 --> 00:21:05.180
+mas só mudando aqui o namespace
+
+293
+00:21:05.180 --> 00:21:07.140
+Para ser realmente um outro deploy
+
+294
+00:21:07.140 --> 00:21:08.720
+E aí agora
+
+295
+00:21:08.720 --> 00:21:09.980
+Eu vou fazer o seguinte
+
+296
+00:21:09.980 --> 00:21:12.840
+Vou botar aqui app3
+
+297
+00:21:12.840 --> 00:21:14.620
+E eu vou subir esse cara
+
+298
+00:21:14.620 --> 00:21:15.900
+Vamos lá
+
+299
+00:21:15.900 --> 00:21:19.300
+Poderia até ter feito direto lá na aplicação
+
+300
+00:21:19.300 --> 00:21:20.240
+Mas não tem problema
+
+301
+00:21:20.240 --> 00:21:22.200
+Git push
+
+302
+00:21:22.200 --> 00:21:24.780
+Beleza
+
+303
+00:21:24.780 --> 00:21:45.440
+Vou subir aqui E aí vamos ver o que vai acontecer, eu adicionei aqui no repositório mais um cluster, se eu vir aqui agora, óbvio, aqui ainda não está, porque tem aquele período, 3 minutos, poderia fazer o webhook e tudo mais, mas se eu fizer aqui um refresh vamos ver o que que vai
+
+304
+00:21:45.440 --> 00:21:52.060
+rolar fiz aqui o refresh e ela ele foi lá e criou porque eu adicionei mais uma aplicação no
+
+305
+00:21:52.060 --> 00:21:58.760
+repositório e cara deu tudo certo a lá porque eu tenho aqui o app of apps eu tenho uma application
+
+306
+00:21:58.760 --> 00:22:07.100
+que gerencia aqui as outras applications de forma hierárquica. Então, imagina esse cenário com os seus microserviços.
+
+307
+00:22:07.380 --> 00:22:09.540
+Aqui pode ser um microserviço de produto,
+
+308
+00:22:09.920 --> 00:22:11.560
+aqui pode ser um carrinho de compras,
+
+309
+00:22:11.760 --> 00:22:12.760
+aqui um de pedido,
+
+310
+00:22:12.900 --> 00:22:15.520
+e aqui a sua solução de e-commerce.
+
+311
+00:22:15.520 --> 00:22:19.860
+E aí, dessa forma, você tem uma forma de orquestração
+
+312
+00:22:19.860 --> 00:22:21.540
+muito mais eficiente.
+
+313
+00:22:22.280 --> 00:22:25.500
+Mas, o que acontece aqui com o App of Apps?
+
+314
+00:22:25.620 --> 00:22:29.040
+Quando a gente trabalha com vários microserviços diferentes,
+
+315
+00:22:29.280 --> 00:22:31.480
+é legal, porque eu tenho que ter aqui realmente
+
+316
+00:22:31.480 --> 00:22:33.660
+várias applications diferentes.
+
+317
+00:22:34.020 --> 00:22:36.720
+Mas esse cenário aqui que a gente está trabalhando,
+
+318
+00:22:37.380 --> 00:22:41.260
+onde eu estou fazendo aqui o deploy da mesma aplicação
+
+319
+00:22:41.260 --> 00:22:43.200
+em vários ambientes diferentes,
+
+320
+00:22:43.900 --> 00:22:48.220
+em clusters diferentes, em names em namespace diferentes já não
+
+321
+00:22:48.220 --> 00:22:58.600
+é tão eficiente assim porque porque acaba que eu tenho na verdade aqui é uma repetição de arquivos
+
+322
+00:22:58.600 --> 00:23:05.580
+os arquivos são praticamente iguais E aí eu só tenho que alterar aqui alguns valores
+
+323
+00:23:05.580 --> 00:23:08.100
+só tenho que alterar aqui praticamente
+
+324
+00:23:08.100 --> 00:23:09.960
+o cluster e
+
+325
+00:23:09.960 --> 00:23:12.060
+o namespace e aí
+
+326
+00:23:12.060 --> 00:23:14.500
+acontece que pra gerenciar
+
+327
+00:23:14.500 --> 00:23:15.980
+também fica ruim porque eu acabo
+
+328
+00:23:15.980 --> 00:23:17.940
+tendo que fazer copy and paste e acaba
+
+329
+00:23:17.940 --> 00:23:20.020
+acontecendo aqui os problemas que
+
+330
+00:23:20.020 --> 00:23:21.820
+aconteceram aqui comigo
+
+331
+00:23:21.820 --> 00:23:24.100
+por conta de ficar copiando e colando
+
+332
+00:23:24.100 --> 00:23:25.900
+e aí pra cenários assim
+
+333
+00:23:25.900 --> 00:23:28.120
+onde eu vou colocar basicamente
+
+334
+00:23:28.120 --> 00:23:29.800
+a mesma aplicação utilizando
+
+335
+00:23:29.800 --> 00:23:31.460
+parâmetros diferentes
+
+336
+00:23:31.460 --> 00:23:33.980
+eu tenho um outro cara que
+
+337
+00:23:33.980 --> 00:23:35.440
+pode me ajudar que é
+
+338
+00:23:35.440 --> 00:23:38.040
+o Application Set que a gente vai
+
+339
+00:23:38.040 --> 00:23:38.740
+ver agora
+

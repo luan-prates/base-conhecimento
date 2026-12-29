@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.360
+Bom, então a gente conseguiu aqui criar o cluster Kubernetes utilizando o EKS e o Terraform.
+
+2
+00:00:06.360 --> 00:00:14.120
+Mas a gente criou aqui o cluster Kubernetes utilizando os XSources do provider da AWS,
+
+3
+00:00:14.700 --> 00:00:18.900
+mas a gente utilizou aqui a forma básica, vamos dizer assim,
+
+4
+00:00:19.020 --> 00:00:22.740
+utilizando realmente o XSource montando o cluster.
+
+5
+00:00:22.740 --> 00:00:23.180
+o XSense montando o cluster.
+
+6
+00:00:26.040 --> 00:00:26.180
+Para a gente trabalhar de uma forma mais simples,
+
+7
+00:00:31.060 --> 00:00:31.400
+reutilizável e simplificar a criação desse projeto,
+
+8
+00:00:33.440 --> 00:00:33.600
+eu posso utilizar módulos.
+
+9
+00:00:34.800 --> 00:00:34.940
+Módulos servem para isso.
+
+10
+00:00:38.280 --> 00:00:39.160
+Inclusive, a gente utilizou aqui o módulo de VPC.
+
+11
+00:00:43.380 --> 00:00:44.820
+E se a gente olhar lá na documentação do Terraform, que eu vou até compartilhar aqui,
+
+12
+00:00:44.960 --> 00:00:47.680
+eu tenho um módulo de
+
+13
+00:00:47.680 --> 00:00:57.880
+eks inclusive está aqui já mas deixa eu botar aqui ó aws se eu vir aqui aqui embaixo eu tenho um módulo
+
+14
+00:00:57.880 --> 00:01:07.120
+de vpc que eu já utilizei e eu tenho aqui também o eKS. Então agora vamos utilizar esse cara para simplificar o projeto.
+
+15
+00:01:07.660 --> 00:01:10.660
+Para fazer isso eu vou fazer o seguinte.
+
+16
+00:01:11.020 --> 00:01:13.740
+Eu vou refatorar aqui o projeto.
+
+17
+00:01:13.900 --> 00:01:15.820
+Eu vou alterar aqui o projeto.
+
+18
+00:01:15.960 --> 00:01:17.740
+Então eu vou voltar aqui no VS Code.
+
+19
+00:01:17.740 --> 00:01:21.740
+E alguns componentes aqui eu posso remover.
+
+20
+00:01:22.620 --> 00:01:25.460
+Por exemplo o IAM eu posso retirar daqui
+
+21
+00:01:25.460 --> 00:01:27.760
+sem problema, a parte
+
+22
+00:01:27.760 --> 00:01:29.980
+de EKS aqui em si
+
+23
+00:01:29.980 --> 00:01:31.860
+eu posso remover tudo
+
+24
+00:01:31.860 --> 00:01:33.660
+aqui também, por quê? Porque o módulo
+
+25
+00:01:33.660 --> 00:01:35.720
+já vai montar tudo pra mim, vai montar o
+
+26
+00:01:35.720 --> 00:01:37.160
+Cluster Kubernetes, vai criar
+
+27
+00:01:37.160 --> 00:01:38.900
+o Node Group
+
+28
+00:01:38.900 --> 00:01:41.340
+e vai também criar aqui
+
+29
+00:01:41.340 --> 00:01:43.740
+o IAM, então
+
+30
+00:01:43.740 --> 00:01:47.420
+agora eu vou utilizar aqui esse módulo.
+
+31
+00:01:47.840 --> 00:01:52.100
+E para utilizar esse módulo, eu vou pegar aqui essa parte inicial,
+
+32
+00:01:52.440 --> 00:01:56.460
+essa estrutura aqui inicial, e vou colar aqui.
+
+33
+00:01:56.780 --> 00:01:57.180
+Por quê?
+
+34
+00:01:57.460 --> 00:02:01.720
+Porque aqui eu estou declarando qual módulo que eu estou utilizando,
+
+35
+00:02:01.820 --> 00:02:04.660
+que é o EKS, e a versão também.
+
+36
+00:02:05.060 --> 00:02:09.500
+É muito importante você sempre definir a versão, porque aí dessa forma,
+
+37
+00:02:09.900 --> 00:02:14.860
+você garante que sempre que você executar o projeto, ele vai ter o mesmo comportamento.
+
+38
+00:02:14.860 --> 00:02:20.580
+Quando você tira a versão, ele trabalha com a última versão, com o latest.
+
+39
+00:02:21.120 --> 00:02:23.540
+Então aqui eu vou deixar a versão.
+
+40
+00:02:21.760 --> 00:02:24.180
+um latest. Então aqui eu vou deixar a versão. E agora
+
+41
+00:02:24.180 --> 00:02:26.100
+eu vou colocar todos os parâmetros
+
+42
+00:02:26.100 --> 00:02:28.400
+necessários aqui pra montar
+
+43
+00:02:28.400 --> 00:02:29.880
+o cluster Kubernetes.
+
+44
+00:02:30.580 --> 00:02:32.100
+E tudo isso que eu vou colocar
+
+45
+00:02:32.100 --> 00:02:33.960
+aqui tem na documentação,
+
+46
+00:02:34.080 --> 00:02:35.840
+inclusive eu tenho aqui os inputs
+
+47
+00:02:35.840 --> 00:02:37.940
+que eu posso utilizar e também
+
+48
+00:02:37.940 --> 00:02:39.740
+os outputs, certo?
+
+49
+00:02:40.080 --> 00:02:41.940
+Se você ainda tem dúvidas sobre como
+
+50
+00:02:41.940 --> 00:02:43.880
+funciona a módulo, tem no curso
+
+51
+00:02:43.880 --> 00:02:46.540
+de Terraform aqui, certo?
+
+52
+00:02:46.720 --> 00:02:51.960
+Então, vamos lá. Eu vou vir aqui e vou montar aqui esse módulo.
+
+53
+00:02:52.060 --> 00:02:56.700
+A primeira coisa que eu vou colocar é o cluster name, certo?
+
+54
+00:02:56.700 --> 00:02:58.680
+Vou botar aqui o nome do cluster.
+
+55
+00:02:59.140 --> 00:03:05.880
+E aí, vou utilizar aqui a variable, que tem o nome do cluster como a gente já utilizou, porque
+
+56
+00:03:05.880 --> 00:03:08.060
+é importante que esse nome
+
+57
+00:03:08.060 --> 00:03:10.220
+esteja aqui no
+
+58
+00:03:10.220 --> 00:03:12.260
+módulo do EKS
+
+59
+00:03:12.260 --> 00:03:13.800
+e também aqui no
+
+60
+00:03:13.800 --> 00:03:15.880
+VPC, nas tags que
+
+61
+00:03:15.880 --> 00:03:17.900
+eu defini aqui, certo?
+
+62
+00:03:18.820 --> 00:03:20.320
+Depois eu vou
+
+63
+00:03:20.320 --> 00:03:21.880
+definir também aqui o
+
+64
+00:03:21.880 --> 00:03:24.060
+cluster version, que aqui no caso
+
+65
+00:03:24.060 --> 00:03:26.000
+eu vou botar o 1.31,
+
+66
+00:03:26.180 --> 00:03:28.060
+mas você poderia utilizar variables
+
+67
+00:03:28.060 --> 00:03:29.580
+aqui sem problemas.
+
+68
+00:03:30.480 --> 00:03:32.080
+Vou colocar aqui o
+
+69
+00:03:32.080 --> 00:03:33.340
+subnet IDs,
+
+70
+00:03:34.040 --> 00:03:35.440
+e aí eu vou pegar aqui
+
+71
+00:03:35.440 --> 00:03:37.900
+as subnets
+
+72
+00:03:37.900 --> 00:03:39.540
+privadas pra gente
+
+73
+00:03:39.540 --> 00:03:42.040
+utilizar, certo?
+
+74
+00:03:42.500 --> 00:03:44.200
+E vou botar aqui também
+
+75
+00:03:44.200 --> 00:03:46.180
+o VPC ID, que eu
+
+76
+00:03:46.180 --> 00:03:48.040
+também vou pegar do módulo
+
+77
+00:03:48.040 --> 00:03:50.120
+de VPC, né? Tô pegando aqui
+
+78
+00:03:50.120 --> 00:03:52.080
+tudo que foi criado ali no
+
+79
+00:03:52.080 --> 00:03:53.780
+módulo de VPC.
+
+80
+00:03:54.480 --> 00:03:56.300
+E agora, eu vou
+
+81
+00:03:56.300 --> 00:03:58.120
+fazer o seguinte, eu vou
+
+82
+00:03:58.120 --> 00:04:00.000
+também definir o cluster
+
+83
+00:04:00.000 --> 00:04:01.860
+endpoint,
+
+84
+00:04:02.780 --> 00:04:03.820
+aqui, endpoint
+
+85
+00:04:03.820 --> 00:04:06.460
+private access e também
+
+86
+00:04:06.460 --> 00:04:07.980
+o public access
+
+87
+00:04:07.980 --> 00:04:10.600
+certo? Aqui o private e o public
+
+88
+00:04:10.600 --> 00:04:12.660
+que tem o mesmo objetivo
+
+89
+00:04:12.660 --> 00:04:14.520
+do resource de
+
+90
+00:04:14.520 --> 00:04:16.440
+EKS que a gente utilizou, colocar o
+
+91
+00:04:16.440 --> 00:04:18.600
+endpoint acessível publicamente
+
+92
+00:04:18.600 --> 00:04:20.440
+e também de forma
+
+93
+00:04:20.440 --> 00:04:22.560
+privada e aqui
+
+94
+00:04:22.560 --> 00:04:24.340
+no caso eu vou botar o enable
+
+95
+00:04:24.340 --> 00:04:26.080
+cluster creator admin permissions vou botar o enable cluster creator admin
+
+96
+00:04:26.080 --> 00:04:27.880
+permissions, vou botar aqui como
+
+97
+00:04:27.880 --> 00:04:30.340
+verdadeiro, para que eu consiga
+
+98
+00:04:30.340 --> 00:04:31.960
+fazer a
+
+99
+00:04:31.960 --> 00:04:33.600
+configuração aqui do
+
+100
+00:04:33.600 --> 00:04:35.740
+meu kubiconfig via
+
+101
+00:04:35.740 --> 00:04:38.220
+linha de comando, e aí definido
+
+102
+00:04:38.220 --> 00:04:40.080
+tudo isso aqui, o que eu vou ter
+
+103
+00:04:40.080 --> 00:04:41.840
+que fazer? Eu vou criar o meu
+
+104
+00:04:41.840 --> 00:04:43.820
+node group, e aí
+
+105
+00:04:43.820 --> 00:04:45.380
+eu já tenho aqui, o copilot ele já criou, mas eu vou fazer aqui o seguinte, eu vou criar o meu nome de grupo e aí eu já tenho aqui não o pai
+
+106
+00:04:45.380 --> 00:04:49.940
+o time já criou mas eu vou fazer aqui o seguinte eu vou botar aqui ó e caes
+
+107
+00:04:49.940 --> 00:04:56.620
+manager é no de grupos certo e vou criar aqui os meus no de grupos aqui no caso
+
+108
+00:04:56.620 --> 00:05:11.680
+só vou criar um é vou botar aqui ó e caes no outro certo e aqui eu vou definir na tudo que é necessário no meu no meu nó vou botar aqui é o
+
+109
+00:05:11.680 --> 00:05:20.160
+min size não o tamanho mínimo quanto que eu quero aqui mínimo para poder criar que esse no de grupo
+
+110
+00:05:20.160 --> 00:05:27.380
+e no caso aqui o mínimo eu vou deixar dois certo vou colocar aqui o Max size igual a gente fez antes
+
+111
+00:05:27.380 --> 00:05:36.200
+né mas só que agora aqui utilizando modo vou botar o Max como seis vou botar aqui o design design
+
+112
+00:05:36.200 --> 00:05:46.780
+size certo que aqui no caso vai eu vou deixar aqui como três? Então eu vou ter aqui um mínimo de 2, um máximo de 6 e o desired como 3.
+
+113
+00:05:47.100 --> 00:05:52.700
+E também vou definir aqui o instance type, certo?
+
+114
+00:05:53.220 --> 00:05:55.160
+Deixa eu botar aqui, ó, instance type.
+
+115
+00:05:55.600 --> 00:06:00.800
+E aí eu vou definir aqui só o T3 medium, perfil computacional.
+
+116
+00:06:00.800 --> 00:06:05.680
+Então você vê que eu estou fazendo a mesma configuração que eu fiz no
+
+117
+00:06:05.680 --> 00:06:07.740
+resource do EKS basicamente
+
+118
+00:06:07.740 --> 00:06:09.980
+mas por debaixo dos panos aqui ele vai
+
+119
+00:06:09.980 --> 00:06:11.880
+criar as
+
+120
+00:06:11.880 --> 00:06:13.800
+roles, vai fazer toda essa criação
+
+121
+00:06:13.800 --> 00:06:15.780
+para mim. A gente vai ver aqui no
+
+122
+00:06:15.780 --> 00:06:17.880
+final. Agora que eu tenho
+
+123
+00:06:17.880 --> 00:06:19.560
+criado, o que eu vou fazer?
+
+124
+00:06:20.300 --> 00:06:21.660
+Vou executar aqui o
+
+125
+00:06:21.660 --> 00:06:23.460
+terraform init
+
+126
+00:06:23.460 --> 00:06:32.100
+para atualizar aqui tudo e baixar os meus módulos, principalmente agora o de EKS, que eu acabei de adicionar.
+
+127
+00:06:32.740 --> 00:06:34.700
+Ele vai inicializar aqui para mim.
+
+128
+00:06:35.340 --> 00:06:37.400
+Beleza, está pegando aqui tudo.
+
+129
+00:06:37.900 --> 00:06:38.440
+Beleza.
+
+130
+00:06:38.840 --> 00:06:42.180
+E agora eu vou executar o terraform apply.
+
+131
+00:06:42.180 --> 00:06:47.320
+Como eu já deletei tudo, ele vai criar todos os recursos do absoluto
+
+132
+00:06:47.320 --> 00:06:54.940
+zero VPC cluster kubernetes roles e tudo mais deixou eu botei aqui agora foi botar aqui o
+
+133
+00:06:54.940 --> 00:07:00.520
+apply ele vai criar ali tudo para mim ou melhor ele vai ver o plano de criação a lá no caso eu
+
+134
+00:07:00.520 --> 00:07:05.160
+tenho 64 recursos para serem criados, certo?
+
+135
+00:07:06.660 --> 00:07:07.100
+Eu quero isso? Quero.
+
+136
+00:07:10.180 --> 00:07:10.600
+Executo aqui e aí vai fazer todo o processo de criação.
+
+137
+00:07:14.820 --> 00:07:14.940
+Esse processo, ele demora, porque você viu já que demora,
+
+138
+00:07:18.680 --> 00:07:19.200
+só que agora vai demorar até mais, porque eu estou criando a VPC também.
+
+139
+00:07:24.020 --> 00:07:26.160
+Então, eu vou esperar ele terminar aqui, vou cortar o vídeo e a gente volta quando ele terminar. Bom, aqui, ó, ele terminou
+
+140
+00:07:26.160 --> 00:07:27.760
+de criar, só que agora
+
+141
+00:07:27.760 --> 00:07:29.920
+utilizando o modo. E
+
+142
+00:07:29.920 --> 00:07:31.820
+se eu vir aqui no
+
+143
+00:07:31.820 --> 00:07:34.220
+meu painel da AWS,
+
+144
+00:07:34.580 --> 00:07:36.160
+dar um refresh, ele vai
+
+145
+00:07:36.160 --> 00:07:37.440
+aparecer aqui, ó,
+
+146
+00:07:37.920 --> 00:07:39.740
+o cluster Kubernetes
+
+147
+00:07:39.740 --> 00:07:41.940
+com o resource
+
+148
+00:07:41.940 --> 00:07:43.960
+group, certo? Ou melhor, o
+
+149
+00:07:43.960 --> 00:07:45.520
+node group. E se eu vir aqui no IAM, com o Resource Group, certo? Ou melhor, o Node Group.
+
+150
+00:07:48.160 --> 00:07:48.560
+E se eu vir aqui no IAM,
+
+151
+00:07:52.320 --> 00:07:57.500
+ele vai ter criado aqui também as roles necessárias para poder trabalhar com o EKS,
+
+152
+00:07:57.620 --> 00:07:59.640
+porque ele criou aqui os dois.
+
+153
+00:07:59.840 --> 00:08:01.880
+Então, quando eu trabalho com o módulo,
+
+154
+00:08:02.020 --> 00:08:03.720
+eu simplifico o meu projeto,
+
+155
+00:08:03.900 --> 00:08:06.820
+eu encapsulo ali a criação dos recursos,
+
+156
+00:08:07.240 --> 00:08:11.400
+facilitando o desenvolvimento dos meus componentes
+
+157
+00:08:11.400 --> 00:08:14.820
+e também tornando muito mais reaproveitável.
+
+158
+00:08:15.200 --> 00:08:18.640
+Então, você pode utilizar os dois modos, não tem problema.
+
+159
+00:08:18.640 --> 00:08:21.940
+E só para a gente testar esse cara aqui também,
+
+160
+00:08:22.640 --> 00:08:25.720
+eu vou vir aqui e vou executar, ó, AWS
+
+161
+00:08:25.720 --> 00:08:27.460
+EKS
+
+162
+00:08:27.460 --> 00:08:29.260
+update
+
+163
+00:08:29.260 --> 00:08:31.820
+kubconfig
+
+164
+00:08:31.820 --> 00:08:34.180
+certo? E aí eu vou botar aqui
+
+165
+00:08:34.180 --> 00:08:35.520
+name aula
+
+166
+00:08:35.520 --> 00:08:37.900
+EKS, e aí
+
+167
+00:08:37.900 --> 00:08:40.020
+beleza, se eu
+
+168
+00:08:40.020 --> 00:08:41.780
+executar aqui, kubectl
+
+169
+00:08:41.780 --> 00:08:44.120
+get nodes, tá lá
+
+170
+00:08:44.120 --> 00:08:45.700
+o meu cluster kubernetes
+
+171
+00:08:45.700 --> 00:08:48.200
+tendo acesso, certo?
+
+172
+00:08:48.680 --> 00:08:50.340
+Bom, agora, antes da gente
+
+173
+00:08:50.340 --> 00:08:51.900
+finalizar aqui esse
+
+174
+00:08:51.900 --> 00:08:54.040
+capítulo, tem um ponto muito importante
+
+175
+00:08:54.040 --> 00:08:56.100
+se eu quisesse trabalhar
+
+176
+00:08:56.100 --> 00:08:57.740
+agora com esse cluster kubernetes
+
+177
+00:08:57.740 --> 00:09:00.020
+eu poderia criar
+
+178
+00:09:00.020 --> 00:09:02.000
+a minha imagem doc, colocar no
+
+179
+00:09:02.000 --> 00:09:04.360
+docker hub e tudo mais, para poder
+
+180
+00:09:04.360 --> 00:09:06.040
+baixar a imagem e criar os meus pods, mas a e tudo mais, pra poder baixar ali a imagem
+
+181
+00:09:06.040 --> 00:09:08.100
+e criar os meus pods, mas a gente
+
+182
+00:09:08.100 --> 00:09:09.920
+tá trabalhando com a AWS, né, e a gente
+
+183
+00:09:09.920 --> 00:09:12.180
+já viu como criar
+
+184
+00:09:12.180 --> 00:09:13.900
+o SR, que é o
+
+185
+00:09:13.900 --> 00:09:16.060
+Elastic Container Registry
+
+186
+00:09:16.060 --> 00:09:18.160
+então no próximo vídeo
+
+187
+00:09:18.160 --> 00:09:20.220
+pra finalizar aqui o
+
+188
+00:09:20.220 --> 00:09:21.580
+capítulo de EKS
+
+189
+00:09:21.580 --> 00:09:23.980
+a gente vai subir um
+
+190
+00:09:23.980 --> 00:09:26.220
+repositório, trabalhar com a imagem
+
+191
+00:09:26.220 --> 00:09:28.060
+e fazer deploy aqui no Cluster
+
+192
+00:09:28.060 --> 00:09:28.480
+Kubernetes
+

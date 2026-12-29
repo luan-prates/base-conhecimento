@@ -1,0 +1,1386 @@
+WEBVTT
+
+1
+00:00:01.620 --> 00:00:05.780
+Fala pessoal, bem-vindos a mais uma aula e nesta aula abordaremos dois temas importantes,
+
+2
+00:00:06.080 --> 00:00:07.840
+Kibana Data Views e Kibana Discover.
+
+3
+00:00:08.340 --> 00:00:11.740
+Vamos começar primeiramente explicando o que é o Kibana Data Views.
+
+4
+00:00:11.780 --> 00:00:16.420
+O Kibana Data Views é justamente uma camada intermediária que nós temos, uma camada de abstração,
+
+5
+00:00:16.620 --> 00:00:19.840
+para que o Kibana converse com os índices do Elasticsearch.
+
+6
+00:00:20.080 --> 00:00:23.440
+O Kibana não vai diretamente no nome de cada um
+
+7
+00:00:23.440 --> 00:00:25.940
+dos nossos índices para poder fazer uma busca.
+
+8
+00:00:26.060 --> 00:00:28.340
+Então, aqui nesse exemplo, vamos supor que eu tenho um índice,
+
+9
+00:00:28.340 --> 00:00:30.680
+ou Data Stream, no caso, Orders,
+
+10
+00:00:31.940 --> 00:00:36.640
+2023-04-18, 2023-04-19, 2023-04-20. A mesma coisa, 19 e 20. Perfeito? Então,
+
+11
+00:00:36.660 --> 00:00:40.600
+vamos supor que esses daqui são três Data Views nesse caso. O que acontece...
+
+12
+00:00:41.010 --> 00:00:47.190
+Ele não vai vir diretamente executar queries nesses Data Streams de forma direta.
+
+13
+00:00:47.270 --> 00:00:48.610
+O que a gente vai fazer?
+
+14
+00:00:48.630 --> 00:00:51.910
+A gente vai criar um componente ali no Kibana intermediário chamado Data View.
+
+15
+00:00:52.110 --> 00:00:56.750
+E a gente vai especificar um index pattern para que o Kibana entenda quais índices,
+
+16
+00:00:56.770 --> 00:01:01.610
+quais Data Streams que a gente gostaria de acessar a partir desse Data View.
+
+17
+00:01:01.790 --> 00:01:03.250
+Então, aqui a gente vai criar, por exemplo,
+
+18
+00:01:03.350 --> 00:01:05.710
+um index pattern chamado 'cool pattern orders'.
+
+19
+00:01:07.200 --> 00:01:12.440
+Então, nesse caso, isso aqui vai dar um match com todos esses Data Streams. Ou seja,
+
+20
+00:01:12.580 --> 00:01:17.060
+toda vez que nós utilizarmos algum recurso do Kibana para a criação de dashboards,
+
+21
+00:01:17.100 --> 00:01:19.820
+visualizações, ou até mesmo o Kibana Discover,
+
+22
+00:01:20.180 --> 00:01:22.960
+a partir do momento que a gente utiliza esse Data View,
+
+23
+00:01:23.100 --> 00:01:26.220
+ele internamente no Elasticsearch vai buscar todos esses
+
+24
+00:01:26.220 --> 00:01:28.120
+Data Streams aqui de forma automática.
+
+25
+00:01:28.240 --> 00:01:31.240
+Perfeito? Porque todos eles dão match com esse padrão que a gente definiu.
+
+26
+00:01:31.840 --> 00:01:34.880
+A gente também vai definir um campo de data, que no caso vai ser o '@timestamp',
+
+27
+00:01:35.020 --> 00:01:37.640
+principalmente porque todos os Data Streams que nós
+
+28
+00:01:37.640 --> 00:01:40.380
+utilizaremos a partir das integrações Elastic Stack,
+
+29
+00:01:40.560 --> 00:01:44.940
+todos eles possuem esse campo criado, já que é um pré-requisito na verdade.
+
+30
+00:01:45.440 --> 00:01:47.340
+E a gente também vai ter todos os nossos campos
+
+31
+00:01:47.340 --> 00:01:50.720
+de todos os nossos índices e Data Streams, no caso o mapeamento,
+
+32
+00:01:50.840 --> 00:01:53.980
+todos os campos que foram definidos nos mapeamentos de todos esses
+
+33
+00:01:53.980 --> 00:01:57.300
+Data Streams também estarão disponíveis aqui no nosso Data View.
+
+34
+00:01:57.480 --> 00:02:00.780
+Aqui são duas outras features que a gente não vai entrar muito em detalhes agora,
+
+35
+00:02:00.900 --> 00:02:03.700
+que também poderiam ser utilizadas via Data View,
+
+36
+00:02:03.780 --> 00:02:06.480
+tá bom? Então vamos ver aqui como que a gente cria um Data View no Kibana,
+
+37
+00:02:06.640 --> 00:02:08.580
+para que a gente entenda na prática isso.
+
+38
+00:02:08.960 --> 00:02:10.920
+Então a gente vem aqui na nossa console do Kibana,
+
+39
+00:02:11.040 --> 00:02:14.540
+e a gente vai vir aqui em Stack Management,
+
+40
+00:02:15.260 --> 00:02:18.760
+E aqui embaixo a gente vai ter a opção Data Views. Por padrão,
+
+41
+00:02:18.800 --> 00:02:22.940
+a Data View Logs e Metrics já são criadas de forma automática.
+
+42
+00:02:23.100 --> 00:02:25.380
+No meu caso aqui, eu também criei essa daqui, Kubernetes,
+
+43
+00:02:25.700 --> 00:02:28.220
+mas eu vou criar uma outra do zero com vocês, tá bom?
+
+44
+00:02:29.260 --> 00:02:30.760
+Essa Data View Logs,
+
+45
+00:02:30.760 --> 00:02:35.670
+isso aqui significa que todos os Data Streams que comecem
+
+46
+00:02:35.670 --> 00:02:39.270
+com Logs no nome vão dar match com esse Data View.
+
+47
+00:02:39.630 --> 00:02:41.510
+Então toda vez que eu referenciar para uma criação
+
+48
+00:02:41.510 --> 00:02:43.070
+de um dashboard ou coisas assim do tipo,
+
+49
+00:02:43.210 --> 00:02:45.510
+eu vou ter à disposição todos os Data Streams
+
+50
+00:02:45.510 --> 00:02:47.450
+do meu cluster que comecem com esse padrão.
+
+51
+00:02:47.610 --> 00:02:49.370
+A mesma coisa é válida para o metrics.
+
+52
+00:02:49.810 --> 00:02:51.750
+Então a gente vai criar uma data view específica
+
+53
+00:02:51.750 --> 00:02:53.830
+aqui simplesmente para os nossos logs Kubernetes.
+
+54
+00:02:54.270 --> 00:02:55.470
+Então como é que a gente pode fazer isso?
+
+55
+00:02:55.730 --> 00:02:58.630
+A gente vai vir aqui em Create Data View, a gente pode dar qualquer nome,
+
+56
+00:02:58.710 --> 00:03:02.930
+no meu caso aqui eu vou chamar ele de K8S, já que eu já tenho a minha Kubernetes.
+
+57
+00:03:04.620 --> 00:03:09.140
+E aqui eu vou definir qual é o meu index pattern. Na nossa última aula,
+
+58
+00:03:09.260 --> 00:03:12.560
+a gente descobriu que todos os dados que estão sendo
+
+59
+00:03:12.560 --> 00:03:16.520
+coletados dos logs do Kubernetes estão sendo armazenados num data stream,
+
+60
+00:03:16.720 --> 00:03:22.980
+que é chamado de logs Kubernetes container logs, e o nome da nossa namespace, que no caso é default.
+
+61
+00:03:23.260 --> 00:03:27.400
+Então a gente pode selecionar aqui esse seguinte padrão, logs Kubernetes
+
+62
+00:03:27.970 --> 00:03:31.470
+.container logs.
+
+63
+00:03:32.670 --> 00:03:35.910
+Perfeito. Esse padrão aqui vai dar match justamente com o nosso data
+
+64
+00:03:35.910 --> 00:03:39.390
+stream e ainda dá flexibilidade caso a gente quisesse setar,
+
+65
+00:03:39.390 --> 00:03:42.410
+por exemplo, diferentes namespaces. Então, ambiente produtivo,
+
+66
+00:03:42.410 --> 00:03:44.750
+ambiente de staging, ambiente de desenvolvimento.
+
+67
+00:03:44.930 --> 00:03:50.230
+Então, esse nosso data view daria match com todas essas possibilidades. Por padrão,
+
+68
+00:03:50.270 --> 00:03:52.430
+a gente já vai selecionar aqui o campo timestamp. Então,
+
+69
+00:03:52.450 --> 00:03:54.510
+a gente pode simplesmente setar aqui e salvar data view.
+
+70
+00:03:55.090 --> 00:03:58.310
+Perfeito. Nosso data view já foi criado automaticamente e olha que interessante.
+
+71
+00:03:58.850 --> 00:04:02.040
+Ele já leu o mapping de todos os índices,
+
+72
+00:04:02.060 --> 00:04:04.860
+de todos os data streams que deram match com esse pattern aqui,
+
+73
+00:04:04.960 --> 00:04:07.720
+e ele já definiu quais são todos os campos que existem,
+
+74
+00:04:07.960 --> 00:04:10.720
+que podem ser utilizados para criação de dashboards,
+
+75
+00:04:10.780 --> 00:04:13.920
+para consultas e todos os tipos de operações que a
+
+76
+00:04:13.920 --> 00:04:15.660
+gente gostaria de fazer em cima desses dados.
+
+77
+00:04:16.410 --> 00:04:19.710
+Tudo isso daqui é mapeado automaticamente pela integração,
+
+78
+00:04:19.850 --> 00:04:22.430
+inclusive nossos campos de elétrica como esquema,
+
+79
+00:04:22.450 --> 00:04:23.810
+que foram mencionados anteriormente,
+
+80
+00:04:23.970 --> 00:04:26.410
+e os campos que são exclusivos dessa integração,
+
+81
+00:04:26.430 --> 00:04:29.310
+como os campos de Kubernetes. Dando um exemplo aqui para vocês,
+
+82
+00:04:29.470 --> 00:04:33.830
+Kubernetes Container Image, Container Name e assim por diante. Perfeito.
+
+83
+00:04:34.450 --> 00:04:36.870
+Então nós temos nossa data view criada aqui com sucesso,
+
+84
+00:04:36.930 --> 00:04:40.550
+e agora a gente vai explorar a principal feature do Kibana para análise de logs,
+
+85
+00:04:40.670 --> 00:04:42.270
+que é justamente o nosso Kibana Discover.
+
+86
+00:04:42.690 --> 00:04:44.370
+A gente tem dois métodos de acessá-lo,
+
+87
+00:04:44.450 --> 00:04:46.790
+o mais fácil é vir aqui em Analytics e clicar em Discover,
+
+88
+00:04:47.070 --> 00:04:49.230
+o outro método é clicar aqui em Logs,
+
+89
+00:04:49.230 --> 00:04:51.790
+e aqui ele também já redireciona para o Discover,
+
+90
+00:04:52.050 --> 00:04:54.050
+perfeito? Essa daqui é a interface do Discover.
+
+91
+00:04:54.410 --> 00:04:58.070
+Vamos explorar passo a passo essa interface para que
+
+92
+00:04:58.070 --> 00:05:00.650
+a gente possa tirar o maior proveito possível dela.
+
+93
+00:05:01.010 --> 00:05:03.530
+Legal. A primeira coisa que a gente gostaria de fazer...
+
+94
+00:05:03.920 --> 00:05:07.120
+Vejam aqui no canto esquerdo que a gente tem a opção de Data View.
+
+95
+00:05:07.600 --> 00:05:11.200
+Aqui é justamente qual Data View nós gostaríamos de selecionar
+
+96
+00:05:11.200 --> 00:05:12.960
+para que a gente pudesse ver os objetos,
+
+97
+00:05:13.200 --> 00:05:15.900
+os dados que estão sendo armazenados na Data View correspondente.
+
+98
+00:05:16.160 --> 00:05:18.040
+Então, se a gente clicar aqui nesse menu suspenso,
+
+99
+00:05:18.220 --> 00:05:20.260
+a gente vai ver aqui a opção do nosso K8S,
+
+100
+00:05:20.320 --> 00:05:22.420
+que foi justamente a Data View que a gente acabou de criar.
+
+101
+00:05:22.840 --> 00:05:23.960
+Então a gente clicando aqui...
+
+102
+00:05:24.250 --> 00:05:27.510
+Isso significa que agora a gente só está vendo
+
+103
+00:05:27.510 --> 00:05:31.490
+Documentos que foram armazenados no Data Stream de Kubernetes,
+
+104
+00:05:31.830 --> 00:05:33.090
+do Kubernetes Container Logs,
+
+105
+00:05:33.090 --> 00:05:37.510
+porque na nossa Data View, ela só filtra esse Data Stream específico. Então,
+
+106
+00:05:37.550 --> 00:05:43.180
+todos esses dados que nós estamos vendo aqui são desse Data Stream. Legal? Perfeito. Então,
+
+107
+00:05:43.200 --> 00:05:45.520
+a gente já fez o nosso primeiro filtro e a gente já entendeu que a
+
+108
+00:05:45.520 --> 00:05:47.420
+gente pode selecionar uma Data View aqui para
+
+109
+00:05:47.420 --> 00:05:48.980
+começar a trabalhar com nossas análises.
+
+110
+00:05:49.680 --> 00:05:51.920
+Legal. Aqui no nosso menu lateral...
+
+111
+00:05:52.220 --> 00:05:55.220
+A gente tem todos os campos disponíveis que nós
+
+112
+00:05:55.220 --> 00:05:58.340
+gostaríamos de selecionar aqui do nosso Data View,
+
+113
+00:05:58.460 --> 00:06:01.700
+perfeito? Que no caso são os próprios campos que estão
+
+114
+00:06:01.700 --> 00:06:05.140
+sendo simplesmente refletidos aqui do nosso Data Stream,
+
+115
+00:06:05.260 --> 00:06:07.860
+onde as informações estão armazenadas, perfeito?
+
+116
+00:06:07.860 --> 00:06:11.300
+Aqui nós temos os nossos... documentos por si só,
+
+117
+00:06:11.320 --> 00:06:14.540
+então são todos os registros que foram inseridos dentro desse Data Stream,
+
+118
+00:06:14.660 --> 00:06:18.520
+e aqui a gente tem uma timeline, então a gente consegue ver aqui, por exemplo,
+
+119
+00:06:18.640 --> 00:06:23.060
+a quantidade de documentos que foram ingeridos por um determinado período de tempo,
+
+120
+00:06:23.140 --> 00:06:26.620
+então dentro desse minuto aqui foram ingeridos 66 documentos,
+
+121
+00:06:26.660 --> 00:06:28.640
+dentro desse minuto aqui foram ingeridos 68,
+
+122
+00:06:28.940 --> 00:06:31.020
+e assim por diante, então a gente consegue ter visibilidade.
+
+123
+00:06:31.240 --> 00:06:33.720
+Na verdade aqui no caso ele está quebrado por 30 segundos,
+
+124
+00:06:33.960 --> 00:06:35.460
+mas a gente consegue,
+
+125
+00:06:35.740 --> 00:06:39.260
+isso aqui é bem dinâmico de acordo com o timer range que a gente selecionar.
+
+126
+00:06:39.500 --> 00:06:43.560
+E é justamente esse outro ponto que eu gostaria de entrar agora com vocês,
+
+127
+00:06:43.700 --> 00:06:45.600
+que é justamente a questão do time range.
+
+128
+00:06:46.100 --> 00:06:47.660
+Aqui no nosso canto direito,
+
+129
+00:06:48.020 --> 00:06:51.180
+a gente tem justamente aqui a nossa janela de tempo na qual a gente pode
+
+130
+00:06:51.180 --> 00:06:55.220
+definir qual que é o tempo que a gente gostaria de estar observando esses logs.
+
+131
+00:06:55.460 --> 00:06:59.640
+E tudo isso daqui vai ser baseado em cima do nosso campo arroba timestamp.
+
+132
+00:06:59.980 --> 00:07:01.180
+Ou seja...
+
+133
+00:07:01.650 --> 00:07:03.590
+Aqui eu estou vendo os logs que foram
+
+134
+00:07:03.590 --> 00:07:06.270
+armazenados no Elasticsearch nos últimos 15 minutos.
+
+135
+00:07:06.630 --> 00:07:09.570
+Mas vamos supor que eu quisesse estar fazendo um
+
+136
+00:07:09.570 --> 00:07:14.630
+troubleshooting de um problema que aconteceu duas horas atrás.
+
+137
+00:07:15.230 --> 00:07:17.770
+E eu gostaria de ter as informações de duas
+
+138
+00:07:17.770 --> 00:07:19.450
+horas atrás agora para eu poder analisar.
+
+139
+00:07:19.630 --> 00:07:21.270
+Então eu posso simplesmente vir aqui.
+
+140
+00:07:21.830 --> 00:07:26.170
+Aqui eu já tenho alguns filtros pré-selecionados, mas eu posso vir aqui em Last.
+
+141
+00:07:26.820 --> 00:07:30.080
+E aqui eu posso vir duas horas.
+
+142
+00:07:30.880 --> 00:07:33.040
+Basicamente eu posso fazer isso, dar um Apply,
+
+143
+00:07:33.260 --> 00:07:35.320
+e agora eu estou vendo aqui a janela de 2 horas.
+
+144
+00:07:35.520 --> 00:07:39.300
+Esse gap que está aqui é porque o meu cluster estava parado durante esse tempo,
+
+145
+00:07:39.380 --> 00:07:42.720
+então por isso que aqui eu não tenho nenhum log. Mas aqui como vocês podem ver,
+
+146
+00:07:42.820 --> 00:07:45.240
+eu já estou analisando a janela de 2 horas atrás.
+
+147
+00:07:45.500 --> 00:07:49.040
+Eu poderia fazer isso e expandir para os últimos 2 dias, por exemplo.
+
+148
+00:07:49.060 --> 00:07:51.040
+Eu não vou ter dados, tá bom, aqui no meu ambiente,
+
+149
+00:07:51.320 --> 00:07:54.440
+mas só para vocês terem noção que aqui eu poderia também estar fazendo essa
+
+150
+00:07:54.440 --> 00:07:59.480
+análise dos últimos 2 dias de ingestão de dados de maneira simples e efetiva.
+
+151
+00:08:00.270 --> 00:08:03.330
+Outra coisa interessante que eu gostaria de mencionar sobre essa janela de tempo,
+
+152
+00:08:03.430 --> 00:08:06.790
+você também consegue fazer não simplesmente com datas relativas,
+
+153
+00:08:06.790 --> 00:08:08.390
+mas com datas absolutas.
+
+154
+00:08:08.390 --> 00:08:12.850
+Então aqui eu estou utilizando como parâmetro o meu ponto atual, certo?
+
+155
+00:08:13.030 --> 00:08:15.670
+E a partir do meu ponto atual eu estou olhando os últimos dois dias.
+
+156
+00:08:15.970 --> 00:08:17.810
+Mas vamos supor que eu quisesse pesquisar,
+
+157
+00:08:17.830 --> 00:08:21.930
+por exemplo, no caso hoje 20 de abril, eu quisesse pesquisar...
+
+158
+00:08:22.140 --> 00:08:25.980
+os dados só do dia 20 de abril. Então eu poderia vir aqui, em vez de relativo,
+
+159
+00:08:26.080 --> 00:08:28.540
+eu poderia utilizar a data absoluta.
+
+160
+00:08:28.540 --> 00:08:31.120
+E aqui ele me demonstraria um calendário, tá bom?
+
+161
+00:08:31.240 --> 00:08:33.520
+Na qual eu poderia selecionar exatamente o período no
+
+162
+00:08:33.520 --> 00:08:34.960
+qual eu quero consultar os meus dados.
+
+163
+00:08:35.060 --> 00:08:37.500
+Então eu posso vir aqui no meu dia 20 de abril e
+
+164
+00:08:37.500 --> 00:08:42.320
+a partir de meia-noite eu quero olhar até 20 de abril,
+
+165
+00:08:42.360 --> 00:08:44.460
+2 horas da tarde. Então,
+
+166
+00:08:44.460 --> 00:08:48.740
+eu consigo também utilizar filtros de maneira absoluta, caso eu queira, por exemplo,
+
+167
+00:08:48.800 --> 00:08:51.520
+fazer uma análise de logs de uma janela bem específica,
+
+168
+00:08:51.520 --> 00:08:53.960
+onde aquela informação foi armazenada. Então,
+
+169
+00:08:54.060 --> 00:08:58.500
+isso é muito útil para cenários do tipo de buscas históricas. Então,
+
+170
+00:08:58.520 --> 00:09:03.960
+aconteceu um incidente ali uma semana atrás, a gente conseguiu remediar ali na hora,
+
+171
+00:09:04.060 --> 00:09:08.400
+só que ainda ficou pendente a questão de análise de causa raiz do problema. Então,
+
+172
+00:09:08.500 --> 00:09:10.680
+isso daqui é muito útil para que você possa fazer as suas
+
+173
+00:09:10.680 --> 00:09:14.280
+consultas ad hoc e conseguir chegar na conclusão do problema. Então,
+
+174
+00:09:14.880 --> 00:09:19.500
+essa janela aqui de data é bem flexível e permite diversas dinâmicas aqui
+
+175
+00:09:19.500 --> 00:09:24.980
+nas quais a gente pode utilizar para poder fazer a análise dos nossos dados. Perfeito.
+
+176
+00:09:25.720 --> 00:09:29.000
+Então, vamos aqui para um próximo passo. O que mais a gente pode ver?
+
+177
+00:09:29.040 --> 00:09:33.180
+A gente pode ver nossos documentos. E o que tem de mais nos nossos documentos aqui?
+
+178
+00:09:33.240 --> 00:09:35.260
+Aqui a gente tem um sumário dos nossos documentos,
+
+179
+00:09:35.260 --> 00:09:37.100
+correto? Então, a gente pode expandi-lo.
+
+180
+00:09:37.220 --> 00:09:40.580
+Se a gente vier aqui para expandir o nosso documento, por exemplo, esse daqui.
+
+181
+00:09:41.650 --> 00:09:46.370
+A gente vai ver todos os campos daquele nosso documento no formato tabular, tá bom?
+
+182
+00:09:46.410 --> 00:09:48.330
+Então a gente consegue ver todas as informações aqui,
+
+183
+00:09:48.410 --> 00:09:51.850
+todos os campos que foram ingeridos. A gente pode vir aqui,
+
+184
+00:09:51.970 --> 00:09:54.550
+ver o hostname da máquina na qual foi ingerido esse dado,
+
+185
+00:09:54.690 --> 00:09:58.670
+qual que era o sistema operacional do host na qual o dado foi coletado,
+
+186
+00:09:58.790 --> 00:10:03.090
+qual que era o node do Kubernetes, e aqui a gente tem as informações do próprio log.
+
+187
+00:10:03.970 --> 00:10:07.770
+Qual que era, por exemplo, aqui o podname que foi coletado a informação,
+
+188
+00:10:08.210 --> 00:10:11.170
+qual que era a mensagem de log por si só que foi coletada,
+
+189
+00:10:11.250 --> 00:10:15.810
+o path de onde essa informação foi coletada e assim por diante, tá bom?
+
+190
+00:10:15.990 --> 00:10:18.790
+Então aqui a gente vai ter uma informação completa sobre
+
+191
+00:10:18.790 --> 00:10:21.210
+o nosso evento que foi ingerido aqui no Elasticsearch.
+
+192
+00:10:21.890 --> 00:10:26.450
+Mas vocês concordam que essa visão aqui ainda está meio poluída, esse sumário?
+
+193
+00:10:26.490 --> 00:10:28.590
+Eu não consigo ver de maneira clara alguma
+
+194
+00:10:28.590 --> 00:10:30.690
+informação aqui relevante desse meu sumário.
+
+195
+00:10:30.770 --> 00:10:32.470
+Será que eu conseguiria, por exemplo,
+
+196
+00:10:32.470 --> 00:10:35.870
+fazer um split aqui de campos específicos para que eu
+
+197
+00:10:35.870 --> 00:10:39.590
+conseguisse ver informações muito mais precisas sobre a minha análise?
+
+198
+00:10:39.630 --> 00:10:41.050
+E a resposta é sim.
+
+199
+00:10:41.810 --> 00:10:44.290
+Então a gente pode vir aqui, por exemplo, no campo esquerdo,
+
+200
+00:10:44.310 --> 00:10:46.310
+e a gente tem diversos campos, correto?
+
+201
+00:10:46.570 --> 00:10:49.010
+Vamos supor que agora eu quisesse ver simplesmente
+
+202
+00:10:49.010 --> 00:10:50.630
+o conteúdo dos meus campos message,
+
+203
+00:10:50.870 --> 00:10:52.990
+que são justamente os campos onde a minha informação
+
+204
+00:10:52.990 --> 00:10:54.810
+do meu log bruto está sendo armazenada.
+
+205
+00:10:55.030 --> 00:10:56.910
+Então, se eu clicar aqui no botão de mais,
+
+206
+00:10:57.070 --> 00:11:00.370
+eu coloco para adicionar esse campo como uma coluna.
+
+207
+00:11:00.450 --> 00:11:04.510
+E aqui eu vou simplesmente ver a mensagem bruta que foi armazenada aqui no meu log.
+
+208
+00:11:04.870 --> 00:11:06.950
+Então, isso aqui é muito útil para que
+
+209
+00:11:06.950 --> 00:11:10.350
+você possa fazer análise de campos específicos. Então, legal.
+
+210
+00:11:11.030 --> 00:11:14.750
+Beleza, Guilherme, estou vendo o timestamp, estou vendo aqui a mensagem de log,
+
+211
+00:11:14.790 --> 00:11:17.750
+mas de onde que é essa mensagem de log?
+
+212
+00:11:17.750 --> 00:11:20.010
+De qual pod que está emitindo esse log?
+
+213
+00:11:20.190 --> 00:11:22.210
+Eu gostaria também de ver de uma maneira mais clara,
+
+214
+00:11:22.210 --> 00:11:23.850
+ao invés de ter que fazer um drill down aqui,
+
+215
+00:11:23.910 --> 00:11:26.090
+ter que abrir o documento e pesquisar esse campo.
+
+216
+00:11:26.350 --> 00:11:29.510
+A mesma coisa pode ser aplicada. Aqui no nosso canto esquerdo,
+
+217
+00:11:29.510 --> 00:11:30.970
+a gente vai ter, por exemplo...
+
+218
+00:11:31.820 --> 00:11:35.680
+o campo Kubernetes Pod Name, então a gente pode clicar aqui no sinal de mais dele,
+
+219
+00:11:35.840 --> 00:11:39.060
+e aqui a gente já está vendo exatamente de qual pod aquela informação está vindo.
+
+220
+00:11:39.280 --> 00:11:42.920
+Aqui, no caso, tem alguns logs vindos das minhas aplicações de e-commerce,
+
+221
+00:11:42.960 --> 00:11:45.600
+que foram as nossas aplicações deployadas lá na
+
+222
+00:11:45.600 --> 00:11:47.840
+nossa namespace em algumas aulas anteriores,
+
+223
+00:11:47.920 --> 00:11:50.980
+e a gente também tem as informações do próprio Elastic Agents e do Fleet Server,
+
+224
+00:11:51.160 --> 00:11:54.840
+porque na nossa configuração atual de coleta de logs,
+
+225
+00:11:55.040 --> 00:11:58.060
+nós estamos coletando todos os logs do nosso cluster Kubernetes,
+
+226
+00:11:58.300 --> 00:12:00.890
+inclusive os dos próprios agents. Perfeito?
+
+227
+00:12:01.150 --> 00:12:03.110
+Então aqui a gente tem uma visão completa.
+
+228
+00:12:03.450 --> 00:12:06.530
+A gente pode fazer um rearranjo aqui de colunas.
+
+229
+00:12:06.530 --> 00:12:09.110
+Então, eu posso colocar ela para a esquerda, por exemplo,
+
+230
+00:12:09.110 --> 00:12:11.330
+para ficar mais claro e deixar a mensagem aqui no meu canto direito.
+
+231
+00:12:11.730 --> 00:12:15.270
+Eu posso expandir só a mensagem também. Então, se eu clicar aqui,
+
+232
+00:12:15.330 --> 00:12:18.210
+eu vou expandir só a mensagem para vê-la de uma forma mais clara.
+
+233
+00:12:18.350 --> 00:12:21.990
+Eu posso copiar o valor dela aqui e já colocar, por exemplo,
+
+234
+00:12:22.010 --> 00:12:25.070
+em uma ferramenta externa ou no arquivo CSV para que eu possa
+
+235
+00:12:25.070 --> 00:12:29.370
+fazer alguma análise mais detalhada também fora da ferramenta, caso seja necessário.
+
+236
+00:12:29.980 --> 00:12:34.880
+Então, beleza, temos aqui timeline, documentos, colunas,
+
+237
+00:12:34.880 --> 00:12:36.340
+o que mais a gente pode ter aqui que
+
+238
+00:12:36.340 --> 00:12:38.540
+pode nos facilitar na questão das nossas análises?
+
+239
+00:12:39.320 --> 00:12:42.280
+Primeiramente, a gente tem uma barra de filtros aqui, correto?
+
+240
+00:12:42.280 --> 00:12:45.180
+Então, eu quero explorar com vocês um pouquinho como funciona.
+
+241
+00:12:45.940 --> 00:12:50.660
+Esses filtros a gente pode colocar, a gente utiliza uma sintaxe chamada KQL,
+
+242
+00:12:50.820 --> 00:12:52.660
+que é Kibana Query Language,
+
+243
+00:12:52.840 --> 00:12:55.900
+e ela é bem simplificada para que você possa aplicar filtros de maneira
+
+244
+00:12:55.900 --> 00:12:59.200
+precisa aqui, para que você consiga achar informações relevantes nos seus logs.
+
+245
+00:12:59.900 --> 00:13:03.240
+Um dos métodos que a gente poderia utilizar são buscas exatas. Então,
+
+246
+00:13:03.260 --> 00:13:06.480
+a gente poderia vir aqui, por exemplo, e falar o seguinte: Ó,
+
+247
+00:13:06.600 --> 00:13:11.540
+eu quero trazer dados, eu quero ver aqui logs só da minha namespace e-commerce.
+
+248
+00:13:11.740 --> 00:13:15.720
+Eu não quero ver dados de nenhuma outra namespace nesse caso.
+
+249
+00:13:15.820 --> 00:13:17.760
+Como é que eu poderia fazer isso? Então,
+
+250
+00:13:17.780 --> 00:13:20.500
+aqui no nosso canto esquerdo, a gente tem diversos campos.
+
+251
+00:13:20.520 --> 00:13:23.360
+E um desses campos que a gente tem, olha que interessante,
+
+252
+00:13:23.700 --> 00:13:27.020
+é justamente o Kubernetes namespace. Vamos ver aqui em cima, aqui.
+
+253
+00:13:27.560 --> 00:13:29.340
+A gente tem o Kubernetes namespace.
+
+254
+00:13:29.840 --> 00:13:32.280
+Ele armazena justamente a informação da minha namespace.
+
+255
+00:13:32.540 --> 00:13:35.740
+Caso você tenha dúvidas de qual campo contém a informação que você quer,
+
+256
+00:13:35.820 --> 00:13:37.380
+você pode até mesmo chegar aqui,
+
+257
+00:13:37.400 --> 00:13:41.000
+expandir um dos seus documentos e ver exatamente em qual
+
+258
+00:13:41.000 --> 00:13:43.560
+campo está a informação que você gostaria de filtrar.
+
+259
+00:13:43.720 --> 00:13:44.800
+Então, vamos ver aqui.
+
+260
+00:13:46.220 --> 00:13:50.440
+Eu posso vir aqui no meu... Opa, na outra página.
+
+261
+00:13:51.280 --> 00:13:55.980
+Posso ver aqui o Burnett's namespace e aqui está o Burnett's namespace eCK.
+
+262
+00:13:56.480 --> 00:13:59.780
+Então eu poderia já visualizar que é justamente nesse campo que
+
+263
+00:13:59.780 --> 00:14:02.480
+eu procuro que está a informação que eu quero filtrar. Legal.
+
+264
+00:14:03.220 --> 00:14:05.920
+Eu vou mostrar um outro método de você também aplicar esse filtro,
+
+265
+00:14:05.920 --> 00:14:07.500
+mas vamos começar com a barra de pesquisa primeiro.
+
+266
+00:14:07.900 --> 00:14:12.520
+Então eu posso vir aqui e colocar o nome do meu campo, Kubernetes namespace, e
+
+267
+00:14:13.700 --> 00:14:17.040
+filtrá-lo, e filtrar aqui por e-commerce. Exatamente assim.
+
+268
+00:14:17.220 --> 00:14:19.780
+Então eu posso vir aqui, aplicar esse filtro,
+
+269
+00:14:19.820 --> 00:14:23.920
+e agora eu vou estar vendo apenas logs da minha namespace de e-commerce.
+
+270
+00:14:24.840 --> 00:14:27.640
+Qual que é o outro método que eu tenho para filtrar isso daqui, Guilherme?
+
+271
+00:14:27.960 --> 00:14:30.340
+Aplicar alguma coisa da mesma forma. A gente pode fazer o seguinte.
+
+272
+00:14:30.480 --> 00:14:31.920
+A gente pode remover esse filtro daqui.
+
+273
+00:14:33.290 --> 00:14:35.050
+E a gente tem o filtro aqui.
+
+274
+00:14:35.910 --> 00:14:37.990
+Beleza? Então a gente pode adicionar um filtro via
+
+275
+00:14:37.990 --> 00:14:40.230
+esse botão aqui do lado do search bar.
+
+276
+00:14:40.650 --> 00:14:42.810
+E aqui a gente pode colocar exatamente qual campo
+
+277
+00:14:42.810 --> 00:14:45.030
+que a gente gostaria de aplicar o filtro.
+
+278
+00:14:45.070 --> 00:14:47.270
+Então a gente pode colocar aqui Kubernetes namespace.
+
+279
+00:14:48.980 --> 00:14:53.480
+A gente pode colocar o operador. Então aqui a gente tem is, is not, is one of.
+
+280
+00:14:53.840 --> 00:14:58.900
+Is not one of, exists, does not exist. Então a gente tem uma flexibilidade,
+
+281
+00:14:58.900 --> 00:15:00.700
+uma gama de oportunidades aqui que a gente pode
+
+282
+00:15:00.700 --> 00:15:03.500
+utilizar como condicionais para aplicar o nosso filtro.
+
+283
+00:15:03.520 --> 00:15:07.020
+No nosso caso é um filtro de match exato, seria equivalente a um igual.
+
+284
+00:15:07.200 --> 00:15:09.500
+Então a gente pode utilizar is, nesse caso.
+
+285
+00:15:09.740 --> 00:15:13.060
+Então a gente vai colocar Kubernetes namespace is e-commerce.
+
+286
+00:15:13.420 --> 00:15:16.470
+E a gente pode aplicar aqui... OR e AND,
+
+287
+00:15:16.590 --> 00:15:18.750
+então a gente pode aplicar filtros mais complexos aqui,
+
+288
+00:15:18.790 --> 00:15:21.630
+da mesma forma como a gente também pode aplicar no search bar, tá bom?
+
+289
+00:15:21.650 --> 00:15:26.190
+Então a gente poderia vir aqui e, por exemplo, aplicar o AND, e
+
+290
+00:15:27.110 --> 00:15:28.870
+aqui tem um campo chamado Service Name,
+
+291
+00:15:28.930 --> 00:15:32.630
+que é justamente o nome da nossa aplicação, que aqui, no caso,
+
+292
+00:15:32.690 --> 00:15:35.190
+eu gostaria de filtrar apenas pela nossa aplicação web,
+
+293
+00:15:35.370 --> 00:15:39.850
+que é a nossa aplicação Flask, que está rodando com o nosso e-commerce.
+
+294
+00:15:40.500 --> 00:15:41.520
+E o nosso worker,
+
+295
+00:15:41.640 --> 00:15:45.320
+que é justamente o que vai processar os pagamentos feitos no tópico Kafka e
+
+296
+00:15:45.320 --> 00:15:48.480
+depois vai emitir essa informação lá para o nosso banco de dados Postgres.
+
+297
+00:15:48.900 --> 00:15:51.020
+Então, uma coisa que a gente pode fazer aqui
+
+298
+00:15:51.020 --> 00:15:52.520
+é aplicar um filtro mais ou menos assim,
+
+299
+00:15:52.600 --> 00:15:54.400
+que é isOneOf. Então,
+
+300
+00:15:54.520 --> 00:16:01.040
+contanto que o service name seja ou web ou
+
+301
+00:16:02.800 --> 00:16:09.310
+Worker, o filtro vai aplicar de forma positiva. Então, aqui eu tenho uma cláusula.
+
+302
+00:16:09.710 --> 00:16:13.050
+onde eu vou definir o filtro só para a minha namespace e
+
+303
+00:16:13.050 --> 00:16:16.590
+-commerce e o service name precisa ser web ou worker.
+
+304
+00:16:16.810 --> 00:16:19.870
+Então essa é a lógica aqui desse filtro. Eu posso dar um nome para ele,
+
+305
+00:16:19.930 --> 00:16:21.310
+então eu posso aplicar aqui, por exemplo,
+
+306
+00:16:21.330 --> 00:16:24.520
+O nome é -commerce e adicionar esse filtro.
+
+307
+00:16:24.880 --> 00:16:27.700
+Aqui no canto esquerdo vocês vão ver que vai aparecer uma caixinha
+
+308
+00:16:27.700 --> 00:16:30.120
+que é justamente onde estão as configurações do nosso filtro.
+
+309
+00:16:30.200 --> 00:16:32.380
+E aqui a gente pode ver que foi aplicado com sucesso.
+
+310
+00:16:32.380 --> 00:16:36.420
+Aqui a gente está vendo simplesmente o pod do -commerce, o web e o worker.
+
+311
+00:16:36.900 --> 00:16:40.350
+Perfeito, então a gente já conseguiu filtrar a nossa informação. Ah Guilherme,
+
+312
+00:16:40.350 --> 00:16:43.910
+eu fiz um filtro errado. Eu queria fazer alguma análise aqui agora na qual
+
+313
+00:16:43.910 --> 00:16:46.190
+eu queria desabilitar, por exemplo, esse filtro e
+
+314
+00:16:46.190 --> 00:16:48.590
+fazer uma pesquisa geral novamente. Mas poxa,
+
+315
+00:16:48.590 --> 00:16:51.870
+pra fazer isso, eu vou ter que remover o filtro, adicionar de novo quando eu quiser,
+
+316
+00:16:52.010 --> 00:16:55.710
+não necessariamente. A gente tem uma feature que se você vier aqui em cima desse
+
+317
+00:16:56.540 --> 00:16:58.140
+nesta caixinha e clicar nela,
+
+318
+00:16:58.160 --> 00:17:01.500
+vai ter uma opção aqui de temporariamente desabilitar esse filtro.
+
+319
+00:17:01.540 --> 00:17:05.860
+Então, temporariamente, ele vai ignorar aquelas configurações que estão definidas lá e
+
+320
+00:17:05.860 --> 00:17:09.500
+ele vai aplicar uma busca comum em todos os seus dados. Como vocês podem ver aqui,
+
+321
+00:17:09.680 --> 00:17:13.820
+simplesmente agora só estamos vendo os dados de Electric Engine, Fleet Server,
+
+322
+00:17:13.880 --> 00:17:16.420
+todos novamente, inclusive junto com o -Commerce,
+
+323
+00:17:16.460 --> 00:17:20.080
+porque o filtro não está sendo mais aplicado no momento. Legal?
+
+324
+00:17:20.750 --> 00:17:24.690
+Então, a gente pode fazer um mix de filtros definidos aqui,
+
+325
+00:17:24.750 --> 00:17:27.450
+de filtros definidos aqui na search bar. Então,
+
+326
+00:17:27.470 --> 00:17:31.530
+isso depende muito de como você gostaria de interagir.
+
+327
+00:17:31.610 --> 00:17:33.810
+Se você tem mais facilidade com o uso da search bar,
+
+328
+00:17:33.910 --> 00:17:37.410
+a gente pode aplicar na search bar mesmo e não tem problema algum. A gente pode aplicar, inclusive,
+
+329
+00:17:37.510 --> 00:17:39.490
+o mesmo filtro. Então, vamos ver aqui um exemplo.
+
+330
+00:17:39.730 --> 00:17:42.330
+A gente pode colocar aqui kubernetes.namespace.
+
+331
+00:17:43.820 --> 00:17:46.180
+A gente pode colocar aqui -commerce.end.
+
+332
+00:17:46.860 --> 00:17:48.580
+A gente pode colocar aqui, por exemplo,
+
+333
+00:17:48.740 --> 00:17:53.030
+o service.name, que foi mencionado anteriormente, e
+
+334
+00:17:54.660 --> 00:17:59.300
+aqui funcionaria um pouquinho diferente. A gente colocaria aqui entre parênteses,
+
+335
+00:17:59.380 --> 00:18:04.820
+para definir que a gente vai fazer uma cláusula OR aqui dentro, perdão,
+
+336
+00:18:04.820 --> 00:18:07.500
+uma cláusula OR aqui dentro de OU, tá bom?
+
+337
+00:18:07.540 --> 00:18:12.920
+Então, a gente colocaria aqui o service name, que seria OWEB, ou worker.
+
+338
+00:18:16.430 --> 00:18:19.410
+Esse seria exatamente o mesmo filtro que nós fizemos aqui nessa
+
+339
+00:18:19.410 --> 00:18:23.710
+caixinha de seleção e funcionaria exatamente da mesma forma. Como vocês podem ver aqui,
+
+340
+00:18:23.830 --> 00:18:28.760
+só estamos vendo resultados dos nossos pods worker e web. Perfeito? Então,
+
+341
+00:18:28.900 --> 00:18:32.460
+essa daqui é a maior flexibilidade que a gente tem aqui no Discover.
+
+342
+00:18:32.700 --> 00:18:36.000
+Nas próximas aulas ainda vou mostrar mais alguns recursos que
+
+343
+00:18:36.000 --> 00:18:38.460
+podem ser utilizados aqui no Discover para que vocês
+
+344
+00:18:38.460 --> 00:18:42.300
+tenham total controle e domínio sobre os seus logs e para
+
+345
+00:18:42.300 --> 00:18:44.500
+que vocês possam tirar os melhores insights possíveis deles.
+
+346
+00:18:44.780 --> 00:18:46.360
+Aguardo vocês nas próximas aulas.
+

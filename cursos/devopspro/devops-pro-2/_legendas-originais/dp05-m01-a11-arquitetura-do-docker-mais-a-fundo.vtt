@@ -1,0 +1,754 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Então, você já sabe quais são os principais componentes do Docker.
+
+2
+00:00:04.360 --> 00:00:07.360
+O Docker Demon, o Docker Client e o Docker REST.
+
+3
+00:00:07.720 --> 00:00:15.520
+Mas, eu quero que você se diferencie como um profissional capaz de trabalhar com tecnologias baseadas em containers
+
+4
+00:00:15.520 --> 00:00:18.060
+e principalmente aqui com o Docker.
+
+5
+00:00:18.060 --> 00:00:25.500
+Então, para fazer com que você entenda melhor e saiba realmente como funciona a parada por debaixo dos panos.
+
+6
+00:00:25.860 --> 00:00:31.680
+Isso é importantíssimo para você entender tendências de mercado, a evolução da ferramenta
+
+7
+00:00:31.680 --> 00:00:36.940
+e ficar mais aí por dentro do que realmente acontece para resolver problemas.
+
+8
+00:00:37.620 --> 00:00:47.000
+Vamos entrar um pouquinho mais dentro da arquitetura do Docker Demon e entender como ele executa os containers e gerencia
+
+9
+00:00:47.000 --> 00:00:53.220
+os objetos do docker certo mas antes de falar o modelo atual vamos falar sobre como ele
+
+10
+00:00:53.220 --> 00:01:01.000
+foi criado ali originalmente originalmente o docker daemon ele é formado por dois componentes
+
+11
+00:01:01.000 --> 00:01:06.180
+na arquitetura dele o docker daemon e o LXC. Então, funcionava dessa forma aqui.
+
+12
+00:01:06.280 --> 00:01:07.600
+Deixa eu mostrar aqui para você.
+
+13
+00:01:08.020 --> 00:01:14.160
+Eu tinha ali, ou tenho, ainda tenho, o Docker Daemon.
+
+14
+00:01:15.140 --> 00:01:16.660
+Certo? O Docker Daemon.
+
+15
+00:01:16.840 --> 00:01:17.520
+Dessa forma.
+
+16
+00:01:17.520 --> 00:01:20.680
+Deixa eu botar aqui azul, para ficar melhor.
+
+17
+00:01:21.200 --> 00:01:23.020
+Aqui, certo? Dessa forma.
+
+18
+00:01:23.480 --> 00:01:26.040
+Eu tenho, então, docker daemon como
+
+19
+00:01:26.040 --> 00:01:28.200
+o elemento que vai gerenciar
+
+20
+00:01:28.200 --> 00:01:29.840
+os objetos de containers
+
+21
+00:01:29.840 --> 00:01:32.320
+vai fornecer as APIs para me conectar
+
+22
+00:01:32.320 --> 00:01:34.520
+utilizando o docker client
+
+23
+00:01:34.520 --> 00:01:36.400
+ou linguagem de programação
+
+24
+00:01:36.400 --> 00:01:38.320
+que a gente vai ver aqui no curso
+
+25
+00:01:38.320 --> 00:01:40.100
+também, e ele para
+
+26
+00:01:40.100 --> 00:01:42.360
+criar os containers, utilizava
+
+27
+00:01:42.360 --> 00:01:44.300
+lá o LXC
+
+28
+00:01:44.300 --> 00:01:48.080
+esse mesmo cara que você viu aí junto comigo,
+
+29
+00:01:49.060 --> 00:01:55.580
+esse projeto para simplificar a criação de containers.
+
+30
+00:01:55.580 --> 00:02:03.720
+Então eu utilizava lá o LXC, junto com o Docker Demon.
+
+31
+00:02:11.320 --> 00:02:25.440
+LXC junto com o Docker da e por debaixo dos planos e o LXC ele por debaixo dos planos na o LXC ele interagia lá com o kernel do Linux.
+
+32
+00:02:26.000 --> 00:02:34.860
+E dentro do kernel do Linux eu tinha lá, ou melhor, eu tenho os componentes que fazem a criação de containers.
+
+33
+00:02:35.020 --> 00:02:49.500
+Eu tenho o namespace, tenho ali também os cgroups, como a gente viu aqui também, e outros componentes aqui dentro do kernel
+
+34
+00:02:49.500 --> 00:02:54.320
+para tornar possível a criação de containers.
+
+35
+00:02:54.860 --> 00:02:57.680
+E dessa forma funcionava o Docker Demon.
+
+36
+00:02:57.780 --> 00:03:01.960
+O Docker Demon recebia as requisições do Docker Client
+
+37
+00:03:01.960 --> 00:03:09.800
+e ele se comunicava com o LXC aqui, para o LXC criar os containers.
+
+38
+00:03:10.360 --> 00:03:18.780
+Esse modelo funcionava, beleza, mas não estava muito de acordo com o que a Docker esperava construir,
+
+39
+00:03:18.780 --> 00:03:25.000
+com a proposta que a Docker tinha, que era de criar uma solução para criação de containers
+
+40
+00:03:25.000 --> 00:03:27.940
+que funcionasse em diversas plataformas.
+
+41
+00:03:28.320 --> 00:03:34.840
+E nesse modelo aqui, eu não conseguiria, por exemplo, trabalhar com containers Windows.
+
+42
+00:03:35.560 --> 00:03:39.080
+Hoje, a gente consegue trabalhar com containers Windows também.
+
+43
+00:03:39.420 --> 00:03:49.920
+Beleza, vai. A maior parte dos containers são criados com Linux, mas nós também temos containers Windows, tem ali as suas aplicabilidades,
+
+44
+00:03:50.380 --> 00:03:55.560
+mas esse é o objetivo da Docker, fazer com que você conseguisse trabalhar
+
+45
+00:03:55.560 --> 00:04:08.540
+com containers de forma multiplataforma, onde você conseguisse pegar uma solução de sistema operacional, de arquitetura,
+
+46
+00:04:08.540 --> 00:04:14.920
+e utilizando o Docker, criar uma solução para criar containers em cima dessa tecnologia.
+
+47
+00:04:15.220 --> 00:04:19.880
+E nesse modelo, não tem jeito, só com Linux, como a gente viu, inclusive,
+
+48
+00:04:20.080 --> 00:04:23.500
+criando containers utilizando o LXC.
+
+49
+00:04:23.480 --> 00:04:23.760
+criando ali containers utilizando o LXC.
+
+50
+00:04:29.240 --> 00:04:29.360
+Fora que o projeto Docker estava vinculado ali fortemente,
+
+51
+00:04:32.340 --> 00:04:32.460
+tinha um acoplamento muito forte com o LXC,
+
+52
+00:04:36.480 --> 00:04:44.200
+que é um projeto de terceiro, um projeto de fora ali da Docker. E pensando nisso, eles remodelaram o Docker para trabalhar de uma forma mais modular,
+
+53
+00:04:44.820 --> 00:04:49.940
+quebrar aqui o monolito do Docker Daemon em módulos menores
+
+54
+00:04:49.940 --> 00:04:53.640
+e tornar a solução muito mais plugável.
+
+55
+00:04:53.780 --> 00:04:59.400
+A primeira coisa que eles fizeram foi criar aqui o libcontainers, certo?
+
+56
+00:04:59.400 --> 00:05:07.860
+Aqui, essa camada aqui de comunicação, eu utilizaria aqui o libcontainers, certo?
+
+57
+00:05:08.100 --> 00:05:15.300
+Esse carinha aqui para fazer a interface de comunicação com o executor de containers.
+
+58
+00:05:15.500 --> 00:05:19.480
+E a arquitetura aqui do Docker Demon mudou bastante.
+
+59
+00:05:19.660 --> 00:05:26.060
+Primeiro, o Docker Demon em si, ele foi quebrado em várias soluções modulares.
+
+60
+00:05:26.320 --> 00:05:33.560
+Então, ao invés de eu ter ali um monolitão para gerenciar network, gerenciar volume, gerenciar todos os elementos,
+
+61
+00:05:34.140 --> 00:05:49.300
+foi criado ali vários projetos modulares para um projeto gerenciar network, outro projeto gerenciar volumes e por aí vai. Justamente seguindo a ideia,
+
+62
+00:05:49.440 --> 00:05:55.880
+a filosofia do Linux. Você criar bibliotecas específicas que resolvam o problema de uma forma
+
+63
+00:05:55.880 --> 00:06:06.820
+super eficiente e não criar uma solução que faça tudo, mas sim pegar essas soluções menores e utilizar para compor ali a solução maior.
+
+64
+00:06:07.020 --> 00:06:09.480
+Então, a arquitetura aqui mudou bastante.
+
+65
+00:06:09.880 --> 00:06:12.080
+Eu ainda tenho aqui o Docker Demon.
+
+66
+00:06:12.620 --> 00:06:16.560
+O Docker Demon, ele, claro, faz parte da solução.
+
+67
+00:06:17.420 --> 00:06:20.140
+Aqui o Docker Demon.
+
+68
+00:06:20.560 --> 00:06:33.200
+Dentro dele, eu tenho esses módulos que fazem ali as soluções específicas de gerenciamento de network, gerenciamento de imagem, gerenciamento de volumes.
+
+69
+00:06:33.940 --> 00:06:51.760
+E para fazer a criação agora dos containers, eu tenho um outro cara chamado containerd. Então ao invés de utilizar o LXC, a Docker criou um projeto chamado
+
+70
+00:06:51.760 --> 00:07:02.080
+containerd. Esse carinha aqui, containerd. Você ainda vai ver muito falar sobre containerd, porque
+
+71
+00:07:02.080 --> 00:07:07.160
+se você já tá um pouquinho mais por dentro desse mundo de containers,
+
+72
+00:07:07.400 --> 00:07:13.640
+você já deve estar pensando assim, putz, containerd não é a solução de containers que é utilizada
+
+73
+00:07:13.640 --> 00:07:18.200
+para executar containers hoje no Kubernetes? É esse cara mesmo.
+
+74
+00:07:19.140 --> 00:07:25.320
+Originalmente, ele era um projeto da Docker. Vou botar até aqui numa cor diferente, certo?
+
+75
+00:07:25.500 --> 00:07:30.640
+E ele hoje é utilizado para executar containers dentro do DockerDB.
+
+76
+00:07:31.340 --> 00:07:32.720
+Dentro do DockerDB.
+
+77
+00:07:32.920 --> 00:07:38.640
+Esse cara, ele é responsável pelo gerenciamento de ciclo de vida dos containers.
+
+78
+00:07:38.860 --> 00:07:42.100
+É ele que solicita a criação de containers,
+
+79
+00:07:42.100 --> 00:07:45.180
+é ele que manda parar e startar um container,
+
+80
+00:07:45.520 --> 00:07:53.140
+deleta um container, esse cara, ele funciona para isso dentro do Docker.
+
+81
+00:07:53.280 --> 00:07:59.120
+Então, o Docker, ele recebe a requisição do Docker Client, da API,
+
+82
+00:07:59.620 --> 00:08:05.260
+e faz a criação de containers, ou melhor, ele solicita a criação de container
+
+83
+00:08:05.260 --> 00:08:08.460
+utilizando o container.d, certo?
+
+84
+00:08:08.460 --> 00:08:14.420
+E aí, depois do container.d, ele também tem um componente
+
+85
+00:08:14.420 --> 00:08:17.980
+que utiliza para criar container, que é o runC.
+
+86
+00:08:18.620 --> 00:08:30.980
+Então, aqui abaixo do container.d, eu tenho um camarada chamado run se esse cara a função dele é criar container
+
+87
+00:08:30.980 --> 00:08:38.100
+brother você vai chegar lá e falar olha executa esse container e ele vai executar e a criação do
+
+88
+00:08:38.100 --> 00:08:46.500
+container certo um ponto muito importante aqui é o seguinte, tanto o Docker daemon quanto o container.g
+
+89
+00:08:46.500 --> 00:08:54.120
+eles rodam como um daemon no Linux, eles rodam ali continuamente no seu sistema operacional
+
+90
+00:08:54.120 --> 00:09:09.240
+e ele vai receber as solicitações continuamente, ele roda em modo de mão o lance não você vai executar o lance ele vai criar o
+
+91
+00:09:09.240 --> 00:09:18.540
+container aqui abaixo né então aqui ó eu vou ter Opa tomando aqui novamente uma surra da ferramenta
+
+92
+00:09:18.540 --> 00:09:28.200
+beleza assim e abaixo aqui do lance quando eu c o runc, ele vai criar o container para mim.
+
+93
+00:09:28.520 --> 00:09:33.060
+Então, aqui eu vou ter o meu container, certo?
+
+94
+00:09:33.900 --> 00:09:35.460
+Dessa forma aqui.
+
+95
+00:09:36.040 --> 00:09:37.720
+Ele vai criar o container para mim.
+
+96
+00:09:37.720 --> 00:09:42.840
+E no momento em que ele cria o container, cara, acabou.
+
+97
+00:09:43.320 --> 00:09:46.560
+Acabou o papel dele, ele vai ser encerrado.
+
+98
+00:09:46.640 --> 00:09:54.140
+Ele vai criar ali o container e assim que ele terminar, beleza, vai sumir e show de bola.
+
+99
+00:09:54.580 --> 00:09:59.280
+E aí você deve se perguntar, pô Fabrício, mas cara, você tá falando comigo aí
+
+100
+00:09:59.280 --> 00:10:06.760
+que o Run-C, ele cria o container, o container D solicita a criação,
+
+101
+00:10:07.180 --> 00:10:14.160
+mas o container D precisa também gerenciar o ciclo de vida do container.
+
+102
+00:10:14.160 --> 00:10:19.800
+Ele precisa conseguir ser capaz de parar um container,
+
+103
+00:10:19.940 --> 00:10:21.620
+estartar, deletar.
+
+104
+00:10:21.700 --> 00:10:24.420
+Como é que isso funciona, já que o RunC vai lá,
+
+105
+00:10:27.620 --> 00:10:27.900
+cria o container e depois some?
+
+106
+00:10:33.840 --> 00:10:34.080
+Eu tenho aqui, acima do RunC, eu tenho um outro componente.
+
+107
+00:10:36.320 --> 00:10:37.340
+Deixa eu vir mais para cá.
+
+108
+00:10:37.620 --> 00:10:37.780
+Certo?
+
+109
+00:10:39.240 --> 00:10:40.300
+Chamado Scheme.
+
+110
+00:10:40.720 --> 00:10:40.940
+Certo?
+
+111
+00:10:41.280 --> 00:10:42.340
+Scheme.
+
+112
+00:10:43.720 --> 00:10:48.800
+Esse carinha aqui. O Scheme vai criar para mim os meus containers.
+
+113
+00:10:49.000 --> 00:10:54.100
+Ou melhor, o Xim vai gerenciar para mim os containers.
+
+114
+00:10:54.340 --> 00:10:58.160
+Ele vai ser um processo que vai ser atachado no meu container.
+
+115
+00:10:58.280 --> 00:11:08.380
+Ele vai ser um processo pai do meu container para fazer justamente esse gerenciamento, para garantir ali a execução do container,
+
+116
+00:11:08.500 --> 00:11:20.320
+a comunicação, inclusive todo o stdout e o stdr, todas as saídas ali do container, é o XIM que vai gerenciar para mim.
+
+117
+00:11:20.640 --> 00:11:27.860
+Então eu tenho o Docker Daemon recebendo as requisições ali do docker client as chamadas
+
+118
+00:11:27.860 --> 00:11:34.040
+de API o docker-demo ele vai solicitar a criação de container por containerd porque ele é que vai
+
+119
+00:11:34.040 --> 00:11:45.260
+gerenciar todo o ciclo de vida dos containers e o docker o containerd ele vai utilizar o runc para criar o meu container,
+
+120
+00:11:45.360 --> 00:11:48.240
+para fazer a criação do container,
+
+121
+00:11:48.680 --> 00:11:54.860
+e o shim vai fazer o gerenciamento do meu container,
+
+122
+00:11:54.980 --> 00:11:58.000
+gerenciando o stdout, o stdin,
+
+123
+00:11:59.020 --> 00:12:04.000
+todo o fluxo do container até ele ser eliminado.
+
+124
+00:12:04.860 --> 00:12:07.020
+O stdin, o stdout e o stde.
+
+125
+00:12:07.340 --> 00:12:11.120
+Enfim, o fluxo de saída do meu container.
+
+126
+00:12:11.420 --> 00:12:13.280
+E um ponto muito importante.
+
+127
+00:12:13.540 --> 00:12:16.700
+Eu tenho aqui o docker-demo rodando no meu ambiente.
+
+128
+00:12:16.700 --> 00:12:21.280
+Eu tenho o container-di rodando também no meu ambiente como um demon.
+
+129
+00:12:21.560 --> 00:12:25.960
+Mas cada chamada de criação
+
+130
+00:12:25.960 --> 00:12:27.820
+de container, dessa
+
+131
+00:12:27.820 --> 00:12:29.820
+forma aqui, vai
+
+132
+00:12:29.820 --> 00:12:32.020
+opa, cada chamada aqui
+
+133
+00:12:32.020 --> 00:12:33.680
+vai gerar pra mim
+
+134
+00:12:33.680 --> 00:12:36.000
+um processo, né, com
+
+135
+00:12:36.000 --> 00:12:37.920
+o shim, o runc
+
+136
+00:12:37.920 --> 00:12:40.360
+e todo esse processo
+
+137
+00:12:40.360 --> 00:12:42.000
+aqui que eu falei aqui
+
+138
+00:12:42.000 --> 00:12:43.820
+abaixo, então funciona
+
+139
+00:12:43.820 --> 00:12:46.900
+dessa forma aqui, ó, cada container que eu criar ele abaixo então funciona dessa forma que o cada container
+
+140
+00:12:46.900 --> 00:12:55.320
+que eu criar ele vai fazer aqui ó essa criação aqui certo o container de e o
+
+141
+00:12:55.320 --> 00:13:07.960
+docker de eu vou ter um só rodando na minha máquina agora é o xin e o runc eu vou ter para cada container que é criado.
+
+142
+00:13:08.040 --> 00:13:10.360
+O runc vai ser eliminado logo em seguida,
+
+143
+00:13:10.440 --> 00:13:17.900
+mas o shim eu vou ter aqui para cada container que vai estar em execução aqui na minha solução Docker.
+
+144
+00:13:18.140 --> 00:13:22.600
+Então, agora, hoje, a arquitetura é feita dessa forma.
+
+145
+00:13:23.040 --> 00:13:31.740
+E dentro do Docker da EMemon, como eu disse, eu tenho componentes que são responsáveis também por gerenciar outros objetos do Docker.
+
+146
+00:13:31.880 --> 00:13:37.000
+Inclusive, hoje em dia, o ContainerD gerencia a execução de containers.
+
+147
+00:13:37.380 --> 00:13:48.160
+Mas, já se tem o objetivo de que o ContainerD também gerencie as imagens, certo?
+
+148
+00:13:48.360 --> 00:13:51.920
+Então, eu vou ter o container D gerenciando, futuramente,
+
+149
+00:13:51.920 --> 00:13:55.980
+o container D gerenciando as imagens e os containers,
+
+150
+00:13:56.180 --> 00:14:00.200
+e eu vou ter outros projetos, outros módulos aqui dentro do Docker Demon,
+
+151
+00:14:00.660 --> 00:14:07.680
+fazendo gerenciamento de outros recursos como network, como volume e por
+
+152
+00:14:07.680 --> 00:14:14.820
+aí vai. Então dessa forma funciona o Docker Dimon por debaixo dos panos. Mas eu não vou te mostrar
+
+153
+00:14:14.820 --> 00:14:21.120
+aqui só o diagrama, eu quero te mostrar também na prática, te mostrar como isso executa no Docker.
+
+154
+00:14:21.120 --> 00:14:27.380
+Então o que que eu vou fazer aqui? Eu vou abrir o meu terminal, certo? que eu vou fazer aqui eu vou abrir o meu terminal certo e eu vou criar aqui
+
+155
+00:14:27.380 --> 00:14:34.700
+os containers utilizando docker não precisa se preocupar a gente vai criar isso depois na prática
+
+156
+00:14:34.700 --> 00:14:41.300
+aqui o objetivo é só te mostrar realmente tá então vamos lá eu vou criar aqui dois containers com o
+
+157
+00:14:41.300 --> 00:14:45.420
+docker container run depois eu vou explicar passo a passo isso para você.
+
+158
+00:14:45.840 --> 00:14:47.740
+Mas eu vou criar aqui.
+
+159
+00:14:48.120 --> 00:14:50.580
+Ele vai pegar aqui a imagem
+
+160
+00:14:50.580 --> 00:14:53.860
+e vai colocar localmente no Docker Demon.
+
+161
+00:14:54.100 --> 00:14:55.720
+Isso aqui é o processo de criação.
+
+162
+00:14:55.860 --> 00:14:57.460
+Eu vou falar depois sobre isso.
+
+163
+00:14:57.880 --> 00:15:00.160
+Não precisa se preocupar agora.
+
+164
+00:15:00.160 --> 00:15:03.320
+Mas ele está aqui criando o container para mim.
+
+165
+00:15:03.520 --> 00:15:03.960
+Beleza?
+
+166
+00:15:04.040 --> 00:15:06.720
+Está criando aqui um. E agora eu vou criar outro. Beleza. Eu tenho dois tá aqui criando o container para mim beleza tá criando aqui um e agora eu vou
+
+167
+00:15:06.720 --> 00:15:12.540
+criar outro beleza eu tenho dois containers aqui rodando vou mostrar aqui para você certo
+
+168
+00:15:12.540 --> 00:15:20.220
+dois containers criados aqui e executando relaxa que eu vou mostrar depois passo a passo aqui é só
+
+169
+00:15:20.220 --> 00:15:27.080
+para mostrar para você o funcionamento e agora eu vou executar novamente aquele comando maravilhoso
+
+170
+00:15:27.080 --> 00:15:35.960
+ps-ef utilizando aqui o forest para gente ver a árvore ali dos nossos processos se eu executar
+
+171
+00:15:35.960 --> 00:15:47.260
+olha só que interessante deixa eu diminuir aqui um pouquinho mas olha só que interessante eu tenho aqui ó exatamente aqui ó o container de rodando né no meu ambiente
+
+172
+00:15:47.260 --> 00:15:55.360
+para poder criar aí os meus containers na para ficar ali como o dimon é criando os meus containers
+
+173
+00:15:55.360 --> 00:16:08.040
+e aqui ó aqui embaixo eu tenho o meu container criado e olha só que interessante eu tenho o container de xin runc v2 rodando e abaixo
+
+174
+00:16:08.040 --> 00:16:15.120
+dele eu tenho aqui ó o meu container né então é justamente aqui ó o que eu falei ó eu tenho
+
+175
+00:16:15.120 --> 00:16:23.340
+container gerenciando aqui os containers e eu tenho xin executando gerenciando ali cada um dos
+
+176
+00:16:23.340 --> 00:16:25.800
+containers eu tenho processos diferentes do XIM, ó.
+
+177
+00:16:26.100 --> 00:16:30.160
+Eu tenho o XIM Run C aqui e eu tenho o XIM Run C aqui também, ó,
+
+178
+00:16:30.260 --> 00:16:32.660
+executando também o Nginx.
+
+179
+00:16:32.660 --> 00:16:39.480
+Então, fica bem claro aqui a estrutura de execução dos containers,
+
+180
+00:16:39.640 --> 00:16:44.280
+com todos esses elementos ali sendo orquestrados, né?
+
+181
+00:16:44.340 --> 00:16:47.460
+Utilizando o DockerD, utilizando o dockerd, utilizando o containerd
+
+182
+00:16:47.460 --> 00:16:50.720
+e utilizando o shim e o container.
+
+183
+00:16:50.920 --> 00:16:56.720
+O runc, como eu disse, é executado e assim que ele termina a criação do container,
+
+184
+00:16:56.940 --> 00:17:02.920
+ele é eliminado, ele sai, já cumpriu a sua função, então é por isso que a gente não vê aqui.
+
+185
+00:17:03.400 --> 00:17:08.160
+Mas antes o runc foi executado também certo
+
+186
+00:17:08.160 --> 00:17:15.540
+então dessa forma você entende o funcionamento do docker daemon então se perguntarem para você cara
+
+187
+00:17:15.540 --> 00:17:21.600
+como é que funciona ali por debaixo dos panos você sabe e pode ter certeza que isso vai diferenciar
+
+188
+00:17:21.600 --> 00:17:28.120
+você no mercado para que você seja capaz de criar soluções melhores e completas utilizando o container
+

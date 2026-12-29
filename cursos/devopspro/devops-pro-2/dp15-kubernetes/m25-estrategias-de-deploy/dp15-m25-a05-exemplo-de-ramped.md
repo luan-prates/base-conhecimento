@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Kubernetes"
+modulo: "Estratégias de Deploy"
+aula: 5
+titulo: "Exemplo de Ramped"
+duracao: "12:40"
+status: transcrita
+conteudo_id: 191
+video_id: "d05e5526-8afb-4da5-b3e8-eb94052ea499"
+temas: []
+---
+
+# Exemplo de Ramped
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Kubernetes](../dp15-kubernetes.md) › [Estratégias de Deploy](dp15-m25-estrategias-de-deploy.md)
+
+← [Ramped](../m25-estrategias-de-deploy/dp15-m25-a04-ramped.md) · [Blue / Green](../m25-estrategias-de-deploy/dp15-m25-a06-blue-green.md) →
+
+## Transcrição
+
+**[00:00]** Agora a gente vai ver como trabalhar com a estratégia Rampage Deployment, onde eu faço essa troca gradativamente. Eu tiro um antigo, coloco um novo. Ou então eu coloco um novo, está tudo funcionando, tiro um antigo. A gente vai ver como brincar com essa troca utilizando o Rampage Deploy, utilizando o Strategy Holding Update que eu tenho no Kubernetes. de holding update que eu tenho no kubernetes aqui eu tenho o mesmo exemplo a mesma base que utilizei lá no recreate utilizando aqui ó as anotations para prometer os coletais métricas dessa aplicação desses pods que vão estar sendo executados e tem aqui como falei o resource vazio que eu tô colocando aqui como demonstração não tem problema e agora a gente vai fazer a atualização alteração aqui necessário para trabalhar com o rampage eu vou colocar aqui o strategy como fiz lá no recreate e vou botar o tipo dele o type para rolling update rolling update assim eu tô trabalhando com essa troca gradativa de pods quando eu estou trabalhando com o Rowing Update, eu tenho que colocar aqui as configurações mais refinadas dessa estratégia.
+
+**[01:29]** Opa, coloquei aqui, faz certo que dá certo. Coloco aqui alguns campos a mais, que é o Rowing Update, para acertar como é que vai ser o comportamento dessa estratégia RU e UPDATE e eu tenho aqui o MAX SURGE que eu vou colocar aqui a princípio 1 e o MAX UNAVAILABLE que eu vou colocar aqui como 0 o que é cada um desses caras? o MAX SURGE vai me falar o seguinte quantos pods eu posso criar a mais do que o que eu tenho aqui no meu Kubernetes atualmente. Lembrando que quando eu estou trabalhando com deployment, eu coloco aqui o número desejado de réplicas desse meu deployment quantas réplicas eu quero de pods baseado nesse deployment aqui no caso eu tô trabalhando com 10 quando eu configuro o max surg 1 eu tô falando assim olha nesse processo de atualização você pode ter um pod a mais em relação aos que eu declarei como desejado, para poder fazer essa troca de atualização.
+
+**[02:48]** Ou seja, ele vai deixar que eu crie aqui um número de réplicas total de 11. Então, ao invés de ter 10 réplicas, eu vou ter 11. Onde esse 1 a mais vai ser sempre uma versão nova, vai ser com a versão 2. Para quê? Para ele criar um pod novo, uma nova versão, e aí sim, quando esse cara estiver rodando 100%, ele vai lá e mata o antigo. Então você vê que utilizar o Max Surge faz com que eu consuma mais recursos do meu cluster. Então eu tenho que utilizar com moderação. Eu posso colocar eu posso colocar por exemplo aqui 10, ele vai criar 10 réplicas novas e depois vai fazer a sua troca, o que vai acontecer?
+
+**[03:34]** eu vou ter que ter o dobro de recurso que eu utilizo hoje para esse deployment ou então eu posso colocar também aqui ele também funciona assim colocar com 25%. Ou seja, se eu tenho aqui 10, ele vai trabalhar aí por volta de 2, né? Porque dividindo por 4 vai dar 2,5. Ele vai arredondar, eu não lembro agora se ele arredonda para baixo ou para cima. Eu acho que é para baixo. Mas ele vai trabalhar com 2. Se eu coloco aqui 50%, ele vai trabalhar com dois eu coloco aqui cinquenta por cento ele vai trabalhar com cinco então a troca vai ser mais rápida só que em compensação vou consumir mais recurso o Max ana verbo ele já me diz o seguinte quantos podes eu posso matar eu posso ter a menos do que o meu número desejado aqui, para poder fazer a troca.
+
+**[04:29]** Então, se eu coloco aqui,vas da versão 2, da versão seguinte, para poder depois fazer a criação de mais, para poder depois, na verdade, matar mais dois e ir criando. Então, quando eu boto o Max Unavailable e aqui, por exemplo, 0, eu estou trabalhando só com a eliminação dos meus pods antigos, pode ser que ele não funcione de boa, inclusive aqui se não me engano, não pode ser 0 se eu colocar o max.ana.variable 0, porque se eu coloco os dois 0 eu não consigo fazer essa troca porque eu tenho que ter ali ou eu crio um a mais e vou matando o antigo.
+
+**[05:28]** Ou eu posso matar o antigo e coloco um novo. Zero, zero assim, não funciona. Ele já até diz aqui, ó. Eu até coloquei aqui o mouse em cima e ele falou, ó. Não pode. E aqui embaixo, se eu bobear, deve ter a mesma coisa, ó. This cannot be zero if MaxSurg is zero. Aqui, default é 25%. Então, sempre que eu não coloco aqui nada, se eu colocar aqui como estava antes, sem nada, ele já interpreta que é um rolling update com 25%. Certo? Então, lembrando, MaxSurg, eu estou tô dando direito de criar novas instâncias réplicas a mais em relação aqui o que eu desejo e quando boto max unavailable eu coloco para matar a quantidade aqui em relação ao que eu desejo tá então use com sabed, você tem que analisar o que funciona melhor para você no seu cenário, se vale mais a pena você criar réplicas a mais ou você eliminar réplicas já existentes.
+
+**[06:34]** Porque se você deletar aqui réplicas existentes e você tiver com uma carga alta de requisição, você vai onerar mais as réplicas que ainda não foram trocadas porque você tem réplicas a menos e recebendo aí uma carga forte de requisição então nesse caso faz mais sentido você colocar mais Max surge porque você precisa dar conta das requisições que ainda estão sendo disparadas ou se você não tem recurso putz, teu cluster kubernetes está no máximo de recurso faz mais sentido você colocar aqui zero e botar o max unavailable com algum valor para você fazer essa troca lembrando cada escolha uma perda ok então beleza eu tenho aqui o meu cronômetro vamos subir esse cara o bctr get all opa que eu não tenho nada só tenho o meu serviço do kubernetes eu vou colocar aqui o 1 para a gente ver melhor essa troca aqui ver mais mais mais lentamente essa troca.
+
+**[07:46]** Se eu colocar um valor muito alto, ele vai trocar muito rápido, a gente não vai ver aqui. Depois eu troco esse cara, eu faço a troca, eu volto para a versão 1 aumentando, e a gente vê como é que funciona. Mas só para conseguir visualizar melhor aqui de primeira. visualizar melhor aqui de primeira vou pegar aqui o ctrl apply f bota aqui a criação ó criou o meu deployment o meu ingress o service aqui eu não vou mudar em nada o ingress continua a mesma coisa o service também não tem nada de diferente vamos dar uma olhada aqui ó o bctl get pods tá lá ó todos os meus pods rodando o meu grafana ele não tem nada que eu ainda não estou ainda não disparei nenhuma requisição para ele mas eu vou fazer aqui o mesmo loop que eu fiz no recreate, deixa eu até utilizar aqui o mesmo, while true do curl connection timeout our cubedev IOSleep meio segundo done, mesmo script, não mudei nada beleza, tá lá rodando, tá retornando um de boa daqui a pouquinho ele vai começar atualizar aqui a lá já começou a popular vamos deixar ele popular aqui um pouquinho para ver essa troca acontecendo deixa ele coletar aqui os dados daqui a pouquinho eu vou fazer essa troca tá aqui ó, já tem uma mostragem aqui bacana só botei aqui um minuto de novo pra ficar mais linear
+
+**[09:29]** se eu quiser aqui mais precisão coloco o 5 de novo só que ele dá uma oscilada forte né porque a média é menor mas sem problema, deixa eu colocar aqui um minuto novamente beleza eu vou agora fazer a troca vem aqui deixa eu fechar diminuir aqui um pouquinho não cria e eu vou colocar aqui novamente só um dois assim como eu fiz no recreate, pubctl apply f deployment, executo, pubctl, get pods, olha lá, ele vai fazendo a troca progressivamente, olha lá, ele vai terminando alguns, vai rodando, aqui no caso ele já até fez a troca toda ele vai lá, cria e termina um já está rodando, ele vai lá e termina já até fez aqui a troca toda vamos dar uma olhada aqui, você vê que ele vai fazendo a troca progressiva aqui, um aí aqui diminui que diminuiu diminuiu a versão 1 e aumentou a 2 e aqui ó aumentou aqui a 2 e foi diminuindo a 1 e por aí vai ele vai fazendo isso progressivamente você vê que com o range de 1 minuto eu tenho aqui linear aqui, tranquilo mostrando como é a troca
+
+**[11:10]** se eu colocar aqui 2 ele faz isso, ele mostra ainda assim mais suave ele vai pegando a média de 2 minutos ele vai mostrando aqui mais suave aqui essa troca, se eu coloco aqui o 5 a ele já mostra é de uma hora para outra porque como a troca foi muito rápida já tinha imagem na máquina e aqui mostra diminuir aqui a amostragem de tempo, ele mostra aqui uma troca meio abrupta, né? Mas aqui, ele bota praticamente como se fosse imediato, mas colocando aqui progressivamente, a gente vê que não foi bem assim, ele foi lá e trocou de forma linear. Beleza?
+
+**[12:07]** Deixa eu colocar aqui novamente. Aqui, 5 segundos. Opa, botão errado. Olha lá, ele mostra a troca acontecendo. Em momento nenhum, eu tive time aqui da minha aplicação aqui ó tá rodando direto, estão vendo? então é assim que funciona a troca com o rampage
+
+---
+
+← [Ramped](../m25-estrategias-de-deploy/dp15-m25-a04-ramped.md) · [Blue / Green](../m25-estrategias-de-deploy/dp15-m25-a06-blue-green.md) →

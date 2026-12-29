@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.540
+Vamos começar aqui pelo uso de containers para executar os nossos jobs.
+
+2
+00:00:05.740 --> 00:00:07.180
+Normalmente o que a gente vai fazer?
+
+3
+00:00:07.400 --> 00:00:12.620
+Nós vamos declarar o runner, que pode ser o Windows, Linux e Mac.
+
+4
+00:00:12.980 --> 00:00:13.800
+Mas o que acontece?
+
+5
+00:00:13.800 --> 00:00:22.600
+Quando a gente fala em execução de jobs com o agente de execução do GitHub e utilizando o Linux,
+
+6
+00:00:22.780 --> 00:00:25.900
+eu só tenho disponível o Ubuntu.
+
+7
+00:00:26.380 --> 00:00:33.920
+E muitas vezes eu quero executar a minha automação em um outro ambiente Linux
+
+8
+00:00:33.920 --> 00:00:39.900
+ou com requisitos diferentes do que tem realmente ali no meu agente de execução.
+
+9
+00:00:40.400 --> 00:01:07.140
+Então, o que eu posso fazer aqui? Eu posso simplesmente criar uma imagem docker com tudo que é necessário para executar o meu agente e utilizar um container baseado nessa imagem para executar todo o meu job. como eu quero então vamos utilizar aqui o exemplo de um novo repositório aqui
+
+10
+00:01:07.140 --> 00:01:13.720
+então deixa eu compartilhar que a minha tela aqui eu tô num projeto antigo e eu
+
+11
+00:01:13.720 --> 00:01:18.760
+vou fazer aqui o seguinte eu vou criar um novo repositório certo e vou criar
+
+12
+00:01:18.760 --> 00:01:26.240
+aqui é por containers certo pra gente começar aqui a trabalhar. Então, vai ser
+
+13
+00:01:26.240 --> 00:01:28.560
+um repositório público, vou adicionar
+
+14
+00:01:28.560 --> 00:01:30.480
+aqui o readme, tudo certo. Você pode
+
+15
+00:01:30.480 --> 00:01:32.120
+utilizar aí o
+
+16
+00:01:32.120 --> 00:01:34.180
+repositório que você tiver
+
+17
+00:01:34.180 --> 00:01:36.360
+ou criar um novo aqui, como
+
+18
+00:01:36.360 --> 00:01:38.280
+eu estou fazendo. E eu vou fazer
+
+19
+00:01:38.280 --> 00:01:40.120
+o seguinte, eu vou criar aqui uma
+
+20
+00:01:40.120 --> 00:01:42.020
+action inicial,
+
+21
+00:01:42.020 --> 00:01:44.080
+certo? Vamos lá, beleza.
+
+22
+00:01:44.480 --> 00:01:49.300
+Criei aqui. Vou pegar aqui a estrutura inicial
+
+23
+00:01:49.300 --> 00:01:58.680
+aqui dessa action e vou dar um commit para a gente ver aqui a minha estrutura.
+
+24
+00:01:58.680 --> 00:02:07.680
+Deixa eu abrir aqui o código, opa, deixa eu pegar aqui o código opa o código é esse esse código inicial aquilo do workflow vai
+
+25
+00:02:07.680 --> 00:02:13.320
+estar disponível aí embaixo na plataforma mas o que eu tô fazendo aqui
+
+26
+00:02:13.320 --> 00:02:18.600
+vamos lá vamos abrir aqui o código e ver exatamente o que eu fiz
+
+27
+00:02:18.600 --> 00:02:28.360
+eu criei aqui um workflow beleza e nesse workflow eu vou verificar a versão do Python, vou verificar
+
+28
+00:02:28.360 --> 00:02:35.100
+aqui qual a versão que eu tenho do Python, estou executando aqui a instalação do curl, certo? E
+
+29
+00:02:35.100 --> 00:02:41.560
+executando aqui um curl com o Google, disparando ali na página do Google. Só que se você reparar,
+
+30
+00:02:42.580 --> 00:02:47.640
+aqui beleza, estou executando aqui o Python e depois eu estou instalando o curl. Só que se você reparar, aqui beleza, estou executando aqui o Python e depois eu estou instalando o CURL.
+
+31
+00:02:48.020 --> 00:02:55.940
+Só que aqui eu estou utilizando o APK, eu estou fazendo uma instalação do CURL na distribuição Alpine Linux.
+
+32
+00:02:56.360 --> 00:03:07.220
+É diferente do Ubuntu que a gente está utilizando aqui como agente de execução então se eu executar esse cara vamos ver aqui o
+
+33
+00:03:07.220 --> 00:03:15.200
+go to repository mas se eu executar esse cara aqui vai dar ruim porque porque
+
+34
+00:03:15.200 --> 00:03:22.140
+executando ele nesse momento é eu não vou conseguir instalar o cão utilizando
+
+35
+00:03:22.140 --> 00:03:26.780
+o apk porque porque esse cara ele está rodando no
+
+36
+00:03:26.780 --> 00:03:33.620
+ubuntu ubuntu e eu tô fazendo aí a o gerenciamento de instalação utilizando
+
+37
+00:03:33.620 --> 00:03:38.000
+gerenciador de pacotes do alpine ela já deu ruim e ele mostrou que a versão do
+
+38
+00:03:38.000 --> 00:03:51.500
+python no caso é a 3 10 é ponto 12 mas aqui ele já deu erro porque não vai conseguir adicionar o curl porque eu estou utilizando o APK.
+
+39
+00:03:51.500 --> 00:04:06.820
+Então agora eu quero mostrar para você como definir o meu agente de execução aqui ao invés de ser o Ubuntu ser um container utilizando uma imagem que tenha o Alpine.
+
+40
+00:04:07.220 --> 00:04:12.500
+Primeiro, eu vou definir qual vai ser a imagem que eu vou utilizar para criar esse meu container.
+
+41
+00:04:12.700 --> 00:04:23.300
+Então, eu vou vir aqui, deixa eu ver aqui, em hub.docker.com, e eu vou buscar aqui o Python, certo?
+
+42
+00:04:23.300 --> 00:04:23.780
+aqui o Python, certo?
+
+43
+00:04:28.000 --> 00:04:32.040
+Beleza? Aqui, ó, Python. E agora, vou dar uma olhada aqui nas tags, certo? E eu tenho aqui, ó,
+
+44
+00:04:32.140 --> 00:04:35.880
+a 3.12.4, mas eu quero uma que tenha o
+
+45
+00:04:35.880 --> 00:04:39.780
+Alpine. Então, eu vou vir aqui, ó, e vou buscar Alpine.
+
+46
+00:04:40.440 --> 00:04:44.140
+Vamos ver aqui, 3.19, não, deixa eu
+
+47
+00:04:44.140 --> 00:04:47.760
+ver aqui uma que tenha a versão do python é
+
+48
+00:04:47.760 --> 00:05:09.880
+específica aqui cadê 3.8 não no caso que era superior que pelourar aqui a versão 3.10.14.
+
+49
+00:05:10.080 --> 00:05:12.560
+Aqui, 3.10.14.
+
+50
+00:05:13.200 --> 00:05:14.460
+Deixa eu pegar aqui.
+
+51
+00:05:14.560 --> 00:05:15.360
+Aqui tem o Alpine.
+
+52
+00:05:15.540 --> 00:05:18.160
+3.10.14 e Alpine 20.
+
+53
+00:05:18.240 --> 00:05:19.480
+Então, vai ser esse cara.
+
+54
+00:05:20.000 --> 00:05:24.820
+Então, eu vou utilizar essa imagem aqui para criar o meu container.
+
+55
+00:05:25.120 --> 00:05:26.660
+Então, eu volto aqui.
+
+56
+00:05:27.320 --> 00:05:30.280
+E aqui no run zone eu não vou mudar nada.
+
+57
+00:05:30.280 --> 00:05:35.140
+Porque o meu agente de execução tem que ser realmente Linux.
+
+58
+00:05:35.220 --> 00:05:36.960
+No caso aqui o Ubuntu.
+
+59
+00:05:37.160 --> 00:05:38.400
+Então não tem problema.
+
+60
+00:05:38.500 --> 00:05:39.660
+Eu vou deixar esse cara.
+
+61
+00:05:40.000 --> 00:05:45.980
+Só que eu vou adicionar aqui que eu vou utilizar um container.
+
+62
+00:05:45.980 --> 00:05:50.140
+E aí eu vou vir aqui e definir a imagem.
+
+63
+00:05:50.500 --> 00:05:55.000
+A imagem que eu vou utilizar para criar esse container.
+
+64
+00:05:55.160 --> 00:06:02.980
+Que no caso aqui vai ser o Python 3.10.14-alpine 3.20.
+
+65
+00:06:03.700 --> 00:06:07.960
+Então dessa forma, ao invés de utilizar que o ambiente o
+
+66
+00:06:07.960 --> 00:06:14.160
+bumbum eu vou utilizar esse container então eu não altera que o ronzo onde
+
+67
+00:06:14.160 --> 00:06:20.520
+novo não altera o ronzo eu preciso utilizar aqui é o meu agente como
+
+68
+00:06:20.520 --> 00:06:30.260
+linux o bumbum do jeito é que pode colocar as outras versões. E aqui eu vou adicionar esse novo recurso, que é a declaração de uso de um container.
+
+69
+00:06:30.700 --> 00:06:38.280
+E aí, só isso aqui já vai mudar o comportamento e eu vou estar rodando dentro do container com essa imagem.
+
+70
+00:06:38.820 --> 00:06:48.020
+E se você quiser criar um ambiente com todos os pacotes, tudo que é necessário pra rodar a sua automação, cria uma imagem, disponibiliza ela e você
+
+71
+00:06:48.020 --> 00:06:51.760
+vai colocar aqui dessa forma. Então, vamos lá.
+
+72
+00:06:51.980 --> 00:06:55.840
+Vamos botar aqui containers, certo? E aí eu dou um
+
+73
+00:06:55.840 --> 00:06:59.780
+commit e um push. E aí, agora eu vou vir aqui em
+
+74
+00:06:59.780 --> 00:07:04.180
+actions e vou executar esse cara manualmente, certo?
+
+75
+00:07:04.660 --> 00:07:10.560
+Vem aqui, aqui run workflow e aí beleza deixa eu atualizar
+
+76
+00:07:10.560 --> 00:07:17.520
+aqui ó teste container vou executar de novo mas agora ele vai executar de uma forma diferente
+
+77
+00:07:17.520 --> 00:07:26.700
+você vê que ele criou aqui o meu runner e agora aqui ó ele inicializa o container Eu declarei aqui o uso do container
+
+78
+00:07:26.700 --> 00:07:31.400
+Ele vai pegar o container e agora ele vai executar tudo passo a passo
+
+79
+00:07:31.400 --> 00:07:33.240
+E agora funcionou
+
+80
+00:07:33.240 --> 00:07:40.640
+Por quê? Porque agora eu estou executando em um ambiente que tem realmente o Alpine
+
+81
+00:07:40.640 --> 00:07:46.460
+Então se eu vir aqui em cima cima ele mudou a versão do Python está utilizando a 3.10.14
+
+82
+00:07:47.060 --> 00:07:47.800
+que é justamente
+
+83
+00:07:47.800 --> 00:07:50.700
+a imagem que eu declarei
+
+84
+00:07:50.700 --> 00:07:52.540
+como eu estou utilizando aqui
+
+85
+00:07:52.540 --> 00:07:54.080
+o Alpine
+
+86
+00:07:54.080 --> 00:07:56.400
+a minha imagem é baseada
+
+87
+00:07:56.400 --> 00:07:58.440
+no Alpine, ele consegue
+
+88
+00:07:58.440 --> 00:08:00.660
+executar aqui o APK
+
+89
+00:08:00.660 --> 00:08:02.760
+e consegue executar
+
+90
+00:08:02.760 --> 00:08:03.480
+aqui o CURL
+
+91
+00:08:03.480 --> 00:08:07.200
+tranquilamente, então dessa forma eu
+
+92
+00:08:07.200 --> 00:08:12.420
+mudei o meu agente de execução aqui do meu job
+
+93
+00:08:12.420 --> 00:08:19.260
+então todo o meu job aqui declarado ao invés de ser executado no ubuntu latest
+
+94
+00:08:19.260 --> 00:08:27.560
+ele vai ser executado aqui com um container baseado nessa imagem na documentação
+
+95
+00:08:27.560 --> 00:08:33.320
+se você olhar aqui tem outros parâmetros que você pode adicionar por exemplo se
+
+96
+00:08:33.320 --> 00:08:39.680
+você estiver trabalhando com um repositório privado você pode adicionar
+
+97
+00:08:39.680 --> 00:08:51.200
+aqui ó as credenciais aqui do seu repositório. Se você tiver com a sua imagem lá no Elastic Container Registry
+
+98
+00:08:51.200 --> 00:08:54.300
+ou no Azure Container Registry
+
+99
+00:08:54.300 --> 00:08:57.760
+ou qualquer serviço de container registry
+
+100
+00:08:57.760 --> 00:09:01.080
+que esteja privado a sua imagem,
+
+101
+00:09:01.080 --> 00:09:04.240
+você pode colocar aqui a credencial sem problema nenhum.
+
+102
+00:09:04.380 --> 00:09:07.400
+Inclusive, utilizando oando o Secret, por favor,
+
+103
+00:09:07.760 --> 00:09:16.440
+boas práticas de segurança, você pode colocar aqui Secret sem problema nenhum, você pode definir aqui variáveis de ambiente,
+
+104
+00:09:16.440 --> 00:09:25.680
+você pode expor portas, pode montar volumes, enfim, qualquer operação que você faça utilizando o Docker na sua máquina,
+
+105
+00:09:25.800 --> 00:09:32.920
+você pode declarar também aqui no seu job para você criar ali o seu environment,
+
+106
+00:09:33.080 --> 00:09:39.180
+você criar o seu ambiente de execução da forma que você realmente precisa.
+
+107
+00:09:39.360 --> 00:09:48.100
+Então, é só você definir aqui, seguindo os parâmetros adicionais caso você precise e executar aqui que
+
+108
+00:09:48.100 --> 00:09:54.520
+você vai ter o ambiente redondo com todos os requisitos que você precisa agora vamos ver como
+
+109
+00:09:54.520 --> 00:10:02.520
+utilizar containers no lugar de actions não pegando ali o job inteiro mas simplesmente com uma só
+

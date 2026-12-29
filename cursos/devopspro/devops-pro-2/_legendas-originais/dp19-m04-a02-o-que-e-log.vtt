@@ -1,0 +1,1322 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.760
+Bom, antes da gente começar aqui com a instrumentação no OpenTelemetry,
+
+2
+00:00:05.140 --> 00:00:08.220
+é importante você entender o que é log, né?
+
+3
+00:00:08.360 --> 00:00:12.060
+Porque, afinal de contas, pô, por que eu estou instrumentando log?
+
+4
+00:00:12.220 --> 00:00:13.800
+Qual é a definição de log?
+
+5
+00:00:14.140 --> 00:00:16.880
+Qual é a diferença do log para o tracing?
+
+6
+00:00:17.080 --> 00:00:19.900
+E quais são os níveis de log que você pode trabalhar?
+
+7
+00:00:20.380 --> 00:00:27.640
+Sim, você pode ter, na verdade, você vai ter vários níveis de log na sua aplicação, no seu ambiente.
+
+8
+00:00:28.040 --> 00:00:36.440
+E é importante, toda vez que você trabalhar com log, você colocar o tipo de log correto,
+
+9
+00:00:36.540 --> 00:00:41.120
+para que não haja nenhum problema em relação a detectar uma falha,
+
+10
+00:00:41.220 --> 00:00:47.280
+e também para que você não acabe acionando alguém quando não deveria, certo?
+
+11
+00:00:47.500 --> 00:00:49.620
+Então vamos entender isso aqui direitinho.
+
+12
+00:00:49.980 --> 00:00:54.720
+Primeira coisa, o que é o log? O que afinal de contas é o log?
+
+13
+00:00:54.720 --> 00:01:01.720
+Lá atrás, no capítulo de métricas, eu falei que a métrica é um dado quantitativo,
+
+14
+00:01:05.180 --> 00:01:05.340
+é um dado quantitativo, onde eu vou mensurar a quantidade.
+
+15
+00:01:10.220 --> 00:01:10.500
+Quantidade de acessos, quantidade de consumo de CPU.
+
+16
+00:01:13.400 --> 00:01:13.860
+Eu estou mensurando algo, estou pegando um dado quantitativo.
+
+17
+00:01:16.020 --> 00:01:16.280
+Já no log, é diferente.
+
+18
+00:01:21.020 --> 00:01:21.180
+Log, normalmente, você não vai trabalhar com dados quantitativos.
+
+19
+00:01:25.820 --> 00:01:27.640
+Você não vai mensurar algo, você não vai medir algo, o log ele está muito mais relacionado ao
+
+20
+00:01:27.640 --> 00:01:30.140
+comportamento da sua aplicação
+
+21
+00:01:30.140 --> 00:01:31.900
+comportamento do
+
+22
+00:01:31.900 --> 00:01:33.380
+seu ambiente
+
+23
+00:01:33.380 --> 00:01:35.560
+então o que eu registro no log?
+
+24
+00:01:35.760 --> 00:01:37.900
+eu vou registrar eventos
+
+25
+00:01:37.900 --> 00:01:39.580
+o que está acontecendo
+
+26
+00:01:39.580 --> 00:01:41.180
+na minha aplicação?
+
+27
+00:01:41.180 --> 00:01:43.340
+eu não vou medir aqui nada
+
+28
+00:01:43.340 --> 00:01:46.160
+dá para pegar um log e trabalhar
+
+29
+00:01:46.160 --> 00:01:47.960
+com ele para obter métricas?
+
+30
+00:01:48.280 --> 00:01:50.200
+Dá, mas não é o objetivo
+
+31
+00:01:50.200 --> 00:01:52.120
+aqui. Aqui a gente vai trabalhar
+
+32
+00:01:52.120 --> 00:01:53.780
+realmente com eventos. Então,
+
+33
+00:01:53.960 --> 00:01:55.400
+o que pode ser um evento?
+
+34
+00:01:55.980 --> 00:01:58.020
+Pode ser um evento qualquer
+
+35
+00:01:58.020 --> 00:02:00.040
+acontecimento na sua
+
+36
+00:02:00.040 --> 00:02:01.960
+aplicação e no seu ambiente
+
+37
+00:02:01.960 --> 00:02:04.360
+que faz sentido você registrar
+
+38
+00:02:04.360 --> 00:02:05.280
+para você, caso tenha algum problema na sua aplicação, no seu ambiente que faz sentido você registrar para você,
+
+39
+00:02:05.980 --> 00:02:07.960
+caso tenha algum problema na sua
+
+40
+00:02:07.960 --> 00:02:09.900
+aplicação, caso tenha um problema
+
+41
+00:02:09.900 --> 00:02:12.020
+no seu ambiente, ele
+
+42
+00:02:12.020 --> 00:02:14.280
+te ajude a detectar um problema.
+
+43
+00:02:14.540 --> 00:02:16.000
+Então, por exemplo, um evento
+
+44
+00:02:16.000 --> 00:02:18.420
+que você pode colocar, caso o usuário
+
+45
+00:02:18.420 --> 00:02:20.440
+autentique ali no sistema,
+
+46
+00:02:20.820 --> 00:02:22.460
+caso tenha uma tentativa
+
+47
+00:02:22.460 --> 00:02:24.080
+de pagamento
+
+48
+00:02:24.080 --> 00:02:27.500
+com um cartão de crédito, uma chamada num gateway de
+
+49
+00:02:27.500 --> 00:02:35.340
+pagamento, uma suspeita de fraude, talvez, né? Tudo isso, esses eventos, eles vão estar relacionados
+
+50
+00:02:35.340 --> 00:02:42.140
+também a dados sistêmicos e também a dados de negócio, a eventos de negócio. Então, tudo isso tem que
+
+51
+00:02:42.140 --> 00:02:45.880
+estar alinhado, né? O que você vai registrar, o que você não vai
+
+52
+00:02:45.880 --> 00:02:48.440
+registrar e qual é a importância
+
+53
+00:02:48.440 --> 00:02:49.600
+desse evento
+
+54
+00:02:49.600 --> 00:02:51.700
+na sua aplicação. Então,
+
+55
+00:02:51.920 --> 00:02:53.860
+basicamente, você vai trabalhar aqui com
+
+56
+00:02:53.860 --> 00:02:55.780
+eventos. E por que isso é importante?
+
+57
+00:02:56.000 --> 00:02:57.180
+Eu já até falei um pouquinho
+
+58
+00:02:57.180 --> 00:02:59.800
+antes. O log, ele
+
+59
+00:02:59.800 --> 00:03:02.080
+ajuda a você debugar
+
+60
+00:03:02.080 --> 00:03:03.980
+a sua aplicação, a você
+
+61
+00:03:03.980 --> 00:03:08.280
+entender o que está acontecendo ali na sua aplicação,
+
+62
+00:03:08.480 --> 00:03:10.980
+o comportamento que aconteceu na sua aplicação
+
+63
+00:03:10.980 --> 00:03:14.060
+para te ajudar a detectar um problema.
+
+64
+00:03:14.480 --> 00:03:16.060
+E aí você pode estar perguntando,
+
+65
+00:03:16.060 --> 00:03:20.660
+pô Fabrício, legal, mas cara, a gente acabou de instrumentar o tracing.
+
+66
+00:03:20.980 --> 00:03:24.440
+E o tracing também é a mesma coisa, um evento.
+
+67
+00:03:24.560 --> 00:03:26.540
+Qual é a diferença desses dois?
+
+68
+00:03:27.040 --> 00:03:29.520
+E aí, é importante você entender isso também,
+
+69
+00:03:29.820 --> 00:03:35.580
+até para ajudar você a colocar a informação no lugar correto.
+
+70
+00:03:35.580 --> 00:03:41.420
+Então, vamos de novo aqui no cenário que eu botei na aula anterior de Trace, né?
+
+71
+00:03:41.680 --> 00:03:45.120
+Onde eu tenho aqui uma aplicação A,
+
+72
+00:03:50.620 --> 00:03:51.620
+aqui um app A, e eu tenho aqui também, sei lá, vai, um app B.
+
+73
+00:03:56.840 --> 00:03:57.180
+Ok? Aqui um app B, e vamos botar aqui mais um, que é o app C.
+
+74
+00:04:01.060 --> 00:04:09.740
+E aí, nesse cenário aqui com vários microserviços, eu vou ter a comunicação aqui entre eles, o A chamando B, o B chamando C e por aí vai, certo?
+
+75
+00:04:09.740 --> 00:04:19.120
+Eu falei no capítulo de Trace, que o Trace vai registrar os eventos que fazem parte aqui do fluxo,
+
+76
+00:04:19.360 --> 00:04:28.500
+que vão fazer parte aqui de toda a chamada aqui da aplicação desde do request aqui na aplicação
+
+77
+00:04:28.500 --> 00:04:37.100
+A e até o retorno dele na aplicação C passando pelo A, B e o C então o Trace ele vai ter essa
+
+78
+00:04:37.100 --> 00:04:48.280
+visão macro quando a gente fala em log o log é diferente o log log vai ter aqui os eventos registrados apenas das nossas aplicações.
+
+79
+00:04:48.800 --> 00:04:54.520
+Então, no tracing, eu vou buscar as informações relacionadas ao fluxo.
+
+80
+00:04:54.860 --> 00:04:59.340
+Então, eu vou ter uma visão macro do fluxo como um todo.
+
+81
+00:04:59.340 --> 00:05:01.780
+Eu também vou ter menos informações,
+
+82
+00:05:02.080 --> 00:05:06.040
+porque se eu registrar todos os eventos das minhas aplicações no Trace,
+
+83
+00:05:06.180 --> 00:05:07.900
+cara, vai ficar ali um
+
+84
+00:05:07.900 --> 00:05:09.980
+dado gigante, e a gente
+
+85
+00:05:09.980 --> 00:05:11.880
+sabe que dados de
+
+86
+00:05:11.880 --> 00:05:14.580
+telemetria, dados de observabilidade,
+
+87
+00:05:15.040 --> 00:05:15.740
+eles
+
+88
+00:05:15.740 --> 00:05:17.260
+consomem muito espaço,
+
+89
+00:05:17.520 --> 00:05:19.920
+você vai ter que botar isso num disco, você vai ter que
+
+90
+00:05:19.920 --> 00:05:21.960
+colocar em algum armazenamento
+
+91
+00:05:21.960 --> 00:05:23.940
+que foi definido
+
+92
+00:05:23.940 --> 00:05:25.420
+aí na sua arquitetura.
+
+93
+00:05:26.140 --> 00:05:30.400
+Então, você não pode colocar dados de mais e nem dados de menos.
+
+94
+00:05:30.400 --> 00:05:36.140
+Então, no Trace, normalmente, nós colocamos os eventos principais das aplicações
+
+95
+00:05:36.140 --> 00:05:38.440
+e a gente analisa essas fronteiras.
+
+96
+00:05:38.900 --> 00:05:45.920
+No Log, você já pode colocar dados, informações, eventos mais detalhados.
+
+97
+00:05:46.060 --> 00:05:46.440
+Por quê?
+
+98
+00:05:46.780 --> 00:05:51.500
+Porque você vai ter ali o registro de log para cada aplicação.
+
+99
+00:05:52.000 --> 00:05:54.960
+Então, você vai ter aqui o log da aplicação A,
+
+100
+00:05:54.960 --> 00:05:58.620
+você vai ter aqui o log da aplicação B
+
+101
+00:05:58.620 --> 00:06:01.600
+e você vai ter o log da aplicação C.
+
+102
+00:06:02.060 --> 00:06:04.540
+E eu não vou entrar nesse nível de detalhe aqui,
+
+103
+00:06:04.740 --> 00:06:05.920
+a ideia é só realmente
+
+104
+00:06:05.920 --> 00:06:08.300
+instrumentar, mas é claro
+
+105
+00:06:08.300 --> 00:06:09.800
+que a gente trabalha
+
+106
+00:06:09.800 --> 00:06:11.640
+em um ambiente com vários
+
+107
+00:06:11.640 --> 00:06:13.920
+microserviços, em um ambiente
+
+108
+00:06:13.920 --> 00:06:15.840
+escalável, onde eu vou ter várias
+
+109
+00:06:15.840 --> 00:06:18.060
+réplicas, você vai
+
+110
+00:06:18.060 --> 00:06:20.060
+trabalhar com uma ferramenta
+
+111
+00:06:20.060 --> 00:06:21.860
+de log,
+
+112
+00:06:22.140 --> 00:06:23.840
+que armazena esses
+
+113
+00:06:23.840 --> 00:06:28.160
+logs num lugar centralizado, como por exemplo, um
+
+114
+00:06:28.160 --> 00:06:32.160
+grafana log da vida. Vai pegar todos esses logs, colocar
+
+115
+00:06:32.160 --> 00:06:36.020
+na ferramenta para você poder consultar. E eu digo isso porque
+
+116
+00:06:36.020 --> 00:06:40.500
+Fabrício Cabeludo, eu trabalhei muito
+
+117
+00:06:40.500 --> 00:06:44.100
+com o armazenamento desses logs em arquivos
+
+118
+00:06:44.100 --> 00:06:45.840
+de texto. Então,
+
+119
+00:06:46.580 --> 00:06:48.360
+é muito comum isso acontecer ainda,
+
+120
+00:06:48.820 --> 00:06:50.100
+mas não é uma boa prática,
+
+121
+00:06:50.280 --> 00:06:52.280
+principalmente quando a gente fala em ambientes
+
+122
+00:06:52.280 --> 00:06:54.000
+complexos e
+
+123
+00:06:54.000 --> 00:06:56.200
+em ambientes de grande
+
+124
+00:06:56.200 --> 00:06:57.900
+porte, porque, cara,
+
+125
+00:06:58.040 --> 00:07:00.060
+fica impossível você ir em
+
+126
+00:07:00.060 --> 00:07:02.040
+cada servidor, em cada
+
+127
+00:07:02.040 --> 00:07:04.520
+ambiente ali, verificar esses
+
+128
+00:07:04.520 --> 00:07:07.860
+arquivos txt, esses arquivos .log.
+
+129
+00:07:07.980 --> 00:07:12.380
+Então, a diferença entre trace e log é exatamente isso.
+
+130
+00:07:12.900 --> 00:07:17.500
+O trace fala sobre todo o trajeto, sobre todo o fluxo,
+
+131
+00:07:17.640 --> 00:07:20.920
+e o log fala especificamente sobre a aplicação.
+
+132
+00:07:20.920 --> 00:07:27.380
+Então, na aplicação, aqui no no log você vai colocar muito mais informações eu gosto
+
+133
+00:07:27.380 --> 00:07:33.380
+de comparar aqui o log com o processo de desenvolvimento quando a gente está desenvolvendo
+
+134
+00:07:33.380 --> 00:07:41.760
+ali uma aplicação quando está rodando em um projeto na nossa máquina quando dá algum problema nós temos
+
+135
+00:07:41.760 --> 00:07:46.780
+ali os breakpoints na deixa eu te mostrar aqui eu tenho ali os breakpoints onde
+
+136
+00:07:46.780 --> 00:07:54.220
+eu tenho aqui um fluxo na nossa aplicação eu coloco aqui não breakpoint onde eu executo aqui
+
+137
+00:07:54.220 --> 00:08:05.020
+a aplicação e em modo debug e aí quando eu chamar que o processo na fazer e a requisição que bate aqui nesse breakpoint, nesse fluxo,
+
+138
+00:08:05.280 --> 00:08:09.540
+ele para aqui e me dá todas as informações que eu quero.
+
+139
+00:08:09.980 --> 00:08:12.720
+Ele me dá aqui o valor de uma variável,
+
+140
+00:08:13.120 --> 00:08:16.080
+me dá aqui os parâmetros que eu enviei.
+
+141
+00:08:16.400 --> 00:08:20.740
+Quem já fez um script, quem já codificou algo,
+
+142
+00:08:20.980 --> 00:08:23.800
+fez um software, por mais simples que seja,
+
+143
+00:08:24.220 --> 00:08:26.420
+já fez isso em algum momento
+
+144
+00:08:26.420 --> 00:08:34.520
+botar aqui um breakpoint na e executar em modo de bug e passo a passo verificando o fluxo do código
+
+145
+00:08:34.520 --> 00:08:45.860
+você deve pensar no log mais ou menos dessa forma da onde putz cara na esse evento aqui, qual o momento em que vale a pena eu colocar um breakpoint,
+
+146
+00:08:46.020 --> 00:08:49.000
+uma informação ali no meu registro?
+
+147
+00:08:49.080 --> 00:08:52.520
+Para quê? Para que eu consiga fazer o debug.
+
+148
+00:08:53.000 --> 00:08:59.260
+Então, o log acaba sendo os seus breakpoints, o seu debug em produção.
+
+149
+00:08:59.820 --> 00:09:11.460
+E aí, muitas vezes, quando a gente está trabalhando com log, você já deve ter escutado o conceito de log estruturado.
+
+150
+00:09:11.900 --> 00:09:15.680
+O que é esse lance de log estruturado? O que é esse cara?
+
+151
+00:09:15.960 --> 00:09:22.020
+Como eu disse aqui já, quando a gente trabalha com log, nós estamos trabalhando com eventos.
+
+152
+00:09:22.020 --> 00:09:25.660
+Então, por exemplo, pagamento bloqueado,
+
+153
+00:09:25.800 --> 00:09:27.820
+ou então pagamento recusado.
+
+154
+00:09:27.900 --> 00:09:29.640
+Isso aqui pode ser um evento.
+
+155
+00:09:30.320 --> 00:09:34.060
+E se você colocar simplesmente aqui o evento,
+
+156
+00:09:34.180 --> 00:09:36.660
+muitas vezes pode não ser o suficiente
+
+157
+00:09:36.660 --> 00:09:39.020
+para você detectar o problema,
+
+158
+00:09:39.140 --> 00:09:42.040
+para você encontrar a causa raiz do problema.
+
+159
+00:09:42.040 --> 00:09:44.040
+Você precisa de outros dados.
+
+160
+00:09:44.280 --> 00:09:47.140
+Sei lá, qual foi o usuário, qual foi o valor,
+
+161
+00:09:47.440 --> 00:09:50.460
+qual foi o produto que foi tentado ali fazer a compra,
+
+162
+00:09:50.840 --> 00:09:53.860
+qual o carrinho de compras e outras informações.
+
+163
+00:09:54.620 --> 00:09:57.060
+E isso é o log estruturado.
+
+164
+00:09:57.300 --> 00:10:01.160
+É quando você, além do evento, você registrar o evento,
+
+165
+00:10:01.160 --> 00:10:04.460
+você registra também a estrutura de dados,
+
+166
+00:10:04.640 --> 00:10:06.140
+as informações que são
+
+167
+00:10:06.140 --> 00:10:07.820
+necessárias para te ajudar
+
+168
+00:10:07.820 --> 00:10:09.620
+a detectar o problema.
+
+169
+00:10:09.940 --> 00:10:11.600
+E aí você pode colocar via JSON,
+
+170
+00:10:11.940 --> 00:10:13.640
+você pode colocar via
+
+171
+00:10:13.640 --> 00:10:16.220
+dicionário, colocando elementos chave e valor,
+
+172
+00:10:16.660 --> 00:10:17.900
+depende do padrão
+
+173
+00:10:17.900 --> 00:10:20.120
+que você está colocando ali para o seu log.
+
+174
+00:10:20.200 --> 00:10:22.000
+Então, por exemplo, eu posso colocar aqui
+
+175
+00:10:22.000 --> 00:10:23.860
+carrinho, sei lá,
+
+176
+00:10:24.040 --> 00:10:27.540
+ID, botar aqui um valor XPTO.
+
+177
+00:10:28.060 --> 00:10:30.600
+Então, isso é um log estruturado.
+
+178
+00:10:30.700 --> 00:10:34.260
+Quando, além do evento, você tem essa estrutura de dados.
+
+179
+00:10:34.600 --> 00:10:41.140
+E aí, é claro, você não pode pegar qualquer informação e sair metendo ali dentro do seu log.
+
+180
+00:10:41.520 --> 00:10:44.460
+Você tem que tomar cuidado com a política de dados.
+
+181
+00:10:44.760 --> 00:10:46.140
+Você tem que tomar cuidado com a política de dados, você tem que tomar cuidado
+
+182
+00:10:46.140 --> 00:10:47.940
+com o sigilo dos
+
+183
+00:10:47.940 --> 00:10:50.200
+dados, então isso tem que estar alinhado
+
+184
+00:10:50.200 --> 00:10:51.720
+com as regras da empresa.
+
+185
+00:10:52.200 --> 00:10:54.000
+Então, antes de você colocar alguma
+
+186
+00:10:54.000 --> 00:10:56.420
+informação, é importante
+
+187
+00:10:56.420 --> 00:10:57.980
+você estar alinhado aí
+
+188
+00:10:57.980 --> 00:11:00.220
+com quais informações você pode colocar
+
+189
+00:11:00.220 --> 00:11:01.940
+no log. Até porque esses
+
+190
+00:11:01.940 --> 00:11:04.180
+dados de log das aplicações,
+
+191
+00:11:04.740 --> 00:11:06.200
+dependendo do compliance,
+
+192
+00:11:06.400 --> 00:11:07.920
+dependendo da política
+
+193
+00:11:07.920 --> 00:11:10.060
+da empresa, você vai ter que ter isso
+
+194
+00:11:10.060 --> 00:11:12.120
+armazenado por muitos anos.
+
+195
+00:11:12.680 --> 00:11:14.040
+Instituições bancárias,
+
+196
+00:11:14.180 --> 00:11:16.260
+se não me engano, precisam
+
+197
+00:11:16.260 --> 00:11:18.020
+ter esse registro de
+
+198
+00:11:18.020 --> 00:11:19.700
+cinco anos, se não me engano,
+
+199
+00:11:19.820 --> 00:11:21.640
+algo assim. Então,
+
+200
+00:11:22.100 --> 00:11:23.960
+log é uma parada muito séria.
+
+201
+00:11:24.540 --> 00:11:25.760
+Ele pode te ajudar
+
+202
+00:11:25.760 --> 00:11:27.900
+em alguns casos e também
+
+203
+00:11:27.900 --> 00:11:30.000
+pode acabar trazendo problemas, caso
+
+204
+00:11:30.000 --> 00:11:32.040
+você armazene dados que não
+
+205
+00:11:32.040 --> 00:11:33.960
+deveria ou numa estrutura
+
+206
+00:11:33.960 --> 00:11:35.600
+incorreta. Então,
+
+207
+00:11:35.600 --> 00:11:37.260
+toma cuidado com isso. Legal?
+
+208
+00:11:37.840 --> 00:11:39.760
+Então, isso é o log estruturado.
+
+209
+00:11:39.900 --> 00:11:41.720
+Agora tem um outro detalhe também
+
+210
+00:11:41.720 --> 00:11:43.640
+que é o nível
+
+211
+00:11:43.640 --> 00:11:46.720
+ou níveis de log, certo?
+
+212
+00:11:47.060 --> 00:11:48.140
+Porque o que acontece?
+
+213
+00:11:48.280 --> 00:11:50.440
+Quando a gente fala em um evento,
+
+214
+00:11:50.620 --> 00:11:53.640
+quando a gente fala em registrar um evento na nossa aplicação,
+
+215
+00:11:54.440 --> 00:11:58.240
+cada evento vai ter uma importância diferente.
+
+216
+00:11:59.000 --> 00:12:02.460
+Putz, o usuário logou ali no meu sistema.
+
+217
+00:12:02.460 --> 00:12:06.600
+Pô, pode ser um detalhe importante não pode ser um evento
+
+218
+00:12:06.600 --> 00:12:14.520
+importante mas não é algo crítico não pode ser algo ali informativo quando eu for verificar aí
+
+219
+00:12:14.520 --> 00:12:21.000
+caso tenha algum problema pode ser importante eu saber que o usuário autenticou com sucesso beleza
+
+220
+00:12:21.000 --> 00:12:46.840
+mas não é algo crítico e já caso eu tenho aqui um pagamento recusado, cara, a importância é outra, pode ser algo importante, pode ser algo crítico, então cada evento vai ter aí o seu nível de log, vai ter o seu nível de importância, vai ter o seu nível de criticidade. E aí é importante você estar alinhado com isso para que você registre o evento na categoria correta.
+
+221
+00:12:47.220 --> 00:12:50.780
+Porque você pode, por exemplo, criar alertas
+
+222
+00:12:50.780 --> 00:12:53.640
+para notificar caso tenha uma falha crítica.
+
+223
+00:12:53.820 --> 00:12:58.320
+E aí se você coloca um evento como crítico
+
+224
+00:12:58.320 --> 00:13:00.020
+quando ele não deveria ser crítico,
+
+225
+00:13:00.020 --> 00:13:04.020
+você pode acabar acionando uma pessoa de forma indevida.
+
+226
+00:13:04.140 --> 00:13:07.220
+Você pode acabar incomodando alguém ali na madrugada
+
+227
+00:13:07.220 --> 00:13:11.100
+por conta de simplesmente uma falta de alinhamento
+
+228
+00:13:11.100 --> 00:13:14.040
+sobre a importância daquele log, daquele registro.
+
+229
+00:13:14.240 --> 00:13:22.060
+Então, aqui, no caso, eu tenho alguns níveis de log que eu posso implementar.
+
+230
+00:13:22.280 --> 00:13:25.380
+Esse aqui, que é o primeiro, é a nível de debug.
+
+231
+00:13:26.380 --> 00:13:29.300
+Essa criticidade aqui, esse nível de log,
+
+232
+00:13:29.740 --> 00:13:34.240
+ele fornece detalhes em relação à execução interna da aplicação,
+
+233
+00:13:34.840 --> 00:13:38.240
+mas a nível de desenvolvimento,
+
+234
+00:13:38.400 --> 00:13:41.580
+mais a nível de ambiente de teste,
+
+235
+00:13:41.780 --> 00:13:45.040
+talvez um ambiente de homologação e por aí vai.
+
+236
+00:13:45.380 --> 00:13:50.480
+Normalmente, esses logs aqui, a nível de debug em produção,
+
+237
+00:13:51.040 --> 00:13:54.420
+eles são desativados, eles não são armazenados
+
+238
+00:13:54.420 --> 00:13:58.160
+e muitas vezes ele é desconsiderado.
+
+239
+00:13:58.160 --> 00:14:02.920
+Esse registro aqui, normalmente, é para a equipe de desenvolvimento
+
+240
+00:14:02.920 --> 00:14:05.520
+ter alguma informação a mais, mas a nível muitoipe de desenvolvimento ter alguma informação a mais,
+
+241
+00:14:05.820 --> 00:14:09.360
+mas a nível muito mais de desenvolvimento mesmo.
+
+242
+00:14:09.820 --> 00:14:13.380
+Então, produção, esse cara fica desabilitado.
+
+243
+00:14:13.480 --> 00:14:15.280
+Você nem armazena nada disso.
+
+244
+00:14:15.700 --> 00:14:18.860
+Já o próximo é o Info.
+
+245
+00:14:19.520 --> 00:14:25.980
+Esse cara registra que os eventos são relevantes para o funcionamento da aplicação
+
+246
+00:14:25.980 --> 00:14:27.700
+ou da infraestrutura,
+
+247
+00:14:28.200 --> 00:14:31.500
+mas eles não têm ali um grande impacto,
+
+248
+00:14:31.620 --> 00:14:34.420
+não é um evento de grande impacto no meu fluxo,
+
+249
+00:14:34.420 --> 00:14:37.680
+não é ali algo que seja crítico,
+
+250
+00:14:37.800 --> 00:14:39.780
+é muito mais informativo.
+
+251
+00:14:40.360 --> 00:14:41.580
+Posso colocar, por exemplo,
+
+252
+00:14:41.800 --> 00:14:43.700
+usuário sendo autenticado,
+
+253
+00:14:43.820 --> 00:14:46.860
+usuário fazendo uma tentativa de autenticação.
+
+254
+00:14:47.300 --> 00:14:49.880
+Isso aí é um registro de informação,
+
+255
+00:14:50.200 --> 00:14:53.700
+não tem um impacto direto no funcionamento do sistema.
+
+256
+00:14:54.260 --> 00:14:58.280
+Já o próximo nível, a coisa começa a ficar um pouco diferente.
+
+257
+00:14:58.640 --> 00:15:01.680
+Por exemplo, eu tenho aqui o warning.
+
+258
+00:15:01.680 --> 00:15:06.220
+O warning já é um nível de log ele já é um nível de log,
+
+259
+00:15:06.320 --> 00:15:09.160
+já é um nível de importância maior.
+
+260
+00:15:09.540 --> 00:15:12.400
+Esse cara, ele já começa a ser algo
+
+261
+00:15:12.400 --> 00:15:14.640
+que você tem que ficar de olho,
+
+262
+00:15:14.740 --> 00:15:16.900
+você tem que verificar o que está acontecendo.
+
+263
+00:15:17.300 --> 00:15:18.440
+Pode ser um erro,
+
+264
+00:15:18.760 --> 00:15:20.960
+pode ser um comportamento inesperado,
+
+265
+00:15:21.120 --> 00:15:23.660
+mas o importante do warning é que o seguinte,
+
+266
+00:15:24.160 --> 00:15:27.780
+ele não impacta no fluxo da aplicação,
+
+267
+00:15:27.960 --> 00:15:35.280
+ele não tem impacto diretamente no usuário. É um problema, é algo que aconteceu, é um erro ou um
+
+268
+00:15:35.280 --> 00:15:48.460
+evento inesperado, mas que não tem ali uma importância tão grande, porque o fluxo e continuou mas é importante ficar de olho é importante você
+
+269
+00:15:48.460 --> 00:15:54.940
+revisar e o que aconteceu revisar aplicação revisar o comportamento verificar as métricas e por aí vai
+
+270
+00:15:54.940 --> 00:16:07.960
+ele é muito mais preventivo então aqui você talvez disparem um alerta na a sua equipe de desenvolvimento ou talvez crie um card lá no seu gerenciador de projeto
+
+271
+00:16:07.960 --> 00:16:10.560
+para que isso seja verificado.
+
+272
+00:16:10.560 --> 00:16:13.580
+Já o próximo, que é o error,
+
+273
+00:16:14.140 --> 00:16:18.520
+ele já indica que é um erro que aconteceu.
+
+274
+00:16:18.800 --> 00:16:22.660
+Ele pode ter impactado ou não o usuário,
+
+275
+00:16:22.800 --> 00:16:26.560
+o fluxo do usuário ou da aplicação, certo?
+
+276
+00:16:26.660 --> 00:16:29.520
+Então, ele precisa ser corrigido.
+
+277
+00:16:29.660 --> 00:16:31.600
+É algo que precisa ser corrigido.
+
+278
+00:16:32.140 --> 00:16:38.560
+Ele pode ter sido um erro isolado, pode ser algo que, cara, aconteceu ali em algum momento,
+
+279
+00:16:38.560 --> 00:16:42.880
+mas que, enfim, é um erro que você precisa verificar.
+
+280
+00:16:43.200 --> 00:16:46.820
+E aí, de novo, aqui, normalmente, você vai disparar um alerta.
+
+281
+00:16:46.900 --> 00:16:48.520
+Você não vai simplesmente criar um card,
+
+282
+00:16:48.620 --> 00:16:53.180
+porque é algo que não é urgente, mas tem que ser verificado logo.
+
+283
+00:16:53.280 --> 00:16:55.720
+Então, cria o card e dispara ali um alerta.
+
+284
+00:16:56.120 --> 00:17:01.080
+Já o próximo, que é o fatal ou critical,
+
+285
+00:17:01.080 --> 00:17:06.080
+e aí depende da biblioteca, de como a empresa
+
+286
+00:17:06.080 --> 00:17:07.620
+nomeia esse cara,
+
+287
+00:17:08.020 --> 00:17:10.060
+o fatal ou crítico, ele já é uma
+
+288
+00:17:10.060 --> 00:17:11.740
+falha grave, que está
+
+289
+00:17:11.740 --> 00:17:14.180
+impossibilitando o funcionamento do sistema.
+
+290
+00:17:14.300 --> 00:17:15.840
+Pode ser, sei lá, um banco de dados
+
+291
+00:17:15.840 --> 00:17:18.380
+que caiu. Cara, o sistema está indisponível.
+
+292
+00:17:18.500 --> 00:17:19.880
+Ninguém está conseguindo acessar.
+
+293
+00:17:20.180 --> 00:17:21.480
+É um problema crítico.
+
+294
+00:17:21.800 --> 00:17:23.220
+Esse aqui, brother,
+
+295
+00:17:23.680 --> 00:17:26.940
+dispara mensagem, liga.
+
+296
+00:17:27.300 --> 00:17:32.400
+É um incidente que você tem que resolver de forma imediata.
+
+297
+00:17:32.500 --> 00:17:35.300
+Porque o sistema não está funcionando.
+
+298
+00:17:35.740 --> 00:17:38.760
+Então, eu tenho todos esses níveis de erros.
+
+299
+00:17:38.760 --> 00:17:43.900
+Então, é importante você saber qual é o nível de log.
+
+300
+00:17:44.080 --> 00:18:05.940
+Então, é importante você colocar o evento da maneira correta, porque imagina um registro de evento ali no log. Então, entenda esses níveis aqui, alinha
+
+301
+00:18:05.940 --> 00:18:07.360
+com a sua equipe, cada
+
+302
+00:18:07.360 --> 00:18:09.840
+fronteira, vamos dizer assim, que
+
+303
+00:18:09.840 --> 00:18:11.960
+cada um desses tipos devem ser
+
+304
+00:18:11.960 --> 00:18:13.780
+utilizados e use
+
+305
+00:18:13.780 --> 00:18:16.020
+com sabedoria. Registre os seus eventos
+
+306
+00:18:16.020 --> 00:18:18.200
+de log com sabedoria.
+
+307
+00:18:18.420 --> 00:18:19.880
+Certo? Bom, então
+
+308
+00:18:19.880 --> 00:18:21.960
+é isso que você precisa saber sobre
+
+309
+00:18:21.960 --> 00:18:23.760
+o log. O log, ele está
+
+310
+00:18:23.760 --> 00:18:26.080
+relacionado a registro de eventos,
+
+311
+00:18:26.520 --> 00:18:29.000
+ele está relacionado para a sua aplicação.
+
+312
+00:18:29.580 --> 00:18:31.680
+Você tem esses cinco níveis de log.
+
+313
+00:18:31.680 --> 00:18:38.820
+Você tem o debug, o info, o warning, o error e o fatal ou critical.
+
+314
+00:18:39.320 --> 00:18:40.960
+Você tem esses níveis de log.
+
+315
+00:18:41.060 --> 00:18:45.720
+Então, com esse conhecimento, a gente já pode ir para a parte de instrumentação.
+
+316
+00:18:46.040 --> 00:18:48.320
+Ah, outro ponto importante é o log estruturado,
+
+317
+00:18:48.400 --> 00:18:50.280
+onde você pega ali as informações
+
+318
+00:18:50.280 --> 00:18:52.100
+e coloca corretamente
+
+319
+00:18:52.100 --> 00:18:53.440
+no seu log.
+
+320
+00:18:53.660 --> 00:18:56.100
+Esse conceito é importante para tudo,
+
+321
+00:18:56.460 --> 00:18:58.140
+para qualquer ferramenta
+
+322
+00:18:58.140 --> 00:18:59.680
+de log que você vá utilizar.
+
+323
+00:18:59.860 --> 00:19:01.960
+Não importa se você vai utilizar o PinterLamit,
+
+324
+00:19:02.320 --> 00:19:03.680
+não importa se você vai utilizar
+
+325
+00:19:03.680 --> 00:19:06.140
+Elastic, não importa o que você vai utilizar o Pinterlame, não importa se você vai utilizar Elastic, não importa o que você vai utilizar.
+
+326
+00:19:06.620 --> 00:19:11.400
+Esse conhecimento aqui você leva para todas as ferramentas.
+
+327
+00:19:11.400 --> 00:19:18.660
+Então, se você ficou com alguma dúvida, coloca lá no nosso canal do Discord, lá no nosso fórum,
+
+328
+00:19:18.940 --> 00:19:25.360
+porque é importante você entender a maneira correta de se trabalhar aqui com os logs, beleza?
+
+329
+00:19:26.060 --> 00:19:29.340
+Bom, então agora que você já sabe o que é log,
+
+330
+00:19:29.680 --> 00:19:33.300
+vamos para a implementação utilizando o OpenTelemetry.
+

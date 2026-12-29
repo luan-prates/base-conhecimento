@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.860
+Bom, agora a gente vai falar sobre um ponto importante, um primeiro passo aqui para garantir resiliência da nossa aplicação dentro do Kubernetes.
+
+2
+00:00:09.100 --> 00:00:11.460
+Nós vamos falar sobre Restart Policy.
+
+3
+00:00:11.460 --> 00:00:24.460
+O Restart Policy é uma regra que eu determino no meu pod para o que ele vai fazer caso um processo em algum container que esteja executando dentro dele seja encerrado.
+
+4
+00:00:22.060 --> 00:00:23.380
+em algum container que esteja executando dentro dele
+
+5
+00:00:23.380 --> 00:00:26.200
+seja encerrado, e aí eu posso colocar
+
+6
+00:00:26.200 --> 00:00:28.020
+regras como, para ele
+
+7
+00:00:28.020 --> 00:00:30.180
+sempre restartar o container
+
+8
+00:00:30.180 --> 00:00:32.140
+não importa se a aplicação
+
+9
+00:00:32.140 --> 00:00:34.180
+foi encerrada com sucesso ou não
+
+10
+00:00:34.180 --> 00:00:35.720
+quando eu determino a wall
+
+11
+00:00:35.720 --> 00:00:38.520
+ele sempre vai restartar
+
+12
+00:00:38.520 --> 00:00:40.120
+o meu container, eu posso
+
+13
+00:00:40.120 --> 00:00:42.100
+definir para ele só restartar
+
+14
+00:00:42.100 --> 00:00:44.000
+só se foi encerrado com erro
+
+15
+00:00:44.000 --> 00:00:46.000
+se a minha aplicação foi encerrado com erro, se a minha aplicação foi
+
+16
+00:00:46.000 --> 00:00:51.500
+encerrada com erro ele vai lá e restarta, putz foi encerrada com sucesso já fiz ali o que eu tinha que
+
+17
+00:00:51.500 --> 00:00:58.960
+fazer ele vai lá e não vai restartar ou eu posso especificar para ele nunca restartar e aí um ponto
+
+18
+00:00:58.960 --> 00:01:08.340
+importante o restart policy eu especifico no pod e ele vai ser utilizado em todos os containers e na verdade
+
+19
+00:01:08.340 --> 00:01:16.380
+o pod ele vai restartar o container e não pode o container individualmente então se eu tiver mais
+
+20
+00:01:16.380 --> 00:01:26.720
+de um container lá e um só tiver dado erro ele vai restartar só esse cara isso é importante você tem mente certo vamos ver aqui na prática como
+
+21
+00:01:26.720 --> 00:01:35.060
+funciona é eu tenho aqui um manifesto de um projeto aqui que eu utilizo para mostrar esses
+
+22
+00:01:35.060 --> 00:01:42.020
+cenários de erro em aplicação que é aplicação simulador do caos vai estar aí embaixo na
+
+23
+00:01:42.020 --> 00:01:47.860
+descrição do vídeo tanto o link do projeto o código desse projeto que é um
+
+24
+00:01:47.860 --> 00:01:54.220
+projeto escrito em Node.js agora eu não lembro se ele é em Node.js ou TypeScript mas enfim é um
+
+25
+00:01:54.220 --> 00:02:00.160
+desses dois e vai estar também aqui esse manifesto para você rodar aí no seu ambiente eu não vou
+
+26
+00:02:00.160 --> 00:02:06.960
+fazer aqui do zero porque cara é um manifesto que a gente já fez aqui algumas vezes na estrutura é muito parecida
+
+27
+00:02:06.960 --> 00:02:15.420
+depois simplão é com o serviço aqui expondo a aplicação no caso e roda aqui na porta 3000 e eu
+
+28
+00:02:15.420 --> 00:02:23.400
+tenho aqui um cluster kubernetes simples também com o k3d pode ser no kind pode ser no k3d pode
+
+29
+00:02:23.400 --> 00:02:25.860
+ser em qualquer cluster Kubernetes
+
+30
+00:02:25.860 --> 00:02:27.960
+O importante é que você tenha aí o cluster Kubernetes
+
+31
+00:02:27.960 --> 00:02:30.400
+O comportamento vai ser o mesmo, certo?
+
+32
+00:02:30.580 --> 00:02:32.400
+Então aqui eu vou executar
+
+33
+00:02:32.400 --> 00:02:35.260
+kubectl apply-f
+
+34
+00:02:35.260 --> 00:02:36.560
+deploy
+
+35
+00:02:36.560 --> 00:02:38.260
+No caso aí aqui já estava
+
+36
+00:02:38.260 --> 00:02:41.040
+Então eu vou vir aqui, kubectl get pods
+
+37
+00:02:41.040 --> 00:02:48.940
+E vamos ver qual é o restart policy que está nesse momento aqui nesse pod que eu tenho aqui rodando
+
+38
+00:02:48.940 --> 00:02:58.580
+deixa eu pegar aqui e vou executar o kubectl describe pod executo ele vai mostrar aqui pra mim
+
+39
+00:02:58.580 --> 00:03:05.340
+opa fiz errado né não describe não é k CTR Get pod Coloca aqui o nome
+
+40
+00:03:05.340 --> 00:03:07.540
+Menos O e emble
+
+41
+00:03:07.540 --> 00:03:08.980
+A gente vê aqui
+
+42
+00:03:08.980 --> 00:03:10.840
+Agora sim, vai estar aqui
+
+43
+00:03:10.840 --> 00:03:13.240
+Deixa eu ver aqui, cadê?
+
+44
+00:03:13.340 --> 00:03:14.800
+Restart policy always
+
+45
+00:03:14.800 --> 00:03:16.640
+E você percebe que aqui, ó
+
+46
+00:03:16.640 --> 00:03:19.140
+A regra do restart policy
+
+47
+00:03:19.140 --> 00:03:20.640
+É no nível do pod
+
+48
+00:03:20.640 --> 00:03:21.820
+Aqui eu tenho o container
+
+49
+00:03:21.820 --> 00:03:24.880
+E aqui eu tenho o restart policy
+
+50
+00:03:24.880 --> 00:03:25.880
+Certo? Então aqui
+
+51
+00:03:25.880 --> 00:03:27.440
+está como always, então
+
+52
+00:03:27.440 --> 00:03:29.820
+o que vai acontecer? Eu vou pegar
+
+53
+00:03:29.820 --> 00:03:31.760
+aqui e vou botar lado a lado
+
+54
+00:03:31.760 --> 00:03:34.040
+o meu terminal e a minha aplicação
+
+55
+00:03:34.040 --> 00:03:35.500
+aqui, o simulador do caos
+
+56
+00:03:35.500 --> 00:03:37.560
+e eu vou executar aqui o watch
+
+57
+00:03:37.560 --> 00:03:39.680
+para ele verificar
+
+58
+00:03:39.680 --> 00:03:41.780
+aqui continuamente, executar
+
+59
+00:03:41.780 --> 00:03:43.420
+continuamente aqui o comando
+
+60
+00:03:43.420 --> 00:03:45.960
+então vou executar aqui o watch
+
+61
+00:03:45.960 --> 00:03:47.660
+Kubectl
+
+62
+00:03:47.660 --> 00:03:50.380
+Get pod e vou executar
+
+63
+00:03:50.380 --> 00:03:52.160
+Beleza, ele está aqui executando
+
+64
+00:03:52.160 --> 00:03:52.900
+Aí eu tenho aqui
+
+65
+00:03:52.900 --> 00:03:56.140
+Eu tenho o nome do meu pod, tenho aqui
+
+66
+00:03:56.140 --> 00:03:58.060
+O status, o journey e eu tenho a quantidade
+
+67
+00:03:58.060 --> 00:04:00.380
+De restarts aqui do container
+
+68
+00:04:00.380 --> 00:04:01.800
+E aí eu vou fazer o seguinte
+
+69
+00:04:01.800 --> 00:04:04.360
+Eu vou encerrar a aplicação com sucesso
+
+70
+00:04:04.360 --> 00:04:05.880
+Se eu encerrar, beleza vou encerrar aplicação com sucesso se eu encerrar
+
+71
+00:04:05.880 --> 00:04:13.500
+beleza encerrou aqui ó ele matou aqui o meu container e criou aqui de novo tanto que agora
+
+72
+00:04:13.500 --> 00:04:22.140
+ele tá aqui com restart um ele restartou uma vez esse container aqui ó eu encerrei a aplicação com
+
+73
+00:04:22.140 --> 00:04:26.380
+sucesso como se eu tivesse executado o processo E ele encerrou ali, beleza
+
+74
+00:04:26.380 --> 00:04:27.780
+Funcionou de boa
+
+75
+00:04:27.780 --> 00:04:29.760
+Mas mesmo assim restartou
+
+76
+00:04:29.760 --> 00:04:31.740
+E agora eu vou simular aqui com um erro
+
+77
+00:04:31.740 --> 00:04:33.280
+Se eu executar de novo
+
+78
+00:04:33.280 --> 00:04:34.520
+Olha lá, ele já diz, ó
+
+79
+00:04:34.520 --> 00:04:36.880
+Deve um erro no meu pod
+
+80
+00:04:36.880 --> 00:04:39.980
+Mas se a gente esperar um pouquinho
+
+81
+00:04:39.980 --> 00:04:41.760
+Ele vai lá e vai restartar
+
+82
+00:04:42.420 --> 00:04:44.940
+Daqui a pouquinho esse cara vai estar como ready de novo
+
+83
+00:04:44.940 --> 00:04:47.860
+E aqui o restart vai estar com 2
+
+84
+00:04:47.860 --> 00:04:50.500
+Opa, deu ali um crash go back, beleza?
+
+85
+00:04:50.640 --> 00:04:52.780
+São alguns status que a gente vai ver mais na frente
+
+86
+00:04:52.780 --> 00:04:58.340
+Mas olha lá, ele já deu ali o restart como 2
+
+87
+00:04:58.340 --> 00:05:00.820
+E agora está tudo funcionando de novo
+
+88
+00:05:00.820 --> 00:05:03.420
+Se eu olhar aqui, está tudo funcionando de novo
+
+89
+00:05:03.420 --> 00:05:05.820
+Então, não importa se a aplicação
+
+90
+00:05:05.820 --> 00:05:12.220
+foi encerrada com sucesso ou se foi encerrada com erro, ele vai restartar quando eu coloco o
+
+91
+00:05:12.220 --> 00:05:18.660
+restart policy como always. Agora, vamos fazer o seguinte, eu vou parar aqui, vou voltar com o meu
+
+92
+00:05:18.660 --> 00:05:29.360
+VS Code e eu vou alterar aqui no template aqui do meu pod para que ele utilize aqui o restart policy
+
+93
+00:05:29.360 --> 00:05:38.780
+certo como onfail beleza e aí o que acontece ele já até mostra aqui um amarelo já até
+
+94
+00:05:38.780 --> 00:05:47.740
+mostra aqui um alerta porque quando eu com o deployment ele só aceita restart policy
+
+95
+00:05:47.740 --> 00:05:54.880
+como always já que o deployment ele vai gerenciar ali a execução dos meus pods na junto com o
+
+96
+00:05:54.880 --> 00:06:05.940
+replica 7 vai garantir que eu tenho ali os meus pods sempre em execução eu só posso utilizar aqui o restart policy como always certo tanto que se eu aplicar aqui
+
+97
+00:06:07.080 --> 00:06:20.340
+cadê CTR apply menos f deployment olha lá ele fala olha o deployment ele não suporta o onfail
+
+98
+00:06:20.340 --> 00:06:25.320
+ele só suporta o always certo então eu vou Então eu vou fazer o seguinte. Eu vou deletar aqui.
+
+99
+00:06:25.660 --> 00:06:30.140
+Para a gente conseguir alterar aqui.
+
+100
+00:06:30.820 --> 00:06:32.180
+E eu vou fazer o seguinte.
+
+101
+00:06:32.180 --> 00:06:33.880
+Eu vou pegar aqui.
+
+102
+00:06:34.800 --> 00:06:36.860
+Esse metadata aqui.
+
+103
+00:06:37.560 --> 00:06:38.180
+Vou recortar.
+
+104
+00:06:39.040 --> 00:06:40.100
+Vou tirar esse template.
+
+105
+00:06:41.100 --> 00:06:51.000
+E vou colocar aqui direto no spec. Vou botar aqui junto no spec, vou tirar esse carinha, certo?
+
+106
+00:06:51.700 --> 00:07:01.000
+Vou botar aqui o label aqui, app web, para a gente não trabalhar com deployment direto,
+
+107
+00:07:01.640 --> 00:07:04.640
+a gente trabalhar aqui com o pod.
+
+108
+00:07:04.640 --> 00:07:06.100
+Ah, mas Fabrício, a gente vai aqui com o pod, ah mas Fabrício, a gente
+
+109
+00:07:06.100 --> 00:07:07.880
+vai trabalhar com o naked pod
+
+110
+00:07:07.880 --> 00:07:09.820
+aqui e tal, não tem problema
+
+111
+00:07:09.820 --> 00:07:11.540
+aqui porque a gente vai fazer
+
+112
+00:07:11.540 --> 00:07:14.100
+vai atender de boa, a gente não
+
+113
+00:07:14.100 --> 00:07:15.660
+vai ter problema nenhum
+
+114
+00:07:15.660 --> 00:07:18.060
+é que a gente só quer ver o restart
+
+115
+00:07:18.060 --> 00:07:19.900
+aqui do container, eu não preciso
+
+116
+00:07:19.900 --> 00:07:21.420
+de um gerenciador de pod
+
+117
+00:07:21.420 --> 00:07:24.480
+nesse momento, um controlador para gerenciar
+
+118
+00:07:24.480 --> 00:07:25.100
+aqui, isso aqui já vai me atender, então um gerenciador de pode é nesse momento um controlador para gerenciar que isso
+
+119
+00:07:25.100 --> 00:07:30.620
+aqui já vai me atender então eu vou pegar aqui agora clube ctr
+
+120
+00:07:30.620 --> 00:07:39.680
+a pai menos f deflame executa vai criar o pódio que eu vi aqui com o ctr e at
+
+121
+00:07:39.680 --> 00:07:48.620
+pode estar rodando se eu atualizar beleza, agora a gente vai voltar aqui para o watch, certo?
+
+122
+00:07:48.940 --> 00:07:55.660
+E vamos ver o que vai acontecer, no caso agora ele já está com o on fail, certo?
+
+123
+00:07:56.140 --> 00:08:08.480
+Então, se eu executar aqui para ele encerrar a aplicação com um erro, clicar aqui, vamos ver o que que vai acontecer. Ah lá, ele foi e restartou. Restartou ele de boa.
+
+124
+00:08:08.600 --> 00:08:13.040
+Se eu for aqui de novo, pá, ele vai lá e restarta de novo.
+
+125
+00:08:13.120 --> 00:08:18.020
+Vai dar um erro, né? Beleza? Por enquanto, ah lá, minha aplicação vai tá fora, né?
+
+126
+00:08:18.020 --> 00:08:21.820
+Que ele tá aqui recuperando, ele vai restartar, ele deu o erro,
+
+127
+00:08:22.140 --> 00:08:26.900
+mas ele vai restartar assim como aconteceu antes beleza a
+
+128
+00:08:26.900 --> 00:08:34.440
+beleza deu o restart Ok minha aplicação voltou a funcionar ficou aqui um tempinho fora mas voltou
+
+129
+00:08:34.440 --> 00:08:40.460
+a funcionar eu não fiz nada não tive aqui intervenção nenhuma agora se eu encerrar
+
+130
+00:08:40.460 --> 00:08:47.380
+aplicação com sucesso vamos ver o que que vai acontecer encerrei a lá ó ele entrou com
+
+131
+00:08:47.380 --> 00:08:55.960
+status complete ou seja ele encerrou a execução ali do container beleza o meu o meu pode entrou
+
+132
+00:08:55.960 --> 00:09:06.720
+aqui com status complete porque porque o meu pode ele foi encerrado com sucesso ele foi encerrado de uma forma que ele tinha que
+
+133
+00:09:06.720 --> 00:09:12.300
+executou que tinha que executar e depois foi encerrado não teve erro nenhum e aí
+
+134
+00:09:12.300 --> 00:09:18.920
+por conta dessa configuração aqui que eu fiz ele entende não beleza a aplicação
+
+135
+00:09:18.920 --> 00:09:27.200
+funcionou como esperava mesmo agora vamos botar aqui o never vamos botar aqui para ele nunca restartar
+
+136
+00:09:27.200 --> 00:09:37.780
+e aí eu vou aplicar de novo certo deixa eu ver aqui o que aconteceu deixa eu ver aqui
+
+137
+00:09:37.780 --> 00:09:51.100
+o que aconteceu ah tá eu atualizei aqui no caso eu botei para atualizar o meu pod, mas no caso ele não vai
+
+138
+00:09:51.100 --> 00:09:59.740
+atualizar, tem que deletar e depois aqui eu crio de novo, só porque eu não posso fazer o update
+
+139
+00:09:59.740 --> 00:10:06.480
+ali no meu pod, eu não posso alterar o estado dele porque porque o pode ele não tem esse
+
+140
+00:10:06.480 --> 00:10:10.560
+gerenciamento de alteração de versão não tem a escala habilidade não tem a
+
+141
+00:10:10.560 --> 00:10:15.040
+resiliência eu não tenho um controlador aqui em cima por isso que ele deu esse
+
+142
+00:10:15.040 --> 00:10:19.260
+erro é importante deixar isso não vou não vou cortar aqui no vídeo não quero que
+
+143
+00:10:19.260 --> 00:10:28.880
+vocês vejam isso então é importante o papel do controlador do réplica 7 do deployment mas aqui ok rodou ele
+
+144
+00:10:28.880 --> 00:10:39.320
+está como o never com restart policy never se eu executar aqui com erro ele vai lá e opa também
+
+145
+00:10:39.320 --> 00:10:46.060
+não botei aqui o get pod ele deu erro e beleza ele encerrou com erro
+
+146
+00:10:46.060 --> 00:10:48.220
+bota aqui o status de erro
+
+147
+00:10:48.220 --> 00:10:50.100
+está aqui 45 segundos
+
+148
+00:10:50.100 --> 00:10:52.400
+ele não vai voltar
+
+149
+00:10:52.400 --> 00:10:53.440
+se eu
+
+150
+00:10:53.440 --> 00:10:55.340
+quiser que ele volte
+
+151
+00:10:55.340 --> 00:10:57.300
+eu vou ter que fazer de novo
+
+152
+00:10:57.300 --> 00:10:59.380
+o delete e depois
+
+153
+00:10:59.380 --> 00:11:01.320
+o apply, certo?
+
+154
+00:11:01.520 --> 00:11:03.240
+e aí, executo
+
+155
+00:11:03.240 --> 00:11:09.840
+kubectl get pod está aqui, e agora tá rodando se eu vir aqui agora
+
+156
+00:11:09.840 --> 00:11:19.140
+também executar o ótimo cubicetl get pode ele vai ficar aqui constantemente na e seu encerrar
+
+157
+00:11:19.140 --> 00:11:27.140
+aplicação com sucesso agora ele também não vai restartar ele vai entrar como completed e tudo certo então quando eu coloco
+
+158
+00:11:27.140 --> 00:11:34.400
+o restart pos como never ele ou vai dar erro vai mostrar aqui o status de erro ou ele vai mostrar
+
+159
+00:11:34.400 --> 00:11:46.800
+o completed ele não vai realmente estartar o meu container e você percebe na dessa forma que ele restarta o container, ele não vai restartar o pod.
+
+160
+00:11:47.400 --> 00:11:53.400
+Tanto que a gente rodou aqui o naked pod, dessa forma aqui.
+
+161
+00:11:54.060 --> 00:12:00.220
+Então, é importante você ter isso aqui muito bem definido, a política correta, certo?
+
+162
+00:12:00.580 --> 00:12:03.760
+Lembrando que no deployment ele vai estar sempre como always,
+
+163
+00:12:04.060 --> 00:12:05.460
+e aí você deve estar se perguntando, pô Fabrício, mas seimento ele vai estar sempre como always e aí você deve estar se
+
+164
+00:12:05.460 --> 00:12:11.400
+perguntando por Fabrício mas se no depoimento ele tá sempre como always e eu não vou usar aqui o
+
+165
+00:12:11.400 --> 00:12:18.120
+naked pod não vou criar o pod direto onde é que eu vou utilizar esse cara calma que a gente vai
+
+166
+00:12:18.120 --> 00:12:26.900
+falar mais na frente sobre outras estratégias outros objetos de de deploy no Kubernetes e aí vai fazer sentido utilizar esse cara, beleza?
+
+167
+00:12:27.240 --> 00:12:31.940
+Então, por enquanto, eu só quero que você entenda o restart policy, beleza?
+
+168
+00:12:32.340 --> 00:12:33.640
+Então, vamos para o próximo.
+

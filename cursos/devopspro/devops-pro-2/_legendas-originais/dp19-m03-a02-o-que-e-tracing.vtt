@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.140
+Bom, antes da gente então começar aqui a instrumentar a nossa aplicação,
+
+2
+00:00:05.320 --> 00:00:08.760
+vamos entender aqui o conceito de Tracing,
+
+3
+00:00:09.300 --> 00:00:12.240
+para que serve o Tracing, onde você vai utilizar
+
+4
+00:00:12.240 --> 00:00:16.140
+e quais são os componentes que você vai utilizar aqui também
+
+5
+00:00:16.140 --> 00:00:20.780
+para instrumentar a aplicação, entender melhor o conceito de Tracing.
+
+6
+00:00:20.780 --> 00:00:26.000
+Se você já assistiu a aula de Jäger, como trabalhar com
+
+7
+00:00:26.000 --> 00:00:28.160
+Jäger, algumas coisas eu vou falar aqui
+
+8
+00:00:28.160 --> 00:00:30.240
+novamente, mas é importante sempre
+
+9
+00:00:30.240 --> 00:00:32.160
+revisar o conteúdo, às vezes você pega aqui
+
+10
+00:00:32.160 --> 00:00:34.260
+uma sacada diferente, então
+
+11
+00:00:34.260 --> 00:00:36.180
+não pula esse vídeo, porque
+
+12
+00:00:36.180 --> 00:00:38.420
+ele vai complementar a aula de
+
+13
+00:00:38.420 --> 00:00:40.200
+Jäger, fechado? Bom,
+
+14
+00:00:40.260 --> 00:00:42.060
+então vamos lá, o que é Trace? A gente
+
+15
+00:00:42.060 --> 00:00:44.220
+viu ali na nossa aula
+
+16
+00:00:44.220 --> 00:00:45.660
+de Prometheus,
+
+17
+00:00:45.860 --> 00:00:49.500
+no capítulo de Prometheus, ou melhor, de métricas,
+
+18
+00:00:49.500 --> 00:00:54.400
+que a métrica é um pilar da observabilidade
+
+19
+00:00:54.400 --> 00:01:00.080
+onde eu coleto os parâmetros em formato numérico.
+
+20
+00:01:00.280 --> 00:01:06.560
+Eu coleto as informações de observabilidade da minha aplicação ou do meu ambiente,
+
+21
+00:01:06.940 --> 00:01:09.000
+especificamente os dados numéricos.
+
+22
+00:01:09.680 --> 00:01:15.460
+Eu vou coletar ali alguns parâmetros que eu vou mensurar de forma quantitativa.
+
+23
+00:01:15.920 --> 00:01:22.980
+Quantidade de CPU, quantidade de memória sendo utilizada, quantidade de requisições e tudo mais.
+
+24
+00:01:23.580 --> 00:01:25.820
+Tracing já é diferente.
+
+25
+00:01:26.040 --> 00:01:28.440
+O tracing aí está muito mais ligado
+
+26
+00:01:28.440 --> 00:01:30.300
+a eventos.
+
+27
+00:01:30.700 --> 00:01:32.240
+Então, no tracing, eu vou
+
+28
+00:01:32.240 --> 00:01:33.960
+registrar o que está
+
+29
+00:01:33.960 --> 00:01:35.840
+acontecendo na minha aplicação.
+
+30
+00:01:36.120 --> 00:01:38.280
+O que aconteceu na minha aplicação
+
+31
+00:01:38.280 --> 00:01:40.080
+no evento, como, por exemplo,
+
+32
+00:01:40.240 --> 00:01:41.940
+tentativa de autenticação,
+
+33
+00:01:42.680 --> 00:01:43.820
+cadastro de
+
+34
+00:01:43.820 --> 00:01:48.580
+usuário, coisas nesse nesse sentido e aí você pode
+
+35
+00:01:48.580 --> 00:01:57.160
+estar perguntando aí pô Fabrício mas isso daí é o log não é o log ele funciona dessa forma sim
+
+36
+00:01:57.160 --> 00:02:07.380
+o log ele tem também esse objetivo você registrar eventos que aconteceram na sua aplicação. Mas tem uma diferença em relação ao Trace.
+
+37
+00:02:07.620 --> 00:02:09.440
+E a gente vai falar aqui agora.
+
+38
+00:02:09.580 --> 00:02:10.560
+Qual é essa diferença?
+
+39
+00:02:10.720 --> 00:02:12.580
+Quando a gente fala em log,
+
+40
+00:02:13.480 --> 00:02:15.520
+quando a gente fala aqui em log,
+
+41
+00:02:15.520 --> 00:02:18.520
+a gente está falando em relação ao que aconteceu
+
+42
+00:02:19.040 --> 00:02:22.840
+em relação à minha aplicação, certo?
+
+43
+00:02:23.240 --> 00:02:26.800
+Eu vou ter ali os eventos da minha aplicação, certo? Eu vou ter ali os eventos da minha aplicação,
+
+44
+00:02:26.980 --> 00:02:30.360
+o que está acontecendo ali na minha aplicação,
+
+45
+00:02:30.820 --> 00:02:34.560
+e eu vou coletar essas informações aqui
+
+46
+00:02:34.560 --> 00:02:39.320
+e vou exibir esses eventos em log, certo?
+
+47
+00:02:39.320 --> 00:02:43.380
+Isso é o log, são eventos relacionados à aplicação.
+
+48
+00:02:43.780 --> 00:02:46.140
+A gente vai aprender depois como instrumentar também
+
+49
+00:02:46.140 --> 00:02:48.280
+aqui o log, no próximo
+
+50
+00:02:48.280 --> 00:02:50.460
+capítulo, agora, o que que é
+
+51
+00:02:50.460 --> 00:02:52.060
+o trace? O trace
+
+52
+00:02:52.060 --> 00:02:54.460
+ele também está relacionado
+
+53
+00:02:54.460 --> 00:02:56.240
+a eventos
+
+54
+00:02:56.240 --> 00:02:58.240
+como eu disse antes
+
+55
+00:02:58.240 --> 00:03:00.260
+só que ele está relacionado
+
+56
+00:03:00.260 --> 00:03:02.400
+a um fluxo e não a uma
+
+57
+00:03:02.400 --> 00:03:04.200
+aplicação, pô Fabrício
+
+58
+00:03:04.200 --> 00:03:05.560
+mas não é a mesma coisa? Não porque quando a gente faz um fluxo quando a a uma aplicação. Pô, Fabrício, mas não é a mesma coisa?
+
+59
+00:03:05.960 --> 00:03:07.980
+Não, porque quando a gente faz um fluxo,
+
+60
+00:03:08.060 --> 00:03:09.760
+quando a gente faz uma requisição,
+
+61
+00:03:10.180 --> 00:03:13.260
+principalmente quando a gente trabalha em aplicações distribuídas
+
+62
+00:03:13.260 --> 00:03:16.060
+ou arquiteturas baseadas em microserviços,
+
+63
+00:03:16.480 --> 00:03:18.680
+esse fluxo, essa requisição,
+
+64
+00:03:18.880 --> 00:03:22.020
+ela vai transitar por várias aplicações.
+
+65
+00:03:22.340 --> 00:03:24.220
+Eu estou trabalhando com aplicação distribuída,
+
+66
+00:03:26.180 --> 00:03:26.260
+eu estou trabalhando numa arquitetura moderna,
+
+67
+00:03:27.840 --> 00:03:30.840
+trabalhando com microserviços. Então, esse cara aqui, o Trace,
+
+68
+00:03:31.180 --> 00:03:36.840
+ele vai estar relacionado a eventos de diversas aplicações
+
+69
+00:03:37.400 --> 00:03:39.680
+voltadas ao fluxo.
+
+70
+00:03:39.840 --> 00:03:43.640
+Então, aqui eu vou ter uma aplicação A,
+
+71
+00:03:44.060 --> 00:03:49.300
+eu vou ter aqui a minha aplicação B, certo?
+
+72
+00:03:50.300 --> 00:03:52.860
+Microserviço, enfim, você sacou aqui a ideia.
+
+73
+00:03:53.340 --> 00:03:58.920
+Na aplicação A, aplicação B ou microserviço e aqui microserviço ou aplicação C.
+
+74
+00:03:58.920 --> 00:04:05.640
+E aí o Tracing vai registrar os eventos relacionados a todo esse fluxo.
+
+75
+00:04:05.740 --> 00:04:11.400
+O que aconteceu desde que eu fiz a requisição, a chamada na aplicação A,
+
+76
+00:04:11.700 --> 00:04:15.480
+até chegar aqui na C e retornar a resposta.
+
+77
+00:04:15.800 --> 00:04:21.040
+Ele vira aqui e retornar essa resposta aqui para mim.
+
+78
+00:04:21.040 --> 00:04:25.020
+Então o Trace vai registrar todo esse fluxo.
+
+79
+00:04:25.320 --> 00:04:30.600
+Então percebe a diferença entre o Log e o Trace?
+
+80
+00:04:30.760 --> 00:04:35.880
+O Log é muito mais simples, a granularidade dele é muito menor
+
+81
+00:04:35.880 --> 00:04:38.660
+porque ele está relacionado só à aplicação.
+
+82
+00:04:39.120 --> 00:04:42.040
+E aqui o Trace está relacionado a todo o fluxo,
+
+83
+00:04:42.140 --> 00:04:47.540
+transitando por diversas aplicações, por diversos microserviços.
+
+84
+00:04:47.920 --> 00:04:51.680
+Por isso, o modo que nós vamos instrumentar o tracing,
+
+85
+00:04:51.860 --> 00:04:57.740
+ele vai ser diferente da forma que nós vamos instrumentar, por exemplo, o log.
+
+86
+00:04:57.740 --> 00:04:58.400
+Por quê?
+
+87
+00:04:59.100 --> 00:05:06.300
+Porque no log, eu vou colocar dados mais relevantes aos eventos da minha aplicação.
+
+88
+00:05:06.500 --> 00:05:09.240
+Então, o log vai ser muito mais detalhado.
+
+89
+00:05:09.320 --> 00:05:12.080
+Eu vou registrar muito mais eventos,
+
+90
+00:05:12.140 --> 00:05:15.560
+muito mais acontecimentos em relação à minha aplicação.
+
+91
+00:05:16.040 --> 00:05:17.020
+O trace, não.
+
+92
+00:05:17.020 --> 00:05:21.200
+Eu vou colocar os eventos mais importantes,
+
+93
+00:05:21.300 --> 00:05:24.600
+para que eu tenha uma visão macro do que está acontecendo.
+
+94
+00:05:25.200 --> 00:05:29.220
+O trace me dá uma visão do fluxo como um todo.
+
+95
+00:05:29.480 --> 00:05:31.880
+O log, ele tem que ter uma granularidade menor.
+
+96
+00:05:32.280 --> 00:05:34.820
+Então, eu acabo tendo muito mais detalhes.
+
+97
+00:05:35.040 --> 00:05:38.000
+Quando a gente fala em trace, eu tenho que ser mais genérico.
+
+98
+00:05:38.140 --> 00:05:42.020
+Eu tenho que ter menos detalhes, porque eu estou vendo o fluxo como um todo.
+
+99
+00:05:42.360 --> 00:05:45.020
+Então, onde é que eu vou utilizar ali o trace?
+
+100
+00:05:50.480 --> 00:05:50.620
+O trace eu vou utilizar principalmente em aplicações baseadas em microserviços,
+
+101
+00:05:54.660 --> 00:06:00.000
+baseadas em sistemas distribuídos, que eu tenho várias comunicações, porque isso vai me ajudar a detectar aonde está a raiz do problema.
+
+102
+00:06:00.500 --> 00:06:04.980
+É muito comum, quando nós estamos trabalhando com esse tipo de arquitetura,
+
+103
+00:06:09.520 --> 00:06:09.800
+dar um problema, por exemplo, aqui na aplicação B.
+
+104
+00:06:13.220 --> 00:06:13.540
+Mas, na verdade, o problema não está na aplicação B.
+
+105
+00:06:17.240 --> 00:06:17.400
+Está na aplicação A, que enviou um parâmetro errado.
+
+106
+00:06:25.960 --> 00:06:35.300
+Ou a aplicação C, que teve ali um problema e acabou impactando no retorno da aplicação B, do meu microserviço. Então, o Trace me dá essa visão para que eu consiga detectar a causa raiz do meu problema,
+
+107
+00:06:35.760 --> 00:06:44.620
+me ajuda a detectar gargalos também no meu fluxo e acaba que eu consigo debugar, fazer
+
+108
+00:06:44.620 --> 00:06:45.940
+o debug entre
+
+109
+00:06:45.940 --> 00:06:48.040
+vários microserviços. Eu faço
+
+110
+00:06:48.040 --> 00:06:49.880
+o debug ali do meu fluxo.
+
+111
+00:06:49.980 --> 00:06:51.760
+É como se eu tivesse ali
+
+112
+00:06:51.760 --> 00:06:54.060
+vários breakpoints que vão
+
+113
+00:06:54.060 --> 00:06:56.200
+ser os meus eventos, só aqui
+
+114
+00:06:56.200 --> 00:06:58.380
+em cada microserviço
+
+115
+00:06:58.380 --> 00:06:59.600
+para poder fazer esse
+
+116
+00:06:59.600 --> 00:07:02.040
+registro do meu fluxo.
+
+117
+00:07:02.180 --> 00:07:04.420
+Então, essa é a diferença
+
+118
+00:07:04.420 --> 00:07:06.800
+entre log e entre trace.
+
+119
+00:07:07.220 --> 00:07:12.240
+Agora, é importante também você entender quais são os componentes
+
+120
+00:07:12.240 --> 00:07:15.020
+que são formados ali no trace, né?
+
+121
+00:07:15.200 --> 00:07:19.240
+Porque como você viu aqui, por ele trabalhar com todo o fluxo,
+
+122
+00:07:19.300 --> 00:07:22.780
+eu tenho muito mais detalhes e componentes do que quando a gente está
+
+123
+00:07:22.780 --> 00:07:25.780
+trabalhando com log, que é simplesmente ali um evento.
+
+124
+00:07:25.780 --> 00:07:29.760
+Então, vamos ver os componentes agora no próximo vídeo.
+

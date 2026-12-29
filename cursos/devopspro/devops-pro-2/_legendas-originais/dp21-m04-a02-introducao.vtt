@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:29.830
+Fala aí, beleza? Vamos começar agora o nosso próximo capítulo do curso de Prometheus. E esse capítulo aqui, ele é extremamente importante, por quê? Até agora, você aprendeu a instrumentar a sua aplicação, a colocar ali as métricas expostas para o Prometheus coletar. Nós conseguimos coletar as métricas da aplicação e também do ambiente Kubernetes, mas falta um ponto aqui muito importante,
+
+2
+00:00:29.830 --> 00:00:49.560
+que é a consulta, como é que eu faço para consultar as métricas da minha aplicação, do meu ambiente, do meu cluster Kubernetes, não importa, do que você quiser. Então esse módulo tem justamente esse objetivo, ensinar você como consultar as métricas utilizando o PromQL.
+
+3
+00:00:49.560 --> 00:01:19.510
+que é a linguagem utilizada pelo Prometheus para consultar as métricas coletadas por ele. Então, o que você vai aprender aqui? O que é o PromQR, como construir as suas consultas para consultar as suas métricas, entendendo aqui os principais recursos do PromQR, utilizando funções e por aí vai. Mas antes, eu quero mostrar para você aqui sobre o projeto que nós vamos utilizar. Ah, Fabrício, mas espera aí, não é o mesmo projeto que a gente utilizou antes?
+
+4
+00:01:19.510 --> 00:01:48.720
+é sim, mas eu fiz algumas alterações aqui nele e eu quero explicar para você. Então vamos lá, deixa eu abrir aqui a minha tela. Beleza, já está aqui aberto. O que acontece? Lá atrás, quando nós instrumentamos a nossa aplicação, eu utilizei a biblioteca padrão do Prometheus para aplicação, a biblioteca padrão ali em Python, certo? Mas a nossa aplicação web, ela estava utilizando ali, na verdade ela ainda está utilizando,
+
+5
+00:01:48.720 --> 00:02:09.210
+um framework para aplicações web, no caso aqui o Flask, certo? E o que acontece com isso? Algumas métricas do que nós instrumentamos antes, como por exemplo a consulta em certos endpoints, você já deve ter pensado que, putz cara, implementar em todos os endpoints
+
+6
+00:02:09.210 --> 00:02:28.230
+daria um certo trabalho eu teria que colocar aqui o registro de métricas em cada endpoint e copiar e colar e ir mudando as nossas labels ali em cada endpoint ou se você já está um pouco mais avançado em relação a Python você pode ter pensado em pegar um middle
+
+7
+00:02:28.230 --> 00:02:54.150
+e colocar ali para interceptar as requisições que vão chegando ali na aplicação. O Flask, FastAPI, todos esses caras têm recursos como esse. E alguém já pensou nisso? Em como simplificar a instrumentação de aplicações dependendo da biblioteca que você está utilizando. Se você está utilizando o Flask, tem ali biblioteca de Prometheus específica para o Flask.
+
+8
+00:02:54.150 --> 00:03:23.680
+Se você tem ali o FastAPI, mesma coisa. Django, Node, AspNet, Java, não importa. É muito provável que a tecnologia que você está utilizando, o framework que você está utilizando, tenha ali uma biblioteca de instrumentação específica para ele. Então, aqui nesse start, aqui nesse ponto de partida dessa aula de PromQL, eu tenho aqui o projeto, o mesmo projeto que a gente utilizou antes,
+
+9
+00:03:23.680 --> 00:03:50.610
+só que utilizando a biblioteca do flask específica para o Prometheus. Então várias métricas que a gente utilizou antes, agora eu vou coletar de uma forma diferente utilizando aqui essa biblioteca específica para o flask. Ah Fabrício, como é que eu faço para fazer a instrumentação? Eu vou deixar esse código disponível para vocês, vou deixar também a documentação,
+
+10
+00:03:50.610 --> 00:04:12.850
+E eu não vou mostrar aqui especificamente porque você vai ver que é muito parecido com o que a gente já fez. No caso, vai ser até mais simples do que a gente já fez. E acaba que cada framework, Flash API, Flash, Django, vai ter a sua biblioteca, sua forma de implementação. E aí, cara, seria muito mais do mesmo.
+
+11
+00:04:12.850 --> 00:04:31.960
+Então, se você está utilizando o FastAPI, procura na internet, pesquisa, que provavelmente tem uma biblioteca muito similar. Esse código vai ficar disponível para você consultar e a gente vai utilizar aqui em todo o conteúdo desse capítulo, certo? Então,
+
+12
+00:04:31.960 --> 00:04:47.460
+Aqui, o que eu fiz foi simplesmente alterar isso. O resto está igualzinho. Eu vou abrir aqui. Eu tenho o cluster Kubernetes, cubctl get all, certo? Eu tenho aqui o nosso cluster Kubernetes rodando.
+
+13
+00:04:47.460 --> 00:05:11.800
+Aqui a nossa aplicação. Eu tenho aqui o Postgre também. O Postgre está lá com aquele container como sidecar, coletando as métricas do Postgre, o exporter do Postgre. Ele está ali vinculado ao meu pod. A aplicação, ela está rodando aqui. Eu tenho aqui, deixa eu pegar aqui.
+
+14
+00:05:12.320 --> 00:05:41.290
+Eu tenho aqui a minha aplicação já rodando nesse IP aqui. Cadê? Vou pegar aqui, continuar no site. Já está rodando. E eu tenho aqui também, rodando no meu cluster, o meu Prometheus. Vou pegar aqui, get namespace, monitoramento, kubectl get all, menos n, monitoramento. Eu simplesmente coloquei em um outro namespace.
+
+15
+00:05:41.290 --> 00:05:53.870
+Conceito de Namespace e Kubernetes tem lá no curso de Kubernetes, não vou entrar aqui em detalhe, mas eu coloquei em Namespaces separados. Então, se eu pegar aqui,
+
+16
+00:05:54.100 --> 00:06:13.410
+e botar o IP aqui do Prometheus, eu vou ter acesso ao Prometheus da mesma forma. Então o ambiente está igualzinho, a única coisa que eu mudei foi a biblioteca. Se você der uma olhada aqui, você vai ver que algumas métricas estão um pouco diferentes.
+
+17
+00:06:13.410 --> 00:06:40.420
+Eu tenho o registro das métricas e você vê aqui, o durationSecondsBucket não tinha esse cara aqui, o FlashHttpRequest. Na verdade, ele é aqui o meu histogram com cada um dos endpoints. Você vê que ele me dá aqui o tempo da requisição aqui em formato histogram, levando em consideração aqui as faixas, os buckets de tempo.
+
+18
+00:06:40.420 --> 00:07:02.550
+e aqui ele tem separado por cada endpoint. Então, você vai ver aqui que cada endpoint que eu for chamando aqui da aplicação, ele vai mostrando. Então, acaba que é um pouco mais padronizado. Então, aqui tem Duration Seconds, tem aqui várias outras métricas, beleza? Então, basicamente, foi essa a alteração que eu fiz aqui.
+
+19
+00:07:02.550 --> 00:07:26.850
+no projeto, certo? Mas a gente vai ver isso conforme for passando aqui o nosso capítulo, beleza? E consultando aqui as métricas, certo? Então é só isso. Alteração simples que eu fiz aqui. O ambiente tá igualzinho do capítulo anterior. É só você pegar aí o código fonte com as alterações, o manifesto, tudo certinho e aplicar no seu ambiente.
+
+20
+00:07:26.850 --> 00:07:53.320
+Lembrando que aqui eu estou utilizando o ambiente na Distortion, estou rodando aqui em ambiente de cloud, mas você pode rodar no KIND, você pode rodar no K3D, você pode rodar em diversos ambientes diferentes de Kubernetes, certo? Então, é só você ter aí o seu ambiente de Kubernetes focal, aplicar e está tudo certo, certo? Então, vamos lá agora entender mais sobre o Promcare.
+

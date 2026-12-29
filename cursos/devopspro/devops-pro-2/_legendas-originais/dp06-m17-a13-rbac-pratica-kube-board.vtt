@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.280
+Bom, então vamos lá. Vamos começar aqui a trabalhar com RBAC na prática.
+
+2
+00:00:03.500 --> 00:00:11.700
+E para a gente trabalhar aqui com RBAC, para você entender todas as permissões que você pode ter no Kubernetes
+
+3
+00:00:11.700 --> 00:00:18.460
+utilizando o RBAC e o SESC Account, eu criei aqui um projeto irado, que eu tenho certeza que você vai curtir,
+
+4
+00:00:18.460 --> 00:00:21.060
+que eu botei o nome de Cubboard.
+
+5
+00:00:21.340 --> 00:00:27.960
+É um projeto de um dashboard bem simples, escrito escrito em Go que tem como objetivo listar os objetos
+
+6
+00:00:27.960 --> 00:00:31.360
+do Kubernetes. Os principais objetos do Kubernetes.
+
+7
+00:00:31.780 --> 00:00:36.080
+Para você ver na prática, a gente vai remover, adicionar permissões e você vai
+
+8
+00:00:36.080 --> 00:00:40.100
+ver a aplicação quebrando, funcionando, listando os objetos e conseguindo
+
+9
+00:00:40.100 --> 00:00:44.280
+visualizar todas as informações. Certo? Esse projeto
+
+10
+00:00:44.280 --> 00:00:45.220
+como eu disse, disse é escrito em
+
+11
+00:00:45.220 --> 00:00:50.380
+gol o repositório dele com o código fonte vai estar em baixo tá na
+
+12
+00:00:50.380 --> 00:00:59.080
+plataforma e eu já tenho ele aqui deixou abrir aqui o projeto certo e aqui ele
+
+13
+00:00:59.080 --> 00:01:06.900
+foi desenvolvido com gol se não me engano 1.22. Deixa eu dar uma olhada aqui no Go Mod.
+
+14
+00:01:07.360 --> 00:01:08.920
+Aqui, ó, 1.22.
+
+15
+00:01:09.480 --> 00:01:11.920
+Mas, se você não quiser rodar localmente,
+
+16
+00:01:12.000 --> 00:01:14.400
+não quiser mexer nele, não tem problema.
+
+17
+00:01:14.500 --> 00:01:16.400
+A imagem está lá no repositório já.
+
+18
+00:01:16.400 --> 00:01:21.720
+Ou você pode utilizar aqui já para construir a imagem no seu repositório.
+
+19
+00:01:22.000 --> 00:01:22.880
+Não tem problema nenhum.
+
+20
+00:01:22.960 --> 00:01:24.120
+Já está aqui com o Dockerfile.
+
+21
+00:01:24.200 --> 00:01:29.800
+Já está até, inclusive, com o manifesto Kubernetes aqui inicial para você utilizar
+
+22
+00:01:29.800 --> 00:01:32.100
+e não tem problema nenhum.
+
+23
+00:01:32.300 --> 00:01:35.280
+Inclusive, esse manifesto, deixa eu até colocar aqui,
+
+24
+00:01:35.600 --> 00:01:38.700
+esse manifesto vai estar aí embaixo também na plataforma,
+
+25
+00:01:38.700 --> 00:01:41.540
+vai estar o link do projeto mais o manifesto.
+
+26
+00:01:42.060 --> 00:01:51.560
+Então, se você não quiser abrir o projeto, não tem problema nenhum nenhum mas eu recomendo que você é utilize que você acesse ele certo e eu
+
+27
+00:01:51.560 --> 00:01:57.940
+vou rodar e aqui antes na minha máquina local mesmo deixa eu ver aqui a cubboard
+
+28
+00:01:57.940 --> 00:02:08.280
+src executar aqui com o go run main opa main.go ele vai executar aqui com o go run main, opa, main.go, ele vai executar aqui e eu quero mostrar ele
+
+29
+00:02:08.280 --> 00:02:10.500
+primeiro como funciona assim em local.
+
+30
+00:02:11.100 --> 00:02:16.060
+Quando eu trabalho com ele assim em local, ele vai pegar as credenciais de acesso pelo
+
+31
+00:02:16.060 --> 00:02:20.340
+meu kubiconfig, então eu vou acessar via a minha conta de usuário.
+
+32
+00:02:20.340 --> 00:02:28.440
+Quando eu executo ele em um container, aí ele utiliza o service acount tem até o trecho de código que eu faço isso deixa
+
+33
+00:02:28.440 --> 00:02:33.880
+eu achar ele aqui pra você ver só a nível de curiosidade deixa
+
+34
+00:02:33.880 --> 00:02:39.880
+eu ver tá aqui ó eu verifico aqui se eu tô utilizando fora
+
+35
+00:02:39.880 --> 00:02:46.120
+do senão ele vai utilizar aqui o inCluster config na que é o com o
+
+36
+00:02:46.120 --> 00:02:52.120
+service account e é isso aí beleza ele utiliza aqui por padrão a porta deixa eu
+
+37
+00:02:52.120 --> 00:02:59.140
+olhar aqui que agora eu não lembro a 3000 então se eu vir aqui ó e executar
+
+38
+00:02:59.140 --> 00:03:08.220
+localhost 3000 eu vou abrir aqui o meu dashboard e aí eu consigo visualizar aqui isso aqui não deveria
+
+39
+00:03:08.220 --> 00:03:15.840
+estar aqui não tem problema eu visualizo aqui ó o objeto clicando aqui no deployment e aí eu consigo
+
+40
+00:03:15.840 --> 00:03:28.240
+listar os namespaces aqui ó consigo visualizar pelos namespaces o kubesystem eu consigo visualizar os deployments do kubesystem, aqui no caso do default, que é o próprio kubboard
+
+41
+00:03:28.240 --> 00:03:31.600
+aqui do node list, que não tem nada
+
+42
+00:03:31.600 --> 00:03:35.780
+o kubepublic e por aí vai, eu consigo ver outros objetos também, como o replica
+
+43
+00:03:35.780 --> 00:03:39.580
+set, aqui utilizando o kubesystem, mesma coisa
+
+44
+00:03:39.580 --> 00:03:43.980
+os pods, mesma coisa aqui, eu consigo visualizar todos os
+
+45
+00:03:43.980 --> 00:03:47.320
+objetos e algumas informações dele aqui
+
+46
+00:03:47.320 --> 00:03:54.340
+certo então como eu tô utilizando aqui o meu usuário local que é o cubiconfig de administrador
+
+47
+00:03:54.340 --> 00:04:01.060
+do cluster kubernetes eu tenho acesso total mas agora a gente vai fazer o seguinte eu vou tirar
+
+48
+00:04:01.060 --> 00:04:06.500
+esse cara eu vou matar aqui o processo tá e a gente vai rodar esse cara no cluster
+
+49
+00:04:06.500 --> 00:04:08.100
+Kubernetes utilizando
+
+50
+00:04:08.100 --> 00:04:10.020
+esse manifesto aqui
+
+51
+00:04:10.020 --> 00:04:12.640
+esse meu arquivo de manifesto inicial
+
+52
+00:04:12.640 --> 00:04:14.160
+então vamos lá
+
+53
+00:04:14.160 --> 00:04:16.280
+eu vou executar aqui o kubectl
+
+54
+00:04:16.280 --> 00:04:18.000
+apply-f
+
+55
+00:04:18.000 --> 00:04:20.080
+tem que voltar aqui pro
+
+56
+00:04:20.080 --> 00:04:22.080
+diretório de aula
+
+57
+00:04:22.080 --> 00:04:23.700
+certo? então
+
+58
+00:04:23.700 --> 00:04:25.760
+vou executar aqui o k, CUBCTL,
+
+59
+00:04:25.920 --> 00:04:30.100
+apply-f deployment, eu vou fazer aqui o deploy, na verdade ele
+
+60
+00:04:30.100 --> 00:04:35.680
+já estava em execução, aqui, ó, CUBCTL get pod, e ele aqui no
+
+61
+00:04:35.680 --> 00:04:40.620
+caso, como eu botei aqui, eu tô rodando no K3D, né, com a
+
+62
+00:04:40.620 --> 00:04:44.900
+mesma configuração que eu fiz antes, eu fiz aqui um port bind
+
+63
+00:04:44.900 --> 00:04:46.660
+da porta 30.000, né, com a porta localuração que eu fiz antes. Eu fiz aqui um port bind da porta 30.000,
+
+64
+00:04:46.920 --> 00:04:50.360
+com a porta local também da minha máquina 30.000.
+
+65
+00:04:50.760 --> 00:04:53.400
+No caso, eu estou utilizando esse setup, vai funcionar.
+
+66
+00:04:53.700 --> 00:04:57.000
+De novo, você pode utilizar qualquer cluster Kubernetes,
+
+67
+00:04:57.800 --> 00:04:59.960
+K3D, Kine, não importa.
+
+68
+00:05:00.320 --> 00:05:03.420
+Você pode utilizar qualquer cluster Kubernetes que vai funcionar.
+
+69
+00:05:03.520 --> 00:05:05.680
+É só mudar ali, botando load balance
+
+70
+00:05:05.680 --> 00:05:08.440
+Se você estiver utilizando ambiente de cloud, né?
+
+71
+00:05:08.820 --> 00:05:10.520
+A gente já fez aqui algumas vezes
+
+72
+00:05:10.520 --> 00:05:17.980
+E se eu vir aqui agora e colocar localhost aporta 30 mil
+
+73
+00:05:17.980 --> 00:05:21.360
+Olha lá, eu tenho aqui a minha aplicação rodando
+
+74
+00:05:21.360 --> 00:05:24.220
+E se eu vir aqui em deployment agora
+
+75
+00:05:24.220 --> 00:05:26.840
+Olha lá, ele deu problema e deu
+
+76
+00:05:26.840 --> 00:05:37.460
+erro porque vamos ver aqui ó o bctl get pod pego aqui ea gente vai ver o que aconteceu o bctl é
+
+77
+00:05:37.460 --> 00:05:46.420
+log né coloca aqui o pod olha lá ele deu exceção qual foi a exceção que ele disparou aqui ó ele diz que
+
+78
+00:05:46.420 --> 00:05:54.220
+esse meu usuário ó o service account default default ele não consegue listar os namespaces
+
+79
+00:05:54.220 --> 00:06:00.200
+ou seja eu não consigo acessar os recursos utilizando o service account que eu tenho agora
+
+80
+00:06:00.200 --> 00:06:06.060
+porque ele não tem permissão então agora vamos começar a trabalhar com o
+
+81
+00:06:06.060 --> 00:06:11.820
+service account e o RBAC para dar o acesso correto e acessar a aplicação da
+
+82
+00:06:11.820 --> 00:06:18.940
+forma que eu espero então agora vou fazer o seguinte eu vou cortar aqui para o
+
+83
+00:06:18.940 --> 00:06:21.040
+vídeo e a gente vai ver como fazer no próximo
+

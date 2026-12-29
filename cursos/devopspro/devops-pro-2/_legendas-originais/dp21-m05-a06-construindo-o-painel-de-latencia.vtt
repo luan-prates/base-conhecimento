@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:21.090
+Bom, então vamos lá. Vamos começar aqui a construir o nosso dashboard com os quatro sinais de olho, montando os nossos painéis. Começando pelo painel de latência. Como eu disse antes, não é uma boa prática você trabalhar com a média do tempo de resposta das requisições, porque você vai ter dados que não são confiáveis.
+
+2
+00:00:21.090 --> 00:00:37.410
+Porque você vai ter momentos em que uma quantidade de requisições vai ter uma taxa muito alta, outros muito baixo. Quando você faz a média, parece que está tudo funcionando corretamente, quando na verdade você tem algumas requisições que demoram mais do que deveriam. Então a gente vai trabalhar aqui com o percent.
+
+3
+00:00:37.410 --> 00:00:53.930
+nós vamos trabalhar aqui com o P99, P95 e o P50, ou seja, saber o tempo de resposta de 99% das requisições, o tempo de resposta de 95% das requisições e o tempo de resposta de 50% das requisições.
+
+4
+00:00:53.930 --> 00:01:10.960
+Então, é isso que a gente vai fazer. Eu já separei aqui a query que vai ser utilizada. A query vai ser a mesma. Eu só vou mudar aqui o valor do percent, certo? Agora, o que é cada elemento aqui dessa query? A gente já estudou sobre o Prom Query.
+
+5
+00:01:10.960 --> 00:01:40.830
+mas eu quero revisar isso aqui com você, certo? Então, a primeira coisa que eu vou colocar é o nome da métrica que eu vou utilizar, que vai ser o Flask HTTP Request Duration Seconds Bucket. É a métrica histogram com o bucket de duração. Aqui eu vou ter os buckets, ou seja, os ranges de tempo ou de valores ali da requisição, certo? Que vai ser a duração da minha requisição em segundos.
+
+6
+00:01:40.830 --> 00:02:06.950
+Depois eu vou trabalhar aqui com o rate para calcular aqui a taxa referente aos últimos 5 minutos, ou seja, eu vou pegar aqui o incremento nesse período de 5 minutos para pegar esse período, lembrando que o rate trabalha com uma amostragem de tempo, no caso aqui 5 minutos, posso botar 10, posso botar 30, por aí vai, mas 5 é um bom valor.
+
+7
+00:02:06.950 --> 00:02:33.220
+Depois, eu vou pegar aqui os valores e vou somar baseado na label LE, que é o less than or equal, ou seja, menor que ou igual. Assim, eu estou somando todos os valores de todos os endpoints e tudo mais, baseado no valor que vai ser o menor ou igual. Certo? Assim, eu vou ter o valor máximo, vamos dizer, daquele percent.
+
+8
+00:02:33.220 --> 00:03:00.090
+Depois eu vou ter aqui o Stock Quant, que vai me calcular aqui o percent que eu quero, no caso aqui 99, 95 e 50, e depois eu multiplico por mil só para converter segundos para milissegundos. Quando a gente fala em tempo de resposta, a gente não mede ali baseado em segundos, nós calculamos baseado em milissegundos. Se alguma aplicação sua tem um tempo de resposta maior que um segundo,
+
+9
+00:03:00.090 --> 00:03:19.530
+Tem algum problema aí. Então, normalmente a gente trabalha com milissegundos. Importante, a label LE é obrigatória, porque a gente está trabalhando com um valor baseado em percent. Eu vou utilizar aqui o sum para agregar todas as instâncias, quando eu estou trabalhando com múltiplas instâncias, e também os endpoints.
+
+10
+00:03:19.530 --> 00:03:37.990
+Se eu não utilizar o sum, ele vai agrupar por instâncias, ou seja, por pods, vai agrupar por endpoints e eu não quero. Eu quero o comportamento da aplicação como um todo. E aí também na legenda a gente vai fazer uma alteração para deixar definido o P99, P95 e o P50.
+
+11
+00:03:37.990 --> 00:04:06.710
+Bom, legal, entendido. Então, vamos fazer o seguinte? Vamos lá montar. Eu aqui, no caso, deixa eu abrir aqui. Eu aqui, no caso, eu já estou com o Docker aqui funcionando. Docker container ls. Olha lá, eu já estou com a nossa solução aqui rodando em Docker. Você pode rodar em Kubernetes, você pode rodar onde você quiser. Estou rodando aqui no Docker porque eu quero mostrar para você que essa parte dá para fazer com Docker e você não precisa gastar aí com o serviço de Kubernetes.
+
+12
+00:04:06.710 --> 00:04:25.810
+ou você pode rodar o Kubernetes local. Então, vamos lá. Localhost, só para a gente ver aqui. Localhost 5000. Está aqui a nossa aplicação. Localhost 9090. Está aqui também o Prometheus. Inclusive, eu já posso até fazer o seguinte. Posso pegar aqui, tá? Essa query aqui e testar.
+
+13
+00:04:25.810 --> 00:04:48.050
+aqui no painel do Prometheus. Deixa eu ver aqui, não retornou, deixa eu ver aqui, vamos lá, deixa eu executar aqui novamente, tá sem valores, vamos fazer o seguinte, deixa eu pegar isso aqui, também eu tenho que começar a executar esse cara aqui continuamente, então deixa eu pegar aqui uma outra tela, certo?
+
+14
+00:04:48.050 --> 00:05:13.810
+aí aqui e aí eu vou rodar aqui o auto refresh pois vai ficar rodando esse cara aqui continuamente para poder gerar as métricas beleza tirado aqui porque a gente não vai usar deixar ele só rodando vamos ver agora aqui ó a lá ele já começou a retornar para mim aqui os valores então aqui ó eu tô tendo um tempo de resposta de 88 milissegundos em 99% das minhas requisições pô
+
+15
+00:05:13.810 --> 00:05:42.440
+é um número legal então beleza que já está funcionando agora vamos fazer o seguinte vamos aqui no grafana e começar a montar o nosso dashboard fazer toda a configuração necessária e fazer aqui o nosso dashboard então eu vou ver aqui localhost 3000 no caso aqui com o docker você vai acessar do jeito que você subiu aí e eu vou colocar aqui admin beleza e vai pedir aqui a nova senha
+
+16
+00:05:42.440 --> 00:06:03.960
+Ok. E aí, beleza. Eu tenho aqui de novo o grafana da mesma forma quando eu rodo lá com Docker, Kubernetes, tem um grafana aqui zerado. Então, o primeiro passo é configurar aqui em Connections os DataSources. No caso aqui, o DataSource. Vou clicar aqui, Edge DataSource, Prometheus,
+
+17
+00:06:03.960 --> 00:06:24.580
+E aí, eu vou colocar aqui o endereço do Prometheus. No meu caso aqui, eu vou utilizar http://prometheus9090. Por quê? Porque eu estou rodando aqui com o Docker. Estou rodando aqui com o Docker, e aí, aqui o nome dele é Prometheus, e eu estou utilizando a porta 9090.
+
+18
+00:06:24.580 --> 00:06:42.640
+No seu caso, com o Kubernetes, você vai acessar lá a URL do serviço, o serviço que está expondo ele na porta que estiver expondo. E aí, vou ver aqui, save test, ele está ali testando, deixa eu ver aqui, aparentemente não foi. Vamos ver o que aconteceu.
+
+19
+00:06:42.640 --> 00:07:00.440
+Prometheus, né? Faz certo que dá certo. Vamos lá, save e teste. Agora foi. Beleza. Então, já tá aqui funcionando. Se eu pegar aqui essa mesma query e vir aqui em explore, eu tenho que ser capaz de acessar aqui as informações. E tá lá.
+
+20
+00:07:00.440 --> 00:07:15.810
+já consegui acessar aqui as métricas aqui que a minha aplicação está expondo certo legal então agora eu posso montar o meu dashboard então para isso eu vou vir aqui em dashboard certo eu vou criar
+
+21
+00:07:15.810 --> 00:07:38.220
+um novo dashboard do zero o dashboard assim que eu crio ele para começar a criar aqui um dashboard o dashboard ele é composto de alguns elementos eu tenho aqui a parte de filtro aqui de busca na verdade não é um filtro mas é um range de tempo aqui que eu vou efetuar a busca né que eu vou
+
+22
+00:07:38.220 --> 00:07:58.070
+Exibir aqui a visualização, o tempo de refresh e aqui eu tenho os painéis. Os painéis são as visualizações que eu vou colocar aqui para o meu dashboard, certo? Então vou adicionar aqui uma visualização, vou colocar aqui o data source, certo? E aí ele vai botar aqui ó, um
+
+23
+00:07:58.070 --> 00:08:27.870
+um painel para eu editar, certo? E aí, esse painel, eu vou ter que adicionar aqui as queries necessárias para poder fazer aqui a visualização. Então, você pode muito bem pegar aqui o Explore, que tem aqui para visualizar as queries, colocar as queries ali para visualizar, depois você pega as queries e coloca aqui. No caso, vou pegar aqui tão simples quanto isso, copiar, colar, dar aqui um Run Query, e aí vai aparecer aqui para mim, certo? Acabou?
+
+24
+00:08:27.870 --> 00:08:43.160
+Não, isso aqui é a query, é o que eu quero que ele vá exibir. Mas eu tenho aqui algumas customizações que eu vou fazer aqui no meu painel. Primeira coisa, você pode ver aqui que eu tenho as visualizações.
+
+25
+00:08:43.160 --> 00:09:01.630
+Eu posso visualizar em barra, numeral, status, gauge, barra, tabelas, registro, tempo e valores.
+
+26
+00:09:01.630 --> 00:09:18.410
+a tabela é legal para log eu tenho aqui em pizza e por aí vai no nosso caso faz mais sentido visualizar aqui em time series né em linha do tempo beleza então vou deixar dessa forma aqui mesmo como eu disse eu tenho aqui ó uma seleção de intervalo de tempo então por exemplo
+
+27
+00:09:18.410 --> 00:09:35.270
+eu tenho muito tempo aqui sem nenhuma informação. Eu acabei de rodar esse cara, então ele não está mostrando aqui o dia inteiro. Eu posso colocar aqui, por exemplo, para ele exibir os últimos 15 minutos. E aí ele vai mostrar aqui os últimos 15 minutos. Posso botar aqui para ele fazer um refresh a cada 5 segundos.
+
+28
+00:09:35.270 --> 00:09:53.610
+Aqui é legal para você gerenciar o intervalo de tempo que você quer exibir e o tempo que você quer que ele atualize. Isso aqui ajuda bastante quando você coloca um painel na televisão, deixa no monitor e ele fica processando frequentemente. E aí fica bem legal.
+
+29
+00:09:53.610 --> 00:10:12.050
+Legal, isso aqui ele vai ficar aqui atualizando, mas dá pra gente fazer muito mais coisa além disso. Eu tenho aqui a descrição, que é pra colocar aqui sobre o que é esse painel. Tem o título, aí eu vou botar aqui latência pra gente saber o que é esse painel.
+
+30
+00:10:12.050 --> 00:10:29.670
+E um outro ponto que eu posso definir aqui também é a parte de unidade. Cadê? Vamos ver aqui embaixo. Vamos descer aqui. Cadê? Eu posso definir a unidade. No caso aqui, a unidade eu vou botar em milissegundos.
+
+31
+00:10:29.670 --> 00:10:54.290
+Cadê aqui? Milliseconds. Deixa eu botar aqui, MS. Aqui ó, Milliseconds, né? Porque eu tô trabalhando com milissegundos, aí vai começar a mostrar aqui. Eu posso definir aqui um valor mínimo, eu posso definir aqui um valor máximo, certo? Eu posso definir aqui o número de casas decimais que eu vou utilizar. No caso, eu não vou fazer isso aqui, tá? Eu vou deixar aqui automático.
+
+32
+00:10:54.290 --> 00:11:11.830
+Outro ponto que eu posso configurar aqui também é a parte de legenda. Está vendo aqui esse valor aqui embaixo? Ele mostra a minha Query. Deixa eu até fazer um outro ponto aqui que vai ser melhor ainda de visualizar. Eu tenho aqui a primeira Query que eu adicionei. Aqui, a Query A.
+
+33
+00:11:11.830 --> 00:11:29.970
+Eu vou fazer o seguinte, eu vou adicionar aqui a segunda query, que é a mesma query aqui, Instagram, certo? Aqui, ao invés de 99 vai ser 95, certo? RunQuery, aqui ó, e aí mostra agora o tempo de resposta de 95% das minhas requisições.
+
+34
+00:11:29.970 --> 00:11:52.710
+e agora eu vou poderia copiar aqui né vou fazer aqui mesma coisa vou adicionar aqui cadê ó a minha query é 50 o meu p50 e aí ele vai mostrar aqui também beleza aí você vê que um valor menor ainda certo então legal eu tenho aqui três colegas que formam o meu gráfico
+
+35
+00:11:52.710 --> 00:12:11.820
+Só que aqui eu tô mostrando a query em si, e eu não quero. Eu quero dar uma melhorada aqui nessa legenda. Eu posso vir aqui em cada query, e aqui em options, eu tenho a parte de legenda. E aí eu posso colocar aqui uma legenda específica. Eu posso botar customizado e botar aqui. Esse aqui é...
+
+36
+00:12:11.820 --> 00:12:31.930
+P99 então percebe que eu tenho total flexibilidade em relação ao que eu posso fazer aqui no meu board certo aqui no meu painel certo botar aqui ó 50
+
+37
+00:12:31.930 --> 00:12:51.470
+e aí beleza, muito melhor de visualizar e aí tem muito mais coisas que eu posso fazer aqui em relação à configuração mas um outro ponto que é bem legal aqui é o Threshold, eu posso definir aqui uma regra de cores
+
+38
+00:12:51.470 --> 00:13:15.400
+para ele sinalizar, aqui para mim, baseado em determinados valores. Aqui, por exemplo, Threshold. Eu posso colocar aqui que, por exemplo, valores, deixa eu botar aqui, que a partir de, vou botar aqui, a partir de, deixa eu ver qual o valor que está aqui, R$4,95, aqui R$4,75, eu vou botar aqui, a partir de R$4,5,
+
+39
+00:13:15.400 --> 00:13:44.920
+tem que ficar já aqui um Threshold vermelho. Aqui no caso, 4.5, eu vou botar aqui 4, ele fica em amarelo. E aí, Base, ele vai ficar aqui em verde. E aí, ele mostra aqui para mim a diferença desses valores, certo? Deixa eu ver aqui. Aqui, no caso, ele não está funcionando porque está com Time Series. Mas, por exemplo, se eu botar aqui em Gauss, ele mostra aqui para mim. Depende muito do recurso que você está utilizando.
+
+40
+00:13:44.920 --> 00:14:02.130
+mas isso aqui é bem legal aqui no caso ele não vai mostrar porque eu tô trabalhando com time series mas aqui ó engalge ele funciona eu posso botar aqui por exemplo aqui tá 4,75 quando eu botei 4,5 eu vou botar aqui 4,8 certo
+
+41
+00:14:02.130 --> 00:14:28.150
+ele já ficou aqui amarelo e por aí vai tá então esse recurso aqui só quando trabalha com o gaucho beleza mas é um recurso bem legal que você pode definir aqui também certo bom então é isso montamos aqui deixa eu ver se tem mais alguma coisa deixa eu ver aqui não aqui é bom você depois de dar uma investigada posso botar aqui ó o desenho da linha que no caso está reto né e não tá oscilando muito
+
+42
+00:14:28.150 --> 00:14:48.470
+mas depois você pode fazer um cenário e rodar com teste de carga para você ver mais detalhes então salvo aqui beleza salvei eu botei aqui o nome correto para o dashboard deixa eu colocar aqui cadê deixa eu ver aqui settings aqui ó botar 4
+
+43
+00:14:48.470 --> 00:15:14.930
+sinais de ouro certo e aí eu opa beleza salvo aqui ok a beleza quatro sinais de ouro e aí eu tenho aqui ó o meu painel de latência e aí eu posso flexibilizar aqui eu posso dimensionar ele aqui da melhor forma possível e aí eu posso ir mudando aqui também o intervalo que eu vou trabalhar certo bom então
+
+44
+00:15:14.930 --> 00:15:27.080
+Criamos aqui o nosso painel de latência. Vamos agora para o próximo que vai ser a quantidade de acessos, vai ser a quantidade de requisições que eu estou recebendo.
+

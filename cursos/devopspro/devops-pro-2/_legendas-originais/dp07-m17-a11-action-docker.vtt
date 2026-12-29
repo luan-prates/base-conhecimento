@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.620
+Por último agora, e não menos importante, eu vou mostrar para você como criar uma action utilizando docker.
+
+2
+00:00:07.620 --> 00:00:09.920
+Aqui a gente vai trabalhar com containers.
+
+3
+00:00:10.240 --> 00:00:18.080
+Então, basicamente, eu vou colocar todo o código no repositório, claro, tudo que é necessário para executar,
+
+4
+00:00:18.460 --> 00:00:30.380
+mas ali eu vou ter que inserir também um dockerfile, para ele poder construir essa essa imagem criar o container para executar essa action é importante também o seguinte a gente revisar aqui
+
+5
+00:00:30.380 --> 00:00:38.540
+que esse tipo de action ele só pode ser utilizado em agentes de execução linux
+
+6
+00:00:38.540 --> 00:00:48.420
+ou seja quando você for definir ali o runzone você vai ter que utilizar o Ubuntu, se você for utilizar um runner gerenciado pela GitHub,
+
+7
+00:00:49.080 --> 00:00:55.240
+ou o seu ambiente vai ter que ser Linux, se você estiver utilizando um self-runner.
+
+8
+00:00:55.380 --> 00:00:58.980
+Então, é importante você se ligar nesse detalhe.
+
+9
+00:00:58.980 --> 00:01:06.000
+A vantagem é que você vai conseguir montar o ambiente da forma correta, com tudo que é
+
+10
+00:01:06.000 --> 00:01:12.600
+necessário para executar essa action. Mas ao mesmo tempo você vai ter problemas em
+
+11
+00:01:12.600 --> 00:01:18.120
+relação à performance da execução, porque toda vez que você for executar essa action
+
+12
+00:01:18.120 --> 00:01:23.040
+ele vai construir a imagem utilizando o dockerfile. A gente vai ver isso aqui na
+
+13
+00:01:23.040 --> 00:01:30.320
+prática, mas já é importante você tá ciente de que isso acontece agora você quer executar um
+
+14
+00:01:30.320 --> 00:01:36.980
+container como uma action sem precisar construir a imagem e tudo mais você pode
+
+15
+00:01:36.980 --> 00:01:42.260
+utilizar a execução de actions baseado em containers que você viu no capítulo de
+
+16
+00:01:42.260 --> 00:01:48.760
+containers funciona também mas aqui a gente vai criar a imagem sempre que for executar a action, ok?
+
+17
+00:01:48.760 --> 00:01:56.540
+Então, basicamente, o que eu vou fazer aqui? Eu vou utilizar a mesma estrutura, o mesmo comando shell script,
+
+18
+00:01:56.680 --> 00:02:06.840
+a mesma estrutura shell script que eu utilizei no actions utilizando oite, só que agora aqui rodando em containers.
+
+19
+00:02:07.040 --> 00:02:10.360
+Para ter aqui o mesmo comportamento, a mesma ação
+
+20
+00:02:10.360 --> 00:02:13.700
+em cada um dos tipos de Actions que a gente criou.
+
+21
+00:02:14.100 --> 00:02:16.260
+Então, basicamente, eu vou pegar o JavaScript,
+
+22
+00:02:16.260 --> 00:02:21.360
+vou colocar no Dockerfile para ele ser executado em containers.
+
+23
+00:02:21.540 --> 00:02:26.600
+Mas aqui é claro que você pode fazer o que você quiser você pode colocar
+
+24
+00:02:26.600 --> 00:02:33.860
+código em go código python código node código .net não importa containers te dá toda essa
+
+25
+00:02:33.860 --> 00:02:41.300
+flexibilidade então vamos lá vamos fazer aqui a criação desse carinho eu vou criar aqui um novo
+
+26
+00:02:41.300 --> 00:02:46.140
+repositório porque a gente vai trabalhar agora com a Action em Docker,
+
+27
+00:02:46.560 --> 00:02:50.920
+e eu vou chamar esse repositório de Action Docker, certo?
+
+28
+00:02:51.380 --> 00:02:57.440
+E vou criar aqui o repositório de forma pública, vou adicionar aqui o README file,
+
+29
+00:02:57.760 --> 00:03:00.340
+e a gente vai criar esse repositório.
+
+30
+00:03:00.720 --> 00:03:06.600
+Agora que eu já tenho o repositório criado eu vou fazer o seguinte eu vou entrar aqui
+
+31
+00:03:06.600 --> 00:03:14.160
+no editor web porque eu não vou precisar executar código nada disso então vou fazer tudo aqui no
+
+32
+00:03:14.160 --> 00:03:22.500
+editor web mesmo não veste cold web e para criar aqui essa action eu claro vou ter que ter o action
+
+33
+00:03:22.500 --> 00:03:26.160
+e amor que vai ter aí toda a especificação toda a estrutura mas eu também vou ter que ter o action e emul, que vai ter ali toda a especificação, toda a estrutura.
+
+34
+00:03:26.580 --> 00:03:34.540
+Mas eu também vou ter que ter aqui o meu shell script, o meu .sh, que é o que eu vou executar dentro do container.
+
+35
+00:03:34.540 --> 00:03:40.420
+E eu preciso ter também o dockerfile, que vai construir a imagem para criar ali o container.
+
+36
+00:03:40.840 --> 00:03:49.420
+Então, agora eu vou fazer aqui primeiro a criação do shell script é importante também
+
+37
+00:03:49.420 --> 00:03:56.260
+o seguinte se você tá querendo trabalhar dessa forma aqui com o GitHub ou melhor com GitHub
+
+38
+00:03:56.260 --> 00:04:01.660
+actions é importante você ter o conhecimento de Docker para você criar o Dockerfile para você
+
+39
+00:04:01.660 --> 00:04:06.240
+criar a imagem da melhor forma possível se você não conhece sobre docker
+
+40
+00:04:06.240 --> 00:04:14.760
+tem lá o curso docker que cara é sensacional vai te levar de tópicos básicos avançados então vai
+
+41
+00:04:14.760 --> 00:04:28.060
+lá e assistir então vamos lá eu tenho aqui o main.sh e aqui no caso de, o foco aqui não é a gente trabalhar com Shell Script e te ensinar Shell Script.
+
+42
+00:04:28.200 --> 00:04:29.080
+Então o que eu vou fazer?
+
+43
+00:04:29.400 --> 00:04:36.100
+Eu já tenho aqui o meu arquivo .sh, o meu arquivo Shell Script, certo?
+
+44
+00:04:36.260 --> 00:04:44.160
+E basicamente ele faz aqui a mesma coisa que a gente fez lá no Action Composite,
+
+45
+00:04:44.160 --> 00:04:44.540
+a gente fez lá no Action Composite,
+
+46
+00:04:47.800 --> 00:04:51.880
+pegando aqui, executando o curl, autenticando com GitHub Token, pegando aqui o issue ID, o comentário para
+
+47
+00:04:51.880 --> 00:04:55.480
+salvar. O único ponto que a gente tem aqui diferente é o seguinte,
+
+48
+00:04:55.800 --> 00:04:59.700
+eu estou passando aqui também o GitHub Repository, porque dentro do
+
+49
+00:04:59.700 --> 00:05:03.780
+container eu não vou ter acesso a essa informação.
+
+50
+00:05:03.780 --> 00:05:11.040
+Então eu vou passar aqui também como variável na execução aqui
+
+51
+00:05:11.040 --> 00:05:14.960
+e vou adicionar aqui no meu shell script.
+
+52
+00:05:15.200 --> 00:05:20.900
+Você vê aqui que agora os inputs são enviados de uma maneira diferente.
+
+53
+00:05:21.120 --> 00:05:26.440
+Eu estou passando aqui na hora que eu executo a criação do container,
+
+54
+00:05:26.500 --> 00:05:32.680
+a gente vai ver mais na frente, então aqui eu estou definindo essas variáveis e estou
+
+55
+00:05:32.680 --> 00:05:38.960
+pegando aqui depois o comment id, colocando no output e devolvendo da mesma forma que
+
+56
+00:05:38.960 --> 00:05:46.260
+eu fiz antes, então aqui o que mudou foi que eu adicionei o GitHub Repository e agora eu não estou pegando ali pelo input.
+
+57
+00:05:46.720 --> 00:05:52.220
+Eu estou pegando essa informação na hora que eu executo ali o comando de criação.
+
+58
+00:05:52.380 --> 00:05:56.060
+O parâmetro é enviado ali na hora que eu crio o container.
+
+59
+00:05:56.340 --> 00:05:57.240
+A gente vai ver isso.
+
+60
+00:05:57.240 --> 00:06:02.340
+Então aqui eu tenho o main.sh criado, certo?
+
+61
+00:06:03.200 --> 00:06:08.880
+E agora o que eu vou fazer aqui? eu vou criar também o meu dockerfile
+
+62
+00:06:08.880 --> 00:06:21.960
+certo e aqui eu também tenho o meu dockerfile já criado certo e aí eu vou utilizar aqui na esse
+
+63
+00:06:21.960 --> 00:06:28.880
+dockerfile aqui no caso eu tô utilizando uma imagem com o debian tô aqui fazendo a instalação
+
+64
+00:06:28.880 --> 00:06:38.180
+do cão e também do jq que é o que eu tô utilizando aqui ó o cão e também aqui cadê cadê ó o jq certo
+
+65
+00:06:38.180 --> 00:06:46.960
+esses dois pacotes tô copiando aqui o arquivo é main.sh, estou deixando ele como executável e aqui eu
+
+66
+00:06:46.960 --> 00:06:52.760
+executo o meu script, estou executando ele aqui como ponto de entrada
+
+67
+00:06:52.760 --> 00:06:57.580
+utilizando o entry point. De novo, aqui o objetivo não é te ensinar
+
+68
+00:06:57.580 --> 00:07:03.220
+docker, isso aqui se você já conhece docker, eu tenho certeza que você está
+
+69
+00:07:03.220 --> 00:07:05.580
+entendendo a função de cada um
+
+70
+00:07:05.580 --> 00:07:11.100
+desses dessas instruções aqui no dockerfile o dockerfile e o main.sh
+
+71
+00:07:11.100 --> 00:07:17.760
+vão estar aí embaixo na plataforma pra você reproduzir aqui igualzinho eu tô
+
+72
+00:07:17.760 --> 00:07:25.240
+fazendo o que eu quero que você veja é a estrutura de criação da action utilizando docker.
+
+73
+00:07:25.520 --> 00:07:25.840
+Certo?
+
+74
+00:07:26.280 --> 00:07:32.820
+É como você faz para definir a execução desse cara e expor para ele ser executado.
+
+75
+00:07:32.820 --> 00:07:47.560
+Então, aqui, com o dockerfile e o main.sh, eu já tenho aqui tudo que é necessário para poder executar essa rotina, executar essa tarefa. Então agora o que eu vou
+
+76
+00:07:47.560 --> 00:07:58.600
+ter que fazer colocar aqui o action.yml certo e agora a estrutura do meu action.yml os primeiros
+
+77
+00:07:58.600 --> 00:08:06.000
+parâmetros eles vão ser bem parecidos lá com o nosso projeto anterior então já vou pegar aqui
+
+78
+00:08:06.000 --> 00:08:15.420
+github.com vou entrar aqui no action composite certo vou pegar aqui a action e
+
+79
+00:08:15.420 --> 00:08:30.200
+vou copiar só essa parte aqui inicial certo vou pegar esse carinha aqui e vou colocar ele aqui ó certo aqui na na parametrização GitHub token o
+
+80
+00:08:30.200 --> 00:08:39.140
+issue ID o comment e aqui o meu output certo agora tem um ponto aqui importante um outro cara que eu
+
+81
+00:08:39.140 --> 00:08:46.840
+vou adicionar aqui é o GitHub repository pô Fabrício mas você falou aqui que eu vou executar no comando de
+
+82
+00:08:46.840 --> 00:08:52.780
+inicialização. Calma, eu vou mostrar para você onde é que a gente vai alterar isso. Então eu vou
+
+83
+00:08:52.780 --> 00:09:05.460
+adicionar aqui, certo? GitHub repository e aí eu vou botar aqui o description. Opa, description eu vou colocar aqui o id
+
+84
+00:09:05.460 --> 00:09:06.660
+do
+
+85
+00:09:06.660 --> 00:09:10.140
+repositório
+
+86
+00:09:10.140 --> 00:09:13.200
+repositório, certo?
+
+87
+00:09:13.700 --> 00:09:15.280
+dessa forma aqui, beleza
+
+88
+00:09:15.280 --> 00:09:17.040
+então adicionei aqui o parâmetro
+
+89
+00:09:17.040 --> 00:09:19.460
+e agora, já que eu adicionei
+
+90
+00:09:19.460 --> 00:09:21.180
+ah, outro ponto também importante
+
+91
+00:09:21.180 --> 00:09:23.560
+vou tirar aqui o meu
+
+92
+00:09:23.560 --> 00:09:27.740
+output, certo? vou tirar esse cara porque eu
+
+93
+00:09:27.740 --> 00:09:32.660
+não vou pegar o melhor esse valor aqui eu vou tirar esse cara é porque eu não vou pegar aqui
+
+94
+00:09:32.660 --> 00:09:41.900
+da action já que eu tô trabalhando com o doc ele vai pegar aqui do GitHub output e agora né que eu
+
+95
+00:09:41.900 --> 00:09:45.660
+tenho declarado os inputs e os outputs que o que eu vou ter que fazer aqui?
+
+96
+00:09:46.000 --> 00:09:51.300
+Definir o runs, definir como eu vou executar essa action.
+
+97
+00:09:51.800 --> 00:09:54.500
+E aí, para isso, o que eu vou fazer?
+
+98
+00:09:54.900 --> 00:09:57.620
+Eu vou declarar aqui o using,
+
+99
+00:09:57.960 --> 00:10:04.100
+que é qual é a forma que eu vou utilizar aqui para criar e executar essa action.
+
+100
+00:10:04.100 --> 00:10:07.320
+E aqui, quando foi JavaScript
+
+101
+00:10:07.320 --> 00:10:13.920
+eu utilizei o Node 20 quando foi o composite eu coloquei composite e agora que que eu vou colocar
+
+102
+00:10:13.920 --> 00:10:31.680
+é claro que eu vou botar aqui docker porque eu vou utilizar, eu preciso definir aqui como é que eu vou inicializar essa action.
+
+103
+00:10:31.800 --> 00:10:34.040
+Como é que eu vou fazer para executar essa action.
+
+104
+00:10:34.420 --> 00:10:46.620
+No caso aqui, eu tenho que definir a imagem, qual é a imagem que eu vou utilizar, que no caso vai ser o dockerfile, que está aqui, e aí eu vou colocar dockerfile,
+
+105
+00:10:47.340 --> 00:10:51.420
+e aí já entende que vai ser utilizando esse arquivo dockerfile aqui.
+
+106
+00:10:51.420 --> 00:10:55.540
+E aí, agora, vem um outro ponto muito importante,
+
+107
+00:10:55.620 --> 00:10:59.200
+eu preciso definir os argumentos de inicialização.
+
+108
+00:10:59.660 --> 00:11:02.560
+Lembra que eu coloquei aqui no dockerfile o entry point,
+
+109
+00:11:02.800 --> 00:11:04.240
+o comando inicial?
+
+110
+00:11:04.800 --> 00:11:10.180
+Aqui, no action.yml, no arbs, eu vou passar os argumentos
+
+111
+00:11:10.180 --> 00:11:14.220
+adicionais, quais são os argumentos de configuração,
+
+112
+00:11:14.640 --> 00:11:19.800
+que vão ser justamente aqui, o github token, o issue id, o
+
+113
+00:11:19.800 --> 00:11:23.580
+comment e o github repository. Você vê que eu tenho que seguir
+
+114
+00:11:23.580 --> 00:11:25.820
+exatamente essa ordem primeiro
+
+115
+00:11:25.820 --> 00:11:32.180
+GitHub token depois o ishred o comment e por aí vai então é aqui que eu vou fazer a alteração
+
+116
+00:11:32.180 --> 00:11:48.880
+passando aqui os argumentos na ordem correta e aí é claro que aqui eu vou declar contextos eu vou utilizar aqui uma expressão para pegar aqui os contextos em
+
+117
+00:11:48.880 --> 00:12:00.280
+inputs aqui inputs.githubtoken colocando aqui todos os meus inputs na ordem correta como eu
+
+118
+00:12:00.280 --> 00:12:08.220
+falei botar aqui só para copiar toda a estrutura aqui, aqui eu só mudo o valor aqui,
+
+119
+00:12:08.220 --> 00:12:16.960
+vou botar aqui comment beleza e aqui GitHub repository, tão simples quanto isso, então é
+
+120
+00:12:16.960 --> 00:12:27.680
+aqui que eu mudo os parâmetros de configuração, acabou, acabou, é só isso aqui eu vou declarar que eu vou usar um docker file ou melhor
+
+121
+00:12:27.680 --> 00:12:34.520
+o doc a imagem eu passo docker file passo aqui os argumentos e aí acabou quando eu executar esse
+
+122
+00:12:34.520 --> 00:12:41.360
+essa action ele vai construir a imagem e vai executar aí no container lembrando isso daí vai
+
+123
+00:12:41.360 --> 00:12:49.200
+ser feito toda vez que eu for executar essa action então eu vou ter aí essa demora por conta da construção da imagem
+
+124
+00:12:49.200 --> 00:13:12.420
+mas a vantagem é que eu posso utilizar qualquer coisa dentro de container então beleza vou vir aqui vou ad botar aqui ó comit inicial certo beleza do commit ok e agora vamos só conferir
+
+125
+00:13:12.420 --> 00:13:21.180
+aqui se foi eu já tenho os arquivos aqui tá tudo certo tudo pronto já posso utilizar agora essa
+
+126
+00:13:21.180 --> 00:13:25.620
+action em qualquer outro workflow e é isso que a gente vai fazer no próximo vídeo.
+
+127
+00:13:25.740 --> 00:13:28.140
+A gente vai alterar o action main
+
+128
+00:13:28.140 --> 00:13:30.780
+para utilizar esse carinha aqui
+
+129
+00:13:30.780 --> 00:13:34.560
+no lugar do anterior, do composite que a gente já utilizou.
+

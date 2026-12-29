@@ -1,0 +1,890 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.720
+Show de bola. Então agora você também já sabe como executar de forma ordenada os seus containers, organizar essa ordem.
+
+2
+00:00:06.820 --> 00:00:08.200
+Mas tem um detalhe aqui.
+
+3
+00:00:08.960 --> 00:00:18.680
+Eu aqui estou utilizando o Docker Compose, subindo a minha stack, subindo aqui todos os elementos dos containers,
+
+4
+00:00:18.680 --> 00:00:23.240
+subindo o Postgre, o Kubeneos, volume, network.
+
+5
+00:00:23.880 --> 00:00:26.500
+E tem até que tirar aqui depois esse cara, mas tudo bem.
+
+6
+00:00:27.160 --> 00:00:32.200
+Mas tem um detalhe, esse processo de criação aqui dos meus containers,
+
+7
+00:00:32.740 --> 00:00:37.800
+eu sempre preciso antes subir a minha imagem lá para o Docker Hub,
+
+8
+00:00:37.880 --> 00:00:44.380
+ou pelo menos construir aqui a imagem da aplicação, fazer ali o upload,
+
+9
+00:00:44.520 --> 00:00:46.980
+fazer o push para o Docker Hub,
+
+10
+00:00:47.080 --> 00:00:51.540
+ou até posso utilizar aqui o local e tal, mas eu tenho que fazer esse processo
+
+11
+00:00:51.540 --> 00:00:55.160
+de construção da minha imagem da aplicação aqui.
+
+12
+00:00:55.720 --> 00:01:00.180
+Eu teria que, para fazer alguma alteração de código aqui,
+
+13
+00:01:00.680 --> 00:01:04.220
+poder adicionar uma nova feature ou corrigir um bug,
+
+14
+00:01:04.220 --> 00:01:06.720
+eu teria que vir aqui, executar dentro do meu projeto aqui, né, poder adicionar uma nova feature, eu corrigir um bug, eu teria que vir aqui, executar,
+
+15
+00:01:07.680 --> 00:01:13.900
+né, dentro do meu projeto aqui, dentro do Kubinios, eu teria que entrar aqui no SRC,
+
+16
+00:01:13.900 --> 00:01:22.120
+executar docker, build, menos t, para construir a imagem e depois executar o docker compose.
+
+17
+00:01:22.400 --> 00:01:25.620
+Cara, não seria mais fácil não seria mais
+
+18
+00:01:25.620 --> 00:01:31.760
+eficiente se no processo de execução do compose eu também construir essa minha
+
+19
+00:01:31.760 --> 00:01:37.620
+imagem você irado né e o docker compose ele tem esse recurso onde você consegue
+
+20
+00:01:37.620 --> 00:01:44.400
+especificar que os parâmetros de build de uma imagem do de um container ou de
+
+21
+00:01:44.400 --> 00:01:46.380
+outros containers específicos também aqui
+
+22
+00:01:46.380 --> 00:01:52.440
+da sua stack, do seu conjunto de containers que são declarados aqui no Compose
+
+23
+00:01:52.440 --> 00:01:56.240
+e fazer a construção no momento em que você vai executar aqui o Compose.
+
+24
+00:01:56.860 --> 00:02:00.920
+Bora fazer isso agora aqui junto com o projeto Kubenews, certo?
+
+25
+00:02:01.240 --> 00:02:06.280
+Primeira coisa que eu vou fazer é dar uma arrumada aqui no Compose. Eu vou vir aqui,
+
+26
+00:02:06.840 --> 00:02:08.320
+subir aqui o nível de novo,
+
+27
+00:02:08.560 --> 00:02:09.540
+tá aqui o Compose,
+
+28
+00:02:09.980 --> 00:02:11.880
+eu vou matar aqui
+
+29
+00:02:11.880 --> 00:02:13.320
+o meu Compose,
+
+30
+00:02:14.060 --> 00:02:16.200
+aqui os containers que estão rodando
+
+31
+00:02:16.200 --> 00:02:17.800
+aqui agora, certo?
+
+32
+00:02:17.800 --> 00:02:19.880
+Removeu o NGNX, o CUBINILS,
+
+33
+00:02:19.900 --> 00:02:21.040
+o POSTGRIP pra
+
+34
+00:02:21.040 --> 00:02:23.240
+tá aqui com a minha
+
+35
+00:02:23.240 --> 00:02:24.920
+stack zerada.
+
+36
+00:02:28.200 --> 00:02:36.800
+Deixei terminar aqui, está matando o post e agora o que eu vou fazer? Eu vou primeiro tirar aqui esse nginx daqui, vou tirar esse
+
+37
+00:02:36.800 --> 00:02:46.340
+name daqui e vou tirar o external true. Eu vou deixar aqui para criar a network no momento que eu for executar o projeto.
+
+38
+00:02:46.520 --> 00:02:48.120
+E agora, o que eu vou fazer?
+
+39
+00:02:48.480 --> 00:02:52.640
+O Compose está fora do meu repositório do Kubinios.
+
+40
+00:02:53.200 --> 00:02:54.160
+Então, eu vou fazer o seguinte.
+
+41
+00:02:54.280 --> 00:02:55.700
+Eu vou jogar ele aqui para dentro.
+
+42
+00:02:56.120 --> 00:03:03.860
+Eu vou mover ele aqui para o meu diretório do projeto, para ele ser versionado junto com o meu código.
+
+43
+00:03:04.320 --> 00:03:06.460
+Eu não vou colocar aqui dentro do SRC, não.
+
+44
+00:03:06.520 --> 00:03:11.940
+Vou colocar aqui um nível acima, vou deixar um pouquinho separado aqui do meu código.
+
+45
+00:03:12.220 --> 00:03:16.540
+Poderia colocar aqui, não tem problema, mas aqui eu vou deixar dessa forma.
+
+46
+00:03:16.540 --> 00:03:20.540
+E eu vou alterar aqui um pouquinho o meu arquivo Compose.
+
+47
+00:03:20.680 --> 00:03:27.900
+Eu preciso especificar que essa imagem aqui vai passar pelo processo de construção.
+
+48
+00:03:28.000 --> 00:03:32.840
+Eu vou construir essa imagem no momento que eu vou executar o compose.
+
+49
+00:03:32.980 --> 00:03:39.560
+Então eu coloco aqui o campo build para especificar que eu vou construir essa imagem.
+
+50
+00:03:39.940 --> 00:03:46.120
+E até o autocomplete aqui da extensão do Docker já preencheu aqui os dois campos que eu preciso passar.
+
+51
+00:03:46.580 --> 00:03:52.320
+Eu preciso passar o contexto, que é justamente o diretório que eu vou enviar para o Docker Dimon
+
+52
+00:03:52.320 --> 00:03:57.820
+para ele construir essa imagem e também o Dockerfile que eu vou utilizar.
+
+53
+00:03:58.620 --> 00:04:02.500
+No caso aqui, eu vou utilizar o próprio Dockerfile mesmo.
+
+54
+00:04:02.640 --> 00:04:07.920
+Já está aqui o meu arquivo Dockerfile com toda a receita de construção da minha imagem.
+
+55
+00:04:08.100 --> 00:04:12.480
+E o contexto, eu vou colocar o diretório src,
+
+56
+00:04:12.620 --> 00:04:15.040
+porque eu vou enviar só o src.
+
+57
+00:04:15.120 --> 00:04:18.280
+Eu não preciso enviar o que tem aqui no Compose.
+
+58
+00:04:18.280 --> 00:04:22.220
+E aí, desta forma, eu já deixo declarado
+
+59
+00:04:22.220 --> 00:04:26.260
+que sempre que eu for subir o meu Compose,
+
+60
+00:04:26.400 --> 00:04:28.840
+que eu for subir os containers no meu Compose,
+
+61
+00:04:28.920 --> 00:04:32.100
+ou os elementos, o volume, a network,
+
+62
+00:04:32.620 --> 00:04:36.580
+ele vai também fazer o processo de build da imagem antes.
+
+63
+00:04:36.720 --> 00:04:40.060
+E tem algumas coisas que eu consigo fazer aqui também,
+
+64
+00:04:40.180 --> 00:04:43.160
+alguns recursos que eu posso executar.
+
+65
+00:04:43.260 --> 00:04:44.600
+Primeiro, vamos fazer o seguinte,
+
+66
+00:04:44.900 --> 00:04:46.720
+vamos rodar
+
+67
+00:04:46.720 --> 00:04:53.680
+dessa forma que tá aqui onde eu coloquei o build e coloquei definir aqui o contexto definir o docker
+
+68
+00:04:53.680 --> 00:04:59.740
+file vamos construir esse carinha é aqui deixa eu mudar aqui também vou botar aqui ao invés de v2
+
+69
+00:04:59.740 --> 00:05:06.000
+vou botar vou botar assim como o latest mesmo tá vou? Vou botar aqui só sem tag nenhuma, beleza?
+
+70
+00:05:06.920 --> 00:05:07.720
+E aí, ok.
+
+71
+00:05:07.980 --> 00:05:11.920
+Vou colocar aqui, então, agora o meu diretório.
+
+72
+00:05:12.160 --> 00:05:12.960
+Deixa eu...
+
+73
+00:05:12.960 --> 00:05:14.460
+Travou aqui o meu terminal.
+
+74
+00:05:15.160 --> 00:05:17.460
+Deixa eu ver aqui, beleza?
+
+75
+00:05:18.080 --> 00:05:19.440
+Vou botar aqui, ó, aula.
+
+76
+00:05:21.140 --> 00:05:24.220
+Botar aqui dentro do Kubinios, certo?
+
+77
+00:05:24.540 --> 00:05:26.240
+E aqui tá o meu compose.
+
+78
+00:05:26.400 --> 00:05:33.040
+Então, agora eu executo docker compose up menos d.
+
+79
+00:05:33.180 --> 00:05:34.340
+Vamos ver o que vai acontecer.
+
+80
+00:05:35.680 --> 00:05:36.100
+Olha lá.
+
+81
+00:05:36.540 --> 00:05:39.200
+Ele vai fazer aqui o pull da imagem.
+
+82
+00:05:39.660 --> 00:05:41.360
+Ele baixou aqui a imagem.
+
+83
+00:05:41.380 --> 00:05:41.720
+Baixou aqui a imagem.
+
+84
+00:05:41.720 --> 00:05:42.820
+Mas por que isso?
+
+85
+00:05:42.820 --> 00:05:44.680
+Porque eu já tenho essa imagem.
+
+86
+00:05:42.820 --> 00:05:42.980
+Mas por que isso?
+
+87
+00:05:44.660 --> 00:05:44.900
+Porque eu já tenho essa imagem.
+
+88
+00:05:50.120 --> 00:05:50.220
+Ele vai lá no repositório e vê que, cara, essa imagem aqui já existe.
+
+89
+00:05:52.020 --> 00:05:52.100
+O Kubinil já tem lá no Docker Hub.
+
+90
+00:05:53.500 --> 00:05:54.160
+Então, ele não constrói novamente.
+
+91
+00:05:56.340 --> 00:05:56.480
+Mas eu posso fazer o seguinte.
+
+92
+00:06:01.120 --> 00:06:02.640
+Se eu estiver desenvolvendo, se eu estiver codificando aqui a aplicação, eu posso fazer o seguinte.
+
+93
+00:06:02.880 --> 00:06:07.500
+Eu posso executar aqui, Docker Compose Up menos D, passando aqui a aplicação eu posso fazer o seguinte eu posso executar aqui ó docker-composeup-d
+
+94
+00:06:07.500 --> 00:06:17.040
+passando aqui a flag ó build e aí eu executo olha só que maneiro ele começa a fazer ali a execução
+
+95
+00:06:17.040 --> 00:06:26.240
+do comando docker build também então com uma linha de comando olha só que maneiro eu com uma linha de comando, olha só que maneiro, eu com uma linha de comando só, eu consigo
+
+96
+00:06:26.240 --> 00:06:28.200
+não só executar os containers
+
+97
+00:06:28.200 --> 00:06:30.480
+como mandar construir a imagem
+
+98
+00:06:30.480 --> 00:06:31.600
+mas
+
+99
+00:06:31.600 --> 00:06:34.120
+eu preciso ter o Dockerfile aqui
+
+100
+00:06:34.120 --> 00:06:35.800
+criado, por isso que eu digo
+
+101
+00:06:35.800 --> 00:06:38.600
+Dockerfile e o Docker Compose
+
+102
+00:06:38.600 --> 00:06:40.620
+eles não excluem um ao outro
+
+103
+00:06:40.620 --> 00:06:41.840
+eles são complementares
+
+104
+00:06:41.840 --> 00:06:44.560
+o Dockerfile vai ajudar na construção
+
+105
+00:06:44.560 --> 00:06:45.620
+da imagem e o
+
+106
+00:06:45.620 --> 00:06:46.760
+Docker Compose vai
+
+107
+00:06:46.760 --> 00:06:49.500
+fazer, vai ajudar eu
+
+108
+00:06:49.500 --> 00:06:51.380
+a criar diversos
+
+109
+00:06:51.380 --> 00:06:53.540
+containers. E eu posso utilizar
+
+110
+00:06:53.540 --> 00:06:55.220
+esses caras combinados aqui
+
+111
+00:06:55.220 --> 00:06:57.540
+passando o build no Compose
+
+112
+00:06:57.540 --> 00:06:59.140
+e ele constrói a imagem.
+
+113
+00:06:59.940 --> 00:07:01.620
+Caso eu não tivesse aqui
+
+114
+00:07:01.620 --> 00:07:03.520
+essa imagem aqui,
+
+115
+00:07:03.640 --> 00:07:06.940
+tivesse construindo pela primeira vez, ele iria fazer.
+
+116
+00:07:07.260 --> 00:07:13.000
+Por exemplo, deixa eu botar aqui, sei lá, vou botar aqui um namespace qualquer.
+
+117
+00:07:13.240 --> 00:07:13.600
+Teste.
+
+118
+00:07:13.900 --> 00:07:16.220
+Não vou subir esse cara, vou deixar dessa forma.
+
+119
+00:07:16.220 --> 00:07:26.100
+Se eu executar aqui o build, ou melhor, o up, sozinho, ele vai verificar, não existe, e aí ele constrói a imagem.
+
+120
+00:07:26.460 --> 00:07:26.700
+Está vendo?
+
+121
+00:07:27.040 --> 00:07:31.680
+Então, se eu não passar a flag build, ele vai construir,
+
+122
+00:07:32.000 --> 00:07:33.860
+caso essa imagem não exista.
+
+123
+00:07:34.260 --> 00:07:36.800
+Se você estiver desenvolvendo, estiver codificando,
+
+124
+00:07:36.920 --> 00:07:38.840
+e quiser fazer teste na aplicação,
+
+125
+00:07:39.400 --> 00:07:41.900
+você passa ali a flag build direto,
+
+126
+00:07:41.900 --> 00:07:44.980
+e ele vai sempre fazer a construção,
+
+127
+00:07:47.000 --> 00:07:47.100
+utilizando as camadas de cache.
+
+128
+00:07:50.320 --> 00:07:53.160
+Você vê que eu já tinha essas camadas de construção aqui na minha máquina com outro nome e ele foi lá e utilizou.
+
+129
+00:07:53.160 --> 00:07:58.820
+Então, isso aqui vai ajudar você a ter produtividade na hora que estiver
+
+130
+00:07:58.820 --> 00:08:03.100
+desenvolvendo e utilizando o Docker para rodar no ambiente,
+
+131
+00:08:03.240 --> 00:08:06.300
+garantindo que o seu ambiente de desenvolvimento
+
+132
+00:08:06.300 --> 00:08:15.420
+tem ali semelhança é muito parecido com seu ambiente de produção então por tá desenvolvendo
+
+133
+00:08:15.420 --> 00:08:32.000
+tá codificando o projeto só botar aqui ó docker compose up menos d build e aí ó ele vai construir vai criar aqui é a sua aplicação recriando aqui o cubinil
+
+134
+00:08:32.000 --> 00:08:40.880
+se eu vir aqui e colocar agora local roxo 8080 tá lá minha aplicação na o cubinil rodando se eu
+
+135
+00:08:40.880 --> 00:08:48.100
+botar aqui sei lá teste teste teste vou só testar aqui beleza tá preenchendo mas
+
+136
+00:08:48.100 --> 00:08:56.440
+você vê aqui ó tá com V2 porque lá no repositório lá no código ele deve estar aqui com V2 ó eu fiz
+
+137
+00:08:56.440 --> 00:09:09.000
+alteração atrás e não mudei se eu tirar aqui e executar de novo a build aí vai fazer todo o processo de build da imagem vai fazer aqui é a
+
+138
+00:09:09.000 --> 00:09:17.880
+reconstrução vai recriar aqui o container cubinils porque eu alterei alterei a imagem se eu atualizar
+
+139
+00:09:17.880 --> 00:09:26.100
+aqui ó lá some na hora eu viro aqui ó putz quero bot3, putz, ele vai lá e some aqui também,
+
+140
+00:09:26.260 --> 00:09:27.880
+ó, vai, ou melhor, some não, ele vai
+
+141
+00:09:27.880 --> 00:09:30.000
+criar, vai recriar
+
+142
+00:09:30.000 --> 00:09:31.380
+aqui o meu container,
+
+143
+00:09:31.940 --> 00:09:33.040
+se eu atualizar aqui,
+
+144
+00:09:33.780 --> 00:09:35.800
+ele ainda tá recriando, né,
+
+145
+00:09:35.860 --> 00:09:37.440
+tá aqui fazendo o processo
+
+146
+00:09:37.440 --> 00:09:39.660
+de construção do container,
+
+147
+00:09:39.880 --> 00:09:41.900
+ó, terminou, se eu vir aqui,
+
+148
+00:09:41.900 --> 00:09:43.800
+ó, pá, ó lá, V3,
+
+149
+00:09:44.120 --> 00:09:48.060
+então eu consigo codificar, mandar construir a imagem,
+
+150
+00:09:48.380 --> 00:09:53.900
+ele sobe aqui, me esteque, então eu tenho como fazer, inclusive, um hot reload.
+
+151
+00:09:54.220 --> 00:10:00.500
+Sempre que eu atualizar aqui o código e salvar, ele vai lá, pum, atualiza aqui para mim.
+
+152
+00:10:00.500 --> 00:10:06.180
+A gente vai ver como fazer isso mais na frente montando o ambiente de desenvolvimento
+
+153
+00:10:06.180 --> 00:10:13.800
+em diversas linguagens mas você tem a capacidade de fazer isso aqui usando o recurso de build aqui
+
+154
+00:10:13.800 --> 00:10:21.180
+de imagem junto com o compose Além disso dá para você utilizar aqui alguns comandos que
+
+155
+00:10:21.180 --> 00:10:25.280
+ajudam também bastante na hora de você utilizar o Compose e ter mais produtividade,
+
+156
+00:10:25.740 --> 00:10:28.080
+principalmente nessa hora de gerenciar as imagens.
+
+157
+00:10:28.400 --> 00:10:34.420
+Você pode utilizar aqui o Docker Compose Build apenas.
+
+158
+00:10:34.700 --> 00:10:37.600
+Ele vai só fazer a construção da imagem.
+
+159
+00:10:37.600 --> 00:10:46.820
+Então, se eu vir aqui, Docker Image LS, ele fez a minha imagem, ó, há mais ou menos um minuto atrás.
+
+160
+00:10:47.280 --> 00:10:49.600
+Pô, Fabrício, eu quero botar aqui um nome diferente.
+
+161
+00:10:49.780 --> 00:10:50.320
+Pô, beleza.
+
+162
+00:10:50.440 --> 00:10:52.800
+Vamos botar aqui, sei lá, vai, V3.
+
+163
+00:10:52.800 --> 00:10:55.260
+Vou colocar aqui uma tag V3.
+
+164
+00:10:55.380 --> 00:10:57.100
+Eu coloquei aqui, né, o V3.
+
+165
+00:10:57.200 --> 00:10:58.560
+Deixa eu confirmar aqui.
+
+166
+00:10:59.520 --> 00:10:59.940
+Tá lá, ó.
+
+167
+00:10:59.940 --> 00:11:00.600
+Tá com V3.
+
+168
+00:11:06.460 --> 00:11:12.480
+Então, agora, eu vou criar a versão 3 da minha imagem coloquei aqui né no meu no meu com pose certo você pode parametrizar isso com arquivo em você
+
+169
+00:11:12.480 --> 00:11:18.600
+pode criar aqui um uma tag aqui você pode botar isso depois a gente vai ver
+
+170
+00:11:18.600 --> 00:11:31.040
+como fazer isso é mais pra frente no próximo passo e eu vou vir aqui e fazer o build, ele vai fazer o build e
+
+171
+00:11:31.040 --> 00:11:51.040
+construir a imagem para mim, eu vir aqui ó do minha aplicação eu posso também vir aqui e executar
+
+172
+00:11:51.040 --> 00:12:01.780
+o comando docker compose push e aí ele vai pegar e vai subir essa imagem direto ali do que eu acabei
+
+173
+00:12:01.780 --> 00:12:05.560
+de construir então você pode utilizar com o Compose declarado
+
+174
+00:12:05.560 --> 00:12:08.900
+também para processo de build e de push da imagem.
+
+175
+00:12:09.280 --> 00:12:11.780
+E com a parametrização que a gente vai ver em seguida,
+
+176
+00:12:11.900 --> 00:12:12.880
+fica mais fácil ainda.
+
+177
+00:12:13.340 --> 00:12:16.780
+E, é claro, tem também aqui um outro recurso irado,
+
+178
+00:12:16.920 --> 00:12:20.400
+só que aqui no caso, eu já tenho todas as imagens aqui.
+
+179
+00:12:20.800 --> 00:12:23.800
+Deixa eu vir aqui, ó, Docker, IMAGLS.
+
+180
+00:12:25.920 --> 00:12:27.980
+Eu vou matar esses caras aqui todos, eu vou fazer o seguinte, ó,
+
+181
+00:12:27.980 --> 00:12:28.980
+eu vou executar aqui
+
+182
+00:12:28.980 --> 00:12:32.280
+o docker compose down
+
+183
+00:12:32.280 --> 00:12:34.080
+pra matar aqui
+
+184
+00:12:34.080 --> 00:12:35.940
+tudo, certo?
+
+185
+00:12:36.340 --> 00:12:37.000
+Vamos lá.
+
+186
+00:12:38.860 --> 00:12:39.960
+Deixa ele matar aqui
+
+187
+00:12:39.960 --> 00:12:40.440
+tudo.
+
+188
+00:12:44.000 --> 00:12:56.800
+Beleza, removeu. Agora eu vou executar aqui, ó, doc image rm, botar aqui doc image rs,
+
+189
+00:12:57.480 --> 00:13:05.940
+menos q, ele vai deletar aqui tudo. Deixa eu botar aqui um f aqui, opa, botar aqui um um F aqui, opa
+
+190
+00:13:05.940 --> 00:13:08.140
+vou botar aqui o "-F", pra forçar
+
+191
+00:13:08.140 --> 00:13:10.360
+a exclusão, beleza
+
+192
+00:13:10.360 --> 00:13:12.500
+matei aqui todas as imagens
+
+193
+00:13:12.500 --> 00:13:14.080
+agora eu vou utilizar aqui
+
+194
+00:13:14.080 --> 00:13:15.300
+o docker system
+
+195
+00:13:15.300 --> 00:13:17.880
+prune, pra limpar
+
+196
+00:13:17.880 --> 00:13:19.880
+aqui, tudo que não tá sendo
+
+197
+00:13:19.880 --> 00:13:21.440
+utilizado aqui no meu docker
+
+198
+00:13:21.440 --> 00:13:24.020
+pra limpar tudo, vou limpar aqui
+
+199
+00:13:24.020 --> 00:13:26.400
+imagem, tudo, volume, por quê?
+
+200
+00:13:26.600 --> 00:13:33.180
+Porque eu quero ter certeza de que eu executando aqui, docker-gis não tem realmente nada,
+
+201
+00:13:33.180 --> 00:13:43.420
+e eu posso aqui no caso, executar aqui o docker-compose-build para construir a minha imagem,
+
+202
+00:13:47.320 --> 00:13:47.720
+Compose Build para construir a minha imagem, no caso aqui a imagem do Node, certo?
+
+203
+00:13:52.840 --> 00:13:53.000
+E eu tenho aqui, do Node não, do Kubinios, e eu tenho aqui também uma outra imagem,
+
+204
+00:13:57.060 --> 00:14:10.640
+que no caso é do PostGrid, que eu utilizo aqui as imagens que fazem parte aqui do meu projeto.
+
+205
+00:14:11.400 --> 00:14:17.480
+No caso aqui, ele está baixando o kubenews-latest, que está lá no repositório.
+
+206
+00:14:17.480 --> 00:14:31.420
+Eu acabei fazendo o push, mas aqui no caso eu também posso vir aqui e executar o up menos d fazendo o processo de build novamente,
+
+207
+00:14:31.420 --> 00:14:39.580
+no caso vai ser muito mais rápido porque as imagens já estão aqui e aí eu consigo rodar aqui no kubenews
+
+208
+00:14:39.580 --> 00:14:46.720
+e caso eu faça uma outra alteração, uma alteração aqui em relação a código,
+
+209
+00:14:46.720 --> 00:14:51.720
+eu posso construir de novo e esse cara vai ser atualizado.
+
+210
+00:14:53.280 --> 00:14:53.580
+Beleza?
+
+211
+00:14:54.020 --> 00:14:56.800
+Dessa forma aqui, cadê? Vamos lá.
+
+212
+00:14:57.780 --> 00:14:59.080
+Vamos atualizar aqui.
+
+213
+00:15:00.720 --> 00:15:03.720
+Opa, derrubou lá o container e aí beleza.
+
+214
+00:15:04.280 --> 00:15:07.000
+Claro que esse cara aqui vai ter um downtime,
+
+215
+00:15:07.300 --> 00:15:11.860
+porque o container é eliminado e depois outro é construído no lugar.
+
+216
+00:15:12.060 --> 00:15:17.340
+Ele não tem aqui um gerenciamento de atualização para garantir downtime zero.
+
+217
+00:15:17.540 --> 00:15:23.180
+Mas, cara, você consegue fazer aqui com que o seu processo de desenvolvimento
+
+218
+00:15:23.180 --> 00:15:25.500
+tenha muito mais agilidade
+
+219
+00:15:25.500 --> 00:15:30.500
+porque você está codificando e atualizando a aplicação dentro do seu Compose.
+
+220
+00:15:31.300 --> 00:15:36.260
+E dá para você, inclusive, utilizar aqui algumas técnicas para fazer um hot reload,
+
+221
+00:15:36.580 --> 00:15:42.940
+onde você salva aqui o arquivo e ele já faz o processo de execução novamente do Compose,
+
+222
+00:15:43.100 --> 00:15:46.500
+construindo a imagem e atualizando todo o seu ambiente.
+

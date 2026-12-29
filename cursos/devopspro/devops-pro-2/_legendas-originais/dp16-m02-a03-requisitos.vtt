@@ -1,0 +1,642 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.460
+Bom, então antes da gente começar aqui a realmente colocar a mão na massa, montar aqui o nosso Cluster Kubernetes,
+
+2
+00:00:05.600 --> 00:00:10.100
+vamos entender aqui os requisitos para criar esse Cluster Kubernetes.
+
+3
+00:00:10.240 --> 00:00:12.640
+Então, eu vou compartilhar aqui a minha tela.
+
+4
+00:00:13.260 --> 00:00:19.680
+E o modo que eu vou fazer aqui de instalação do Kubernetes não é o de alta disponibilidade.
+
+5
+00:00:19.820 --> 00:00:23.920
+Então, eu vou ter aqui o quê? Um control plane, certo?
+
+6
+00:00:23.980 --> 00:00:26.660
+Que vai ser aqui o meu orquestrador.
+
+7
+00:00:26.660 --> 00:00:32.140
+E eu vou ter aqui, depois, os worker nodes, certo?
+
+8
+00:00:32.440 --> 00:00:39.620
+Que vão ser ali as máquinas que vão executar aqui os meus pods e os meus containers.
+
+9
+00:00:39.800 --> 00:00:47.660
+E é claro que todos esses caras aqui, eles precisam ter comunicação aqui entre si.
+
+10
+00:00:48.560 --> 00:00:51.860
+Eles precisam se comunicar ali via rede.
+
+11
+00:00:51.860 --> 00:00:57.700
+Agora, Fabrício, eu preciso ter aqui realmente só três máquinas?
+
+12
+00:00:57.800 --> 00:01:04.540
+Eu preciso ter aqui realmente só um control plane e dois worker nodes?
+
+13
+00:01:04.740 --> 00:01:09.040
+Como a gente vai trabalhar aqui com um cenário sem alta disponibilidade,
+
+14
+00:01:09.160 --> 00:01:15.520
+eu realmente vou ter só um control plane. Agora você pode ter mais de dois worker nodes sem problema nenhum.
+
+15
+00:01:16.000 --> 00:01:27.840
+Um worker node só, só se você tiver aí alguma restrição em relação a recurso computacional. Você não coloca dois e até mais, dependendo do ambiente que você quer montar.
+
+16
+00:01:27.980 --> 00:01:30.300
+Então, no mínimo aqui, três máquinas.
+
+17
+00:01:30.460 --> 00:01:33.560
+Agora, quais são os requisitos dessas máquinas?
+
+18
+00:01:33.920 --> 00:01:37.960
+Primeiro, essas máquinas precisam se comunicar via rede.
+
+19
+00:01:37.960 --> 00:01:40.880
+Então, se você está montando no ambiente de VM,
+
+20
+00:01:41.200 --> 00:01:51.340
+se você está montando com as suas máquinas físicas, se você está montando no ambiente de cloud, não importa, as máquinas precisam se comunicar.
+
+21
+00:01:52.100 --> 00:02:06.060
+E outro ponto em relação ao setup, eu vou pegar aqui da própria documentação do Kubernetes, deixa eu ver se é esse aqui não, é outro link aqui, de qualquer forma vai estar aí
+
+22
+00:02:06.060 --> 00:02:07.920
+na documentação
+
+23
+00:02:07.920 --> 00:02:08.980
+vai estar aqui embaixo
+
+24
+00:02:08.980 --> 00:02:12.000
+na plataforma, peraí que
+
+25
+00:02:12.000 --> 00:02:14.260
+eu fiz errado aqui, mas
+
+26
+00:02:14.260 --> 00:02:16.120
+eu vou pegar
+
+27
+00:02:16.120 --> 00:02:17.760
+aqui, ó, o nosso
+
+28
+00:02:17.760 --> 00:02:20.080
+a nossa documentação, e aqui
+
+29
+00:02:20.080 --> 00:02:22.020
+ó, ele mostra pra mim
+
+30
+00:02:22.020 --> 00:02:23.820
+quais são os requisitos
+
+31
+00:02:23.820 --> 00:02:27.260
+de hardware que eu preciso ter e aí você precisa
+
+32
+00:02:27.260 --> 00:02:35.060
+ter aqui ó uma máquina com Linux utilizando o Debian ou RPM certo então você pode utilizar uma
+
+33
+00:02:35.060 --> 00:02:49.020
+máquina Ubuntu uma máquina Debian CentOS não importa você precisa ter uma máquina, ou melhor, três máquinas Linux. No caso aqui, eu vou utilizar o Ubuntu 22.04.
+
+34
+00:02:49.500 --> 00:02:52.940
+Ah, Fabrício, mas eu posso utilizar uma versão mais atual do Ubuntu?
+
+35
+00:02:53.120 --> 00:02:54.280
+Pode, não tem problema nenhum.
+
+36
+00:02:54.280 --> 00:03:03.300
+Em relação ao CentOS e sistemas operacionais, ou melhor, distribuições que utilizam RPM,
+
+37
+00:03:04.020 --> 00:03:06.120
+o setup muda um pouquinho,
+
+38
+00:03:06.260 --> 00:03:08.000
+mas você consegue fazer tranquilamente.
+
+39
+00:03:08.660 --> 00:03:11.340
+Mas aqui eu estou utilizando o Ubuntu.
+
+40
+00:03:11.880 --> 00:03:20.140
+Cada máquina aqui, no meu caso, vai ter pelo menos 2 GB de RAM ou mais e 2 vCPUs.
+
+41
+00:03:20.240 --> 00:03:25.220
+Eu não recomendo que você coloque menos que isso, principalmente no control planning,
+
+42
+00:03:25.380 --> 00:03:29.080
+senão você vai ter problema em relação à orquestração.
+
+43
+00:03:29.240 --> 00:03:33.760
+Aqui ele diz que as máquinas precisam se comunicar via rede,
+
+44
+00:03:34.040 --> 00:03:38.880
+então eu tenho aqui a comunicação feita de forma privada e pública,
+
+45
+00:03:39.340 --> 00:03:43.080
+e é claro que eu preciso ter o CubeADM instalado nessas máquinas,
+
+46
+00:03:43.220 --> 00:03:45.620
+mas aqui não é um pré-requisito de setup,
+
+47
+00:03:45.780 --> 00:03:48.820
+porque a gente vai fazer isso aqui passo a passo.
+
+48
+00:03:49.200 --> 00:03:53.800
+Mas em relação ao ambiente, você precisa ter três máquinas Linux,
+
+49
+00:03:53.800 --> 00:03:58.240
+CentOS, Ubuntu, não importa, aqui a gente vai utilizar o Ubuntu 22.04.
+
+50
+00:03:58.760 --> 00:04:01.680
+As máquinas precisam ter pelo menos 2 GB de RAM,
+
+51
+00:04:02.100 --> 00:04:05.900
+duas vCPUs e e ter comunicação em rede.
+
+52
+00:04:06.120 --> 00:04:08.100
+Agora, questão de segurança.
+
+53
+00:04:08.360 --> 00:04:14.260
+O que eu vou precisar ter em relação à segurança dessas máquinas aqui?
+
+54
+00:04:14.620 --> 00:04:19.580
+É claro que é importante você ter um usuário para poder executar aqui todo o processo de instalação.
+
+55
+00:04:19.580 --> 00:04:22.480
+Eu aqui vou fazer como root, mas não tem problema.
+
+56
+00:04:22.620 --> 00:04:26.920
+Você pode fazer aí um usuário executando o comando com o sudo.
+
+57
+00:04:27.740 --> 00:04:30.660
+E outro ponto também muito importante é firewall.
+
+58
+00:04:31.220 --> 00:04:38.820
+Aqui na documentação eu também tenho a parte de portas e protocolos,
+
+59
+00:04:38.820 --> 00:04:43.900
+a parte de comunicação aqui de rede entre as minhas máquinas.
+
+60
+00:04:44.100 --> 00:04:47.680
+Então aqui no control plane eu tenho que ter
+
+61
+00:04:47.680 --> 00:04:56.200
+aqui essas regras de firewall então eu tenho que ter aqui ó a 6443 aberta para todos os todas as
+
+62
+00:04:56.200 --> 00:05:05.980
+máquinas que na verdade aqui é o API server eu tenho aqui as portas do etc, eu tenho do Kubelet, tenho do Kubischeduler, do
+
+63
+00:05:05.980 --> 00:05:08.260
+Controller Manager e por aí vai.
+
+64
+00:05:08.360 --> 00:05:10.140
+Então eu preciso ter essas portas
+
+65
+00:05:10.140 --> 00:05:12.080
+aqui abertas e no caso
+
+66
+00:05:12.080 --> 00:05:14.280
+dos Worker Nodes, essas aqui.
+
+67
+00:05:14.760 --> 00:05:16.300
+Certo? Então implementa
+
+68
+00:05:16.300 --> 00:05:18.100
+essas regras de firewall também no
+
+69
+00:05:18.100 --> 00:05:20.120
+seu ambiente. E como nós vamos
+
+70
+00:05:20.120 --> 00:05:21.420
+trabalhar aqui também
+
+71
+00:05:21.420 --> 00:05:23.680
+instalando o Calico,
+
+72
+00:05:24.500 --> 00:05:27.680
+que é o CNI, o container network interface que nós vamos
+
+73
+00:05:27.680 --> 00:05:36.560
+utilizar, você precisa ter também as regras do Calico implementadas que eu vou pegar aqui, deixa
+
+74
+00:05:36.560 --> 00:05:45.240
+eu abrir aqui, beleza, tá aqui, tá na mão, Vamos botar aqui. Opa!
+
+75
+00:05:47.060 --> 00:05:47.520
+Vamos lá, faz certo que dá certo.
+
+76
+00:05:51.980 --> 00:05:57.260
+Está aqui, eu consigo ver as regras de rede aqui também. Então, eu preciso implementar essas regras aqui também, certo?
+
+77
+00:05:57.340 --> 00:05:59.980
+Para poder tudo funcionar corretamente.
+
+78
+00:06:00.900 --> 00:06:04.080
+Onde é que eu estou rodando aqui esse ambiente?
+
+79
+00:06:04.400 --> 00:06:09.420
+Como eu não tenho máquina física aqui, nem virtual para fazer esse setup,
+
+80
+00:06:10.080 --> 00:06:14.800
+eu vou fazer aqui todo o laboratório no ambiente da DigitalOcean,
+
+81
+00:06:15.040 --> 00:06:17.620
+que é um dos principais cloud providers aí,
+
+82
+00:06:18.300 --> 00:06:23.600
+ou melhor, vamos dizer que é um dos principais cloud providers secundários,
+
+83
+00:06:23.740 --> 00:06:27.520
+porque ele não está ali junto com a AWS, nem o Azure, nem o Google,
+
+84
+00:06:27.700 --> 00:06:28.760
+está longe disso.
+
+85
+00:06:29.120 --> 00:06:30.960
+Mas é um excelente serviço de cloud,
+
+86
+00:06:31.420 --> 00:06:33.700
+utilizo bastante aqui nos laboratórios,
+
+87
+00:06:33.920 --> 00:06:35.940
+aqui nesse curso, no DevOps Pro,
+
+88
+00:06:36.780 --> 00:06:38.080
+nos meus outros treinamentos,
+
+89
+00:06:38.200 --> 00:06:41.560
+eu vou utilizar bastante sempre aqui a Digital Ocean.
+
+90
+00:06:41.560 --> 00:06:43.120
+Você pode utilizar também, principalmente,
+
+91
+00:06:43.340 --> 00:06:45.180
+porque é uma cloud muito barata.
+
+92
+00:06:45.420 --> 00:06:51.300
+Então é muito mais barato você fazer aqui o seu laboratório no ambiente da DigitalOcean
+
+93
+00:06:51.300 --> 00:06:55.060
+do que no ambiente da AWS, do Azure e por aí vai.
+
+94
+00:06:55.060 --> 00:06:58.120
+Então aqui eu criei três máquinas, certo?
+
+95
+00:06:58.500 --> 00:07:02.540
+Deixa eu confirmar aqui, utilizando o Ubuntu 22.04.
+
+96
+00:07:02.880 --> 00:07:10.260
+Cada um desses aqui tem um IP público eo IP privado então aqui nesse
+
+97
+00:07:10.260 --> 00:07:19.860
+diagrama eu vou ter aqui cada um um IP público certo e um IP privado cada uma dessas máquinas
+
+98
+00:07:19.860 --> 00:07:26.760
+aqui que a gente vai estar trabalhando a Fabrício mas isso é importante isso é importante porque a
+
+99
+00:07:26.760 --> 00:07:34.640
+gente vai ver isso mais para frente no setup do cluster então aqui eu vou ter o IP público e o IP
+
+100
+00:07:34.640 --> 00:07:41.480
+privado nas duas máquinas a comunicação entre eles vai ser pelo IP privado e se eu quiser fazer ali
+
+101
+00:07:41.480 --> 00:07:47.160
+um acesso remoto ou acessar a minha aplicação, eu vou utilizar sempre um IP público.
+
+102
+00:07:47.680 --> 00:07:49.860
+Então, esse aqui é o setup.
+
+103
+00:07:50.220 --> 00:07:56.400
+É claro que cada uma das máquinas você precisa conseguir acessar via SSH.
+
+104
+00:07:56.400 --> 00:08:01.600
+E aí, qual ferramenta você vai utilizar para acessar via SSH essas máquinas?
+
+105
+00:08:01.820 --> 00:08:02.740
+A que você quiser.
+
+106
+00:08:03.120 --> 00:08:05.860
+Você pode utilizar o próprio terminal,
+
+107
+00:08:06.460 --> 00:08:07.940
+você pode utilizar o Put,
+
+108
+00:08:08.000 --> 00:08:10.140
+se estiver utilizando o Windows, você pode
+
+109
+00:08:10.140 --> 00:08:10.720
+utilizar
+
+110
+00:08:10.720 --> 00:08:14.240
+qualquer ferramenta de terminal do Linux
+
+111
+00:08:14.240 --> 00:08:15.940
+também, Mac, não tem problema nenhum.
+
+112
+00:08:16.320 --> 00:08:17.580
+O que eu recomendo para você
+
+113
+00:08:17.580 --> 00:08:20.120
+é utilizar ferramentas
+
+114
+00:08:20.120 --> 00:08:22.080
+de terminal que você consiga
+
+115
+00:08:22.080 --> 00:08:24.000
+executar o mesmo comando
+
+116
+00:08:24.000 --> 00:08:25.920
+em múltiplas janelas, porque a gente
+
+117
+00:08:25.920 --> 00:08:28.060
+vai fazer isso bastante
+
+118
+00:08:28.060 --> 00:08:30.100
+aqui, executar o mesmo comando
+
+119
+00:08:30.100 --> 00:08:32.040
+em várias máquinas e isso
+
+120
+00:08:32.040 --> 00:08:34.040
+vai te dar muito mais eficiência
+
+121
+00:08:34.040 --> 00:08:36.240
+e muito mais agilidade
+
+122
+00:08:36.240 --> 00:08:38.340
+aqui executando os comandos
+
+123
+00:08:38.340 --> 00:08:39.680
+eu aqui no caso
+
+124
+00:08:39.680 --> 00:08:42.100
+como eu trabalho com o ambiente Windows
+
+125
+00:08:42.100 --> 00:08:44.060
+e o WSL, eu vou
+
+126
+00:08:44.060 --> 00:08:46.860
+utilizar aqui o MOBA Xterm.
+
+127
+00:08:47.040 --> 00:08:50.000
+Ele vai estar aí, o link para fazer a instalação vai estar aí embaixo.
+
+128
+00:08:50.140 --> 00:08:51.740
+Ele é para Windows.
+
+129
+00:08:52.060 --> 00:08:56.200
+Eu vou colocar algumas sugestões de terminal também para Linux.
+
+130
+00:08:56.340 --> 00:08:59.920
+Tem o Tilex que eu utilizo bastante, você pode utilizar também.
+
+131
+00:09:00.600 --> 00:09:04.000
+Vou colocar essas sugestões aí, certo?
+
+132
+00:09:04.000 --> 00:09:09.900
+E no caso aqui, eu tenho acesso às duas três máquinas
+
+133
+00:09:09.900 --> 00:09:16.760
+tá eu tenho todas elas aqui e como eu disse o mobile externo ele tem aqui um recurso onde eu
+
+134
+00:09:16.760 --> 00:09:27.140
+consigo habilitar o multi exec para poder executar aqui ó o mesmo comando em todas as máquinas em todos os terminais então aqui ó
+
+135
+00:09:27.140 --> 00:09:35.300
+eu tenho o control plane eu tenho o worker Node 1 e o worker Node 2 certo é importante que você
+
+136
+00:09:35.300 --> 00:09:45.200
+tenha todo esse setup pronto a máquina as máquinas com o Ubuntu tendoo os requisitos mínimos, comunicação de rede,
+
+137
+00:09:45.780 --> 00:09:48.560
+as regras de firewall implementadas
+
+138
+00:09:48.560 --> 00:09:50.360
+e você está utilizando
+
+139
+00:09:50.360 --> 00:09:50.720
+aqui
+
+140
+00:09:50.720 --> 00:09:53.980
+essa ferramenta de terminal
+
+141
+00:09:53.980 --> 00:09:56.200
+que te dá
+
+142
+00:09:56.200 --> 00:09:57.520
+a possibilidade
+
+143
+00:09:57.520 --> 00:10:00.220
+de executar aqui o mesmo comando
+
+144
+00:10:00.220 --> 00:10:01.940
+em múltiplas janelas, certo?
+
+145
+00:10:02.480 --> 00:10:04.180
+Um ponto muito importante
+
+146
+00:10:04.180 --> 00:10:07.860
+aqui, eu vou mostrar para você
+
+147
+00:10:07.860 --> 00:10:14.220
+todo passo a passo aqui para execução dos comandos mas os comandos muitas coisas que eu vou fazer
+
+148
+00:10:14.220 --> 00:10:25.480
+aqui são comandos muito grandes onde pode ter um erro de digitação então junto com os links, eu vou colocar aí embaixo no material
+
+149
+00:10:25.480 --> 00:10:29.900
+uma postila para te mostrar todo o passo a passo,
+
+150
+00:10:30.140 --> 00:10:33.940
+tudo o que eu vou fazer aqui nos próximos vídeos e com todos os comandos.
+
+151
+00:10:34.040 --> 00:10:38.020
+Porque aí você pode fazer aqui copy and paste, copiar e colar os comandos
+
+152
+00:10:38.020 --> 00:10:41.580
+assim como eu vou fazer nos vídeos, certo?
+
+153
+00:10:41.580 --> 00:10:44.800
+Não se preocupe então com a execução do comando,
+
+154
+00:10:46.420 --> 00:10:53.500
+fazer nos vídeos certo não se preocupa então com a execução do comando não fica preocupado não fica preocupada em olhar o que eu tô executando para poder executar também pega o documento que
+
+155
+00:10:53.500 --> 00:10:59.800
+vai estar aí embaixo e segue o passo a passo junto comigo copiando e colando não tem problema nenhum
+
+156
+00:10:59.800 --> 00:11:05.100
+você copiar e colar aqui os comandos, até porque isso vai estar na documentação também do Kubernetes.
+
+157
+00:11:05.780 --> 00:11:10.300
+Você pode consultar também em provas de certificação.
+
+158
+00:11:10.740 --> 00:11:16.080
+Cara, eu tenho certeza que poucas pessoas sabem realmente os comandos de cabeça.
+
+159
+00:11:16.460 --> 00:11:20.300
+Não tem problema nenhum você consultar na documentação ou na postila, beleza?
+
+160
+00:11:20.960 --> 00:11:29.980
+Então, agora que você tem todos os requisitos, vamos fazer agora a instalação passo a passo da criação do nosso cluster Kubernetes.
+

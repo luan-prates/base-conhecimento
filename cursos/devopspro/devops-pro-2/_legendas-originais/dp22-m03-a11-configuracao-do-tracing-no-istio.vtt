@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:26.680
+Então, agora, vamos fazer aqui a configuração do Istio, habilitando o tracing. A configuração é muito parecida com o que a gente já fez com o Prometheus, mas eu vou fazer aqui passo a passo de novo com você para fixar e você entender as diferenças. Então, a gente vai fazer aqui do absoluto zero. É importante você ter aqui um cluster Kubernetes. No caso aqui, eu já tenho. Ele está rodando na DigitalOcean.
+
+2
+00:00:26.680 --> 00:00:52.750
+Mas pode estar rodando aqui localmente, utilizando Kinect, K3D, pode estar na AWS, em qualquer lugar. O importante é você ter aqui um cluster Kubernetes, não tem nenhuma configuração, nenhum requisito aqui adicional. E aí é importante também você ter o isho CTL. Mas acredito que você tenha aí também, porque você já fez a configuração do Prometheus aqui junto comigo para o isho.
+
+3
+00:00:52.750 --> 00:01:15.830
+Outro ponto importante é que nós vamos utilizar aqui como ferramenta para coletar, armazenar e visualizar os dados de trace, que vai ser aqui o Jaeger. Então, você precisa ter um Jaeger rodando. Assim como eu fiz com o Prometheus, eu vou fornecer um manifesto para você com uma configuração base do Jaeger.
+
+4
+00:01:15.830 --> 00:01:41.840
+mas não é uma configuração de produção. Essa configuração de produção você vai ver lá no módulo de Jaeger, e depois nos módulos, nos vídeos mais avançados desse curso, eu vou mostrar como fazer uma configuração pronta para a produção do issue com essas dependências. Mas, por enquanto, o objetivo aqui é ser didático, e aí eu quero que você entenda a configuração do issue. O Jaeger, cara, é um caso à parte, beleza? Então, vamos lá.
+
+5
+00:01:41.840 --> 00:02:00.000
+Da mesma forma que a gente fez com o Prometheus, eu vou ter aqui dois objetos separados que eu vou precisar criar com um arquivo de manifesto. O primeiro é o issue operator, que vai ser o manifesto de configuração do issue.
+
+6
+00:02:00.000 --> 00:02:17.830
+onde eu vou ter aqui o registro dos providers. Eu vou registrar que eu vou utilizar o Prometheus, que eu vou utilizar o Jaeger ou outra ferramenta. Aqui eu vou cadastrar as ferramentas. Eu vou deixá-las disponíveis para serem utilizadas. E eu vou também utilizar
+
+7
+00:02:17.830 --> 00:02:42.440
+o Telemetry API, que vai ser responsável pela telemetria, para que ele colete os dados de observabilidade. Então o issue operator eu cadastro, vou registrar o provider, e o Telemetry API eu vou configurar para que os dataplanes, os meus sidecars com o Envoy funcionem. Então, beleza. Eu tenho aqui o meu cluster Kubernetes, tenho o issuectl,
+
+8
+00:02:42.440 --> 00:03:04.750
+eu vou abrir aqui o VSCode que eu tenho aqui ó esse manifesto inicial aqui ó o issue operator que eu já tenho habilitado aqui o Prometheus agora eu preciso habilitar a parte de Tracing certo e aí eu vou colocar aqui mais alguns parâmetros
+
+9
+00:03:04.750 --> 00:03:27.490
+vou colocar aqui eu vou disponibilizar esse arquivo aqui para você eu não vou botar aqui digitado zero porque eu não tenho necessidade então eu vou disponibilizar aí para você esse arquivo depois então coloco aqui beleza ó e aí vamos entender o que eu fiz aqui em cima e tá habilitando o prometeus ok a gente já fez isso
+
+10
+00:03:27.490 --> 00:03:50.070
+e eu adicionei esse campo para habilitar o Tracing. Então, aqui eu estou falando, olha, além de métrica da coleta de métricas, eu vou ter também o Tracing habilitado. E aí, aqui embaixo, eu estou colocando a configuração do Provider. Eu estou falando, olha, eu vou habilitar aqui o Jaeger, eu dei aqui o nome do Jaeger, vou botar até aqui minúsculo,
+
+11
+00:03:50.070 --> 00:04:11.910
+Certo? E como é que eu vou fazer o envio desses dados para o Jaeger? Eu estou definindo aqui que eu vou utilizar o OpenTelemetry. Como o Jaeger já tem suporte nativo ao OpenTelemetry, utilizando o protocolo hotel, o protocolo oficial do OpenTelemetry,
+
+12
+00:04:11.910 --> 00:04:35.380
+Cara, eu já vou utilizar esse cara aqui. E aí essa configuração já funciona com qualquer ferramenta que trabalhe com o protocolo OpenTelemetry. Aqui eu vou definir a porta 4317, porque eu vou utilizar aqui no caso GRPC, mas se você quiser pode colocar a 4318 para utilizar HTTP, e aqui
+
+13
+00:04:35.380 --> 00:05:02.600
+eu vou utilizar o nome do meu serviço, o endereço, para poder enviar as informações para o Jaeger, certo? Aqui no caso, eu tenho também o Jaeger, o manifesto do Jaeger, que a gente vai executar depois, o Kiali, o Prometheus e por aí vai, que a gente já fez aqui antes na aula de Prometheus, a gente só vai repetir, beleza? Então, vou pegar esse cara aqui,
+
+14
+00:05:02.600 --> 00:05:24.690
+e vou fazer a instalação dele passo a passo. Vou fechar aqui, deixa eu voltar aqui para o meu terminal, e aí eu vou executar aqui o comando isto ctr install-f, tem que pegar lá o caminho, deixa eu pegar aqui certinho, tá aqui ó.
+
+15
+00:05:26.480 --> 00:05:54.980
+Beleza, menos Y para ele dar o Yes lá e já fazer a instalação toda. E aí eu vou executar aqui a instalação. E aí vai fazer todo o processo de instalação aqui para mim. Deixa ele terminar e aí eu volto aqui para o vídeo. Pronto, ele já instalou aqui o isho. E aí agora eu vou fazer o seguinte, eu vou executar aqui também já a instalação
+
+16
+00:05:56.350 --> 00:06:24.580
+do Jaeger, do Kiari, Grafana e por aí vai. Na verdade, eu poderia colocar só o Jaeger aqui nesse momento, mas vai, vamos colocar tudo. Vou executar aqui, kubectl, primeiro vamos ver se está tudo funcionando, kubectl get all, pegar aqui o Istio system, vamos dar uma olhada, ver o que aparece aqui, beleza, está tudo funcionando, aqui o Ingress Gateway, tem aqui o meu Istio também, então está tudo certo. Agora,
+
+17
+00:06:24.580 --> 00:06:47.120
+eu vou executar aqui cubectl apply menos f deixa eu pegar aqui os arquivos vou colocar aqui o grafana e aqui o grafana menos f aqui o prometheus menos f aqui o
+
+18
+00:06:47.800 --> 00:07:14.430
+Eager. E aí, beleza. Ah, bota aqui também o QI. O QI que eu ainda nem falei, mas vou falar daqui a pouquinho. Então, beleza. Vou botar esses aqui. O namespace vai ser o IstioSystem, certo? E aí, vamos executar. Ele vai fazer aqui a instalação de tudo pra garantir que eu já vou ter o Eager instalado, certo? Deixa ele terminar aqui de fazer a instalação de tudo.
+
+19
+00:07:14.430 --> 00:07:39.590
+Beleza, agora vou dar aqui um get all issue system. Beleza, estou aqui com tudo configurado. Agora que eu tenho já criado aqui a instalação do issue e já configurado o meu operator, o meu objeto issue operator, eu preciso agora habilitar, eu preciso configurar o uso desse provider.
+
+20
+00:07:39.590 --> 00:07:46.220
+o uso do IEG. E aí pra isso o que eu vou ter que fazer? Eu vou...
+
+21
+00:07:46.830 --> 00:08:15.310
+criar aqui um outro manifesto que vai ser o meu manifesto de telemetria. Igual eu fiz aqui com o Prometheus, para habilitar a métrica com o Prometheus, habilitando o meu provider de métrica, eu preciso fazer isso com o Jaeger também. Eu poderia colocar aqui tudo junto nesse manifesto de telemetry para colocar a parte de métricas e também o Jaeger, a minha parte de tracing.
+
+22
+00:08:15.310 --> 00:08:32.710
+Mas eu vou fazer o seguinte, eu vou criar um arquivo separado, então eu vou pegar aqui, vou copiar e colar, só para duplicar aqui a estrutura, e aí eu vou vir aqui e vou botar o tracing, para a gente ter aqui separado, e aí eu vou mudar aqui, colocando
+
+23
+00:08:32.710 --> 00:08:55.190
+Essa configuração de telemetria que eu tô fazendo, eu tô colocando no namespace do próprio Istio System. Revisando, quando eu faço isso, eu tô fazendo aqui a configuração do Provider propagando em todo o cluster Kubernetes. Essa configuração vai ser aplicada em todo o cluster Kubernetes.
+
+24
+00:08:55.190 --> 00:09:24.990
+Aqui agora, o que eu vou fazer? Eu vou tirar esse spec e vou definir aqui o spec de Tracing, certo? Vindo aqui, colocando aqui o Tracing, botando aqui o Provider, Name e Error. E aí, isso aqui já vai fazer a configuração. Mas como eu estou trabalhando com Tracing, um ponto muito importante que eu preciso ter definido junto aqui com o meu Provider, já até colocou aqui, mas eu vou botar aqui dessa forma,
+
+25
+00:09:24.990 --> 00:09:52.700
+é a porcentagem de samples, ou seja, qual vai ser a amostragem que eu vou coletar do meu tracing. Quando você vai estudar sobre tracing, você vai entender o seguinte, o tracing ajuda muito a você entender o fluxo de uma requisição em uma aplicação baseada em microserviços. Você vai conseguir debugar, você vai conseguir visualizar todo o fluxo, mas isso tem um preço.
+
+26
+00:09:52.700 --> 00:10:16.270
+isso custa caro em relação a armazenamento. E aí, é uma boa prática você definir aqui um sampling, uma amostragem que você vai coletar. Você não vai pegar todos os dados de tracing, você vai pegar ali uma amostragem, você vai pegar uma porcentagem. Quando a gente trabalha com ambiente de desenvolvimento, normalmente você coloca isso em 100%.
+
+27
+00:10:16.270 --> 00:10:34.040
+Porque aí beleza, cara, não tem problema. Você pode colocar um time to live, um tempo de vida desses dados pequeno. Você pode pegar esses dados de três e, sei lá, deletar todo dia, toda semana, todo mês, porque é um dado de desenvolvimento.
+
+28
+00:10:34.040 --> 00:10:57.040
+ou um dado de homologação. Agora, quando a gente fala em produção, você não vai fazer isso, você vai ter esse dado por muito tempo, então você acaba tendo um custo maior de armazenamento. Então, para definir esse sampling, para você definir essa amostragem, você vai adicionar aqui o Randle Sampling Percentage. Meu inglês é fantástico, mas tudo bem. E aí aqui você vai definir
+
+29
+00:10:57.040 --> 00:11:18.170
+100% 50% vai 10% isso aí depende de você certo então isso aqui define a configuração do Tracing trabalhando com o IEG você pode colocar aqui no issue operator você pode definir também um sampling default
+
+30
+00:11:18.170 --> 00:11:48.120
+Acabou que eu não coloquei aqui, mas você pode fazer isso aqui também, tá? Funciona sem problema nenhum. Aqui, no caso, qualquer namespace ou qualquer ambiente que eu não defina esse sample, ele vai trabalhar com 100% que eu coloquei aqui. E aí, quando eu defino aqui no telemetry essa porcentagem, ele sobrescreve, ok? Então, beleza. Vou vir aqui. Deixa eu só conferir. Namespace issue system.
+
+31
+00:11:48.120 --> 00:12:05.300
+ok então vem aqui cubectl apply-f deixa eu ver aqui pegar aqui o meu diretório ok opa quase ah não tá certo fizer aqui ele vai botar lá no namespace deixa eu até confirmar ó tá certo beleza
+
+32
+00:12:05.940 --> 00:12:33.940
+ele vai aplicar lá, tudo certo, deixa eu ver aqui, cubectl get telemetry, vou botar aqui, e-n is to system, olha lá, beleza, estou aqui com o 3, eu posso também habilitar, já aqui, cadê o meu apply, eu posso colocar aqui também o de métrica, coloco aqui, ele vai aplicar da mesma forma, a is to system, olha lá, beleza, vai aplicar aqui os dois, eu posso colocar
+
+33
+00:12:33.940 --> 00:12:55.030
+os dois assim separados ou posso colocar aqui juntos não tem problema poderia colocar esses dois juntos eu colocaria aqui juntos tá porque é o mesmo namespace então faz sentido colocar tudo junto eu só deixei assim para você conseguir visualizar melhor as possibilidades agora um ponto muito importante aqui
+
+34
+00:12:55.030 --> 00:13:16.510
+Principalmente quando a gente fala em tracing, e eu falei aqui sobre a questão do sampling, da questão de amostragem, é muito comum que eu coloque configurações diferentes dependendo do ambiente que eu estou trabalhando. Se eu estou trabalhando em desenvolvimento, 100%, como eu disse,
+
+35
+00:13:16.510 --> 00:13:34.200
+produção, sei lá, 10% ou menos até, depende do volume de dados que você vai receber. Então, principalmente quando a gente fala em Tracing, é comum eu ter uma configuração mais granular, eu ter um controle maior sobre essas configurações.
+
+36
+00:13:34.200 --> 00:13:51.280
+E aí, revisando aqui esse conceito, é importante você entender que quando você faz essa configuração de telemetria no namespace do issue, o issue system, ele vai propagar no cluster inteiro, certo?
+
+37
+00:13:51.280 --> 00:14:09.960
+mas eu posso mudar esse tipo de configuração para cada ambiente fazendo o que pegando aqui o meu tracing por exemplo e colocando aqui ó tracing botar aqui ó namespace e aí eu posso alterar aqui e colocar por exemplo no
+
+38
+00:14:09.960 --> 00:14:36.030
+default e aí diminua aqui para 50% e aí ele vai fazer a coleta de dados aqui só de 50% certo e aí dessa forma eu consigo separar eu posso criar uma configuração aqui global e posso ir em namespaces específicos de desenvolvimento de produção e por aí vai e
+
+39
+00:14:36.030 --> 00:15:00.430
+e colocar aqui uma amostragem diferente ou qualquer outra configuração diferente. Qual é a dica que eu dou? Para garantir que você vai ser mais conservador nesse sentido, você não vai estourar recurso de armazenamento, a dica que eu dou é, coloca como default aqui, tanto no Tracing quanto no Issue Operator, um sampling baixo.
+
+40
+00:15:00.430 --> 00:15:22.930
+considera que a produção vai, coloca aqui 1%, 5% e por aí vai. E aí quando você for trabalhar num ambiente de desenvolvimento que você quer uma amostragem maior, você quer coletar os dados de todas as requisições, aí você altera e coloca aqui em 100. E aí dessa forma você garante que você vai pk
+
+41
+00:15:22.930 --> 00:15:38.700
+muito mais no conservadorismo do que no exagero de colocar tudo em 100%, beleza? Então eu gosto de fazer dessa forma. Tem uma outra forma aqui de fazer também a configuração, mas esse aqui eu não gosto muito, que é uma
+
+42
+00:15:38.700 --> 00:16:01.230
+uma configuração baseada em um workload específico, em um deployment específico, onde você, além de colocar aqui o namespace, você coloca também um selector. Você define aqui, selector, deixa eu botar aqui, match label, e aí você coloca aqui, sei lá, product page.
+
+43
+00:16:01.230 --> 00:16:28.380
+dessa forma aqui e aí se você aplicar aqui ó vamos colocar esse carinha aqui agora cadê tracing namespace você vai ver que ele vai aplicar e ele só vai funcionar nos deployments que tem aqui essa seleção como eu disse eu gosto mais de colocar nível global e a nível de namespace mas aí vai do seu caso aí e como você quer trabalhar
+
+44
+00:16:28.380 --> 00:16:47.650
+Eu vou fazer o seguinte, eu vou deletar aqui o que a gente colocou aqui de namespace e trabalhar só com o global. Pegar aqui, observabilidade, três métricas, telemetry namespace, opa, tracing namespace,
+
+45
+00:16:47.790 --> 00:17:09.390
+Vou deletar Sky e deixar só o Global. Beleza! Então, aqui eu já tenho tudo configurado. Eu já tenho aqui tudo necessário para ter o Jaeger recebendo as informações. Agora, no próximo vídeo, a gente vai rodar a aplicação, visualizar e navegar melhor aqui e ver o recurso funcionando.
+

@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:29.530
+Bom, beleza. Então agora você sabe como criar a linha de integração de Tracing com o Issue. Já consegue fazer toda a configuração utilizando o Issue Operator e também o Objeto Telemetry. Já sabe também as regras de propagação. Você precisa propagar isso no código, os seus dados de Tracing. Vamos agora para uma parte que é fundamental quando a gente fala em ambientes... Não só em ambientes de grande escala, em grandes projetos,
+
+2
+00:00:29.530 --> 00:00:44.560
+mas qualquer projeto que você quer ter o mínimo de organização com seus dados de observabilidade, especificamente aqui falando sobre Tracer. Vamos falar sobre a customização, porque por mais que a biblioteca do OpenTelemetry
+
+3
+00:00:44.560 --> 00:01:14.380
+ou diversas outras bibliotecas do mercado, te forneça aí um conjunto de informações, tags, metadados que já te ajudam no dia a dia a identificar problemas, o seu processo de identificação de causa raiz e também de troubleshoot. Cara, você precisa otimizar conforme é definido na sua equipe, suas necessidades de negócio ou o workflow que você atua e até mesmo para você
+
+4
+00:01:14.380 --> 00:01:31.070
+conectar a sua ferramenta de observabilidade com agentes de inteligência artificial.
+
+5
+00:01:31.070 --> 00:01:49.250
+você vai enriquecer os seus traces, os seus spans com tags personalizadas. E por que fazer isso? Como eu disse, para você conseguir filtrar seus dados por ambiente, identificar a versão, conectar com outras ferramentas de observabilidade e inteligência artificial.
+
+6
+00:01:49.250 --> 00:02:17.170
+fazer uma gestão melhor dos seus dados, rastrear ambientes para multi-tenancy e por aí vai. Então, cara, customizar tags é fundamental. Você começa a personalizar os seus dados, certo? E para fazer isso com o Issue, eu tenho esse recurso que é o de customização de tags. E com a customização de tags, o custom tags, você pode adicionar tags de algumas formas diferentes.
+
+7
+00:02:17.170 --> 00:02:47.080
+Você pode adicionar aqui, utilizando o tipo de custom tag literal, onde você vai definir um valor fixo, ou seja, por exemplo, ambiente. Ambiente de produção é ambiente de produção. Ele não vai ficar variando conforme você vai fazendo uma requisição ou conforme você faz um novo deploy, uma nova versão. Não. Ambiente de produção é produção. Homologação é homologação. Dados como esse, faz sentido você colocar como um valor fixo.
+
+8
+00:02:47.080 --> 00:03:02.080
+Por exemplo, o próprio ambiente de produção. Outro tipo que é muito utilizado é o tipo header. Esse cara aqui, você vai obter as informações através do header da requisição HTTP.
+
+9
+00:03:02.080 --> 00:03:27.050
+Ou seja, você vai pegar um atributo do seu header, do seu protocolo HTTP, e vai utilizar esse cara como tag. E aí você pode pegar API version, você pode pegar o tenant, o tenant ID, para você saber qual cliente que fez aquela requisição, assim você consegue filtrar. Então quando você quer dinamismo, você quer valores dinâmicos baseados em uma requisição, você pode utilizar esse cara.
+
+10
+00:03:27.050 --> 00:03:50.430
+Então você pode utilizar também o tipo environment, o custom tag baseado em ambiente, onde a variável de ambiente vai determinar o valor de uma tag. E aí você pode botar o nome do cluster, você pode pegar o nome do pod para saber qual pod que processou aquela requisição, você pode colocar uma região e por aí vai. Então são esses três tipos aqui que você vai utilizar.
+
+11
+00:03:50.430 --> 00:04:09.560
+Eu já falei aqui alguns casos práticos para você identificar ambientes utilizando o literal, você rastrear a versão do MapI para você ver qual versão que processou aquela requisição, principalmente quando você está ali num processo de Canary Deployment ou você está fazendo um Blue Green, não, porque você vai
+
+12
+00:04:09.560 --> 00:04:38.030
+mudar ali diretamente, mas quando você está fazendo um Rampage Deploy, quando você está ali mudando a versão da aplicação naquele momento, você tem várias versões ao mesmo tempo, quando você está trabalhando ali também com Feature Flags, cara, são exemplos que você pode utilizar aqui, que faz sentido você pegar ali a versão da API, saber qual versão de API foi que processou. Multitannant e também região, certo? Basicamente, esses exemplos aqui já vão abordar
+
+13
+00:04:38.030 --> 00:04:59.290
+esses três tipos agora vamos fazer isso aqui na prática eu tenho aqui a nossa aplicação e tem aqui já o trace funcionando da mesma forma que a gente deixou aqui tem até aqui já um registro se a gente olhar aqui né abrir aqui ó eu tenho as informações que a gente já tinha vamos agora customizar vamos botar aqui algumas tags a mais
+
+14
+00:04:59.290 --> 00:05:27.490
+Como é que eu faço essa configuração? Para configurar o Custom Tag, você vai fazer o seguinte, você vai fazer essa customização direto no objeto Telemetry. Lembra? O Telemetry vai configurar os seus Providers. Aqui, no caso, eu estou trabalhando com o Provider de Tracing, no caso aqui o Jaeger. Então, para adicionar as Custom Tags, eu vou vir aqui na própria configuração,
+
+15
+00:05:27.490 --> 00:05:42.630
+Vou botar o Custom Tags e aí eu consigo adicionar essas configurações, essas customizações de tag. Então, por exemplo, vou pegar aqui o Custom Tag e vou adicionar, deixa eu pegar aqui da minha colinha que eu já tenho aqui.
+
+16
+00:05:42.630 --> 00:06:09.560
+e vou colocar esse cara aqui. E não precisa se preocupar em digitar aqui tudo igualzinho que eu tô fazendo. Não, eu vou depois fornecer esse código aqui pra você também. Então, aqui ó, criei esse custom tag e botei aqui ambiente. E aí, esse cara, ó, eu tô utilizando o tipo literal. E botei aqui um valor fixo, produção, certo? Beleza, tudo certo. Vou vir aqui e vou salvar esse cara.
+
+17
+00:06:09.560 --> 00:06:21.340
+Então vamos lá, vamos ver aqui esse carinha funcionando, vamos lá, deixa eu abrir aqui, ok, pubctl, apply, "-f",
+
+18
+00:06:22.450 --> 00:06:46.740
+vamos lá, ele vai aplicar, beleza, vamos voltar aqui e agora vamos fazer aqui a requisição, fiz aqui a chamada, legal, vamos lá, vou fazer aqui um find, ok ó, tem um registro, vamos lá ver aqui, vamos ver, aqui não foi, deixa eu ver se teve aqui um delay, fazer aqui algumas chamadas, beleza, vamos lá, aí aqui ó, 29
+
+19
+00:06:46.740 --> 00:07:06.140
+vamos ver agora a lá ambiente production produção então ele já pegou aquele valor fixo que eu coloquei isso e cara botar aqui e ele vai inserir certo agora vamos combinar um negócio eu vou voltar aqui
+
+20
+00:07:06.140 --> 00:07:27.420
+Lembra que eu falei que essa configuração aqui na Wish2System, ela pega o escopo global. Quando eu crio aqui um telemetry e coloco o Wish2System, eu estou pegando esse escopo global e configurando tudo em todo o meu Service Mesh. Estou pegando essas configurações e colocando tudo no meu Service Mesh.
+
+21
+00:07:27.420 --> 00:07:52.840
+Pô, faz sentido eu colocar esse custom tag de produção no meu escopo global? Não faz, né? Porque, cara, o meu ambiente não vai ser determinado pelo cluster Kubernetes. Ele vai ser determinado pelo meu namespace. Então, essa informação precisa ser propagada pelo meu namespace. Então, eu vou fazer o seguinte, eu vou botar aqui em prática
+
+22
+00:07:52.840 --> 00:08:18.000
+aquele conceito onde eu tenho um telemetry também para o namespace vou fazer aqui vou pegar aqui ó e vou copiei aqui só o arquivo e vou botar o tracing e aí vou botar aqui o namespace certo e aí eu vou fazer o seguinte vou pegar esse pegar aqui a minha outra colinha a estrutura que eu tenho aqui e vou colar beleza aqui ó
+
+23
+00:08:18.000 --> 00:08:33.000
+A mesma coisa, eu só coloquei o nome do telemetry, estruturei a mesma, coloquei a configuração inicial do Provider e aqui embaixo tem as Custom Tags. Vamos ver o que eu coloquei aqui, eu tenho o ambiente,
+
+24
+00:08:33.000 --> 00:08:53.430
+Eu já tinha colocado lá e agora coloquei aqui. Aqui eu tirei. Tem aqui o API version que vai pegar do header, ou seja, esse cara é um custom tag baseado no meu header, certo? E aqui eu tenho o nome do header que ele vai pegar. No caso é o XAPI version.
+
+25
+00:08:53.430 --> 00:09:20.210
+Se não tiver nada, ele vai botar lá UNKNOWN, não sabe qual é a versão. Eu criei aqui o Tenant's ID também, para ele extrair também do header, então tem dois exemplos aqui de header, e botei aqui o UNKNOWN. E aqui eu botei dois baseados em variável de ambiente. Botei aqui o IstioMetaClusterID, e coloquei aqui o PodName, para eu saber qual é o nome do pod. Vamos ver esse cara aqui rodando. Vou pegar aqui agora.
+
+26
+00:09:20.210 --> 00:09:38.030
+Vou copiar o relativo IPF e vou executar esse cara. Cubectl, apply, "-f", aplico aqui e vamos lá. Ele criou o meu telêmetro. Eu viro aqui, cubectl, get telêmetro.
+
+27
+00:09:38.030 --> 00:10:01.170
+Agora eu tenho aqui o telemetry do Trace. Lembrando, eu só configurei o Provider utilizando o telemetry. Eu tenho que ter o Istio Operator configurando o Provider bonitinho. E aqui essa configuração vai ser só para o namespace default. Se eu tivesse um outro namespace, teria que fazer isso tudo de novo também.
+
+28
+00:10:01.170 --> 00:10:21.080
+Se você tiver uma padronização, por exemplo, que todas as aplicações do cluster vão ter esse header e por aí vai, você pode botar no escopo global, não tem problema. Não sei se é o seu caso, se for, pode botar aí, não tem problema nenhum. Legal, então coloquei aqui, vamos testar agora. Aplicou, beleza, vamos ver. Eu vou fazer aqui algumas requisições.
+
+29
+00:10:21.080 --> 00:10:47.730
+Vamos lá. Beleza. E agora, vamos fazer um find aqui. Bum. Olha lá. Produção. Pegou o ambiente de produção. Agora, olha só. O API Inversion botou UNKNOWN. Ele não sabe qual é. Por quê? Porque eu não passei. Eu não passei lá no header. Por padrão, a requisição que eu fiz aqui no browser, ele não enviou essa informação. Se eu vir aqui, o tenant.ig, mesma coisa. UNKNOWN. Ele não sabe qual é.
+
+30
+00:10:47.730 --> 00:11:09.480
+E não sabe qual é o meu tenant ID, ok? Qual foi o outro que eu coloquei? Deixa eu ver aqui. Foi o meu cluster ID. Vamos ver aqui o cluster ID. Ele botou aqui o Kubernetes. Beleza, ok. Inclusive ele mostra aqui duas vezes, né? Que é o issue ID e tudo mais. Agora, vamos ver o pod. Vamos ver aqui, ó. Pod name.
+
+31
+00:11:09.700 --> 00:11:26.540
+Porra, olha só que maneiro, ele pegou lá, product page, parará, pegou aqui o nome do pod que processou essa informação. Então percebe como é que eu consigo enriquecer os meus dados de tracing aqui e eu consigo ter
+
+32
+00:11:26.540 --> 00:11:55.190
+muito mais informação do que aconteceu naquela requisição. Eu sei qual foi o pod que processou, eu sei por qual cluster que passou, no caso aqui seria um cluster, mas se você tivesse ali um Jaeger cuidando de vários clusters, isso aí é importante. Eu sei aqui qual é o meu tenant ID e sei aqui também o API version. Ah Fabrício, mas esse aqui não está. Beleza, não tem problema. Se eu pegar aqui, por exemplo, e fizer um
+
+33
+00:11:55.190 --> 00:12:24.350
+comando call, vamos pegar aqui o call, passar aqui o "-h", vou pegar aqui o product page, o link do product page, e colocar aqui, certo? E colocar aqui, por exemplo, é o xtenant id, certo? E aí eu vou botar aqui, sei lá, xtenant, sei lá, xpto, certo? E vou botar um outro aqui,
+
+34
+00:12:24.350 --> 00:12:36.230
+Vou colocar aqui, sei lá, v3. E aí, executo. Vamos ver lá. Ele fez a requisição. Aqui no caso, é claro, html.
+
+35
+00:12:36.370 --> 00:13:06.170
+E aí, vamos ver aqui agora a informação. Se eu der um find aqui. Olha lá. Beleza. Vou pegar aqui, vamos lá. API version unknown. Vou ver o que aconteceu depois. Por que deu esse unknown? Olha lá. Tenant ID XPTO. Então, aqui já pegou o tenant. Provavelmente, o que aconteceu? Eu fui botar lá direto. Vamos ver aqui. X version... Ah, API version.
+
+36
+00:13:06.170 --> 00:13:23.670
+Por isso que deu ruim, porque eu coloquei errado ela. Putz! Faz certo que dá certo, né? Faz certo que dá certo. Vou botar aqui, API... Aí agora, boto aqui, executo... Agora tem que funcionar, né? Faz certo que dá certo!
+
+37
+00:13:23.770 --> 00:13:39.990
+Vamos lá. Beleza. Aqui... Ainda não, cara. Puts. Vamos ver aqui embaixo. Aqui foi... Ah lá, inclusive muda que o UserAgent foi o call que executou. Calma aí, vamos lá. Vamos fazer direito, né?
+
+38
+00:13:39.990 --> 00:13:57.910
+Vamos garantir que eu não estou fazendo cagada? Vamos lá. Está aqui. Version. Espera aí. Vamos botar aqui. Serpin. Beleza. Aí. Vamos lá. Beleza. Aqui. Vamos ver aqui agora. Olha lá. API version v3.
+
+39
+00:13:57.910 --> 00:14:25.480
+Faz certo que dá certo, né, brother? Putz, não tem erro. Então aqui você percebe como você consegue também customizar e otimizar o seu uso também com as ferramentas de observabilidade. Bom, show de bola. Então agora fica aí o seu desafio para você customizar algumas tags e montar aí no seu laboratório. E vamos seguir aqui para as próximas aulas de observabilidade com isso.
+

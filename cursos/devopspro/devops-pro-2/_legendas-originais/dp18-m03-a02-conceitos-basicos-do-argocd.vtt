@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.720
+Bom, então antes da gente ir para a prática realmente,
+
+2
+00:00:02.840 --> 00:00:08.440
+vamos entender os principais termos e conceitos que nós vamos utilizar no Argo CD.
+
+3
+00:00:08.440 --> 00:00:14.260
+Até também para quando eu falar com você, você saber exatamente sobre o que é,
+
+4
+00:00:14.520 --> 00:00:16.800
+para que serve e o que eu estou falando.
+
+5
+00:00:17.020 --> 00:00:19.140
+Primeira coisa, Application.
+
+6
+00:00:19.580 --> 00:00:23.900
+Application é o grupo de recurso que vai ser criado no Kubernetes.
+
+7
+00:00:24.260 --> 00:00:27.580
+Ou seja, toda vez que você for colocar a sua aplicação
+
+8
+00:00:27.580 --> 00:00:29.820
+para ser gerenciada pelo Argo CD,
+
+9
+00:00:30.580 --> 00:00:33.220
+você vai criar uma application para ela.
+
+10
+00:00:33.660 --> 00:00:35.720
+E não é só a sua aplicação.
+
+11
+00:00:35.940 --> 00:00:37.940
+Qualquer componente que você queira
+
+12
+00:00:37.940 --> 00:00:41.680
+que o Argo CD verifique lá no repositório Git
+
+13
+00:00:41.680 --> 00:00:47.980
+a base de verdade, sincronize e faça ser criado no cluster Kubernetes,
+
+14
+00:00:48.260 --> 00:00:52.100
+que o estado do repositório seja exatamente o do cluster Kubernetes,
+
+15
+00:00:52.620 --> 00:00:54.420
+você vai criar uma application.
+
+16
+00:00:54.420 --> 00:00:56.720
+E aí você pode criar várias applications,
+
+17
+00:00:56.940 --> 00:01:00.440
+você pode criar applications dentro de applications,
+
+18
+00:01:00.580 --> 00:01:04.260
+a gente vai ver mais, a gente vai entrar mais a fundo nessa complexidade.
+
+19
+00:01:04.420 --> 00:01:06.180
+Mas application é a base.
+
+20
+00:01:06.740 --> 00:01:11.240
+E application nada mais é do que um Custom Resource Definition,
+
+21
+00:01:11.360 --> 00:01:16.140
+é um CRD criado pelo Argo CD dentro do Kubernetes.
+
+22
+00:01:16.320 --> 00:01:19.640
+Então, a gente vai trabalhar muito aqui com application.
+
+23
+00:01:20.100 --> 00:01:24.000
+Outro ponto importante é o Application Source Type.
+
+24
+00:01:24.420 --> 00:01:31.340
+Como eu já disse antes, uma das vantagens do Argo CD é que você consegue utilizar diversas ferramentas
+
+25
+00:01:31.340 --> 00:01:35.920
+para criar o seu deploy, para gerenciar a sua aplicação.
+
+26
+00:01:35.920 --> 00:01:41.800
+Você pode utilizar Helm, Customize, JSONet, Manifesto e por aí vai.
+
+27
+00:01:42.220 --> 00:01:47.420
+Então toda vez que você vai criar uma application, você vai definir o application
+
+28
+00:01:47.420 --> 00:01:56.140
+source type, qual é a origem, o tipo de origem dessa minha definição da aplicação. E é claro, eu tenho também
+
+29
+00:01:56.140 --> 00:02:07.200
+o tool, que é a ferramenta usada para criar o manifesto, realm, customize e por aí vai. É a ferramenta que vai ser utilizada pelo Repository Service
+
+30
+00:02:07.200 --> 00:02:12.020
+para criar o manifesto final e fazer a sincronização.
+
+31
+00:02:12.880 --> 00:02:15.220
+Além disso, eu tenho o Target State.
+
+32
+00:02:15.340 --> 00:02:16.680
+O que é o Target State?
+
+33
+00:02:16.680 --> 00:02:19.260
+É o estado desejado da aplicação.
+
+34
+00:02:19.720 --> 00:02:23.580
+Ou seja, o estado que é declarado no repositório Git.
+
+35
+00:02:24.060 --> 00:02:29.200
+Então, quando eu estou cri declarado no repositório Git. Então, quando eu estou criando ali o meu repositório Git,
+
+36
+00:02:29.640 --> 00:02:33.480
+declarando tudo que eu quero que seja criado no Kubernetes,
+
+37
+00:02:33.840 --> 00:02:39.340
+eu estou definindo o meu target state, o meu estado-alvo.
+
+38
+00:02:39.500 --> 00:02:41.480
+E eu tenho também o live state.
+
+39
+00:02:41.620 --> 00:02:44.920
+O live state é o estado da aplicação no Kubernetes.
+
+40
+00:02:44.920 --> 00:02:51.100
+E o objetivo do Argo CD é o quê? Fazer com que o Target State e o Live State
+
+41
+00:02:51.100 --> 00:03:06.360
+sejam iguais. E aí eu tenho o Sync Status, que é o status de sincronização dessa minha aplicação. Ou seja, diz como está o estado do ambiente em relação ao estado declarado no repositório Git.
+
+42
+00:03:06.820 --> 00:03:09.040
+Esse é o sync status.
+
+43
+00:03:09.200 --> 00:03:13.340
+A gente vai ver que tem o out of sync, que é quando não está sincronizado,
+
+44
+00:03:13.440 --> 00:03:16.000
+sincronizado e por aí vai. A gente vai ver isso na prática.
+
+45
+00:03:16.440 --> 00:03:22.020
+E eu tenho o sync. O sync é o processo de alteração do estado do ambiente
+
+46
+00:03:22.020 --> 00:03:27.720
+para que ele realmente esteja igual ao desejado no repositório Git.
+
+47
+00:03:27.720 --> 00:03:30.980
+O sync nada mais é do que o processo de sincronização
+
+48
+00:03:30.980 --> 00:03:35.140
+entre o target state e o live state.
+
+49
+00:03:35.760 --> 00:03:40.820
+E eu tenho o sync operation status, que vai indicar se a sincronização
+
+50
+00:03:40.820 --> 00:03:42.980
+foi bem sucedida ou não.
+
+51
+00:03:43.340 --> 00:03:45.320
+Eu posso fazer também um refresh,
+
+52
+00:03:45.540 --> 00:03:48.900
+que vai verificar o código com o estado do Kubernetes.
+
+53
+00:03:49.020 --> 00:03:50.480
+A gente vai ver isso na interface.
+
+54
+00:03:50.600 --> 00:03:54.140
+Eu vou ter lá um botão onde eu faço um refresh na tela
+
+55
+00:03:54.140 --> 00:04:00.300
+e ele vai me dar o estado atual e vai me falar o que precisa ser feito.
+
+56
+00:04:00.820 --> 00:04:07.860
+E um ponto muito importante também é que toda vez que eu faço um deploy no kubernetes utilizando
+
+57
+00:04:07.860 --> 00:04:14.820
+o argo cd que eu faço alteração ali do estado eu vou ter a verificação de saúde da aplicação e aí
+
+58
+00:04:14.820 --> 00:04:23.100
+isso é o health é a verificação de saúde da minha aplicação e vai indicar se ela está sendo executada
+
+59
+00:04:23.100 --> 00:04:25.800
+corretamente eu posso começar a trabalhar com ela.
+
+60
+00:04:26.040 --> 00:04:30.080
+E por conta do Health, ele ter essa verificação de saúde da aplicação,
+
+61
+00:04:30.540 --> 00:04:35.380
+eu consigo fazer várias estratégias de depós diferentes com o Argo CD.
+
+62
+00:04:35.500 --> 00:04:37.440
+Eu posso fazer um Blue Green, posso fazer um Canary,
+
+63
+00:04:37.760 --> 00:04:41.140
+onde eu vou fazer a entrega progressivamente, verificar a saúde,
+
+64
+00:04:41.620 --> 00:04:46.600
+garantindo que o usuário tenha um downtime mínimo da aplicação.
+
+65
+00:04:46.780 --> 00:04:48.960
+Mas tudo isso a gente vai ver na prática.
+
+66
+00:04:49.360 --> 00:04:52.780
+A gente vai evoluir todo esse processo de deploy.
+
+67
+00:04:53.080 --> 00:04:56.260
+Mas agora que você sabe esses conceitos,
+
+68
+00:04:56.420 --> 00:05:00.100
+que você já sabe os principais termos do Argo CD,
+
+69
+00:05:00.100 --> 00:05:03.760
+vamos finalmente para a prática, criar a nossa application,
+
+70
+00:05:03.900 --> 00:05:08.080
+botar a nossa aplicação para rodar utilizando o Argo CD e o Kubernetes.
+

@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.180
+Bom, vamos começar então pelo HPA, ou Horizontal Pod Autoscaler.
+
+2
+00:00:05.360 --> 00:00:08.120
+O que é o Horizontal Pod Autoscaler?
+
+3
+00:00:08.120 --> 00:00:15.980
+É um recurso no Kubernetes onde você consegue escalar automaticamente as suas aplicações de forma horizontal.
+
+4
+00:00:16.200 --> 00:00:22.120
+Ou seja, você consegue criar réplicas dos seus pods, criar cópias dos seus pods automaticamente,
+
+5
+00:00:47.200 --> 00:00:53.800
+copias dos seus pods automaticamente, utilizando como métricas recursos de CPU, memória, métricas externas, métricas customizadas, dá para fazer isso de diversas formas diferentes. no kubernetes você vai criar o depoimento ali normalmente e você junto com o seu depoie você vai criar um novo objeto no kubernetes que vai ser o horizontal pode alto esquerda e nesse horizontal
+
+6
+00:00:53.800 --> 00:01:00.520
+pode alto esquerda você vai ter as regras e as métricas que você vai levar em consideração para
+
+7
+00:01:00.520 --> 00:01:07.540
+escalar a sua aplicação escalar os seus E aí você vai colocar uma quantidade mínima, uma quantidade máxima de escala
+
+8
+00:01:07.540 --> 00:01:10.440
+e também as métricas que vão ser utilizadas.
+
+9
+00:01:10.440 --> 00:01:17.440
+E aí, com isso, de tempos em tempos, o HPA vai sincronizar as informações,
+
+10
+00:01:17.640 --> 00:01:23.580
+ele vai verificar as métricas da aplicação, vai verificar a quantidade de réplicas
+
+11
+00:01:23.580 --> 00:01:26.900
+que tem disponível e vai aumentar ou
+
+12
+00:01:26.900 --> 00:01:33.940
+diminuir caso seja necessário o período dessa verificação é mais ou menos de 15 segundos por
+
+13
+00:01:33.940 --> 00:01:40.640
+padrão mas você pode alterar isso mexendo no parâmetro horizontal pode alto esquerdo e sim
+
+14
+00:01:40.640 --> 00:01:49.660
+que pega assim eu anotei aqui para não esquecer. Quando você define isso no seu Controller Manager, você vai ter o ajuste de tempo.
+
+15
+00:01:49.860 --> 00:01:50.140
+Certo?
+
+16
+00:01:50.600 --> 00:01:55.440
+Então, se você quiser otimizar esse período, você vai fazer no Controller Manager.
+
+17
+00:01:55.580 --> 00:01:55.920
+Beleza?
+
+18
+00:01:56.640 --> 00:01:59.360
+Bom, mas é feito dessa forma, essa verificação.
+
+19
+00:01:59.720 --> 00:02:00.920
+E ele vai fazer a escala.
+
+20
+00:02:00.920 --> 00:02:06.240
+E você pode trabalhar com alguns tipos diferentes de métrica para trabalhar
+
+21
+00:02:06.240 --> 00:02:13.840
+com horizontal pod de auto scale. Você pode utilizar o resource metrics, que são as métricas específicas
+
+22
+00:02:13.840 --> 00:02:21.240
+do seu pod, como CPU, memória. Você pode criar métricas customizadas, principalmente utilizando as métricas
+
+23
+00:02:21.240 --> 00:02:25.980
+do Prometheus. A gente não vai ver isso aqui, a gente vai ver isso no tópico de Prometheus,
+
+24
+00:02:26.180 --> 00:02:30.600
+como fazer uso do Custom Metrics para criar o HPA.
+
+25
+00:02:31.000 --> 00:02:33.680
+E você pode também utilizar métricas externas.
+
+26
+00:02:33.840 --> 00:02:38.080
+Pode pegar, por exemplo, informações do SQS da AWS.
+
+27
+00:02:38.200 --> 00:02:43.540
+Você pode pegar do RabbitMQ, ou seja, de diversos elementos para você fazer essas métricas.
+
+28
+00:02:43.540 --> 00:02:50.640
+É importante aqui o seguinte, o horizontal pós de autoscale é um recurso nativo do Kubernetes.
+
+29
+00:02:50.640 --> 00:02:56.360
+Tudo isso que eu estou falando aqui, você vai conseguir implementar sem nenhuma ferramenta externa.
+
+30
+00:02:56.440 --> 00:03:01.040
+Claro, tem ali a ferramenta do Prometheus caso você trabalhe com o Custom Metrics,
+
+31
+00:03:01.200 --> 00:03:07.560
+mas existem outras soluções no mercado como por exemplo o queda que é uma outra
+
+32
+00:03:07.560 --> 00:03:15.120
+ferramenta que também torna possível você escalar os seus pode de forma horizontal utilizando eventos
+
+33
+00:03:15.120 --> 00:03:21.420
+do kubernetes e eventos externos também tá mas é uma outra ferramenta ela não tá aqui no escopo
+
+34
+00:03:21.420 --> 00:03:26.660
+do curso e é uma outra forma de você escalar a sua aplicação
+
+35
+00:03:26.660 --> 00:03:32.900
+objetivo aqui é te mostrar como você faz isso com o kubernetes beleza então agora
+
+36
+00:03:32.900 --> 00:03:38.360
+você entendeu aí como funciona o horizontal podscaler ou hpa
+
+37
+00:03:38.360 --> 00:03:42.880
+vamos fazer isso aqui na prática para você ver funcionando aqui dentro do
+
+38
+00:03:42.880 --> 00:03:46.060
+cluster kubernetes um ponto muito importante aqui
+
+39
+00:03:46.060 --> 00:03:53.280
+tá eu vou fazer isso no ambiente da digitalocean mas você pode fazer em qualquer ambiente o
+
+40
+00:03:53.280 --> 00:03:59.980
+importante é que você tenha o matrix server instalado você já sabe como fazer essa instalação
+
+41
+00:03:59.980 --> 00:04:09.860
+porque a gente já viu lá atrás no módulo de gerenciamento de recurso. Então você vai fazer o mesmo setup aqui, não importa qual o cluster você estiver utilizando,
+
+42
+00:04:10.040 --> 00:04:14.220
+mas eu aqui vou utilizar a Digital Ocean por diversos pontos,
+
+43
+00:04:14.360 --> 00:04:22.080
+por questão da limitação de recurso, por questão de escalar, conseguir criar nós aqui caso eu precise,
+
+44
+00:04:22.380 --> 00:04:26.460
+e também na hora de distribuir a aplicação vai fazer bastante sentido, certo?
+
+45
+00:04:26.620 --> 00:04:27.480
+Então vamos lá.
+

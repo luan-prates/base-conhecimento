@@ -1,0 +1,490 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.840
+Bom, agora um ponto muito importante que você deve estar pensando aí é, cara, Fabrício, como é que eu faço um cenário como esse aqui?
+
+2
+00:00:08.840 --> 00:00:15.060
+Onde eu tenho vários pods, vários objetos, cada um em um namespace.
+
+3
+00:00:15.520 --> 00:00:19.840
+E como é que eu faço para me comunicar entre esses objetos?
+
+4
+00:00:26.320 --> 00:00:26.740
+Por exemplo, fazer aqui com que o listagem de produtos, o pod do meu listagem de produtos,
+
+5
+00:00:33.880 --> 00:00:34.000
+se comunique aqui com, sei lá, o meu ambiente aqui de produção, com o meu carrinho lá de produção.
+
+6
+00:00:34.960 --> 00:00:36.720
+Como é que eu faço isso? Bom, primeiro você vai ter que ter aqui, né?
+
+7
+00:00:37.020 --> 00:00:42.480
+Aí você vai ter aqui o nosso objeto service, né?
+
+8
+00:00:42.540 --> 00:00:50.980
+Você vai ter aqui o service para fazer essa comunicação aqui, o conceito aqui é o mesmo,
+
+9
+00:00:50.980 --> 00:00:58.940
+só que como é que você vai fazer para esse pod se comunicar com esse service? É isso que eu vou mostrar para você agora.
+
+10
+00:01:09.000 --> 00:01:18.180
+aqui deixa eu abrir o meu terminal a gente tem aqui o ambiente rodando o nosso pod aqui no namespace de produção na tem aqui ele rodando agora a gente vai fazer o seguinte eu
+
+11
+00:01:18.180 --> 00:01:25.160
+vou criar aqui é um pod sendo executado no nosso namespace default. É, eu sei.
+
+12
+00:01:28.240 --> 00:01:28.700
+Eu acabei de falar para não criar aqui no namespace default.
+
+13
+00:01:30.620 --> 00:01:31.040
+Mas eu vou criar aqui só por exemplo.
+
+14
+00:01:34.420 --> 00:01:34.800
+Então eu vou executar aqui kubectl run.
+
+15
+00:01:37.240 --> 00:01:42.240
+E aí eu vou botar o nome aqui dele de curl. E vou especificar aqui o "-it", para ele entrar em modo interativo.
+
+16
+00:01:43.120 --> 00:01:47.560
+E aí eu vou rodar aqui a imagem do ubuntu certo
+
+17
+00:01:47.560 --> 00:01:54.700
+e aí eu vou passar aqui o barra bim barra best na pra gente entrar em modo
+
+18
+00:01:54.700 --> 00:01:59.560
+interativo e tentar fazer a comunicação ali com o pódio lembrando que eu tenho
+
+19
+00:01:59.560 --> 00:02:07.320
+aqui em produção o meu pode e tenho também o service. Então, aqui, eu já tenho o cull.
+
+20
+00:02:07.680 --> 00:02:12.500
+Se eu pegar aqui e executar, o cull aqui não está instalado.
+
+21
+00:02:12.700 --> 00:02:15.500
+Mas, se eu executar aqui primeiro a instalação,
+
+22
+00:02:15.840 --> 00:02:23.180
+vou botar aqui um update e executar aqui o apt install cull,
+
+23
+00:02:23.400 --> 00:02:30.240
+passando aqui o ias se eu passar esse cara aqui fazendo a instalação aqui
+
+24
+00:02:30.240 --> 00:02:36.380
+do clube chamando lá o serviço ele não vai funcionar na por padrão ele não vai funcionar
+
+25
+00:02:36.380 --> 00:02:45.620
+porque eu tô tentando acessar um serviço que tá em outro nem me espécie se tivesse no mesmo namespace, funcionaria de boa, aqui ó, se eu vir aqui cull http
+
+26
+00:02:45.620 --> 00:02:48.040
+barra barra
+
+27
+00:02:48.040 --> 00:02:49.740
+web, olha lá
+
+28
+00:02:49.740 --> 00:02:51.940
+ele não consegue resolver esse nome
+
+29
+00:02:51.940 --> 00:02:54.160
+porque eu não tenho o service criado aqui
+
+30
+00:02:54.160 --> 00:02:55.740
+no meu namespace
+
+31
+00:02:55.740 --> 00:02:57.940
+se eu pegar aqui, vou abrir aqui um outro
+
+32
+00:02:57.940 --> 00:03:00.240
+terminal, se eu pegar aqui
+
+33
+00:03:00.240 --> 00:03:01.660
+e
+
+34
+00:03:01.660 --> 00:03:04.460
+executar o kubectl
+
+35
+00:03:04.460 --> 00:03:09.840
+get service olha lá, eu não tenho o service,ectl get service a eu não tenho certo só tem um certo se do kubernetes
+
+36
+00:03:09.840 --> 00:03:27.080
+se eu executar aqui kubectl service-n é produção aí eu tenho web cadê a get service né faz certo que dá certo, eu consigo acessar aqui esse namespace de produção.
+
+37
+00:03:28.400 --> 00:03:33.500
+Então, eu tenho que acessar o service desse namespace.
+
+38
+00:03:34.000 --> 00:03:40.480
+E aí, para isso, eu tenho um domínio dentro do Kubernetes para poder acessar esse cara.
+
+39
+00:03:41.020 --> 00:03:46.080
+Sim, o Kubernetes tem um DNS, a gente via lá, inclusive quando executa aqui
+
+40
+00:03:46.080 --> 00:03:47.340
+ó, kubectl
+
+41
+00:03:47.340 --> 00:03:49.800
+get service
+
+42
+00:03:49.800 --> 00:03:51.840
+menos n kub
+
+43
+00:03:51.840 --> 00:03:53.980
+traço system
+
+44
+00:03:53.980 --> 00:03:55.820
+o Kubernetes, ele
+
+45
+00:03:55.820 --> 00:03:57.980
+ah não, service não, desculpa, aqui
+
+46
+00:03:57.980 --> 00:04:00.120
+pode, né, se eu
+
+47
+00:04:00.120 --> 00:04:02.180
+pegar aqui, pode, o Kubernetes
+
+48
+00:04:02.180 --> 00:04:03.960
+ele tem aqui um
+
+49
+00:04:03.960 --> 00:04:09.180
+DNS, ó, o core DNS pra resolver os nomes dentro do Kubernetes.
+
+50
+00:04:09.280 --> 00:04:10.660
+Inclusive, uma dica maneira.
+
+51
+00:04:10.960 --> 00:04:20.960
+Se você pegar aqui, kubectl get pod, botar um menos A maiúsculo, você consegue visualizar aqui todos os namespaces.
+
+52
+00:04:20.960 --> 00:04:24.560
+Então, isso aqui também ajuda bastante.
+
+53
+00:04:30.740 --> 00:04:46.280
+namespaces, certo? Então isso aqui também ajuda bastante. Então aqui ó, eu posso vir aqui e colocar o domínio completo para poder acessar esse meu service. Então para isso eu venho aqui ó, curl http:// e coloco aqui o full name, o domínio completo.
+
+54
+00:04:46.440 --> 00:04:51.600
+Web.produção, que vai ser aqui o nome do meu namespace.
+
+55
+00:04:51.720 --> 00:05:00.480
+Eu coloco o nome do service, o nome do namespace.svc, porque é o service.
+
+56
+00:05:00.900 --> 00:05:07.620
+E aí eu coloco aqui o domínio do cluster que por padrão é cluster.local
+
+57
+00:05:07.620 --> 00:05:11.880
+você só tem que verificar se o cluster que você está utilizando tem esse
+
+58
+00:05:11.880 --> 00:05:15.560
+está utilizando aqui esse nome cluster.local
+
+59
+00:05:15.560 --> 00:05:23.040
+executa lá, aí ele vai lá e acessa aqui para mim o meu pod através lá do service
+
+60
+00:05:23.040 --> 00:05:29.740
+então quando eu passo o full name, o domínio completo, eu consigo acessar.
+
+61
+00:05:29.800 --> 00:05:36.320
+Cadê aqui? Deixa eu dar um clear aqui para ficar melhor de ver. Quando eu passo assim completo, ele vai conseguir acessar.
+
+62
+00:05:36.420 --> 00:05:49.420
+Ele entende que é para procurar o service no namespace de produção. E aí, ele vai lá e acha de boa eu posso ver aqui por exemplo escalar aqui meu pode ele
+
+63
+00:05:49.420 --> 00:06:17.500
+vai fazer o balanceamento da mesma forma eu soube aqui ó aqui né botar aqui a quantidade de réplicas igual a 2, vou botar aqui 5, né? E vou aplicar aqui, pubctl, apply, menos f, deployment, ponto emu, menos n, produção,
+
+64
+00:06:18.360 --> 00:06:20.700
+executo aqui, olha lá, e vai mudar.
+
+65
+00:06:21.460 --> 00:06:25.200
+E aí se eu vir aqui, vir aqui e executar várias vezes,
+
+66
+00:06:28.120 --> 00:06:28.300
+aqui, o nome do meu pod vai mudar. Já mudou.
+
+67
+00:06:31.080 --> 00:06:32.080
+Já está mudando aqui. Está vendo? Então,
+
+68
+00:06:35.580 --> 00:06:36.200
+eu consigo acessar diretamente. Inclusive,
+
+69
+00:06:40.160 --> 00:06:44.160
+aqui que entra o uso do service do tipo external name. Porque eu posso criar um
+
+70
+00:06:44.160 --> 00:06:46.300
+service dentro do meu
+
+71
+00:06:46.300 --> 00:06:55.180
+name space default apontando para o meu serviço lá do name space de produção e
+
+72
+00:06:55.180 --> 00:06:59.980
+aí ele vai conseguir fazer essa resolução de nomes vai conseguir pegar
+
+73
+00:06:59.980 --> 00:07:05.040
+o nome do serviço e apontar para um domínio, para um outro endereço. Assim, eu posso pegar aqui,
+
+74
+00:07:05.980 --> 00:07:07.340
+deixa eu criar aqui,
+
+75
+00:07:08.440 --> 00:07:09.440
+external
+
+76
+00:07:09.440 --> 00:07:11.840
+service
+
+77
+00:07:11.840 --> 00:07:14.140
+.eml
+
+78
+00:07:14.140 --> 00:07:15.720
+e colocar aqui,
+
+79
+00:07:15.720 --> 00:07:17.600
+vou criar aqui o meu
+
+80
+00:07:17.600 --> 00:07:19.580
+service do tipo external names.
+
+81
+00:07:19.800 --> 00:07:22.040
+Coloco aqui, API version,
+
+82
+00:07:23.200 --> 00:07:23.740
+coloco
+
+83
+00:07:23.740 --> 00:07:25.460
+aqui, v1, opa, coloco aqui, version. Coloco aqui V1.
+
+84
+00:07:25.920 --> 00:07:26.240
+Opa.
+
+85
+00:07:27.020 --> 00:07:28.360
+Coloco aqui V1.
+
+86
+00:07:29.300 --> 00:07:33.300
+Aí eu coloco aqui o kind como service.
+
+87
+00:07:34.720 --> 00:07:39.480
+Coloco aqui metadata como name.
+
+88
+00:07:40.020 --> 00:07:43.340
+Passando aqui web service.
+
+89
+00:07:44.040 --> 00:07:45.660
+Pode até colocar web, vai.
+
+90
+00:07:45.780 --> 00:07:47.180
+Vou colocar sim, web mesmo.
+
+91
+00:07:47.300 --> 00:07:48.280
+Colocar o mesmo nome.
+
+92
+00:07:48.860 --> 00:07:55.800
+E aí eu coloco aqui o spec, definindo aqui o tipo como external name.
+
+93
+00:07:56.220 --> 00:08:00.120
+E aí, ao invés de eu ter que passar aqui seleção de pod e tudo mais,
+
+94
+00:08:00.460 --> 00:08:10.000
+não, eu vou botar aqui o external name. E aí eu coloco aqui exatamente o nome completo do domínio do serviço.
+
+95
+00:08:10.840 --> 00:08:20.280
+Boto aqui produção.svc.cluster.local, certo?
+
+96
+00:08:21.180 --> 00:08:30.200
+E aí eu coloco aqui dessa forma certo e aplico lá no meu name space default
+
+97
+00:08:30.200 --> 00:08:46.600
+kubectl apply-f cadê cadê aqui ó external name ou melhor external service beleza se eu vir aqui agora, ó, kubectl get service
+
+98
+00:08:46.600 --> 00:08:48.140
+ah lá, eu tenho o
+
+99
+00:08:48.140 --> 00:08:50.020
+service web, no caso ele é um
+
+100
+00:08:50.020 --> 00:08:52.120
+external name, apontando pra
+
+101
+00:08:52.120 --> 00:08:54.060
+esse endereço, e aí
+
+102
+00:08:54.060 --> 00:08:56.300
+eu agora consigo vir aqui
+
+103
+00:08:56.300 --> 00:08:57.760
+ó, e executar
+
+104
+00:08:57.760 --> 00:08:58.820
+um call
+
+105
+00:08:58.820 --> 00:09:00.660
+http
+
+106
+00:09:00.660 --> 00:09:03.980
+dois pontos, barra, barra, web
+
+107
+00:09:03.980 --> 00:09:05.980
+ah lá, ele vai funcionar.
+
+108
+00:09:06.120 --> 00:09:06.560
+Por quê?
+
+109
+00:09:06.920 --> 00:09:09.320
+Porque eu tenho aqui o service.
+
+110
+00:09:09.540 --> 00:09:11.800
+Deixa eu mudar aqui.
+
+111
+00:09:11.800 --> 00:09:16.080
+Eu tenho um service criado aqui no meu namespace,
+
+112
+00:09:16.200 --> 00:09:20.620
+que vai ser o service external name,
+
+113
+00:09:20.920 --> 00:09:28.940
+que vai apontar para o meu service lá no outro namespace. O pod vai apontar o meu serviço lá no outro nem me fez aí o pode ele vai apontar para
+
+114
+00:09:28.940 --> 00:09:36.080
+esse serve mudar aqui a cor e aí ele vai redirecionar aqui para o serviço no outro nem
+
+115
+00:09:36.080 --> 00:09:47.400
+me fez você pode utilizar aqui o external name não só para endereço local no cluster Kubernetes. Não, se você tiver um banco de dados que está fora do cluster,
+
+116
+00:09:47.700 --> 00:09:54.740
+você pode colocar aqui o endereço e ao invés de você mudar lá na configuração do seu pod,
+
+117
+00:09:54.800 --> 00:09:57.860
+aqui do seu ambiente, para colocar o endereço do banco,
+
+118
+00:09:57.860 --> 00:10:03.700
+você aponta para o service internamente e aí ele vai fazer o redirecionamento.
+
+119
+00:10:03.840 --> 00:10:06.120
+Isso aqui ajuda bastante na hora de você gerenciar
+
+120
+00:10:06.120 --> 00:10:11.460
+a configuração. Porque aí, digamos que você queira mudar o endereço do banco. Você não precisa mudar
+
+121
+00:10:11.460 --> 00:10:17.700
+na configuração da aplicação. Você muda o endereço aqui no external name e ele vai funcionar direto.
+
+122
+00:10:18.060 --> 00:10:28.580
+Então, é assim que você vai trabalhar para comunicar os seus pods entre os names namespaces e assim que funciona o external name
+

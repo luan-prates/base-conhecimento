@@ -1,0 +1,406 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.740
+Agora, nesse capítulo aqui, nós vamos falar sobre volumes.
+
+2
+00:00:04.060 --> 00:00:07.580
+E é muito comum, quando você está começando no mundo de containers,
+
+3
+00:00:08.080 --> 00:00:13.440
+ouvir falar, ou você mesmo fazer, a persistência de alguma informação no container
+
+4
+00:00:13.440 --> 00:00:15.000
+e, de repente, perder tudo.
+
+5
+00:00:15.000 --> 00:00:20.340
+E aí, começa a se ouvir que, ah, putz, não dá para trabalhar com dados em containers,
+
+6
+00:00:20.760 --> 00:00:30.660
+porque perde tudo, eu já perdi banco de dados, já perdi arquivo, já perdi, enfim, você provavelmente já ouviu esse tipo de coisa.
+
+7
+00:00:30.800 --> 00:00:37.900
+E eu estou aqui para te falar que sim, dá para a gente trabalhar com containers tranquilamente, persistindo informações,
+
+8
+00:00:38.120 --> 00:00:47.660
+dá para ter banco de dados em container, dá para fazer servidor de arquivo em container, não tem problema nenhum. Container é um processo sendo executado de forma isolada.
+
+9
+00:00:47.800 --> 00:00:52.140
+Então você fazendo isso da maneira correta, utilizando a estratégia correta,
+
+10
+00:00:52.220 --> 00:00:55.160
+você vai fazer isso e não vai perder nenhuma informação.
+
+11
+00:00:55.400 --> 00:01:01.020
+Então esse capítulo é justamente para você aprender como fazer isso utilizando volumes.
+
+12
+00:01:01.420 --> 00:01:03.460
+Mas antes, vamos entender o seguinte.
+
+13
+00:01:04.120 --> 00:01:06.520
+A diferença que eu tenho entre as
+
+14
+00:01:06.520 --> 00:01:11.200
+aplicações. Quando eu desenvolvo uma aplicação, quando eu estou trabalhando ali com um software,
+
+15
+00:01:11.640 --> 00:01:18.600
+esse software, essa aplicação, ele pode trabalhar de forma stateless ou de forma stateful. A maneira
+
+16
+00:01:18.600 --> 00:01:31.540
+stateless, as aplicações stateless, elas não persistem informações, elas executam o processo e não armazenam nenhum dado, nenhuma informação, nenhum arquivo nesse processo.
+
+17
+00:01:31.840 --> 00:01:38.200
+Normalmente aplicações web, como API, uma página web, trabalham dessa forma.
+
+18
+00:01:38.260 --> 00:01:46.600
+Um worker que vai trabalhar ali processando um serviço de mensageiria trabalham dessa forma eles pegam a informação o input do
+
+19
+00:01:46.600 --> 00:01:55.760
+usuário ou uma mensagem da fila processam e beleza termina de processar já era esses dados são
+
+20
+00:01:55.760 --> 00:02:08.100
+persistidos em outro lugar são persistidos em aplicações ou soluções stateful, que persistem em dados. Um exemplo de aplicação, solução stateful,
+
+21
+00:02:08.620 --> 00:02:09.320
+banco de dados.
+
+22
+00:02:09.620 --> 00:02:12.780
+Banco de dados, você persiste em informação dentro do banco de dados.
+
+23
+00:02:12.780 --> 00:02:18.300
+Um servidor de arquivo, um FTP, um S3 da vida,
+
+24
+00:02:18.460 --> 00:02:22.720
+um Minio que simula um S3 em ambiente Cloud Native,
+
+25
+00:02:22.880 --> 00:02:26.300
+ele é uma solução stateful,
+
+26
+00:02:26.380 --> 00:02:28.240
+porque você está persistindo o dado
+
+27
+00:02:28.240 --> 00:02:30.320
+ali no banco de dados, você persiste
+
+28
+00:02:30.320 --> 00:02:31.340
+ali as informações
+
+29
+00:02:31.340 --> 00:02:33.960
+que são imputadas nas tabelas,
+
+30
+00:02:34.100 --> 00:02:36.060
+que nada mais são do que arquivos que são
+
+31
+00:02:36.060 --> 00:02:38.000
+inseridos em um diretório,
+
+32
+00:02:38.540 --> 00:02:40.240
+o Minio que trabalha
+
+33
+00:02:40.240 --> 00:02:41.920
+simulando, trabalha com
+
+34
+00:02:41.920 --> 00:02:43.960
+protocolo S3 de forma
+
+35
+00:02:43.960 --> 00:02:48.780
+Cloud Native, ele é um servidor de arquivo, assim como o S3 da AWS.
+
+36
+00:02:48.980 --> 00:02:53.180
+Lá, você persiste arquivo, você persiste arquivo versionado.
+
+37
+00:02:53.540 --> 00:02:56.480
+Então, você trabalha de uma forma stateful.
+
+38
+00:02:56.480 --> 00:03:01.740
+E, normalmente, se ouve falar muito que containers não servem
+
+39
+00:03:01.740 --> 00:03:05.840
+para trabalhar com aplicações e processos statefuls.
+
+40
+00:03:05.840 --> 00:03:07.760
+E isso não é verdade.
+
+41
+00:03:07.980 --> 00:03:15.040
+Acontece que você precisa entender as características do container e o ciclo de vida de um container.
+
+42
+00:03:15.400 --> 00:03:18.860
+O que eu falei para você já há bastante tempo?
+
+43
+00:03:19.080 --> 00:03:28.500
+Que quando eu trabalho com containers, eu estou utilizando uma imagem como base, eu tenho aqui uma imagem,
+
+44
+00:03:28.500 --> 00:03:38.660
+certo? Aqui eu vou ter uma, deixa eu selecionar aqui corretamente, opa, fiz errado, pô, faz certo,
+
+45
+00:03:38.720 --> 00:03:48.420
+dá certo, né? Estou com um zoom aqui gigante, mas quando eu crio aqui uma imagem, o que eu estou fazendo aqui criando a imagem? Eu estou
+
+46
+00:03:48.420 --> 00:03:59.920
+utilizando um file system de somente leitura, esse cara aqui é somente leitura, e quando eu executo um
+
+47
+00:03:59.920 --> 00:04:07.920
+container, eu coloco, opa, fiz besteira novamente, mas quando eu crio aqui o container o que que
+
+48
+00:04:07.920 --> 00:04:18.060
+eu tô fazendo aqui eu tô criando uma camada de leitura e escrita certo esse carinha aqui
+
+49
+00:04:18.060 --> 00:04:26.600
+na o meu container ele vai ter leitura escrita e a imagem é somente leitura. Isso aqui é o meu container. E o que
+
+50
+00:04:26.600 --> 00:04:33.500
+acontece? O container é efêmero, ele nasce e morre a qualquer momento, ele não é feito para
+
+51
+00:04:33.500 --> 00:04:39.960
+executar de forma contínua, ele é tratado como um gado, não é tratado como um pet, você não vai
+
+52
+00:04:39.960 --> 00:04:45.760
+ficar aí tratando o container como se fosse uma máquina virtual e o que que acontece quando esse
+
+53
+00:04:45.760 --> 00:04:56.080
+container é eliminado essa camada aqui de leitura e escrita ela vai embora esse cara aqui some e aí
+
+54
+00:04:56.080 --> 00:05:05.780
+fica só a imagem e aí quando eu vou executar um novo container uma nova camada aqui de leitura escrita é criada
+
+55
+00:05:05.780 --> 00:05:08.080
+e eu tenho aqui o meu container.
+
+56
+00:05:08.440 --> 00:05:13.660
+E é por isso que quando eu trabalho com containers e aplicações stateful,
+
+57
+00:05:13.860 --> 00:05:16.440
+muitas vezes a informação vai embora.
+
+58
+00:05:16.440 --> 00:05:19.960
+Porque quando você trabalha com uma aplicação, um banco de dados,
+
+59
+00:05:20.060 --> 00:05:27.820
+um servidor de arquivos, você está pegando uma informação e está persistindo em algum diretório,
+
+60
+00:05:27.940 --> 00:05:35.580
+em alguma pasta dentro dessa camada de leitura escrita que é efêmera,
+
+61
+00:05:35.700 --> 00:05:40.080
+que vai chegar aqui em algum momento, vai embora junto com o container.
+
+62
+00:05:40.080 --> 00:05:52.620
+Então, quando eu vou trabalhar com dados que precisam ser persistidos, que eu preciso manter eles depois que o meu container é eliminado, eu preciso trabalhar com volume.
+
+63
+00:05:52.780 --> 00:06:07.740
+O que é o volume? do meu container fora aqui do meu container fora da minha imagem onde eu vou pegar esse cara aqui
+
+64
+00:06:07.740 --> 00:06:16.440
+eu vou pegar o diretório aqui externo na do meu container e vou mapear esse diretório que eu vou
+
+65
+00:06:16.440 --> 00:06:23.820
+persistir os dados do meu container nesse diretório nesse volume nesse diretório externo ao meu
+
+66
+00:06:23.820 --> 00:06:26.120
+container eu pego uma pasta que está lá
+
+67
+00:06:26.120 --> 00:06:27.760
+no meu sistema operacional,
+
+68
+00:06:27.920 --> 00:06:29.820
+no meu próprio sistema de arquivos, ou
+
+69
+00:06:29.820 --> 00:06:32.140
+num volume que eu crio no Docker
+
+70
+00:06:32.140 --> 00:06:34.000
+e mapeio esse
+
+71
+00:06:34.000 --> 00:06:36.080
+diretório que eu vou armazenar os dados
+
+72
+00:06:36.080 --> 00:06:38.360
+no container, nesse diretório.
+
+73
+00:06:38.480 --> 00:06:40.280
+E aí é que está a sacada.
+
+74
+00:06:40.640 --> 00:06:41.760
+Quando o container
+
+75
+00:06:41.760 --> 00:06:44.160
+for eliminado, beleza.
+
+76
+00:06:44.540 --> 00:06:48.340
+Foi eliminado ali a minha camada de leitura escrita,
+
+77
+00:06:48.420 --> 00:06:57.020
+foi eliminado o meu container, mas o diretório onde eu mapeei os arquivos que deveriam ser persistidos,
+
+78
+00:06:57.320 --> 00:06:58.660
+eles vão ser mantidos por quê?
+
+79
+00:06:58.960 --> 00:07:09.120
+Porque estão em um volume, estão em uma pasta, em um diretório externo ao meu container sendo ali feito o mapeamento no
+
+80
+00:07:09.120 --> 00:07:17.820
+próximo container que eu vou criar aqui e vou trabalhar e aí dessa forma quando eu crio um novo
+
+81
+00:07:17.820 --> 00:07:25.100
+processo novo container ele vai ter aí esse volume mapeado também, né?
+
+82
+00:07:28.680 --> 00:07:33.260
+Vai ter aqui o meu diretório mapeado e eu vou conseguir trabalhar da mesma forma que eu estava antes,
+
+83
+00:07:33.780 --> 00:07:35.980
+sem perder nenhuma informação.
+
+84
+00:07:36.280 --> 00:07:41.220
+Então, você trabalhar corretamente com as estratégias de volume no Docker
+
+85
+00:07:41.220 --> 00:07:47.200
+vai fazer você não perder as suas informações então dá pra
+
+86
+00:07:47.200 --> 00:07:53.320
+você trabalhar com volume no docker sem problema nenhum é só saber utilizar a
+
+87
+00:07:53.320 --> 00:07:58.000
+estratégia correta certo então dá sim pra você ter aplicações
+
+88
+00:07:58.000 --> 00:08:04.600
+stateful em containers e aí é importante o que você entender os tipos de uso do
+
+89
+00:08:04.600 --> 00:08:05.060
+volume quais são os tipos de uso do volume.
+
+90
+00:08:05.200 --> 00:08:09.280
+Quais são os tipos de volume que eu posso ter aqui com o Docker?
+
+91
+00:08:09.420 --> 00:08:13.280
+Eu tenho basicamente três tipos de volumes no Docker.
+
+92
+00:08:13.480 --> 00:08:19.780
+Eu tenho o primeiro que é o volume do tipo bind, volume do tipo bind.
+
+93
+00:08:19.780 --> 00:08:25.880
+Eu tenho o volume do tipo volume, que vai ser gerenciado pelo dock.
+
+94
+00:08:26.100 --> 00:08:30.600
+Eu tenho o temp file system, certo?
+
+95
+00:08:30.920 --> 00:08:34.200
+Deixa eu ver aqui, deixa eu botar aqui bonitinho, temp file system.
+
+96
+00:08:34.620 --> 00:08:40.120
+E eu tenho também drivers externos que eu posso utilizar ali no dock.
+
+97
+00:08:40.120 --> 00:08:46.260
+Então, aqui eu vou ensinar para você os três primeiros tipos de volumes
+
+98
+00:08:46.260 --> 00:08:49.140
+e a gente mais na frente, quando falar sobre doxasform,
+
+99
+00:08:49.440 --> 00:08:54.460
+nós vamos ver também volumes utilizando drivers externos.
+
+100
+00:08:54.560 --> 00:09:01.140
+Mas vamos aprender nesse momento agora o bind, o volume e aqui o temp file system.
+
+101
+00:09:01.260 --> 00:09:02.680
+Então, vamos lá.
+

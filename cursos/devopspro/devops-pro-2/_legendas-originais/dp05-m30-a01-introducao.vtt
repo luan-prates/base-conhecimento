@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.720
+Fala aí, beleza? Bom, nesse capítulo aqui eu vou falar com você sobre um conceito irado
+
+2
+00:00:05.720 --> 00:00:11.980
+que você vai utilizar muito em conjunto com o capítulo anterior, onde você acessou a API do Docker,
+
+3
+00:00:12.120 --> 00:00:14.700
+utilizou o código para acessar o Docker.
+
+4
+00:00:15.220 --> 00:00:19.520
+Nesse capítulo eu vou falar com você sobre Docker in Docker.
+
+5
+00:00:19.880 --> 00:00:30.560
+O que é essa parada de Dockercker em docker? Que conceito é esse? Docker em docker é justamente você conseguir executar containers dentro de containers.
+
+6
+00:00:30.560 --> 00:00:38.340
+Porque até agora nós criamos ali o docker daemon, o docker host e executamos containers dentro dele.
+
+7
+00:00:38.620 --> 00:00:39.740
+Certo? Belezinha.
+
+8
+00:00:40.480 --> 00:00:51.640
+Mas eu consigo também dentro de um container, sendo executado dentro do Docker, criar um outro Docker da E-Demon e executar containers dentro dele também.
+
+9
+00:00:51.860 --> 00:00:54.460
+Então, eu tenho um outro nível de isolamento.
+
+10
+00:00:54.740 --> 00:01:06.620
+Você já viu aquele filme Inception, com o Leonardo DiCaprio, onde ele entra dentro de um sonho, aí depois entra num outro nível de sonho e vai entrando em várias camadas e vários níveis de sonho.
+
+11
+00:01:06.960 --> 00:01:14.800
+É mais ou menos essa a ideia. Você vai criando containers dentro de containers e você vai criando ambientes
+
+12
+00:01:14.800 --> 00:01:22.780
+cada vez mais isolados. E aí você deve estar perguntando pra mim, pô Fabrício, legal, eu vou ter ali o docker em docker,
+
+13
+00:01:22.940 --> 00:01:26.000
+eu vou ter um container sendo executado dentro de um
+
+14
+00:01:26.000 --> 00:01:31.100
+container mas para que que eu vou utilizar isso você tem diversos cenários hoje que você pode
+
+15
+00:01:31.100 --> 00:01:38.180
+utilizar o docker em docker primeiro deles é o uso de CI quando você tá trabalhando com pipeline
+
+16
+00:01:38.180 --> 00:01:49.180
+de integração contínua quando você consegue criar container dentro de container, você consegue ter uma máquina host com todo o ambiente ali para executar aquela pipeline.
+
+17
+00:01:49.680 --> 00:01:54.040
+E quando você for executar uma etapa ou um processo daquela pipeline,
+
+18
+00:01:54.280 --> 00:01:58.980
+você consegue criar um ambiente isolado dentro desse executor
+
+19
+00:01:58.980 --> 00:02:03.980
+para fazer com que você consiga executar de uma forma mais segura e mais confiável
+
+20
+00:02:04.520 --> 00:02:06.880
+sem comprometer outras pipelines.
+
+21
+00:02:07.340 --> 00:02:10.800
+Então você tem um ambiente Docker isolado dentro do Docker
+
+22
+00:02:10.800 --> 00:02:16.900
+para garantir esse isolamento e esse reaproveitamento de ambientes.
+
+23
+00:02:17.140 --> 00:02:21.540
+Outro cenário muito importante é quando você quer trabalhar com o ambiente sandbox,
+
+24
+00:02:22.020 --> 00:02:25.820
+com aquelas caixas de areia, aquele ambiente onde você vai
+
+25
+00:02:25.820 --> 00:02:31.680
+trabalhar ali, você vai fazer algumas Fox, vai fazer provas de conceitos, você pode destruir
+
+26
+00:02:31.680 --> 00:02:37.080
+aquele ambiente ali por qualquer motivo que você está testando algo, pode fazer uma cagada ali,
+
+27
+00:02:37.200 --> 00:02:42.680
+quem nunca fez isso? Pois é, então quando você utiliza o Dockering em Docker, você ao invés de
+
+28
+00:02:42.680 --> 00:02:45.880
+utilizar os containers dentro do seu ambiente,
+
+29
+00:02:45.880 --> 00:02:52.420
+dentro do seu host, você cria ali um container, coloca um daemon ali dentro, faz tudo que você
+
+30
+00:02:52.420 --> 00:02:58.600
+tem que fazer, comete seus erros, faz aquelas cagadas que às vezes acontecem e mata esse
+
+31
+00:02:58.600 --> 00:03:05.880
+container sandbox e cara, não tem problema nenhum, não afetou nada no seu sistema não afetou
+
+32
+00:03:05.880 --> 00:03:10.380
+outros ambientes porque está tudo containerizado e executando containers
+
+33
+00:03:10.380 --> 00:03:16.240
+dentro desse ambiente e um outro cenário muito legal é você criar um ambiente de
+
+34
+00:03:16.240 --> 00:03:21.120
+isolamento para programar ambientes para desenvolvedores ou para plataformas por
+
+35
+00:03:21.120 --> 00:03:25.600
+isso que eu falei que você pode utilizar em conjunto com o conceito de acesso
+
+36
+00:03:25.600 --> 00:03:32.600
+via API e código ao Docker. Então, eu vou mostrar isso tudo para você aqui na prática. Mas antes,
+
+37
+00:03:32.600 --> 00:03:38.280
+antes da gente continuar aqui, é importante você entender que eu posso utilizar o Docker em Docker
+
+38
+00:03:38.280 --> 00:03:49.100
+de duas formas diferentes. Eu posso criar um container executando um processo e acessando o daemon do próprio container que foi criado
+
+39
+00:03:49.100 --> 00:03:55.960
+e gerenciar os containers, as imagens que estão vinculadas àquele daemon.
+
+40
+00:03:56.200 --> 00:04:02.640
+Ou eu posso fazer a execução de um container dentro de um Docker daemon
+
+41
+00:04:02.640 --> 00:04:06.120
+e dentro desse container criar um outro docker daemon
+
+42
+00:04:06.120 --> 00:04:12.880
+e criar containers ali dentro, certo? Eu vou mostrar as duas formas para você e no final a gente vai ver
+
+43
+00:04:12.880 --> 00:04:18.040
+a aplicação que a gente fez no capítulo anterior, que eu mostrei para você no capítulo anterior,
+
+44
+00:04:18.460 --> 00:04:28.900
+o db2dev, onde eu fiz ali um as a service de banco de dados, executei ele fora de container no
+
+45
+00:04:28.900 --> 00:04:34.040
+capítulo anterior e a gente vai ver funcionando, executando em containers
+
+46
+00:04:34.040 --> 00:04:40.040
+interagindo ali com o próprio Djimon, certo? Então vamos lá, vamos entender mais como
+
+47
+00:04:40.040 --> 00:04:44.820
+trabalhar com o docker em docker utilizando esses dois conceitos que eu te falei.
+

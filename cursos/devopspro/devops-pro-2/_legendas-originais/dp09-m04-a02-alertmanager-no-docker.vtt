@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.320
+Eu tenho aqui o composto que eu utilizei para inserir o Prometheus na nossa solução aqui da aplicação e o MongoDB.
+
+2
+00:00:08.340 --> 00:00:15.700
+E agora chegou a hora de colocar o Alert Manager para funcionar aqui e trabalharmos com o Alert Manager.
+
+3
+00:00:16.340 --> 00:00:24.440
+Mas a primeira coisa que eu vou fazer vai ser criar as regras do Prometheus para disparar os alarmes para o Alert Manager.
+
+4
+00:00:24.560 --> 00:00:26.600
+Vou parametrizar aqui as minhas regras do prometeus para disparar os alarmes para o alert manager vou parametrizar aqui as
+
+5
+00:00:26.600 --> 00:00:36.680
+minhas regras para isso eu vou criar um arquivo que vai ser justamente o alert.rules.yaml
+
+6
+00:00:36.680 --> 00:00:50.500
+já que ele trabalha com estrutura yaml vou colocar aqui o final dele como yaml e agora eu vou criar essas regras eu inicio aqui com o campo groups
+
+7
+00:00:50.500 --> 00:01:06.080
+e agora eu vou inserir a regra do mongodb mongodb e aqui eu boto as regras propriamente vou criar só uma regra pro MongoDB
+
+8
+00:01:06.080 --> 00:01:07.660
+que vai ser o
+
+9
+00:01:07.660 --> 00:01:10.140
+mongodb alert
+
+10
+00:01:10.140 --> 00:01:13.900
+agora eu tenho que
+
+11
+00:01:13.900 --> 00:01:16.020
+colocar aqui a expressão
+
+12
+00:01:16.020 --> 00:01:18.280
+que é justamente a regra
+
+13
+00:01:18.280 --> 00:01:20.120
+que vai ter que bater
+
+14
+00:01:20.120 --> 00:01:22.360
+lá o que tem que acontecer com as métricas
+
+15
+00:01:22.360 --> 00:01:23.980
+pra disparar esse alarme
+
+16
+00:01:23.980 --> 00:01:25.760
+no caso
+
+17
+00:01:25.760 --> 00:01:39.680
+vou utilizar aqui rate mongodb underscore op underscore counters counters underscore total
+
+18
+00:01:46.000 --> 00:01:57.000
+vou colocar aqui um Type como query Type query, vou colocar aqui nos últimos 10 minutos
+
+19
+00:01:57.000 --> 00:02:06.960
+certo? e vou colocar aqui maior que 0.15, por exemplo.
+
+20
+00:02:07.520 --> 00:02:08.960
+Então, o que eu setei aqui?
+
+21
+00:02:09.180 --> 00:02:14.840
+A minha expressão, a minha regra para disparar esse alarme vai ser que eu tenho que ter,
+
+22
+00:02:14.840 --> 00:02:25.100
+num período de 10 minutos, 0.15 comandos de query rolando lá nas minhas métricas, certo?
+
+23
+00:02:26.000 --> 00:02:31.360
+Em seguida, eu vou colocar aqui o for, que é a minha tolerância,
+
+24
+00:02:31.760 --> 00:02:37.280
+quanto tempo que tem que ficar com esse valor para que ele dispare esse alarme.
+
+25
+00:02:37.320 --> 00:02:48.260
+Por exemplo, digamos que passou lá para 0.16, mas ficou só por, sei lá, 3 segundos. Ele não vai disparar o alarme, que eu coloquei essa tolerância lá.
+
+26
+00:02:48.940 --> 00:02:51.400
+Esse período é aceitável isso.
+
+27
+00:02:51.880 --> 00:02:55.260
+Caso eu não queira, eu vou colocar aqui 0 segundos.
+
+28
+00:02:55.760 --> 00:02:57.260
+Bateu, tem que disparar.
+
+29
+00:02:57.540 --> 00:02:58.220
+Não tem problema.
+
+30
+00:02:58.960 --> 00:03:01.820
+Mas eu vou colocar aqui 5 segundos.
+
+31
+00:03:01.820 --> 00:03:07.380
+E agora eu vou colocar aqui colocar aqui novamente como eu fiz lá
+
+32
+00:03:07.380 --> 00:03:13.860
+nas métricas as labels para especificar aqui para separar categorizar esse alarme
+
+33
+00:03:13.860 --> 00:03:21.540
+no caso o time que tem que receber esse alarme é o time do MongoDB e agora vou
+
+34
+00:03:21.540 --> 00:03:28.560
+colocar aqui a Annotations para poder enviar o dado a meu alerta
+
+35
+00:03:28.560 --> 00:03:53.820
+botar aqui título pode colocar qualquer chidor está com muitas consultas
+
+36
+00:03:53.820 --> 00:03:59.940
+beleza, aqui eu coloquei o servidor está com muitas consultas
+
+37
+00:03:59.940 --> 00:04:04.740
+mas seria legal, seria mais específico se eu colocasse qual instância
+
+38
+00:04:04.740 --> 00:04:08.420
+porque aqui eu estou trabalhando com o MongoDB apenas.
+
+39
+00:04:08.640 --> 00:04:11.460
+Aí beleza, tranquilo que eu sei quem é que está com problema.
+
+40
+00:04:12.120 --> 00:04:16.600
+Mas é interessante quando eu não sei qual é o servidor,
+
+41
+00:04:16.700 --> 00:04:20.220
+quando eu tenho muitos servidores, colocar o nome ali da instância.
+
+42
+00:04:20.220 --> 00:04:27.880
+E eu posso fazer isso utilizando aqui um template parecido com que a gente fez lá com
+
+43
+00:04:27.880 --> 00:04:36.560
+o Helme no kubernetes já que ele também utiliza o Go eu vou criar aqui um template utilizando
+
+44
+00:04:36.560 --> 00:04:48.940
+aqui labels.instance. Pô Fabrício, de onde é que você tirou isso? Tirei das configurações lá do Prometheus aqui ó, eu tenho lá a instância que tá rodando aqui no caso é
+
+45
+00:04:48.940 --> 00:04:52.600
+o Mongo Exporter nove dois um meia, é o nome da minha da minha
+
+46
+00:04:52.600 --> 00:04:58.120
+instância, então ele vai aparecer pra mim como esse cara.
+
+47
+00:04:58.120 --> 00:05:09.420
+Então, beleza, já coloquei aqui e vou fazer aqui um outro alerta, vou botar agora o alerta da API
+
+48
+00:05:09.420 --> 00:05:30.580
+vou botar aqui a regra de alerta da API, name, vou botar aqui rules alert
+
+49
+00:05:30.580 --> 00:05:34.140
+lab
+
+50
+00:05:34.140 --> 00:05:35.940
+api
+
+51
+00:05:35.940 --> 00:05:37.320
+muitos
+
+52
+00:05:37.320 --> 00:05:38.840
+acessos
+
+53
+00:05:38.840 --> 00:05:44.000
+aqui eu vou botar
+
+54
+00:05:44.000 --> 00:05:45.120
+essa expressão
+
+55
+00:05:45.120 --> 00:05:47.500
+sum
+
+56
+00:05:47.500 --> 00:05:50.080
+rate
+
+57
+00:05:50.080 --> 00:05:53.200
+http
+
+58
+00:05:53.200 --> 00:05:54.800
+underscore
+
+59
+00:05:54.800 --> 00:05:56.140
+requests
+
+60
+00:05:56.140 --> 00:05:57.700
+underscore
+
+61
+00:05:57.700 --> 00:05:58.960
+received
+
+62
+00:05:58.960 --> 00:06:00.260
+underscore
+
+63
+00:06:00.260 --> 00:06:01.440
+total
+
+64
+00:06:01.440 --> 00:06:07.000
+um minuto
+
+65
+00:06:07.000 --> 00:06:15.500
+eu vou botar aqui maior que 1, não posso ter mais que uma requisição por segundo
+
+66
+00:06:15.500 --> 00:06:24.000
+ok agora vou colocar aqui for, vou botar aqui 30 segundos
+
+67
+00:06:24.000 --> 00:06:27.260
+então que qual é a regra que eu estou colocando?
+
+68
+00:06:27.380 --> 00:06:28.780
+que eu não posso receber
+
+69
+00:06:28.780 --> 00:06:31.540
+mais que uma requisição por segundo
+
+70
+00:06:31.540 --> 00:06:33.080
+no período
+
+71
+00:06:33.080 --> 00:06:35.600
+de 30 segundos continuamente
+
+72
+00:06:35.600 --> 00:06:36.680
+certo?
+
+73
+00:06:37.620 --> 00:06:38.120
+beleza
+
+74
+00:06:38.120 --> 00:06:40.320
+já especifiquei aqui a minha regra
+
+75
+00:06:40.320 --> 00:06:42.180
+agora eu vou colocar as labels
+
+76
+00:06:42.180 --> 00:06:44.440
+vou colocar aqui o team
+
+77
+00:06:44.440 --> 00:07:15.120
+web api, e aqui descrição
+
+78
+00:07:19.120 --> 00:07:33.620
+novamente eu vou usar aqui esse template colocar aqui qual é o qual é a distância está com um número alto de
+
+79
+00:07:33.620 --> 00:07:55.920
+acessos e aqui eu vou ainda fazer algo diferente vou colocar aqui em parênteses fechar aqui parênteses, vou fechar aqui parênteses e vou inserir aqui o valor, aqui value, aí vai me mostrar ali quantos por segundo.
+
+80
+00:07:57.120 --> 00:08:04.580
+Ok, criei aqui as minhas rules para disparar o meu alarme.
+
+81
+00:08:10.380 --> 00:08:31.820
+as rules para disparar o meu alarme temos eu preciso adicionar e eu vou
+
+82
+00:08:31.820 --> 00:08:42.980
+inserir aqui como alerts.rules e adicionei aqui na configuração preciso adicionar também no meu
+
+83
+00:08:42.980 --> 00:08:46.360
+container preciso mapear esse cara como um
+
+84
+00:08:46.360 --> 00:08:53.080
+volume lá no meu container, no caso vou colocar como um arquivo, para isso vem aqui no meu
+
+85
+00:08:53.080 --> 00:09:08.040
+prometheus e adiciono barra alet, deixa eu copiar aqui que senão eu posso acabar fazendo uma cagada escrevendo errado
+
+86
+00:09:08.040 --> 00:09:15.500
+colar beleza e aqui eu boto no mesmo diretório
+
+87
+00:09:15.500 --> 00:09:22.100
+eu só vou mudar aqui o que eu botei lá no prometeus vai ser o alert.rules
+
+88
+00:09:22.100 --> 00:09:46.120
+então esse emul que eu criei vai virar o alert.rules lá o Prometheus
+
+89
+00:09:46.120 --> 00:09:47.100
+docker
+
+90
+00:09:47.100 --> 00:09:49.200
+container ls
+
+91
+00:09:49.200 --> 00:09:51.120
+está lá, está rodando
+
+92
+00:09:51.120 --> 00:09:53.440
+vamos dar uma olhada aqui no browser
+
+93
+00:09:53.440 --> 00:09:56.320
+deixa eu abrir aqui
+
+94
+00:09:56.320 --> 00:09:57.760
+opa
+
+95
+00:09:57.760 --> 00:09:59.200
+localhost
+
+96
+00:09:59.200 --> 00:10:01.800
+9090
+
+97
+00:10:01.800 --> 00:10:03.860
+bom, carregou
+
+98
+00:10:03.860 --> 00:10:11.720
+o meu Prometheus, vamos ver dos alertas aqui tá lá ó aqui já funcionando
+
+99
+00:10:11.720 --> 00:10:17.720
+configurado esse os meus alertas inclusive mostra o diretório e quais são
+
+100
+00:10:17.720 --> 00:10:28.220
+os alérgicos em verde porque ele está inativo não aconteceu não aconteceu o essa regra aqui na expressão então ele está de
+
+101
+00:10:28.220 --> 00:10:34.280
+boa se eu vier aqui se eu clicar ele já até vai para a tela de query se eu executo deixa eu tirar
+
+102
+00:10:34.280 --> 00:10:52.180
+esse cara aqui olha lá ele me mostra em qual o2, também está abaixo do que eu espero.
+
+103
+00:10:53.100 --> 00:11:06.580
+Então está ótimo, configurei aqui o alerta, falta agora configurar o meu alert manager no meu Docker Compose para adicionar ele na minha solução e fazer o Prometheus se comunicar com ele.
+

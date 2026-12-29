@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.920
+Bom, vamos lá. Eu vou criar aqui um stateful set também de um nginx, só que nós vamos fazer uma brincadeira aqui do nginx com init container.
+
+2
+00:00:10.120 --> 00:00:15.880
+O init container, ele vai criar uma página com o nome da máquina.
+
+3
+00:00:16.120 --> 00:00:26.960
+Eu vou pegar o nome do pod que está criando aquele processo e vou atachar no index.html. Vamos lá.
+
+4
+00:00:31.000 --> 00:00:36.520
+E vou criar aqui o meu Stateful set. E vamos ver também
+
+5
+00:00:36.520 --> 00:00:39.400
+toda o todo o processo de criação dos volumes. Eu vou
+
+6
+00:00:39.400 --> 00:00:44.040
+entrar ali no e vocês vão ver todo o processo de criação do
+
+7
+00:00:44.040 --> 00:00:47.380
+volume e a escalabilidade dele. Vamos dar uma
+
+8
+00:00:47.380 --> 00:01:27.320
+olhada aqui, API version, apps barra v1, kind, vou trabalhar com state state full set vou colocar aqui meu spec
+
+9
+00:01:29.120 --> 00:01:35.880
+vou utilizar service name tem que colocar aqui o nome do serviço que eu vou
+
+10
+00:01:35.880 --> 00:01:42.860
+utilizar vinculado a esse cara botar aqui o nginx state ver que aí já
+
+11
+00:01:42.860 --> 00:01:45.100
+um pouquinho diferente do deployment, vou colocar aqui
+
+12
+00:01:45.100 --> 00:02:06.000
+só uma réplica por enquanto, a gente trabalhar, selector, colocar aqui o match label, no caso NGINX
+
+13
+00:02:08.000 --> 00:02:10.000
+Vou botar aqui no template
+
+14
+00:02:12.000 --> 00:02:14.000
+Deixa eu dar uma melhorada aqui na indentação
+
+15
+00:02:16.000 --> 00:02:18.000
+Opa
+
+16
+00:02:20.000 --> 00:02:22.000
+Metadata
+
+17
+00:02:24.000 --> 00:03:05.380
+Vou colocar aqui labels Vou botar aqui mesmo, copiar esse cara aqui, no caso vou botar spec e primeiro colocar o init container a imagem vai ser também um busybox
+
+18
+00:03:06.760 --> 00:03:17.040
+vou botar tag não, comand colocar aqui em cima
+
+19
+00:03:17.040 --> 00:03:20.040
+sh
+
+20
+00:03:24.040 --> 00:03:32.000
+vou colocar aqui echo hostname
+
+21
+00:03:36.240 --> 00:04:00.160
+vou escrever lá onde fica o meu index.html
+
+22
+00:04:00.160 --> 00:04:08.220
+então o que ele vai fazer aqui ele vai pegar o nome do host e vai imprimir lá dentro do index.html
+
+23
+00:04:09.600 --> 00:04:17.040
+beleza vou colocar ele dentro de um volume então aqui eu já tô utilizando inclusive
+
+24
+00:04:17.040 --> 00:04:19.680
+aqui conceito de compartilhamento de volume
+
+25
+00:04:28.000 --> 00:04:32.240
+fazendo aqui o compartilhamento do meu volume com o... Ih, aqui foi certo.
+
+26
+00:04:33.880 --> 00:04:36.200
+No caso aqui não tem essa última parte.
+
+27
+00:04:37.440 --> 00:04:42.360
+Então eu estou fazendo um compartilhamento de volume entre o meu init container e o meu container.
+
+28
+00:04:44.360 --> 00:04:49.540
+Vou colocar aqui o name www. www colocar o nome lá do volume
+
+29
+00:04:49.540 --> 00:05:11.840
+certo e aqui eu vou criar o meu container no caso vai ser o nginx a imagem vai ser o index também, port vou colocar aqui
+
+30
+00:05:54.340 --> 00:06:03.760
+container port 80 name web vou declarar o meu volume
+
+31
+00:06:03.760 --> 00:06:05.740
+só que aqui é um pouquinho diferente
+
+32
+00:06:05.740 --> 00:06:07.820
+eu não coloco lá simplesmente o volume
+
+33
+00:06:07.820 --> 00:06:08.320
+por quê?
+
+34
+00:06:08.740 --> 00:06:10.380
+porque eu estou trabalhando com
+
+35
+00:06:10.380 --> 00:06:14.100
+um template que vai criar vários volumes
+
+36
+00:06:14.100 --> 00:06:16.660
+porque eu estou trabalhando com um stateful set
+
+37
+00:06:16.660 --> 00:06:19.640
+então muda um pouquinho aqui o cenário
+
+38
+00:06:19.640 --> 00:06:24.220
+eu coloco utilizando o volume
+
+39
+00:06:24.220 --> 00:06:33.440
+volume claim template que eu vou fazer um template e um persistent volume claim
+
+40
+00:06:33.440 --> 00:06:36.240
+vou botar aqui a metadata
+
+41
+00:06:36.240 --> 00:06:40.240
+opa
+
+42
+00:06:40.240 --> 00:06:41.440
+name
+
+43
+00:06:41.440 --> 00:06:42.440
+opa
+
+44
+00:06:42.440 --> 00:06:43.440
+pera ai
+
+45
+00:06:43.440 --> 00:06:48.940
+name vai ser o www
+
+46
+00:06:51.020 --> 00:07:05.820
+e aqui eu vou colocar a especificação CSSModes
+
+47
+00:07:15.000 --> 00:07:17.000
+video-write-once eu só vou escrever em um nó
+
+48
+00:07:28.220 --> 00:07:30.800
+vou utilizar stories-class name deixa eu ver aqui qual que nós vamos utilizar, get storage class
+
+49
+00:07:46.120 --> 00:07:50.000
+vou utilizar esse aqui, o retent, beleza, vou colocar aqui o meu resource eu quero requisitar aqui
+
+50
+00:07:50.000 --> 00:07:57.620
+storage 1 giga
+
+51
+00:07:57.620 --> 00:08:02.000
+certo, está dando erro aqui no spec
+
+52
+00:08:02.000 --> 00:08:55.440
+o que eu vejo aqui no spec, o que eu ve aqui no spec, aqui, a, beleza, certo, aqui eu já tenho o meu init,
+
+53
+00:08:55.440 --> 00:09:02.120
+tá legal que aqui a gente vê tanto o uso do init container quanto do statefulset,
+
+54
+00:09:08.000 --> 00:09:08.500
+container quanto do statefulset. Deixa eu inicializar.
+
+55
+00:09:15.640 --> 00:09:20.860
+Tá inicializando ainda. Tá inicializando rodando beleza. Vamos dar uma olhada lá no meu quantidade de recursos. Tem
+
+56
+00:09:20.860 --> 00:09:29.400
+aqui minhas instâncias vamos meus volumes, aqui ó tem um volume aqui ó de 1 Giga
+
+57
+00:09:29.400 --> 00:09:37.280
+taxado no nó que eu tô utilizando o meu statefulset, agora que que eu vou fazer?
+
+58
+00:09:37.280 --> 00:09:48.240
+vou escalar esse cara, vou botar aqui, sei lá, 10 e vou aplicar novamente. Apliquei.
+
+59
+00:09:48.240 --> 00:09:52.820
+Se eu estivesse utilizando um deployment, todos os pods já
+
+60
+00:09:52.820 --> 00:09:56.180
+estariam em processo de criação, mas como eu estou
+
+61
+00:09:56.180 --> 00:10:00.660
+utilizando o stateful set, olha aqui. Olha lá, ele está
+
+62
+00:10:00.660 --> 00:10:09.000
+inicializando primeiro o um pra depois inicializar o 2, o 3, o 4, o 5 e por aí vai.
+
+63
+00:10:11.260 --> 00:10:12.580
+Inicializou o 2.
+
+64
+00:10:20.000 --> 00:10:27.500
+Enquanto ele não inicializa um pod, ele não continua escalando com os outros.
+
+65
+00:10:28.760 --> 00:10:38.820
+Enquanto ele não inicializa, ele vai fazendo isso até chegar, no caso aqui, vai chegar no 9, né?
+
+66
+00:10:38.900 --> 00:10:40.380
+Porque ele começa de 0.
+
+67
+00:10:40.620 --> 00:10:44.060
+Então, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
+
+68
+00:10:49.840 --> 00:11:07.800
+0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Então quando eu quero escalar de uma forma ordenada, eu utilizo o StatefulSet. Eu venho aqui, se você der uma olhada, eu tenho agora uma penca de volumes criados aqui ó e aqui uma porrada
+
+69
+00:11:07.800 --> 00:11:13.800
+o guete aqui ó e ele vai vai criando vai criando até
+
+70
+00:11:13.800 --> 00:11:21.040
+chegar no 9 é só que agora se eu olhar aqui esse
+
+71
+00:11:21.040 --> 00:11:28.280
+meus podes eu não tenho acesso a eles porque eu não criei aqui o serviço eu não tenho acesso
+
+72
+00:11:28.280 --> 00:11:35.780
+a eles mesmo utilizando o padrão do DNS do Kubernetes porque eu não criei um headless
+
+73
+00:11:35.780 --> 00:11:53.660
+service mas vamos fazer esse teste na prática primeiro aqui ó deixa eu pegar esse cara, pegar o primeiro, vou fazer aqui, ó, kubectl port forward pod 808080.
+
+74
+00:11:53.660 --> 00:12:12.360
+Eu executo aqui, ó, tá lá, agora eu posso vir aqui, local roxo 8080, e eu tenho acesso ali, ó ali ó, index state 0, ok. Mas eu vou entrar agora com um pod em modo
+
+75
+00:12:12.360 --> 00:12:19.980
+interativo aqui e fazer um teste fazendo um crawl internamente, fazendo um crawl diretamente de
+
+76
+00:12:19.980 --> 00:12:28.940
+dentro do meu cluster kubernetes. Vou vir aqui ó, kubectl run, isso aqui a gente já viu, modo interativo
+
+77
+00:12:28.940 --> 00:12:53.620
+com tty, image, vou utilizar o kubedev.io barra ubuntu curl, criar aqui o nome como ping test restart igual a never, rm para ele remover quando terminar, barra bin barra bash
+
+78
+00:12:53.620 --> 00:13:05.280
+ele vai me dar o cursor e eu vou fazer o ping nesse cara o pad padrão qual é? É o nome do
+
+79
+00:13:05.280 --> 00:13:10.140
+serviço, certo? Na verdade é o nome da instância, deixa eu
+
+80
+00:13:10.140 --> 00:13:14.880
+pegar aqui o nome da instância navegador, vamos ter que criar
+
+81
+00:13:14.880 --> 00:13:28.680
+outro cursor aqui, então, opa, dou um aqui, ó, zero, ponto, o aqui ó zero ponto o nome do serviço no caso vai ser o
+
+82
+00:13:28.680 --> 00:13:32.120
+State
+
+83
+00:13:32.760 --> 00:13:42.880
+Default ponto SVC ponto cluster ponto local vou executar ah lá não
+
+84
+00:13:42.880 --> 00:13:49.200
+consegue resolver porque eu não tenho ainda o meu serviço, vou criar esse cara agora
+
+85
+00:13:49.200 --> 00:14:48.000
+e ver a diferença em relação ao que a gente já criou nos nossos outros exemplos, vamos ver aqui, API version, v1 kind service e o complete aqui metadata name aqui eu tenho que utilizar o mesmo nome nome que tá lá em cima então vou pegar aqui ó indynex state beleza vou botar aqui spec aqui forte 80
+
+86
+00:14:48.000 --> 00:14:53.000
+web
+
+87
+00:14:53.000 --> 00:15:01.000
+e aqui eu começo a falar sobre o headless porque eu coloco cluster ip e boto none
+
+88
+00:15:01.000 --> 00:15:07.860
+porque eu não quero um ip para esse service, eu não quero um DNS pra esse service. Eu quero simplesmente
+
+89
+00:15:07.860 --> 00:15:14.460
+dar um DNS, dar um nome, na verdade, não é nem DNS, não tô
+
+90
+00:15:14.460 --> 00:15:17.700
+criando um servidor aqui pra eles, mas eu quero dar um nome
+
+91
+00:15:17.700 --> 00:15:28.760
+neles no meu DNS. Quero dar um nome aqui os meus pods na minha rede pro DNS
+
+92
+00:15:28.760 --> 00:15:35.960
+resolver esse nome internamente. No caso aqui eu vou criar aqui
+
+93
+00:15:35.960 --> 00:15:43.160
+então com isso eu vou nomear os meus pods utilizando esse
+
+94
+00:15:43.160 --> 00:15:49.600
+padrão aqui ó o nome do meu pod o nome do serviço o namespace
+
+95
+00:15:49.600 --> 00:16:11.400
+svc cluster local esse vai ser o nome dele no meu cluster aí com isso o DNS vai encontrar no caso eu vou aplicar aqui eu vou criar mais uma janela aqui de console kubectl apply f
+
+96
+00:16:11.400 --> 00:16:30.000
+service aplico criei kubectl get pods já tem meus 10 e mais aqui o teste, vamos ver aqui, kubectl get service
+
+97
+00:16:31.920 --> 00:16:40.000
+tá aqui ó olha que interessante ele não tem ip porque o cluster ip eu coloquei como nome
+
+98
+00:16:40.000 --> 00:16:44.480
+mas se eu vier aqui no endpoint kubectl get endpoint
+
+99
+00:16:44.120 --> 00:16:45.180
+Mas se eu vier aqui no endpoint, kubectl get endpoint,
+
+100
+00:16:50.000 --> 00:16:50.700
+eu tenho aqui os endpoints configurados.
+
+101
+00:16:55.880 --> 00:16:56.060
+Mas eu não consigo acessar diretamente utilizando esse service.
+
+102
+00:16:57.500 --> 00:16:57.980
+Como é que eu vou acessar?
+
+103
+00:17:10.040 --> 00:17:10.260
+Utilizando o nome dado para acessar ali pela resolução de domínio, que no caso é exatamente o que a gente fez aqui no outro console.
+
+104
+00:17:16.340 --> 00:17:17.420
+Eu viro aqui, executo, agora ele me retorna o conteúdo da página web.
+
+105
+00:17:27.500 --> 00:17:35.500
+Agora vamos fazer o seguinte, vou diminuir aqui o número de réplicas vou colocar aqui 4 até voltar aqui para esse cara aqui nesse outro console e vou aplicar se eu aplicar aqui o nginx executo
+
+106
+00:17:41.600 --> 00:17:43.320
+get pods olha lá
+
+107
+00:17:43.320 --> 00:17:46.620
+ele vai terminando, mas ele vai terminando
+
+108
+00:17:46.620 --> 00:17:48.080
+um
+
+109
+00:17:48.080 --> 00:17:50.280
+seguido do outro
+
+110
+00:17:50.280 --> 00:17:52.260
+ele não vai tudo de uma vez
+
+111
+00:17:52.260 --> 00:17:54.400
+e nota que ele vai
+
+112
+00:17:54.400 --> 00:17:56.160
+como uma pilha, ele vai
+
+113
+00:17:56.160 --> 00:17:58.280
+empilhando os novos
+
+114
+00:17:58.280 --> 00:17:59.760
+pods, né?
+
+115
+00:18:00.000 --> 00:18:02.420
+e na hora de remover, ele remove
+
+116
+00:18:02.420 --> 00:18:04.480
+do mais novo até o mais
+
+117
+00:18:04.480 --> 00:18:05.120
+antigo.
+
+118
+00:18:05.860 --> 00:18:06.140
+Olha lá.
+
+119
+00:18:07.000 --> 00:18:08.420
+Ele faz como uma pilha.
+
+120
+00:18:10.000 --> 00:18:11.160
+Ah, terminando.
+
+121
+00:18:11.760 --> 00:18:13.700
+Beleza, eu coloquei...
+
+122
+00:18:13.700 --> 00:18:15.120
+E agora eu não lembro quanto eu coloquei.
+
+123
+00:18:15.180 --> 00:18:16.040
+Acho que eu coloquei quatro.
+
+124
+00:18:16.200 --> 00:18:16.680
+Deixa eu ver aqui.
+
+125
+00:18:16.820 --> 00:18:17.700
+Quatro, tá certo.
+
+126
+00:18:17.860 --> 00:18:19.500
+Então, só mais esse.
+
+127
+00:18:20.240 --> 00:18:20.720
+Beleza.
+
+128
+00:18:20.720 --> 00:18:30.260
+Se eu entrar lá no meu volume, vou atualizar aqui eu tenho os meus volumes só
+
+129
+00:18:30.260 --> 00:18:37.400
+que eles não estão atachados porque porque eu coloquei para ele reter o reclaim policy
+
+130
+00:18:37.400 --> 00:18:48.240
+desses volumes tá como retém não tá como delete se eu escalar novamente para 10 ele vai utilizar esses mesmos volumes
+
+131
+00:18:48.240 --> 00:18:56.440
+não vou colocar 10, mas vou colocar aqui por exemplo 7, que a gente vai ver alguns ainda disponíveis
+
+132
+00:19:11.380 --> 00:19:11.880
+vai subir novamente tá criando lá beleza mas se eu olhar aqui ó
+
+133
+00:19:52.900 --> 00:20:00.880
+ele já começa a popular esses mesmos volumes coloquei sete lá no caso eu vou deixa eu ver aqui, 5, daqui a pouco aí começa o sexto lá, mas se eu olhar aqui, eu estou com, agora aí já taxou, já inicializou, beleza se eu olhar aqui eu tenho aqui ainda os meus três dos outros dez que ainda estão disponíveis aqui os outros dez que eu criei, tá? Então é assim que eu trabalho com o
+
+134
+00:20:00.880 --> 00:20:07.200
+statefulset é bem interessante o comportamento é bem diferente em relação ao deployment e em
+
+135
+00:20:07.200 --> 00:20:13.200
+alguns casos faz sentido utilizar por exemplo quando eu estou escalando um banco de dados
+
+136
+00:20:13.200 --> 00:20:20.940
+por exemplo MongoDB aqui faz sentido utilizar um statefulset qualquer processo que utilize
+
+137
+00:20:20.940 --> 00:20:26.060
+o volume e eu preciso escalar faz sentido utilizar o statefulset
+
+138
+00:20:26.060 --> 00:20:31.400
+revmq por exemplo faz sentido utilizar o statefulset no lugar do deployment
+
+139
+00:20:31.400 --> 00:20:37.400
+porque eu preciso ter exatamente esse comportamento com esse tipo de processo
+

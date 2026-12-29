@@ -211,3 +211,55 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [ETL e o pipeline de dados – como os dados chegam até os analistas](../cursos/asimov/analista-de-dados/da14-conceitos-de-engenharia-de-dados/m02-conceitos-essenciais/da14-m02-a01-etl-e-o-pipeline-de-dados-como-os-dados-chegam.md) — Conceitos de engenharia de dados, 04:07, 3 menções
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 250 aulas
+
+**Comece por estas:**
+
+- [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a01-introducao.md) — GitHub e GitHub Actions, 00:58, 11 menções
+- [Automação, Pipelines e DevOps](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a02-automacao-pipelines-e-devops.md) — GitHub e GitHub Actions, 08:17, 43 menções
+- [DevOps e o Mercado](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m03-devops-e-o-mercado/dp02-m03-a01-devops-e-o-mercado.md) — Introdução a DevOps, 06:09, 30 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a01-introducao.md) — GitHub e GitHub Actions, 01:18, 10 menções
+- [Criando a Pipeline](../cursos/devopspro/devops-pro-2/dp08-jenkins/m01-modulo-jenkins/dp08-m01-a07-criando-a-pipeline.md) — Jenkins, 03:42, 13 menções
+- [Terraform show e state show](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a03-terraform-show-e-state-show.md) — Terraform, 04:02, 16 menções
+- [Terraform e seus concorrentes](../cursos/devopspro/devops-pro-2/dp12-terraform/m01-introducao/dp12-m01-a02-terraform-e-seus-concorrentes.md) — Terraform, 04:34, 17 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a01-introducao.md) — Terraform, 02:56, 11 menções
+
+**Também falam do tema:**
+
+- [GitOps vs CI/CD](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m01-introducao-gitops/dp18-m01-a04-gitops-vs-ci-cd.md) — GitOps com ArgoCD, 05:08, 16 menções
+- [GitHub Actions](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a05-github-actions.md) — GitHub e GitHub Actions, 09:44, 31 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m13-debug-e-logs-no-github-actions/dp07-m13-a01-introducao.md) — GitHub e GitHub Actions, 01:26, 6 menções
+- [Terraform state list](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a02-terraform-state-list.md) — Terraform, 03:58, 12 menções
+- [Backend Local](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a10-backend-local.md) — Terraform, 05:25, 13 menções
+- [Gerenciamento de estado remoto no Terraform](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a09-gerenciamento-de-estado-remoto-no-terraform.md) — Terraform, 06:13, 16 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m18-pipeline-ci-cd-do-zero-ao-master/dp07-m18-a01-introducao.md) — GitHub e GitHub Actions, 13:54, 37 menções
+- [Setup iam](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m08-laboratorio-handson-01-terraform/dp14-m08-a02-setup-iam.md) — DevOps na AWS, 04:03, 11 menções
+- [Ignore Changes](../cursos/devopspro/devops-pro-2/dp12-terraform/m11-gerenciamento-do-ciclo-de-vida-do/dp12-m11-a04-ignore-changes.md) — Terraform, 05:38, 14 menções
+- [Terraform state rm](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a07-terraform-state-rm.md) — Terraform, 04:50, 9 menções
+- [Trabalhando com os workspaces na prática](../cursos/devopspro/devops-pro-2/dp12-terraform/m12-terraform-workspace/dp12-m12-a07-trabalhando-com-os-workspaces-na-pratica.md) — Terraform, 10:25, 16 menções
+- [Terraform import](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a08-terraform-import.md) — Terraform, 12:16, 23 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m15-github-actions-e-containers/dp07-m15-a01-introducao.md) — GitHub e GitHub Actions, 01:21, 5 menções
+- [Terraform Backend na Prática](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m03-remote-state/dp17-m03-a04-terraform-backend-na-pratica.md) — DevOps no Azure, 15:39, 31 menções
+- [Terraform graph](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a04-terraform-graph.md) — Terraform, 02:41, 5 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m01-introducao/dp17-m01-a01-introducao.md) — DevOps no Azure, 01:43, 9 menções
+- [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 08:32, 16 menções
+- [Infraestrutura como Código e Terraform](../cursos/devopspro/devops-pro-2/dp12-terraform/m01-introducao/dp12-m01-a01-infraestrutura-como-codigo-e-terraform.md) — Terraform, 13:37, 26 menções
+- [Azure e Terraform](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m01-introducao/dp17-m01-a07-azure-e-terraform.md) — DevOps no Azure, 23:48, 42 menções
+- [Introdução](../cursos/devopspro/devops-pro-2/dp12-terraform/m14-terraform-e-kubernetes/dp12-m14-a01-introducao.md) — Terraform, 01:13, 4 menções
+- [Workspace delete](../cursos/devopspro/devops-pro-2/dp12-terraform/m12-terraform-workspace/dp12-m12-a06-workspace-delete.md) — Terraform, 01:01, 4 menções
+- [Terraform move](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a06-terraform-move.md) — Terraform, 13:16, 21 menções
+- [Backend Remote com PostgreSQL](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a11-backend-remote-com-postgresql.md) — Terraform, 07:39, 13 menções
+- [Terraform taint e Untaint](../cursos/devopspro/devops-pro-2/dp12-terraform/m10-estado-no-terraform/dp12-m10-a05-terraform-taint-e-untaint.md) — Terraform, 07:53, 13 menções
+- [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 09:03, 16 menções
+- [Processos em DevOps e Ferramentas](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m02-principios-e-ferramentas-devops/dp02-m02-a03-processos-em-devops-e-ferramentas.md) — Introdução a DevOps, 06:25, 12 menções
+- [O framework CALMS para DevOps](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m02-principios-e-ferramentas-devops/dp02-m02-a02-o-framework-calms-para-devops.md) — Introdução a DevOps, 02:59, 5 menções
+- [Create before destroy](../cursos/devopspro/devops-pro-2/dp12-terraform/m11-gerenciamento-do-ciclo-de-vida-do/dp12-m11-a02-create-before-destroy.md) — Terraform, 09:26, 13 menções
+- [Terraform console](../cursos/devopspro/devops-pro-2/dp12-terraform/m07-funcoes-e-expressoes/dp12-m07-a03-terraform-console.md) — Terraform, 06:30, 9 menções
+- [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 20:09, 27 menções
+- [CI Básica](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m18-pipeline-ci-cd-do-zero-ao-master/dp07-m18-a02-ci-basica.md) — GitHub e GitHub Actions, 30:37, 40 menções
+- [Workspace new](../cursos/devopspro/devops-pro-2/dp12-terraform/m12-terraform-workspace/dp12-m12-a03-workspace-new.md) — Terraform, 00:57, 3 menções
+
+Mais 210 aulas: use a busca.

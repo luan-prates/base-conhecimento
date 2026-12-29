@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "Docker 2.0"
+modulo: "Primeiros passos com Docker"
+aula: 4
+titulo: "Como usar publish de porta"
+duracao: "10:46"
+status: transcrita
+conteudo_id: 469
+video_id: "7cbbdb6b-9015-4ed0-bf97-830ce8199de0"
+temas: []
+---
+
+# Como usar publish de porta
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [Docker 2.0](../dp05-docker-2-0.md) › [Primeiros passos com Docker](dp05-m04-primeiros-passos-com-docker.md)
+
+← [Executando containers continuamente](../m04-primeiros-passos-com-docker/dp05-m04-a03-executando-containers-continuamente.md) · [Containers e variáveis de ambiente](../m04-primeiros-passos-com-docker/dp05-m04-a05-containers-e-variaveis-de-ambiente.md) →
+
+## Transcrição
+
+**[00:00]** Bom, só de bola. Então, a gente viu aqui a execução local aqui com o Nginx. Deu certo, a gente conseguiu ver aqui a página rodando. Mas não é isso que a gente quer. A gente quer ser capaz de pegar ali a porta da nossa máquina, vir aqui, chamar aqui direto a porta e vir direto para a porta do container. porta e vir direto para a porta do container. E para isso, eu preciso utilizar um recurso do Docker que é o publish de porta, ou também chamado de port bind, que é o vínculo de porta com um container, onde eu pego a porta da minha máquina local, o número de porta da minha máquina local e vincula com o número da porta do container então aqui o que que eu vou fazer eu vou pegar uma porta da minha máquina local no caso aqui eu vou pegar a 8080 por exemplo essa porta aqui na e a partir da porta 8080, eu vou conseguir acessar aqui a porta 80 do meu container lá rodando o Nginx.
+
+**[01:12]** Então, vamos lá. Eu vou sair daqui, vou sair daqui desse container, né? Se eu executar aqui docker containercontainer-ls, está aqui, ele ainda está rodando, porque eu executei ele utilizando o docker-container-run, e eu simplesmente utilizei o docker-exec para entrar dentro dele e depois sair. Então, ele não é eliminado por conta disso, é diferente do docker-container-run. Então, agora eu vou fazer o seguinte, eu vou utilizar aqui o docker container run de novo. Vou passar o "-d", porque eu quero executar ele em modo de teste, em modo da emul, em background. Vou utilizar agora o "-p", para fazer o publish, para fazer o bind de porta.
+
+**[02:00]** E aí, quando eu utilizo o "-p", eu tenho que passar o 8080, que vai ser o número da minha porta local. Aqui, ó. Esse carinha aqui, ó. Esse carinha aqui da máquina local. E depois, eu vinculo utilizando dois pontos com a porta 80 ali do meu container, né? Então, aqui, eu tô fazendo exatamente isso. Eu tô fazendo o bind da minha porta local com a porta 80 do meu container, né? Então, aqui eu tô fazendo exatamente isso. Eu tô fazendo o bind da minha porta local com a porta 80 do meu container, certo? Então, eu venho aqui agora, faço isso, né? E vou executar aqui o comando. Deixa eu agora vir aqui, certo? Botar o endnex, né? Que eu tenho que botar também o nome da imagem.o tá lá executei e agora se eu executar aqui o docker container ls eu tenho os dois rodando a lá eu tenho os dois containers rodando mas dá uma olhada aqui ó mudou tem uma diferença aí entre esses dois containers. Um eu estou utilizando a porta 80 do container normal, a porta aqui do nginx, desse container que eu tinha criado e aqui está diferente, ele está fazendo o publish, o bind de porta aqui da porta 8080 com a porta 80 dele. Então agora, se eu vir aqui, executar localhost 8080, beleza, funciona.
+
+**[03:30]** Está funcionando aqui direto no Nginx. Eu estou conseguindo acessar a aplicação web que está rodando lá no Nginx, dentro do meu container, direto aqui, utilizando a porta 8080 da minha máquina. Por que eu não coloquei a porta 8080 da minha máquina local? Porque, primeiro, normalmente essa porta, por padrão, é de algum servidor web. Eu não tenho nenhum servidor web na minha máquina, mas se eu estivesse trabalhando com servidores, poderia estar utilizando, não é uma boa prática utilizar. Fora que eu estou utilizando não é uma boa prática utilizar fora que eu estou utilizando ali com a porta 80 uma porta baixa e normalmente portas baixas no sistema operacional você tem que executar como administrador como surdo então eu gosto de é uma boa prática na verdade você utilizar uma porta alta para isso normalmente quando a gente desenvolve aplicações web, utiliza ali a porta 8080. Então utilizei aqui, mas você pode utilizar a porta que você bem entender.
+
+**[04:33]** O que você não pode é executar de novo aqui ó, da mesma forma, dois containers utilizando a mesma porta. Não vai funcionar, certo? Aí você fala, olha a porta já tá alocada. Mas você pode botar aqui 80, sei lá, 81, numa boa lá. Vai funcionar. Aqui 80, 80, deixa eu duplicar esse cara. Se eu botar aqui 80, 81, vai ter um Nginx rodando lá também. Se eu botar 80, 82, já não está funcionando. Ela está aí com... já não está mais rodando, certo? Agora que você já sabe aí como fazer esse bind de porta, deixa eu mostrar aqui dois comandos bem interessantes para você gerenciar o início do seu container, gerenciar a execução dos containers. Se eu vir aqui e abrir aqui novamente o terminal, eu tenho esses dois containers.
+
+**[05:29]** Eu tenho aqui, na verdade, três containers. Isso aí, eu tenho três containers aqui. Um na porta 8081, outro na porta 8080 e outro que não está utilizando porta nenhuma da minha máquina local. Aqui, todos esses containers eles estão em execução certo mas eu posso fazer o seguinte eu posso encerrar né ou melhor eu posso parar um desses containers eu posso utilizar aqui o comando docker container stop e aí eu passo o id, né, ah lá, ele mostrou nada, só mostrou o id do container, mas se eu der um ls, ah lá, ó, só tem dois containers em execução. Se eu vir aqui, ls menos a, tá lá, ó, ele tá aqui em modo exited, eu parei esse container, eu stopei esse container, é diferente de encerrar, de remover com o docker rm, o docker container rm, e eu posso também, deixa eu até utilizar aqui um outro container, vou utilizar aqui o da porta 8080, para ficar mais claro, docker container stop, dá uma parada aqui no container. Eu posso vir aqui agora a 8080 e está parada lá. Já não está funcionando.
+
+**[06:53]** Já não está respondendo. Eu posso vir aqui e executar o docker container start passando o id novamente. E se eu vir aqui agora, docker container is, os dois estão rodando, né? E se eu vir aqui, olha lá, voltou a funcionar. Então, eu posso utilizar o stop e o start para executar e parar ou executar o meu container novamente. E um outro ponto também, que é bem legal, né? Eu vou mostrar aqui com 8081, é que eu também posso remover direto ali o container, utilizando o docker container rm, né? Aqui, executo, só que tem um detalhe lá, quando eu executei, falou, não pode, né? Executar ali a exclusão, não pode remover, a não ser que você pare o container antes de remover.
+
+**[07:48]** Então, eu vou ter que vir aqui, docker container stop, vou colocar aqui o id, e aí, beleza, ele parou, e aí eu removo. Ou eu posso vir aqui, deixa eu pegar aqui o outro container, Deixa eu pegar aqui o outro container Executar o docker container rm Menos f E aí vai lá, removeu Forço a exclusão desse container E agora, docker container hrs, tá lá Eu não tenho mais nenhum container Em execução, se eu pegar aqui Tá lá, não tá funcionando E aqui, já não tá Eu parei, depois voltei e olha lá, não está funcionando. E aqui, já não estava, parei, né? Depois voltei e tal, e também não está funcionando, certo? Os outros que já estão ali encerrados, né? Já estão ali parados em modo Exited, eu posso remover aqui um a um.
+
+**[08:39]** Docker Container RM, parará, né? E ele vai excluir. Mas eu vou fazer o seguinte, eu vou te mostrar aqui uma manha, vou te mostrar aqui um paranauê irado para você remover aqui diversos containers de uma vez. A gente vai combinar aqui dois comandos do docker para fazer essa exclusão. Se eu vir aqui e colocar docker container ls, ele vai listar o container, certo? Opa, docker, ah, botei aqui duas vezes o container. Se eu botar docker container ls, ele vai listar os containers. Se eu botar aqui menos a, ele vai listar todos os containers, incluindo os que estão em modo exited, em modo parado ou inativos, certo?
+
+**[09:28]** E se eu adicionar aqui um outro parâmetro, que é o qa, passando o q, ele vai me dar só o id do container. Então aqui eu listei todos os containers que estão ali criados, ativos ou não, e? E passando só o ID. Então, eu posso pegar esse comando e fazer uma combinação aqui, ó. Utilizando aqui, ó, o comando docker container rm, eu vou botar aqui o "-f", caso tivesse ali alguma execução, ele também seria excluído. E eu passo aqui, ó, $PARENTHES para combinar com a execução desse comando também. E aí o que vai acontecer? Ele vai me dar todos os IDs e para todos os IDs ele vai executar o container RM.
+
+**[10:17]** Então, executo. Opa, olha lá, ele eliminou. Se eu vir aqui, docker container a e s, menos a. Está lá. Ele eliminou tudo para mim. Certo? Então, esse comando aqui ajuda bastante na hora de você eliminar todos os containers de uma vez só. É legal você pegar esse comando, colocar um alias aí, ou saber que dá para você utilizar no seu dia a dia.
+
+---
+
+← [Executando containers continuamente](../m04-primeiros-passos-com-docker/dp05-m04-a03-executando-containers-continuamente.md) · [Containers e variáveis de ambiente](../m04-primeiros-passos-com-docker/dp05-m04-a05-containers-e-variaveis-de-ambiente.md) →

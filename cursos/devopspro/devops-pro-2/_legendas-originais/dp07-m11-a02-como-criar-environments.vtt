@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.540
+Bom, você deve ter visto aqui no vídeo anterior que quando eu executei aqui o nosso workflow com esse job aqui de fake deploy,
+
+2
+00:00:10.120 --> 00:00:17.360
+eu consegui pegar a variável lá de ambiente de homologação, onde eu peguei lá a variável que eu declarei,
+
+3
+00:00:17.360 --> 00:00:25.780
+deixa eu abrir aqui no meu editor web, no meu ambiente de deploy, consegui pegar ali o parâmetro e simulei o nosso deploy fake.
+
+4
+00:00:26.300 --> 00:00:28.100
+Caso eu quisesse trabalhar
+
+5
+00:00:28.100 --> 00:00:30.280
+com um cenário igual esse aqui,
+
+6
+00:00:30.600 --> 00:00:31.640
+com homolog,
+
+7
+00:00:31.960 --> 00:00:33.620
+produção e por aí vai,
+
+8
+00:00:33.620 --> 00:00:35.720
+eu teria que, basicamente,
+
+9
+00:00:35.840 --> 00:00:37.420
+ter vários jobs,
+
+10
+00:00:38.120 --> 00:00:39.960
+um job para cada ambiente,
+
+11
+00:00:40.180 --> 00:00:41.220
+e os valores,
+
+12
+00:00:41.520 --> 00:00:43.440
+os parâmetros do meu ambiente,
+
+13
+00:00:43.940 --> 00:00:47.320
+eu poderia pegar aqui do variablesables, do Vars,
+
+14
+00:00:47.780 --> 00:00:50.480
+mas eu teria que criar aqui vários ambientes.
+
+15
+00:00:50.680 --> 00:00:57.460
+Ambiente Deploy Homologue, Ambiente Deploy Produção, várias variáveis diferentes.
+
+16
+00:00:58.020 --> 00:01:03.340
+E isso não é eficiente, porque cada ambiente que eu queira criar,
+
+17
+00:01:03.700 --> 00:01:06.720
+cada deploy que eu queira criar, cada deploy que eu queira fazer aqui em um ambiente diferente,
+
+18
+00:01:07.100 --> 00:01:14.000
+eu teria que mudar aqui o nome da variável e teria que alterar aqui direto na pipeline,
+
+19
+00:01:14.800 --> 00:01:17.860
+para pegar os valores de forma correta.
+
+20
+00:01:18.460 --> 00:01:21.600
+E fora que eu não tenho nenhuma proteção dos meus ambientes,
+
+21
+00:01:21.720 --> 00:01:28.080
+eu não tenho uma declaração explícita dos meus ambientes. Então, essa não é
+
+22
+00:01:28.080 --> 00:01:31.580
+a melhor forma de fazer deploy utilizando o GitHub
+
+23
+00:01:31.580 --> 00:01:35.260
+e o GitHub Actions para vários ambientes. Mas,
+
+24
+00:01:35.880 --> 00:01:39.440
+o GitHub Actions, ou o GitHub, enfim,
+
+25
+00:01:39.920 --> 00:01:44.100
+ele tem aqui um recurso no repositório que é
+
+26
+00:01:44.100 --> 00:01:48.300
+feito justamente para isso, que é o conceito de environment.
+
+27
+00:01:48.300 --> 00:02:07.740
+No environment, você consegue declarar quantidades ilimitadas de ambientes, onde você consegue criar aqui vários ambientes com parâmetros e regras de deploy diferentes aqui ó, in settings, environments,
+
+28
+00:02:07.740 --> 00:02:14.760
+você tem aqui ó justamente a declaração de ambientes de environment e você pode vir aqui ó
+
+29
+00:02:14.760 --> 00:02:31.040
+e criar o seu próprio environment e cada environment vão ter as suas variáveis e também os seus secrets. Então você consegue colocar também dados sensíveis em cada environment e quando você for declarar aqui na sua pipeline
+
+30
+00:02:31.040 --> 00:02:36.240
+você vai utilizar sempre aqui a mesma chave. Então vamos fazer isso aqui na
+
+31
+00:02:36.240 --> 00:02:40.760
+prática. A gente vai fazer aqui que fica muito melhor de visualizar e aí a gente
+
+32
+00:02:40.760 --> 00:02:45.280
+vai alterar depois aqui o nosso workflow e ver como vai funcionar.
+
+33
+00:02:45.420 --> 00:02:48.040
+Então primeiro vamos criar aqui os nossos environments.
+
+34
+00:02:48.040 --> 00:02:55.040
+Eu vou vir aqui, de novo, settings, aqui environments e vou criar o novo environment.
+
+35
+00:02:55.720 --> 00:03:00.320
+Aqui no caso eu vou criar dois ambientes, homologação e de produção.
+
+36
+00:03:00.780 --> 00:03:03.700
+Eu vou colocar aqui homologação, certo?
+
+37
+00:03:06.780 --> 00:03:10.680
+eu vou colocar aqui homologação certo e eu gosto de trabalhar sempre sem acento porque eu tenho que declarar esse nome depois como você vai ver comigo
+
+38
+00:03:10.680 --> 00:03:18.060
+então vou configurar aqui ó homologação e olha só que legal e monta que um um
+
+39
+00:03:18.060 --> 00:03:27.660
+painel com várias opções de proteção que a gente vai ver depois aqui mais sobre isso. E aqui embaixo, eu consigo definir
+
+40
+00:03:27.660 --> 00:03:31.920
+o meu environment secrets, ou seja, meus dados sensíveis
+
+41
+00:03:31.920 --> 00:03:36.520
+e aqui o meu environment variables, onde eu consigo
+
+42
+00:03:36.520 --> 00:03:40.080
+também colocar variáveis. Então, eu vou fazer
+
+43
+00:03:40.080 --> 00:03:44.160
+aqui a mesma coisa que eu fiz aqui. Vou botar ambiente
+
+44
+00:03:44.160 --> 00:03:47.320
+deploy, vou adicionar aqui como
+
+45
+00:03:47.320 --> 00:03:57.820
+uma variable certo e vou botar aqui homologação certo vou adicionar aqui beleza e aqui por enquanto
+
+46
+00:03:57.820 --> 00:04:06.380
+não vou fazer mais nada eu vou só vir aqui e vou criar agora produção. Depois a gente vai voltar aqui e ver mais detalhes.
+
+47
+00:04:06.520 --> 00:04:11.760
+Então, configuro aqui o meu environment, vou botar aqui a minha variable também,
+
+48
+00:04:11.760 --> 00:04:19.220
+aqui ambiente depor, e vou botar aqui produção, certo? E adiciono aqui também, beleza?
+
+49
+00:04:19.960 --> 00:04:26.400
+E um outro ponto também importante para a gente trabalhar da maneira certa aqui com a nossa pipeline,
+
+50
+00:04:26.400 --> 00:04:36.640
+eu vou vir aqui também no Secret Variables do meu repositório e vou apagar aqui a Variable que eu tinha criado lá.
+
+51
+00:04:37.040 --> 00:04:42.420
+Aqui, cadê? O ambiente de deploy que está aqui no Repository Variables.
+
+52
+00:04:42.420 --> 00:04:42.820
+que está aqui no Repository Variables.
+
+53
+00:04:43.760 --> 00:04:44.020
+Olha só que legal.
+
+54
+00:04:50.780 --> 00:04:51.580
+Você vê que logo que eu entro aqui no gerenciamento de Secrets e Variables,
+
+55
+00:04:55.320 --> 00:04:55.480
+ele mostra também aqui em cima para mim o Environment Variables.
+
+56
+00:04:58.660 --> 00:04:58.820
+Ele mostra aqui os Secrets e as Variables.
+
+57
+00:05:07.960 --> 00:05:12.840
+E aqui embaixo ele mostra para mim o Rep repository variables. A gente até tinha visto isso quando estava trabalhando com as variáveis e os secrets aqui antes no repositório, nos capítulos anteriores.
+
+58
+00:05:12.840 --> 00:05:17.800
+Só que a gente não tinha visto, adicionando aqui realmente as variáveis, que a gente
+
+59
+00:05:17.800 --> 00:05:19.380
+não estava trabalhando com o environment.
+
+60
+00:05:19.780 --> 00:05:29.600
+Então agora eu vou vir aqui, vou deletar o ambiente de deploy, vou colocar aqui minha senha, minha senha aqui salva, beleza.
+
+61
+00:05:30.280 --> 00:05:32.780
+Vou confirmar, ele vai deletar.
+
+62
+00:05:33.080 --> 00:05:40.500
+E agora, se eu executar aqui a minha automação, o meu workflow, olha só o que vai acontecer.
+
+63
+00:05:40.500 --> 00:05:47.920
+Eu vou executar de novo, vamos ver aqui a execução nosso cd fake
+
+64
+00:05:47.920 --> 00:05:52.120
+vamos ver o que vai acontecer ele vai executar
+
+65
+00:05:52.120 --> 00:05:58.940
+vamos lá wait for runner beleza se eu vir aqui olha só cara ele sumiu não está mais
+
+66
+00:05:58.940 --> 00:06:07.720
+aparecendo lá o deploy em homologação claro Claro, por quê? Porque eu acabei de deletar essa variável do repositório.
+
+67
+00:06:07.880 --> 00:06:11.180
+Então, simulando aqui um ambiente de deploy,
+
+68
+00:06:11.620 --> 00:06:15.840
+esse cara não teria credencial de acesso para o ambiente
+
+69
+00:06:15.840 --> 00:06:18.020
+para poder fazer o deploy.
+
+70
+00:06:18.020 --> 00:06:22.940
+Então, agora a gente vai configurar aqui
+
+71
+00:06:22.940 --> 00:06:29.880
+o uso do meu environment, do meu ambiente, aqui no job, no meu workflow.
+
+72
+00:06:30.180 --> 00:06:32.080
+Vamos fazer isso agora no próximo vídeo.
+

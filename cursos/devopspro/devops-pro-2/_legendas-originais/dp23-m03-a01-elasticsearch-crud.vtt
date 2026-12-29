@@ -1,0 +1,1106 @@
+WEBVTT
+
+1
+00:00:02.160 --> 00:00:06.540
+Fala pessoal, bem-vindos a mais uma aula e nesta aula falaremos sobre Elasticsearch CRUD,
+
+2
+00:00:06.540 --> 00:00:10.160
+isso mesmo, todas as operações básicas do nosso banco de dados,
+
+3
+00:00:10.280 --> 00:00:12.400
+Create, Read, Update e Delete.
+
+4
+00:00:12.860 --> 00:00:16.180
+Veremos todas essas operações em prática e como elas funcionam
+
+5
+00:00:16.180 --> 00:00:20.350
+dentro do Elasticsearch na nossa aula de hoje. Mais uma coisa,
+
+6
+00:00:20.490 --> 00:00:23.650
+muito interessante que nós criamos na nossa última aula no nosso cluster
+
+7
+00:00:23.650 --> 00:00:26.110
+de Elasticsearch que vai ser utilizado no decorrer do curso.
+
+8
+00:00:26.430 --> 00:00:30.180
+Só recapitulando... Nós fizemos a criação dos nodesets,
+
+9
+00:00:30.360 --> 00:00:32.620
+onde nós definimos nossa arquitetura hot-warm,
+
+10
+00:00:32.840 --> 00:00:36.360
+e também fizemos a definição dos nossos node-affinities. Então,
+
+11
+00:00:36.400 --> 00:00:40.440
+só para a gente checar se isso foi obedecido e respeitado com sucesso,
+
+12
+00:00:40.580 --> 00:00:44.780
+aqui nós temos uma nova arquitetura com três masters, sendo um deles voting-only,
+
+13
+00:00:45.000 --> 00:00:47.360
+aí a gente tem nossos master-hots, ou seja,
+
+14
+00:00:47.440 --> 00:00:49.760
+esses nodes possuem tanta função de master-node,
+
+15
+00:00:49.820 --> 00:00:52.740
+tanta função de data-hot, e temos o nosso null-warm.
+
+16
+00:00:53.720 --> 00:00:55.500
+Inicialmente, na criação do nosso cluster Kubernetes,
+
+17
+00:00:56.220 --> 00:00:58.500
+Nós fizemos a definição de algumas labels e nós
+
+18
+00:00:58.500 --> 00:01:01.500
+especificamos que os agents 0 e agent 1,
+
+19
+00:01:01.640 --> 00:01:06.640
+esses nodes, eles teriam uma label chamada node-type hot. E o nosso agent 2,
+
+20
+00:01:06.760 --> 00:01:11.140
+ele teria uma label chamada node-type warm. E olha só,
+
+21
+00:01:11.220 --> 00:01:13.920
+aqui a gente vê isso sendo estritamente respeitado,
+
+22
+00:01:13.920 --> 00:01:16.300
+onde os nossos nós hot estão alocados.
+
+23
+00:01:16.460 --> 00:01:20.000
+Justamente nos nodes onde a label node-type hot
+
+24
+00:01:20.520 --> 00:01:24.360
+foi definida, e aqui o nosso warm respeitando a mesma coisa.
+
+25
+00:01:24.660 --> 00:01:27.440
+Isso tudo foi graças às configurações de Node Affinity que
+
+26
+00:01:27.440 --> 00:01:29.840
+nós setamos nos nossos manifestos na nossa última aula.
+
+27
+00:01:30.920 --> 00:01:31.940
+Perfeito? Então,
+
+28
+00:01:32.000 --> 00:01:34.820
+a partir do momento que agora a gente tem nosso cluster rodando em execução,
+
+29
+00:01:35.010 --> 00:01:37.990
+a gente pode seguir para a nossa próxima etapa,
+
+30
+00:01:37.990 --> 00:01:40.250
+que é brincar um pouco com o nosso recém-criado cluster.
+
+31
+00:01:40.530 --> 00:01:46.090
+Vamos tentar executar algumas APIs do Elasticsearch para criação, leitura,
+
+32
+00:01:46.090 --> 00:01:48.290
+update e delete de índices. Perfeito?
+
+33
+00:01:48.290 --> 00:01:51.570
+Lembrando que tudo no Elasticsearch é voltado à API REST.
+
+34
+00:01:51.990 --> 00:01:55.530
+Então, vamos lá. Para isso, vocês poderiam utilizar curl command,
+
+35
+00:01:55.750 --> 00:01:57.030
+vocês poderiam utilizar Postman,
+
+36
+00:01:57.090 --> 00:02:00.950
+mas o ideal e o que vamos abordar neste curso é o uso do Kibana para essas tarefas.
+
+37
+00:02:01.130 --> 00:02:03.390
+Então, se a gente for lá na console do nosso Kibana,
+
+38
+00:02:03.470 --> 00:02:08.250
+vir aqui no menu lateral e clicar em DevTools, a gente vai ter aqui...
+
+39
+00:02:08.510 --> 00:02:11.710
+um ambiente pronto para executar diversas API requests para o
+
+40
+00:02:11.710 --> 00:02:14.510
+Elasticsearch de uma forma muito mais prática e otimizada.
+
+41
+00:02:14.530 --> 00:02:15.850
+Não precisamos definir a autenticação,
+
+42
+00:02:16.130 --> 00:02:18.470
+não precisamos definir o endpoint do Elasticsearch,
+
+43
+00:02:18.530 --> 00:02:21.510
+tudo isso já está abstraído aqui para a gente pelo Kibana.
+
+44
+00:02:21.750 --> 00:02:25.530
+Então, vamos lá, vamos tentar entender como é que funciona isso. Voltando aqui,
+
+45
+00:02:26.530 --> 00:02:29.270
+a primeira coisa, vamos entender como funciona o nosso create,
+
+46
+00:02:29.430 --> 00:02:35.010
+como funciona a nossa criação de um índice e inserção de um documento. Olha que interessante,
+
+47
+00:02:35.210 --> 00:02:38.490
+na nossa primeira API a gente já está vendo aqui um índice chamado ingredients,
+
+48
+00:02:38.950 --> 00:02:41.850
+então o primeiro parâmetro passado aqui na API é o ingredients,
+
+49
+00:02:42.170 --> 00:02:45.530
+depois a gente vai passar o underscore doc e o id do documento,
+
+50
+00:02:45.530 --> 00:02:48.410
+então a gente vai setar qual é o id que o nosso documento precisa ter.
+
+51
+00:02:48.990 --> 00:02:51.330
+E depois a gente vai passar um JSON com todos os
+
+52
+00:02:51.330 --> 00:02:56.370
+campos e valores que a gente vai querer armazenar nesse nosso documento.
+
+53
+00:02:56.590 --> 00:02:58.630
+Perfeito? Então vamos tentar ver como é que funciona isso?
+
+54
+00:02:59.370 --> 00:03:00.370
+Mas olha que interessante.
+
+55
+00:03:01.480 --> 00:03:05.240
+Em nenhum momento eu dei um Create Index, eu dei um Create Table,
+
+56
+00:03:05.320 --> 00:03:09.300
+aqui fazendo uma analogia ao SQL. Então, como é que isso funciona?
+
+57
+00:03:09.600 --> 00:03:14.080
+O Elasticsearch possui uma feature de Dynamic Mapping e de criação de...
+
+58
+00:03:14.330 --> 00:03:16.010
+de índices de forma automática,
+
+59
+00:03:16.070 --> 00:03:20.370
+baseado no primeiro documento que foi inserido. Então, automaticamente,
+
+60
+00:03:20.370 --> 00:03:22.010
+quando a gente faz esse comando aqui,
+
+61
+00:03:22.430 --> 00:03:25.690
+o Elasticsearch por debaixo dos panos vai atribuir automaticamente alguns mappings,
+
+62
+00:03:25.770 --> 00:03:29.730
+nós vamos explorar o que são mappings em mais detalhes nas nossas próximas aulas,
+
+63
+00:03:29.910 --> 00:03:33.130
+mas ele vai definir mappings automáticos de acordo com esses valores
+
+64
+00:03:33.130 --> 00:03:35.770
+que foram passados aqui no body da nossa requisição,
+
+65
+00:03:35.830 --> 00:03:38.250
+e a partir disso ele vai criar o nosso índice para a gente.
+
+66
+00:03:38.410 --> 00:03:40.250
+Vamos ver se isso funciona mesmo na prática?
+
+67
+00:03:40.900 --> 00:03:46.590
+Então, se a gente vier aqui e colocar put ingredients, doc 1,
+
+68
+00:03:48.540 --> 00:03:55.170
+note que eu não tenho nenhum índice com esse nome no momento.
+
+69
+00:03:57.200 --> 00:03:59.700
+Então, se eu vier aqui, oh,
+
+70
+00:04:00.350 --> 00:04:01.870
+perdão, index
+
+71
+00:04:03.060 --> 00:04:06.840
+not found, mas se eu executar esse comando aqui e adicionar aqui, por exemplo,
+
+72
+00:04:07.940 --> 00:04:09.080
+nome
+
+73
+00:04:09.970 --> 00:04:12.510
+tomate quantidade
+
+74
+00:04:13.500 --> 00:04:15.020
+10,
+
+75
+00:04:17.890 --> 00:04:22.330
+olha que interessante, ele vai ter criado um índice para mim. E além disso,
+
+76
+00:04:22.390 --> 00:04:24.690
+ele também vai ter inserido esse documento no meu índice.
+
+77
+00:04:25.050 --> 00:04:27.430
+Como a gente pode validar isso? Se a gente voltar aqui,
+
+78
+00:04:27.610 --> 00:04:29.870
+a gente vai mostrar aqui como funciona o read,
+
+79
+00:04:30.090 --> 00:04:32.630
+que é justamente essa outra API que eu estava utilizando,
+
+80
+00:04:32.690 --> 00:04:34.670
+onde a gente vai passar o nome do nosso índice,
+
+81
+00:04:34.710 --> 00:04:38.470
+underscore doc, e o ID do documento que a gente gostaria de acessar.
+
+82
+00:04:38.550 --> 00:04:40.090
+Vamos ver se isso aqui funciona mesmo.
+
+83
+00:04:41.270 --> 00:04:43.290
+Se a gente fizer esse comando com esse ID que nós
+
+84
+00:04:43.290 --> 00:04:45.770
+especificamos aqui em cima durante a criação do nosso índice.
+
+85
+00:04:46.610 --> 00:04:48.650
+a gente vai ver que ele retornou exatamente o
+
+86
+00:04:48.650 --> 00:04:50.090
+nosso documento que a gente acabou de inserir.
+
+87
+00:04:50.270 --> 00:04:52.850
+E você vai ver que todo o conteúdo que a
+
+88
+00:04:52.850 --> 00:04:55.130
+gente armazenou de forma bruta no nosso documento,
+
+89
+00:04:55.130 --> 00:04:59.710
+ele geralmente vai vir aqui abaixo do campo underscore source. Então,
+
+90
+00:04:59.730 --> 00:05:01.390
+como a gente pode ver aqui, nome automático,
+
+91
+00:05:01.390 --> 00:05:05.010
+quantidade 10, ele foi inserido com sucesso. Perfeito, Guilherme. Então,
+
+92
+00:05:05.030 --> 00:05:07.690
+você está me dizendo que se eu fizer esse put novamente aqui,
+
+93
+00:05:07.770 --> 00:05:11.190
+ele vai inserir outro documento? Correto. Então,
+
+94
+00:05:11.230 --> 00:05:13.430
+vamos copiar isso daqui e vamos testar.
+
+95
+00:05:15.040 --> 00:05:18.880
+Se eu vier aqui... e agora fizer doc2,
+
+96
+00:05:19.180 --> 00:05:24.050
+e ao invés de tomate eu colocar cenoura, e colocar quantidade 5,
+
+97
+00:05:24.430 --> 00:05:26.850
+ele vai criar um outro documento para mim.
+
+98
+00:05:26.990 --> 00:05:29.730
+Se eu quiser consultar esse novo documento que foi inserido,
+
+99
+00:05:29.950 --> 00:05:33.250
+eu vou ter aqui acesso à cenoura, perfeito?
+
+100
+00:05:33.850 --> 00:05:36.950
+Então, mais de um documento inserido. Ah, Guilherme,
+
+101
+00:05:37.010 --> 00:05:40.310
+Mas e se eu quisesse ver todos os documentos que foram inseridos no meu índice?
+
+102
+00:05:40.430 --> 00:05:43.710
+Aí a gente pode utilizar uma outra API chamada underscore search.
+
+103
+00:05:44.050 --> 00:05:46.270
+Se a gente executar isso daqui, a gente vai ver,
+
+104
+00:05:46.560 --> 00:05:52.360
+que tem dois documentos retornados, ou seja, dois registros. E aqui, abaixo de hits,
+
+105
+00:05:52.440 --> 00:05:54.060
+a gente consegue ver o documento 1 com o valor
+
+106
+00:05:54.060 --> 00:05:56.960
+tomate e o documento 2 com o valor cenoura. Legal?
+
+107
+00:05:57.680 --> 00:06:01.360
+Então, conseguimos inserir e conseguimos fazer consultas.
+
+108
+00:06:01.420 --> 00:06:04.140
+Qual que é o próximo passo? O próximo passo é fazer updates.
+
+109
+00:06:04.680 --> 00:06:06.500
+Como o update funciona no Elasticsearch?
+
+110
+00:06:06.700 --> 00:06:08.540
+A gente tem dois métodos de fazer esse update.
+
+111
+00:06:08.880 --> 00:06:12.140
+A gente tem um partial update e a gente tem um full override.
+
+112
+00:06:12.700 --> 00:06:15.220
+Como é que eles funcionam? No partial update,
+
+113
+00:06:15.420 --> 00:06:17.360
+eu vou passar o nome do meu índice e vou passar
+
+114
+00:06:17.360 --> 00:06:20.700
+a API underscore update e o ID do meu documento.
+
+115
+00:06:21.300 --> 00:06:23.000
+Depois do bloco doc,
+
+116
+00:06:23.260 --> 00:06:27.060
+eu vou passar aqui exatamente o que eu gostaria que atualizasse.
+
+117
+00:06:27.480 --> 00:06:31.900
+Então, somente o que eu coloquei dentro desse bloco doc será atualizado.
+
+118
+00:06:31.980 --> 00:06:36.380
+Todo o resto do conteúdo do meu documento será mantido como estava previamente.
+
+119
+00:06:36.700 --> 00:06:42.420
+Vamos confirmar isso? Então, vamos vir aqui e executar essa API. Post Ingredients.
+
+120
+00:06:43.350 --> 00:06:48.370
+underscore update o id, eu vou utilizar o id do meu segundo documento,
+
+121
+00:06:48.370 --> 00:06:51.630
+eu vou atualizar a quantidade de cenoura de 5 para 7, vamos ver
+
+122
+00:06:51.630 --> 00:06:54.130
+se isso vai funcionar. Então, aqui eu vou criar o corpo
+
+123
+00:06:54.130 --> 00:07:00.190
+da minha requisição, o campo doc, e aqui eu vou colocar a quantidade que antes
+
+124
+00:07:00.190 --> 00:07:04.370
+era 5, agora eu vou atualizar para 7. Executei esse meu comando,
+
+125
+00:07:04.430 --> 00:07:08.250
+perfeito, está me falando que foi atualizado com sucesso. Então,
+
+126
+00:07:08.250 --> 00:07:11.760
+se a gente executar aqui uma consulta nesse nosso documento,
+
+127
+00:07:11.760 --> 00:07:16.340
+vamos pegar aqui um get ingredients doc2.
+
+128
+00:07:17.480 --> 00:07:21.540
+A quantidade dele foi alterada para 7 e todo o resto,
+
+129
+00:07:21.700 --> 00:07:26.360
+no caso aqui o campo nome, foi mantido sem problema algum. Perfeito?
+
+130
+00:07:27.040 --> 00:07:30.640
+Mas a gente também tem a opção de utilizar o nosso full overwrite.
+
+131
+00:07:30.860 --> 00:07:35.600
+E como que funcionaria nesse caso? Aqui a gente utilizaria o nome do índice, doc,
+
+132
+00:07:35.700 --> 00:07:39.020
+o id dele, a gente não utilizaria o update nesse caso,
+
+133
+00:07:39.120 --> 00:07:44.180
+e passaria simplesmente todo o campo da nossa requisição.
+
+134
+00:07:44.260 --> 00:07:46.440
+Só que olha que interessante, nesse caso...
+
+135
+00:07:47.050 --> 00:07:50.450
+Ele vai fazer a substituição de todo o documento, ou seja,
+
+136
+00:07:50.590 --> 00:07:54.010
+todos os campos que eu não setar explicitamente aqui nessa nova requisição,
+
+137
+00:07:54.050 --> 00:07:55.450
+eles serão removidos,
+
+138
+00:07:55.450 --> 00:07:58.130
+mesmo se eles já estivessem previamente armazenados no
+
+139
+00:07:58.130 --> 00:08:00.430
+meu documento inicial que foi atualizado.
+
+140
+00:08:00.690 --> 00:08:04.990
+Então, vamos ver isso na prática? Aqui eu tenho cenoura, quantidade 7.
+
+141
+00:08:05.570 --> 00:08:10.360
+Então, vamos fazer isso. Eu vou fazer um put, ingredients, doc,
+
+142
+00:08:11.760 --> 00:08:12.860
+opa,
+
+143
+00:08:13.600 --> 00:08:15.460
+perdão, doc, 2.
+
+144
+00:08:16.280 --> 00:08:22.520
+E agora eu vou setar simplesmente, eu quero atualizar o nome da minha fruta,
+
+145
+00:08:22.520 --> 00:08:25.880
+por exemplo, do meu vegetal, para pepino.
+
+146
+00:08:27.060 --> 00:08:28.480
+Só que eu não vou setar nenhuma quantidade.
+
+147
+00:08:29.240 --> 00:08:30.660
+Então, nesse caso, olha que interessante,
+
+148
+00:08:30.860 --> 00:08:32.360
+a partir do momento que eu executar esse comando,
+
+149
+00:08:32.360 --> 00:08:33.500
+ele falou que foi atualizado,
+
+150
+00:08:33.500 --> 00:08:35.620
+ele criou uma nova versão desse meu documento.
+
+151
+00:08:35.620 --> 00:08:38.300
+Então toda vez que eu faço uma alteração nesse meu documento,
+
+152
+00:08:38.300 --> 00:08:39.440
+ele gera uma nova versão.
+
+153
+00:08:40.040 --> 00:08:43.100
+E como a gente pode ver aqui, se eu tentar consultar o conteúdo dele...
+
+154
+00:08:43.360 --> 00:08:46.960
+Agora está simplesmente com o campo nome e o valor pepino.
+
+155
+00:08:47.180 --> 00:08:49.880
+O campo quantidade foi sobrescrito,
+
+156
+00:08:49.880 --> 00:08:52.480
+porque ele não foi passado nesse meu request aqui,
+
+157
+00:08:52.540 --> 00:08:57.160
+na qual eu fiz esse override. Então é assim que funciona. Com o underscore update,
+
+158
+00:08:57.500 --> 00:09:00.340
+ele vai simplesmente atualizar o que eu estou passando no body.
+
+159
+00:09:00.720 --> 00:09:03.440
+Na minha requisição. No caso desse override,
+
+160
+00:09:03.840 --> 00:09:07.500
+ele vai sobrescrever todo o conteúdo existente do documento atual
+
+161
+00:09:07.500 --> 00:09:09.920
+com o que eu estiver passando na minha requisição.
+
+162
+00:09:09.940 --> 00:09:13.400
+Então se eu deixar de passar algum campo que estava previamente armazenado,
+
+163
+00:09:13.460 --> 00:09:15.600
+ele vai simplesmente removê-lo. Perfeito?
+
+164
+00:09:16.100 --> 00:09:19.060
+E por último, temos aqui o nosso delete.
+
+165
+00:09:19.200 --> 00:09:22.900
+A gente pode deletar um documento e a gente pode deletar o nosso próprio índice.
+
+166
+00:09:23.180 --> 00:09:28.520
+Então para deletar um documento, é simples. A gente vai passar aqui o método delete.
+
+167
+00:09:29.520 --> 00:09:31.980
+O nome do nosso índice, doc,
+
+168
+00:09:32.600 --> 00:09:35.020
+e o id do nosso documento. Então, eu vou fazer o id 2.
+
+169
+00:09:35.640 --> 00:09:38.920
+Agora, se você for executar esse get doc 2,
+
+170
+00:09:39.080 --> 00:09:42.640
+vai falar found false e vai retornar um 404,
+
+171
+00:09:42.740 --> 00:09:46.780
+dizendo que esse documento não existe. Não existe nenhum documento com esse id.
+
+172
+00:09:47.240 --> 00:09:50.040
+E se a gente quiser fazer aqui a deleção do nosso índice,
+
+173
+00:09:50.140 --> 00:09:52.100
+a gente pode fazer um delete de ingredientes,
+
+174
+00:09:52.320 --> 00:09:55.160
+que seria o equivalente a um drop table, por exemplo, no MySQL.
+
+175
+00:09:55.790 --> 00:09:58.210
+Então, aqui foi feito o delete no meu índice.
+
+176
+00:09:58.330 --> 00:10:00.050
+Então, se eu tentar fazer qualquer operação,
+
+177
+00:10:00.050 --> 00:10:04.470
+como essa aqui, por exemplo, vai falar index not found. Perfeito?
+
+178
+00:10:05.050 --> 00:10:08.610
+Como um complemento, eu gostaria de mostrar dois outros métodos,
+
+179
+00:10:08.610 --> 00:10:14.360
+que seriam o post para inserção de dados e o bulk,
+
+180
+00:10:14.540 --> 00:10:17.300
+que é extremamente utilizado. Então,
+
+181
+00:10:18.200 --> 00:10:22.700
+vamos lá. Só passando por cima desses tópicos aqui. Primeira coisa, o nosso post.
+
+182
+00:10:23.270 --> 00:10:26.550
+Ele é bem semelhante ao put que nós estávamos utilizando anteriormente,
+
+183
+00:10:26.610 --> 00:10:27.690
+praticamente tudo igual.
+
+184
+00:10:27.930 --> 00:10:32.550
+A única diferença é que eu não preciso obrigatoriamente passar um id para ele.
+
+185
+00:10:32.730 --> 00:10:33.790
+No caso do put,
+
+186
+00:10:33.950 --> 00:10:37.250
+se eu não passar um id na hora de inserir um documento, vamos fazer um teste,
+
+187
+00:10:37.450 --> 00:10:41.730
+eu vou fazer a inserção desse documento, eu vou criar o índice de novo, perfeito?
+
+188
+00:10:42.170 --> 00:10:44.070
+E aqui no meu segundo documento eu vou tirar o id.
+
+189
+00:10:44.390 --> 00:10:46.930
+Se eu tirar o id dele, ele vai me retornar um erro.
+
+190
+00:10:47.290 --> 00:10:50.690
+Porque o put não permite que eu faça a inserção
+
+191
+00:10:50.690 --> 00:10:53.190
+de um novo documento sem explicitamente definir um ID.
+
+192
+00:10:53.410 --> 00:10:56.990
+Eu só consigo fazer isso utilizando justamente o nosso método post.
+
+193
+00:10:57.330 --> 00:10:59.650
+Porque no final o Elasticsearch vai gerar um
+
+194
+00:10:59.650 --> 00:11:03.170
+ID automaticamente quando eu fizer isso. Vamos testar.
+
+195
+00:11:03.710 --> 00:11:05.550
+Então eu vou mudar esse método para post.
+
+196
+00:11:06.880 --> 00:11:13.370
+Perfeito. E olha só, ele gerou um ID aleatório quando eu inserisse meu documento.
+
+197
+00:11:13.530 --> 00:11:14.530
+Isso não é problema algum,
+
+198
+00:11:14.630 --> 00:11:16.410
+tá bom? Obviamente, dependendo do caso de uso,
+
+199
+00:11:16.470 --> 00:11:19.430
+você gostaria de controlar qual seria o padrão desse ID,
+
+200
+00:11:19.590 --> 00:11:21.730
+mas o legal é que aqui ele já gera esse hash de
+
+201
+00:11:21.730 --> 00:11:24.910
+Forma automática e já evita que os conflitos possam acontecer.
+
+202
+00:11:24.990 --> 00:11:27.710
+Então ele não vai criar dois documentos com o mesmo ID no mesmo índice,
+
+203
+00:11:27.770 --> 00:11:31.370
+Perfeito? Então todo esse controle já é feito automaticamente pelo Elasticsearch.
+
+204
+00:11:32.130 --> 00:11:33.530
+E o outro método é o bulk.
+
+205
+00:11:34.090 --> 00:11:39.510
+O Bulk é muito semelhante a quando você tem, por exemplo, no SQL um Insert, Inter,
+
+206
+00:11:39.710 --> 00:11:43.530
+porém você define mais de uma operação por vez. Então,
+
+207
+00:11:43.550 --> 00:11:46.710
+ao invés de você simplesmente fazer a inserção de uma única linha,
+
+208
+00:11:46.830 --> 00:11:51.290
+você vai fazer a inserção de várias linhas numa única transação. Então,
+
+209
+00:11:51.350 --> 00:11:56.210
+esse é o ponto principal. Você consegue reduzir o número de transações nesse caso,
+
+210
+00:11:56.230 --> 00:11:59.030
+que é muito importante, porque cada transação,
+
+211
+00:11:59.050 --> 00:12:01.930
+se você for pensar aqui no Elasticsearch, é uma API Request.
+
+212
+00:12:02.480 --> 00:12:05.060
+Então, ao invés de eu fazer, por exemplo,
+
+213
+00:12:05.120 --> 00:12:09.740
+uma inserção individual de registros de documentos,
+
+214
+00:12:09.740 --> 00:12:13.060
+então, eu vou fazer a requisição 1 e ela vai ser um documento.
+
+215
+00:12:13.160 --> 00:12:15.560
+Então, eu vou fazer a requisição 2 e vai ser outro documento.
+
+216
+00:12:15.580 --> 00:12:16.940
+Eu posso, numa única requisição,
+
+217
+00:12:17.000 --> 00:12:20.700
+numa única chamada HTTP, fazer a inserção de múltiplos documentos.
+
+218
+00:12:20.920 --> 00:12:22.460
+Então, vamos ver aqui como é que ele funciona.
+
+219
+00:12:22.580 --> 00:12:24.820
+A sintaxe dele pode parecer um pouco confusa,
+
+220
+00:12:24.900 --> 00:12:30.330
+mas eu vou tentar demonstrar aqui mais ou menos para vocês como é que funciona. Então, vamos lá. Post.
+
+221
+00:12:30.920 --> 00:12:33.700
+O nome do nosso índice é ingredients, bulk.
+
+222
+00:12:35.930 --> 00:12:39.250
+Então aqui vai ser um pouquinho diferente. Na primeira linha,
+
+223
+00:12:39.390 --> 00:12:41.530
+a gente vai definir qual é a operação que será feita,
+
+224
+00:12:41.550 --> 00:12:44.450
+porque no bulk não necessariamente eu preciso fazer inserções.
+
+225
+00:12:44.550 --> 00:12:48.290
+Eu posso fazer no bulk uma cadeia de requests. Então, por exemplo,
+
+226
+00:12:48.410 --> 00:12:52.310
+eu posso fazer a indexação de um documento e fazer a deleção de outro.
+
+227
+00:12:52.530 --> 00:12:54.450
+Vamos ver como é que vai funcionar isso daqui no momento.
+
+228
+00:12:54.860 --> 00:12:57.840
+Então aqui atualmente no meu índice eu tenho tomate com
+
+229
+00:12:57.840 --> 00:13:00.700
+ID 1 e tenho cenoura com esse ID aleatório,
+
+230
+00:13:00.780 --> 00:13:02.220
+Perfeito? Então vamos lá.
+
+231
+00:13:02.760 --> 00:13:07.460
+Eu vou fazer uma operação de index, perfeito? Essa aqui é a primeira linha.
+
+232
+00:13:07.520 --> 00:13:10.180
+A primeira linha do meu request vai definir qual vai ser a operação.
+
+233
+00:13:10.460 --> 00:13:15.520
+A segunda linha vai falar qual é o conteúdo, qual é o payload da minha requisição.
+
+234
+00:13:15.720 --> 00:13:19.460
+Então, nesse meu caso aqui, eu vou adicionar nome, vou
+
+235
+00:13:20.520 --> 00:13:23.110
+colocar aqui batata.
+
+236
+00:13:23.790 --> 00:13:28.710
+E vou colocar aqui quantidade 20. Perfeito?
+
+237
+00:13:29.290 --> 00:13:34.730
+Aqui, se eu quisesse, eu poderia também selecionar aqui um índice.
+
+238
+00:13:34.950 --> 00:13:36.650
+Eu não precisaria selecionar o índice aqui,
+
+239
+00:13:36.730 --> 00:13:41.050
+eu poderia selecionar ele aqui. Mas além disso, eu posso fazer uma outra coisa.
+
+240
+00:13:41.090 --> 00:13:43.070
+Eu posso selecionar o ID dele se eu quiser aqui.
+
+241
+00:13:43.130 --> 00:13:47.320
+Então, eu posso selecionar aqui que o ID vai ser 3,
+
+242
+00:13:47.420 --> 00:13:51.160
+por exemplo. Beleza? Então, vou selecionar o ID 3. Na primeira linha,
+
+243
+00:13:51.220 --> 00:13:55.020
+eu vou selecionar o tipo de operação e algumas configurações específicas,
+
+244
+00:13:55.020 --> 00:13:57.340
+como, por exemplo, o ID do meu documento.
+
+245
+00:13:57.440 --> 00:13:59.920
+E na segunda linha da minha requisição, eu vou colocar,
+
+246
+00:13:59.980 --> 00:14:01.480
+de fato, o que vai ser inserido.
+
+247
+00:14:01.500 --> 00:14:04.820
+Então, o nosso payload, o nosso corpo da nossa requisição.
+
+248
+00:14:05.000 --> 00:14:06.820
+Perfeito? Vamos fazer um outro exemplo?
+
+249
+00:14:06.900 --> 00:14:09.160
+Porque a gente pode fazer múltiplas operações. Então,
+
+250
+00:14:09.200 --> 00:14:11.680
+vamos adicionar aqui essas duas linhas de novo.
+
+251
+00:14:13.060 --> 00:14:14.520
+Eu vou colocar aqui a ID 4.
+
+252
+00:14:15.790 --> 00:14:18.450
+E agora, eu vou colocar aqui, por exemplo, repolho.
+
+253
+00:14:19.530 --> 00:14:21.310
+E vou colocar a quantidade 2.
+
+254
+00:14:23.790 --> 00:14:26.030
+Então vamos ver como isso dá. Só que olha que interessante.
+
+255
+00:14:26.730 --> 00:14:29.470
+Agora eu vou fazer um pouquinho diferente. Eu vou colocar aqui,
+
+256
+00:14:29.530 --> 00:14:32.690
+por exemplo, uma outra operação de delete.
+
+257
+00:14:36.040 --> 00:14:38.300
+E vou colocar aqui o
+
+258
+00:14:39.200 --> 00:14:40.580
+ID 1.
+
+259
+00:14:42.210 --> 00:14:44.670
+Vamos ver como isso aqui vai funcionar. Vamos executar esse bug.
+
+260
+00:14:44.850 --> 00:14:46.590
+Lembrando que isso aqui vai ser uma única transação.
+
+261
+00:14:47.290 --> 00:14:53.490
+Olha que interessante. Aqui ele veio aqui e adicionou um novo documento para mim.
+
+262
+00:14:53.880 --> 00:14:59.220
+Foi criado com o ID 3, perfeito? Foi criado também o meu documento com o ID 4.
+
+263
+00:14:59.800 --> 00:15:03.820
+E olha que interessante, ele deletou o meu documento com o ID 1.
+
+264
+00:15:03.860 --> 00:15:07.680
+Vamos ver como isso funcionou no final das contas? Então o que é esperado?
+
+265
+00:15:08.480 --> 00:15:11.140
+Antigamente eu estava com o meu documento com o ID 1, que é o tomate,
+
+266
+00:15:11.140 --> 00:15:13.320
+e meu documento com o ID aleatório, que é a cenoura.
+
+267
+00:15:13.600 --> 00:15:16.400
+Então eu tinha dois vegetais aqui, perfeito?
+
+268
+00:15:17.140 --> 00:15:21.470
+Agora eu fiz a adição de mais dois vegetais. No caso, batata e repolho.
+
+269
+00:15:21.610 --> 00:15:25.450
+E fiz a deleção do meu vegetal quase de 1, que no caso é o tomate.
+
+270
+00:15:25.730 --> 00:15:29.550
+Então, o que é esperado nesse exato momento é que eu tenha 3 vegetais no meu índice.
+
+271
+00:15:29.750 --> 00:15:31.670
+Se a gente fizer uma busca total no índice,
+
+272
+00:15:31.690 --> 00:15:35.700
+a gente vai ver que a gente vai ter cenoura, batata e repolho.
+
+273
+00:15:35.900 --> 00:15:39.600
+E o nosso tomate foi efetivamente deletado com sucesso.
+
+274
+00:15:39.600 --> 00:15:41.760
+Aqui a gente pode ver que a gente tem 3 documentos.
+
+275
+00:15:42.020 --> 00:15:43.680
+Perfeito? Então é assim que funciona,
+
+276
+00:15:43.860 --> 00:15:47.360
+pessoal. Era isso que eu tinha para essa aula. Vejo vocês na próxima aula.
+

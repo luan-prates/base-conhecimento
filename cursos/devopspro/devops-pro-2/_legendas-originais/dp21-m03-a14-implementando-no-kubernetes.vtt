@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:29.170
+Bom, então agora que a gente criou aqui o nosso exporter no Docker, vamos fazer aqui o mesmo processo no Kubernetes. Eu tenho aqui um cluster Kubernetes já criado. Se eu executar aqui o kubectl get nodes, eu tenho um cluster Kubernetes rodando na DigitalOcean. Você pode utilizar um cluster Kubernetes rodando na AWS, no Edge, localmente, no seu datacenter, não importa.
+
+2
+00:00:29.170 --> 00:00:45.640
+O importante é que você tenha o Cluster Kubernetes em execução. Junto aqui com o Cluster Kubernetes, eu tenho também o Prometheus já aqui rodando. Se eu executar aqui, cubectl get all, utilizando o namespace monitoramento,
+
+3
+00:00:45.640 --> 00:01:01.200
+eu tenho aqui rodando o Prometheus aqui também. Tem aqui ó as métricas, tem o exporter e tudo mais. Esse setup aqui do Prometheus é o mesmo setup que eu mostrei nas aulas de instalação do Prometheus utilizando o Helm.
+
+4
+00:01:01.200 --> 00:01:30.210
+Então segue o passo a passo de instalação, monta o seu ambiente, eu no caso aqui coloquei em outro namespace, recomendo que você faça isso também, mas você pode colocar no namespace default, não tem problema nenhum, desde que seja só o seu ambiente de estudo, você pode fazer. Eu não vou entrar aqui em detalhes em relação a boas práticas de Kubernetes, porque tem o curso de Kubernetes Aplicações, onde eu explico isso com mais detalhes, como fazer deploy, namespace e tudo mais.
+
+5
+00:01:30.210 --> 00:01:52.820
+Mas se você seguir o passo a passo de instalação com o Helm vai dar bom. Então vamos lá. Aqui eu tenho já então todo esse setup e eu tenho aqui também um manifesto de Kubernetes com já todo o setup inicial do Postgre e aqui da nossa aplicação. Eu vou abrir aqui o VS Code de novo.
+
+6
+00:01:53.060 --> 00:02:12.060
+E aí eu vou fazer o seguinte, eu vou abrir aqui, junto no nosso projeto PostgreExporter, eu vou adicionar aqui K8S, certo? E vou adicionar aqui deployment.yaml, ok?
+
+7
+00:02:12.370 --> 00:02:34.020
+E aí eu vou colar aqui o manifesto inicial. Esse manifesto, se você já assistiu às aulas de Kubernetes, cara, não tem nada diferente do que você já não fez lá comigo nas aulas de Kubernetes. Só pra gente revisar aqui o manifesto. Eu tenho o deployment do Postgre,
+
+8
+00:02:34.610 --> 00:03:03.730
+Ok? Eu tenho aqui o service rodando aqui para expor aqui o nosso Postgre, rodando aqui junto, utilizando o service do tipo ClusterIP, porque ele vai expor internamente. Eu tenho aqui as variáveis de ambiente. Eu estou utilizando aqui o resource, no caso eu vou até tirar, porque tem pouco recurso, não faz muito sentido. Vou tirar aqui o Evenness e o Redness, certo? E deixar aqui essa forma mais simples.
+
+9
+00:03:03.730 --> 00:03:28.670
+Ok? Beleza. Então, eu tenho aqui o meu Postgre. E aqui embaixo, eu tenho a minha aplicação. Eu tenho o deployment da aplicação e eu tenho aqui também as variáveis de ambiente para configurar a minha aplicação. E aí, aqui, eu tenho também a quantidade de resource, tenho o leaveness e o redness, ok? E tenho aqui o meu service que vai expor a aplicação.
+
+10
+00:03:28.670 --> 00:03:55.200
+Então, cara, simplão, nada que você já não tenha feito lá no curso de Kubernetes. kubectl apply -f k8s deployment. Aplico aqui, e aí ele, vrum, vai aplicar a parada toda. Olha lá, postgri, o service e o deployment. Agora, eu executando aqui kubectl get all, eu tenho os dois rodando.
+
+11
+00:03:55.200 --> 00:04:07.150
+Então aqui começando né, tá aqui criando o container, tá aqui criando o container inicialmente, nos dois, tá baixando, tá fazendo ali o processo inicial lá, o PushGrid já até fez.
+
+12
+00:04:07.840 --> 00:04:30.610
+Vamos rodar aqui novamente, olha lá, get all, olha lá, tá rodando, vamos ver ali, daqui a pouco ele tá como ready, olha lá, tá como ready. No caso aqui, o service, deixa eu ver aqui ó, no caso aqui o service, cadê o service da aplicação, tá aqui ó, já até criou também aqui o IP externo, então eu vou ver aqui,
+
+13
+00:04:30.990 --> 00:04:55.550
+e vou acessar agora aqui o IP externamente. Vou colocar aqui, e aí vamos ver a aplicação rodando. Está falando que não é HTTP, beleza, é isso mesmo. Está lá, está rodando aqui a minha aplicação Fakeshop da mesma forma que estava rodando lá no Docker, só que agora está rodando no Kubernetes. Beleza, então deixa eu configurar aqui. Eu tenho o meu barra metrics,
+
+14
+00:04:55.550 --> 00:05:23.950
+da mesma forma na aplicação. Falta agora eu implementar isso no Postgre, ter lá o meu exporter rodando no Postgre. E aí você pode estar pensando, pô, beleza Fabrício, o que eu vou fazer aqui? Eu vou criar um outro deployment, colocar ali o exporter e esse deployment lá com o pod, com a réplica do pod, ele vai acessar aqui o Postgre. Mais ou menos assim que você deve estar pensando. Deixa eu colocar aqui.
+
+15
+00:05:25.500 --> 00:05:40.670
+Eu pego aqui, né? Tenho aqui o meu deployment da minha aplicação. Tenho aqui o do Postgre, mesma coisa. Certo? O que você pode estar pensando aí? Pô, beleza. Eu pego aqui, crio.
+
+16
+00:05:40.860 --> 00:06:10.130
+um outro deployment para o exporter. E aí, beleza, cria ali um único pod e ele vai ficar acessando. Poderia fazer assim? Poderia, mas não é a solução ideal. Por quê? Porque o exporter, ele vai ser uma dependência forte ali do Postgre. Toda vez que eu criar o Postgre, eu tenho que criar também o meu exporter para eu poder coletar as métricas do Postgre.
+
+17
+00:06:10.130 --> 00:06:40.120
+Eu tenho que ter sempre ali o meu exporter coletando as métricas e expondo essas métricas do Postgre, certo? Então, fazer dessa forma acaba perdendo muito sentido. Fazer aqui utilizando o deployment, certo? Qual é a melhor abordagem? O que eu vou fazer aqui? Existe um padrão no Kubernetes chamado sidecar, onde eu posso
+
+18
+00:06:40.120 --> 00:07:10.110
+ter ali a minha aplicação rodando dentro do pod em container no caso aqui não vai ser o deployment vai ser o pod e aí eu vou ter o container com postgre sendo executado e também o exporter sendo executado juntos no mesmo pod e aí dessa forma eles vão ser criados ali juntos né sempre que for criado ali o postgre vai ser criado ali o exporter também e aí o exporter ele vai
+
+19
+00:07:10.110 --> 00:07:37.360
+e coletar as métricas do Postgre sempre. E aí eu posso, ou não, criar um serviço aqui para poder visualizar essas informações, ou colocar o Postgre para coletar essas informações, essas métricas diretamente ali do meu exporter. É isso que a gente vai fazer aqui, utilizando esse padrão chamado sidechar.
+
+20
+00:07:37.360 --> 00:08:05.510
+Certo? Esse pattern aqui chamado sidecar, onde eu vou ter o meu container principal, ali com todos os requisitos funcionais, que no caso aqui é ser um banco de dados, e eu vou ter ali o exporter que vai executar tarefas que não são requisitos funcionais diretamente do meu projeto, da minha aplicação ou da solução que a gente tá utilizando. E no caso aqui o exporter, o objetivo dele é
+
+21
+00:08:05.510 --> 00:08:23.750
+coletar as métricas. E aí como é que eu faço isso? Alteração é muito simples. Quando você tem esses conceitos definidos, quando você entende esses conceitos, o sidecar e tudo mais, fica muito mais fácil você fazer esse tipo de implementação.
+
+22
+00:08:23.750 --> 00:08:45.300
+Como é que a gente vai fazer isso? Aqui no deployment do Postgre, eu vou onde eu tenho a declaração aqui dos meus containers, que eu já tenho aqui a declaração do Postgre, eu vou adicionar mais um container. Então aqui, junto com o Postgre, eu vou colocar aqui
+
+23
+00:08:46.080 --> 00:09:03.950
+Name um outro container, que no caso aqui vai ser o PostgreExporter. Deixa eu tirar isso aqui. Eu não quero isso tudo aqui ainda. O Copilot aqui me atrapalhou. Beleza. Aqui ó, eu vou colocar dessa forma.
+
+24
+00:09:03.950 --> 00:09:27.890
+e aí eu vou utilizar o mesmo nome de imagem que eu defini aqui no compose todos esses arquivos vão estar disponíveis aí para vocês tá fiquem tranquilos em relação a isso vai estar disponível aí para vocês acessarem aí depois ok então aqui eu vou ter aqui o meu postgrip exporter e aí aqui eu vou colocar
+
+25
+00:09:27.890 --> 00:09:42.350
+todas as configurações também necessárias. Vou colocar aqui a variável de ambiente da mesma forma que eu fiz lá no Docker Compose, certo? Vou colocar aqui o DataSource URI.
+
+26
+00:09:42.660 --> 00:10:10.550
+E aí, no caso aqui, tem um ponto diferente. Aqui, o autocomplete colocou apontando para o Postgre, colocando aqui o host Postgre, a porta 5432 e aqui o e-commerce, da mesma forma que a gente fez aqui no Compose. Esse cara aqui. Nesse momento com o Compose, fez sentido eu colocar aqui o service chamado Postgre, que está acessando um outro container.
+
+27
+00:10:10.550 --> 00:10:37.420
+Eu estava fazendo um acesso remoto. Agora, esse acesso aqui, ele não vai ser remoto. Eu não vou estar acessando um outro container, eu não vou estar acessando um outro host. Eu estou acessando aqui dentro do mesmo pod. E o que acontece? Isso é um conceito importante que você tem que lembrar quando vai trabalhar com sidecar e com soluções como essa. Você precisa ter em mente que
+
+28
+00:10:37.720 --> 00:10:55.520
+Quando eu estou trabalhando aqui dentro do mesmo pod, os containers vão compartilhar o mesmo endereço de rede. Então isso significa que aqui eu vou tratar o meu banco como local host.
+
+29
+00:10:56.280 --> 00:11:10.560
+Local Host. Pô Fabrício, então no Compose eu coloco lá o nome do serviço e aqui no POD como eu estou trabalhando com Sidecar eu coloco Local Host. É exatamente isso. Você tem que pensar exatamente dessa forma. Então agora.
+
+30
+00:11:11.400 --> 00:11:32.110
+Eu vou vir aqui, certo? E vou colocar a alteração no endereço. Ao invés de ser postgri, eu vou colocar localhost. Dessa forma aqui, ok? E aí, depois, as outras informações, eu vou colocar a mesma forma que eu tô trabalhando aqui com o postgri.
+
+31
+00:11:32.110 --> 00:11:56.050
+Ah, Fabrício, pô, no Kubernetes, o ideal era eu colocar aqui uma secret, uma configuração desacoplada e tal. É, o ideal é isso, mas aqui o objetivo é você entender como expor essas métricas, como colocar aqui para coletar essas métricas. Eu não estou aqui com o objetivo
+
+32
+00:11:56.050 --> 00:12:25.920
+de mostrar para você a execução aqui, utilizando as boas práticas de Kubernetes e tudo mais, que não é um curso de Kubernetes, é um curso de Prometheus. As boas práticas de armazenamento com Secret e tudo mais, você vai ver lá no Kubernetes, mas o princípio é exatamente esse, colocar também aqui em Secret. Ok? Beleza. Então, ok, fiz aqui a alteração e vou colocar aqui também, deixa eu até definir aqui
+
+33
+00:12:25.920 --> 00:12:43.930
+no meu pode eu vou definir aqui ó da mesma forma que eu faço aqui no container aqui embaixo eu vou definir ó o meu portes cadê o meu portes aqui como 9187 é 9187
+
+34
+00:12:44.990 --> 00:13:08.210
+é isso mesmo 9187 beleza show de bola e aí aqui no serviço eu vou fazer o seguinte eu vou pegar aqui vou criar um outro serviço só para gente ter acesso aqui ao exporter tá isso aqui que eu vou fazer não é obrigatório tá então eu vou colocar aqui serviço exporter do postgre
+
+35
+00:13:08.210 --> 00:13:20.730
+E aí, eu vou colocar aqui o service como name, o PostgreExporter. No caso aqui, é isso aqui mesmo. Vou botar aqui o LoadBalancer.
+
+36
+00:13:22.080 --> 00:13:51.360
+Vou botar aqui a porta, container port, target port, vou colocar esse aqui, e aqui a porta 80. Aqui, no caso, de novo, como eu disse, no caso, eu só tô colocando aqui esse carinha porque eu quero expor pra gente visualizar externamente, mas esse cara não é obrigatório, ok? Então, beleza. Deixa eu conferir aqui, tá tudo certo.
+
+37
+00:13:52.000 --> 00:14:18.630
+Vamos lá. kubectl apply-f k8s deployment. Aplico aqui. Ele vai configurar. Ele vai fazer aqui a alteração. E aí, vamos executar aqui de novo. kubectl get all. Beleza. Aqui, ele já começou a atualizar aqui novamente. E está fazendo aqui o processo.
+
+38
+00:14:18.630 --> 00:14:35.190
+de criação né ele vai matar esse meu pode aqui do Postgre já foi inclusive e aí aqui ó ele criou esse serviço aqui com o Postgre Exporter
+
+39
+00:14:35.190 --> 00:14:54.140
+Se eu vir aqui agora e colocar aqui, ele tem que me mostrar lá o exporter, postgri-exporter. Se eu vir aqui em barra matrix, mesma coisa, tá lá. Eu tenho aqui o matrix do meu exporter aqui do postgri. Então, beleza, conseguimos fazer aqui.
+
+40
+00:14:54.470 --> 00:15:12.130
+Agora, vamos dar um confere aqui no Prometheus. Vou executar aqui o cubectl get-service-n-monitoramento. Vamos pegar aqui o endereço do Prometheus. Está aqui. Esse aqui é o IP do Prometheus. Vamos dar um confere aqui.
+
+41
+00:15:13.050 --> 00:15:35.990
+Vamos ver aqui. Vamos dar um check. Vamos continuar aqui. Vamos lá. Beleza. Tem aqui o Prometheus. Vamos entrar aqui no administrador dele. Certo? Vamos ver aqui em Target Health. E vamos verificar aqui os spots para saber o que ele está coletando. Aqui, ele tem o Signum.
+
+42
+00:15:35.990 --> 00:15:51.460
+E só tem um signo. Inclusive, a aplicação aí também não tá coletando. Então, ele não tá coletando nada ainda. Não tá coletando nem a aplicação e nem o banco de dados. Não tá coletando nem as informações do Postgre e nem da aplicação. Por que isso?
+
+43
+00:15:52.610 --> 00:16:12.640
+Como você já fez comigo nas outras aulas, para eu fazer com que a minha aplicação seja coletada as métricas pelo Prometheus, eu preciso definir aqui como um atributo no meu POD, no manifesto aqui do meu POD. E aqui eu não fiz. Se você olhar aqui, olha lá.
+
+44
+00:16:12.640 --> 00:16:37.700
+não fiz nada disso. Está aqui a minha aplicação rodando, tem aqui os metadados, eu não fiz aqui o atributo. Então, vamos fazer isso aqui agora para a minha aplicação. Eu vou vir aqui, vou colocar aqui Annotations, colocando aqui o Scrap como verdadeiro, a porta como 5.000. E aí, se eu aplicar aqui agora, opa,
+
+45
+00:16:38.270 --> 00:16:55.080
+aqui ó se eu aplicar aqui agora ele vai fazer alteração a beleza e aí e eu atualizando aqui em algum momento ele vai pegar da minha aplicação vamos ver lá beleza aos pode ela já pegou
+
+46
+00:16:55.450 --> 00:17:18.840
+pegou aqui ó pegou da minha aplicação só que que que acontece ele tá pegando da minha aplicação que a minha aplicação tá rodando ali aquele barra métricos ele tá pegando de lá falta agora o export e aí o que que eu vou ter que fazer eu vou ter que fazer o mesmo processo pegar ali a configuração aqui do meu manifesto
+
+47
+00:17:19.010 --> 00:17:46.240
+do postgri aqui e colocar notation também então aqui vou copiar certo ou copiar aqui vou colar aqui em cima cadê ó aqui no pod aqui no pod eu vou colocar aqui e aí pô beleza eu vou botar qual porta vou botar 5 4 3 2 que é do postgri não eu vou colocar a porta aqui do meu exporter
+
+48
+00:17:46.400 --> 00:18:10.660
+Certo? Aqui ó, 9187. E aí, vem aqui. Vou atualizar. Kubectl apply. Ele vai criar aqui novamente. Kubectl get pod. Ah lá, já fez. Certo? E aí, agora, se a gente vir aqui no Prometheus,
+
+49
+00:18:12.300 --> 00:18:36.990
+se a gente vir aqui podes a la barra métrico sigam sigam aplicação e com esse e aqui ó agora também tá pegando do postgri tá pegando aqui também a informação opa se atualizar aqui de novo que ainda não pegou mas ele vai começar a pegar as métricas ali do postgri aqui ó postgri
+
+50
+00:18:37.510 --> 00:19:06.840
+Ele está aqui. Ainda não pegou, mas vamos ver aqui novamente. Ele vai pegar em algum momento. Vamos ver aqui. Cadê postgri? Está aqui. Já começou a pegar as métricas. Então, se eu pegar aqui, por exemplo, uma métrica que vai... Deixa eu pegar a métrica da documentação do nosso desafio. Se eu pegar aqui agora, colocar aqui no Prometheus.
+
+51
+00:19:07.130 --> 00:19:35.660
+Cadê? Aqui na Query. A gente vai ver mais sobre Prom Query depois. Aqui no caso... Deixa eu ver aqui se ele está aparecendo. Ah, não está aparecendo porque eu não fiz o update. Eu não fiz nenhuma operação. Vamos fazer uma operação aqui. Vamos fazer aqui a mesma coisa. Deixa eu ver aqui. Vamos lá. Deixa eu ver aqui se é esse mesmo IP. Deixa eu executar aqui, kubectl.
+
+52
+00:19:36.240 --> 00:19:57.520
+GetAll, pegar aqui pra ver se é o mesmo da aplicação. Ah, tá aqui. Vamos fazer aqui o mesmo processo. Vou adicionar aqui, carrinho, beleza. Vou acessar aqui, vou fechar o pedido, Fabrício.
+
+53
+00:19:58.000 --> 00:20:26.200
+Fabrício, e aí beleza, Fabrício, então vou botar aqui 10, 31, 1, 2, 3, efetuar o pagamento, aqui beleza, se a gente vir aqui agora, opa, se a gente vir aqui agora, vamos ver se aí pegou aqui a métrica, não pegou, deixa eu pegar aqui de novo, ah tem que atualizar né, faz certo dá certo,
+
+54
+00:20:26.680 --> 00:20:51.160
+Vou fazer aqui o refresh. Vamos ver aqui agora. Ah lá, agora ele pegou. Se eu vir aqui agora, executar. Ah lá, ele pegou aqui o resultado. Então, nós conseguimos aqui adicionar o exporter na nossa solução e agora nós temos a coleta de métricas tanto da aplicação
+
+55
+00:20:51.160 --> 00:21:19.850
+quanto também aqui do nosso Postgre, tanto da aplicação quanto banco de dados. Então agora, as etapas desse desafio aqui de monitoramento do Prometheus, nós concluímos com sucesso. Então agora você vai ler aqui o desafio, vai seguir o passo a passo, vai implementar e nós vamos depois para a próxima aula agora sobre o PostGateway.
+

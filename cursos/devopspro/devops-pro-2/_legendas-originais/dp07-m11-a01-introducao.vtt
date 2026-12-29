@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.640
+Fala aí, beleza? Seja bem-vindo, seja bem-vinda a mais esse capítulo aqui no nosso curso de GitHub Actions.
+
+2
+00:00:06.920 --> 00:00:14.660
+Esse capítulo aqui tem como objetivo te falar mais sobre o gerenciamento de ambientes no GitHub e no GitHub Actions.
+
+3
+00:00:14.800 --> 00:00:21.140
+Por quê? O que que acontece? Por que que é importante você saber como gerenciar corretamente o ambiente?
+
+4
+00:00:21.560 --> 00:00:27.140
+No fluxo de entrega de uma aplicação, na hora que a gente constrói a nossa pipeline de CI e de CD,
+
+5
+00:00:27.500 --> 00:00:32.780
+e aqui eu vou falar especificamente sobre a pipeline de CD, porque a gente está falando de deploy,
+
+6
+00:00:32.780 --> 00:00:41.600
+eu não vou simplesmente pegar a minha nova release criada na pipeline de CI e colocar para rodar no ambiente de teste
+
+7
+00:00:41.600 --> 00:00:45.820
+e está tudo certo. E muito menos vou colocar direto em produção,
+
+8
+00:00:45.820 --> 00:00:52.600
+o fluxo não funciona dessa forma, funciona mais ou menos dessa forma aqui. Quando eu vou fazer
+
+9
+00:00:52.600 --> 00:01:00.760
+o meu processo de entrega, criar a minha automação para fazer o deploy na minha pipeline, primeiro eu
+
+10
+00:01:00.760 --> 00:01:06.140
+vou colocar para rodar no ambiente de homolog, ou de teste, ou de desenvolvimento, não,
+
+11
+00:01:06.240 --> 00:01:12.760
+mas de teste, homolog, por aí vai, para validar como é que está o comportamento dessa nova versão.
+
+12
+00:01:13.240 --> 00:01:18.280
+Depois eu vou ter uma sequência de testes, pode ser um teste funcional automatizado,
+
+13
+00:01:18.740 --> 00:01:22.060
+teste de segurança, e por aí vai também.
+
+14
+00:01:22.060 --> 00:01:27.580
+Vou ter ali a minha equipe de QA fazendo teste manual. Pode ser que alguns fluxos de negócio
+
+15
+00:01:28.160 --> 00:01:35.200
+faça sentido ter um teste manual. Depois eu posso ter uma validação para garantir que realmente essa nova versão
+
+16
+00:01:35.600 --> 00:01:39.040
+está funcionando da maneira esperada que ela pode ir para a produção.
+
+17
+00:01:39.380 --> 00:01:46.420
+E aí depois no final esse cara vai para a produção então fluxo de entrega contínua
+
+18
+00:01:46.420 --> 00:01:51.040
+não é simplesmente colocar em um ambiente tem todas essas etapas e você
+
+19
+00:01:51.040 --> 00:01:54.880
+tem que lidar com vários ambientes diferentes eu estou colocando aqui
+
+20
+00:01:54.880 --> 00:02:01.060
+homologue produção mas pode ter teste homologue stage produção pode ter
+
+21
+00:02:01.060 --> 00:02:06.340
+quantos você quiser e o profissional que sabe criar esse fluxo corretamente,
+
+22
+00:02:06.560 --> 00:02:10.900
+eu posso te falar que poucos sabem fazer dessa forma realmente,
+
+23
+00:02:11.360 --> 00:02:13.580
+vai fazer você se diferenciar no mercado.
+
+24
+00:02:13.980 --> 00:02:18.520
+Então aqui, nesse capítulo, o objetivo é você entender os conceitos
+
+25
+00:02:18.520 --> 00:02:22.080
+para você aplicar esse tipo de automação aqui.
+
+26
+00:02:22.320 --> 00:02:25.760
+Então você vai aprender como gerenciar corretamente o ambiente
+
+27
+00:02:25.760 --> 00:02:32.780
+no GitHub Action e também como proteger esses ambientes da maneira correta então vamos começar
+
+28
+00:02:32.780 --> 00:02:40.760
+aqui é criando o nosso repositório de exemplo de novo você tá trabalhando aí já com repositório
+
+29
+00:02:40.760 --> 00:02:45.520
+pronto você montou o seu os seusórios faz tudo não tem problema você
+
+30
+00:02:45.520 --> 00:02:52.060
+pode utilizar como base ele e seguir aqui a aula mas eu gosto de criar aqui um repositório do zero
+
+31
+00:02:52.060 --> 00:03:01.060
+então vou criar aqui um novo repositório na minha conta fsv aula e eu vou criar aqui repo ambiente
+
+32
+00:03:01.060 --> 00:03:07.100
+certo dessa forma tá aqui disponível vou deixar ele, já vou botar aqui o README
+
+33
+00:03:07.100 --> 00:03:11.720
+e vou criar esse repositório. Certo?
+
+34
+00:03:12.200 --> 00:03:15.520
+Aqui, no caso, eu já vou criar uma pipeline
+
+35
+00:03:15.520 --> 00:03:20.080
+também. Então, vou criar aqui a minha action, vou botar
+
+36
+00:03:20.080 --> 00:03:24.160
+aqui setup workflow yourself. Já vou
+
+37
+00:03:24.160 --> 00:03:28.940
+colar aqui a pipeline inicial o nosso workflow
+
+38
+00:03:28.940 --> 00:03:35.840
+inicial com um job que você vê que ele tá aqui workflow fake ele é um workflow dispatch
+
+39
+00:03:35.840 --> 00:03:40.480
+então eu vou liberar ele aqui manualmente porque no caso aqui eu tô simulando né eu
+
+40
+00:03:40.480 --> 00:03:45.940
+tô fazendo um processo de cd fake ele tá rodando aqui no Ubuntu latest e eu simplesmente
+
+41
+00:03:45.940 --> 00:03:52.320
+botei aqui fake de deploy ambiente, aí está aqui deploy no ambiente de, aí eu botei aqui
+
+42
+00:03:52.320 --> 00:03:56.980
+o nome do ambiente pegando a variável que eu vou colocar aqui no meu repositório.
+
+43
+00:03:56.980 --> 00:04:03.440
+É nada mais nada menos do que um processo de continuous delivery, continuous deployment
+
+44
+00:04:03.440 --> 00:04:04.440
+fake.
+
+45
+00:04:04.440 --> 00:04:08.220
+Novamente, é para simular esse processo aqui.
+
+46
+00:04:08.640 --> 00:04:10.920
+Então, o que a gente vai fazer aqui?
+
+47
+00:04:11.160 --> 00:04:13.660
+Vou salvar, vou fazer um commit, certo?
+
+48
+00:04:14.020 --> 00:04:17.500
+Ele vai dar ali um erro e não vai funcionar de cara,
+
+49
+00:04:17.620 --> 00:04:20.100
+porque eu ainda não declarei a variável.
+
+50
+00:04:20.100 --> 00:04:22.340
+Se eu executar aqui agora, ele vai estar lá vazio.
+
+51
+00:04:22.800 --> 00:04:25.300
+Então, eu vou vir aqui em Settings também.
+
+52
+00:04:26.340 --> 00:04:30.520
+Deixa eu vir aqui em Sequence e Variables.
+
+53
+00:04:31.220 --> 00:04:31.840
+Certo?
+
+54
+00:04:32.020 --> 00:04:34.440
+Vou botar aqui Variables.
+
+55
+00:04:34.720 --> 00:04:37.060
+No caso aqui, Repository Variables.
+
+56
+00:04:37.600 --> 00:04:39.800
+E eu vou colocar aqui o nome.
+
+57
+00:04:41.020 --> 00:04:52.420
+Ambiente, Ambiente, Underscore, Deploy. Certo? é ambiente ambiente underscore deploy certo e aqui eu vou botar como o primeiro ambiente é homolog
+
+58
+00:04:52.420 --> 00:05:07.440
+opa vou botar aqui homologação vou botar sem acento tá homologação e aí eu adiciono a variável. Se eu agora vir aqui e executar, ele vai aparecer aqui no CD fake,
+
+59
+00:05:08.140 --> 00:05:17.300
+vou rodar, vamos lá, vamos ver aqui a execução, opa, ah beleza, ele vai mostrar aqui,
+
+60
+00:05:17.300 --> 00:05:23.240
+e aí eu estou simulando um deploy no ambiente de homolog, tudo aquilo que eu coloquei ali,
+
+61
+00:05:23.660 --> 00:05:25.320
+o simples echo vai ser o deploy
+
+62
+00:05:25.320 --> 00:05:31.480
+no Kubernetes ou em outro ambiente, eu estou entregando ali uma aplicação, deploy no
+
+63
+00:05:31.480 --> 00:05:33.980
+ambiente de homologação, certo?
+
+64
+00:05:34.340 --> 00:05:40.280
+Então essa aqui vai ser a estrutura inicial das aulas aqui do capítulo, novamente, se
+
+65
+00:05:40.280 --> 00:05:45.020
+você já tem aí o ambiente criado e quer só adicionar, pode adicionar.
+
+66
+00:05:52.280 --> 00:05:52.600
+Mas eu recomendo que você crie um repositório do absoluto zero, assim como eu estou fazendo aqui.
+
+67
+00:06:00.820 --> 00:06:01.080
+Eu estou, no caso, utilizando a variable, o var, porque se eu colocar o secret, ele não vai aparecer.
+
+68
+00:06:06.800 --> 00:06:06.980
+Eu não quero colocar o curl para o webhook pra gerar mais complexidade,
+
+69
+00:06:10.380 --> 00:06:10.840
+então eu deixei aqui dessa forma pelo var mesmo.
+
+70
+00:06:16.080 --> 00:06:19.320
+Mas, no caso, se você quiser trabalhar com dados sensíveis, fazer o deploy ali no seu ambiente, você vai utilizar aqui no caso o secret, certo?
+
+71
+00:06:19.760 --> 00:06:32.660
+Bom, com tudo isso aqui já preparado, as instruções iniciais feitas, vamos agora para as nossas aulas e ver como fazer para gerenciar múltiplos ambientes no GitHub Actions.
+

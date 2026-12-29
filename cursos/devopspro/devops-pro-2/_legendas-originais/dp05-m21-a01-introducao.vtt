@@ -1,0 +1,198 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Show de bola! Então agora você sabe como trabalhar com os principais recursos do Docker.
+
+2
+00:00:04.640 --> 00:00:10.860
+Sabe criar uma imagem de uma aplicação, sabe executar containers para rodar um banco de dados
+
+3
+00:00:10.860 --> 00:00:18.080
+persistindo as informações utilizando volume, sabe conectar containers utilizando o Docker Network.
+
+4
+00:00:18.580 --> 00:00:25.820
+Agora vamos botar todo esse conhecimento em prática, colocando no ar uma aplicação 100% em containers
+
+5
+00:00:25.820 --> 00:00:31.640
+doc. Eu vou utilizar aqui como exemplo a aplicação Kubnews que a gente já estava
+
+6
+00:00:31.640 --> 00:00:37.460
+utilizando aqui em desenvolvimento local utilizando só o banco de dados rodando
+
+7
+00:00:37.460 --> 00:00:43.220
+em container. Nossa aplicação escrita em Node.js que simula ali um micro blog
+
+8
+00:00:43.220 --> 00:00:48.200
+onde nós conseguimos ali inserir notícias e persistir no post-grid, certo?
+
+9
+00:00:48.480 --> 00:00:52.420
+Mas agora a gente vai rodar essa aplicação 100% em containers.
+
+10
+00:00:52.640 --> 00:00:56.000
+E como é que a gente vai fazer isso? Eu vou botar aqui no diagrama
+
+11
+00:00:56.600 --> 00:00:59.920
+eu vou ter aqui a nossa máquina host
+
+12
+00:00:59.920 --> 00:01:03.800
+a nossa máquina local, aí no caso, seu notebook
+
+13
+00:01:03.800 --> 00:01:05.320
+seu desktop,
+
+14
+00:01:07.940 --> 00:01:08.100
+o servidor que você esteja utilizando na nuvem.
+
+15
+00:01:10.200 --> 00:01:10.660
+Eu, no caso, estou rodando no meu desktop.
+
+16
+00:01:12.640 --> 00:01:13.060
+Então, a gente vai ter aqui a nossa máquina.
+
+17
+00:01:18.220 --> 00:01:18.760
+Eu vou criar aqui um banco de dados PostgreSQL,
+
+18
+00:01:23.700 --> 00:01:24.360
+que vai ser onde eu vou persistir as informações em containers.
+
+19
+00:01:26.000 --> 00:01:27.960
+Vou colocar aqui tudo rodando em containers
+
+20
+00:01:27.960 --> 00:01:30.020
+doc. Esse cara, ele
+
+21
+00:01:30.020 --> 00:01:32.140
+vai ter o quê? Ele vai ter aqui
+
+22
+00:01:32.140 --> 00:01:34.340
+um volume. Eu vou persistir
+
+23
+00:01:34.340 --> 00:01:36.380
+as informações fora
+
+24
+00:01:36.380 --> 00:01:37.880
+do banco de dados.
+
+25
+00:01:37.980 --> 00:01:40.000
+Aqui eu vou ter um diretório
+
+26
+00:01:41.140 --> 00:01:42.200
+que vai ser
+
+27
+00:01:42.200 --> 00:01:43.600
+aqui onde eu vou
+
+28
+00:01:43.600 --> 00:01:46.100
+mapear as informações do banco de dados.
+
+29
+00:01:46.300 --> 00:01:47.920
+Vou colocar até aqui diferente.
+
+30
+00:01:48.060 --> 00:01:50.660
+Vou botar aqui um verdinho para ficar legal e tal.
+
+31
+00:01:51.160 --> 00:01:53.540
+Então, esse cara aqui vai ter um volume,
+
+32
+00:01:53.660 --> 00:01:56.440
+que eu vou persistir as informações para não perder.
+
+33
+00:01:56.920 --> 00:01:59.920
+E eu vou ter também aqui, deixa eu arrumar aqui melhor,
+
+34
+00:02:00.380 --> 00:02:06.140
+eu vou ter aqui também um outro container que vai ser a minha interface web,
+
+35
+00:02:06.540 --> 00:02:12.400
+onde eu vou ter a minha aplicação realmente, onde eu vou imputar e visualizar as informações.
+
+36
+00:02:13.020 --> 00:02:18.520
+E esse cara vai estar conectado ao banco de dados PostGui, que vai estar rodando em container,
+
+37
+00:02:18.840 --> 00:02:21.380
+utilizando aqui uma network.
+
+38
+00:02:21.520 --> 00:02:24.600
+Nós vamos criar uma network do tipo bridge,
+
+39
+00:02:27.860 --> 00:02:37.380
+uma network nós vamos criar uma network do tipo bridge porque nós vamos colocar esse cara na mesma rede os dois na mesma rede resolvendo ali o nome desses dois containers para poder
+
+40
+00:02:37.380 --> 00:02:46.420
+funcionar aí a nossa aplicação 100% rodando em containers. Mas é claro, a gente vai fazer também o processo de criação da imagem,
+
+41
+00:02:46.600 --> 00:02:50.140
+da aplicação, tudo isso aqui do absoluto zero.
+
+42
+00:02:50.560 --> 00:02:54.040
+Eu vou utilizar aqui o repositório do projeto,
+
+43
+00:02:54.140 --> 00:02:57.380
+que está lá no Kubedev, Kubenews.
+
+44
+00:02:58.000 --> 00:03:01.540
+Você vai fazer um fork aí do projeto, caso você ainda não tenha feito.
+
+45
+00:03:01.540 --> 00:03:03.460
+O link do projeto vai estar aí embaixo.
+
+46
+00:03:03.920 --> 00:03:09.780
+Faz um fork e a gente vai fazer agora todo o passo a passo da criação da imagem,
+
+47
+00:03:10.280 --> 00:03:13.860
+publicação no DotQ Hub, criação da rede Bridge,
+
+48
+00:03:14.060 --> 00:03:18.160
+criação do container com Postgre e depois da aplicação web.
+
+49
+00:03:18.340 --> 00:03:19.660
+Certo? Então, vamos lá.
+

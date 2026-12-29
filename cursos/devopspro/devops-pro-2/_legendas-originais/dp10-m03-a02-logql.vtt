@@ -1,0 +1,910 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.500
+Agora que o LogSeg já está instalado, vamos ver como é que funciona o LogQL, que é a linguagem de consulta dos logs.
+
+2
+00:00:06.780 --> 00:00:16.240
+Ele é muito parecido com o PromQL, do Prometheus, mas no final, no resultado da busca baseada em labels,
+
+3
+00:00:16.500 --> 00:00:23.120
+ele vai me devolver um stream, que é justamente o dado do log, e depois eu manipulo esses dados.
+
+4
+00:00:23.460 --> 00:00:26.060
+Vamos ver na prática melhor como funciona.
+
+5
+00:00:26.060 --> 00:00:32.040
+Para começar a consultar os logs eu preciso primeiro ter logs. Então eu vou
+
+6
+00:00:32.040 --> 00:00:38.780
+mostrar pra você aqui o kubectl, get pods, eu tenho a aplicação aqui rodando,
+
+7
+00:00:38.780 --> 00:00:46.200
+tá rodando normal como eu fiz antes, utilizando a API de cadastro de produto, está um pouquinho lento
+
+8
+00:00:46.200 --> 00:00:53.300
+aqui, mas beleza, já está mostrando aqui, estou utilizando DigitalOcean também, mas
+
+9
+00:00:53.300 --> 00:01:01.920
+pode utilizar aí, Kind, K3D, K3S, tanto faz, não tem problema nenhum, beleza, está aqui
+
+10
+00:01:01.920 --> 00:01:09.360
+rodando, eu criei aqui para essa situação um script em python onde eu vou ficar
+
+11
+00:01:09.360 --> 00:01:17.940
+fazendo várias operações eu vou fazer get post put fazer várias operações aqui na api para a gente
+
+12
+00:01:17.940 --> 00:01:32.300
+começar a ver alguns logs sendo gerados aqui na aplicação, certo? Então eu vou executar esse cara, mas para isso eu vou criar aqui uma janela a mais, certo?
+
+13
+00:01:32.340 --> 00:01:36.880
+Deixa eu dar um zoom aqui, não vai fazer tanta diferença, porque isso só vai ficar rodando aqui,
+
+14
+00:01:37.080 --> 00:01:41.700
+mas deixa eu botar aqui certinho, beleza.
+
+15
+00:01:43.020 --> 00:01:48.760
+Python 3, eu vou colocar esse script na plataforma você tem que ter o python
+
+16
+00:01:48.760 --> 00:01:57.520
+instalado vou botar o passo a passo de instalação do python mas é bem simples executo ele já começou
+
+17
+00:01:57.520 --> 00:02:05.800
+a executar pra mim ali as operações que eu coloquei no script. Opa, deu um erro aqui, não tem problema,
+
+18
+00:02:05.800 --> 00:02:13.140
+roda de novo aqui a aplicação, beleza, e ele vai ficar ali executando. Tá rolando.
+
+19
+00:02:13.140 --> 00:02:21.460
+E agora, só para ter certeza, deixa eu ver aqui, ó, kubectl get pods,
+
+20
+00:02:21.460 --> 00:02:27.080
+vou pegar aqui o meu pod, copiar aqui o nome dele, kubectl, logs,
+
+21
+00:02:30.460 --> 00:02:37.740
+ah, está gerando os logs aqui para mim no console, beleza, deixa eu diminuir um pouquinho esse cara aqui,
+
+22
+00:02:37.740 --> 00:02:49.000
+está certo, já tem aqui o log, e agora eu vou começar a consultar esses logs utilizando o log-sele
+
+23
+00:02:49.000 --> 00:02:58.000
+mas antes eu preciso novamente criar o port forward aqui para poder acessar localhost
+
+24
+00:02:58.000 --> 00:03:50.820
+o meu log, certo? vou criar aqui, opa deixa eu fechar aqui, deixa eu criar ele aqui lateral, a gente também não vai ficar acessando muito ele, mas deixa eu só conferir aqui o nome do serviço é lock, a porta é a 3100, eu vou executar aqui beleza já tá aqui rodando eu abri aqui um
+
+25
+00:03:50.820 --> 00:03:56.700
+navegador deixou a mulher aqui
+
+26
+00:04:02.980 --> 00:04:05.280
+3100 barra matrix
+
+27
+00:04:05.280 --> 00:04:07.540
+tá lá, estou acessando
+
+28
+00:04:07.540 --> 00:04:08.980
+então o log, beleza
+
+29
+00:04:08.980 --> 00:04:11.180
+tudo certo, então eu tenho aqui
+
+30
+00:04:11.180 --> 00:04:13.620
+o console que a gente vai utilizar de consulta
+
+31
+00:04:13.620 --> 00:04:15.360
+o port forward
+
+32
+00:04:15.360 --> 00:04:17.440
+e eu tenho aqui também o script
+
+33
+00:04:17.440 --> 00:04:19.500
+rodando, beleza, vamos dar uma olhada
+
+34
+00:04:19.500 --> 00:04:20.940
+aqui, fechar aqui
+
+35
+00:04:20.940 --> 00:04:23.900
+e vamos executar
+
+36
+00:04:23.900 --> 00:04:30.620
+as nossas consultas, como eu falei, o LogQL funciona muito parecido com o Prometheus,
+
+37
+00:04:30.620 --> 00:04:41.780
+trabalhando com consultas baseadas em labels. E o primeiro comando que eu vou utilizar aqui é o que eu utilizei lá no teste de instalação do LogSérieI,
+
+38
+00:04:50.920 --> 00:04:58.900
+instalação do log-serie-i que é o log-serie-i-labels. Esse cara ele vai mostrar pra mim quais as opções de labels que eu tenho pra criar a seleção do meu log, pra filtrar o meu log. Lembrando que eu faço
+
+39
+00:04:58.900 --> 00:05:09.880
+a seleção do log baseado nas labels e ele vai me trazer como retorno o string que é o log em si, é o dado do log
+
+40
+00:05:09.880 --> 00:05:18.500
+e que eu também posso utilizar outros comandos para formatar melhor esse log, para visualizar e até para fazer uma subseleção.
+
+41
+00:05:18.500 --> 00:05:24.160
+A gente vai dar uma olhada nisso aqui também, mas vamos focar aqui na seleção primeiro.
+
+42
+00:05:25.220 --> 00:05:30.260
+aqui também mas vamos focar aqui na seleção primeiro então beleza eu tenho aqui ó a minha label job que é que eu vou utilizar aqui tem o app tem container
+
+43
+00:05:30.260 --> 00:05:36.440
+tem uma porrada mas eu vou utilizar aqui o job e pra verificar o que eu posso
+
+44
+00:05:36.440 --> 00:05:45.900
+utilizar como valor de seleção eu vou executar aqui ó log cli labels job
+
+45
+00:05:45.900 --> 00:05:52.840
+ele mostra para mim quais opções de valores que eu tenho para essa label
+
+46
+00:05:52.840 --> 00:05:55.300
+no caso aqui eu vou focar nesses dois
+
+47
+00:05:55.300 --> 00:05:57.480
+na verdade eu vou focar na API
+
+48
+00:05:57.480 --> 00:06:00.160
+no MongoDB eu não vou ver o log dele não, vou ver da API
+
+49
+00:06:00.160 --> 00:06:10.500
+então eu vou focar nesse valor aqui então eu vou selecionar os logs que pertencem a seleção de job
+
+50
+00:06:10.500 --> 00:06:27.440
+onde eu tenho a label job e o valor dessa label é default api certo para isso eu vou executar uma query eu tenho que botar aqui uma string
+
+51
+00:06:27.440 --> 00:06:36.200
+eu tenho que passar string dessa seleção dessa query e eu vou fazer novamente bem parecido com
+
+52
+00:06:36.200 --> 00:06:50.800
+o promqr abro chaves coloco aqui o job e o nome no caso vai ser default barra api nada nada que eu inventei só peguei aqui
+
+53
+00:06:50.800 --> 00:07:00.700
+do que já tem aqui como resultado essa query certo executo a não me retornou
+
+54
+00:07:00.700 --> 00:07:09.540
+que que houve que acontece a putz tem a colocar aqui ó entre aspas porque ele
+
+55
+00:07:09.540 --> 00:07:15.360
+recebe uma string tem que botar aqui aspas simples e aspas duplas
+
+56
+00:07:15.360 --> 00:07:32.660
+agora sim ele retorna pra mim os logs que eu tenho nessa filtragem aqui recebendo o job default API certo? Pô legal
+
+57
+00:07:32.660 --> 00:07:39.380
+tem aqui os logs mas cara estou pegando todos os logs eu posso agora melhorar essa seleção
+
+58
+00:07:39.380 --> 00:08:09.780
+essa seleção eu no caso aqui utilizei só igual né tem aqui só o filtro de igual, mas assim como no Prometheus, eu posso utilizar aqui várias seleções diferentes, eu posso utilizar o job igual, que é o que eu fiz aqui, eu posso colocar aqui também utilizando negação, onde ele vai fazer dessa forma aí vai mostrar tudo que não é do log certo
+
+59
+00:08:09.780 --> 00:08:18.720
+vai mostrar aqui ó do cilium me mostrou aqui esse aqui do caso do cilium deixa eu ver aqui outro
+
+60
+00:08:19.900 --> 00:08:27.000
+aqui ó do mongo então tudo que não é da API, ele vai me mostrar. Aqui, ó, AppMongo, ContainerMongoDB.
+
+61
+00:08:27.680 --> 00:08:29.940
+Aqui, ó, Job, DefaultMongoDB.
+
+62
+00:08:30.200 --> 00:08:32.260
+Tudo que não é da API, ele me mostra.
+
+63
+00:08:32.800 --> 00:08:37.040
+Ao passo que se eu vir aqui, ó, botar API, ele já vai me mostrar o contrário.
+
+64
+00:08:37.100 --> 00:08:38.460
+Ele já vai me mostrar o da API.
+
+65
+00:08:38.600 --> 00:08:41.760
+Deixa eu ver se eu acho aqui o valor da API.
+
+66
+00:08:42.500 --> 00:08:42.860
+Cadê?
+
+67
+00:09:07.840 --> 00:09:08.420
+Aqui, ó, default, cadê o aqui ó, API, certo? O job default API e os dados da aplicação em si, ó, log level, o controller, aqui ó, no caso a mensagem entrou no get all, a ação que eu estou utilizando, isso aqui são todos da API.
+
+68
+00:09:15.440 --> 00:09:15.660
+Além de igualdade e a não igualdade, né, diferente, ele também aceita expressão regular.
+
+69
+00:09:26.420 --> 00:09:32.220
+Então eu posso colocar aqui, deixa eu achar aqui no meu teclado, beleza, aqui ó, igual to, ele vai considerar isso aqui expressão regular. posso colocar uma expressão regular posso colocar dessa forma copiar aqui
+
+70
+00:09:32.220 --> 00:09:41.360
+botar aqui ó um pai que deixou colar e vou botar mong que ele vai fazer dessa
+
+71
+00:09:41.360 --> 00:09:46.160
+forma ele vai selecionar todos que o job foi igual a API e o Mongo.
+
+72
+00:09:47.040 --> 00:09:47.480
+Executo.
+
+73
+00:09:49.180 --> 00:09:51.840
+E ele vai, aqui, filtrar para mim.
+
+74
+00:09:52.240 --> 00:09:52.980
+Ah, é MongoDB.
+
+75
+00:09:54.460 --> 00:09:55.960
+Faz certo que dá certo.
+
+76
+00:09:57.820 --> 00:09:58.680
+É isso aqui.
+
+77
+00:10:00.300 --> 00:10:02.820
+Deixa eu só confirmar aqui em cima.
+
+78
+00:10:03.480 --> 00:10:09.240
+Aqui, o job API. Ué, cadê mongodb deixa eu dar uma olhada aqui
+
+79
+00:10:09.240 --> 00:10:29.760
+é log cli labels job deixa eu só confirmar se é ah é mongodb de fumo mongodb mesmo dá uma olhada aqui é o da minha
+
+80
+00:10:29.760 --> 00:10:32.000
+aplicação
+
+81
+00:10:34.000 --> 00:10:41.880
+a rapaz é que aqui eu tenho os principais resultados aqui do meu do meu
+
+82
+00:10:41.880 --> 00:10:46.000
+da minha aplicação e mostra que o default dos últimos
+
+83
+00:10:46.000 --> 00:10:50.200
+eu vou fazer o seguinte ó um outro recurso que eu posso colocar aqui é
+
+84
+00:10:50.200 --> 00:10:57.400
+definir o limite de mil registros aí vai me mostrar mais registros
+
+85
+00:10:57.400 --> 00:11:03.220
+agora eu consigo ver mais coisas aqui ó isso tudo são os logs que ele está gerando aqui ó
+
+86
+00:11:03.220 --> 00:11:06.000
+minha aplicação está rodando freneticamente
+
+87
+00:11:06.000 --> 00:11:09.000
+aí ele vai me mostrar aqui uma porrada
+
+88
+00:11:09.000 --> 00:11:13.000
+deixa eu subir aqui mais
+
+89
+00:11:13.000 --> 00:11:18.000
+ele já está me mostrando uma porrada aqui, deixa eu fazer o seguinte
+
+90
+00:11:18.000 --> 00:11:23.000
+tirar aqui o MongoDB, melhor, vou tirar a API
+
+91
+00:11:23.000 --> 00:13:06.560
+deixa eu ver aqui ebook que eu tenho vou botar aqui mostra o filho e aqui em cima em algum lugar vai tomar o sim um filho um filho um filho um cabelo mongol de b o bbv botar a p eo cim agora acho que vai pegar o api e cadê o signo?
+
+92
+00:13:06.820 --> 00:13:07.960
+cadê o signo?
+
+93
+00:13:09.180 --> 00:13:09.800
+aqui, ó
+
+94
+00:13:09.800 --> 00:13:12.540
+e agora eu tenho o signo também
+
+95
+00:13:12.540 --> 00:13:13.620
+então eu tenho um dos dois
+
+96
+00:13:13.620 --> 00:13:15.420
+e eu posso colocar também
+
+97
+00:13:15.420 --> 00:13:17.680
+dessa mesma forma
+
+98
+00:13:17.680 --> 00:13:18.820
+eu posso colocar
+
+99
+00:13:18.820 --> 00:13:20.800
+negação
+
+100
+00:13:20.800 --> 00:13:23.680
+tirando aqui o igual
+
+101
+00:13:23.680 --> 00:13:26.420
+colocando aqui
+
+102
+00:13:26.420 --> 00:13:27.820
+exclamação
+
+103
+00:13:27.820 --> 00:13:31.960
+ele vai fazer a mesma coisa o que não tiver nessa expressão regular já me mostra
+
+104
+00:13:31.960 --> 00:13:33.960
+o lock
+
+105
+00:13:33.960 --> 00:13:35.340
+mostra aqui
+
+106
+00:13:35.340 --> 00:13:40.560
+tendo o lock vai ter uma porrada, vai ter os outros que não fazem parte do signum
+
+107
+00:13:40.560 --> 00:13:41.720
+e da API
+
+108
+00:13:41.720 --> 00:13:44.380
+certo? então eu posso selecionar por igualdade
+
+109
+00:13:44.380 --> 00:13:48.440
+diferença e igualdade diferença mas baseado em expressão
+
+110
+00:13:48.440 --> 00:13:52.300
+regular, me trazendo o resultado que vai ser o stream do log,
+
+111
+00:13:52.420 --> 00:13:56.500
+que é justamente o valor
+
+112
+00:13:56.500 --> 00:14:00.380
+aqui dos logs, o resultado dos logs.
+
+113
+00:14:01.020 --> 00:14:03.920
+Esses logs, eles estão meio que mal formatados.
+
+114
+00:14:04.280 --> 00:14:07.020
+Lembrando também, também posso colocar esse limite aqui
+
+115
+00:14:07.020 --> 00:14:16.140
+a quantidade de registros certo o seguinte também esse log aqui está mal formatado nem mostra direto
+
+116
+00:14:16.140 --> 00:14:27.260
+a expressão mostra o resultado inteiro eu não consigo visualizar isso melhor certo mas pra visualizar melhor esse cara
+
+117
+00:14:27.260 --> 00:14:33.320
+eu consigo pegar o resultado que vai ser o stream e formatar ele colocar num outro
+
+118
+00:14:33.320 --> 00:14:39.740
+formato e esses formatos eu chamo de expressões de parceria ou se no caso na
+
+119
+00:14:39.740 --> 00:14:47.860
+documentação tá parcer expression eu consigo pegar o stream e fazer um parcer desse resultado
+
+120
+00:14:47.860 --> 00:14:56.020
+certo então eu consigo dessa forma aqui ó passando deixa eu utilizar a mesma
+
+121
+00:14:56.020 --> 00:15:17.500
+query no caso aqui eu só vou usar o da api acertar esse cara, botar ele aqui com chaves, botar só o igual e agora eu vou formatar esse cara, vou utilizar aqui um pipe, que esse pipe
+
+122
+00:15:17.500 --> 00:15:25.760
+ele simboliza o seguinte, com o resultado dessa query você vai pegar esse string e vai executar aqui essa expressão de parcer
+
+123
+00:15:25.760 --> 00:15:32.780
+esse parcer expression e aqui no caso vou usar o log fmt e formatar com o
+
+124
+00:15:32.780 --> 00:15:41.060
+formato de padrão de log ele já muda aqui o modo que eu visualizo aqui não
+
+125
+00:15:41.060 --> 00:15:48.160
+fica tão claro porque como eu estou utilizando o console e não formata legal
+
+126
+00:15:48.160 --> 00:15:55.260
+quando a gente for ver no grafana que vai ser com a ferramenta visual fica mais claro essa
+
+127
+00:15:55.260 --> 00:16:07.920
+visualização aí eu volto nessa square aqui para ver melhor certo mas eu posso utilizar como parcer expression tanto JSON quanto logFmt e o regex também.
+
+128
+00:16:08.100 --> 00:16:11.760
+Eu também consigo criar expressões regulares para formatar.
+
+129
+00:16:11.760 --> 00:16:16.560
+Mas você vê que a gente até mudou a posição aqui no console.
+
+130
+00:16:16.920 --> 00:16:18.480
+Por quê? Porque ele começa a mostrar aqui.
+
+131
+00:16:18.660 --> 00:16:20.360
+Event ID igual a 0.
+
+132
+00:16:20.740 --> 00:16:22.880
+Log level igual a info.
+
+133
+00:16:23.020 --> 00:16:23.620
+Logger.
+
+134
+00:16:23.860 --> 00:16:25.700
+Ele vai mostrando aqui os elementos com
+
+135
+00:16:25.700 --> 00:16:32.300
+aqui as label de chave valor certo e baseado nessas labels aqui
+
+136
+00:16:32.300 --> 00:16:38.180
+depois da formatação a gente consegue fazer um filtro também eu consigo
+
+137
+00:16:38.180 --> 00:16:45.580
+filtrar da seguinte forma eu venho aqui e formato log fmt
+
+138
+00:16:45.580 --> 00:16:48.220
+certo? passo aqui
+
+139
+00:16:48.220 --> 00:16:50.100
+um pipe de novo e digo
+
+140
+00:16:50.100 --> 00:16:51.380
+eu quero a action
+
+141
+00:16:51.380 --> 00:16:53.520
+igual a
+
+142
+00:16:53.520 --> 00:16:55.060
+get
+
+143
+00:16:55.060 --> 00:16:59.940
+ele vai lá e mostra
+
+144
+00:16:59.940 --> 00:17:01.540
+para mim, todos
+
+145
+00:17:01.540 --> 00:17:03.820
+em que a action
+
+146
+00:17:03.820 --> 00:17:06.320
+é igual a get.
+
+147
+00:17:06.440 --> 00:17:07.260
+Cadê a action?
+
+148
+00:17:07.340 --> 00:17:08.820
+Aqui, action, get.
+
+149
+00:17:09.500 --> 00:17:09.880
+Certo?
+
+150
+00:17:10.300 --> 00:17:16.380
+Então, não só na formatação, que vai ficar mais claro no Grafana,
+
+151
+00:17:16.640 --> 00:17:19.360
+mas também para a gente criar subfiltros.
+
+152
+00:17:19.360 --> 00:17:28.880
+Então, eu consigo pegar o stream, pegar o resultado da query, formatar esse cara utilizando um
+
+153
+00:17:28.880 --> 00:17:37.320
+password expression e utilizar labels, expressões de labels ou filters expressions também
+
+154
+00:17:37.320 --> 00:17:46.460
+aqui, utilizando a formatação que eu defini certo? eu também posso fazer o seguinte
+
+155
+00:17:46.460 --> 00:17:49.220
+eu posso filtrar
+
+156
+00:17:49.220 --> 00:17:51.300
+sem formatação, posso colocar aqui
+
+157
+00:17:51.300 --> 00:17:53.960
+esse cara aqui
+
+158
+00:17:53.960 --> 00:17:55.620
+deixa eu ver
+
+159
+00:17:55.620 --> 00:17:56.340
+se está certo
+
+160
+00:17:56.340 --> 00:17:57.600
+aqui está ok
+
+161
+00:17:57.600 --> 00:17:59.100
+executo
+
+162
+00:17:59.100 --> 00:18:02.060
+tem que ser um string aqui
+
+163
+00:18:02.060 --> 00:18:03.580
+olha lá
+
+164
+00:18:03.580 --> 00:18:26.960
+ele vai também filtrar dessa forma utiliz utilizando essa forma aqui, só que dessa forma aqui, ele vai pegar e filtrar onde tiver get ele vai pegar a busca no resultado do stream inteiro
+
+165
+00:18:26.960 --> 00:18:33.620
+muito parecido ali com o que o Elastic faz e dessa forma aqui fazendo o Pastel Expression
+
+166
+00:18:33.620 --> 00:18:48.720
+eu consigo filtrar pelo campo correto no caso a Action, você vê que já muda aqui, tanto que ele até faz uma seleção diferente, porque ele está filtrando de formas diferentes.
+
+167
+00:18:48.920 --> 00:18:53.220
+Então, dessa forma aqui, eu estou buscando só onde tem action,
+
+168
+00:18:53.220 --> 00:18:59.960
+e dessa forma aqui, eu estou buscando em toda a expressão onde tem o get,
+
+169
+00:19:00.080 --> 00:19:03.760
+não importa onde ele estiver no resultado do spin.
+
+170
+00:19:04.180 --> 00:19:07.260
+Eu vou fazer de qualquer forma.
+
+171
+00:19:07.680 --> 00:19:18.100
+E essa expressão aqui funciona também da mesma forma com a forma de busca aqui.
+
+172
+00:19:18.420 --> 00:19:21.300
+De igual, diferente e expressão regular.
+
+173
+00:19:21.500 --> 00:19:23.700
+Posso colocar aqui igual.
+
+174
+00:19:24.260 --> 00:19:29.760
+Posso colocar aqui diferente
+
+175
+00:19:29.760 --> 00:19:45.700
+opa, está errado aqui, no caso aqui tira o pipe, bota aqui ó, ele vai procurar onde estiver diferente, tanto que aqui ele está dando erro de esterilização,
+
+176
+00:19:45.700 --> 00:19:54.720
+aqui no caso é o delete, certo? Posso botar aqui também expressão regular, aí no caso,
+
+177
+00:19:55.480 --> 00:20:15.260
+volto o pipe, tiro o igual e vem o till, e eu boto aqui, por exemplo, get post post e vai me mostrar os dois post, get, get, post e mesma coisa diferente
+
+178
+00:20:15.260 --> 00:20:25.600
+vem aqui, vai para a exploração, e vai me mostrar tudo que não tiver get e nenhum post find one delete
+
+179
+00:20:25.600 --> 00:20:26.600
+certo?
+
+180
+00:20:26.600 --> 00:20:29.600
+e vai mostrar os outros resultados
+
+181
+00:20:29.600 --> 00:20:33.600
+então posso fazer aqui dessa forma filtrando direto no screen
+
+182
+00:20:33.600 --> 00:20:42.600
+ou posso também fazer aqui buscando direto mas com formatação e utilizando o campus
+
+183
+00:20:42.600 --> 00:20:46.900
+certo? então tem essas duas formas de seleção.
+
+184
+00:20:47.120 --> 00:20:47.700
+Aí vai
+
+185
+00:20:47.700 --> 00:20:49.680
+cada caso que você
+
+186
+00:20:49.680 --> 00:20:51.640
+quer utilizar.
+
+187
+00:20:52.340 --> 00:20:54.320
+Fora isso, eu também posso
+
+188
+00:20:54.320 --> 00:20:56.320
+pegar o resultado
+
+189
+00:20:56.320 --> 00:20:58.500
+do stream, fazer um pass
+
+190
+00:20:58.500 --> 00:21:00.240
+e formatar melhor
+
+191
+00:21:00.240 --> 00:21:02.240
+o resultado. Porque dessa forma
+
+192
+00:21:02.240 --> 00:21:04.280
+que está aqui, eu não consigo visualizar
+
+193
+00:21:04.280 --> 00:21:11.340
+muito bem. Está esquisito a visualização eu consigo pegar esses dados e formatar
+
+194
+00:21:11.340 --> 00:21:15.300
+porque não é tudo que está aqui que eu quero ver, às vezes eu quero ver simplesmente um
+
+195
+00:21:15.300 --> 00:21:28.160
+dado específico ali do meu log, então consigo fazer isso utilizando format expression eu vou utilizar a mesma query faço aqui o path
+
+196
+00:21:28.160 --> 00:21:34.820
+e agora eu adiciono aqui um outro cara que é o line format
+
+197
+00:21:34.820 --> 00:21:41.720
+aí com line format eu vou passar aqui a expressão de formatação e ele funciona
+
+198
+00:21:41.720 --> 00:21:46.600
+bem parecido com um template do helmm, que também é baseado em Go
+
+199
+00:21:46.600 --> 00:21:50.800
+então eu utilizo o modo de template do Go
+
+200
+00:21:50.800 --> 00:21:56.440
+eu boto aqui o URL, aí eu vou exibir só a action e a URL
+
+201
+00:21:56.440 --> 00:21:59.940
+num log formatado
+
+202
+00:21:59.940 --> 00:22:03.060
+executo
+
+203
+00:22:03.060 --> 00:22:12.700
+opa, ah, não fechei aqui, pera aí, não fechei aqui a expressão da query, executo,
+
+204
+00:22:12.700 --> 00:22:23.200
+olha lá, ele mostra para mim, cadê a formatação, aqui, ele mostra para mim o post e a url,
+
+205
+00:22:27.560 --> 00:22:35.840
+o post e a url e mostra pra mim exatamente isso no caso esses jogos aqui não tem nem a action e nem a url então ele mostra dessa forma assim ó vazio
+
+206
+00:22:35.840 --> 00:22:40.060
+sem nada então tem que melhorar esse cara inclusive vamos fazer o seguinte
+
+207
+00:22:40.060 --> 00:22:49.420
+vamos seguir aqui ó formatação vamos botar aqui um pai também buscando que buscando
+
+208
+00:22:49.420 --> 00:23:06.440
+a forma que esse cara tenha a action opa action igual ao get vou botar aqui
+
+209
+00:23:06.440 --> 00:23:09.500
+dessa forma
+
+210
+00:23:09.500 --> 00:23:11.880
+executo
+
+211
+00:23:12.880 --> 00:23:17.380
+olha lá, ele retorna para mim
+
+212
+00:23:17.380 --> 00:23:19.380
+get e a url
+
+213
+00:23:19.380 --> 00:23:20.900
+certo?
+
+214
+00:23:21.320 --> 00:23:24.100
+então eu consigo utilizar aqui
+
+215
+00:23:24.100 --> 00:23:28.940
+dessa forma se eu quiser colocar aqui action é
+
+216
+00:23:28.940 --> 00:23:36.080
+igual a get ou o post eu não posso utilizar a expressão regular aqui eu vou
+
+217
+00:23:36.080 --> 00:23:57.240
+utilizar o seguinte eu vou ver aqui ó or action igual a post. Tiro aqui e executo. Aí no caso eu vou botar OR ou END, tanto faz. Tanto faz cada
+
+218
+00:23:57.240 --> 00:24:08.760
+operação, O e E. Posso utilizar os dois. GET e POST. Aí vai me mostrar aqui mostrar aqui formatadinho do jeito que eu quero, certo?
+
+219
+00:24:08.760 --> 00:24:36.680
+E eu posso também mudar isso aqui, botar action no caso eu executa a morte em foguete ea url
+
+220
+00:24:36.680 --> 00:24:43.040
+então dessa forma eu vou conseguir filtrar os jogos que estão armazenados
+
+221
+00:24:43.040 --> 00:24:46.400
+lá no meu rock muito parecido com o Prometheus,
+
+222
+00:24:46.520 --> 00:24:52.320
+inclusive eu posso fazer uma combinação de queries, a gente vai ver isso quando estiver vendo o Grafana,
+
+223
+00:24:53.080 --> 00:25:01.300
+e você consegue montar essa forma mais eficiente de filtragem dos seus logs, certo?
+
+224
+00:25:01.300 --> 00:25:09.640
+Utilizando o Passer Expression, o Filter Expression e também o Format Expression.
+
+225
+00:25:09.640 --> 00:25:16.820
+Eu vou colocar aí embaixo na plataforma a referência da documentação para vocês verem as outras expressões
+
+226
+00:25:16.820 --> 00:25:21.340
+que eu posso utilizar de formatação, porque não tem só o Line Format, ok?
+
+227
+00:25:21.980 --> 00:25:24.500
+Aí agora é questão de exercitar.
+

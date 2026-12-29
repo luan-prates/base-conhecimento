@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "DevOps no Azure"
+modulo: "Redes e Máquinas Virtuais"
+aula: 6
+titulo: "Security Group"
+duracao: "11:40"
+status: transcrita
+conteudo_id: 1118
+video_id: "07b0bf21-634b-4cac-9866-8583fd7af1ce"
+temas: []
+---
+
+# Security Group
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [DevOps no Azure](../dp17-devops-no-azure.md) › [Redes e Máquinas Virtuais](dp17-m02-redes-e-maquinas-virtuais.md)
+
+← [Máquinas Virtuais - Prática](../m02-redes-e-maquinas-virtuais/dp17-m02-a05-maquinas-virtuais-pratica.md) · [Introdução](../m03-remote-state/dp17-m03-a01-introducao.md) →
+
+## Transcrição
+
+**[00:00]** Então agora vamos adicionar aqui o Security Group, que nada mais é do que o firewall para poder liberar o acesso à minha máquina virtual. Como eu disse antes, no vídeo anterior, quando eu trabalho aqui com o Security Group no Azure, existe uma diferença aqui em relação à AWS. aqui em relação a AWS. O Security Group aqui, ele pode ser utilizado tanto aqui a nível de máquina virtual, de instância, quanto a nível de subnet. Então aqui quando eu for criar o meu Security Group, eu posso especificar o Security Group tanto para minha máquina virtual quanto para subnet, certo? E aí qual é a recomendação que eu dou para você?
+
+**[00:54]** Na documentação da Microsoft a Microsoft recomenda sempre criar o Security Group a nível de subnet e utilizar o mínimo possível em relação à máquina virtual. O que eu recomendo, o que eu acredito que seja uma boa prática? Regras de firewall mais genéricas que vão ser aplicadas a todos os recursos da subnet, você vincula o Security Group à subnet. Agora, você tem ali uma máquina Virtual que tem uma especificidade De segurança que você precisa Bloquear ou liberar outras portas Aí você vai lá E faz ali a Configuração direto na máquina Virtual, também é importante o seguinte Se você colocar aqui Um Security Group na subnet Bloqueando uma porta E liberar essa porta aqui na máquina virtual não adianta porque você tem aqui o Security Group da subnet já fazendo esse bloqueio E aí só vai conseguir acessar essa porta na subnet na máquina virtual quem estiver aqui dentro da subnet. Então é importante ter isso em mente. Certo? Então vamos criar aqui o nosso Security Group. Eu vou voltar aqui para o projeto e vou vir aqui para o nosso para a nossa documentação aqui do Terraform. Eu vou procurar aqui security group até tem aqui preenchido e aí eu vou utilizar o AWS Network Security Group, e aqui ele já me dá de novo uma colinha do que eu posso
+
+**[02:36]** utilizar, e aí eu posso passar aqui uma lista de security rules posso criar aqui várias regras mas eu já vou mostrar isso aqui para você aqui no caso eu vou criar aqui ó aula underscore security group vou criar aqui o nome vou botar aqui ó aula security group e vou definir aqui o meu resource group da mesma forma que eu fiz antes aqui dessa forma e aí eu vou definir aqui as minhas regras eu posso colocar aqui qualquer nome vou botar aqui liberação liberação geral que eu vou abrir aqui todas as portas e quando eu vou criar um security rule além do nome, eu vou botar a prioridade, a prioridade é o peso, é a ordem que essas rules vão ser adicionadas porque, quando eu tenho aqui a regra de firewall, a primeira regra que ele bater ali pra verificação da porta, ele já vai aplicar.
+
+**[03:45]** Então se eu colocar aqui a prioridade alta, essas regras vão ser as primeiras a serem verificadas. E conforme eu vou botando aqui um número menor, ele vai abaixando. E aí é importante você não colocar ali um acesso e depois um bloqueio, porque aí ele vai levar em consideração o que? O primeiro que ele vê. Se o acesso estiver aqui liberado logo de cara, ele já vai aplicar e aí o bloqueio não vai servir de nada. Então, você coloca aqui uma prioridade bloqueando todas as portas bem alto aqui, colocando aqui um valor bem alto, que aí vai aqui um valor bem alto que aí vai ficar ali no final e aí você coloca aqui as outras regras é chegando primeiro certo então beleza eu vou colocar aqui na a direita aí eu posso definir aqui a direção como inbound ou outbound posso colocar aqui o acesso né se é a la o bloco e aí vamos dar uma olhada aqui, vou botar aqui a direção, aqui a direção eu tenho inbound e outbound, eu tenho aqui o acesso, que aí é o allow ou deny, se eu vou acessar ou bloquear, eu tenho a prioridade, certo? Que eu vou botar aqui entre 100 e 40.096, levando em consideração que quanto menor é o número, mais alto vai ser a prioridade.
+
+**[05:15]** Eu acho que inverti aí no vídeo, mas enfim, o correto é que quanto menor a prioridade, aí vai estar ali no topo da lista. Então, cara, você quer bloquear todo o resto, você cria aqui uma regra que bloqueie tudo ali com um valor alto, aí vai ficar no final e aí você não precisa lembrar de bloquear nenhuma porta, certo? Isso aí é uma boa prática, inclusive então, aqui eu vou colocar o protocolo também, eu posso definir o protocolo e aí pode ser TCP UDP ICMP SP UA ou liberar aqui tudo que era um caso aqui o que eu tô utilizando aqui no carro não é que no caso eu tô utilizando TCP eu posso colocar aqui o sussport range né que é a porta que eu vou. O range de porta que eu vou liberar.
+
+**[06:06]** E que eu vou bloquear. No caso aqui. Eu botei o range. No caso aqui todas as portas. Mas eu posso definir aqui o meu range. Eu posso botar aqui o destino da porta. E também posso colocar aqui. Os IPs de origem e de destino. Eu posso bloquear tanto o envio quanto o destino. No caso aqui, o destino entra no outbound, quando eu estou botando a saída. Aqui no caso, eu liberei todas as portas. Eu posso vir aqui e aplicar isso, no caso, na minha subnet. Mas como é que eu vou fazer essa liberação? e aplicar isso, no caso, na minha subnet. Mas como é que eu vou fazer essa liberação? Como é que eu vou vincular esse security group à subnet? Eu vou criar aqui um outro recurso, que é o security group association.
+
+**[07:00]** Eu vou associar aqui o meu Security Group à minha subnet. E olha só que interessante, eu posso vincular tanto a Network Interface quanto a subnet. Então se eu for pegar esse Security Group e vincular a uma Network Interface, eu vou utilizar esse primeiro aqui. Se eu for utilizar na subnet, esse carinha aqui. Então no caso eu vou utilizar esse. Eu já venho aqui, pego o Network Security Group Association. E aí, eu defino aqui na minha solução. E aí, no caso, vou botar aqui a aula Security Group Association. E aí, eu vou definir o ID da minha subnet cadê o ID da minha subnet cadê cadê tá aqui ó minha subnet opa fiz besteira aqui ó na minha subnet e também eu vou definir aqui o Security Group e aí dessa forma se eu vir aqui, ah, deixa eu botar aqui a tag correta cadê aqui a tag deixa eu pegar aqui a tag, environment aula, colocar aqui no environment correto, deixa eu botar aqui na máquina virtual, acho que eu não coloquei beleza e aí aqui eu máquina virtual, acho que eu não coloquei beleza e aí aqui eu vou agora aplicar, eu venho aqui vamos lá, terraform apply e aí vamos ver o que vai acontecer, ele vai aplicar
+
+**[08:40]** aqui as regras do security group na minha subnet e aí eu vou conseguir acessar a minha aplicação beleza aqui ó ele criou o Security Group retornou aqui o meu IP e agora vamos ver aqui o que que vai acontecer vou acessar aqui de novo SSH admin admin user certo vou colocar aqui e aí vamos ver lá já liberou logo de cara do um ias aqui ele vai perguntar a minha senha Oi e aí aqui ó eu coloco beleza já acessei aqui a minha máquina então agora eu consegui acessar aqui a minha máquina sem problema nenhum. Se eu vir aqui agora e verificar no dashboard, aqui vou atualizar.
+
+**[09:32]** Aqui ele já mostrou aqui para mim, posso ver aqui, cadê a parte de Security Group? Cadê, cadê, cadê, cadê, cadê? Aqui em Network, Security Group. a parte de security group, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê, cadê,net vamos lá cadê aqui ó a parte de security lá eu tenho o security group vinculado aqui na minha subnet então agorado apt install enginex e aí vamos ver aqui eu vou instalar o enginex deixa eu até matar aqui de novo que eu já vou botar aqui o yes para ele já fazer instalação aí vai fazer aqui ó beleza vai fazer toda a instalação vamos lá a beleza deixa eu ir terminar aqui tá aqui fazendo a instalação do enginex e aí terminando aqui a instalação eu posso pegar aqui o IP da minha máquina e acessar o NGINX.
+
+**[11:06]** Deixa eu pegar aqui. Não é aqui. Faz certo que dá certo. Deixa eu pegar aqui a minha máquina virtual. Se eu pegar aqui esse IP e colocar aqui, ele vai liberar aqui para eu acessar o NGINX. Então agora você já sabe como criar a sua rede, a sua subrede, suas máquinas virtuais e proteger utilizando o Security Group. Então agora vamos avançar mais nos próximos capítulos sobre Azure.
+
+---
+
+← [Máquinas Virtuais - Prática](../m02-redes-e-maquinas-virtuais/dp17-m02-a05-maquinas-virtuais-pratica.md) · [Introdução](../m03-remote-state/dp17-m03-a01-introducao.md) →

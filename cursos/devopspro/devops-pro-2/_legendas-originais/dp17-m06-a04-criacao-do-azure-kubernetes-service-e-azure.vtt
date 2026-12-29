@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.660
+Show de bola! Então você conseguiu criar o seu Cluster Kubernetes utilizando o AKS e o Terraform.
+
+2
+00:00:06.880 --> 00:00:09.060
+Mas, ponto muito importante aqui.
+
+3
+00:00:09.520 --> 00:00:14.220
+Como é que ficou essa solução que você construiu aqui junto comigo?
+
+4
+00:00:14.700 --> 00:00:19.500
+Você criou o Cluster Kubernetes e criou aqui os dois NodePools.
+
+5
+00:00:19.820 --> 00:00:26.080
+Mas, se você quiser executar uma aplicação dentro desse cluster Kubernetes,
+
+6
+00:00:26.740 --> 00:00:27.940
+o que vai ter que acontecer?
+
+7
+00:00:28.500 --> 00:00:35.620
+Você vai utilizar o Docker Hub para repositório de imagens.
+
+8
+00:00:35.620 --> 00:00:42.820
+Você vai pegar aqui as suas imagens Docker direto do Docker Hub, certo?
+
+9
+00:00:43.280 --> 00:00:45.260
+Mas, putz, eu não quero fazer isso.
+
+10
+00:00:45.420 --> 00:00:49.060
+Pô, o Azure, ele tem o Azure Container REST,
+
+11
+00:00:49.160 --> 00:00:50.940
+que eu mostrei aqui para você.
+
+12
+00:00:51.460 --> 00:00:52.920
+E, putz, eu quero utilizar ele.
+
+13
+00:00:53.000 --> 00:00:55.260
+Não quero utilizar o Docker Hub.
+
+14
+00:00:55.360 --> 00:00:56.180
+Dá para fazer isso?
+
+15
+00:00:56.300 --> 00:00:57.160
+Claro que dá, gente.
+
+16
+00:00:57.220 --> 00:00:59.500
+Está falando no ambiente todo Azure.
+
+17
+00:00:59.860 --> 00:01:01.660
+Não faz sentido esse cara não funcionar.
+
+18
+00:01:02.060 --> 00:01:04.400
+Então, vamos voltar aqui para o projeto
+
+19
+00:01:04.400 --> 00:01:06.660
+e vamos vincular agora
+
+20
+00:01:06.660 --> 00:01:16.260
+o ACR o Azure Container Registry aqui no projeto eu nem destruir ainda essa esse cluster Kubernetes
+
+21
+00:01:16.260 --> 00:01:30.680
+aí tá aqui ó kubectl get nodes e eu só vou adicionar aqui o ACR nesse cluster então para isso deixa eu vir aqui e adicionar aqui no meu projeto
+
+22
+00:01:30.680 --> 00:01:51.460
+então eu vou vir aqui na documentação e vou procurar aqui aqui o container registry então cadê cadê cadê ele aqui não cadê tá aqui ó Azure
+
+23
+00:01:51.460 --> 00:01:58.480
+container registry e eu vou pegar aqui esse resto aqui de exemplo igualzinho a gente fez antes
+
+24
+00:01:58.480 --> 00:02:06.040
+também ok eu posso até fazer o seguinte deixou criar aqui aqui, ó, acr.tf.
+
+25
+00:02:06.040 --> 00:02:10.320
+Vou botar ele aqui separadinho, bonitinho, certo?
+
+26
+00:02:10.660 --> 00:02:17.720
+Vou deixar aqui esse nome mesmo e aí eu vou botar DevOps Pro ACR, certo?
+
+27
+00:02:18.640 --> 00:02:25.940
+O Resource Group vai ser aqui o mesmo do Kubernetes.
+
+28
+00:02:26.260 --> 00:02:27.160
+Ok.
+
+29
+00:02:28.940 --> 00:02:30.620
+Beleza. Aqui o SKU não vai ser premium, vai ser
+
+30
+00:02:30.620 --> 00:02:31.080
+basic.
+
+31
+00:02:32.220 --> 00:02:34.380
+Eu vou deixar o admin aqui
+
+32
+00:02:34.380 --> 00:02:36.560
+habilitado, ou não, depende aí
+
+33
+00:02:36.560 --> 00:02:38.520
+do seu caso. Vou tirar aqui
+
+34
+00:02:38.520 --> 00:02:40.960
+georreplicação, não faz sentido
+
+35
+00:02:40.960 --> 00:02:42.140
+a gente utilizar,
+
+36
+00:02:42.640 --> 00:02:44.540
+certo? Nesse cenário aqui não
+
+37
+00:02:44.540 --> 00:02:45.340
+faz sentido, e utilizar, certo? Nesse cenário aqui não faz sentido.
+
+38
+00:02:46.040 --> 00:02:47.440
+E o basic nem teria.
+
+39
+00:02:48.160 --> 00:02:51.440
+E, beleza, aqui eu vou criar o ACR.
+
+40
+00:02:51.620 --> 00:02:53.400
+Mas tem um ponto muito importante.
+
+41
+00:02:54.000 --> 00:02:58.760
+Simplesmente colocar aqui o ACR não vai funcionar com o AKS.
+
+42
+00:02:58.880 --> 00:03:01.480
+Eu tenho que dar o permissionamento correto.
+
+43
+00:03:01.480 --> 00:03:07.200
+Eu tenho que vincular aqui uma role para poder fazer esse cara funcionar no AKS.
+
+44
+00:03:07.320 --> 00:03:14.260
+Então, junto aqui com o ACR, eu tenho que ter também um role assignment.
+
+45
+00:03:14.260 --> 00:03:32.300
+Cadê? Aqui, um role assignment, que vai fazer com que eu vincule ali uma role ao meu ao meu serviço certo que no caso aqui na vai ser o a ca s então eu vou
+
+46
+00:03:32.300 --> 00:03:39.320
+pegar aqui deixa eu ver se tem aqui uma estrutura inicial pegar esse carinha aqui que eu acho que
+
+47
+00:03:39.320 --> 00:03:50.200
+ele já vai me atender então aqui ó eu vou pegar aqui certo e vou utilizar esse assinante vou ver aqui role
+
+48
+00:03:50.200 --> 00:04:10.740
+underscore bota aqui ó role assinante aqui o nome eu vou botar aqui deixa eu ver aqui, role, vai ser, eu vou tirar aqui esse cara, na verdade, não vai ser o nome, vai ser o role definition name,
+
+49
+00:04:10.740 --> 00:04:19.000
+que eu vou utilizar, certo? E aí eu vou colocar a CRPU, que é para pegar a imagem lá do ACR, beleza?
+
+50
+00:04:19.680 --> 00:04:50.200
+Aqui, o escopo, ou seja, quem que eu vou utilizar aqui a permissão, a permissão vai ser no escopo de qual serviço, no caso vai ser o ACR, então eu vou botar o Azure kubernetes aqui ó é jrm kubernetes cluster
+
+51
+00:04:50.200 --> 00:05:10.260
+de op k8s identity zero principal aí dia certo ele já até completou aqui para mim e o o rolo o role definition id eu não vou ter aqui também certo ou indefinition id eu não vou ter deixa eu
+
+52
+00:05:10.260 --> 00:05:30.280
+botar aqui e aí eu vou botar aqui o skip service principal add check eu vou botar forma a minha configuração e aí eu executo aqui ó terraform fmt beleza a
+
+53
+00:05:30.280 --> 00:05:46.440
+informatou E aí agora eu vou executar terraform a Play Oi e aí eu vou criar aqui e vincular no deixa ele terminar ok, opa, o que houve aqui deixa eu ver
+
+54
+00:05:46.440 --> 00:05:47.600
+ah, putz
+
+55
+00:05:47.600 --> 00:05:49.460
+é claro, né
+
+56
+00:05:49.460 --> 00:05:52.600
+o resto não pode ter aqui
+
+57
+00:05:52.600 --> 00:05:53.760
+o traço
+
+58
+00:05:53.760 --> 00:05:55.180
+vou dar um apply
+
+59
+00:05:55.180 --> 00:05:59.060
+e aí agora ele vai funcionar
+
+60
+00:05:59.060 --> 00:05:59.940
+vamos lá
+
+61
+00:05:59.940 --> 00:06:02.560
+beleza
+
+62
+00:06:02.560 --> 00:06:15.360
+deixa ele terminar aqui ok bom e as beleza ele vai fazer aqui a criação deixa ele terminar
+
+63
+00:06:15.360 --> 00:06:21.660
+e a gente vai testar esse carinho vou cortar aqui e aí a gente volta terminou aqui agora vamos testar
+
+64
+00:06:21.660 --> 00:06:28.360
+esse cara eu vou vir aqui certo e vou ver no dashboard e vamos ver se está tudo certo.
+
+65
+00:06:28.600 --> 00:06:31.860
+Deixa eu vir aqui em resource loop, DOPRG.
+
+66
+00:06:31.860 --> 00:06:40.940
+Está lá, eu tenho aqui agora o meu Azure Container REST aqui para ser utilizado.
+
+67
+00:06:41.180 --> 00:06:43.200
+Então agora vamos testar esse carinha.
+
+68
+00:06:43.680 --> 00:06:45.740
+Eu vou limpar aqui
+
+69
+00:06:45.740 --> 00:06:47.680
+meu terminal. Primeiro,
+
+70
+00:06:47.980 --> 00:06:49.840
+eu tenho que executar aqui o
+
+71
+00:06:49.840 --> 00:06:51.740
+azacr
+
+72
+00:06:51.740 --> 00:06:54.300
+login para autenticar.
+
+73
+00:06:54.580 --> 00:06:55.700
+Botando aqui o name.
+
+74
+00:06:56.520 --> 00:06:57.840
+E aí eu vou pegar aqui
+
+75
+00:06:57.840 --> 00:06:58.980
+dop
+
+76
+00:06:58.980 --> 00:07:02.120
+pa
+
+77
+00:07:02.120 --> 00:07:04.120
+rc, é cr.
+
+78
+00:07:04.120 --> 00:07:11.280
+E aí vai autenticar. Vamos lá eu identificar aqui beleza foi e agora o que
+
+79
+00:07:11.280 --> 00:07:17.520
+que eu vou fazer eu vou executar aqui um docker pool e vou pegar aqui uma imagem do enginex pegar
+
+80
+00:07:17.520 --> 00:07:39.260
+aqui um enginex simples só para gente testar mesmo ok vamos lá e, o que eu vou fazer? Eu vou executar aqui agora o docker tag, pegando aqui o nginx e trocando agora aqui para o meu nome aqui,
+
+81
+00:07:39.260 --> 00:07:43.260
+que eu vou chamar de barra nginx.
+
+82
+00:07:43.460 --> 00:07:46.240
+Vou botar aqui nnex mesmo, certo?
+
+83
+00:07:46.420 --> 00:07:47.640
+Vou botar só aqui v1.
+
+84
+00:07:48.760 --> 00:07:50.080
+Tá? E aí eu vou subir
+
+85
+00:07:50.080 --> 00:07:51.760
+esse carinha. Vamos lá.
+
+86
+00:07:52.500 --> 00:07:53.100
+Beleza.
+
+87
+00:07:54.280 --> 00:07:54.800
+Dock
+
+88
+00:07:54.800 --> 00:07:58.580
+push, executo.
+
+89
+00:07:58.860 --> 00:08:00.240
+Ele vai subir lá pro meu
+
+90
+00:08:00.240 --> 00:08:01.480
+repositório.
+
+91
+00:08:02.320 --> 00:08:03.600
+Eu dou uma olhada aqui.
+
+92
+00:08:04.680 --> 00:08:06.160
+Deixei terminar e está subindo
+
+93
+00:08:06.160 --> 00:08:07.300
+aqui. Beleza.
+
+94
+00:08:07.900 --> 00:08:09.400
+Pushed. Ok.
+
+95
+00:08:10.340 --> 00:08:12.300
+Foi. E aí agora
+
+96
+00:08:12.300 --> 00:08:13.980
+vamos ver aqui
+
+97
+00:08:13.980 --> 00:08:15.020
+em repositórios.
+
+98
+00:08:16.100 --> 00:08:17.740
+Certo? Nginx.
+
+99
+00:08:17.740 --> 00:08:19.220
+Está lá. V1.
+
+100
+00:08:19.640 --> 00:08:21.240
+Agora vamos ver aqui.
+
+101
+00:08:21.480 --> 00:08:24.120
+Eu vou criar o meu manifesto
+
+102
+00:08:24.120 --> 00:08:32.480
+para testar. Comoctr create deployment aí eu vou
+
+103
+00:08:32.480 --> 00:08:51.520
+chamar ele aqui de enginex vou botar aqui a imagem enginex certo deixa eu botar aqui o menos o yaml dry run client só para gente criar aqui o manifesto forma
+
+104
+00:08:51.520 --> 00:09:09.480
+mais rápida certo aqui depoie yaml ok deixa eu abrir aqui o vs code ver se ele criou tudo beleza tá aqui ó no caso aí eu vou deixar já disponível para vocês aí tá esse manifesto
+
+105
+00:09:09.480 --> 00:09:19.560
+certo deixa eu só tirar aqui tirar aqui ok pois eu deixei aqui certinho o manifesto prontinho
+
+106
+00:09:19.560 --> 00:09:32.120
+para vocês eu só vou mudar aqui o nome da imagem botar aqui a imagem correta certo cadê cadê tá aqui beleza e
+
+107
+00:09:32.120 --> 00:09:48.780
+aí aqui eu vou botar o serviço também não só para gente poder testar vamos lá serve-se Ok eu boto Nginx, Nginx, aqui vai ser a porta 80, target port vai ser 80 também,
+
+108
+00:09:49.780 --> 00:09:52.520
+e aqui no caso o type load balance.
+
+109
+00:09:53.180 --> 00:09:56.420
+Ok, vou deixar aí disponível na plataforma,
+
+110
+00:09:56.420 --> 00:10:05.780
+kubectl apply-f deploy.yaml, ele vai criar criar ok, kubectl
+
+111
+00:10:05.780 --> 00:10:07.200
+get nodes
+
+112
+00:10:07.200 --> 00:10:09.900
+opa, kubectl
+
+113
+00:10:09.900 --> 00:10:11.520
+get pods
+
+114
+00:10:11.520 --> 00:10:14.300
+deu erro aqui na minha imagem
+
+115
+00:10:14.300 --> 00:10:16.080
+o que eu fiz aqui de errado
+
+116
+00:10:16.080 --> 00:10:18.320
+deixa eu ver se eu fiz aqui alguma coisa errada
+
+117
+00:10:18.320 --> 00:10:20.840
+beleza
+
+118
+00:10:20.840 --> 00:10:21.900
+aqui
+
+119
+00:10:21.900 --> 00:10:23.360
+vamos ver
+
+120
+00:10:23.360 --> 00:10:47.920
+vamos lá a Play beleza deixa eu ver aqui falhou
+
+121
+00:10:49.540 --> 00:10:59.080
+e a falou falhou na autorização ué vamos ver aqui de novo terraforme eu não vou cortar aqui para
+
+122
+00:10:59.080 --> 00:11:10.560
+que fique claro aqui para vocês o erro tá para gente ver aqui tudo certinho acr por aqui no caso o scope vai ser
+
+123
+00:11:10.560 --> 00:11:33.500
+aqui é tá certo aqui o e definir show name ok principal aí dia aqui no caso a identit ah tá aqui o principal aí dia na verdade é o object id a faz certo que dá
+
+124
+00:11:33.500 --> 00:11:38.780
+certo bom eu não vou cortar aqui porque eu quero que vocês vejam esses erros é importante vocês
+
+125
+00:11:38.780 --> 00:11:50.140
+verem eu errando então aqui ao invés de ser principal aí é object id certo E aí vamos lá eu vou aplicar aqui novamente
+
+126
+00:11:51.580 --> 00:12:12.000
+terraform apply auto approve eu quero que vocês vejam esses erros aqui vamos lá deixa ele terminar aqui diz o object has no deixa eu ver não tem o object ID a putz
+
+127
+00:12:12.000 --> 00:12:19.140
+foi outro ponto aqui que foi errado também aí vende só a identite na verdade eu tenho que
+
+128
+00:12:19.140 --> 00:12:26.240
+pegar o cubo let identity não é porque essa autenticação ela tem que estar em cada no cubo
+
+129
+00:12:26.240 --> 00:12:34.460
+então eu tenho que dar autenticação no meu cubo acerta agora sim agora tá certo pegar com uma água
+
+130
+00:12:51.640 --> 00:12:53.680
+beleza e ele vai atualizar beleza e ele vai recriar e meu rolê assaimente
+
+131
+00:12:56.880 --> 00:13:12.180
+e alterar aqui vamos ver o que que ele alterou aqui também ok vamos lá deixa eu ir modificar aqui e eu vou cortar aqui nesse momento para esperar e terminar
+
+132
+00:13:12.180 --> 00:13:35.840
+se eu cortar aqui a gente volta show de bola deletar aqui agora o bctr delete pode deletar aqui vamos ver se
+
+133
+00:13:35.840 --> 00:13:46.200
+ele agora vai pegar correto get pode vamos lá agora sim ó funcionou então então o que aconteceu aqui, eu tinha colocado o campo errado botei aqui identity
+
+134
+00:13:46.200 --> 00:13:47.400
+e o
+
+135
+00:13:47.400 --> 00:13:50.720
+principal ID se não me engano
+
+136
+00:13:50.720 --> 00:13:51.900
+na verdade é
+
+137
+00:13:51.900 --> 00:13:54.400
+kubelet identity e object
+
+138
+00:13:54.400 --> 00:13:56.520
+identity, eu vou colocar aí
+
+139
+00:13:56.520 --> 00:13:58.440
+esse trecho aqui, esse
+
+140
+00:13:58.440 --> 00:14:00.440
+manifesto, eu vou colocar
+
+141
+00:14:00.440 --> 00:14:02.680
+embaixo na plataforma junto com
+
+142
+00:14:02.680 --> 00:14:03.880
+o yaml
+
+143
+00:14:03.880 --> 00:14:06.280
+pra vocês fazerem um teste, fechou?
+
+144
+00:14:06.680 --> 00:14:08.340
+Mas, de novo, eu vou deixar
+
+145
+00:14:08.340 --> 00:14:10.240
+aqui o erro, porque é importante
+
+146
+00:14:10.240 --> 00:14:12.600
+vocês verem eu errando, ver o que acontece,
+
+147
+00:14:13.000 --> 00:14:14.260
+trocar ali um campo,
+
+148
+00:14:14.740 --> 00:14:15.920
+deixar o autocompute
+
+149
+00:14:15.920 --> 00:14:18.160
+colocar ali e não validar, então eu quero
+
+150
+00:14:18.160 --> 00:14:19.840
+que vocês vejam realmente a coisa
+
+151
+00:14:19.840 --> 00:14:21.940
+acontecendo real,
+
+152
+00:14:22.360 --> 00:14:24.000
+certo? Então vem aqui, ó,
+
+153
+00:14:24.660 --> 00:14:30.860
+get all, como você tem a get all aqui ó eu tenho já aqui o meu
+
+154
+00:14:30.860 --> 00:14:41.060
+IP ele me entrega no meu serviço e agora eu vejo aqui executar eu consigo acessar lá o endnex lá
+
+155
+00:14:41.060 --> 00:14:47.500
+fechou E aí eu tô acessando dessa forma aqui ó só que ao invés de estar no doc hub eu tô
+
+156
+00:14:47.500 --> 00:14:57.880
+acessando esse cara aqui na no meu ACR meu ACR Beleza então é assim que a gente faz a integração
+
+157
+00:14:57.880 --> 00:15:01.100
+do AKS com o ACR
+

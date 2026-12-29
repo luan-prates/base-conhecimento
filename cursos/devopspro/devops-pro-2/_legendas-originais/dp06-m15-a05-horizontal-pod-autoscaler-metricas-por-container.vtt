@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.980
+Outro ponto muito importante aqui do HPA é o seguinte,
+
+2
+00:00:03.480 --> 00:00:06.780
+aqui na definição do horizontal pod de auto scale,
+
+3
+00:00:07.320 --> 00:00:13.940
+eu defini a minha métrica, o meu recurso que eu vou observar aqui
+
+4
+00:00:13.940 --> 00:00:20.880
+para escalar as minhas aplicações baseado na utilização do recurso do meu pod.
+
+5
+00:00:21.040 --> 00:00:24.540
+Ou seja, se eu tiver mais de um container dentro do meu pod,
+
+6
+00:00:24.600 --> 00:00:25.860
+e a gente sabe que isso pode
+
+7
+00:00:25.860 --> 00:00:33.840
+acontecer, principalmente quando a gente trabalha com o Sidecar, o meu, o HPA, ele vai levar em
+
+8
+00:00:33.840 --> 00:00:41.500
+consideração aqui, o meu pod como um todo, o consumo total ali dos meus containers, e pode ser que eu
+
+9
+00:00:41.500 --> 00:00:46.740
+queira escalar numa granularidade menor, de uma forma mais refinada.
+
+10
+00:00:46.740 --> 00:00:56.000
+Eu posso querer escalar o meu pod baseado na métrica de um container específico que está rodando dentro do meu pod.
+
+11
+00:00:56.160 --> 00:00:58.120
+E eu posso fazer isso aqui também.
+
+12
+00:00:58.280 --> 00:01:05.040
+Eu posso alterar a regra do HPA para ele suportar a métrica de um container
+
+13
+00:01:05.040 --> 00:01:08.700
+específico. Vamos fazer isso aqui. Mas antes eu vou fazer o
+
+14
+00:01:08.700 --> 00:01:13.200
+seguinte. Eu vou alterar aqui o meu pod pra ir rodar mais um
+
+15
+00:01:13.200 --> 00:01:17.100
+container aqui, certo? Eu vou pegar aqui, vou copiar essa
+
+16
+00:01:17.100 --> 00:01:21.720
+estrutura inicial aqui, certo? Vou colar aqui embaixo e eu vou
+
+17
+00:01:21.720 --> 00:01:27.620
+alterar aqui pra utilizar o enginex e criar aqui mais um enginex,
+
+18
+00:01:27.740 --> 00:01:36.540
+certo? O garganta até falhou, mas aqui eu vou tirar a 3000, vou botar aqui a porta 80,
+
+19
+00:01:36.540 --> 00:01:45.940
+vou deixar essas métricas aqui, não tem problema nenhum e eu vou alterar aqui o meu serviço também cadê o meu certo está aqui então eu vou botar
+
+20
+00:01:45.940 --> 00:01:55.120
+aqui o meu nem me pra web certo deixa eu desligar aqui de novo alto complete o
+
+21
+00:01:55.120 --> 00:02:08.100
+meu gênero aqui e aqui eu vou alterar o web na porta 80 e eu vou fazer aqui o seguinte eu vou criar o enginex certo botar aqui um enginex
+
+22
+00:02:08.100 --> 00:02:16.380
+porta 80 80 e aí eu vou botar o targetport 80 você vê como é que é legal esse recurso do do
+
+23
+00:02:16.380 --> 00:02:29.840
+do serviço de targetport para ele redirecionar ali as portas do serviço pra dentro do meu pod e aí o que que vai acontecer? Eu vou executar aqui de novo, certo? Eu vou executar
+
+24
+00:02:29.840 --> 00:02:36.800
+CUBCTL, apply menos F, ele vai fazer aqui a alteração, né? E
+
+25
+00:02:36.800 --> 00:02:43.160
+eu vou executar aqui, CUBCTL, ele vai agora, ó, rodar meus
+
+26
+00:02:43.160 --> 00:02:48.400
+dois containers dentro do pod, se eu vir aqui também CTR getall
+
+27
+00:02:48.400 --> 00:02:54.880
+eu vou ver aqui tanto o meu pode não meu meu segundo pode aqui já rodando na com os dois
+
+28
+00:02:54.880 --> 00:03:09.120
+containers e eu vou ter aqui na o meu service também então vou pegar aqui então agora pela porta 80 eu acesso o simulador do caos e se eu vir aqui 8080 eu acesso
+
+29
+00:03:09.120 --> 00:03:15.660
+o NG nex beleza mas o NG nex a gente não vai mexer nele aqui não a gente só vai realmente botar ele
+
+30
+00:03:15.660 --> 00:03:25.000
+para rodar eu vou voltar aqui para o meu vs code e eu vou fazer o seguinte aqui eu vou alterar a utilização aqui da minha métrica.
+
+31
+00:03:25.700 --> 00:03:32.460
+Eu vou alterar aqui o metrics e vou utilizar aqui a estrutura de recurso diferente.
+
+32
+00:03:32.600 --> 00:03:42.300
+Eu vou definir aqui o meu type para utilizar o container resource.
+
+33
+00:03:42.740 --> 00:03:42.940
+Certo?
+
+34
+00:03:43.180 --> 00:03:49.480
+O container resource. o container resource certo e aqui eu vou botar o container resource
+
+35
+00:03:49.480 --> 00:03:57.220
+com todas as definições aqui de consumo do meu container que eu vou querer trabalhar então
+
+36
+00:03:57.220 --> 00:04:05.140
+primeiro eu vou colocar aqui o nome do meu container que no caso vai ser o web, o container que eu vou mapear.
+
+37
+00:04:05.640 --> 00:04:10.780
+Eu vou também colocar aqui o nome do recurso, que no caso vai ser CPU.
+
+38
+00:04:10.780 --> 00:04:16.540
+E aqui o target, eu vou botar utilization, certo?
+
+39
+00:04:16.680 --> 00:04:23.280
+Da mesma forma que eu fiz antes, e vou botar aqui o average utilization,
+
+40
+00:04:23.440 --> 00:04:25.200
+que é a média de utilização. E aqui eu posso botar aqui o average utilization, que é a média de utilização.
+
+41
+00:04:25.320 --> 00:04:27.840
+E aqui eu posso botar 20%.
+
+42
+00:04:27.840 --> 00:04:36.520
+Posso copiar esse cara aqui e colocar a mesma coisa para o meu container lá do Nginx, mudando aqui só o nome.
+
+43
+00:04:36.520 --> 00:04:49.720
+É importante você colocar aqui o nome correto do container, o nome que você colocou aqui no container dentro do seu pod,
+
+44
+00:04:49.920 --> 00:04:55.460
+certo? Porque ele vai levar em consideração o nome, ele vai direto no nome ali do container,
+
+45
+00:04:55.460 --> 00:05:02.940
+certo? Então, eu coloquei aqui dessa forma, vem aqui, vou aplicar, cadê aqui, ó,
+
+46
+00:05:12.540 --> 00:05:30.880
+aqui vou aplicar cadê aqui ó ctr apply-f deployment ele vai fazer aqui a alteração certo e agora vamos executar aqui de novo watch cubi ctr get pod e também o hpa dessa forma ele vai estar aqui na o meu o meu pós aqui o meu alto
+
+47
+00:05:30.880 --> 00:05:37.760
+esquerdo o meu hpa e olha só que maneiro olha só percebe que agora ele tem dois
+
+48
+00:05:37.760 --> 00:05:49.120
+targets porque eu coloquei aqui o target baseado em um container e no segundo container é claro que lá atrás eu poderia colocar
+
+49
+00:05:49.120 --> 00:05:57.520
+mais de um recurso também aqui para ele metrificar mas aqui eu tô cuidando de dois diferentes inclusive
+
+50
+00:05:57.520 --> 00:06:08.340
+eu poderia colocar CPU e memória também no meu resource anterior mas aqui eu tô agora refinando por container o container é que é a
+
+51
+00:06:08.340 --> 00:06:17.220
+chave aqui de verificação de consumo do meu hpa então agora que que vai acontecer eu vou aumentar
+
+52
+00:06:17.220 --> 00:06:27.080
+aqui vou botar aqui vários eu vou aumentar aqui bastante o consumo ele vai disparar ele só vai disparar um deles se não me engano vai
+
+53
+00:06:27.080 --> 00:06:32.180
+ser o primeiro não coloquei o primeiro foi eu coloquei aqui o primeiro ele vai disparar aqui
+
+54
+00:06:32.180 --> 00:06:38.120
+e aí ele vai escalar enquanto o outro vai estar aqui baixinho porque eu não vai ser que vai aumentar
+
+55
+00:06:38.120 --> 00:06:49.960
+já aumentou aqui ele vai lá começou a escalar aqui a minha aplicação já começou a criar aqui as minhas réplicas aí eu vou
+
+56
+00:06:49.960 --> 00:06:58.600
+colocar aqui vou aumentar de novo e aí ele vai ficar aqui aumentando ela já começou a aumentar
+
+57
+00:06:58.600 --> 00:07:05.600
+aqui as réplicas da minha aplicação só que agora baseado no container, você vê aqui aqui está 100 de 20
+
+58
+00:07:05.600 --> 00:07:07.460
+e aqui está 0 de 20
+
+59
+00:07:07.460 --> 00:07:09.020
+porque o Nginx não está
+
+60
+00:07:09.020 --> 00:07:11.100
+tendo nenhuma alteração
+
+61
+00:07:11.100 --> 00:07:13.280
+em relação a consumo
+
+62
+00:07:13.280 --> 00:07:15.140
+de recursos, certo? Então
+
+63
+00:07:15.140 --> 00:07:17.380
+é importante você saber esses
+
+64
+00:07:17.380 --> 00:07:19.060
+recursos, o behavior
+
+65
+00:07:19.060 --> 00:07:21.340
+como você pode alterar
+
+66
+00:07:21.900 --> 00:07:23.280
+as suas regras
+
+67
+00:07:23.280 --> 00:07:24.660
+de escalabilidade
+
+68
+00:07:24.660 --> 00:07:26.120
+monitorando
+
+69
+00:07:26.120 --> 00:07:28.220
+pelo seu container
+
+70
+00:07:28.220 --> 00:07:29.920
+ou pelo seu pod para que você
+
+71
+00:07:29.920 --> 00:07:32.260
+consiga refinar e colocar
+
+72
+00:07:32.260 --> 00:07:33.680
+o HPA
+
+73
+00:07:33.680 --> 00:07:36.120
+funcionando da melhor forma possível
+
+74
+00:07:36.120 --> 00:07:37.900
+para cada aplicação que você está
+
+75
+00:07:37.900 --> 00:07:40.060
+executando. Então é uma boa prática
+
+76
+00:07:40.060 --> 00:07:42.100
+se você quer entregar soluções
+
+77
+00:07:42.100 --> 00:07:44.320
+realmente escaláveis de grande porte
+
+78
+00:07:44.320 --> 00:07:46.020
+e trabalhar com HPA.
+
+79
+00:07:46.200 --> 00:07:51.500
+Então, cara, pega esse conteúdo, assiste, assiste novamente, implementa, testa,
+
+80
+00:07:51.780 --> 00:07:55.420
+para você ver como funciona o comportamento do HPA.
+
+81
+00:07:55.660 --> 00:08:01.880
+E é claro, é importante você fazer teste de carga para você ter as métricas, os parâmetros corretos.
+

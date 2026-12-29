@@ -1,0 +1,1918 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.920
+Na aula passada, nós falamos sobre o gerenciamento de estado,
+
+2
+00:00:05.060 --> 00:00:09.740
+falamos sobre o workspace, falamos sobre o back-end space,
+
+3
+00:00:09.920 --> 00:00:13.240
+como trabalhar remotamente com os nossos estados.
+
+4
+00:00:13.760 --> 00:00:15.620
+E faltou ter um momento prático.
+
+5
+00:00:15.840 --> 00:00:19.440
+Nós falamos muito, vimos na prática como fazer,
+
+6
+00:00:19.640 --> 00:00:22.580
+mas faltou o nosso hands-on.
+
+7
+00:00:22.700 --> 00:00:26.980
+Então, agora é o momento em que nós vamos pegar todo esse conhecimento
+
+8
+00:00:26.980 --> 00:00:34.340
+que vimos até agora e colocar em prática em um projeto. Então, hoje, o que eu vou fazer aqui com você?
+
+9
+00:00:34.860 --> 00:00:47.260
+Nós vamos montar aqui um cenário em que eu já tenho um cluster Kubernetes existente, ele vai ser o nosso ambiente de produção certo e o objetivo aqui é
+
+10
+00:00:47.260 --> 00:00:54.760
+criar um projeto importando esse elemento ok e depois nós vamos criar mais
+
+11
+00:00:54.760 --> 00:01:02.320
+dois ambientes de homologação e de desenvolvimento utilizando o conceito de
+
+12
+00:01:02.320 --> 00:01:10.140
+importação de estado na terraforme importe utilizando o conceito de importação de estado né o terraform importe utilizando o conceito de workspace e muito mais coisa que a gente
+
+13
+00:01:10.140 --> 00:01:17.040
+viu até agora então vamos lá vamos começar e depois eu vou falar sobre como
+
+14
+00:01:17.040 --> 00:01:23.100
+trabalhar com o kubernetes como trabalhar com o helm utilizando também o terraform
+
+15
+00:01:23.100 --> 00:01:28.940
+utilizando os providers ok então vamos lá agora como você
+
+16
+00:01:28.940 --> 00:01:36.800
+pode ver eu tenho aqui o meu cluster kubernetes eu tenho aqui o k8s aula esse cara é o meu cluster
+
+17
+00:01:36.800 --> 00:01:44.000
+kubernetes que eu tô rodando lá na digitalocean poderia ser na AWS poderia ser no Azure poderia
+
+18
+00:01:44.000 --> 00:01:46.160
+ser no Google poderia ser em qualquer ambiente desses.
+
+19
+00:01:46.560 --> 00:01:48.200
+Então, agora, o que eu vou fazer?
+
+20
+00:01:48.360 --> 00:01:53.040
+Eu vou pegar esse Cluster Kubernetes e vou importar em um projeto Terraform.
+
+21
+00:01:53.160 --> 00:01:53.440
+Para quê?
+
+22
+00:01:53.500 --> 00:01:58.420
+Para que eu consiga gerenciar esse recurso em um projeto Terraform.
+
+23
+00:01:58.580 --> 00:02:03.040
+Eu não vou considerar aqui o armazenamento do meu estado remoto.
+
+24
+00:02:03.040 --> 00:02:05.760
+Eu vou trabalhar aqui local mesmo, sem problemas,
+
+25
+00:02:06.360 --> 00:02:11.360
+para a gente não abordar aqui o gerenciamento de estado.
+
+26
+00:02:11.480 --> 00:02:12.300
+Não é o objetivo aqui.
+
+27
+00:02:12.400 --> 00:02:16.440
+Aqui eu quero trabalhar só com o cluster Kubernetes,
+
+28
+00:02:16.860 --> 00:02:19.000
+com o recurso na DigitalOcean importando
+
+29
+00:02:19.000 --> 00:02:23.300
+e criando os meus ambientes aqui, certo?
+
+30
+00:02:23.360 --> 00:02:25.340
+Utilizando um projeto apenas.
+
+31
+00:02:25.560 --> 00:02:28.400
+Mas você pode fazer isso aí também, ok?
+
+32
+00:02:28.560 --> 00:02:29.120
+Então, vamos lá.
+
+33
+00:02:29.380 --> 00:02:33.460
+Primeiro passo é ter aqui o cluster Kubernetes, certo?
+
+34
+00:02:33.620 --> 00:02:36.140
+E agora, o que eu vou fazer aqui?
+
+35
+00:02:36.520 --> 00:02:40.120
+Como eu sei que eu vou trabalhar com três workspaces diferentes,
+
+36
+00:02:40.380 --> 00:02:41.700
+com três ambientes diferentes,
+
+37
+00:02:42.140 --> 00:02:45.580
+eu já vou criar esses workspace pra mim
+
+38
+00:02:45.580 --> 00:02:52.540
+lembrando que eu vou trabalhar aqui com o comando terraform workspace onde eu
+
+39
+00:02:52.540 --> 00:02:58.480
+tenho workspace show pra me mostrar ali o workspace que eu estou utilizando naquele
+
+40
+00:02:58.480 --> 00:03:03.100
+momento e o workspace que eu estou utilizando nesse momento é o default
+
+41
+00:03:03.100 --> 00:03:06.000
+porque o default é o padrão ele sempre
+
+42
+00:03:06.000 --> 00:03:12.540
+vai existir sempre vou ter ali um workspace default utilizando ele ou não é aqui no caso
+
+43
+00:03:12.540 --> 00:03:18.000
+eu não vou utilizar vou criar workspace de produção de desenvolvimento e de homologação
+
+44
+00:03:18.000 --> 00:03:29.240
+e para criar esses workspace eu vou utilizar o terraform workspace new e vou colocar aqui primeiro de produção
+
+45
+00:03:29.240 --> 00:03:36.720
+no caso o producal ele vai criar esse workspace e vai selecionar ele também
+
+46
+00:03:36.720 --> 00:03:42.340
+então se eu vir aqui terraform workspace show, está lá, estou com o ambiente de produção
+
+47
+00:03:42.340 --> 00:03:46.780
+estou com ele já selecionado, Mas agora eu vou criar aqui os outros dois.
+
+48
+00:03:47.160 --> 00:03:50.640
+Terraform Workspace New.
+
+49
+00:03:51.340 --> 00:03:54.440
+No caso aqui, homologação.
+
+50
+00:03:55.260 --> 00:03:55.660
+Certo?
+
+51
+00:03:55.840 --> 00:04:00.700
+E agora, aqui também o de desenvolvimento.
+
+52
+00:04:01.440 --> 00:04:01.740
+Certo?
+
+53
+00:04:02.040 --> 00:04:04.840
+Criei aqui para verificar todos eles.
+
+54
+00:04:27.440 --> 00:04:28.260
+Terraform Workspace list. Tá lá, estou listando os meus quatro ambientes, no caso aqui eu só vou utilizar aqui, terraform workspace select produção.
+
+55
+00:04:35.980 --> 00:04:36.520
+Tá lá, selecionei terraform workspace show para selecionar produção.
+
+56
+00:04:41.580 --> 00:04:42.140
+Então, beleza, estou com os três ambientes criados e estou com selecionado produção.
+
+57
+00:04:44.520 --> 00:04:44.620
+Ok, feito isso, o que eu vou fazer?
+
+58
+00:04:48.020 --> 00:04:48.420
+Vou começar aqui o meu projeto Terraform.
+
+59
+00:04:51.840 --> 00:04:52.620
+Aqui, no caso, eu vou abrir o VS Code, beleza?
+
+60
+00:04:56.740 --> 00:05:01.360
+Está só atualizando aqui o meu VS Code Remote. Eu estou aqui em um ambiente híbrido, vamos dizer assim,
+
+61
+00:05:01.480 --> 00:05:05.840
+porque eu estou utilizando o Windows, mas estou utilizando o WSL,
+
+62
+00:05:06.000 --> 00:05:10.600
+o Windows Subsystem for Linux, rodando uma distribuição Linux Ubuntu.
+
+63
+00:05:10.760 --> 00:05:16.620
+Você pode rodar esse cara em ambiente Windows, Linux, Mac, não tem problema nenhum.
+
+64
+00:05:16.760 --> 00:05:18.740
+Vai funcionar da mesma forma.
+
+65
+00:05:19.620 --> 00:05:22.680
+Então, aqui está selecionado, beleza.
+
+66
+00:05:24.060 --> 00:05:24.980
+Vou abrir aqui.
+
+67
+00:05:24.980 --> 00:05:25.480
+Aqui, no caso, eu vou fechar isso tudo aqui para mim, certo? Aqui está selecionado. Beleza. Vou abrir aqui.
+
+68
+00:05:28.700 --> 00:05:29.360
+Aqui no caso eu vou fechar isso tudo aqui para mim.
+
+69
+00:05:29.640 --> 00:05:29.960
+Certo?
+
+70
+00:05:34.480 --> 00:05:34.740
+Aqui eu tenho uns residuais aqui de teste que eu vou deletar.
+
+71
+00:05:36.160 --> 00:05:36.720
+Que a gente vai começar do zero.
+
+72
+00:05:37.300 --> 00:05:37.460
+É isso aí.
+
+73
+00:05:38.280 --> 00:05:41.680
+Está tudo certo. E aqui eu vou criar o main.tf.
+
+74
+00:05:42.120 --> 00:05:44.720
+Que vai ser o meu arquivo principal.
+
+75
+00:05:44.720 --> 00:05:45.740
+main.tf, que vai ser o meu arquivo principal.
+
+76
+00:05:51.380 --> 00:05:54.960
+E aqui eu vou primeiro colocar as definições do Terraform Settings e definir o meu provider da DigitalOcean.
+
+77
+00:05:55.240 --> 00:05:57.820
+Para me ajudar nisso, eu vou consultar a documentação.
+
+78
+00:05:58.000 --> 00:06:00.620
+Não preciso decorar nada, está tudo lá na documentação.
+
+79
+00:06:00.620 --> 00:06:04.900
+Até porque isso tudo pode atualizar, mudar a versão de provider.
+
+80
+00:06:05.400 --> 00:06:08.040
+Então vá sempre na documentação, confere,
+
+81
+00:06:08.140 --> 00:06:11.980
+vê se está batendo com o que você realmente precisa,
+
+82
+00:06:12.120 --> 00:06:13.600
+utilizando a última versão.
+
+83
+00:06:14.020 --> 00:06:14.660
+Então, vamos lá.
+
+84
+00:06:14.780 --> 00:06:26.000
+Eu vou abrir aqui o browser e vou entrar aqui em registry.terraform.io
+
+85
+00:06:26.000 --> 00:06:33.220
+Terraform Registry, que é o repositório de providers e de módulos do Terraform.
+
+86
+00:06:33.560 --> 00:06:37.880
+Eu vou vir aqui em DigitalOcean.
+
+87
+00:06:38.620 --> 00:06:40.400
+Certo? Aqui é o DigitalOcean.
+
+88
+00:06:41.140 --> 00:06:43.400
+E aqui é o provider que eu vou utilizar.
+
+89
+00:06:43.660 --> 00:06:44.840
+Estou trabalhando com a DigitalOcean.
+
+90
+00:06:46.800 --> 00:06:49.840
+Vou colocar aqui DigitalOcean você pode colocar AWS, Azure, Google
+
+91
+00:06:49.840 --> 00:06:51.700
+qual você quiser aqui
+
+92
+00:06:51.700 --> 00:06:52.920
+certo? no caso
+
+93
+00:06:52.920 --> 00:06:55.380
+vou utilizar a DigitalOcean
+
+94
+00:06:55.380 --> 00:06:56.660
+vamos lá
+
+95
+00:06:56.660 --> 00:06:59.120
+eu vou agora
+
+96
+00:06:59.120 --> 00:07:01.140
+ver aqui primeiro a conexão
+
+97
+00:07:01.140 --> 00:07:02.960
+como fazer aqui a conexão
+
+98
+00:07:02.960 --> 00:07:04.860
+ele já tem aqui um exemplo
+
+99
+00:07:04.860 --> 00:07:06.160
+isso aqui vocês
+
+100
+00:07:06.160 --> 00:07:08.220
+já estão cansados de fazer, mas é bom
+
+101
+00:07:08.220 --> 00:07:10.100
+revisar, eu vou copiar
+
+102
+00:07:10.100 --> 00:07:12.180
+esse cara, vou colocar
+
+103
+00:07:12.180 --> 00:07:13.860
+aqui no
+
+104
+00:07:13.860 --> 00:07:15.360
+meu terraform
+
+105
+00:07:15.360 --> 00:07:18.240
+certo? no meu projeto terraform
+
+106
+00:07:18.240 --> 00:07:20.160
+vou tirar esses comentários aqui
+
+107
+00:07:20.160 --> 00:07:21.840
+vou tirar isso aqui
+
+108
+00:07:21.840 --> 00:07:24.200
+eu gosto de botar variable sempre aqui
+
+109
+00:07:24.200 --> 00:07:28.640
+para baixo, baixo certo poderia colocar
+
+110
+00:07:28.640 --> 00:07:36.140
+um arquivo aqui de provider para seguir boas práticas organizando aqui o meu projeto poderia
+
+111
+00:07:36.140 --> 00:07:47.020
+mas como aqui é um projeto demo é um laboratório a princípio eu não vou fazer isso, eu vou fazer e fail aqui e depois tem que ser refatorado para
+
+112
+00:07:47.020 --> 00:07:53.080
+entregar bonito ali no ambiente de produção, sempre pensa em refatorar o seu projeto conforme
+
+113
+00:07:53.080 --> 00:08:09.420
+você vai desenvolvendo, isso aqui é importante, já caso aqui eu já vou definir o meu token, eu por motivos de
+
+114
+00:08:09.420 --> 00:08:26.440
+segurança eu vou colocar em variável de ambiente no caso eu estou com a chave aqui já
+
+115
+00:08:26.440 --> 00:08:27.560
+certo
+
+116
+00:08:27.560 --> 00:08:29.620
+fiz aqui o export
+
+117
+00:08:29.620 --> 00:08:31.900
+ok, então vamos lá
+
+118
+00:08:31.900 --> 00:08:32.920
+terraform
+
+119
+00:08:32.920 --> 00:08:34.640
+init
+
+120
+00:08:34.640 --> 00:08:38.500
+baixei aqui o plugin
+
+121
+00:08:38.500 --> 00:08:39.980
+beleza, então
+
+122
+00:08:39.980 --> 00:08:42.260
+fiz ali o init, botei
+
+123
+00:08:42.260 --> 00:08:43.940
+o meu token
+
+124
+00:08:43.940 --> 00:08:45.220
+na variável de ambiente.
+
+125
+00:08:45.640 --> 00:08:47.220
+Poderia colocar aqui também.
+
+126
+00:08:48.060 --> 00:08:52.400
+Poderia criar o arquivo terraform.tf.var, sem problema.
+
+127
+00:08:52.820 --> 00:08:55.480
+Mas aqui, no caso, vou botar o token dessa forma,
+
+128
+00:08:55.960 --> 00:08:59.360
+porque, cara, motiva segurança.
+
+129
+00:09:00.020 --> 00:09:00.440
+Beleza.
+
+130
+00:09:00.720 --> 00:09:04.240
+Então, agora, o que eu preciso fazer aqui?
+
+131
+00:09:04.500 --> 00:09:08.060
+O primeiro passo, quando eu vou importar uma infraestrutura,
+
+132
+00:09:08.440 --> 00:09:11.120
+é primeiro colocar ela como um data source,
+
+133
+00:09:11.240 --> 00:09:13.360
+revisando o que é o data source.
+
+134
+00:09:13.360 --> 00:09:17.480
+O data source é um tipo de bloco do Terraform
+
+135
+00:09:17.480 --> 00:09:21.700
+que representa um recurso do meu Cloud Provider
+
+136
+00:09:21.700 --> 00:09:25.040
+que não é gerenciado pelo meu projeto Terraform.
+
+137
+00:09:25.100 --> 00:09:27.680
+Ele pode ter sido criado por um outro projeto Terraform,
+
+138
+00:09:27.760 --> 00:09:31.140
+ele pode ter sido criado na mão, no caso aqui ele foi criado na mão,
+
+139
+00:09:31.320 --> 00:09:35.480
+mas aqui no caso eu vou botar então ele como DataSource
+
+140
+00:09:35.480 --> 00:09:39.980
+para depois importar e ele virar um Resource e ser gerenciado
+
+141
+00:09:39.980 --> 00:09:42.320
+pelo meu projeto Terraform.
+
+142
+00:09:42.440 --> 00:09:49.540
+Então eu vou vir aqui, deixar variable por último, data e aí eu vou
+
+143
+00:09:49.540 --> 00:10:06.740
+novamente na documentação, procurar aqui Kubernetes em DataSource. Aí tem aqui, né? E pegar aqui, ó, data, digital ocean,
+
+144
+00:10:06.900 --> 00:10:08.040
+Kubernetes cluster,
+
+145
+00:10:08.500 --> 00:10:10.220
+example. E aí,
+
+146
+00:10:10.460 --> 00:10:11.840
+eu venho aqui para,
+
+147
+00:10:12.180 --> 00:10:14.480
+beleza, certo? Coloco aqui
+
+148
+00:10:14.480 --> 00:10:16.480
+dessa forma. Vou mudar aqui para K8S
+
+149
+00:10:17.060 --> 00:10:18.520
+e aí eu tenho que colocar
+
+150
+00:10:18.520 --> 00:10:20.480
+aqui o nome do meu
+
+151
+00:10:21.340 --> 00:10:22.400
+cluster Kubernetes.
+
+152
+00:10:22.860 --> 00:10:23.940
+No caso aqui,
+
+153
+00:10:24.600 --> 00:10:25.180
+estou utilizando.
+
+154
+00:10:26.140 --> 00:10:27.180
+K8s.
+
+155
+00:10:27.420 --> 00:10:28.220
+Aula.
+
+156
+00:10:28.640 --> 00:10:29.000
+Então.
+
+157
+00:10:29.540 --> 00:10:30.560
+Venho aqui.
+
+158
+00:10:30.940 --> 00:10:31.180
+K8s.
+
+159
+00:10:31.800 --> 00:10:32.260
+Aula.
+
+160
+00:10:33.080 --> 00:10:35.020
+E coloco esse carinha aqui.
+
+161
+00:10:35.840 --> 00:10:36.320
+Beleza?
+
+162
+00:10:37.420 --> 00:10:38.160
+Show de bola.
+
+163
+00:10:39.000 --> 00:10:39.520
+Agora.
+
+164
+00:10:39.700 --> 00:10:40.740
+O que eu vou fazer aqui?
+
+165
+00:10:41.540 --> 00:10:42.300
+Terraform.
+
+166
+00:10:42.840 --> 00:10:43.540
+Apply.
+
+167
+00:10:49.120 --> 00:10:53.620
+Ah. Beleza. Não tem nenhuma infraestrutura para mudar porque eu só estou trabalhando com o datasource mas eu posso ver aqui
+
+168
+00:10:53.620 --> 00:11:08.140
+terraform state list, eu já tenho aqui um recurso e eu posso pegar esse cara e utilizar aqui o Terraform State Show.
+
+169
+00:11:10.000 --> 00:11:12.760
+Opa, State Show.
+
+170
+00:11:13.400 --> 00:11:15.100
+Passando aqui o recurso.
+
+171
+00:11:15.180 --> 00:11:16.220
+Faz certo que dá certo.
+
+172
+00:11:16.720 --> 00:11:17.260
+E está aqui.
+
+173
+00:11:17.920 --> 00:11:22.200
+Ele me mostra todos os valores que eu tenho aqui.
+
+174
+00:11:22.600 --> 00:11:29.100
+O meu cluster Kubernetes criado manualmente e utilizando lá o data
+
+175
+00:11:29.100 --> 00:11:37.760
+source para trabalhar certo então beleza tem aqui o id inclusive aqui ó eu tenho um id dele e agora
+
+176
+00:11:37.760 --> 00:11:45.940
+que que eu vou fazer eu vou transformar esse cara num resource vou transformar em um resource colocar aqui os valores que eu preciso
+
+177
+00:11:45.940 --> 00:11:56.260
+definir né para bater ali com os valores de criação e depois fazer um import passando aqui o id certo
+
+178
+00:11:56.260 --> 00:12:06.860
+então ok fiz isso aqui né de colocar o data source esse cara agora vai virar um resource, certo? E agora eu vou colocar os valores.
+
+179
+00:12:07.020 --> 00:12:11.500
+Os valores estão aqui, deixa eu voltar aqui na documentação
+
+180
+00:12:11.500 --> 00:12:16.420
+e verificar o que tem que ter aqui obrigatoriamente.
+
+181
+00:12:16.880 --> 00:12:20.740
+Então vamos lá, deixa eu pegar aqui essa estrutura aqui de exemplo,
+
+182
+00:12:21.460 --> 00:12:26.120
+que eu sei que esses são os campos obrigatórios, aqui no caso
+
+183
+00:12:26.120 --> 00:12:27.980
+eu não vou pegar aqui o
+
+184
+00:12:27.980 --> 00:12:30.120
+nome, que o nome já está lá
+
+185
+00:12:30.120 --> 00:12:32.320
+vou colocar
+
+186
+00:12:32.320 --> 00:12:33.380
+aqui no código
+
+187
+00:12:33.380 --> 00:12:35.680
+ok, beleza
+
+188
+00:12:35.680 --> 00:12:36.900
+está aqui
+
+189
+00:12:36.900 --> 00:12:40.080
+show de bola, então aqui
+
+190
+00:12:40.080 --> 00:12:41.880
+agora eu tenho que fazer esses valores
+
+191
+00:12:41.880 --> 00:12:43.660
+baterem, esse pente aqui
+
+192
+00:12:43.660 --> 00:12:45.160
+já sei que vai sair, e agora eu tenho que fazer esses valores baterem. Esse pente aqui, já sei que vai sair.
+
+193
+00:12:45.700 --> 00:12:48.240
+E agora eu tenho que botar os valores iguais aqui,
+
+194
+00:12:48.380 --> 00:12:53.400
+para não ter problema na hora de importar e identificar que tem que ter alteração,
+
+195
+00:12:53.520 --> 00:12:54.760
+porque os valores não estão batendo.
+
+196
+00:12:54.760 --> 00:12:56.900
+Name, K8S, aula.
+
+197
+00:12:57.620 --> 00:13:00.980
+Região, New York, City 1.
+
+198
+00:13:01.320 --> 00:13:04.140
+No caso aqui, vou colar aqui, beleza.
+
+199
+00:13:04.500 --> 00:13:06.320
+Não vou me preocupar com formatação,
+
+200
+00:13:06.480 --> 00:13:09.640
+porque depois eu posso formatar isso aqui numa boa.
+
+201
+00:13:10.200 --> 00:13:11.820
+Versão do cluster Kubernetes.
+
+202
+00:13:13.120 --> 00:13:14.860
+Aqui, no caso, vai ser a versão.
+
+203
+00:13:15.700 --> 00:13:17.880
+O NodePool, ele não está aqui.
+
+204
+00:13:18.360 --> 00:13:19.480
+Não está aqui.
+
+205
+00:13:20.080 --> 00:13:23.220
+Ele não retorna para mim o NodePool, mas não tem problema.
+
+206
+00:13:23.380 --> 00:13:24.340
+Vamos fazer o seguinte.
+
+207
+00:13:24.920 --> 00:13:28.080
+Vamos dar uma olhada aqui na interface.
+
+208
+00:13:28.540 --> 00:13:30.020
+Então, é importante isso.
+
+209
+00:13:30.100 --> 00:13:35.640
+Você também utilizar a interface, o comando CLI para verificar os dados,
+
+210
+00:13:35.740 --> 00:13:39.400
+porque você tem que realmente colocar os dados corretos.
+
+211
+00:13:39.520 --> 00:13:42.700
+Então, aqui, o nome do NodePool é default.
+
+212
+00:13:43.580 --> 00:13:48.400
+Então, eu já coloco aqui como default deixa eu voltar
+
+213
+00:13:50.140 --> 00:14:11.900
+certo default aqui no caso o perfil é de 2 vcpus e 4 gigas então já vem aqui ó 2 vcpu 4 gigas eu depois ver CPU 4GB. Eu posso até pegar aqui e copiar esse cara e colar ele lá certinho.
+
+214
+00:14:11.900 --> 00:14:19.500
+Beleza, número de instâncias 3, beleza, tudo certo, coloquei aqui todos os valores,
+
+215
+00:14:19.500 --> 00:14:27.800
+defini os atributos corretamente, já ali definido como ressurce agora eu posso vir aqui
+
+216
+00:14:27.800 --> 00:14:37.400
+né dá um clique e executar terraform primeiro o fmt para poder formatar aqui né ficar certinho
+
+217
+00:14:37.400 --> 00:14:47.600
+bonitinho tal beleza agora terraform import não tem tenho que pegar aqui agora o meu recurso.
+
+218
+00:14:48.220 --> 00:14:52.000
+Deixa eu botar aqui terraform state list.
+
+219
+00:14:52.000 --> 00:14:55.920
+Para pegar aqui o carinha correto.
+
+220
+00:14:56.380 --> 00:15:00.060
+No caso, vai ser o DigitalOceanCluster K8S.
+
+221
+00:15:00.720 --> 00:15:02.180
+Terraform, import.
+
+222
+00:15:03.020 --> 00:15:05.720
+Coloco aqui o import dele
+
+223
+00:15:05.720 --> 00:15:08.140
+e agora eu tenho que pegar aqui o id
+
+224
+00:15:08.140 --> 00:15:10.600
+que por sinal eu apaguei
+
+225
+00:15:10.600 --> 00:15:11.720
+aqui no caso
+
+226
+00:15:11.720 --> 00:15:14.540
+eu poderia pegar aqui direto
+
+227
+00:15:14.540 --> 00:15:15.120
+e colocar
+
+228
+00:15:15.120 --> 00:15:17.940
+pegando aqui direto do arquivo
+
+229
+00:15:17.940 --> 00:15:20.160
+tfstate, mas vamos fazer aqui
+
+230
+00:15:20.160 --> 00:15:20.900
+da maneira
+
+231
+00:15:20.900 --> 00:15:31.460
+não é correta, mas utilizando as linhas de comando eu posso fazer isso utilizando terra
+
+232
+00:15:31.460 --> 00:15:39.120
+form state show novamente na que caso eu tenho que botar aqui o data né porque ele ainda é um
+
+233
+00:15:39.120 --> 00:15:45.880
+data source vamos fazer essa forma porque o meu estado poderia estar sendo armazenado remotamente.
+
+234
+00:15:45.980 --> 00:15:47.520
+Eu não teria acesso ao JSON.
+
+235
+00:15:48.220 --> 00:15:50.420
+Então, está aqui o meu ID.
+
+236
+00:15:51.320 --> 00:15:56.500
+Então, aqui eu vou executar terraform import.
+
+237
+00:15:57.680 --> 00:16:02.520
+Passando aqui o meu recurso.
+
+238
+00:16:03.500 --> 00:16:12.440
+Beleza. o meu recurso beleza e aqui eu vou passar o id do meu recurso executo
+
+239
+00:16:12.440 --> 00:16:26.000
+está importando fazendo refresh no state vamos ver show de bola, sucesso. Então, agora, o cluster Kubernetes que eu estou
+
+240
+00:16:26.000 --> 00:16:28.000
+trabalhando ali, ele está
+
+241
+00:16:28.000 --> 00:16:29.580
+gerenciado
+
+242
+00:16:29.580 --> 00:16:31.800
+pelo meu projeto
+
+243
+00:16:31.800 --> 00:16:33.540
+Terraform. Para ver isso,
+
+244
+00:16:33.700 --> 00:16:34.640
+Terraform
+
+245
+00:16:34.640 --> 00:16:36.180
+plan
+
+246
+00:16:36.180 --> 00:16:39.880
+está lá. A infraestrutura
+
+247
+00:16:39.880 --> 00:16:41.520
+bate. Então, show de bola,
+
+248
+00:16:41.640 --> 00:16:43.820
+consegui importar. Vamos fazer o seguinte,
+
+249
+00:16:43.980 --> 00:16:46.680
+quero aqui agora mudar um pouco
+
+250
+00:16:46.680 --> 00:16:48.440
+o projeto, já que eu importei
+
+251
+00:16:48.440 --> 00:16:50.520
+já que eu fiz ali o primeiro
+
+252
+00:16:50.520 --> 00:16:52.600
+objetivo, ele foi cumprido
+
+253
+00:16:52.600 --> 00:16:54.900
+que é a importação
+
+254
+00:16:54.900 --> 00:16:56.580
+eu agora quero fazer o seguinte
+
+255
+00:16:56.580 --> 00:16:58.660
+eu quero criar
+
+256
+00:16:58.660 --> 00:17:00.580
+múltiplos ambientes
+
+257
+00:17:00.580 --> 00:17:02.580
+com esse projeto, então eu tenho que
+
+258
+00:17:02.580 --> 00:17:04.520
+começar a deixar
+
+259
+00:17:04.520 --> 00:17:06.620
+esse cara mais reaproveitável.
+
+260
+00:17:07.140 --> 00:17:09.840
+E a forma de fazer isso é utilizando variables.
+
+261
+00:17:09.840 --> 00:17:15.180
+Então, eu vou adicionar aqui algumas variáveis, algumas variables.
+
+262
+00:17:15.660 --> 00:17:18.520
+Vou botar aqui a região.
+
+263
+00:17:19.840 --> 00:17:21.580
+Vou botar aqui região.
+
+264
+00:17:23.140 --> 00:17:24.900
+Vou botar aqui...
+
+265
+00:17:24.900 --> 00:17:26.660
+Vou definir aqui também bonitinho
+
+266
+00:17:26.660 --> 00:17:36.260
+vamos fazer bonitinho aqui botar aqui string type também aqui vai ser string
+
+267
+00:17:36.260 --> 00:17:53.920
+eu só não vou botar a descrição mas vou botar aqui default New York City 1, variable, eu vou pegar aqui uma outra deixa eu ver aqui qual
+
+268
+00:17:53.920 --> 00:18:49.000
+que eu vou deixar parametrizado, K8S version, deixa eu pegar aqui um outro, cara vou botar o size aqui também, deixa eu botar aqui também contador quantidade, variable node count, ou melhor, k8s node count, vou botar aqui esse type vai ser string esse type aqui vai ser number
+
+269
+00:18:49.000 --> 00:18:56.560
+vai ser um number e esse cara aqui também vai ser um number aí eu vou botar aqui
+
+270
+00:18:56.560 --> 00:19:25.900
+alguns um padrão aqui default também vou botar aqui o default 25.4, aqui default, vou botar também como 3, vou botar... deixa 3 por enquanto deixa 3
+
+271
+00:19:25.900 --> 00:19:33.500
+aqui tem que ser o count e o nodeSize na verdade é string
+
+272
+00:19:33.500 --> 00:19:50.560
+o nodeSize é string, vou mudar aqui string, faz certo que dá certo. Acho que é isso. Ok. Mas eu tenho que agora mudar aqui também
+
+273
+00:19:50.560 --> 00:20:17.680
+var.name. O name eu botei? Não, não botei. Vou copiar aqui. aqui botar k8s name, o nome mesmo aqui era só ver lá na k8s aula
+
+274
+00:20:36.020 --> 00:21:06.440
+beleza dessa forma aqui né vá a 8s nem me vai aqui vá ponto k8s a noite no caso é região var.version var.nodeSize var.nodeCount e agora é isso. Então agora eu deixei ele reaproveitável, criei variáveis e agora eu posso parametrizar
+
+275
+00:21:06.440 --> 00:21:11.180
+esses valores facilitando a criação dos meus ambientes.
+
+276
+00:21:11.180 --> 00:21:50.500
+Então feito isso, eu venho aqui e coloco terraform fmt para formatar e agora eu vou criar aqui o e colocar os valores de produção.
+
+277
+00:21:51.900 --> 00:21:52.200
+Certo?
+
+278
+00:21:52.340 --> 00:21:53.600
+K8S, aula.
+
+279
+00:21:56.580 --> 00:21:57.500
+Região.
+
+280
+00:21:58.740 --> 00:22:04.360
+Você percebe que, assim, não é difícil.
+
+281
+00:22:04.360 --> 00:22:06.420
+Mas são muitas etapas.
+
+282
+00:22:07.000 --> 00:22:10.220
+Não é uma tarefa que você vai fazer rapidinho.
+
+283
+00:22:10.620 --> 00:22:14.880
+Tem que tomar cuidado, principalmente quando a gente fala em importação.
+
+284
+00:22:15.380 --> 00:22:20.880
+Tem que fazer com muito carinho, muito amor aqui para não dar cagada.
+
+285
+00:22:20.980 --> 00:22:24.820
+Principalmente quando a gente fala em ambiente de produção.
+
+286
+00:22:24.820 --> 00:22:26.060
+Então, aqui, beleza. não dá cagada, principalmente quando a gente fala em ambiente de produção.
+
+287
+00:22:28.200 --> 00:22:29.060
+Então, aqui, beleza.
+
+288
+00:22:32.020 --> 00:22:33.040
+Aqui o size, ok.
+
+289
+00:22:36.080 --> 00:22:36.620
+Node count, certo.
+
+290
+00:22:38.500 --> 00:22:39.540
+Aqui, no caso, 3.
+
+291
+00:22:39.980 --> 00:22:41.020
+Certo?
+
+292
+00:22:45.900 --> 00:22:48.240
+Já está aqui definido se eu vir aqui agora terraform plan, passando aqui
+
+293
+00:22:48.240 --> 00:22:49.720
+o var file
+
+294
+00:22:49.720 --> 00:22:51.500
+como
+
+295
+00:22:51.500 --> 00:22:54.720
+produção.tf
+
+296
+00:22:55.340 --> 00:22:55.980
+vars
+
+297
+00:22:55.980 --> 00:22:58.140
+vamos ver o que vai acontecer
+
+298
+00:22:58.140 --> 00:23:00.240
+está lá, infraestrutura
+
+299
+00:23:00.240 --> 00:23:02.600
+batendo, tudo bonitinho
+
+300
+00:23:02.600 --> 00:23:04.040
+show de bola
+
+301
+00:23:04.040 --> 00:23:09.600
+então agora eu criei na a importação da
+
+302
+00:23:09.600 --> 00:23:16.560
+minha infraestrutura eu consegui transformar em recurso na gerenciado pelo meu projeto que
+
+303
+00:23:16.560 --> 00:23:28.100
+ele as variáveis definir a variável de produção e agora eu vou criar aqui as minhas variáveis para homologação e para desenvolvimento e criar esses
+
+304
+00:23:28.100 --> 00:23:35.940
+carros também lá no meu provider lá no meu serviço da DigitalOcean. Certo, então aqui eu vou copiar e
+
+305
+00:23:35.940 --> 00:23:45.280
+colar só para gente ter aqui as variáveis certinho, então vou botar aqui k8s aula desenvolvimento
+
+306
+00:23:45.280 --> 00:23:51.560
+vou colocar aqui também o node count
+
+307
+00:23:51.560 --> 00:23:55.080
+vou colocar aqui 2, vou botar aqui 2 gigas
+
+308
+00:23:55.080 --> 00:24:03.720
+vamos dizer que o ambiente de desenvolvimento vai ser com menos recurso, economizar
+
+309
+00:24:03.720 --> 00:24:12.560
+certo? aí eu copio aqui, dou um F2, e aqui para renomear,
+
+310
+00:24:12.560 --> 00:24:30.140
+dou aqui homologação, ok? E aqui criei os meus outros dois tfviles e agora vou fazer o seguinte eu vou vir aqui terraform workspace
+
+311
+00:24:30.140 --> 00:24:45.400
+select botar aqui desenvolvimento deixa eu ver aqui a puts ele não criou aqui. O que aconteceu?
+
+312
+00:24:47.980 --> 00:24:50.420
+Ele não criou os meus workspaces?
+
+313
+00:24:51.120 --> 00:24:52.200
+Bom, vamos ver aqui.
+
+314
+00:24:53.340 --> 00:24:53.900
+Terraform.
+
+315
+00:24:55.560 --> 00:24:57.900
+Vamos lá criar agora o workspace.
+
+316
+00:24:58.160 --> 00:24:59.780
+Ah, porque eu deletei o estado.
+
+317
+00:25:00.140 --> 00:25:02.640
+Eu deletei aquele arquivo estado que tinha.
+
+318
+00:25:03.360 --> 00:25:04.040
+Não tem problema.
+
+319
+00:25:04.320 --> 00:25:05.640
+Terraform workspace
+
+320
+00:25:05.640 --> 00:25:12.240
+vou criar novamente aqui, vou criar terraform workspace new
+
+321
+00:25:12.240 --> 00:25:32.500
+desenvolvimento aqui terraform apply "-var-file="desenvolvimento.tfvars".
+
+322
+00:25:32.500 --> 00:25:39.040
+O que aconteceu aqui?
+
+323
+00:25:39.780 --> 00:25:47.900
+Quando eu criei os workspaces e abri o VS Code, ele tinha criado lá o arquivo state.
+
+324
+00:25:48.180 --> 00:25:49.500
+E eu deletei esse cara.
+
+325
+00:25:50.380 --> 00:25:50.840
+Sacou?
+
+326
+00:25:51.240 --> 00:25:53.220
+Então, por isso que deu esse problema.
+
+327
+00:25:53.600 --> 00:25:54.460
+Mas, ok.
+
+328
+00:25:54.580 --> 00:25:56.000
+A gente cria aqui de novo.
+
+329
+00:25:56.320 --> 00:25:57.040
+Bom, show de bola.
+
+330
+00:25:57.140 --> 00:26:01.160
+Então, aqui terminou a criação do meu ambiente de desenvolvimento.
+
+331
+00:26:01.160 --> 00:26:02.800
+Vamos dar uma recapitulada.
+
+332
+00:26:02.780 --> 00:26:03.280
+de desenvolvimento. Vamos dar uma recapitulada.
+
+333
+00:26:03.280 --> 00:26:04.620
+O que eu fiz até agora?
+
+334
+00:26:07.400 --> 00:26:10.000
+O que eu fiz até agora? Eu peguei um recurso já criado no meu ambiente na DigitalOcean, Cluster Kubernetes.
+
+335
+00:26:10.900 --> 00:26:15.800
+Criei um projeto Terraform para gerir esse recurso.
+
+336
+00:26:15.960 --> 00:26:19.760
+Então, eu importei aquele recurso que estava na DigitalOcean,
+
+337
+00:26:19.760 --> 00:26:23.040
+no caso, Cluster Kubernetes, para o ambiente de produção.
+
+338
+00:26:23.720 --> 00:26:26.780
+A gente viu aqui até que eu fiz uma cagada no início,
+
+339
+00:26:27.180 --> 00:26:30.320
+criando ali os Workspace, deletando o TF State,
+
+340
+00:26:30.720 --> 00:26:32.580
+que tinha eles ali armazenados.
+
+341
+00:26:32.580 --> 00:26:37.240
+Então, eu fiquei ali com o ambiente de produção no Workspace default.
+
+342
+00:26:37.820 --> 00:26:42.460
+Depois, eu criei o Workspace de desenvolvimento
+
+343
+00:26:42.460 --> 00:26:49.600
+e agora eu rodei o projeto novamente parametrizando com as variáveis
+
+344
+00:26:49.600 --> 00:26:56.220
+do ambiente de desenvolvimento, com esse carinha aqui, certo? Com dois nós no cluster Kubernetes,
+
+345
+00:26:56.920 --> 00:27:07.140
+com esse setup de duas vcpus e dois gigas, com o nome aqui de desenvolvimento, né? E ele criou aqui para mim, ó, K8SAula Desenvolvimento.
+
+346
+00:27:07.560 --> 00:27:10.780
+Se eu olhar aqui em Resources, eu tenho aqui o default,
+
+347
+00:27:11.140 --> 00:27:15.080
+aqui, ó, dois vcpus, dois gigas e dois nós, certo?
+
+348
+00:27:15.160 --> 00:27:16.600
+Então, agora, o que eu vou fazer?
+
+349
+00:27:16.600 --> 00:27:22.300
+Eu vou vir aqui e criar um outro workspace.
+
+350
+00:27:34.220 --> 00:27:51.500
+vamos criar com outro workspace, terraform workspace new homologação aqui e agora eu vou executar aqui o terraform apply passando aqui o var file é igual a homologação ponto tf vars aplico aqui a lá ele vai fazer a
+
+351
+00:27:51.500 --> 00:28:06.000
+alteração e agora opa deixa eu ver o que que eu fiz aqui que eu acabei fazendo aqui? Está com o mesmo nome.
+
+352
+00:28:06.720 --> 00:28:07.720
+Homologação.
+
+353
+00:28:08.140 --> 00:28:10.020
+Certo?
+
+354
+00:28:10.620 --> 00:28:11.620
+Opa!
+
+355
+00:28:12.460 --> 00:28:13.020
+Don't apply. Yes.
+
+356
+00:28:14.200 --> 00:28:16.260
+E agora vai criar o
+
+357
+00:28:16.260 --> 00:28:17.980
+terceiro cluster para mim.
+
+358
+00:28:18.920 --> 00:28:20.100
+Olhando aqui.
+
+359
+00:28:22.220 --> 00:28:22.460
+Cadê?
+
+360
+00:28:23.180 --> 00:28:23.580
+Kubernetes.
+
+361
+00:28:34.700 --> 00:28:35.840
+Está aqui. Beleza. aqui, cadê? Kubernetes, tá aqui, beleza, homologação, desenvolvimento e aqui a aula que é o de produção,
+
+362
+00:28:48.520 --> 00:28:52.960
+certo? E vai agora fazer a mesma coisa, passar por todo o processo de criação para agora é ter os três ambientes e aí o que que eu vou fazer deixa eu até mudar aqui a câmera enquanto isso que eu tá fazendo o que que eu vou fazer já que eu fiz
+
+363
+00:28:52.960 --> 00:29:01.540
+cagada né já que eu removi lá o TFState tinha matado os Workspaces que eu fiz no início antes
+
+364
+00:29:01.540 --> 00:29:06.940
+de começar aqui o projeto que que eu vou fazer? Eu vou criar um workspace de produção,
+
+365
+00:29:07.820 --> 00:29:10.940
+que vai ser o meu workspace de prod.
+
+366
+00:29:11.620 --> 00:29:15.400
+E já que o meu recurso está lá no workspace default,
+
+367
+00:29:15.400 --> 00:29:20.180
+eu vou importar primeiro meu recurso lá
+
+368
+00:29:20.180 --> 00:29:24.260
+para o meu workspace terraform de produção
+
+369
+00:29:24.260 --> 00:29:28.020
+e eu vou remover esse recurso lá do default.
+
+370
+00:29:28.740 --> 00:29:30.680
+Então, a gente vai fazer essa mudança,
+
+371
+00:29:31.020 --> 00:29:33.940
+movendo ali o workspace, certo?
+
+372
+00:29:34.380 --> 00:29:36.100
+Poderia deixar o default como produção?
+
+373
+00:29:36.480 --> 00:29:36.980
+Poderia.
+
+374
+00:29:37.320 --> 00:29:39.960
+Mas a proposta é criar ali os três separados,
+
+375
+00:29:39.960 --> 00:29:44.900
+como eu fiz antes, criando lá com o workspace new.
+
+376
+00:29:45.580 --> 00:29:49.220
+E aí eu vou corrigir essa besteirada aqui que eu fiz.
+
+377
+00:29:49.660 --> 00:29:52.420
+Deixei terminar aqui e aí eu vou fazer isso.
+
+378
+00:29:53.360 --> 00:29:53.940
+Sou de bola.
+
+379
+00:29:54.520 --> 00:29:55.380
+Voltou aqui.
+
+380
+00:29:56.060 --> 00:30:01.100
+Então, aqui eu já tenho novamente mais um cluster criado.
+
+381
+00:30:01.100 --> 00:30:10.740
+Só que agora, se eu vir vir aqui terraform workspace list tá lá homologação
+
+382
+00:30:10.740 --> 00:30:18.180
+desenvolvimento e no caso aqui eu tô com default né devido aquela cagada que eu fiz né vamos fazer
+
+383
+00:30:18.180 --> 00:30:27.680
+agora a forma correta vou criar aqui terraform workspace e o produção, certo? Trocou aqui
+
+384
+00:30:27.680 --> 00:30:30.960
+se eu colocar terraform workspace
+
+385
+00:30:30.960 --> 00:30:35.820
+list, tá lá, produção, beleza. Só que o que
+
+386
+00:30:35.820 --> 00:30:39.580
+acontece? O meu projeto já tá sendo
+
+387
+00:30:39.580 --> 00:30:43.940
+gerenciado aqui no workspace default. Se eu pegar
+
+388
+00:30:43.940 --> 00:30:51.340
+aqui e botar terraform apply passando var.file
+
+389
+00:30:51.340 --> 00:31:05.340
+produção.tf vars, eu não vou colocar nenhum apply aqui, eu vou colocar só o plan. ele, opa cadê ah
+
+390
+00:31:05.340 --> 00:31:09.020
+fiz besteira aqui
+
+391
+00:31:09.020 --> 00:31:11.080
+terraform
+
+392
+00:31:11.080 --> 00:31:11.860
+file
+
+393
+00:31:11.860 --> 00:31:14.480
+igual produção tf var
+
+394
+00:31:14.480 --> 00:31:16.720
+olha lá, ele considera
+
+395
+00:31:16.720 --> 00:31:17.660
+que eu vou criar
+
+396
+00:31:17.660 --> 00:31:20.520
+um elemento novo, e não é isso
+
+397
+00:31:20.520 --> 00:31:22.940
+na verdade, eu vou importar
+
+398
+00:31:22.940 --> 00:31:24.620
+um projeto já existente
+
+399
+00:31:24.620 --> 00:31:25.040
+então, o que eu vou fazerar um projeto já existente.
+
+400
+00:31:25.040 --> 00:31:27.620
+Então o que eu vou fazer aqui?
+
+401
+00:31:27.620 --> 00:31:38.120
+Eu vou dar um clear e vou vir aqui terraform workspace select default, mudar para o default.
+
+402
+00:31:38.120 --> 00:31:45.980
+E aí eu vou executar aqui o terraform state listlist para listar aqui os recursos
+
+403
+00:31:45.980 --> 00:31:48.080
+que eu estou utilizando.
+
+404
+00:31:48.140 --> 00:31:51.700
+No caso de DigitalOcean, Kubernetes, K8S.
+
+405
+00:31:51.700 --> 00:31:57.400
+Vou ver aqui agora, terraform-state-show.
+
+406
+00:31:58.280 --> 00:31:58.960
+Opa!
+
+407
+00:31:59.460 --> 00:32:02.000
+Terraform-state-show, passando o recurso.
+
+408
+00:32:02.440 --> 00:32:11.040
+Está aqui o recurso que eu quero importar. Vou pegar aqui o id desse cara,
+
+409
+00:32:11.040 --> 00:32:33.320
+vou abrir aqui um notepad, pegar aqui o id desse cara, só para deixar ele aqui e agora eu vou executar terraform workspace select produção
+
+410
+00:32:35.900 --> 00:32:51.280
+faltou aqui workspace select produção beleza vou dar um clear aqui e agora vou executar o terraform workspace
+
+411
+00:32:51.280 --> 00:33:03.580
+show produção e vou agora executar o terraform state wish de novo
+
+412
+00:33:03.120 --> 00:33:05.520
+StateList de novo.
+
+413
+00:33:06.420 --> 00:33:09.000
+Terra... Ué.
+
+414
+00:33:12.220 --> 00:33:16.000
+Ah, porque aqui eu não tenho ali um...
+
+415
+00:33:16.500 --> 00:33:19.220
+Ah.
+
+416
+00:33:19.820 --> 00:33:21.180
+Ué.
+
+417
+00:33:21.740 --> 00:33:24.020
+StateList.
+
+418
+00:33:26.400 --> 00:33:26.780
+Ah, porque eu não tenho aqui estado nenhum.
+
+419
+00:33:29.080 --> 00:33:29.340
+Então, aqui no caso, eu já posso fazer direto.
+
+420
+00:33:30.600 --> 00:33:32.760
+Terraform import.
+
+421
+00:33:34.660 --> 00:33:36.060
+Passando aqui o recurso.
+
+422
+00:33:36.920 --> 00:33:37.080
+Eu não fiz nada.
+
+423
+00:33:39.340 --> 00:33:41.680
+Não vou utilizar o DataSource aqui.
+
+424
+00:33:42.280 --> 00:33:42.940
+Beleza.
+
+425
+00:33:44.380 --> 00:33:57.380
+Vou pegar aqui direto ponto k8s import aí passa aqui o id
+
+426
+00:33:57.380 --> 00:34:01.480
+aqui eu não preciso utilizar o datasource tal porque eu já tenho id estou mudando de
+
+427
+00:34:01.480 --> 00:34:06.220
+um workspace para o outro executouto. Já importou para mim.
+
+428
+00:34:06.600 --> 00:34:13.640
+Agora sim, vou ter o state file, porque eu estou importando direto.
+
+429
+00:34:14.460 --> 00:34:17.780
+Terraform, state, list.
+
+430
+00:34:19.160 --> 00:34:23.760
+Agora sim, eu tenho aqui o meu resource.
+
+431
+00:34:31.340 --> 00:34:45.460
+Terraform, plan. eu tenho aqui o meu resource terraform plan passando aqui var.file igual a produção.tfvars no change beleza então aqui já estou com a minha infraestrutura sendo gerenciada.
+
+432
+00:34:45.740 --> 00:34:56.040
+Então eu posso vir aqui agora, terraform workspace select default.
+
+433
+00:34:57.500 --> 00:34:57.900
+Certo?
+
+434
+00:34:58.340 --> 00:35:02.100
+Botei aqui, opa, digitei errado.
+
+435
+00:35:05.120 --> 00:35:06.720
+Workspace.
+
+436
+00:35:07.200 --> 00:35:07.860
+Default.
+
+437
+00:35:08.060 --> 00:35:08.720
+Beleza.
+
+438
+00:35:09.540 --> 00:35:10.520
+Terraform.
+
+439
+00:35:11.220 --> 00:35:11.900
+RM.
+
+440
+00:35:12.900 --> 00:35:13.960
+Passando aqui.
+
+441
+00:35:14.660 --> 00:35:15.060
+Cadê?
+
+442
+00:35:20.060 --> 00:35:22.500
+.k8s.
+
+443
+00:35:23.920 --> 00:35:24.260
+Ah!
+
+444
+00:35:28.240 --> 00:35:29.880
+Terraform. State. RM. .k8s terraform state rm
+
+445
+00:35:29.880 --> 00:35:32.420
+removi
+
+446
+00:35:32.420 --> 00:35:34.360
+a instância
+
+447
+00:35:34.360 --> 00:35:36.500
+aqui do k8s
+
+448
+00:35:36.500 --> 00:35:38.160
+então agora eu posso voltar
+
+449
+00:35:38.160 --> 00:35:39.280
+terraform
+
+450
+00:35:39.280 --> 00:35:41.120
+workspace
+
+451
+00:35:41.120 --> 00:35:42.660
+select
+
+452
+00:35:42.660 --> 00:35:44.480
+produção
+
+453
+00:35:44.480 --> 00:35:49.500
+beleza terraform apply
+
+454
+00:35:49.500 --> 00:35:59.600
+menos var ponto file produção ponto pf var tá lá agora vamos ver se funciona se
+
+455
+00:35:59.600 --> 00:36:08.760
+realmente tá funcionando vou ver aqui em produção e vou botar aqui terraform e terraform
+
+456
+00:36:08.760 --> 00:36:19.620
+vou botar aqui produção, vem aqui, botar um apply, ele vai renomear, só que quando eu renomeio
+
+457
+00:36:19.620 --> 00:36:26.660
+eu não recrio, não destruo e crio novamente, ele faz só o o time de beleza e as vamos ver lá a
+
+458
+00:36:26.660 --> 00:36:32.220
+homologação desenvolvimento e produção só que é um ponto muito importante eu
+
+459
+00:36:32.220 --> 00:36:37.100
+tô botando aqui homologação desenvolvimento produção só que putz é
+
+460
+00:36:37.100 --> 00:36:50.200
+eu não precisava colocar aqui na na um tf varz e tal para diferenciar não precisava disso eu posso vir aqui tirar esse carinha aqui
+
+461
+00:36:50.200 --> 00:37:12.540
+homologação desenvolvimento tirar aqui das minhas variáveis e colocar isso aqui direto aqui no meu código. Eu posso falar que eu quero pegar aqui o nome do Cluster Kubernetes e juntar
+
+462
+00:37:12.540 --> 00:37:32.420
+também com o terraform.workspace, dessa forma aqui. E aí, quando eu executar o apply, olha lá, ele vai pegar o nome do workspace e vai concatenar
+
+463
+00:37:32.420 --> 00:37:38.480
+e aí fica muito melhor de separar aqui os ambientes, poderia colocar tag, certo?
+
+464
+00:37:38.480 --> 00:37:48.820
+por aí vai, beleza? show de bola? mas a gente não para por aqui porque falta um único requisito aqui um último requisito
+
+465
+00:37:48.820 --> 00:37:59.920
+que é criar aqui um prevent destroy prevenir que o meu ambiente ele possa ser destruído então eu
+
+466
+00:37:59.920 --> 00:38:08.040
+tenho que colocar isso aqui e aí eu posso fazer essa forma aqui ó eu posso definir isso utilizando
+
+467
+00:38:08.940 --> 00:38:26.240
+aqui o life cycle prevent destroy e aí E agora ele não vai destruir.
+
+468
+00:38:28.280 --> 00:38:29.680
+Terra form, apply.
+
+469
+00:38:30.220 --> 00:38:30.360
+Beleza.
+
+470
+00:38:33.020 --> 00:38:35.040
+Se eu botar aqui terra form, destroy.
+
+471
+00:38:36.700 --> 00:38:37.020
+Olha lá, ele não vai deixar.
+
+472
+00:38:39.680 --> 00:38:40.500
+Agora eu vou destruir isso tudo, né? Eu vou deletar.
+
+473
+00:38:41.180 --> 00:38:43.180
+Porque eu já não vou mais utilizar esse ambiente.
+
+474
+00:38:43.340 --> 00:38:46.180
+A gente terminou por aqui não é o que
+
+475
+00:38:46.180 --> 00:38:53.860
+íamos fazer então aqui eu tenho que colocar novamente como falso na e executar que o terra
+
+476
+00:38:53.860 --> 00:39:52.040
+form destrói o certo vou destruir tudo e aí eu tenho que ir um a um para poder destruir. Vem aqui, terraform, workspace, select, desenvolvimento, terraform, destroy homologação beleza terraform destroy ok Vamos dar uma olhada aqui. Deixa eu ver.
+
+477
+00:39:52.040 --> 00:39:54.000
+Vamos ver aqui, kubernetes.
+
+478
+00:39:54.000 --> 00:39:57.760
+Ah lá, já não tem mais nenhum cluster.
+
+479
+00:39:57.760 --> 00:40:00.680
+Então, destruir tudo, show de bola.
+

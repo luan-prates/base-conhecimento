@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:28.650
+Bom, a gente conseguiu aqui utilizar o Prometheus de diversas formas diferentes. Trabalhando com o Xporter, com o Push Gateway, utilizamos o PromQL para fazer as consultas, mas até agora as consultas foram feitas no próprio painel do Prometheus. Aquela interface, vamos combinar, horrorosa, que é muito legal para você fazer as consultas iniciais, para testar, mas no dia a dia, visualizar dessa forma não é eficiente.
+
+2
+00:00:28.650 --> 00:00:55.040
+O ideal é, claro, a gente ter dashboards irados, com gráficos, tabelas e tudo mais. E o Prometheus não atende esse requisito, porque ele é uma ferramenta de coleta e consulta de métricas. Para trabalhar com a visualização, nós vamos utilizar aqui uma outra ferramenta que trabalha junto com o Prometheus, que é o Grafana.
+
+3
+00:00:55.040 --> 00:01:19.380
+E cara, quando você procurar no Google sobre Grafana, procurar pelo produto Grafana, você vai ver que Grafana não é só uma ferramenta de visualização, é o nome de uma empresa. Acontece que essa ferramenta Grafana, ela leva o nome também da empresa que é o Grafana Labs. Aí o Grafana Labs tem outras ferramentas de observabilidade.
+
+4
+00:01:19.380 --> 00:01:41.550
+Mas o Grafana, o que ele é? Esse Grafana ferramenta de visualização. Ele é uma plataforma open source, certo? Então ele trabalha com código aberto, pode utilizar à vontade, de forma gratuita, alterar o código e implementar da forma que você quiser. E ele tem como objetivo consultar e visualizar dados.
+
+5
+00:01:41.550 --> 00:02:10.140
+E quando eu falo aqui dados, nós basicamente vamos utilizar ele para métrica, log e trace, para todos os pilares da observabilidade. Mas é muito além disso, porque você pode utilizar o Grafana para visualizar dados de diversas fontes diferentes, diversos data sources diferentes. Você pode utilizar para o Prometheus, você pode utilizar para o Grafana Lock, você pode utilizar para o Jaeger, pode utilizar para PostgreSQL, para
+
+6
+00:02:10.140 --> 00:02:36.380
+Azure Monitor e muito mais. Se não me engano tem até ferramentas de SEO que exibem no Grafana. Então ele é uma ferramenta extremamente completa quando a gente fala em consulta e visualização de dados. Mas não é só isso. O Grafana também tem recursos de alerta para você disparar alertas baseado nos valores dos dados dos dashboards.
+
+7
+00:02:36.380 --> 00:02:52.020
+Mas essa configuração de alerta nós não vamos fazer aqui nesse curso, não é o nosso foco. O foco aqui é instalar, consultar, visualizar os dados e fazer a gestão base do Grafana, certo?
+
+8
+00:02:52.020 --> 00:03:20.050
+Então o que nós vamos construir aqui? Nós vamos construir uma integração aqui do Prometheus com a nossa aplicação de exemplo, onde nós vamos utilizar aqui para visualizar os dados com o Grafana. Mas como eu disse, você pode utilizar aqui para o Grafana Lock, o Jaeger e outros recursos. Mas é importante você entender também que cada um desses elementos
+
+9
+00:03:20.050 --> 00:03:49.080
+O Prometheus, o Grafana e o Jaeger vão ser data sources diferentes com abordagens diferentes para coletar e armazenar as métricas. Então o Grafana vai ser a solução que vai fazer simplesmente a consulta e a visualização. Você sempre vai precisar de uma ferramenta de back-end para coletar e armazenar esses dados, porque o Grafana só é utilizado para consulta e visualização. Outro ponto importante
+
+10
+00:03:49.080 --> 00:04:10.560
+Existem algumas versões diferentes aqui do Grafana ferramenta de dashboard. Você tem aqui o Grafana Open Source, o Grafana Cloud e o Grafana Enterprise. O Grafana Open Source ele é Open Source, como eu falei, com ele você vai conseguir fazer a instalação no ambiente
+
+11
+00:04:10.560 --> 00:04:35.400
+totalmente gerenciado por você, ou seja, você vai pegar o Grafana Open Source e vai instalar no seu ambiente local, vai instalar no seu cluster Kubernetes, no AKS, no EKS, na DigitalOcean, não importa, mas você vai trabalhar no modelo Open Source, sendo ele como um self-manager, você vai fazer o autogerenciamento do Grafana Dashboard.
+
+12
+00:04:35.400 --> 00:05:01.220
+O suporte é só por fórum, ele não inclui alguns plugins premiums e também alguns recursos de segurança. Você consegue ter flexibilidade total utilizando o Grafana Open Source, que é você que está gerenciando. E cara, eu recomendo ele para um ambiente de grande porte? Não, eu recomendo que você utilize ele no ambiente de aprendizado, no ambiente pessoal, num projeto de médio porte.
+
+13
+00:05:01.220 --> 00:05:23.540
+a não ser que você tenha uma equipe preparada para fazer esse gerenciamento. Porque da mesma forma que acontece quando a gente trabalha com o Kubernetes em modelo on-premise, aqui você vai ter que fazer o gerenciamento do Grafana. Já quando a gente fala no Grafana Cloud, é diferente, porque o Grafana Cloud fornece um Grafana gerenciado
+
+14
+00:05:23.540 --> 00:05:52.380
+pelo próprio serviço do Grafana. Então, ele vai ser gerenciado pelo Grafana Labs. Ele inclui outras soluções de back-end focadas em observabilidade, como o Mimir, o Locke e o Tempo. Se você tiver com um projeto pequeno ou quiser estudar, ele tem aqui um free tier de 10K de métricas e 10.000 métricas, 50GB de log, 50GB de trace e também até 3 usuários.
+
+15
+00:05:52.380 --> 00:06:13.420
+Você vai ter todos os recursos do Enterprise, autenticação avançada, com SLA de 99.5%, atualizações também automáticas. E aí, quando você está num projeto de grande porte, ou que você quer focar na entrega do produto sem pensar na operação, ou então tendo uma carga operacional muito menor,
+
+16
+00:06:13.420 --> 00:06:28.760
+você vai utilizar aqui o Grafana Cloud. E putz cara Fabrício eu tenho ali o Grafana, quero rodar no ambiente Self Manager no ambiente aqui gerenciado por Win, mas eu quero ter os recursos
+
+17
+00:06:28.760 --> 00:06:47.550
+Enterprise, eu quero ter acesso a esses plugins premiums, aos recursos de autenticação e segurança, mas cara, eu quero rodar aqui local. E aí você vai entrar com o Grafana Enterprise, onde você vai ter a versão comercial instalada de forma self-managing, incluindo esses plugins premium.
+
+18
+00:06:47.550 --> 00:07:07.630
+Como Datadog, Oracle, Dynatrace e por aí vai. Recursos avançados de segurança, relatório avançado, todo aquele suporte com SLA 24x7, 365 dias por ano. E como eu disse, ele é ideal para empresas de grande porte que querem ter os recursos Enterprise.
+
+19
+00:07:07.630 --> 00:07:28.080
+Aqui eu vou disponibilizar esse material aqui para vocês verem com mais calma, e eu deixei aqui uma tabelinha comparando que eu tirei da própria documentação do Grafana Labs, certo? Então é só você dar uma olhada e ver qual que vai te atender. Agora, se você está em um ambiente de desenvolvimento, está em um ambiente local, ou então você tem um projeto de menor porte,
+
+20
+00:07:28.080 --> 00:07:49.750
+Cara, Grafana Dashboard e Open Source vai te atender numa boa. Agora, principalmente quando você vai trabalhar com ele self-managed, é importante você entender também a arquitetura do Grafana. Quais são os componentes que fazem parte do Grafana? Porque você vai ter ali elementos que você vai precisar configurar e instalar para você utilizar ele corretamente.
+
+21
+00:07:49.750 --> 00:08:19.580
+Você tem o Dashboard Engine que vai fazer a renderização dos painéis e visualizações que vai te ajudar inclusive a exportar esses painéis ou disponibilizar esses painéis em ferramentas externas. Você tem o Query Engine que vai executar as consultas nos data sources e você vai ter o Alert Engine que vai avaliar as regras de alerta e enviar as notificações. Ou seja, o Dashboard Engine vai te ajudar a construir e renderizar os seus painéis.
+
+22
+00:08:19.580 --> 00:08:34.580
+os seus dashboards, o Query vai te ajudar na consulta e o alert engine vai te ajudar ali nas regras de alerta de novo o alert a gente não vai ver porque cara não tá no escopo aqui do curso fazer a parte de alerta e todos esses
+
+23
+00:08:34.580 --> 00:09:02.070
+esses engines aqui, todas essas máquinas aqui, vamos dizer, eles dependem de data sources e os data sources aí são disponibilizados por plugins. Então, cara, eu quero configurar o Prometheus. Prometheus tem um plugin de data source. Eu quero configurar o Postgre, tem também um plugin de data source pro Postgre e por aí vai. Então, cada recurso, cada data source que você vai utilizar,
+
+24
+00:09:02.070 --> 00:09:31.270
+você vai consumir um DataSource de plugin. Certo? De novo, cara, quando você tem o OpenSource você tem muito mais limites em relação a quais que você vai utilizar. Beleza? Bom, então é isso. O Grafana é uma ferramenta relativamente simples de gerenciar e de configurar. Vai ser muito melhor nós vermos como ele funciona, a estrutura do Grafana quando estiver rodando. Então vamos avançar aqui para os próximos vídeos.
+
+25
+00:09:31.270 --> 00:09:39.770
+e entender como fazer a instalação do Grafana utilizando o Docker e também utilizando o Kubernetes.
+

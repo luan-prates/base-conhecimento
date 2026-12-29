@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.660
+Vamos voltar aqui então para o nosso VS Code, certo?
+
+2
+00:00:03.720 --> 00:00:05.720
+Fazer aqui a configuração.
+
+3
+00:00:06.140 --> 00:00:10.580
+O legal aqui é que é o seguinte, por padrão, se eu fizer isso aqui,
+
+4
+00:00:10.740 --> 00:00:14.020
+eu já estou trabalhando com o Rempede Deployment, quer ver?
+
+5
+00:00:14.020 --> 00:00:20.700
+Eu vou remover aqui o Strategy e vou executar aqui um Apply.
+
+6
+00:00:20.920 --> 00:00:33.980
+Cube CTL, Apply, "-f", Deployment, certo? com apply, kubectl apply-f deployment certo e aí eu vou vir aqui kubectl describe deployment web
+
+7
+00:00:33.980 --> 00:00:49.420
+dessa forma e aí se eu olhar aqui no strategy type ele vai mostrar aqui para mim o rolling update o rolling update ele é justamente o ramped deployment e aqui ó eu tenho
+
+8
+00:00:49.420 --> 00:00:59.000
+também o rolling update strategy onde ele diz aqui ó 25% máximo de indisponibilidade
+
+9
+00:00:59.000 --> 00:01:08.800
+unavailable e aqui o 25% max surge então o que o que acontece? Por padrão, o Kubernetes já trabalha com o Rampage Deployment.
+
+10
+00:01:08.800 --> 00:01:11.940
+Então, eu não precisaria nem configurar aqui.
+
+11
+00:01:12.200 --> 00:01:15.060
+O que eu vou configurar, caso eu queira mudar,
+
+12
+00:01:15.520 --> 00:01:19.660
+é aqui a estratégia de atualização e remoção dos pods.
+
+13
+00:01:19.980 --> 00:01:24.860
+Porque, por padrão, ele vai utilizar aqui 25% dos pods
+
+14
+00:01:24.860 --> 00:01:28.960
+como máximo aqui indisponível.
+
+15
+00:01:28.960 --> 00:01:34.960
+Ou seja, ele vai levar em consideração a quantidade de pods que eu tenho hoje e vai deixar indisponível.
+
+16
+00:01:35.760 --> 00:01:38.960
+Ou seja, vai remover para poder atualizar 25%.
+
+17
+00:01:39.760 --> 00:01:47.060
+E aqui ele também vai, ao mesmo tempo, utilizar 25% da quantidade aqui,
+
+18
+00:01:47.200 --> 00:01:52.280
+vai levar em consideração 25% da quantidade atual, para poder criar a mais.
+
+19
+00:01:52.280 --> 00:01:59.560
+Então, aqui nesse cenário, vamos dizer aqui, onde eu tenho 4 réplicas, 25% vai ser um pod.
+
+20
+00:01:59.960 --> 00:02:07.880
+Então, ele vai sempre considerar que ele pode remover um pod para ser eliminado ali, para ser atualizado.
+
+21
+00:02:07.880 --> 00:02:15.880
+E também, ao mesmo tempo, ele vai levar em consideração que ele pode colocar um pod a mais para ser atualizado.
+
+22
+00:02:16.600 --> 00:02:21.940
+Então, na prática, ele vai trabalhar com mais ou menos atualização baseada em dois pods.
+
+23
+00:02:22.080 --> 00:02:25.700
+Ele vai remover para poder criar e vai adicionar uma mais para
+
+24
+00:02:25.700 --> 00:02:33.080
+poder depois remover. E eu posso fazer essa configuração aqui no manifesto também. Eu
+
+25
+00:02:33.080 --> 00:02:50.620
+vou colocar aqui o strategy, certo? E aí o type eu vou trabalhar com o rolling update certo e aqui junto eu vou colocar aqui o rolling update e configurar o
+
+26
+00:02:50.620 --> 00:02:58.720
+max unavailable que eu posso colocar baseado em porcentagem ou também em quantidade eu posso
+
+27
+00:02:58.720 --> 00:03:12.400
+colocar aqui cinquenta por cento por exemplo certo e eu posso colocar aqui também o Max Surge também como 50%. E aí, qual vai ser o meu processo de decisão, né?
+
+28
+00:03:12.440 --> 00:03:18.800
+Como é que eu vou fazer para decidir qual que eu vou utilizar aqui, qual regra eu vou utilizar?
+
+29
+00:03:25.340 --> 00:03:31.040
+a quantidade de recurso computacional extra que você tem para fazer essa atualização e também o quanto de escala que você vai perder,
+
+30
+00:03:31.220 --> 00:03:37.100
+a quantidade de workloads que você vai conseguir processar nesse momento de atualização.
+
+31
+00:03:37.260 --> 00:03:42.340
+Porque se você coloca aqui um número muito grande no max unavailable,
+
+32
+00:03:42.760 --> 00:03:47.620
+ele vai diminuir a quantidade de réplicas da sua aplicação nesse
+
+33
+00:03:47.620 --> 00:03:53.440
+momento brutalmente quanto mais você quanto maior o valor mas ele vai remover e aí isso vai
+
+34
+00:03:53.440 --> 00:03:59.740
+influenciar na quantidade de requisições que você consegue processar nesse momento e quanto mais
+
+35
+00:03:59.740 --> 00:04:09.160
+você coloca aqui no Max surge mais recurso computacional você vai precisar, porque ele está criando pods extras, mas ao mesmo tempo você consegue
+
+36
+00:04:09.160 --> 00:04:13.980
+continuar com a mesma disponibilidade para processar requisições.
+
+37
+00:04:14.160 --> 00:04:18.300
+Então, tudo depende do requisito que você tem nesse momento,
+
+38
+00:04:18.300 --> 00:04:26.740
+do recurso computacional que você tem e da estratégia que você e a sua equipe quer abordar, certo?
+
+39
+00:04:26.840 --> 00:04:28.300
+Então, tudo depende.
+
+40
+00:04:28.400 --> 00:04:33.320
+Você pode trabalhar com porcentagem, aqui como o default é 25%,
+
+41
+00:04:33.320 --> 00:04:35.040
+ou você pode botar também em quantidade.
+
+42
+00:04:35.260 --> 00:04:37.900
+Você pode colocar aqui, ó, de 1 em 1.
+
+43
+00:04:38.080 --> 00:04:41.820
+Você pode colocar aqui 1 Ana Veja, ou Max Surge, por aí vai.
+
+44
+00:04:41.820 --> 00:04:47.380
+Você pode colocar 0, você pode colocar aqui também zero, eu não quero ter pods extras
+
+45
+00:04:47.380 --> 00:04:54.740
+e aí ele vai fazer ali sempre removendo aqui o unavailable, o que você não pode fazer é colocar ali zero nos dois
+
+46
+00:04:54.740 --> 00:05:00.920
+porque aí ele não vai fazer nada, então vamos ver aqui como esse cara vai funcionar, eu vou dar um clear aqui
+
+47
+00:05:00.920 --> 00:05:06.600
+e eu vou fazer o seguinte, primeiro a gente está aqui com o blue, ou melhor com o green, eu vou fazer o seguinte primeiro a gente está aqui com o blue
+
+48
+00:05:06.600 --> 00:05:09.720
+ou melhor com green eu vou fazer o seguinte eu vou botar aqui o blue
+
+49
+00:05:09.720 --> 00:05:15.100
+primeiro e a gente não vai ver nada eu vou colocar aqui vou dar um apply e aí
+
+50
+00:05:15.100 --> 00:05:22.380
+beleza ele vai configurar ele está aqui no blue ok opa está no green
+
+51
+00:05:22.380 --> 00:05:27.680
+ah ele está atualizando mas beleza tá aqui ó funcionando agora vamos fazer
+
+52
+00:05:27.680 --> 00:05:37.820
+o seguinte eu vou vir aqui e vou aplicar agora utilizando kubectl apply-f deployment
+
+53
+00:05:37.820 --> 00:05:45.820
+ou melhor, menos f né deployment e vou botar aqui ah não é primeiro tem que colocar aqui o green né
+
+54
+00:05:45.820 --> 00:05:52.000
+faz certo dá certo né já ia dar ruim aqui botar aqui o green e agora vou botar
+
+55
+00:05:52.000 --> 00:06:02.380
+o watch também vou botar aqui o watch e aí kubectl get pod beleza executo olha lá
+
+56
+00:06:02.380 --> 00:06:07.320
+ele vai começar aqui a criar e vai terminando você vê que aí o processo
+
+57
+00:06:07.320 --> 00:06:14.100
+é mais ou menos ali de um em um aí vai removendo um e vai adicionando um e removendo um deixa eu
+
+58
+00:06:14.100 --> 00:06:20.040
+ver aqui qual que eu botei ó anavei o boi removeu um e foi colocando um então você vê que ele foi
+
+59
+00:06:20.040 --> 00:06:27.140
+removendo e depois é inserindo mais um agora vamos fazer o seguinte eu vou colocar aqui é
+
+60
+00:06:27.140 --> 00:06:34.220
+o max unavailable como zero eu não quero que ele remova aqui antes de excluir e
+
+61
+00:06:34.220 --> 00:06:40.700
+agora eu quero melhor eu não quero que ele remova antes de atualizar e agora eu
+
+62
+00:06:40.700 --> 00:06:47.240
+vou botar aqui o 1 o max surge eu vou botar aqui como um e aí eu vou atualizar de novo
+
+63
+00:06:47.240 --> 00:06:57.580
+aqui vamos botar o Blue certo esse cara aqui e aí vamos aplicar vem aqui aplico olha lá
+
+64
+00:06:57.580 --> 00:07:07.260
+ele cria olha só como é que é o comportamento ele cria e depois ele termina você vê que claramente ele primeiro
+
+65
+00:07:07.260 --> 00:07:13.260
+começa a criar e depois ele vai terminando ali o pódio ele vai fazendo isso progressivamente
+
+66
+00:07:13.260 --> 00:07:20.520
+ela foi fazendo aqui de um em um eu posso mudar aqui também posso botar aqui por exemplo vamos
+
+67
+00:07:20.520 --> 00:07:27.980
+botar um Max para 5 que aí a gente vai ver uma atualização mais brutal, né? A gente vai ver algo mais imediato e ele criando
+
+68
+00:07:27.980 --> 00:07:33.620
+ali vários ao mesmo tempo. Deixa eu mudar aqui, né? Pra certo
+
+69
+00:07:33.620 --> 00:07:38.540
+e vamos atualizar. Ah lá, ó. Olha só que legal, ele foi lá,
+
+70
+00:07:38.540 --> 00:07:42.620
+criou os cinco, depois ele criou e aí depois ele atualizou. Cê
+
+71
+00:07:42.620 --> 00:07:46.660
+vê, cê percebe que o processo de atualização é
+
+72
+00:07:46.660 --> 00:07:53.380
+muito mais rápido, né? Quando eu aumento ali o Max Surge ou Max Unavailable, porque eu tô fazendo
+
+73
+00:07:53.380 --> 00:07:59.980
+aqui a alteração com muito mais réplicas. Eu posso também colocar aqui porcentagem. Vamos botar aqui
+
+74
+00:07:59.980 --> 00:08:08.880
+porcentagem, cinquenta por cento e aí cinquenta por cento. vamos botar aqui os dois né ele trabalhando aqui dessa forma se
+
+75
+00:08:08.880 --> 00:08:17.160
+eu vir aqui ó a lá ah faz certo dá certo também né não atualizei mas se eu vir aqui agora e botar
+
+76
+00:08:17.160 --> 00:08:26.620
+aqui o blue né e executar ele vai lá trabalhar com a metade, vai terminar e ele vai fazer muito mais rápido.
+
+77
+00:08:26.820 --> 00:08:32.680
+Então você vê que quanto maior o número que você coloca de MaxSurg, ele vai aumentar
+
+78
+00:08:32.680 --> 00:08:35.320
+e vai precisar de mais recurso computacional.
+
+79
+00:08:35.480 --> 00:08:40.120
+MaxSurg na variable você consegue trabalhar com a quantidade de recursos que você tem,
+
+80
+00:08:40.120 --> 00:08:46.240
+mas você vai ter ali uma diminuição no process processamento da sua carga das suas requisições
+
+81
+00:08:46.240 --> 00:08:55.000
+e como eu disse deixa eu mostrar aqui também deixa eu vir aqui vou botar aqui de ladinho aqui em
+
+82
+00:08:55.000 --> 00:09:11.460
+relação a minha página aqui nesse cenário eu tenho alta disponibilidade eu não tenho indisponibilidade da minha aplicação deixa eu atualizar aqui beleza tá no blue e aí eu vou colocar aqui um 1 aqui
+
+83
+00:09:11.460 --> 00:09:20.040
+pra ficar melhor pra gente testar vou colocar aqui o zero e aí eu vou
+
+84
+00:09:20.040 --> 00:09:26.400
+aplicar esse cara beleza não fez nada e agora eu vou fazer o seguinte, eu vou botar
+
+85
+00:09:26.400 --> 00:09:35.400
+aqui o green, certo? E aí vamos aplicar aqui, se eu vir aqui e executar, olha lá, eu consigo
+
+86
+00:09:35.400 --> 00:09:41.060
+ficar fazendo atualização, olha lá, ele vai ficar aqui, você vê que ele intercala,
+
+87
+00:09:41.260 --> 00:09:46.080
+ele vai intercalando porque ele vai progressivamente mudando até a hora que não tem
+
+88
+00:09:46.080 --> 00:09:48.060
+mais nada aqui para ser atualizado.
+
+89
+00:09:48.280 --> 00:09:50.180
+Mas a minha aplicação
+
+90
+00:09:50.180 --> 00:09:52.080
+ela não tem disponibilidade.
+
+91
+00:09:52.460 --> 00:09:54.240
+Em momento nenhum, eu tomei
+
+92
+00:09:54.240 --> 00:09:56.080
+erro porque a minha aplicação não
+
+93
+00:09:56.080 --> 00:09:57.460
+estava no ar. Então,
+
+94
+00:09:57.920 --> 00:10:00.340
+o Rempede Deployment é uma excelente
+
+95
+00:10:00.340 --> 00:10:01.680
+escolha quando a gente quer
+
+96
+00:10:01.680 --> 00:10:03.740
+atualizar a nossa aplicação
+
+97
+00:10:03.740 --> 00:10:05.480
+e manter a
+
+98
+00:10:05.480 --> 00:10:08.000
+alta disponibilidade para o
+

@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.700
+O primeiro passo aqui para a gente ter o cluster Kubernetes sendo executado
+
+2
+00:00:04.700 --> 00:00:12.860
+é instalar o container runtime, o elemento que vai ser responsável por executar os containers.
+
+3
+00:00:13.180 --> 00:00:16.220
+Revisando um pouquinho a arquitetura do Kubernetes,
+
+4
+00:00:16.540 --> 00:00:19.740
+eu vou ter sempre o container runtime que vai executar os containers
+
+5
+00:00:19.740 --> 00:00:27.220
+e eu vou ter o kubelet que vai se comunicar com o container runtime para fazer o gerenciamento.
+
+6
+00:00:27.220 --> 00:00:33.220
+E o container runtime tem que implementar o container runtime interface.
+
+7
+00:00:34.060 --> 00:00:41.220
+Ter o CRI sendo implementado para ter essa interface de comunicação do Kubelet com o container runtime.
+
+8
+00:00:41.580 --> 00:00:45.900
+É claro que eu não vou utilizar o Docker, porque o Docker não implementa o CRI. Eu vou utilizar o container runtime. É claro que eu não vou utilizar aqui o Docker, porque o Docker não implementa o CRI,
+
+9
+00:00:46.300 --> 00:00:51.680
+eu vou utilizar aqui o containerd. Então o primeiro passo aqui para a gente ter o nosso cluster Kubernetes
+
+10
+00:00:51.680 --> 00:00:57.860
+é instalar o containerd em todas as máquinas. E a gente vai ter que fazer aqui algumas alterações também
+
+11
+00:00:57.860 --> 00:01:06.020
+no kernel do Linux. Então vamos lá. Como eu vou ter que ter o container runtime em todas as máquinas, esse passo a passo aqui
+
+12
+00:01:06.020 --> 00:01:07.960
+que eu vou te mostrar, você vai executar
+
+13
+00:01:07.960 --> 00:01:10.320
+em todas as máquinas, no control plane
+
+14
+00:01:10.320 --> 00:01:12.100
+e nos worker nodes.
+
+15
+00:01:12.820 --> 00:01:13.860
+Então, show de bola.
+
+16
+00:01:14.140 --> 00:01:16.020
+Primeira coisa que eu vou fazer é
+
+17
+00:01:16.020 --> 00:01:18.180
+habilitar aqui dois módulos
+
+18
+00:01:18.180 --> 00:01:19.880
+do kernel do Linux.
+
+19
+00:01:20.240 --> 00:01:21.860
+Primeiro, o overlay para
+
+20
+00:01:21.860 --> 00:01:24.220
+trabalhar com a união das camadas
+
+21
+00:01:24.220 --> 00:01:33.460
+de file system e o br-netfilter, que é um módulo de rede utilizado para garantir a comunicação dos containers no Kubernetes.
+
+22
+00:01:34.040 --> 00:01:41.500
+Então para isso eu vou pegar o primeiro comando aqui, que vai estar na documentação disponível para você.
+
+23
+00:01:41.500 --> 00:01:43.540
+É só você copiar e colar também.
+
+24
+00:01:44.020 --> 00:01:48.100
+Então eu copiei aqui o comando e no caso
+
+25
+00:01:48.100 --> 00:01:57.160
+aqui do MOBA eu tenho aqui um botão a multi-paste que aí ele copia e cola na todos os comando aqui
+
+26
+00:01:57.160 --> 00:02:07.920
+em todos os terminais E aí depende da ferramenta que você tá usando aí certo então multi-paste aqui ó colei vou executar aqui beleza e já é
+
+27
+00:02:07.920 --> 00:02:16.380
+habilitou aqui esses dois módulos de kernel e agora eu vou fazer também algumas configurações
+
+28
+00:02:16.380 --> 00:02:26.300
+nos parâmetros do sisctl certo os parâmetros de sistema do Linux. Então, aqui, deixa eu limpar o terminal.
+
+29
+00:02:27.120 --> 00:02:28.560
+Eu vou colar aqui novamente.
+
+30
+00:02:29.220 --> 00:02:29.800
+E aí, beleza.
+
+31
+00:02:30.020 --> 00:02:33.360
+Na documentação vai estar melhor para você enxergar.
+
+32
+00:02:33.460 --> 00:02:36.040
+Vai ter também explicado passo a passo o que eu estou fazendo.
+
+33
+00:02:36.040 --> 00:02:42.340
+Mas aqui, basicamente, eu estou ativando a rede Bridge, certo?
+
+34
+00:02:42.520 --> 00:02:44.240
+Aqui no IP Tables.
+
+35
+00:02:50.340 --> 00:03:02.960
+a rede Bridge, certo? Aqui no IP tables, eu estou habilitando aqui também o Bridge no IP 6, certo? Aqui no IP v4 e aqui no IP v6 e aqui eu estou habilitando o encaminhamento de pacotes aqui na minha máquina, no meu sistema, certo?
+
+36
+00:03:06.060 --> 00:03:13.520
+aqui na minha máquina, no meu sistema, certo? Então eu estou criando aqui isso num arquivo de configuração e depois eu vou reiniciar aqui, eu vou utilizar o SYS CTL SYSTEM para aplicar todas
+
+37
+00:03:13.520 --> 00:03:20.880
+essas definições. Tudo isso vai estar aí no documento, certo? Então legal, executei aqui,
+
+38
+00:03:20.880 --> 00:03:26.160
+ele já aplicou e agora eu vou fazer aqui a instalação do
+
+39
+00:03:26.160 --> 00:03:28.020
+container de em si
+
+40
+00:03:28.020 --> 00:03:30.240
+um ponto muito importante aqui
+
+41
+00:03:30.240 --> 00:03:32.240
+é que a partir
+
+42
+00:03:32.240 --> 00:03:34.180
+da versão 1.26
+
+43
+00:03:34.180 --> 00:03:35.800
+do kubernetes
+
+44
+00:03:35.800 --> 00:03:38.280
+ele parou de ter suporte
+
+45
+00:03:38.280 --> 00:03:40.180
+ao CRI versão
+
+46
+00:03:40.180 --> 00:03:41.340
+alpha 2
+
+47
+00:03:41.340 --> 00:03:43.680
+a versão antes da
+
+48
+00:03:43.680 --> 00:03:52.120
+versão final do do série então agora dá 1.26 em diante você vai
+
+49
+00:03:52.120 --> 00:04:10.800
+ter que utilizar aqui a versão um na versão final ali um dos r certo e só o container de 1.6 para cima você vai conseguir fazer isso então aqui eu tenho na documentação eu tenho todos os
+
+50
+00:04:10.800 --> 00:04:18.900
+comandos para você instalar o container de do 1.6 ou o mais atual certo utilizando o repositório de
+
+51
+00:04:18.900 --> 00:04:25.680
+pacotes do próprio doc então na prática não vai mudar porque você vai pegar aqui os comandos, vai colar e está tudo certo.
+
+52
+00:04:26.160 --> 00:04:30.720
+Eu vou copiar aqui, vou colar aqui o comando e vou executar.
+
+53
+00:04:31.140 --> 00:04:47.440
+Ele vai adicionar aqui o repositório, vai fazer ali a atualização, vai instalar as dependências necessárias para você fazer aqui a instalação dos pacotes botar aqui o clã e tudo mais
+
+54
+00:04:47.440 --> 00:04:54.700
+deixa eu ver aqui deixa eu ver aqui que eu acho que eu fiz besteira era e a
+
+55
+00:04:54.700 --> 00:05:02.260
+deixa eu copiar aqui nesse outro carinha aqui também certo era aí que eu acho que
+
+56
+00:05:02.260 --> 00:05:08.760
+eu fiz besteirinha aqui ele não copiou né e não colou mas não tem
+
+57
+00:05:08.760 --> 00:05:18.820
+problema deixa eu tirar aqui Opa vamos lá ok ele tá aqui terminando deixa ele terminar tudo que
+
+58
+00:05:18.820 --> 00:05:26.780
+aí eu faço novamente vamos conferir aqui tudo certinho eu não vou cortar aqui porque eu quero que vocês vejam
+
+59
+00:05:26.780 --> 00:05:33.500
+essa essas dificuldades vamos dizer assim porque é importante vocês verem que nem tudo são flores
+
+60
+00:05:33.500 --> 00:05:41.420
+né deixa eu ver aqui o que que houve que ele não terminou vamos lá a beleza aqui vamos lá agora
+
+61
+00:05:41.420 --> 00:05:46.960
+vamos colar aqui o comando de novo belezaleza, executo E aí ele vai fazer aqui novamente
+
+62
+00:05:46.960 --> 00:05:49.560
+Deixa ele continuar aqui
+
+63
+00:05:49.560 --> 00:05:51.260
+Beleza
+
+64
+00:05:51.260 --> 00:05:54.220
+Ok
+
+65
+00:05:54.220 --> 00:05:56.580
+Beleza aqui, yes
+
+66
+00:05:56.580 --> 00:06:00.640
+Ele vai atualizar ali tudo de novo para mim
+
+67
+00:06:00.640 --> 00:06:04.080
+Vamos deixar ele fazer aqui
+
+68
+00:06:04.080 --> 00:06:08.280
+Olha lá, agora ele está fazendo aqui a instalação
+
+69
+00:06:08.280 --> 00:06:27.740
+no último, que não tinha rolado. Beleza, já reiniciou aqui.
+
+70
+00:06:28.340 --> 00:06:29.100
+Beleza.
+
+71
+00:06:29.640 --> 00:06:30.300
+Show de bola.
+
+72
+00:06:34.760 --> 00:06:34.860
+Provavelmente, no seu ambiente, se você não estiver utilizando a Digital Ocean,
+
+73
+00:06:36.940 --> 00:06:37.060
+não vai ter aqui esse mesmo comportamento.
+
+74
+00:06:40.380 --> 00:06:44.380
+Se você estiver utilizando o Azure, a AWS, muda um pouquinho. Mas, basicamente, você vai colar o comando e vai fazer aqui a instalação.
+
+75
+00:06:45.420 --> 00:06:56.260
+Certo? Legal, então executei aqui, na verdade, a adição aqui do pacote, do repositório de pacote do
+
+76
+00:06:56.260 --> 00:07:13.740
+container.g, agora eu vou instalar realmente o container.g, vamos lá, vou executar aqui. Vamos lá, beleza. Aí já até tinha feito aqui a instalação.
+
+77
+00:07:14.340 --> 00:07:27.260
+Ok. Então, agora, depois que eu tenho instalado o container.d, eu preciso fazer a configuração padrão do container.g e aí eu tenho um comando para isso também,
+
+78
+00:07:27.260 --> 00:07:34.400
+onde eu carrego aqui a configuração padrão e ele salva para mim no arquivo correto. De novo,
+
+79
+00:07:34.400 --> 00:07:40.760
+tudo isso vai estar aí na apostila para você acompanhar, beleza? Legal, ele fez aqui a
+
+80
+00:07:40.760 --> 00:07:46.780
+configuração e agora tem um ponto muito importante, eu preciso fazer duas alterações aqui de configuração e agora tem um ponto muito importante eu preciso fazer duas alterações aqui
+
+81
+00:07:46.780 --> 00:07:55.720
+de configuração no container de a primeira é que eu preciso habilitar o uso do se grupos se não
+
+82
+00:07:55.720 --> 00:08:01.700
+quando eu executar a instalação do cluster kubernetes ele vai falar que eu não tenho
+
+83
+00:08:01.700 --> 00:08:05.840
+recurso computacional para isso eu não eu não habilitar aqui o cgroups
+
+84
+00:08:05.840 --> 00:08:08.220
+ele não vai conseguir
+
+85
+00:08:08.220 --> 00:08:09.940
+fazer o gerenciamento correto
+
+86
+00:08:09.940 --> 00:08:11.580
+de recurso da máquina
+
+87
+00:08:11.580 --> 00:08:14.300
+e vai dar erro na instalação
+
+88
+00:08:14.300 --> 00:08:16.240
+então eu preciso habilitar
+
+89
+00:08:16.240 --> 00:08:18.340
+aqui o cgroups
+
+90
+00:08:18.340 --> 00:08:20.400
+em todas as minhas máquinas
+
+91
+00:08:20.400 --> 00:08:21.620
+e aí para isso
+
+92
+00:08:21.620 --> 00:08:23.380
+fiz besteira
+
+93
+00:08:23.380 --> 00:08:28.880
+para isso eu vou pegar aqui o meu comando certo que
+
+94
+00:08:28.880 --> 00:08:37.640
+nada mais faz do que simplesmente alterar aqui o arquivo de configuração do container de então
+
+95
+00:08:37.640 --> 00:08:49.860
+eu executo aqui beleza ele já fez e outro ponto também importante é alterar o repositório aqui do meu container de sandbox.
+
+96
+00:08:50.180 --> 00:08:52.200
+O que é o meu container de sandbox?
+
+97
+00:08:52.200 --> 00:09:03.640
+Toda vez que eu estou executando um pod, o Kubernetes vai inserir um container que não faz nada.
+
+98
+00:09:03.820 --> 00:09:08.760
+Ele simplesmente mantém a execução do meu pode isso fica por debaixo
+
+99
+00:09:08.760 --> 00:09:15.720
+dos panos no kubernetes quando a gente cria e os nossos podes no kubernetes então eu preciso
+
+100
+00:09:15.720 --> 00:09:26.020
+alterar aqui para ele pegar o container correto então eu vou colar aqui esse comando aqui ó, eu vou simplesmente mudar aqui o meu
+
+101
+00:09:26.020 --> 00:09:27.800
+sandbox image, que no
+
+102
+00:09:27.800 --> 00:09:30.160
+caso aqui você vê que ele usa o nome
+
+103
+00:09:30.160 --> 00:09:31.900
+pause, né, imagem chamada
+
+104
+00:09:31.900 --> 00:09:33.940
+pause, que não tem
+
+105
+00:09:33.940 --> 00:09:36.000
+objetivo nenhum, é simplesmente manter o
+
+106
+00:09:36.000 --> 00:09:37.500
+pod em execução
+
+107
+00:09:37.500 --> 00:09:39.940
+então eu vou colocar esse cara
+
+108
+00:09:39.940 --> 00:09:42.140
+aqui e vou executar
+
+109
+00:09:42.140 --> 00:09:43.920
+então é mais uma configuração
+
+110
+00:09:43.920 --> 00:09:46.040
+que eu tenho que fazer aqui no container beleza, terminei mais uma configuração que eu tenho que fazer aqui no container.g.
+
+111
+00:09:46.460 --> 00:09:47.960
+Beleza, terminei aqui
+
+112
+00:09:47.960 --> 00:09:49.920
+a configuração, agora o que
+
+113
+00:09:49.920 --> 00:09:52.220
+eu vou fazer? Vou colar aqui o comando
+
+114
+00:09:52.220 --> 00:09:53.840
+de restart do
+
+115
+00:09:53.840 --> 00:09:56.020
+container.g e aí, beleza,
+
+116
+00:09:56.160 --> 00:09:57.940
+ele aplicou aqui as configurações,
+
+117
+00:09:58.320 --> 00:10:00.140
+eu posso seguir para o próximo passo
+
+118
+00:10:00.140 --> 00:10:02.240
+que é fazer aqui a instalação
+
+119
+00:10:02.240 --> 00:10:08.280
+do kubedm, do kubelet e do kubectl mas antes eu vou fazer o seguinte eu
+
+120
+00:10:08.280 --> 00:10:26.180
+vou executar aqui o comando system opa systemctl status containerd para que para ver se está funcionando corretamente ela tá funcionando
+
+121
+00:10:26.180 --> 00:10:34.200
+então sim agora a gente pode seguir para instalação do cuba dm do cublet e do clube ctr
+

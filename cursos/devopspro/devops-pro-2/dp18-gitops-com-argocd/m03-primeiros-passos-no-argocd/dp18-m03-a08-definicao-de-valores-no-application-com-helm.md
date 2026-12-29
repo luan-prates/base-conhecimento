@@ -1,0 +1,59 @@
+---
+tipo: aula
+curso: "DevOps Pro 2.0"
+disciplina: "GitOps com ArgoCD"
+modulo: "Primeiros passos no ArgoCD"
+aula: 8
+titulo: "Definição de valores no Application com Helm"
+duracao: "14:37"
+status: transcrita
+conteudo_id: 1074
+video_id: "d664ab23-086c-4f12-b83d-4dc055989fe1"
+temas: []
+---
+
+# Definição de valores no Application com Helm
+
+[DevOps Pro 2.0](../../00-devops-pro-2.md) › [GitOps com ArgoCD](../dp18-gitops-com-argocd.md) › [Primeiros passos no ArgoCD](dp18-m03-primeiros-passos-no-argocd.md)
+
+← [Application com Helm](../m03-primeiros-passos-no-argocd/dp18-m03-a07-application-com-helm.md) · [Application com Kustomize](../m03-primeiros-passos-no-argocd/dp18-m03-a09-application-com-kustomize.md) →
+
+## Transcrição
+
+**[00:00]** Bom, então agora vamos ver como parametrizar aqui a configuração da criação da nossa release aqui com o Helm e a application no Argo CD. Por padrão, no Helm eu tenho duas formas de definir esses valores basicamente. Eu posso passar aqui pelo comando 7 direto na hora de criar minha release, ou passando o arquivo de valores, passando aqui o arquivo de definição desses valores do meu chart e combinando ali para a minha release. No caso aqui, eu vou mostrar para você como fazer das duas formas, utilizando o set de parâmetros e também aqui criando o values primeiro vamos fazer com o setup direto pelo parameters como se eu tivesse executando o set no no realme install para isso eu vou vir aqui direto no meu Helm, aqui na configuração do Helm, na application, e eu vou adicionar aqui o parameters, para adicionar os meus parâmetros.
+
+**[01:13]** E aqui eu vou trabalhar definindo o nome do parâmetro e o valor. Como é que eu faço para saber esse nome e esses valores? eu faço para saber esse nome e esses valores é aqui no caso na o copilot já mandou um spoiler mas vamos ver como é que eu faço para ver melhor eu posso ver aqui na documentação do meu chat e verificar aqui no velho esquema então eu consigo ver aqui todos os valores que eu posso trabalhar e definir ali corretamente o que eu preciso. No caso, eu vou botar aqui o type do meu service. Então, por exemplo, aqui eu tenho o service type para definir como eu vou expor ali o meu Prometheus.
+
+**[02:00]** Se eu vou utilizar um service cluster IP, um load balancer, um load port. Prometheus, né? Se eu vou utilizar um service cluster IP, um load balancer, um node port. No caso, agora, a gente está utilizando aqui, ó, um service do tipo, não está aqui, mas um service do tipo cluster IP, que ele está internamente. Deixa eu mostrar aqui, ó, que fica melhor. Aqui, ó, o meu Prometheus server, aqui, ó, eu estou utilizando o service do tipo Cluster IP. Eu vou mudar esse cara para o Load Balancer, para a gente poder trabalhar aqui com o IP externo e poder acessar diretamente. Se você estiver rodando no ambiente local, você pode criar Node Port sem problema nenhum. É só para você ver como alterar aqui os parâmetros. Então, aqui, ó, eu tenho o service type e ele mostra aqui, ó, eu posso pegar aqui, ó, e clicar com o botão direito, ou melhor, pegar aqui, ó, e copiar aqui, ó, o meu caminho.
+
+**[02:59]** E aí, deixa eu botar aqui, ó, se eu colar, ó, eu já tenho o nome certinho com a estrutura. E aí eu posso colocar aqui. Name. Beleza. Definir aqui esse valor. Ou melhor, o nome do parâmetro. E aí eu posso botar aqui. Value. No caso aqui, eu boto Load Balancer. Certo? Dessa forma aqui. E aí, agora, o que ele vai fazer? Ele vai pegar esse valor aqui e vai aplicar no meu deploy, aqui na minha application. E aí, beleza, vamos fazer aqui e ver esse cara funcionando, ó, posso tirar aqui agora, aplico aqui novamente ele vai alterar ó lá, beleza e aí eu venho aqui ó lá, já dá um out of sync, eu posso sincronizar e aí ó, ele vai sincronizar aqui pra mim, ó, já tá sincronizar e aí ele vai sincronizar aqui para mim.
+
+**[04:08]** Já está sincronizando, já foi. Se eu vir aqui agora, cadê, cadê? Olha lá, ele tem agora o acesso aqui externo. Posso copiar aqui e aí eu coloco. Vamos ver. Ele tem que acessarar o meu Prometheus. Consegui acessar o Prometheus. Então essa é a primeira forma de parametrizar o meu chart aqui com a application baseada no Helm. Eu posso também utilizar o arquivo values. Na verdade, eu posso definir o values aqui diretamente na application. Mas eu não gosto dessa estratégia, definir tudo aqui na application. Ainda mais quando a gente trabalha com values, que é um arquivo em YAML e tudo mais.
+
+**[04:57]** Casos assim de setar um valor específico com um parameter, beleza, funciona. Agora o values é uma configuração mais detalhada, você tem mais parâmetros que você pode adicionar. E faz sentido você colocar o Values do seu chart aqui no caso, em um repositório. Porque aí a equipe responsável pela configuração e criação desse serviço, dessa ferramenta, dessa aplicação, pode configurar lá direto e aproveitar todo o fluxo de aprovação, histórico e tudo mais que a gente sabe que são os benefícios do GitOps. Então, o Values diretamente aqui na Application, eu não recomendo. Ah, eu poderia colocar o fluxo aqui direto de aprovação na application?
+
+**[05:46]** Sim, mas são coisas separadas, a criação da application é uma coisa, a configuração da aplicação é outra, então assim, eu gosto de colocar em repositórios diferentes e não colocar o values aqui. Então eu vou mostrar para você dessa forma. A gente vai fazer o seguinte, eu vou utilizar aqui, só para simplificar, eu vou utilizar aqui o mesmo repositório que a gente está utilizando para a aplicação. Mas aí eu vou fazer o seguinte, eu vou criar um outro diretório aqui chamado prometeus. E aí, aqui eu vou criar o values.yaml. E aqui, eu vou basicamente pegar aqui o mesmo valor, tá? Pegar aqui o mesmo parâmetro que a gente usou aqui, tá?
+
+**[06:31]** Para ficar mais fácil. E vou alterar lá no repositório. Vou botar aqui no meu Values. Vou botar aqui o server. E aí eu vou inventar aqui corretamente, né? Claro, para ele reconhecer, e aí aqui o type eu coloco load balancer. E só pra você ver que ele vai realmente ter essa alteração, eu vou fazer o seguinte, eu vou tirar esse carinha aqui de novo, certo? Vou aplicar ele aqui, alterar aqui de novo, beleza beleza e aí vamos ver aqui aqui no meu no meu argo cd a lá beleza deixa eu sincronizar ele vai remover esse serve se ele vai tirar lá o acesso externo e a gente agora vai trabalhar com velhos repositório. Vou pegar aqui, já vou subir aqui, vou botar setup do prometheus, certo?
+
+**[07:33]** E vou subir esse carinha. Um commit, um push, beleza? Já está aqui no meu repositório, se eu atualizar, beleza? Já está aqui, e aí agora eu vou fazer o seguinte. Nessa minha application, nessa minha definição aqui de application com o Helm, utilizando aqui para criar o Prometheus, agora eu vou ter uma alteração importante. Ao invés de eu ter aqui um source apenas, ter é uma fonte apenas de informação que é no caso aqui o realmente eu vou ter duas como assim deixa eu combinar aqui para você deixa eu mostrar aqui para ficar melhor o entendimento vou remover aqui que que vai acontecer essa minha application O que vai acontecer?
+
+**[08:23]** Essa minha application, ela vai ter aqui como source a parte do realme, que vai ser aqui o meu chart, onde eu tenho o meu repositório e o chart, e eu vou ter aqui também agora o values.yaml, que vai estar em outro lugar, que vai estar lá no meu repositório no GitHub. Então, eu tenho que pegar agora de dois lugares e combinar para poder fazer aqui o deploy, para poder fazer aqui a criação da minha aplicação. Então, aqui, o que vai acontecer? Eu não vou utilizar mais o source, eu vou utilizar aqui o sources. E aí, agora, isso aqui, ele vai...
+
+**[09:10]** Essas informações vão passar a ser agora uma lista. Certo? Dessa forma aqui. Pô, Fabrício, mas é tão simples quanto isso? É tão simples quanto isso. Eu vou colocar aqui exatamente dessa forma. E agora, o que eu vou fazer? Eu vou criar, tá, mais uma base de informação, mais uma base de dados. Eu vou criar aqui mais um source, certo? Mais uma fonte. Eu vou copiar essa estrutura aqui, tá, inicial. Eu vou só copiar, na verdade, o repo URL. Vou vir aqui, repo URL. Vou colocar o URL do meu repositório. Cadê o meu repositório? Cadê? Cadê? Ah, tá aqui.
+
+**[09:58]** Vou pegar aqui o meu repositório, https, e vou colar ele aqui. Ok? Dessa forma aqui beleza e aí eu vou vir aqui e vou adicionar também o target revision na vou botar aqui o red em que no caso aqui eu tô trabalhando com repositório git poderia até ter copiado? Então, você já percebe que o target revision aqui é a versão do chart e aqui, no caso, é a branch ou o commit que eu vou utilizar. No caso, o head eu estou utilizando aqui na última versão, certo? Legal, acabou? Não. Esse carinha aqui, essa fonte de dados, eu tenho que colocar um nome nela.
+
+**[10:48]** Eu vou botar aqui um ref e vou nomear esse cara de values, porque a referência dessa fonte de dados aqui vão ser os meus values, vão ser os valores que eu vou combinar aqui com o meu chart. E aí aqui na configuração do realmente eu preciso adicionar aqui o vários é Files na os meus arquivos de configuração do do chat onde eu vou botar os meus valores de configuração do meu chat. E aí aqui, o que eu vou fazer? Eu vou pegar o values, dizendo aqui, esse cara, ele vai pegar desse source aqui, e aí por isso que é importante botar o dólar para referenciar, e aí eu vou colocar o caminho do arquivo lá no repositório.
+
+**[11:41]** Eu tenho que pegar aqui o caminho correto aqui desse cara. E aí eu posso copiar aqui o caminho relativo, certinho, e aí eu coloco dessa forma aqui. E aí ele já vai interpretar que ele precisa pegar esse values. Aí você, pelo padrão aqui, pelo padrão de nomenclatura e a estrutura, você vê que eu posso ter vários values. Posso colocar aqui vários e combinar que ele vai utilizar como base de criação. Beleza? E aí, ok. Está dando aqui algum erro, deixa eu ver o que houve. No caso aqui, ele está falando sobre o sources. Beleza. Bom, vamos lá. Vamos executar esse cara aqui deixa eu conferir tá tudo certo bom vamos conferir vamos executar esse cara cubi CTR apply menos f app prometeu executo e ela configurou então beleza aqui ó ele mostrou esse erro aqui no spec, mas está tudo certo.
+
+**[12:48]** E aqui, eu tenho aqui a referência dos valores. Então, beleza. Agora, eu vou voltar aqui para o Argo e vou fazer aqui um refresh, certo? Ele vai mostrar aqui, out of sync de novo, beleza? E vou fazer aqui o sync do meu ambiente. Deixa eu botar aqui. Ah, aqui no caso eu tenho que selecionar, né? Vou botar aqui os dois, né? Sync, beleza? E aí ele vai aplicar agora com os values. Um ponto importante aqui, tá? Beleza? E aí ele vai aplicar agora com os values. Um ponto importante aqui, tá? Esse recurso aqui, ele é um recurso em fase beta. Então, pode ser que tenha alguma alteração futura.
+
+**[13:38]** Se tiver, eu vou colocar aqui, eu vou atualizar. E por mais que você possa utilizar vários repositórios aqui, não abusa disso. Inclusive a gente vai ver depois outras práticas que vão facilitar aqui também essas configurações mais complexas, como o app of apps. Então, assim, toma cuidado na hora de fazer essa configuração. Mas também eu acredito que seja melhor do que simplesmente colocar o values direto no repositório, certo? Então eu venho aqui, atualizo aqui, deixa eu dar um refresh, deixa eu ver aqui se ele vai atualizar, já atualizou, se eu olhar aqui agora, eu tenho aqui o meu service e funcionando de boa. Olha lá, já está sendo acessado.
+
+**[14:28]** Então, essa é a forma de trabalhar com applications utilizando o Helm. Então, agora, vamos ver como trabalhar com o Customize.
+
+---
+
+← [Application com Helm](../m03-primeiros-passos-no-argocd/dp18-m03-a07-application-com-helm.md) · [Application com Kustomize](../m03-primeiros-passos-no-argocd/dp18-m03-a09-application-com-kustomize.md) →

@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.940
+Vamos começar aqui por CPU.
+
+2
+00:00:02.120 --> 00:00:06.520
+Por padrão, se eu executar um container ou vários containers no meu ambiente,
+
+3
+00:00:06.940 --> 00:00:11.100
+ele vai ter acesso a todas as CPUs da minha máquina, do meu ambiente.
+
+4
+00:00:11.240 --> 00:00:16.040
+Ou seja, se eu criar vários containers, vai acessar ali todo o recurso de processamento
+
+5
+00:00:16.040 --> 00:00:19.840
+do meu notebook, do meu servidor, do meu desktop, enfim.
+
+6
+00:00:20.360 --> 00:00:25.140
+Então a gente tem que começar pensando em como limitar a CPU para cada container.
+
+7
+00:00:25.260 --> 00:00:32.700
+Mas antes, você tem que entender como funciona a distribuição de CPU em processos.
+
+8
+00:00:32.820 --> 00:00:37.620
+Isso é um conceito que a gente vê lá quando a gente estuda sistemas operacionais,
+
+9
+00:00:37.920 --> 00:00:40.580
+aquele livro maravilhoso do Tannenbaum e tal.
+
+10
+00:00:40.920 --> 00:00:44.300
+Então, eu vou revisar aqui um pouquinho com você esse conceito,
+
+11
+00:00:44.460 --> 00:00:50.260
+porque é muito importante, se você desenvolve software se você cuida de sistemas e não
+
+12
+00:00:50.260 --> 00:00:55.600
+sabe como funciona essa distribuição de cpu entre os processos
+
+13
+00:00:55.600 --> 00:00:59.260
+cara isso pode fazer toda a diferença para você se diferenciar como
+
+14
+00:00:59.260 --> 00:01:05.540
+profissional que sabe utilizar os recursos corretamente de um software. Então, vamos compartilhar aqui.
+
+15
+00:01:06.360 --> 00:01:10.800
+E eu tenho um componente dentro do meu sistema operacional
+
+16
+00:01:10.800 --> 00:01:19.000
+que é responsável por pegar um processo e permitir que ele utilize recursos de CPU,
+
+17
+00:01:19.140 --> 00:01:20.280
+recurso computacional.
+
+18
+00:01:20.640 --> 00:01:22.740
+E esse cara é o scheduler.
+
+19
+00:01:22.740 --> 00:01:26.720
+Ele é um processo do sistema operacional que vai fazer
+
+20
+00:01:26.720 --> 00:01:32.960
+esse gerenciamento certo mas antes eu vou levar aqui em consideração o seguinte eu vou pensar
+
+21
+00:01:32.960 --> 00:01:40.880
+aqui primeiro no ambiente que eu só tenho uma CPU só tem uma máquina melhor só tem um processador
+
+22
+00:01:40.880 --> 00:01:48.160
+aqui ele só tem um core e é isso que eu tenho tá eu não tenho aí é múltiplos cores nada
+
+23
+00:01:48.160 --> 00:01:56.500
+disso eu tenho só uma CPU aqui no meu ambiente tá nada mais que isso e eu ao mesmo tempo eu tenho
+
+24
+00:01:56.500 --> 00:02:06.900
+vários processos né eu tenho aqui processo eu vou botar aqui proc 1, e aí eu tenho aqui também PROC 2, e por aí vai.
+
+25
+00:02:07.040 --> 00:02:27.220
+Esses caras, eles vão ficar aqui numa fila, para utilizarem recursos de CPU e processar as instruções de código que eles têm para processar, né? Porque, afinal, cada um deles tem ali as suas instruções para serem processadas
+
+26
+00:02:27.220 --> 00:02:30.000
+e eles precisam de CPU para isso.
+
+27
+00:02:30.300 --> 00:02:32.820
+E quem vai fazer esse gerenciamento,
+
+28
+00:02:32.940 --> 00:02:36.680
+de quem vai utilizar o recurso de CPU naquele momento,
+
+29
+00:02:37.080 --> 00:02:40.320
+é o cara chamado aqui Scheduler, certo?
+
+30
+00:02:40.840 --> 00:02:43.680
+E esse carinha, se não me engano é um L só,
+
+31
+00:02:43.680 --> 00:03:09.840
+mas esse carinha, se não me engano é um L só, mas esse carinha ele vai pegar o processo e vai colocar ali para ele momentaneamente utilizar que a gente chama de Quantum. Esse período, um quantum
+
+32
+00:03:09.840 --> 00:03:25.680
+é o tempo em que um processo utiliza o recurso de CPU. E aí, cara, a gente tem diversos algoritmos, diversas formas de distribuir esse processo aqui na CPU, certo?
+
+33
+00:03:25.900 --> 00:03:31.860
+Hoje, o Linux utiliza um algoritmo que é chamado de
+
+34
+00:03:31.860 --> 00:03:40.080
+Computele Fair Scheduler, certo?
+
+35
+00:03:40.480 --> 00:03:41.540
+O que é esse cara?
+
+36
+00:03:41.680 --> 00:03:48.120
+Aqui, traduzindo, é Scheduler completamente justo, agendamento completamente justo.
+
+37
+00:03:48.120 --> 00:03:58.020
+Então, o que ele faz aqui nesse algoritmo? Ele tenta equilibrar de uma maneira justa o uso de CPU para cada processo.
+
+38
+00:03:58.480 --> 00:04:05.620
+E aí, o que vai acontecer aqui? Baseado no peso daquele processo na importância que ele
+
+39
+00:04:05.620 --> 00:04:11.500
+processo tempo sistema e também a quantidade de tempo que ele precisa para
+
+40
+00:04:11.500 --> 00:04:18.960
+executar a instrução o esquerdula ele vai eleger aí quem vai consumir aqui a
+
+41
+00:04:18.960 --> 00:04:28.160
+cpu e é claro cada um vai ter ali um tempoado, um quanto de tempo, para poder utilizar esse recurso de CPU.
+
+42
+00:04:28.620 --> 00:04:31.500
+Ah, mas aqui, por exemplo, o processo 1,
+
+43
+00:04:31.820 --> 00:04:35.980
+ele precisa de, sei lá, dois ciclos para resolver a instrução.
+
+44
+00:04:36.140 --> 00:04:39.640
+E ele só tem direito a um ciclo nesse momento.
+
+45
+00:04:39.740 --> 00:04:40.560
+O que vai acontecer?
+
+46
+00:04:41.020 --> 00:04:44.300
+Ele vai utilizar um ciclo, vai processar a informação.
+
+47
+00:04:44.300 --> 00:04:45.280
+Quando terminar esse período, ele vai processar a informação, quando terminar
+
+48
+00:04:45.280 --> 00:04:50.740
+esse período ele vai voltar para a memória, vai guardar o ponto de parada
+
+49
+00:04:50.740 --> 00:04:57.640
+dele de processamento e aí o processamento, o recurso de CPU, ele vai
+
+50
+00:04:57.640 --> 00:05:07.860
+para o processo seguinte. Se você reparar, esse processo aqui né essa troca de processos que vão utilizar o recurso
+
+51
+00:05:07.860 --> 00:05:16.560
+de cpu elas não acontecem paralelamente elas vão acontecendo sequencialmente então o consumo de
+
+52
+00:05:16.560 --> 00:05:28.380
+cpu é feito de forma concorrente eu tenho concorrência na hora de utilizar o meu recurso aqui de CPU. Faltou aqui até o acento.
+
+53
+00:05:29.280 --> 00:05:32.580
+Mas esse processo, essa troca de processo
+
+54
+00:05:32.580 --> 00:05:36.420
+de recursos computacionais que cada processo vai utilizar naquele momento
+
+55
+00:05:36.420 --> 00:05:40.580
+acontece tão rápido que parece pra gente que
+
+56
+00:05:40.580 --> 00:05:44.700
+tudo está acontecendo ao mesmo tempo, que está tudo acontecendo
+
+57
+00:05:44.700 --> 00:05:46.040
+de forma paralela.
+
+58
+00:05:46.500 --> 00:05:55.440
+E só vai realmente, de fato, acontecer de forma paralela quando eu tenho mais de uma CPU ou mais de um core.
+
+59
+00:05:55.680 --> 00:06:02.420
+Então, por isso que há máquinas que possuem um número maior de núcleos, de cores,
+
+60
+00:06:02.740 --> 00:06:07.740
+ele consegue ter um desempenho maior às vezes até com menos poder
+
+61
+00:06:07.740 --> 00:06:16.080
+de processamento em cada cor porque tem consegue paralelizar ele consegue pegar aqui dois processos
+
+62
+00:06:16.080 --> 00:06:27.280
+ao invés de um e colocar ali para utilizar o recurso computacional e processar aqui as informações certo então o peso ea
+
+63
+00:06:27.280 --> 00:06:32.940
+prioridade é aqui de cada processo conta na hora de eleger o processo que vai
+
+64
+00:06:32.940 --> 00:06:38.540
+utilizar o recurso de cpu e eu tenho também o período de cada ciclo que no
+
+65
+00:06:38.540 --> 00:06:46.760
+caso vai ser aqui o quanto e no doc a gente consegue gerenciar tanto o peso a quantidade de
+
+66
+00:06:46.760 --> 00:06:53.720
+tempo que cada processo vai ter ali pra utilizar um processador o ciclo e aí com
+
+67
+00:06:53.720 --> 00:07:00.220
+isso eu consigo limitar recursos de cpu de cada container e isso é claro é feito
+
+68
+00:07:00.220 --> 00:07:05.380
+por debaixo dos panos pelos e grupos que, que é o que a gente viu lá atrás,
+
+69
+00:07:05.460 --> 00:07:09.900
+quando a gente começou a entender esse lance de container, namespace, cgroups,
+
+70
+00:07:10.100 --> 00:07:13.360
+tudo isso por debaixo dos panos acontece no cgroups.
+
+71
+00:07:13.460 --> 00:07:19.680
+Mas é claro que o Docker cria uma camada de abstração e facilita a configuração.
+
+72
+00:07:19.860 --> 00:07:22.160
+E a gente vai ver como fazer isso agora.
+

@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.790
+Bom, então agora que você entendeu mais sobre observabilidade e sobre métricas, vamos finalmente falar aqui sobre ferramentas. Porque afinal de contas, nós precisamos delas para conseguir implementar esses conceitos. E quando a gente fala em monitoramento, quando a gente fala em coleta de métricas, tem várias soluções no mercado. Datadog, NewHack, Dynatrace,
+
+2
+00:00:24.790 --> 00:00:50.570
+tem diversas opções que você pode utilizar, mas é claro que nós vamos falar aqui sobre o Prometheus. E com essa cara do Prometheus, por que o Prometheus ficou tão famoso e ele é tão utilizado hoje em dia? Primeiro, o Prometheus foi criado em 2015 pela SoundCloud, então é um projeto que tem mais ou
+
+3
+00:00:50.570 --> 00:01:17.450
+mais ou menos, tem dez anos de existência. E ele é um projeto open source criado pela SoundCloud. E a SoundCloud, depois que ela criou esse projeto, abriu o código, ela doou esse projeto para a CNCF, a Cloud Native Computing Foundation, a fundação que cuida de projetos open source voltados para a cloud que está abaixo da Linux Foundation.
+
+4
+00:01:17.450 --> 00:01:33.590
+Então, é um projeto que tem aí seus 10 anos, extremamente maduro, Open Source, que está ali sendo cuidado pela CNCF e que é padrão quando se utiliza com o Kubernetes, é uma das melhores ferramentas
+
+5
+00:01:33.590 --> 00:01:52.590
+para se utilizar junto com o Kubernetes, porque ele foi desenvolvido ali para fazer parte desse ecossistema. Então, por isso que quando a gente fala em métrica, quando a gente fala em métricas com Kubernetes ou com aplicações em cloud, ele é um dos mais conhecidos, ele é um dos mais utilizados.
+
+6
+00:01:52.590 --> 00:02:07.590
+Mas é só por conta disso? Não. O Prometheus tem a vantagem também de ser uma solução completa e independente. O que significa isso? Significa que com o Prometheus você vai ter tudo que é necessário para coletar
+
+7
+00:02:07.590 --> 00:02:25.330
+coletar as métricas e monitorar a sua aplicação e o seu ambiente. Você não precisa de mais nada. Então ele tem ali o seu banco de dados para armazenar as métricas. Ele tem a solução de coleta de métricas para consultar as métricas e também para fazer a visualização.
+
+8
+00:02:25.330 --> 00:02:51.680
+visualização nem tanto, porque a visualização dele não é das melhores, mas você pode utilizar também. E além disso aí também tem solução para envio de alertas e gestão de notificação. Então percebe que com o Prometheus você consegue coletar as métricas, você consegue armazenar essas métricas, você consegue visualizar e também criar as notificações tudo numa única solução. Então cara,
+
+9
+00:02:51.680 --> 00:03:18.450
+Essa é uma das vantagens também quando você está trabalhando com o Prometheus. E o Prometheus tem o seu Time Series Database, como eu disse, tem a sua solução de armazenamento, mas você pode utilizar ele conectado com outras soluções também. Mas como é que funciona o Prometheus? Vamos entender a arquitetura do Prometheus. O primeiro componente, que é o mais importante, é o Prometheus Server. No Prometheus Server eu vou ter os principais elementos.
+
+10
+00:03:18.450 --> 00:03:46.040
+Stories, onde eu vou ter o Time Series Database, a parte de consulta, ou melhor, de coleta dessas métricas da aplicação, do meu ambiente, da infraestrutura, e também vou ter a solução de consulta das métricas, para fazer a query, montar os comandos, a consulta dessas métricas. E, é claro, eu vou ter também o terminal web para poder visualizar isso tudo, configuração e tudo mais.
+
+11
+00:03:46.040 --> 00:04:05.330
+Então o Prometheus Server vai ser esse core. E como é feita a coleta dessas métricas? A coleta das métricas é feita utilizando um pool model, ou seja, um modelo baseado em pool, baseado em coleta ativa das métricas. Como assim Fabrício?
+
+12
+00:04:05.330 --> 00:04:25.170
+Digamos que eu tenho lá a minha aplicação. A minha aplicação vai ter as métricas dela, quantidade de acesso, consumo de CPU e tudo mais. E como é que funciona esse pool model? A coleta dessas métricas da aplicação é feita pelo Prometheus em indo lá e coletando essas métricas.
+
+13
+00:04:25.170 --> 00:04:47.180
+o model, o Prometheus é que vai fazer ali a coleta, por isso que é uma visão ativa em relação ao Prometheus e passiva em relação à aplicação, porque a aplicação ela não vai enviar essas métricas pro Prometheus, ela vai disponibilizar um endpoint, o endereço, onde o Prometheus ele vai lá
+
+14
+00:04:47.180 --> 00:05:14.140
+e faz a requisição coletando essas métricas. É claro que você tem um formato padronizado, tem um padrão que é implementado para fazer a coleta dessas métricas, que a gente vai ver aqui também, mas que você consegue implementar em qualquer tipo de aplicação. O importante é que você entenda que a coleta dessas métricas é feita do Prometheus para a aplicação, ele que vai lá coletar.
+
+15
+00:05:14.140 --> 00:05:43.130
+por isso o model. Nós chamamos esse processo de coleta de métrica de scrap. Então, o Prometheus vai lá e faz o scrap das métricas. E nós chamamos também esse ZendPoint que ele vai coletar de jobs. Então, cada aplicação vai ser feita ali um scrap em cada job. Funciona basicamente dessa forma. Como eu disse, para implementar tem diversas bibliotecas e eu vou mostrar aqui.
+
+16
+00:05:43.130 --> 00:06:02.000
+Mas é só das minhas aplicações que eu vou fazer as coletas? Não. Eu posso coletar também de soluções como o Prometheus. O próprio Prometheus vai ter os endpoints. Eu posso ter também do Kubernetes. O Kubernetes também fornece esses endpoints para eu poder fazer
+
+17
+00:06:02.000 --> 00:06:17.000
+a coleta, eu tenho soluções como o Grafana, que eu também posso coletar ali, então não é necessariamente só da aplicação, você pode coletar também de outros serviços. Agora, tem serviços que não implementam esse isent point.
+
+18
+00:06:17.000 --> 00:06:34.940
+Por exemplo, o Jenkins não tem esse endpoint, mas QL, Postgre, MongoDB e por aí vai. Eles não implementam esses endpoints para que o Prometheus colete as métricas. Quer dizer que eu não vou coletar as métricas desse tipo de solução?
+
+19
+00:06:34.940 --> 00:06:53.100
+Não, você pode fazer isso, mas você precisa de um outro elemento da arquitetura do Prometheus que é o exporter. O exporter ele nada mais é do que um processo que vai coletar as métricas dessas ferramentas, dessas soluções que não implementam esse
+
+20
+00:06:53.100 --> 00:07:20.920
+endpoint, esse formato de métrica do Prometheus vai coletar as métricas e vai disponibilizar para o Prometheus. Então esse processo vai coletar frequentemente as métricas das aplicações ou das soluções que não implementam esse endpoint e vai disponibilizar um endpoint com todas as informações de métricas para o Prometheus coletar. Então ele fica ali como um intermediário, certo? Agora, um ponto muito importante.
+
+21
+00:07:20.920 --> 00:07:38.360
+Eu tenho aqui aplicações fornecendo um endpoint, eu tenho ali ferramentas que também fazem isso e os exportes. Só que esses processos e essas ferramentas, elas são executadas continuamente. Uma aplicação web, um banco de dados, coisas desse tipo.
+
+22
+00:07:38.360 --> 00:07:58.020
+E para aplicações de curta duração, como por exemplo, um processo em batch, um worker que está ali processando dados numa fila, como é que eu faço? Eu vou ter esse processo sendo executado por um período muito curto, porque o meteoros pode não ter tempo para pegar essas métricas.
+
+23
+00:07:58.020 --> 00:08:14.050
+Pra isso, você também tem um outro elemento da arquitetura do Prometheus, que é o Push Gateway. O Push Gateway, ele entra como um intermediário aqui entre esses processos de pouca duração com o Prometheus. E aí, inverte aqui um pouco.
+
+24
+00:08:14.050 --> 00:08:38.400
+a aplicação vai enviar as métricas para o PostGateway, então a aplicação vai ativamente mandar as métricas e o Prometheus vai pegar essas métricas do PostGateway. Então o PostGateway fica como um intermediário, fazendo um meio de campo desse armazenamento de métrica. Então os processos de curta duração enviam para o PostGateway,
+
+25
+00:08:38.400 --> 00:08:56.130
+e o PostGatory fornece depois pro Prometheus, tendo ali tempo suficiente pra poder coletar essas métricas, beleza? Então, eu tenho os meus jobs das aplicações, das ferramentas, eu tenho o exporter, tenho o PostGatory, mas tem um outro detalhe muito importante.
+
+26
+00:08:56.130 --> 00:09:24.550
+Principalmente quando a gente fala em aplicações de cloud, arquiteturas baseadas em microserviços, onde eu preciso ter uma escalabilidade, eu preciso ter uma elasticidade em relação à escala das minhas aplicações, muito rápida e muito dinâmica. Então, eu vou ter ali um microserviço sendo executado com, sei lá, 10 réplicas nesse momento, depois, por uma demanda, eu tenho 20,
+
+27
+00:09:24.550 --> 00:09:44.040
+depois eu tenho 30, depois eu volto para 5 e por aí vai. Como é que eu faço para o Prometheus saber aonde ele vai coletar essas métricas? Já que eu tenho essa escalabilidade, eu tenho essa elasticidade muito dinâmica. O Prometheus, nesses cenários, ele tem recursos de Service Discovery.
+
+28
+00:09:44.040 --> 00:10:10.100
+onde ele vai ter a configuração de como coletar os endpoints, e aí ele tem Service Discovery para Kubernetes, para console, até arquivo texto você pode definir também. E aí, baseado nesse elemento de Service Discovery, o Prometheus vai saber exatamente onde coletar as métricas. Ele vai saber exatamente o endereço de cada réplica para poder fazer essa coleta.
+
+29
+00:10:10.100 --> 00:10:32.000
+Então, o Prometheus não funciona em cenários de grande escala, quando tem ali escalabilidade dinâmica de aplicações? Sim, ele tem esse suporte, funciona muito bem e já tem tudo isso feito de forma nativa. A gente vai ver como fazer isso na prática aqui com o Prometheus nos próximos capítulos.
+
+30
+00:10:32.000 --> 00:10:49.350
+Então, toda a parte de coleta de dados, a gente resolve dessa forma, com os jobs, podendo fazer a configuração estática, com os exporters, também com o push gateway e também com os services discoveries.
+
+31
+00:10:49.350 --> 00:11:15.320
+Agora, visualização. Eu já peguei aqui as métricas, como é que eu faço para visualizar isso? E aí, entra um ponto muito importante. O Prometheus, ele tem aí uma linguagem própria para a consulta dessas métricas, que é o PromQL. Então, você vai sempre utilizar o PromQL para fazer as consultas de métricas no Prometheus. Pô, Fabrício, eu vou ter que aprender uma nova linguagem de consulta, um novo SQL?
+
+32
+00:11:15.320 --> 00:11:30.320
+mais ou menos, mas sim, ele é uma linguagem diferente e que é utilizada no Prometheus, mas não é complexo, você vai ver comigo aqui como fazer e com o tempo você vai ver que é bem simples de montar as suas consultas.
+
+33
+00:11:30.320 --> 00:11:59.020
+o Prometheus é padrão de mercado, cara, é um conhecimento que você vai ter que ter. E aí, com o Promcary, você pode consultar essas informações de diversas formas diferentes. A mais simples é pelo painel web do Prometheus, a interface que ele tem lá para você consultar esses dados. A segunda forma é via API, onde você consegue chamar uma API REST, passando ali o Promcary e ele vai te dar o resultado.
+
+34
+00:11:59.020 --> 00:12:28.740
+E aí, com isso, é claro que você vai ter também ferramentas de terceiros, como, por exemplo, o Grafana, que dá suporte ao Prometheus, e aí você não consegue só consultar as métricas, você consegue consultar as métricas, você consegue montar dashboards irados, inclusive, a melhor forma de você consultar as métricas do seu Prometheus, utilizando o Grafana, porque aí você consegue exibir de uma forma muito mais amigável e profissional para a sua equipe, certo? Então tem essas três formas,
+
+35
+00:12:28.740 --> 00:12:50.700
+E, por último, mas não menos importante, é a parte de notificação. Como eu disse, o Prometheus não só coleta as métricas, armazena e torna possível você consultar, mas ele também tem notificações, alertas para avisar caso esteja acontecendo algo fora do normal. E aí, para isso, você tem o Alert Manager.
+
+36
+00:12:50.700 --> 00:13:08.570
+que é um componente da arquitetura do Prometheus que vai gerenciar o recebimento dos alertas e também os envios de notificação. Tudo isso a gente vai ver aqui no curso, mas é importante você entender esses componentes. Então eu tenho o Prometheus Server,
+
+37
+00:13:08.570 --> 00:13:36.820
+Eu tenho ali os endpoints, que ele vai fazer a coleta de métricas, que são os jobs. Tenho os exporters, para coletar as métricas em ferramentas que não dão suporte ao Prometheus. Eu tenho o Push Gateway, para processos de curta duração. Tenho o Service Discovery, quando eu tenho uma elasticidade, uma escalabilidade dinâmica. E para consulta, eu tenho como consultar via interface web, API ou ferramenta de terceiro, utilizando o Promcary.
+
+38
+00:13:36.820 --> 00:13:55.700
+e para notificações e disparo de alertas, o Alert Manager. Esses são os componentes que formam a arquitetura do Prometheus. Então agora, nós vamos para o próximo capítulo, onde eu vou mostrar para você como fazer a instalação do Prometheus e ver melhor todos esses componentes funcionando.
+

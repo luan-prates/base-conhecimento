@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.920
+Bom, a gente está aqui trabalhando com as applications no Argo CD.
+
+2
+00:00:05.440 --> 00:00:08.940
+Aqui no caso eu tenho o Review de Filmes, eu tenho aqui o WebColor,
+
+3
+00:00:09.500 --> 00:00:11.300
+mas tem um detalhe muito importante.
+
+4
+00:00:11.300 --> 00:00:16.460
+Se eu entrar aqui na minha application e entrar aqui em Details
+
+5
+00:00:16.460 --> 00:00:23.860
+e verificar aqui o meu repositório, você vai ver que esse repositório,
+
+6
+00:00:25.400 --> 00:00:25.740
+Você vai ver que esse repositório, deixa eu entrar aqui,
+
+7
+00:00:31.220 --> 00:00:36.220
+esse repositório é um repositório público. E todos os que a gente utilizou aqui até agora também são públicos.
+
+8
+00:00:37.140 --> 00:00:40.460
+Ou seja, qualquer pessoa pode acessar.
+
+9
+00:00:41.140 --> 00:00:48.220
+E no dia a dia, na nossa empresa e até nos nossos projetos pessoais, a gente não trabalha dessa forma.
+
+10
+00:00:48.580 --> 00:01:05.140
+O correto é você ter um repositório privado com credenciais de acesso para você poder codificar e fazer a evolução do projeto, as alterações, criar novas features e tudo mais.
+
+11
+00:01:08.820 --> 00:01:16.020
+Então, agora, o objetivo aqui é mostrar para você como fazer com que o Argo CD consiga autenticar aqui
+
+12
+00:01:16.020 --> 00:01:22.260
+no seu repositório Git para você conseguir trabalhar com repositórios privados.
+
+13
+00:01:22.260 --> 00:01:25.880
+E aí, para isso, eu criei aqui um repositório
+
+14
+00:01:25.880 --> 00:01:33.320
+privado que é o webcolor deploy só que traço priv de privado
+
+15
+00:01:33.320 --> 00:01:39.320
+se você olhar esse repositório aqui está como privado inclusive se eu pegar aqui
+
+16
+00:01:39.320 --> 00:01:48.640
+o endereço aqui na application vir aqui e alterar no manifesto, deixa eu pegar ele aqui,
+
+17
+00:01:49.320 --> 00:01:56.220
+eu vou deletar aqui, por exemplo, o review de filmes, vou executar aqui,
+
+18
+00:01:56.340 --> 00:02:06.600
+cubctl, delete, menos f, app, web, que é o review de filmes, e eu vou alterar ele aqui primeiro
+
+19
+00:02:06.600 --> 00:02:08.820
+poderia ter alterado direto e atualizar
+
+20
+00:02:08.820 --> 00:02:10.640
+mas eu vou fazer aqui dessa forma
+
+21
+00:02:10.640 --> 00:02:12.000
+botar aqui pelo
+
+22
+00:02:12.000 --> 00:02:14.280
+webcaller deploy
+
+23
+00:02:14.280 --> 00:02:16.700
+priv, e vamos
+
+24
+00:02:16.700 --> 00:02:18.700
+aplicar ele aqui agora, cubectl
+
+25
+00:02:19.260 --> 00:02:20.880
+apply
+
+26
+00:02:20.880 --> 00:02:22.240
+menos f
+
+27
+00:02:22.240 --> 00:02:24.800
+app web, tão simples
+
+28
+00:02:24.800 --> 00:02:25.520
+quanto isso.
+
+29
+00:02:25.780 --> 00:02:26.980
+Atualizar aqui de novo.
+
+30
+00:02:27.420 --> 00:02:28.080
+E aí vamos ver.
+
+31
+00:02:28.580 --> 00:02:34.300
+Você vai perceber que eu não consigo acessar o repositório.
+
+32
+00:02:34.400 --> 00:02:34.640
+Por quê?
+
+33
+00:02:34.700 --> 00:02:36.780
+Porque eu não estou autenticado.
+
+34
+00:02:37.280 --> 00:02:40.780
+Então agora vamos fazer esse cara aqui funcionar.
+
+35
+00:02:40.780 --> 00:02:45.720
+Já alterei a minha application application mas vamos fazer aqui esse cara
+
+36
+00:02:45.720 --> 00:02:51.160
+autenticar é primeiro que para autenticar aqui no github
+
+37
+00:02:51.160 --> 00:03:00.120
+eu posso trabalhar com ssh ou https eu gosto e normalmente a gente utiliza o
+
+38
+00:03:00.120 --> 00:03:06.180
+ssh então eu vou fazer o seguinte a gente vai trabalhar aqui com o SSH.
+
+39
+00:03:06.840 --> 00:03:08.480
+Para trabalhar com o SSH
+
+40
+00:03:08.480 --> 00:03:09.880
+eu tenho que criar
+
+41
+00:03:09.880 --> 00:03:12.000
+um par de chaves, a chave pública
+
+42
+00:03:12.000 --> 00:03:14.120
+e a chave privada, onde a chave
+
+43
+00:03:14.120 --> 00:03:16.180
+pública eu vou colocar lá na minha
+
+44
+00:03:16.180 --> 00:03:17.560
+conta do GitHub
+
+45
+00:03:17.560 --> 00:03:20.100
+e a minha conta privada eu vou utilizar
+
+46
+00:03:20.100 --> 00:03:22.120
+para, a minha chave privada eu vou
+
+47
+00:03:22.120 --> 00:03:23.660
+utilizar para autenticar.
+
+48
+00:03:24.120 --> 00:03:27.960
+Então eu vou criar esse par de chave para poder colocar lá, senão não consigo.
+
+49
+00:03:28.360 --> 00:03:29.180
+Então, vamos lá.
+
+50
+00:03:29.600 --> 00:03:35.240
+Para isso, eu vou executar o comando ssh keygen, certo?
+
+51
+00:03:35.560 --> 00:03:36.120
+Keygen.
+
+52
+00:03:36.920 --> 00:03:42.880
+Vou executar aqui o "-t", para botar aqui a criptografia, que vai ser rsa,
+
+53
+00:03:43.300 --> 00:03:48.460
+e eu vou botar aqui o "-b", que vai ser 2048, certo?
+
+54
+00:03:48.560 --> 00:03:50.220
+Vai ser o tamanho ali da minha chave.
+
+55
+00:03:50.620 --> 00:03:53.660
+Ele vai perguntar onde é que eu quero salvar, eu vou fazer o seguinte,
+
+56
+00:03:53.660 --> 00:04:01.860
+eu vou salvar aqui no meu diretório lá, mas eu vou criar aqui uma chave Argo, certo?
+
+57
+00:04:02.080 --> 00:04:05.740
+Argo CD, vou executar, não vou botar senha, beleza?
+
+58
+00:04:06.100 --> 00:04:08.880
+E aí eu vou gerar aqui o meu par de chave, certo?
+
+59
+00:04:09.320 --> 00:04:13.120
+Se eu vir aqui agora, é is.oppa,
+
+60
+00:04:13.840 --> 00:04:15.940
+vou botar aqui no meu diretório home,
+
+61
+00:04:16.500 --> 00:04:19.420
+barra.ssh,
+
+62
+00:04:20.000 --> 00:04:22.240
+eu vou ter aqui as minhas chaves,
+
+63
+00:04:22.240 --> 00:04:24.320
+inclusive eu tenho aqui a argocd,
+
+64
+00:04:24.460 --> 00:04:25.960
+com a pública e com a privada.
+
+65
+00:04:25.960 --> 00:04:36.040
+A pública, como eu disse, eu tenho que pegar aqui e adicionar na minha conta lá do GitHub, certo?
+
+66
+00:04:36.780 --> 00:04:39.940
+ArgoCD.pub, beleza.
+
+67
+00:04:40.840 --> 00:04:43.240
+E aí eu vou pegar aqui, ok.
+
+68
+00:04:44.260 --> 00:04:55.120
+Vou colocar aqui na minha conta, vou acessar aqui, settings, vou vir aqui em SSH e vou adicionar esse cara, certo?
+
+69
+00:04:55.120 --> 00:05:02.880
+Vou botar aqui aula, argo, cd e aí vou colar aqui a chave, beleza?
+
+70
+00:05:02.860 --> 00:05:03.500
+E aí, vou colar aqui a chave, beleza?
+
+71
+00:05:08.640 --> 00:05:09.340
+Então, agora, o meu GitHub, deixa eu até colocar aqui a autenticação,
+
+72
+00:05:16.260 --> 00:05:16.360
+ele vai conseguir trabalhar aqui com essa chave.
+
+73
+00:05:17.440 --> 00:05:18.220
+Deixa eu adicionar aqui.
+
+74
+00:05:18.820 --> 00:05:20.520
+Espera aí.
+
+75
+00:05:23.000 --> 00:05:28.940
+Beleza, deixa eu só colocar aqui o meu código. Beleza. beleza ok então aqui eu adicionei
+
+76
+00:05:28.940 --> 00:05:36.500
+ó é aula argocd ok e agora se eu voltar lá na minha conta
+
+77
+00:05:36.500 --> 00:05:49.840
+não deixa eu pegar aqui a url aqui ó eu consigo... Eu vou conseguir aqui acessar esse repositório.
+
+78
+00:05:50.080 --> 00:05:53.300
+Mas eu tenho que fazer uma outra alteração.
+
+79
+00:05:53.700 --> 00:05:54.120
+Por quê?
+
+80
+00:05:54.520 --> 00:05:56.920
+Porque aqui eu estou utilizando o HTTPS.
+
+81
+00:05:57.020 --> 00:05:59.460
+Até agora a gente utilizou o HTTPS, na verdade.
+
+82
+00:05:59.460 --> 00:06:13.500
+Então, eu agora vou vir aqui e vou alterar o endereço para trabalhar com aqui o SSH.
+
+83
+00:06:13.880 --> 00:06:14.840
+Então, beleza.
+
+84
+00:06:15.340 --> 00:06:17.480
+Vou colocar esse carinha dessa forma.
+
+85
+00:06:18.260 --> 00:06:22.100
+Já vou aqui executar o Apply, certo?
+
+86
+00:06:22.180 --> 00:06:23.000
+Aqui de novo.
+
+87
+00:06:23.340 --> 00:06:24.420
+Aqui, o Apply.
+
+88
+00:06:25.120 --> 00:06:28.560
+No caso aqui, ele já configurou, se a gente olhar aqui de novo,
+
+89
+00:06:28.680 --> 00:06:32.080
+vamos ver aqui, ó, ele já alterou no repositório,
+
+90
+00:06:32.540 --> 00:06:34.500
+mas ainda não funcionou. Por quê?
+
+91
+00:06:34.500 --> 00:06:38.240
+Porque eu peguei a chave pública e coloquei no GitHub,
+
+92
+00:06:38.560 --> 00:06:43.120
+mas eu ainda não adicionei aqui a chave privada, né,
+
+93
+00:06:43.260 --> 00:06:45.720
+e o repositório no Argo CD.
+
+94
+00:06:46.140 --> 00:06:50.260
+Eu posso vir aqui em Settings, na interface,
+
+95
+00:06:50.800 --> 00:06:54.140
+e adicionar aqui repositories, repositórios,
+
+96
+00:06:54.580 --> 00:06:57.140
+e conectar esse repositório.
+
+97
+00:06:57.220 --> 00:07:03.200
+Ele pede via SSH e aí eu posso colocar aqui o projeto,
+
+98
+00:07:03.500 --> 00:07:04.720
+o repositório e tudo mais.
+
+99
+00:07:05.080 --> 00:07:10.800
+Mas eu vou fazer o seguinte, eu vou adicionar ele via linha de comando.
+
+100
+00:07:10.800 --> 00:07:14.040
+Então, primeiro eu vou autenticar aqui, né?
+
+101
+00:07:14.500 --> 00:07:16.780
+Argo CD, login.
+
+102
+00:07:18.360 --> 00:07:22.880
+Vou vir aqui com o endereço, certo?
+
+103
+00:07:23.580 --> 00:07:24.820
+Colocar aqui.
+
+104
+00:07:33.680 --> 00:07:34.220
+aqui com o endereço, certo? Colocar aqui, é o user account, eu vou, ah, user, username,
+
+105
+00:08:11.260 --> 00:08:11.480
+né, username, passar aqui o admin, né, o password, eu vou pegar aqui a minha senha, deixa eu pegar esse carinha aqui, né, a minha senha, e aí, beleza, né, executo aqui, beleza. Eu agora posso fazer o seguinte. Eu posso executar o comando argo cd repo add.
+
+106
+00:08:16.120 --> 00:08:16.280
+E aí eu vou pegar aqui o meu endereço do repositório.
+
+107
+00:08:17.140 --> 00:08:17.640
+Cadê? Está aqui.
+
+108
+00:08:21.320 --> 00:08:22.200
+Aqui o meu repositório.
+
+109
+00:08:23.820 --> 00:08:24.120
+Passar aqui o name.
+
+110
+00:08:25.660 --> 00:08:28.040
+E aí eu vou botar aula Argo CD.
+
+111
+00:08:29.020 --> 00:08:30.020
+Passar aqui
+
+112
+00:08:30.020 --> 00:08:32.140
+também o SSH
+
+113
+00:08:32.140 --> 00:08:33.780
+private
+
+114
+00:08:33.780 --> 00:08:36.120
+key
+
+115
+00:08:36.120 --> 00:08:37.720
+key
+
+116
+00:08:37.720 --> 00:08:39.220
+path.
+
+117
+00:08:39.880 --> 00:08:41.880
+Certo? E aí aqui eu vou passar
+
+118
+00:08:41.880 --> 00:08:44.240
+aonde está a minha chave
+
+119
+00:08:44.240 --> 00:08:45.320
+privada.
+
+120
+00:08:45.320 --> 00:08:49.320
+É a forma mais fácil, mais rápida de você fazer essa configuração.
+
+121
+00:08:50.160 --> 00:08:54.320
+Eu venho aqui, Argo CD, e aí eu vou vincular ao projeto.
+
+122
+00:08:55.280 --> 00:08:58.280
+Posso botar aqui, Project Default.
+
+123
+00:08:58.800 --> 00:09:01.420
+Se não me engano, deixa eu até dar uma olhada aqui, mas espera aí.
+
+124
+00:09:01.740 --> 00:09:03.960
+Ah não, ele está no exemplo Project.
+
+125
+00:09:04.840 --> 00:09:09.600
+Eu venho aqui, boto aqui, exemplo project, executo.
+
+126
+00:09:10.000 --> 00:09:11.440
+E aí ele vai adicionar.
+
+127
+00:09:11.920 --> 00:09:15.220
+Se eu olhar aqui agora, se eu atualizar aqui,
+
+128
+00:09:15.220 --> 00:09:20.800
+eu já tenho aqui o meu repositório adicionado, certo?
+
+129
+00:09:21.280 --> 00:09:26.140
+E aí eu consigo acessar agora aqui a minha aplicação
+
+130
+00:09:26.140 --> 00:09:28.160
+deixa eu sincronizar aqui
+
+131
+00:09:28.160 --> 00:09:30.020
+e aí vamos ver o que
+
+132
+00:09:30.020 --> 00:09:31.400
+que vai acontecer
+
+133
+00:09:31.400 --> 00:09:33.960
+sincronizo, olha lá, agora
+
+134
+00:09:33.960 --> 00:09:36.280
+funcionou, por quê? Porque eu coloquei
+
+135
+00:09:36.280 --> 00:09:38.080
+a autenticação correta
+
+136
+00:09:38.080 --> 00:09:40.180
+coloquei a minha chave
+
+137
+00:09:40.180 --> 00:09:42.260
+SSH, adicionei aqui
+
+138
+00:09:42.260 --> 00:09:44.140
+o meu repositório
+
+139
+00:09:44.140 --> 00:09:45.000
+certo?
+
+140
+00:09:45.320 --> 00:09:48.220
+E aí eu consigo trabalhar tranquilamente.
+
+141
+00:09:48.360 --> 00:09:53.020
+Então dessa forma você consegue adicionar os seus repositórios aqui,
+
+142
+00:09:53.480 --> 00:09:55.280
+vincular aos seus projetos.
+
+143
+00:09:55.280 --> 00:10:01.000
+Eu recomendo que você sempre coloque aqui o projeto que ele vai fazer parte
+
+144
+00:10:01.000 --> 00:10:06.060
+e aí você consegue trabalhar numa boa com os seus repositórios,
+
+145
+00:10:06.960 --> 00:10:10.540
+mesmo que eles precisem de autenticação.
+
+146
+00:10:10.540 --> 00:10:13.800
+Então, aqui, ele já foi lá e sincronizou.
+
+147
+00:10:14.120 --> 00:10:18.860
+Certo? Então, dessa forma, você consegue trabalhar com os repositórios privados
+
+148
+00:10:18.860 --> 00:10:21.680
+da sua empresa ou dos seus projetos pessoais.
+

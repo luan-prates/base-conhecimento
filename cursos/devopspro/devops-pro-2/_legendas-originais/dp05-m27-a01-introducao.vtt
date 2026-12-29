@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.440
+Fala aí, beleza? Olha só, nesse capítulo aqui nós vamos falar sobre um assunto muito importante e que muitas vezes também é ignorado.
+
+2
+00:00:09.520 --> 00:00:13.140
+Nós vamos falar sobre segurança e qualidade.
+
+3
+00:00:13.640 --> 00:00:22.780
+Porque não adianta só você codificar, criar lá o seu software, com todos os seus design patterns lindos e maravilhosos.
+
+4
+00:00:22.780 --> 00:00:26.820
+Mas, cara, na hora de você você colocar sua aplicação no ar,
+
+5
+00:00:27.140 --> 00:00:34.000
+ela tem problemas de vulnerabilidade, falhas de segurança, porque isso abre brechas para muitos problemas
+
+6
+00:00:34.000 --> 00:00:39.980
+como invasão, indisponibilidade da aplicação e também prejuízo.
+
+7
+00:00:39.980 --> 00:00:49.860
+Então, o profissional que quer ser diferenciado no mercado de tecnologia, capaz de entregar soluções com Docker, com Kubernetes, com Cloud,
+
+8
+00:00:50.260 --> 00:01:01.300
+soluções que vão fazer a diferença na sua carreira, cara, você precisa entender sobre segurança e entender como corrigir problemas de vulnerabilidade.
+
+9
+00:01:01.520 --> 00:01:06.920
+Então, esse capítulo aqui é importante para você e dedicado a isso.
+
+10
+00:01:07.180 --> 00:01:11.260
+É importante também te explicar que quando a gente fala em vulnerabilidade,
+
+11
+00:01:11.420 --> 00:01:17.500
+muita gente acha que assim, ah, eu vou rodar lá um Sonar Cube para verificar o meu código, né?
+
+12
+00:01:17.620 --> 00:01:21.000
+Se quer injection e tal, e está tudo certo. E não é bem assim.
+
+13
+00:01:21.340 --> 00:01:26.040
+Porque conforme nós vamos desenvolvendo software, criando aplicações,
+
+14
+00:01:26.040 --> 00:01:34.500
+nós utilizamos diversos pacotes, diversas bibliotecas, diversos recursos do sistema operacional.
+
+15
+00:01:34.900 --> 00:01:42.460
+E todos esses recursos, bibliotecas, são desenvolvidos por alguém e também tem seus bugs e suas vulnerabilidades.
+
+16
+00:01:42.620 --> 00:01:46.700
+Então, nós temos que nos preocupar, sim, com o código que a gente desenvolve,
+
+17
+00:01:46.760 --> 00:01:49.720
+mas também com o que a gente utiliza.
+
+18
+00:01:49.720 --> 00:01:55.960
+Então, aqui eu vou falar sobre verificação de pacotes da linguagem que você utiliza,
+
+19
+00:01:56.040 --> 00:02:00.580
+de bibliotecas que você utiliza, e também vamos falar sobre segurança
+
+20
+00:02:00.580 --> 00:02:03.300
+e pacotes do seu sistema operacional.
+
+21
+00:02:08.520 --> 00:02:14.940
+configuranças e pacotes do seu sistema operacional, porque a imagem a gente já viu que nada mais é do que um sistema de arquivos e quando você tem ali o sistema de arquivos de um sistema operacional,
+
+22
+00:02:14.940 --> 00:02:22.800
+de uma distribuição Linux, porque a gente utiliza isso também na imagem de container, isso também
+
+23
+00:02:22.800 --> 00:02:28.420
+pode ter vulnerabilidade. Então eu vou mostrar para você sobre essas vulnerabilidades de pacote,
+
+24
+00:02:28.520 --> 00:02:30.800
+essas vulnerabilidades de sistema operacional,
+
+25
+00:02:31.120 --> 00:02:34.860
+eu vou mostrar para você como escanear, descobrir essas vulnerabilidades
+
+26
+00:02:34.860 --> 00:02:37.400
+e também, é claro, como corrigir, certo?
+
+27
+00:02:37.460 --> 00:02:39.200
+A gente vai fazer isso na prática.
+
+28
+00:02:39.320 --> 00:02:44.000
+E eu também vou mostrar um recurso irado, que é a assinatura de imagens,
+
+29
+00:02:44.000 --> 00:02:48.640
+para você ter a garantia de que a imagem
+
+30
+00:02:48.640 --> 00:02:53.140
+que está sendo utilizada para criar um container no seu ambiente de produção no seu ambiente
+
+31
+00:02:53.140 --> 00:03:01.000
+homologação no seu ambiente corporativo é realmente uma imagem feita por você ou pela
+
+32
+00:03:01.000 --> 00:03:09.740
+pipeline ferramenta que você tá utilizando para criar imagens, certo? Então, vamos lá entender mais como corrigir problemas de vulnerabilidade
+
+33
+00:03:09.740 --> 00:03:12.300
+e trazer mais segurança para o nosso ambiente.
+
+34
+00:03:12.620 --> 00:03:14.940
+Mas antes, deixa eu apresentar para você aqui,
+
+35
+00:03:15.440 --> 00:03:18.200
+qual vai ser o projeto que a gente vai utilizar.
+
+36
+00:03:18.680 --> 00:03:23.300
+Aqui o projeto, eu coloquei um nome sugestivo, que é Projeto Caótico.
+
+37
+00:03:23.300 --> 00:03:28.760
+Ele é uma aplicação aqui em Node.js, simplona,
+
+38
+00:03:29.200 --> 00:03:34.260
+e aqui eu coloquei diversos problemas de vulnerabilidade de segurança.
+
+39
+00:03:34.260 --> 00:03:41.720
+Coloquei pacotes desatualizados, coloquei o meu Dockerfile utilizando recursos antigos,
+
+40
+00:03:41.800 --> 00:03:44.460
+que eu tenho ali já correções detectadas.
+
+41
+00:03:44.460 --> 00:03:44.740
+recursos antigos que eu tenho ali já correções detectadas.
+
+42
+00:03:47.700 --> 00:03:51.640
+Então, cara, isso aqui vai ser um exemplo fantástico para você ver como resolver problemas, certo?
+
+43
+00:03:51.740 --> 00:03:52.860
+De vulnerabilidade.
+

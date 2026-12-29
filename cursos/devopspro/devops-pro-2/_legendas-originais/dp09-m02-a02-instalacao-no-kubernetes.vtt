@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.020
+Bom, a gente já rodou o Prometheus utilizando o Docker Compose, mas chegou a hora de instalar utilizando o Prometheus no Kubernetes.
+
+2
+00:00:10.860 --> 00:00:19.660
+E no Kubernetes tem algumas diferenças que, como a gente viu, eu tenho ali a coleta de métricas utilizando o mecanismo de Service Discovery do Kubernetes.
+
+3
+00:00:19.660 --> 00:00:26.020
+E eu também preciso coletar as métricas do próprio Kubernetes.
+
+4
+00:00:26.840 --> 00:00:31.420
+E para isso eu vou utilizar a instalação do Prometheus utilizando o Helm.
+
+5
+00:00:31.880 --> 00:00:36.200
+Porque com o Helm ele vai fazer toda essa parte de configuração para mim.
+
+6
+00:00:36.780 --> 00:00:50.020
+E eu só vou parametrizar o que eu preciso em relação ao volume, a índice e esses detalhes particulares ali do meu ambiente. Mas é bom entender que a
+
+7
+00:00:50.020 --> 00:00:57.820
+coleta das métricas utilizando o Prometheus com o Kubernetes é necessário ter o metric server
+
+8
+00:00:57.820 --> 00:01:05.840
+instalado no Kubernetes. Se você ainda não tem instalado no seu cluster, provavelmente ele não vai coletar as métricas e para você
+
+9
+00:01:05.840 --> 00:01:14.680
+ver se ele está com o metric server instalado, você pode executar um kubectl getall no kubesystem
+
+10
+00:01:14.680 --> 00:01:22.220
+e verificar se tem lá o metric server ou até executar o comando kubectl toppods.
+
+11
+00:01:22.220 --> 00:01:25.720
+Ali ele vai listar as métricas para você
+
+12
+00:01:25.720 --> 00:01:27.720
+caso ele esteja instalado
+
+13
+00:01:27.720 --> 00:01:30.200
+senão ele não vai funcionar e você vai ter que instalar
+
+14
+00:01:30.200 --> 00:01:32.080
+eu vou colocar o link
+
+15
+00:01:32.080 --> 00:01:33.400
+aí embaixo do projeto
+
+16
+00:01:33.400 --> 00:01:36.160
+para você fazer a instalação do metric server
+
+17
+00:01:36.160 --> 00:01:38.180
+caso precise no seu cluster
+
+18
+00:01:38.180 --> 00:01:39.480
+mas
+
+19
+00:01:39.480 --> 00:01:42.060
+aqui eu já tenho o metric server
+
+20
+00:01:42.060 --> 00:01:43.980
+instalado, inclusive eu vou
+
+21
+00:01:43.980 --> 00:01:45.040
+rodar ele depois.
+
+22
+00:01:45.920 --> 00:01:51.240
+E eu vou utilizar a mesma aplicação que a gente utilizou no Docker Compose,
+
+23
+00:01:51.240 --> 00:01:54.820
+só que com os manifestos do Kubernetes.
+
+24
+00:01:55.200 --> 00:02:02.880
+Vou aplicar esse cara, kubectl apply-f no diretório corrente.
+
+25
+00:02:02.960 --> 00:02:07.440
+Vou passar aqui o "-r", para ele ir recursivo nos diretórios
+
+26
+00:02:07.440 --> 00:02:15.060
+e vai fazer instalação para mim, uma beleza, kubectl get all
+
+27
+00:02:15.060 --> 00:02:19.100
+e vai listar para mim os elementos
+
+28
+00:02:19.100 --> 00:02:28.620
+está lá, está começando a criar, se eu executar aqui kubectl top pod, botar aqui all namespace
+
+29
+00:02:28.620 --> 00:02:38.120
+pra gente ver a métrica de tudo, all namespace, ele está coletando as métricas aqui pra mim
+
+30
+00:02:38.120 --> 00:02:48.500
+ld, cpu, memória, então eu já tenho o metricodo que serve aqui instalado novamente com o
+
+31
+00:02:48.500 --> 00:02:51.000
+guete
+
+32
+00:02:53.000 --> 00:02:59.760
+ele vai estar em tudo pra mim no caso botando tudo no default mesmo aqui já
+
+33
+00:02:59.760 --> 00:03:10.440
+está rodando vamos pegar aqui o ip externo para a gente poder acessar e eu vou pegar aqui um navegador para ver esse cara rodando
+
+34
+00:03:13.000 --> 00:03:15.320
+ah tem que botar aqui o barra swagger
+
+35
+00:03:17.400 --> 00:03:24.360
+faz certo que dá certo beleza tá aqui vocês vai listar aqui já para mim
+
+36
+00:03:25.920 --> 00:03:31.600
+beleza tá aqui vocês vai estar aqui já para mim tá listando vamos ver aqui as métricas
+
+37
+00:03:31.600 --> 00:03:37.600
+tá lá tá pegando as métricas também deixa eu dar um zoom beleza porque que eu não
+
+38
+00:03:37.600 --> 00:03:45.900
+posso usar configuração estática aqui no caso do kubernetes porque se eu colocar estática, eu vou ter que colocar o nome do
+
+39
+00:03:45.900 --> 00:03:48.080
+serviço e ele vai ficar
+
+40
+00:03:48.080 --> 00:03:49.400
+sempre pegando
+
+41
+00:03:49.400 --> 00:03:51.720
+as métricas baseadas no serviço
+
+42
+00:03:51.720 --> 00:03:54.080
+aqui nesse caso que eu só tenho uma réplica
+
+43
+00:03:54.080 --> 00:03:56.460
+tudo bem, vai pegar sempre da mesma instância
+
+44
+00:03:56.460 --> 00:03:57.740
+mas
+
+45
+00:03:57.740 --> 00:04:00.000
+se eu escalar esse cara em várias
+
+46
+00:04:00.000 --> 00:04:02.060
+réplicas, com o balanceamento do
+
+47
+00:04:02.060 --> 00:04:03.560
+service eu vou ficar pegando ali
+
+48
+00:04:03.560 --> 00:04:05.340
+as métricas de instâncias réplicas com o balanceamento do service eu vou ficar pegando ali as métricas
+
+49
+00:04:05.340 --> 00:04:12.840
+de instâncias diferentes então preciso utilizar o service discovery do Kubernetes para poder do
+
+50
+00:04:12.840 --> 00:04:19.980
+prometeu com o Kubernetes o service discovery do prometeu com o Kubernetes para poder pegar de
+
+51
+00:04:19.980 --> 00:04:25.760
+todas as instâncias garantir que ele vai pegar de todas as instâncias. Beleza então a gente vai
+
+52
+00:04:25.760 --> 00:04:32.400
+instalar como falei utilizando o Helm. Para utilizar a instalação do Prometheus eu vou
+
+53
+00:04:32.400 --> 00:04:41.720
+entrar aqui em artifact hub e vou procurar para mim aqui o Prometheus. Eu vou utilizar esse aqui
+
+54
+00:04:41.720 --> 00:04:47.860
+ó que é o primeiro que é o Prometheus Community vou entrar aqui e ele tem
+
+55
+00:04:47.860 --> 00:04:54.100
+um manual aqui de instalação explicando como fazer instalação e a gente vai seguir aqui justamente
+
+56
+00:04:54.100 --> 00:05:08.400
+esse manual vendo cada passo primeira coisa é pegar esse repositório realme deixa eu pegar aqui em cima e adicionar esse repositório aqui no meu
+
+57
+00:05:08.400 --> 00:05:30.020
+realme local, vou limpar, realme repo list ele não tá aqui eu vou adicionar, coloquei aqui e já adicionou e eu vou executar aqui embaixo, ó, também mostra, ó, o Realme repo update. Aí vai
+
+58
+00:05:30.020 --> 00:05:34.880
+atualizar, beleza, ó, já atualizou aqui a lista de
+
+59
+00:05:34.880 --> 00:05:39.800
+repositórios, tá lá, eu prometi os já posso começar a
+
+60
+00:05:39.800 --> 00:05:44.900
+instalação. Eu vou fazer primeiro uma verificação em
+
+61
+00:05:44.900 --> 00:05:47.620
+relação aos velhos desse
+
+62
+00:05:47.620 --> 00:06:13.240
+chat vai verificar o que que tem ali para poder otimizar então eu vou executar aqui o realme search repo prometeus aqui vai ter uma porrada deixa eu colocar aqui tá ruim de ver
+
+63
+00:06:13.240 --> 00:06:27.080
+aqui ó community prometeus se eu for no manual de instalação ele vai falar justamente esse cara, community prometeus, então é isso que eu vou usar
+
+64
+00:06:27.080 --> 00:06:35.840
+vou até copiar aqui, mas antes como falei eu vou verificar o values para ver se tem alguma coisa
+
+65
+00:06:35.840 --> 00:06:47.440
+que eu queira alterar, para isso vem elmi inspect values, ele vai imprimir pra mim na tela
+
+66
+00:06:47.440 --> 00:06:49.300
+ok, vou botar aqui
+
+67
+00:06:49.300 --> 00:06:51.220
+pra ele jogar pra mim
+
+68
+00:06:51.220 --> 00:06:53.400
+um arquivo eml
+
+69
+00:06:53.400 --> 00:06:57.580
+já criou aqui
+
+70
+00:06:57.580 --> 00:06:59.560
+pra mim, eu vou fechar aqui
+
+71
+00:06:59.560 --> 00:07:01.060
+e vou dar uma olhada no que tem
+
+72
+00:07:01.060 --> 00:07:03.340
+então aqui
+
+73
+00:07:03.340 --> 00:07:06.360
+tá pra habilitar o RBC, pode
+
+74
+00:07:06.360 --> 00:07:11.040
+security policy, eu quero eu não vou deixar aqui, quero
+
+75
+00:07:11.040 --> 00:07:16.920
+deixar como tá, e também não vou mexer, eu quero que ele
+
+76
+00:07:16.920 --> 00:07:22.440
+crie, ele inclusive cria ó, pra cada elemento da arquitetura do
+
+77
+00:07:22.440 --> 00:07:24.900
+Prometheus que a gente viu. Então ele pode instalar o
+
+78
+00:07:24.900 --> 00:07:28.820
+server, o node exporter, o node
+
+79
+00:07:28.820 --> 00:07:33.440
+exporter é o que vai coletar as métricas do nó do então, eu
+
+80
+00:07:33.440 --> 00:07:37.520
+vou sempre deixar esse cara e aqui o alert manager. Aqui
+
+81
+00:07:37.520 --> 00:07:40.940
+também pergunta, ó, você quer habilitar o alert manager? Aqui
+
+82
+00:07:40.940 --> 00:07:45.520
+no caso eu vou utilizar falso eu posso colocar tudo caso eu queira
+
+83
+00:07:45.520 --> 00:07:52.240
+isso depende do que eu vou utilizar no caso aqui eu não vou utilizar então vou
+
+84
+00:07:52.240 --> 00:07:58.600
+colocar como falso e vou ignorar que o resto que ele já não vai estar lá mesmo
+
+85
+00:07:58.600 --> 00:08:06.840
+inglês também não vai fazer tal no selector a finite também não vou mexer em nada disso aqui
+
+86
+00:08:06.840 --> 00:08:12.000
+ele pede para configurar o persistente volume no caso aqui do alert manager
+
+87
+00:08:12.000 --> 00:08:32.720
+como não habilitei vou deixar ele configurado para fazer o reload da
+
+88
+00:08:32.720 --> 00:08:39.020
+configuração, eu vou deixar, não tem problema nenhum, ele vai sempre fazer o reload para mim,
+
+89
+00:08:39.020 --> 00:08:47.000
+aqui ó alert manager, já tinha colocado alert manager lá em cima, não foi?
+
+90
+00:08:47.000 --> 00:08:56.000
+alert manager, ah tá, aqui é o alert manager e lá embaixo é o config do alert manager
+
+91
+00:08:56.000 --> 00:08:59.000
+então deixa eu ver aqui se é isso mesmo
+
+92
+00:08:59.000 --> 00:09:05.000
+distance, pá pá, eu acho que eu decidi mais
+
+93
+00:09:05.000 --> 00:09:08.000
+NodeExporter, tá certo
+
+94
+00:09:08.000 --> 00:09:11.000
+aqui, Priority Class,
+
+95
+00:09:11.000 --> 00:09:14.000
+Torrevations, certo
+
+96
+00:09:14.000 --> 00:09:17.000
+DNS, foi mais ou menos aqui que eu parei
+
+97
+00:09:17.000 --> 00:09:20.000
+aqui ó, é o Prometheus Server
+
+98
+00:09:20.000 --> 00:09:24.000
+no caso, o Prometheus Server eu vou deixar
+
+99
+00:09:24.000 --> 00:09:30.500
+aí aqui embaixo tem a parte de persistência
+
+100
+00:09:30.500 --> 00:09:35.460
+aqui caso eu quisesse colocar um English
+
+101
+00:09:35.460 --> 00:09:38.320
+aí eu colocaria aqui como true
+
+102
+00:09:38.320 --> 00:09:40.800
+e colocaria aqui o host
+
+103
+00:09:40.800 --> 00:09:44.140
+caso eu fosse utilizar, no caso aqui eu não vou usar
+
+104
+00:09:44.140 --> 00:09:47.000
+vou até voltar aqui
+
+105
+00:09:47.000 --> 00:09:56.320
+pode ir opção beleza aqui no caso ó persistente volume no caso eu vou colocar aqui falso porque
+
+106
+00:09:56.320 --> 00:10:09.660
+eu não vou utilizar o persistente volume do prometeus mas caso ele fosse utilizar e habilitar e pegar um história de classe Então você colocaria
+
+107
+00:10:09.660 --> 00:10:27.740
+aqui ó um clã existente você já tivesse pronto e aqui você tá aí o site e só aqui a letra manager managers não stateful set deixa eu achar a parte aqui de serviço dele
+
+108
+00:10:27.740 --> 00:10:39.180
+aqui ó service cluster ip load balancer aí aqui ó eu quero load balancer
+
+109
+00:10:39.180 --> 00:10:47.000
+eu não vou utilizar o cluster ip vou botar um ip direto para acessar, postgator, vou colocar aqui false
+
+110
+00:10:48.640 --> 00:10:50.800
+e tem mais alguma coisa aqui
+
+111
+00:10:53.520 --> 00:10:58.240
+não, tudo certo, cesta do postgator
+
+112
+00:11:06.380 --> 00:11:08.380
+Arrest Manager Files, Server Files, todos esses caras eu vou deixar como default.
+
+113
+00:11:09.580 --> 00:11:11.540
+Eu acho que era isso.
+
+114
+00:11:13.960 --> 00:11:14.740
+Eu acho que é exatamente isso.
+
+115
+00:11:17.300 --> 00:11:23.300
+E é que eu não achei mais aquela parte do Arrest Manager. Provavelmente eu fiz algum scroll doido aqui e mostrou alguma coisa que não deveria.
+
+116
+00:11:23.880 --> 00:11:27.000
+Mas enfim, é exatamente isso que eu quero.
+
+117
+00:11:27.000 --> 00:11:34.000
+Agora eu vou abrir aqui e vou fazer aqui a instalação, mas primeiro eu vou criar um
+
+118
+00:11:34.000 --> 00:11:46.000
+namespace novo, kubectl create namespace e vou utilizar aqui, vou botar prometheus vou botar aqui prometheus mesmo
+
+119
+00:11:46.000 --> 00:11:48.000
+criar aqui
+
+120
+00:11:48.000 --> 00:11:50.000
+e vou executar o
+
+121
+00:11:50.000 --> 00:11:52.000
+realm upgrade
+
+122
+00:11:52.000 --> 00:11:54.000
+menos menos
+
+123
+00:11:54.000 --> 00:11:56.000
+install
+
+124
+00:11:56.000 --> 00:11:58.000
+vou criar como prometheus
+
+125
+00:11:58.000 --> 00:12:00.000
+minha release
+
+126
+00:12:00.000 --> 00:12:02.000
+e vou utilizar... deixa eu até copiar esse cara
+
+127
+00:12:02.000 --> 00:12:04.000
+certo
+
+128
+00:12:04.000 --> 00:12:09.600
+vou botar values vai ser aqui o meu values também
+
+129
+00:12:09.600 --> 00:12:17.340
+opa tem que botar aqui também namespace prometeus
+
+130
+00:12:19.080 --> 00:12:31.100
+e aí vai fazer agora instalação para mim beleza aqui instalou o destaque agora o bcp lh pode não tem
+
+131
+00:12:31.100 --> 00:12:52.240
+nada mas o cpr pode aí vai estar aqui pra mim, tudo rodando, deixa eu pegar aqui o service agora, tá aqui o meu IP,
+
+132
+00:12:52.240 --> 00:13:06.000
+vamos dar uma olhada, abrir aqui o browser, certo, abriu para mim oometheus, deixa eu dar um zoom aqui também.
+
+133
+00:13:06.000 --> 00:13:13.000
+E agora eu vou justamente lá no Configuration primeiro, para a gente ver o que ele está fazendo.
+
+134
+00:13:13.000 --> 00:13:19.000
+Aí aqui ele já deixou tudo para mim, a coleta com o Job Name Kubernetes Nodes,
+
+135
+00:13:19.000 --> 00:13:30.220
+deixa eu ver se tem mais algum aqui em cima, API Server, o Prometheus, o próprio Prometheus, aqui os nodes com o C-Advisor,
+
+136
+00:13:31.560 --> 00:13:36.940
+o Service Endpoint, então ele está aqui já coletando todas as métricas que eu preciso.
+
+137
+00:13:36.940 --> 00:13:49.240
+Eu vou verificar agora os targets, aí eu vou ter aqui, API server, nodes, C-Advisor, Endpoints e Prometheus.
+
+138
+00:13:49.500 --> 00:13:56.760
+Você percebeu que ele não está coletando aqui nenhum pod,
+
+139
+00:13:57.580 --> 00:14:01.480
+e deveria estar coletando por conta da minha aplicação que já está rodando.
+
+140
+00:14:02.620 --> 00:14:05.660
+Isso acontece porque você tem que
+
+141
+00:14:05.660 --> 00:14:08.120
+avisar para o Prometheus, você tem que
+
+142
+00:14:08.120 --> 00:14:10.020
+indicar para o Prometheus que esse
+
+143
+00:14:10.020 --> 00:14:12.040
+seu pod, ele
+
+144
+00:14:12.040 --> 00:14:13.660
+vai ser
+
+145
+00:14:13.660 --> 00:14:15.920
+coletado as métricas dele. Você vai
+
+146
+00:14:15.920 --> 00:14:18.280
+coletar as métricas desse pod que você
+
+147
+00:14:18.280 --> 00:14:20.220
+criou. Para isso,
+
+148
+00:14:20.660 --> 00:14:22.500
+você tem que utilizar
+
+149
+00:14:22.500 --> 00:14:24.280
+annotations. Inclusive,
+
+150
+00:14:24.520 --> 00:14:30.920
+está aqui na documentação também aqui ó tá aqui ó você
+
+151
+00:14:30.920 --> 00:14:50.680
+tem que avisar via a notícia que você vai fazer o scrap daquele pode então eu vou pegar esse cara clicar aqui vou copiar e vou colar lá no meu manifesto adicionando isso lá no pod aqui da
+
+152
+00:14:50.680 --> 00:15:11.580
+minha API ver aqui ó cadê cadê Lembrando que tem que ser no anotations da API? Se você fizer isso no... Ah, tá aqui. Se você fizer isso no do deployment, ele dá erro,
+
+153
+00:15:11.580 --> 00:15:20.580
+ele não vai coletar, você tem que colocar aqui na annotations do pod, certo? Eu vou alterar aqui
+
+154
+00:15:20.580 --> 00:15:25.280
+porque é a porta 80, aqui aqui é o barra mesmo vamos dar
+
+155
+00:15:25.280 --> 00:15:33.740
+só uma olhada aqui ele diz ó igual a o barra e a porta oitenta é
+
+156
+00:15:33.740 --> 00:15:40.580
+só isso só colocar aqui essas que ele vai vai passar a coletar as
+
+157
+00:15:40.580 --> 00:15:50.620
+métricas desse desse pode Vou aplicar isso aqui novamente, kubectl apply-f, aqui o
+
+158
+00:15:50.620 --> 00:15:59.140
+diretório corrente, vou só executar aqui o deployment, vou executar tudo de novo, configurou,
+
+159
+00:16:20.440 --> 00:16:36.380
+vou voltar lá, aqui um refresh, vamos dar uma olhada agora, aqui ó, ele já tá pegando aqui do pod, só que ainda tá aqui processando, vamos ver, demora um pouquinho ele começar a carregar agora as métricas do meu pode e
+
+160
+00:16:36.380 --> 00:17:12.100
+o legal é que é o seguinte deixa eu voltar aqui baixar aqui, deixa eu vir aqui na especificação, botar aqui réplicas, botar aqui, vai, 4, 4 réplicas só pra gente ver se tá funcionl, e at pods, a gente vê se está tudo certo, já está criando, vamos só deixar ele criar, já começou a criar aqui, já tem alguns rodando,
+
+161
+00:17:12.100 --> 00:17:28.520
+vamos dar uma olhada agora no prometeus, só atualizar aqui, ele já viu que tem mais pods com aqueles atributos que eu sinalizei, com aquelas anotações que eu
+
+162
+00:17:28.520 --> 00:17:37.420
+sinalizei e aí começou a coletar as métricas desses pods também. Então, minha API já está ali com as
+
+163
+00:17:37.420 --> 00:17:49.540
+métricas sendo coletadas pelo Prometheus. Lá com o Docker, eu utilizei um exporter para coletar as métricas do MongoDB eu vou fazer
+
+164
+00:17:49.540 --> 00:17:57.520
+isso aqui também utilizando o mesmo exporter que eu utilizei lá no compose só que aqui tem
+
+165
+00:17:57.520 --> 00:18:06.960
+um detalhe importante se eu criar um outro deployment para coletar as métricas do meu MongoDB,
+
+166
+00:18:07.120 --> 00:18:08.420
+se eu criar um outro deployment
+
+167
+00:18:08.420 --> 00:18:10.860
+com pod, utilizando o exporter
+
+168
+00:18:10.860 --> 00:18:13.180
+para coletar das instâncias
+
+169
+00:18:13.180 --> 00:18:14.320
+lá do MongoDB,
+
+170
+00:18:14.480 --> 00:18:16.580
+no caso aqui vai ser uma só, mas poderiam ser
+
+171
+00:18:16.580 --> 00:18:18.920
+mais de uma, eu posso ter problemas.
+
+172
+00:18:20.120 --> 00:18:21.240
+O exporter
+
+173
+00:18:21.240 --> 00:18:23.020
+tem que ficar
+
+174
+00:18:23.020 --> 00:18:30.860
+intimamente ligado ao container do MongoDB porque ele vai ter um
+
+175
+00:18:30.860 --> 00:18:39.920
+exporter para cada um container com o exporter coletando de um container do MongoDB então para
+
+176
+00:18:39.920 --> 00:18:48.640
+isso eu vou utilizar aqui aquele pattern que eu falei com vocês que é o sidecar onde eu tenho um pod
+
+177
+00:18:48.640 --> 00:18:56.440
+onde eu tenho um container auxiliar para fazer algum requisito ali não funcional do container
+
+178
+00:18:56.440 --> 00:19:48.860
+principal no caso aqui é o mongodb coleta de logs não cabe o mongodb cabe a esse container auxiliar. Então, vamos lá, deixa eu vir aqui, fechar aqui e botar name mongodb exporter image Fabrício Veronese barra no underscore exporter
+
+179
+00:19:48.860 --> 00:19:54.840
+no caso vai ser o latest, vou botar aqui o resource vazio também para ele
+
+180
+00:19:54.840 --> 00:20:36.440
+lembrando que não é uma boa prática mas aqui é só demonstração declarar que o port vai ser o 9216 e aqui o env eu vou colocar aqui uma colinha que eu tenho para não fazer cagada, colar aqui, beleza,
+
+181
+00:20:36.440 --> 00:20:48.760
+então eu estou usando aqui o mesmo usuário, a mesma senha e aqui diferente lá do do eu tô buscando local host porque esses dois containers
+
+182
+00:20:48.760 --> 00:20:56.020
+são no mesmo pod então eles compartilham ali o mesmo endereço de rede que eles estão entre
+
+183
+00:20:56.020 --> 00:21:05.940
+aspas novamente numa mesma máquina virtual vamos dizer assim dentro do kubernetes ou numa mesma instância então eu utilizo o localhost
+
+184
+00:21:05.940 --> 00:21:16.000
+beleza montei aqui o meu deploy já com a coleta de métricas vou aplicar esse cara
+
+185
+00:21:16.000 --> 00:21:33.320
+caso eu utilizar o mongodb deployment e foi marco de ctl get pods e vai criar um outro container aqui ó que legal e já
+
+186
+00:21:33.320 --> 00:21:40.400
+mostra aqui nesse caso aqui eu tenho dois containers nenhum ainda tá pronto não dá mais um tempinho
+
+187
+00:21:49.760 --> 00:22:10.080
+agora os dois estão rodando os dois estão prontos e a gente confere lá no prometeus vamos ver aqui vamos dar uma olhada aqui 1 2 3 4 ah o que faltou aqui justamente declarar que esse cara vai ser coletado
+
+188
+00:22:10.080 --> 00:22:34.000
+deixa eu pegar aqui as anotações vou adicionar aqui a porta que vai ser a 9216, matrix true, certo, vou aplicar de novo, get pods
+
+189
+00:22:34.000 --> 00:23:07.860
+e tá aí mudando de novo para mim, no caso já até tá rodando, pô não prometeu de novo, atualiza esse cara, vamos dar uma olhada, aqui ó pods e já encontrou aqui mais um e ele inclusive bota as labels pra mim aqui ó, aplicação MongoDB, job Kubernetes pods, Kubernetes pod name que é o nome do pod, a instância, quena do pódio do coxa kubernetes
+
+190
+00:23:07.860 --> 00:23:15.000
+aqui bota a pi já está começando aqui as métricas ou atualizar de novo seja tá
+
+191
+00:23:15.000 --> 00:23:30.560
+pegando ainda não mora um pouquinho agora está pegando, está aqui pegando o MongoDB, se eu vier aqui em gráfico, inclusive consigo ver
+
+192
+00:23:30.560 --> 00:23:40.640
+aqui o MongoDB underscore up, ele me mostra aqui que o MongoDB está em pé, está rodando. Então a
+
+193
+00:23:40.640 --> 00:23:50.800
+gente já tem aqui o Prometheus rodando também no Kubernetes, tanto a aplicação quanto o Prometheus e vamos ver agora como é que funciona a parte de consulta com o
+
+194
+00:23:50.800 --> 00:23:51.800
+PROMQL.
+

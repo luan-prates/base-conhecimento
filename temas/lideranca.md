@@ -109,3 +109,12 @@ Nenhuma aula com foco neste tema.
 ### Analista de Dados — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## DevOps Pro
+
+### DevOps Pro 2.0 — 2 aulas
+
+**Comece por estas:**
+
+- [Algoritmo RAFT](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a04-algoritmo-raft.md) — Kubernetes 2.0 - Administração, 12:20, 36 menções
+- [Os 3 Principios do DevOps](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m02-principios-e-ferramentas-devops/dp02-m02-a01-os-3-principios-do-devops.md) — Introdução a DevOps, 19:05, 6 menções

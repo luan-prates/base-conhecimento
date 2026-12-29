@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:17.600
+Bom, legal. Então agora a gente tem aqui as métricas não só da aplicação, mas da nossa malha de serviço, do nosso Service Mesh funcionando e já é possível coletar essas métricas, trabalhar elas em dashboards, criar alertas e tudo mais.
+
+2
+00:00:17.600 --> 00:00:38.830
+Mas eu tenho certeza que ficou uma dúvida aí pra você. Quais são essas principais métricas que o Istio fornece? Então o objetivo aqui desse vídeo vai ser justamente mostrar isso pra você. E aí, com esse conhecimento, você vai conseguir saber como trabalhar corretamente com essas métricas pra obter o dado que você precisa.
+
+3
+00:00:38.830 --> 00:00:53.860
+Existem duas métricas que são essenciais em 90% dos dashboards, e essas duas é que você deve se atentar mais.
+
+4
+00:00:53.860 --> 00:01:21.000
+utilizar mais para montar as suas soluções de observabilidade. A primeira é o Issue Requests Total, que a gente utilizou inclusive aqui como exemplo. Essa métrica é do tipo counter, ou seja, ela vai sempre incrementando, ela não vai diminuir nunca. É um dos tipos de métricas do Prometheus. Eu não vou entrar aqui nesses tipos de métricas, porque tem lá no curso de Prometheus.
+
+5
+00:01:21.000 --> 00:01:48.320
+E o que essa métrica vai fazer? Ela vai medir o total de requisições HTTP, o total de requisições que foram feitas em um determinado endpoint, em um determinado serviço. E onde é que você vai utilizar esse cara? Para você saber a quantidade de requisições por segundo, para você saber a taxa de erros da sua aplicação, para saber quantas requisições foram feitas com sucesso, quantas foram feitas com
+
+6
+00:01:48.320 --> 00:02:08.870
+disponibilidade do seu serviço para você saber como é que está a taxa de disponibilidade do seu serviço. Então sempre que você quiser saber a quantidade de requisições, taxa de requisições por segundo e também disponibilidade e taxa de erro, você vai ir no Issue Requests Total.
+
+7
+00:02:08.870 --> 00:02:32.350
+Tem algumas labels que são importantes nessa nossa métrica, que é o Source Workload, que é o serviço que fez a requisição, o Destination Workload, que é o serviço que recebeu essa requisição, e aqui o Response Code, que vai ser o código de resposta, o código HTTP 200, 404 ou 500.
+
+8
+00:02:32.350 --> 00:02:49.790
+e o repórter que vai ser o Sunset ou o Destination. Então se eu pegar essa métrica aqui, deixa eu pegar ela aqui para a gente dar uma olhada melhor. Eu vou colocar aqui ó, eu consigo ver várias labels. Putz, tem uma porrada aqui de informações.
+
+9
+00:02:49.790 --> 00:03:17.620
+Mas se você se atentar aqui nessas quatro, que são as principais, você consegue pegar muita informação. Você vai conseguir saber aqui a quantidade de requests por segundo e separar a quantidade de requests considerando o destino para onde vai e também a origem, porque você tem aqui o Source Workload e o Destination Workload. Fabrício, mas por que eu vou saber isso? Onde é que eu vou utilizar esse cara?
+
+10
+00:03:17.620 --> 00:03:47.050
+Digamos que você tem um microserviço que tem várias versões diferentes, como por exemplo, aqui a própria aplicação de Reviews. Cara, eu tenho um Reviews aqui, 1, 2, 3 e por aí vai, no caso aqui do 1 ao 3. Você consegue ver como é que está o comportamento de cada chamada, levando em consideração para qual microserviço esse cara está indo. Então, isso te ajuda muito na hora de você identificar se uma versão está melhor do que a outra,
+
+11
+00:03:47.050 --> 00:04:06.810
+se o tempo de resposta de uma tá melhor do que a outra, como é que tá a quantidade de requisições, como é que tá a taxa de resposta, e aí você consegue mostrar isso num dashboard para verificar a eficiência de versões diferentes de uma aplicação. Então esse cara, brother,
+
+12
+00:04:06.810 --> 00:04:29.460
+com toda certeza você vai ter aí no seu dashboard, você vai colocar aí para visualizar as informações da sua aplicação, porque é um dado essencial quando a gente fala em disponibilidade de aplicações, quando a gente fala em cuidado, em observabilidade de um ambiente e de microserviços.
+
+13
+00:04:29.460 --> 00:04:53.150
+Outra métrica muito importante que você vai utilizar no seu dia a dia é o Issue Request Duration Milliseconds. A primeira métrica aqui, a Request Total, eu falei muito sobre quantidade de requisições, taxa de erro da aplicação e tudo mais. Esse cara aqui vai falar sobre a duração, ele vai falar sobre
+
+14
+00:04:53.150 --> 00:05:19.540
+tempo de resposta ele vai falar sobre latência então esse cara aqui ele é do tipo histogram então ele vai trabalhar ali com buckets com intervalos de tempo e você vai medir aqui a latência das suas requisições claro em milissegundos ele tem aqui os seus buckets default em padrão é um milissegundo cinco dez e por aí vai e você vai utilizar para detectar
+
+15
+00:05:19.540 --> 00:05:44.530
+como é que está a latência da sua aplicação pegando aqui o P50, P90, P99 ou que você determinar você vai utilizar para SLIs de performance com a amostragem da minha aplicação que está retornando um tempo de resposta menor que 25 milissegundos. Digamos que 99% das chamadas da minha aplicação
+
+16
+00:05:44.530 --> 00:06:03.690
+Está retornando ali com menos de 10 segundos, mas eu tenho 1% que está ali acima desses 10, está em 25 e por aí vai. Então você vai utilizar para detectar se o tempo de resposta da sua aplicação está muito lento. Então eu vou pegar aqui o IssueRequestDurationMilliseconds
+
+17
+00:06:03.690 --> 00:06:29.460
+e vou colocar aqui no Prometheus. Executo e aí ele não me retorna nada. Por quê? Porque como eu estou trabalhando aqui com um histogram, eu vou precisar trabalhar com três métricas diferentes. Eu vou ter aqui o milliseconds underscore bucket que vai representar as contagens de requisição por byte.
+
+18
+00:06:29.460 --> 00:06:45.550
+vou trabalhar ali com aquela label less equal na L E inclusive aqui ó L E 0.5 né então menores do que 5 milissegundos então cara aqui eu vou ter
+
+19
+00:06:45.550 --> 00:07:11.640
+todos os dados de todos os meus serviços. Você vê que é uma quantidade bem grande de registros de métricas. Então, eu tenho aqui o bucket, eu tenho aqui o sum, que vai ter também o total de todas as minhas latências, e eu vou ter aqui o count, que vai ser a contagem total de requisições. Então, eu vou trabalhar com essas três informações.
+
+20
+00:07:11.640 --> 00:07:35.350
+E é claro que eu vou ter ali as labels também mais importantes, como por exemplo, o Source Workload. Deixa eu procurar aqui. Deixa eu tentar filtrar aqui. Source Workload, que vai ser quem reportou ali a minha métrica. Então, vou botar aqui. Vou botar aqui, um igual.
+
+21
+00:07:35.450 --> 00:08:04.530
+Aqui eu posso botar, por exemplo, o meu ProductPage para pegar aqui as informações. E aí eu tenho o SourceApp, eu tenho o SourceVersion, o DestinationVersion, o DestinationService e por aí vai. Eu vou fazer o seguinte, eu vou criar um documento com todas essas métricas, com as principais labels para você ter documentado e você conseguir testar aí no seu dia a dia e aprofundar ainda mais nessas métricas.
+
+22
+00:08:04.530 --> 00:08:20.440
+Mas além dessas duas métricas que eu tenho aqui que eu vou utilizar em 90% dos meus dashboards eu tenho também aqui outras métricas que você também vai utilizar como por exemplo o issueRequestByte
+
+23
+00:08:20.440 --> 00:08:39.560
+e o Issue Responsibility, que vai representar o tamanho do body das suas requisições e das respostas. Eu tenho o Issue TCP Connection Opened Total e o Closed Total, que vão ser as conexões TCP abertas e fechadas. E aí eu só vou ter isso em conexões TCP.
+
+24
+00:08:39.560 --> 00:09:09.530
+E eu tenho também aqui o RequestMessageTotal e também aqui o ResponseTotal que vão ser utilizados aqui em gRPC. De novo, eu vou disponibilizar aí para você um documento com essas principais métricas. Agora é importante que você pare aqui um pouquinho, dedique um tempo em testar a coleta de métricas, a visualização, monta aí alguns dashboards, faz alguns comandos para um QL. Eu vou deixar também algumas dicas de comando para um QL.
+
+25
+00:09:09.530 --> 00:09:20.110
+para você utilizar e ver tudo isso funcionando. Terminando de exercitar, vamos avançar agora para a parte de tracing.
+

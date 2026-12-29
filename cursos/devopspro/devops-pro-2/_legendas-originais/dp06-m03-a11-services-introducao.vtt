@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.080
+Bom, só de bola. Então, você já conseguiu subir a sua aplicação utilizando o pod,
+
+2
+00:00:05.200 --> 00:00:08.820
+criando seus containers dentro do Kubernetes e da maneira certa,
+
+3
+00:00:09.020 --> 00:00:12.900
+utilizando o deployment, o replica set e também o pod,
+
+4
+00:00:13.240 --> 00:00:18.460
+onde o pod vai executar o container, o replica set vai gerenciar os seus pods
+
+5
+00:00:18.460 --> 00:00:24.200
+e o deployment vai gerenciar e criar os replica sets para garantir a troca de versão.
+
+6
+00:00:24.480 --> 00:00:27.680
+Mas, faltou um ponto muito importante
+
+7
+00:00:27.680 --> 00:00:35.300
+né daqui no nosso serviço na nossa aplicação rodando no kubernetes nós não conseguimos acessar
+
+8
+00:00:35.300 --> 00:00:48.040
+a nossa aplicação a gente até conseguiu fazer ali na utilizando o port forward que é um recurso do Kubernetes para você fazer o redirecionamento da porta local da sua máquina
+
+9
+00:00:48.040 --> 00:00:53.260
+com a porta do pod que você está executando no Kubernetes.
+
+10
+00:00:53.620 --> 00:00:56.840
+Mas essa não é a forma que a gente vai utilizar no dia a dia.
+
+11
+00:00:56.840 --> 00:01:07.000
+Para expor as nossas aplicações, para expor os nossos pods, eu tenho que trabalhar com um outro objeto do Kubernetes, que é o service.
+
+12
+00:01:07.280 --> 00:01:14.180
+O service, ele é o ponto de comunicação com os meus pods, com as réplicas dos meus pods.
+
+13
+00:01:14.520 --> 00:01:18.980
+Lembra que eu falei antes, lá na introdução do Kubernetes, sobre o service discovery,
+
+14
+00:01:18.980 --> 00:01:27.420
+que é o ponto de comunicação que vai ter todos os endereços das instâncias do meu serviço e além de ter esses
+
+15
+00:01:27.420 --> 00:01:35.320
+endereços, ele vai ser o ponto de comunicação e de recebimento das chamadas para balancear a carga
+
+16
+00:01:35.320 --> 00:01:41.820
+entre as réplicas. É exatamente isso que ele vai fazer. Eu vou abrir aqui a ilustração e aí aqui
+
+17
+00:01:41.820 --> 00:01:46.300
+você pode ver até um exemplo. eu tenho aqui dois pode né o melhor
+
+18
+00:01:46.300 --> 00:01:54.760
+eu tenho três pode sendo que na verdade dois deles a réplica de uma aplicação e tem um outro pode aqui
+
+19
+00:01:54.760 --> 00:02:05.340
+que é uma outra aplicação digamos que cara esse pode aqui ele quer se comunicar com esse pós aqui internamente no kubernetes.
+
+20
+00:02:06.020 --> 00:02:09.800
+Eu poderia fazer isso aqui via IP, por exemplo?
+
+21
+00:02:10.460 --> 00:02:11.740
+Poderia, poderia.
+
+22
+00:02:11.940 --> 00:02:18.420
+Funcionaria numa boa, mas a gente sabe que trabalhar com IP no kubernetes não é uma
+
+23
+00:02:18.420 --> 00:02:19.460
+boa prática.
+
+24
+00:02:19.460 --> 00:02:25.600
+E para isso, para criar esse ponto de comunicação, vai entrar aqui o service.
+
+25
+00:02:25.760 --> 00:02:29.200
+Então o service vai exercer exatamente esse papel.
+
+26
+00:02:29.680 --> 00:02:33.320
+Então a minha aplicação aqui que quiser se comunicar com o pod,
+
+27
+00:02:33.600 --> 00:02:39.860
+ou até eu mesmo que vá comunicar com esse cara, eu vou utilizar o service para isso.
+
+28
+00:02:39.860 --> 00:02:44.880
+E aí com isso, eu consigo não só ter esse ponto único de comunicação,
+
+29
+00:02:49.800 --> 00:02:50.060
+mas ele também vai fazer esse balanceamento de carga aqui.
+
+30
+00:02:54.100 --> 00:02:54.420
+Ele vai fazer essa distribuição de requisições.
+
+31
+00:02:58.480 --> 00:02:58.960
+Eu tenho quatro tipos diferentes de service.
+
+32
+00:03:03.920 --> 00:03:04.100
+Eu tenho o service do tipo Cluster IP, eu tenho o service do tipo NodePort,
+
+33
+00:03:08.900 --> 00:03:09.180
+eu tenho o service do tipo Load Balancer e eu tenho o external name.
+
+34
+00:03:12.800 --> 00:03:13.160
+Na verdade a gente tem mais um, só que eu não vou falar sobre ele aqui agora.
+
+35
+00:03:21.340 --> 00:03:21.500
+A gente vai entender primeiro esses quatro e depois a gente aprofunda nos outros e vê esses caras funcionando na prática.
+
+36
+00:03:24.620 --> 00:03:25.000
+Então agora vamos ver cada um desses caras aqui.
+

@@ -1,0 +1,2410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.520
+Bom, então vamos lá começar aqui a nossa implementação do OpenTelemetry Collector no Dock e depois no Kubernetes.
+
+2
+00:00:08.140 --> 00:00:14.520
+É claro que é importante você saber trabalhar com o Dock, saber o que é o Docker Compose,
+
+3
+00:00:14.800 --> 00:00:19.320
+saber trabalhar com o Kubernetes, utilizar o Helm para fazer todo esse setup.
+
+4
+00:00:19.460 --> 00:00:25.440
+Eu não vou entrar aqui em Dock nem em Kubernetes, eu já considero que você sabe utilizar.
+
+5
+00:00:25.840 --> 00:00:29.300
+Se você não sabe, vai lá no curso de Docker, curso de Kubernetes,
+
+6
+00:00:29.760 --> 00:00:32.400
+assiste às aulas, entende como eles funcionam,
+
+7
+00:00:32.740 --> 00:00:36.720
+entende como executar aplicações lá, e aí depois você volta para cá.
+
+8
+00:00:36.880 --> 00:00:37.320
+Fechado?
+
+9
+00:00:37.660 --> 00:00:39.060
+O que a gente vai fazer aqui?
+
+10
+00:00:39.060 --> 00:00:41.440
+Qual vai ser o nosso objetivo?
+
+11
+00:00:41.720 --> 00:00:45.760
+O que a gente tem agora e o que a gente vai ainda implementar.
+
+12
+00:00:46.060 --> 00:00:49.900
+Se você dá uma olhada no código do projeto que está disponível para você,
+
+13
+00:00:50.240 --> 00:00:55.800
+eu já coloquei aqui alguns recursos, alguns componentes que a gente vai precisar,
+
+14
+00:00:55.900 --> 00:00:57.080
+algumas configurações.
+
+15
+00:00:57.500 --> 00:01:00.260
+Aqui você vê que eu já tenho um Docker Compose,
+
+16
+00:01:00.260 --> 00:01:11.460
+só que nesse Docker Compose eu tenho a aplicação A, a aplicação B, a aplicação C, da mesma forma que a gente utilizou aqui nas aulas anteriores.
+
+17
+00:01:11.800 --> 00:01:23.320
+E eu adicionei aqui o Jager, configuração básica, all-in-one, configuração só para realmente funcionar, para ter ali um ambiente de POC, uma prova de conceito ou teste.
+
+18
+00:01:23.900 --> 00:01:26.240
+Então não usa essa configuração em produção.
+
+19
+00:01:26.700 --> 00:01:28.020
+Beleza? Eu tenho
+
+20
+00:01:28.020 --> 00:01:29.860
+aqui também o Prometheus.
+
+21
+00:01:30.600 --> 00:01:31.920
+Ok? E eu tenho aqui o
+
+22
+00:01:31.920 --> 00:01:33.440
+Grafana Lock. Então, eu tenho
+
+23
+00:01:33.440 --> 00:01:36.040
+métrica, log e tracing.
+
+24
+00:01:36.240 --> 00:01:37.860
+E, é claro, eu coloquei aqui
+
+25
+00:01:37.860 --> 00:01:40.140
+o Grafana pra gente
+
+26
+00:01:40.140 --> 00:01:41.800
+poder visualizar as informações.
+
+27
+00:01:42.420 --> 00:01:44.160
+A única coisa que tem aqui a mais
+
+28
+00:01:44.160 --> 00:01:45.040
+nesse Grafana,
+
+29
+00:01:50.000 --> 00:01:50.380
+que talvez você não saiba ou não tenha conhecimento,
+
+30
+00:01:52.620 --> 00:01:52.680
+é essa parte aqui de configuração do DataSource.
+
+31
+00:01:54.640 --> 00:01:59.240
+Eu já criei aqui um arquivo em YAML e ele já vai configurar o DataSource de todos esses caras
+
+32
+00:01:59.240 --> 00:02:01.060
+assim que eu executar.
+
+33
+00:02:01.140 --> 00:02:04.140
+Isso aqui é um recurso bem interessante, ajuda bastante.
+
+34
+00:02:04.620 --> 00:02:06.100
+Se você quiser saber mais sobre isso,
+
+35
+00:02:06.380 --> 00:02:08.340
+o curso de Prometheus e Grafana
+
+36
+00:02:08.340 --> 00:02:09.800
+tem esse tópico lá
+
+37
+00:02:09.800 --> 00:02:11.540
+para você conferir, beleza?
+
+38
+00:02:12.360 --> 00:02:13.640
+Então, ok.
+
+39
+00:02:13.900 --> 00:02:15.900
+A gente tem aqui essa configuração. Você pode
+
+40
+00:02:15.900 --> 00:02:17.120
+utilizar sem problema nenhum.
+
+41
+00:02:17.800 --> 00:02:19.900
+Se você der uma olhada aqui na configuração,
+
+42
+00:02:20.280 --> 00:02:21.960
+você vai ver que é bem tranquilo de
+
+43
+00:02:21.960 --> 00:02:23.780
+replicar e de configurar.
+
+44
+00:02:29.740 --> 00:02:30.180
+Qualquer dúvida, confere lá ou também no fórum e na comunidade lá do Discord.
+
+45
+00:02:33.220 --> 00:02:33.540
+Então, legal, eu já tenho aqui tudo definido,
+
+46
+00:02:36.600 --> 00:02:37.060
+falta agora colocar o OpenTelemetry Collector.
+
+47
+00:02:40.120 --> 00:02:40.220
+Então, o que a gente vai fazer aqui nesse cenário?
+
+48
+00:02:42.960 --> 00:02:43.500
+Deixa eu só ilustrar aqui para ficar melhor de visualizar.
+
+49
+00:02:51.420 --> 00:02:51.720
+Nesse momento, eu tenho as aplicações, aqui o app A, o app B e o app C, certo?
+
+50
+00:02:55.740 --> 00:02:56.200
+E aí, é claro, eles se comunicam em strc e tal, mas eu não vou colocar isso aqui.
+
+51
+00:02:59.600 --> 00:03:00.240
+E a gente tem aqui as ferramentas de observabilidade.
+
+52
+00:03:08.640 --> 00:03:08.860
+Falta agora fazer a cola desses caras, que vai ser aqui justamente o Open Telemetry Collector.
+
+53
+00:03:10.380 --> 00:03:10.760
+Então, é isso que a gente vai fazer.
+
+54
+00:03:18.100 --> 00:03:21.500
+Vou botar aqui o Hotel Collector para fazer aqui a ligação, onde eu vou enviar tudo para cá. Aqui a gente já fez as implementações aqui no código.
+
+55
+00:03:21.940 --> 00:03:29.160
+E aqui o Collector depois vai enviar essas informações para cada ferramenta.
+
+56
+00:03:29.660 --> 00:03:32.980
+É isso aqui que a gente vai fazer agora.
+
+57
+00:03:33.200 --> 00:03:33.640
+Fechado?
+
+58
+00:03:33.920 --> 00:03:34.560
+Então, vamos lá.
+
+59
+00:03:34.680 --> 00:03:39.760
+Primeiro, no Docker, eu vou vir aqui e vamos começar a implementação.
+
+60
+00:03:40.140 --> 00:03:46.740
+Eu posso fazer aqui a ordem, eu posso mudar um pouquinho, mas o que eu vou ter que fazer aqui, basicamente?
+
+61
+00:03:47.080 --> 00:03:53.760
+Eu vou ter que configurar aqui toda a parte do OpenTelemetryCollector,
+
+62
+00:03:54.140 --> 00:03:57.080
+configurar o OpenTelemetryCollector,
+
+63
+00:03:57.080 --> 00:04:02.080
+e também adicionar no Docker Compose,
+
+64
+00:04:02.800 --> 00:04:05.920
+para poder criar aí todos os recursos.
+
+65
+00:04:06.040 --> 00:04:08.360
+Eu vou adicionar no Compose e vou fazer a configuração.
+
+66
+00:04:08.620 --> 00:04:12.020
+Como é que eu faço a configuração do Collector?
+
+67
+00:04:12.020 --> 00:04:17.020
+Como é que eu faço para configurar os receivers, os meus processos?
+
+68
+00:04:17.160 --> 00:04:22.620
+Como é que eu faço para configurar o exporter, a pipeline e tudo mais?
+
+69
+00:04:22.980 --> 00:04:27.060
+Tudo isso eu vou fazer via arquivo YAML.
+
+70
+00:04:27.200 --> 00:04:28.420
+Não seria diferente, né?
+
+71
+00:04:28.520 --> 00:04:31.840
+O Prometheus é via YAML, o Bernadette é com YAML
+
+72
+00:04:31.840 --> 00:04:34.460
+e aqui o Collector vai ser com YAML também.
+
+73
+00:04:35.000 --> 00:04:39.560
+Então, essa configuração aqui vai ser feita via arquivo YAML.
+
+74
+00:04:39.560 --> 00:04:43.560
+Então, eu posso já criar aqui o Collector direto,
+
+75
+00:04:44.440 --> 00:04:46.400
+o Collector config, a configuração,
+
+76
+00:04:47.000 --> 00:04:50.860
+ou posso adicionar primeiro, fazer a configuração
+
+77
+00:04:50.860 --> 00:04:54.780
+e depois fazer a adição da configuração no meu Compose.
+
+78
+00:04:55.100 --> 00:04:58.540
+Eu vou fazer o seguinte, para não ter que ir e voltar e tudo mais,
+
+79
+00:04:58.540 --> 00:05:04.520
+eu vou já criar aqui o meu arquivo de configuração do OpenTelemetry Collector.
+
+80
+00:05:05.960 --> 00:05:06.680
+Então, vamos lá.
+
+81
+00:05:11.860 --> 00:05:12.060
+Aqui, no nosso projeto, eu criei aqui um diretório .docker,
+
+82
+00:05:15.500 --> 00:05:17.120
+onde eu tenho o arquivo de configuração do Prometheus. Eu já tenho aqui o Prometheus.
+
+83
+00:05:17.360 --> 00:05:21.180
+O Prometheus já está mapeado nesse arquivo de configuração.
+
+84
+00:05:21.500 --> 00:05:22.980
+Vamos ver aqui. Cadê?
+
+85
+00:05:24.180 --> 00:05:25.820
+Aqui, docker
+
+86
+00:05:25.820 --> 00:05:27.940
+prometeus.yaml, e aí eu vou
+
+87
+00:05:27.940 --> 00:05:29.840
+fazer o seguinte, eu vou adicionar aqui
+
+88
+00:05:29.840 --> 00:05:31.940
+também o meu collector.yaml.
+
+89
+00:05:33.180 --> 00:05:34.100
+Então, eu vou botar aqui
+
+90
+00:05:34.100 --> 00:05:35.940
+collector.yaml
+
+91
+00:05:37.120 --> 00:05:37.860
+e a gente vai
+
+92
+00:05:37.860 --> 00:05:39.980
+fazer a configuração toda aqui.
+
+93
+00:05:40.580 --> 00:05:41.940
+E o primeiro ponto que
+
+94
+00:05:41.940 --> 00:05:44.020
+eu tenho que configurar é o meu
+
+95
+00:05:44.020 --> 00:06:05.760
+receiver, né, ou os meus receivers, que vai definir justamente os endpoints que eu vou trabalhar, como é que eu vou fazer para enviar os meus dados de telemetria, os meus dados de observabilidade, métrica, log, tracing e por aí vai Então aqui eu vou Configurar o
+
+96
+00:06:05.760 --> 00:06:08.160
+OTLP, o Open Telemetry
+
+97
+00:06:08.160 --> 00:06:09.700
+Protocol, que é o que eu vou trabalhar
+
+98
+00:06:09.700 --> 00:06:12.180
+Lembrando que eu vou configurar aqui o HTTP
+
+99
+00:06:12.180 --> 00:06:13.880
+E o GRPC
+
+100
+00:06:13.880 --> 00:06:15.840
+Então vamos lá
+
+101
+00:06:15.840 --> 00:06:17.900
+Vou botar aqui o OTLP
+
+102
+00:06:17.900 --> 00:06:19.760
+Certo? E aí agora
+
+103
+00:06:19.760 --> 00:06:21.820
+Eu vou adicionar os
+
+104
+00:06:21.820 --> 00:06:24.360
+Protocolos de comunicação
+
+105
+00:06:24.360 --> 00:06:25.720
+Como é que eu vou enviar Qual vai ser a forma que eu vou envicionar os protocolos de comunicação. Como é que eu vou enviar?
+
+106
+00:06:25.880 --> 00:06:28.880
+Qual vai ser a forma que eu vou enviar essas informações?
+
+107
+00:06:29.340 --> 00:06:33.040
+E aí, como eu disse, vou utilizar HTTP, certo?
+
+108
+00:06:33.120 --> 00:06:35.320
+Então, eu vou ter um endpoint HTTP
+
+109
+00:06:35.320 --> 00:06:38.460
+e eu também vou ter um gRPC.
+
+110
+00:06:38.800 --> 00:06:40.280
+E aí, o que eu vou fazer aqui?
+
+111
+00:06:40.280 --> 00:06:43.240
+Eu só vou definir o endpoint.
+
+112
+00:06:43.920 --> 00:06:46.680
+Quem é que vai enviar essas informações.
+
+113
+00:06:47.340 --> 00:06:54.940
+E aí aqui é importante porque eu vou definir por qual porta eu vou escutar as chamadas HTTP.
+
+114
+00:06:54.940 --> 00:07:04.980
+Então por exemplo aqui eu vou botar 0.0.0.0 2.43 no caso não vai ser um 7 vai ser um 8.
+
+115
+00:07:05.180 --> 00:07:13.600
+Então isso significa o seguinte, eu estou criando um endpoint onde qualquer um pode enviar as informações
+
+116
+00:07:13.600 --> 00:07:18.340
+e esse cara vai estar sendo executado na porta 4318.
+
+117
+00:07:18.340 --> 00:07:25.560
+É claro que essa porta tem que estar exposta, tem que ter lá as regras de firewall liberando e tudo mais.
+
+118
+00:07:25.560 --> 00:07:32.480
+Mas sem isso aqui, não adianta ter isso configurado no ambiente, porta, firewall e todo o resto,
+
+119
+00:07:32.880 --> 00:07:41.300
+que o OpenTelemetry Collector não vai escutar essas chamadas HTTP, esses envios de dados HTTP.
+
+120
+00:07:41.640 --> 00:07:44.940
+Então eu preciso colocar isso aqui. Legal.
+
+121
+00:07:49.180 --> 00:07:58.540
+de dados http então eu preciso colocar isso aqui legal agora configurei o http eu vou configurar também o grpc certo e aí eu vou definir aqui só que eu botar aqui ó eu posso copiar aqui eu vou
+
+122
+00:07:58.540 --> 00:08:07.640
+colocar o meu endpoint mas no caso eu vou botar 4317. Então, se eu quiser enviar os dados via HTTP, 4318.
+
+123
+00:08:07.960 --> 00:08:14.420
+Se eu quiser chamar aqui e enviar as informações via GRPC, 4317.
+
+124
+00:08:14.600 --> 00:08:15.900
+E aí você escolhe.
+
+125
+00:08:16.000 --> 00:08:17.980
+Você pode habilitar um, pode desabilitar.
+
+126
+00:08:18.380 --> 00:08:22.520
+E aí é como você vai receber as informações.
+
+127
+00:08:23.140 --> 00:08:26.780
+Depois que eu tenho aqui o meu receiver eu preciso
+
+128
+00:08:26.780 --> 00:08:32.720
+adicionar o meu processos certo como é que eu vou processar essas informações
+
+129
+00:08:32.720 --> 00:08:38.480
+e uma das melhores formas de você processar aqui os seus dados de
+
+130
+00:08:38.480 --> 00:08:44.300
+telemetria pra você não onerar a aplicação no onerar o próprio colector e
+
+131
+00:08:44.300 --> 00:08:47.260
+até o envio dos dados nas ferramentas,
+
+132
+00:08:47.280 --> 00:08:49.120
+é você fazer isso em batch.
+
+133
+00:08:49.120 --> 00:08:51.900
+Então, o Open Telemetry Collector,
+
+134
+00:08:52.040 --> 00:08:53.800
+ele vai receber esses dados,
+
+135
+00:08:54.260 --> 00:08:56.460
+vai acumular por um determinado tempo
+
+136
+00:08:56.460 --> 00:08:57.720
+e vai enviar.
+
+137
+00:08:58.120 --> 00:09:00.920
+Então, você vai fazer sempre o processamento em batch.
+
+138
+00:09:01.340 --> 00:09:03.500
+Não faz sentido você também,
+
+139
+00:09:03.700 --> 00:09:06.960
+sempre que você receber, já redirecionar a
+
+140
+00:09:06.960 --> 00:09:14.100
+informação que você acaba é consumindo muito recurso na você acaba o negando ali as aplicações
+
+141
+00:09:14.100 --> 00:09:19.380
+e também as ferramentas então acumula de uma quantidade e envia na que é o que normalmente
+
+142
+00:09:19.380 --> 00:09:26.960
+a gente faz né então vou botar aqui em batch vou botar aqui um timeout de, sei lá, 10 segundos,
+
+143
+00:09:27.560 --> 00:09:38.780
+e aqui eu vou definir o send batch size, ou seja, ele vai acumular aqui um tamanho de 1024, certo?
+
+144
+00:09:38.780 --> 00:09:45.700
+Ele vai acumular aí para mim, mais ou menos aí, um mega mega e aí vai enviar a informação.
+
+145
+00:09:46.180 --> 00:09:47.980
+Então, beleza. Vou deixar
+
+146
+00:09:47.980 --> 00:09:50.040
+aqui um mega de informação e vai
+
+147
+00:09:50.040 --> 00:09:51.680
+enviar. Então,
+
+148
+00:09:52.200 --> 00:09:53.780
+ok. Deixei aqui o meu
+
+149
+00:09:53.780 --> 00:09:55.800
+processo e
+
+150
+00:09:55.800 --> 00:09:58.100
+agora eu vou botar aqui o meu
+
+151
+00:09:58.100 --> 00:10:00.000
+exporters. Como é que eu
+
+152
+00:10:00.000 --> 00:10:01.780
+vou enviar
+
+153
+00:10:01.780 --> 00:10:03.740
+essas informações?
+
+154
+00:10:04.000 --> 00:10:05.580
+Ou melhor, para quem eu vou enviar
+
+155
+00:10:05.580 --> 00:10:07.840
+essas informações. E aí,
+
+156
+00:10:08.100 --> 00:10:10.000
+no exporters, assim como eu
+
+157
+00:10:10.000 --> 00:10:11.800
+fiz no meu código, na minha
+
+158
+00:10:11.800 --> 00:10:13.960
+instrumentação, eu vou ter o meu
+
+159
+00:10:13.960 --> 00:10:15.580
+exporter de métrica,
+
+160
+00:10:15.940 --> 00:10:17.820
+de log e de trace. Eu vou ter
+
+161
+00:10:17.820 --> 00:10:19.900
+aqui os três, para cada
+
+162
+00:10:19.900 --> 00:10:22.040
+provider. Então, vamos lá.
+
+163
+00:10:22.240 --> 00:10:23.740
+Eu vou colocar aqui primeiro
+
+164
+00:10:23.740 --> 00:10:25.380
+o Prometheus, certo? Vou colocar aqui primeiro o Prometheus,
+
+165
+00:10:26.340 --> 00:10:27.420
+certo? Vou botar aqui
+
+166
+00:10:27.420 --> 00:10:30.420
+o Prometheus. E aí, o Prometheus
+
+167
+00:10:30.420 --> 00:10:31.700
+é um pouquinho diferente.
+
+168
+00:10:32.000 --> 00:10:33.620
+Eu posso fazer de duas formas.
+
+169
+00:10:33.860 --> 00:10:35.900
+Eu posso disponibilizar um
+
+170
+00:10:35.900 --> 00:10:37.820
+endpoint para o Prometheus coletar,
+
+171
+00:10:38.000 --> 00:10:40.060
+utilizando a arquitetura
+
+172
+00:10:40.060 --> 00:10:41.800
+do Prometheus de Scrap,
+
+173
+00:10:41.860 --> 00:10:43.520
+onde ele vai coletar
+
+174
+00:10:43.520 --> 00:10:45.180
+as informações
+
+175
+00:10:45.180 --> 00:10:47.440
+da mesma forma que ele já trabalha,
+
+176
+00:10:47.740 --> 00:10:52.760
+ou eu posso enviar direto para o endpoint do OpenTelement Protocol,
+
+177
+00:10:53.060 --> 00:10:58.400
+onde ele vai e envia, aqui o collector envia as informações.
+
+178
+00:10:58.940 --> 00:11:04.160
+E aí o Prometheus deixa de ter um papel ativo na coleta das métricas
+
+179
+00:11:04.160 --> 00:11:07.000
+e passa a ter um papel passivo.
+
+180
+00:11:07.120 --> 00:11:09.380
+Ele vai receber essas métricas.
+
+181
+00:11:09.760 --> 00:11:11.140
+E aí um ponto importante.
+
+182
+00:11:11.300 --> 00:11:12.960
+Você pode fazer um, pode fazer no outro.
+
+183
+00:11:13.060 --> 00:11:14.220
+O que a gente vai fazer aqui?
+
+184
+00:11:14.660 --> 00:11:18.820
+Aqui eu vou seguir as boas práticas da documentação do Prometheus.
+
+185
+00:11:19.360 --> 00:11:21.280
+Lá na documentação, se você conferir,
+
+186
+00:11:21.400 --> 00:11:23.940
+eu vou colocar o link aí embaixo para você dar uma olhada.
+
+187
+00:11:28.200 --> 00:11:28.360
+Eles recomendam que você não mude essa configuração no Prometheus,
+
+188
+00:11:34.480 --> 00:11:34.940
+que ele vá lá e colete as informações, não enviar para o protocolo do OpenTelemetry.
+
+189
+00:11:36.380 --> 00:11:36.540
+Então, eu vou manter isso aqui.
+
+190
+00:11:38.940 --> 00:11:39.140
+Então, eu vou trabalhar com o Prometheus, certo?
+
+191
+00:11:52.240 --> 00:12:06.580
+E aí, eu vou colocar aqui o endpoint 0.0.0 aqui 88 87 Ok legal então feito aqui que que eu vou fazer aqui agora eu vou agora colocar o otlp definido aqui do IEG definir aqui para Jäger, e aí no nosso caso aqui, mesma
+
+192
+00:12:06.580 --> 00:12:07.960
+coisa, eu vou botar o endpoint
+
+193
+00:12:07.960 --> 00:12:10.500
+e aí um ponto importante, aqui inclusive
+
+194
+00:12:10.500 --> 00:12:12.580
+ele já preencheu, eu posso colocar
+
+195
+00:12:12.580 --> 00:12:14.080
+aqui o endpoint para enviar
+
+196
+00:12:14.080 --> 00:12:16.360
+mas eu tenho que colocar aqui
+
+197
+00:12:16.360 --> 00:12:18.460
+o endereço e a porta correta
+
+198
+00:12:18.460 --> 00:12:20.580
+como é que eu vou saber aqui o endereço?
+
+199
+00:12:20.720 --> 00:12:21.740
+eu tenho que dar uma olhada
+
+200
+00:12:21.740 --> 00:12:26.000
+no Compose, eu já tenho ele aqui criado. Eu tenho que
+
+201
+00:12:26.000 --> 00:12:28.000
+pegar aqui o nome do meu serviço
+
+202
+00:12:28.000 --> 00:12:29.840
+e colocar aqui
+
+203
+00:12:29.840 --> 00:12:31.660
+no endpoint.
+
+204
+00:12:32.240 --> 00:12:34.060
+É claro que, cara, o Jager
+
+205
+00:12:34.060 --> 00:12:36.200
+está rodando num servidor, está rodando
+
+206
+00:12:36.200 --> 00:12:37.940
+num crush Kubernetes. Você tem que colocar um
+
+207
+00:12:37.940 --> 00:12:39.460
+endereço ali que você vai
+
+208
+00:12:39.460 --> 00:12:41.920
+enviar, um endereço que
+
+209
+00:12:41.920 --> 00:12:43.720
+você vai conseguir acessar
+
+210
+00:12:43.720 --> 00:12:47.900
+o Jager. Aqui no caso, trabalhando com o Compose, eu vou trabalhar dessa forma.
+
+211
+00:12:48.520 --> 00:12:51.380
+Agora, um outro ponto importante é colocar a porta.
+
+212
+00:12:51.540 --> 00:12:57.560
+Não é essa porta aqui que está configurada, que a IA colocou aqui para mim.
+
+213
+00:12:57.560 --> 00:13:03.800
+A porta correta é a porta 4317,
+
+214
+00:13:12.720 --> 00:13:26.280
+porta 4317 porque eu habilitei aqui para poder enviar as informações certo é a porta lá onde ele recebe os dados utilizando o protocolo otlp beleza é legal então definir aqui o IEG, agora eu vou definir aqui também o OTLP,
+
+215
+00:13:27.560 --> 00:13:28.160
+só que
+
+216
+00:13:28.160 --> 00:13:29.720
+utilizando HTTP.
+
+217
+00:13:30.420 --> 00:13:31.980
+Por quê? Porque eu vou me
+
+218
+00:13:31.980 --> 00:13:33.660
+comunicar aqui agora
+
+219
+00:13:33.660 --> 00:13:35.960
+com o GrafanaLock
+
+220
+00:13:35.960 --> 00:13:38.200
+e o envio dos dados para o GrafanaLock
+
+221
+00:13:38.200 --> 00:13:39.560
+é via endpoint,
+
+222
+00:13:40.040 --> 00:13:41.760
+HTTP. Então aqui
+
+223
+00:13:41.760 --> 00:13:43.880
+eu vou fazer o envio dessa
+
+224
+00:13:43.880 --> 00:13:47.500
+forma e aí vou botar aqui o endpoint também.
+
+225
+00:13:47.500 --> 00:13:50.020
+Só que o endpoint não é esse.
+
+226
+00:13:50.760 --> 00:13:53.520
+Aqui eu vou botar o otlp.
+
+227
+00:13:53.980 --> 00:13:54.920
+Que é o correto.
+
+228
+00:13:55.480 --> 00:13:57.740
+E aqui eu preciso fazer a mesma coisa.
+
+229
+00:13:57.860 --> 00:13:59.180
+Tem que conferir aqui o host.
+
+230
+00:13:59.520 --> 00:14:01.100
+No caso aqui, lock.
+
+231
+00:14:01.360 --> 00:14:02.440
+Beleza, tá certo.
+
+232
+00:14:02.780 --> 00:14:04.680
+A porta é a 3100.
+
+233
+00:14:06.060 --> 00:14:07.700
+E aí eu tenho que botar aqui o barra otlp.
+
+234
+00:14:08.060 --> 00:14:10.100
+De novo, você tem que colocar o endereço
+
+235
+00:14:10.100 --> 00:14:11.680
+e você vai conseguir acessar
+
+236
+00:14:11.680 --> 00:14:13.980
+o grafanalog, o IP da sua máquina,
+
+237
+00:14:14.120 --> 00:14:16.020
+o domínio, o service do seu
+
+238
+00:14:16.020 --> 00:14:18.000
+crochê kubernetes e tudo mais. Tudo isso
+
+239
+00:14:18.000 --> 00:14:19.980
+você vai ter que fazer aí, dependendo da
+
+240
+00:14:19.980 --> 00:14:22.280
+configuração do seu projeto.
+
+241
+00:14:22.500 --> 00:14:26.140
+Então, eu defini aqui o meu receiver, defini
+
+242
+00:14:26.140 --> 00:14:27.460
+aqui o meu processor,
+
+243
+00:14:27.980 --> 00:14:30.040
+defini aqui o meu exporter.
+
+244
+00:14:30.280 --> 00:14:31.940
+Então, eu já sei como eu
+
+245
+00:14:31.940 --> 00:14:33.980
+vou receber os dados, como eu vou
+
+246
+00:14:33.980 --> 00:14:35.980
+processar e como eu vou exportar
+
+247
+00:14:35.980 --> 00:14:37.740
+e enviar esses dados para as ferramentas.
+
+248
+00:14:38.060 --> 00:14:40.340
+Agora, eu preciso definir
+
+249
+00:14:40.340 --> 00:14:42.120
+a minha pipeline, que vai
+
+250
+00:14:42.120 --> 00:14:44.220
+justamente estruturar isso tudo.
+
+251
+00:14:44.280 --> 00:14:49.960
+Vai montar ali o fluxo de recebimento, manipulação e envio, de exportação.
+
+252
+00:14:50.340 --> 00:14:55.100
+Então, aqui, eu vou definir o meu service, beleza?
+
+253
+00:14:55.680 --> 00:14:58.480
+Onde eu vou definir aqui as pipelines.
+
+254
+00:14:58.820 --> 00:15:02.580
+E aí, eu vou definir a pipeline de trace.
+
+255
+00:15:03.160 --> 00:15:04.480
+Lembra que eu falei dos providers?
+
+256
+00:15:04.480 --> 00:15:05.020
+Aqui, eu vou falar, cara, como é que eu falei dos providers? Aqui, ó.
+
+257
+00:15:05.200 --> 00:15:06.120
+Aqui eu vou falar, cara,
+
+258
+00:15:06.180 --> 00:15:08.340
+como é que eu vou processar trace, né?
+
+259
+00:15:08.360 --> 00:15:09.540
+Qual vai ser a minha pipeline
+
+260
+00:15:09.540 --> 00:15:11.240
+de processamento do trace?
+
+261
+00:15:12.080 --> 00:15:13.320
+E aí eu vou colocar
+
+262
+00:15:13.320 --> 00:15:15.060
+qual vai ser o meu receiver.
+
+263
+00:15:15.420 --> 00:15:16.960
+No caso, eu vou botar aqui, ó,
+
+264
+00:15:17.020 --> 00:15:18.300
+o OTLP.
+
+265
+00:15:19.080 --> 00:15:20.640
+Eu vou definir aqui também
+
+266
+00:15:20.640 --> 00:15:22.440
+o meu processors,
+
+267
+00:15:22.780 --> 00:15:24.780
+que no caso aqui é o batch.
+
+268
+00:15:24.780 --> 00:15:25.280
+E eu vou definir aqui aqui também o meu processors, que no caso aqui é o batch,
+
+269
+00:15:28.520 --> 00:15:30.180
+e eu vou definir aqui o meu exporters,
+
+270
+00:15:35.560 --> 00:15:41.940
+que no caso aqui vai ser o OT, deixa eu botar aqui, OT, LP, no caso aqui o IEG, vou botar aqui o IEG, beleza?
+
+271
+00:15:42.320 --> 00:15:45.660
+Então toda vez que chegar informação de trace,
+
+272
+00:15:45.800 --> 00:15:48.160
+chegar os dados de telemetria de trace,
+
+273
+00:15:48.580 --> 00:15:50.240
+eu vou processar dessa forma,
+
+274
+00:15:50.520 --> 00:15:51.580
+com esse receiver,
+
+275
+00:15:51.940 --> 00:15:54.220
+com esse batch e com esse
+
+276
+00:15:54.220 --> 00:15:55.720
+exporter. E aí,
+
+277
+00:15:55.980 --> 00:15:58.080
+vai dar bom, a gente vai conseguir aqui
+
+278
+00:15:58.080 --> 00:16:00.040
+trabalhar com
+
+279
+00:16:00.040 --> 00:16:02.180
+o trace no coletor. Beleza,
+
+280
+00:16:02.440 --> 00:16:04.100
+definiu o trace, agora eu vou definir
+
+281
+00:16:04.100 --> 00:16:05.660
+aqui as métricas.
+
+282
+00:16:06.020 --> 00:16:08.000
+E aí, mesma coisa. Eu vou
+
+283
+00:16:08.000 --> 00:16:09.420
+definir aqui o meu
+
+284
+00:16:09.420 --> 00:16:11.760
+receivers. Opa,
+
+285
+00:16:12.040 --> 00:16:13.960
+volta aqui. Ah, já
+
+286
+00:16:13.960 --> 00:16:15.980
+colocou aqui. Deixa aí
+
+287
+00:16:15.980 --> 00:16:18.020
+a me ajudar. Eu vou colocar aqui
+
+288
+00:16:18.020 --> 00:16:20.040
+os receivers. Vai
+
+289
+00:16:20.040 --> 00:16:21.600
+ser o otlp.
+
+290
+00:16:21.600 --> 00:16:23.560
+O processor vai ser o batch
+
+291
+00:16:23.560 --> 00:16:26.900
+e aqui o exporter vai ser o prometheus, porque processo vai ser o bet e aqui o export vai ser o prometeu que eu
+
+292
+00:16:26.900 --> 00:16:32.840
+vou disponibilizar aqui o endpoint aí como botar aqui por último não menos
+
+293
+00:16:32.840 --> 00:16:39.680
+importante aqui os blogs e aí agora ele não completou pra mim agora ele foi
+
+294
+00:16:39.680 --> 00:16:46.860
+cadê e sim mas botou aqui ó otLP. No caso, o processo vai ser batch.
+
+295
+00:16:47.060 --> 00:16:49.900
+E eu vou utilizar aqui o OTLP HTTP.
+
+296
+00:16:50.340 --> 00:16:54.360
+Eu fiz aqui, então, a construção de todo o meu fluxo.
+
+297
+00:16:54.660 --> 00:16:55.140
+Acabou?
+
+298
+00:16:55.460 --> 00:16:55.920
+Acabou.
+
+299
+00:16:55.980 --> 00:16:56.980
+Isso aqui já funciona.
+
+300
+00:16:57.280 --> 00:17:00.320
+Mas, para ajudar a gente aqui no desenvolvimento,
+
+301
+00:17:00.680 --> 00:17:02.260
+ajudar aqui na construção,
+
+302
+00:17:02.260 --> 00:17:08.940
+é legal também colocar aqui ó no meu processo ou melhor
+
+303
+00:17:08.940 --> 00:17:18.360
+aqui no meu exporters colocar aqui é também um exporter de debug quando eu utilizo aqui o debug
+
+304
+00:17:18.360 --> 00:17:27.580
+o que que ele faz ele pega as informações e coloca no terminal no output output do collector. Então, é legal para saber aqui como é que está o recebimento das informações.
+
+305
+00:17:27.820 --> 00:17:32.300
+E aqui no exporter de cada um, eu preciso colocar aqui o debug.
+
+306
+00:17:32.840 --> 00:17:37.660
+Então, se você estiver desenvolvendo, se você estiver montando a sua solução,
+
+307
+00:17:37.840 --> 00:17:39.840
+coloca o debug que isso vai te ajudar.
+
+308
+00:17:39.840 --> 00:17:43.240
+Vai te ajudar aí a verificar as informações.
+
+309
+00:17:43.940 --> 00:17:47.380
+Legal. Então, já tem aqui tudo configurado.
+
+310
+00:17:47.600 --> 00:17:48.680
+O que eu preciso fazer?
+
+311
+00:17:49.160 --> 00:17:50.380
+A princípio, nada.
+
+312
+00:17:50.600 --> 00:17:55.140
+A única coisa que eu vou fazer aqui é revisar depois o Prometheus.
+
+313
+00:17:55.340 --> 00:18:01.340
+Mas, primeiro, eu vou colocar aqui o OpenTLM Collector no Docker Compose.
+
+314
+00:18:01.520 --> 00:18:03.380
+Essa configuração aqui já está ok.
+
+315
+00:18:03.380 --> 00:18:05.820
+Agora, vamos adicionar aqui o
+
+316
+00:18:05.820 --> 00:18:12.180
+collector então eu vou colocar aqui no final poderia ser em qualquer lugar não
+
+317
+00:18:12.180 --> 00:18:18.180
+tem problema e aí eu vou definir aqui hotel collector
+
+318
+00:18:18.180 --> 00:18:26.040
+eu vou definir aqui a imagem e aí vai ser a hotel barra open telemetry
+
+319
+00:18:26.040 --> 00:18:28.260
+collector contrib, certo?
+
+320
+00:18:28.540 --> 00:18:30.240
+E aí, aqui no caso eu tenho
+
+321
+00:18:30.240 --> 00:18:31.980
+o latest, mas eu posso, né,
+
+322
+00:18:32.060 --> 00:18:33.780
+é claro, vir aqui
+
+323
+00:18:33.780 --> 00:18:35.700
+no Docker Hub,
+
+324
+00:18:36.000 --> 00:18:38.300
+deixa eu abrir aqui o meu
+
+325
+00:18:38.300 --> 00:18:40.240
+navegador, pra gente
+
+326
+00:18:40.240 --> 00:18:42.040
+colocar aqui hub.
+
+327
+00:18:42.440 --> 00:18:43.640
+docker.com
+
+328
+00:18:43.640 --> 00:18:48.580
+eu posso vir aqui e buscar a última versão e colocar aqui a ponto docker ponto com eu posso vir aqui buscar a última versão e colocar aqui
+
+329
+00:18:48.580 --> 00:18:57.400
+a última versão cadê aqui cadê qual é a imagem deixa eu ver se é esse aqui ah open telemetry
+
+330
+00:18:57.400 --> 00:19:11.460
+coletor deixa eu pegar aqui só o contrib pegar aqui o contrib botar só ele aqui e aí ver o que vai aparecer aqui ó aqui
+
+331
+00:19:11.460 --> 00:19:17.640
+beleza contribuiu botar aqui em tags eu posso botar o latest eu posso botar aqui a última
+
+332
+00:19:17.640 --> 00:19:25.180
+versão aqui ó 0.128.0 então eu venho aqui Já coloco
+
+333
+00:19:25.180 --> 00:19:27.840
+E aí é claro que esse cara vai evoluindo e tal
+
+334
+00:19:27.840 --> 00:19:30.120
+Caso tenha alguma quebra
+
+335
+00:19:30.120 --> 00:19:31.400
+Que está atualizando
+
+336
+00:19:31.400 --> 00:19:33.320
+Depois eu vou atualizar aqui
+
+337
+00:19:33.320 --> 00:19:35.700
+Se tiver alguma coisa só me dá um feedback lá
+
+338
+00:19:35.700 --> 00:19:37.860
+No fórum e no nosso grupo, ok?
+
+339
+00:19:38.380 --> 00:19:39.840
+Legal, então aqui
+
+340
+00:19:39.840 --> 00:19:42.600
+Eu vou deixar dessa forma
+
+341
+00:19:42.600 --> 00:19:45.240
+Eu vou botar esse comando de inicialização
+
+342
+00:19:45.240 --> 00:19:49.260
+para ele carregar aqui com esses dados de configuração
+
+343
+00:19:49.260 --> 00:19:51.740
+que eu vou mapear aqui no meu container.
+
+344
+00:19:52.160 --> 00:19:56.300
+Então, eu preciso colocar o caminho do arquivo de configuração,
+
+345
+00:19:56.580 --> 00:20:00.360
+desse arquivo que a gente criou aqui, certo?
+
+346
+00:20:00.360 --> 00:20:03.280
+Eu vou definir aqui o volume,
+
+347
+00:20:03.620 --> 00:20:05.420
+e aí ele já completa aqui para mim.
+
+348
+00:20:05.980 --> 00:20:11.280
+Aqui em .doc collector.yaml e ele já mapeia aqui para mim.
+
+349
+00:20:11.580 --> 00:20:14.360
+Em barra etc hotel collector config.
+
+350
+00:20:14.820 --> 00:20:19.340
+Aqui no caso eu tenho as portas que eu vou utilizar.
+
+351
+00:20:19.340 --> 00:20:27.060
+A 4318, a 4317 que vai ser a HTTP e o GRPC.
+
+352
+00:20:27.580 --> 00:20:32.080
+E aqui, no caso, a8889, que é a do Prometheus.
+
+353
+00:20:32.520 --> 00:20:35.100
+Então, aqui eu vou deixar dessa forma.
+
+354
+00:20:36.000 --> 00:20:36.300
+Ok?
+
+355
+00:20:36.880 --> 00:20:39.480
+E aí, agora, o que eu vou fazer?
+
+356
+00:20:39.860 --> 00:20:42.760
+Eu vou adicionar aqui a network.
+
+357
+00:20:42.760 --> 00:20:45.960
+E aqui também é uma boa prática. Colocar o depend zone.
+
+358
+00:20:46.100 --> 00:20:50.240
+Colocar todos os que o collector depende.
+
+359
+00:20:50.440 --> 00:20:51.660
+Para ser construído.
+
+360
+00:20:51.900 --> 00:20:53.320
+Aí eu vou criar aqui o IEG.
+
+361
+00:20:53.340 --> 00:20:54.400
+O Prometheus, o Lock.
+
+362
+00:20:54.800 --> 00:20:55.460
+E o Grafano.
+
+363
+00:20:55.520 --> 00:20:58.060
+E depois eu vou criar aqui o collector.
+
+364
+00:20:58.460 --> 00:21:02.500
+Inclusive eu posso pegar aqui as aplicações.
+
+365
+00:21:03.000 --> 00:21:05.620
+E colocar que as aplicações dependem do
+
+366
+00:21:05.620 --> 00:21:07.580
+collector. Botar aqui,
+
+367
+00:21:07.880 --> 00:21:10.060
+uma boa, colocar aqui
+
+368
+00:21:10.060 --> 00:21:12.300
+depend zone,
+
+369
+00:21:12.580 --> 00:21:13.780
+botar aqui o hotel
+
+370
+00:21:13.780 --> 00:21:14.780
+collector.
+
+371
+00:21:15.700 --> 00:21:17.900
+Para que eles criem aqui,
+
+372
+00:21:18.540 --> 00:21:19.860
+melhor, que o Docker crie
+
+373
+00:21:19.860 --> 00:21:21.860
+aqui as aplicações
+
+374
+00:21:22.460 --> 00:21:23.340
+por último.
+
+375
+00:21:23.900 --> 00:21:25.040
+Bom, legal.
+
+376
+00:21:28.760 --> 00:21:28.820
+Então, vamos ver agora se esse cara vai funcionar,
+
+377
+00:21:29.900 --> 00:21:30.300
+ver se vai dar tudo certo.
+
+378
+00:21:31.780 --> 00:21:32.260
+Ah, ponto importante.
+
+379
+00:21:34.240 --> 00:21:34.840
+Antes, já não ia conferir.
+
+380
+00:21:35.900 --> 00:21:36.600
+Ponto importante.
+
+381
+00:21:41.020 --> 00:21:44.020
+Assim que eu configurei aqui o Hotel Collector, eu tenho que verificar aqui a configuração do Prometheus,
+
+382
+00:21:44.140 --> 00:21:47.260
+para ver se ele está coletando as métricas no endpoint correto.
+
+383
+00:21:47.580 --> 00:21:48.720
+Aqui, no caso, já está.
+
+384
+00:21:48.980 --> 00:21:51.960
+Eu estou utilizando aqui o endpoint Hotel Collector.
+
+385
+00:21:52.520 --> 00:21:57.020
+E aí, beleza, ele vai coletar lá do endpoint certinho.
+
+386
+00:21:57.500 --> 00:22:00.040
+Então, agora, vamos testar esse cara.
+
+387
+00:22:00.880 --> 00:22:02.720
+Eu vou abrir aqui o meu terminal.
+
+388
+00:22:03.700 --> 00:22:07.740
+E eu vou ver se eu estou no terminal correta aqui com pose
+
+389
+00:22:07.740 --> 00:22:15.420
+deixa eu ver se o doc tá aqui em execução na minha máquina a princípio tá vamos conferir aqui não
+
+390
+00:22:15.420 --> 00:22:28.520
+estava vamos ver aqui ó containers eu tô zerado de containers e aí vamos executar agora o docker-compose up-d, e aí no caso aqui o build.
+
+391
+00:22:29.480 --> 00:22:36.880
+Ele vai fazer todo o processo de construção, vai pegar o Garfana, o Jager, o Prometheus, o Rock,
+
+392
+00:22:37.500 --> 00:22:44.760
+o OpenTelemetryCollector, vai construir, depois vai construir a imagem da aplicação e vai executar.
+
+393
+00:22:44.760 --> 00:22:45.920
+E aí a gente vai ver
+
+394
+00:22:45.920 --> 00:22:47.640
+tudo isso funcionando.
+
+395
+00:22:47.980 --> 00:22:48.980
+Então vamos lá.
+
+396
+00:22:50.060 --> 00:22:52.400
+Deixa ele terminar de construir.
+
+397
+00:22:52.400 --> 00:22:54.100
+O processo é rapidinho, né?
+
+398
+00:22:54.280 --> 00:22:56.360
+Ele já está com
+
+399
+00:22:56.360 --> 00:22:58.500
+tudo aqui rodando.
+
+400
+00:22:58.700 --> 00:23:00.440
+A própria aplicação é simples.
+
+401
+00:23:00.880 --> 00:23:02.260
+Então, olha lá. Terminou.
+
+402
+00:23:02.620 --> 00:23:04.400
+Vamos só verificar, ver se
+
+403
+00:23:04.400 --> 00:23:06.180
+está tudo certo. Docker Compose PS paraificar, ver se tá tudo certo. Docker
+
+404
+00:23:06.180 --> 00:23:07.600
+Compose
+
+405
+00:23:07.600 --> 00:23:09.940
+PS, pra gente ver se tá tudo rodando.
+
+406
+00:23:10.480 --> 00:23:11.960
+Ó, a princípio,
+
+407
+00:23:12.460 --> 00:23:13.840
+deixa eu rodar aqui de novo,
+
+408
+00:23:14.480 --> 00:23:16.080
+a princípio,
+
+409
+00:23:16.080 --> 00:23:17.960
+tá tudo rodando. Você vê que
+
+410
+00:23:17.960 --> 00:23:20.100
+aqui, ó, eu tenho a minha
+
+411
+00:23:20.100 --> 00:23:22.160
+aplicação telemetria, o
+
+412
+00:23:22.160 --> 00:23:24.060
+app A, eu tenho aqui
+
+413
+00:23:24.060 --> 00:23:27.700
+o app B, o app C, o Grafana, o Lock,
+
+414
+00:23:28.180 --> 00:23:31.360
+o Open Telemetry, o Jager e o Prometheus.
+
+415
+00:23:31.560 --> 00:23:34.780
+Então, a princípio, está tudo funcionando.
+
+416
+00:23:34.880 --> 00:23:41.820
+Vamos verificar agora as informações, ver se está tudo coletando corretamente e se
+
+417
+00:23:41.820 --> 00:23:43.740
+eu consigo enviar tudo certinho.
+
+418
+00:23:44.320 --> 00:24:06.760
+Vamos verificar aqui o docker-compose, opa, deixa eu pegar aqui, aqui o compose e vamos ver aqui a porta da aplicação, se não me engano é a 8000, então vamos lá, deixa eu abrir aqui, localhost 8000, então a aplicação acípio, está rodando, está funcionando.
+
+419
+00:24:07.360 --> 00:24:12.220
+Deixa eu agora testar aqui o request, para ver se ele vai funcionar.
+
+420
+00:24:12.940 --> 00:24:16.340
+Deu erro, porque, beleza, eu simulei aqui o erro.
+
+421
+00:24:16.340 --> 00:24:22.220
+Se a gente olhar aqui no compose, eu botei aqui a simulação de erro.
+
+422
+00:24:22.480 --> 00:24:25.040
+Outro ponto importante, acabei não falando,
+
+423
+00:24:26.400 --> 00:24:26.700
+mas está aqui configurado,
+
+424
+00:24:28.380 --> 00:24:28.720
+eu botei o endpoint,
+
+425
+00:24:30.500 --> 00:24:32.360
+é claro, do OpenTelemetryCollector,
+
+426
+00:24:32.680 --> 00:24:34.640
+aqui, eu já deixei aqui
+
+427
+00:24:34.640 --> 00:24:36.160
+configurado,
+
+428
+00:24:36.500 --> 00:24:37.880
+para a gente pegar lá
+
+429
+00:24:37.880 --> 00:24:40.580
+no código, então aqui o endpoint
+
+430
+00:24:40.580 --> 00:24:42.560
+já está configurado, utilizando
+
+431
+00:24:42.560 --> 00:24:44.420
+aqui a 4318,
+
+432
+00:24:44.860 --> 00:24:46.480
+quase que eu
+
+433
+00:24:46.480 --> 00:24:48.120
+pulo aqui essa etapa, mas eu já
+
+434
+00:24:48.120 --> 00:24:49.980
+coloquei aqui, então aqui
+
+435
+00:24:49.980 --> 00:24:51.780
+beleza, e está funcionando, porque
+
+436
+00:24:51.780 --> 00:24:53.880
+eu coloco aí para simular o erro,
+
+437
+00:24:53.940 --> 00:24:55.780
+então vamos lá, vamos executando,
+
+438
+00:24:55.960 --> 00:24:57.960
+está dando erro direto, acabou que ele
+
+439
+00:24:57.960 --> 00:24:59.980
+fez um aqui correto, fez aqui
+
+440
+00:24:59.980 --> 00:25:01.620
+de novo, então agora
+
+441
+00:25:01.620 --> 00:25:03.920
+vamos verificar aqui as
+
+442
+00:25:03.920 --> 00:25:05.860
+informações, vamos um a um,
+
+443
+00:25:06.000 --> 00:25:07.740
+depois a gente vai no grafano e vê tudo
+
+444
+00:25:07.740 --> 00:25:09.720
+consolidado. Eu vou
+
+445
+00:25:09.720 --> 00:25:11.960
+vir aqui, deixa eu
+
+446
+00:25:11.960 --> 00:25:13.160
+vir aqui, peraí.
+
+447
+00:25:14.040 --> 00:25:16.120
+Deixa eu abrir aqui num outro
+
+448
+00:25:16.120 --> 00:25:17.320
+navegador.
+
+449
+00:25:18.560 --> 00:25:19.200
+Beleza.
+
+450
+00:25:19.980 --> 00:25:22.420
+Então, aqui, ó, eu vou localhost
+
+451
+00:25:22.420 --> 00:25:25.700
+8000, ok. E aí, eu vou localhost 8000, ok.
+
+452
+00:25:25.700 --> 00:25:36.700
+E aí, eu vou colocar agora o meu localhost 9090, que vai ser o Prometheus.
+
+453
+00:25:37.700 --> 00:25:40.140
+E aí, ok, eu tenho aqui o Prometheus.
+
+454
+00:25:40.560 --> 00:25:43.980
+E aí, eu consigo ver o meu target.
+
+455
+00:25:44.580 --> 00:25:45.060
+Olha lá, beleza. Olha lá.
+
+456
+00:25:45.500 --> 00:25:45.740
+Beleza.
+
+457
+00:25:47.340 --> 00:25:47.960
+Está pegando do collector.
+
+458
+00:25:51.800 --> 00:25:51.940
+E aí para saber se realmente tem aqui as métricas.
+
+459
+00:25:53.080 --> 00:25:53.220
+Eu vou duplicar aqui.
+
+460
+00:25:55.660 --> 00:25:56.080
+E vou botar um barra metrics.
+
+461
+00:25:58.560 --> 00:25:58.880
+E aí eu vou pegar aqui uma métrica qualquer.
+
+462
+00:26:00.960 --> 00:26:01.980
+Vou pegar aqui o count.
+
+463
+00:26:04.800 --> 00:26:04.960
+E aí eu vou colocar aqui para consultar.
+
+464
+00:26:05.000 --> 00:26:06.240
+Execute. Olha lá. Cara, está funcionando. count, e aí eu vou colocar aqui para consultar, execute, olha lá,
+
+465
+00:26:06.980 --> 00:26:08.180
+cara, está funcionando,
+
+466
+00:26:08.460 --> 00:26:10.380
+então eu já sei que os dados
+
+467
+00:26:10.380 --> 00:26:12.080
+estão chegando aqui,
+
+468
+00:26:12.480 --> 00:26:14.480
+pelo collector, inclusive ele
+
+469
+00:26:14.480 --> 00:26:16.480
+mostra o hotel scope naming,
+
+470
+00:26:16.480 --> 00:26:18.300
+ele pega as informações e
+
+471
+00:26:18.300 --> 00:26:20.460
+transforma colocando dados também
+
+472
+00:26:20.460 --> 00:26:21.920
+no OpenTelement Collector,
+
+473
+00:26:22.240 --> 00:26:24.120
+eu tenho a aplicação, tenho o endpoint,
+
+474
+00:26:24.380 --> 00:26:26.280
+tenho isso tudo aqui que eu
+
+475
+00:26:26.280 --> 00:26:28.280
+coloquei, que eu instrumentei.
+
+476
+00:26:28.540 --> 00:26:30.360
+E aqui eu tenho também informações
+
+477
+00:26:30.360 --> 00:26:32.120
+do OpenTelemetry, que
+
+478
+00:26:32.120 --> 00:26:34.680
+coloca para mim. Ele manipula
+
+479
+00:26:34.680 --> 00:26:36.480
+e envia
+
+480
+00:26:36.480 --> 00:26:38.460
+para o Prometheus.
+
+481
+00:26:38.580 --> 00:26:40.380
+Ele coloca aqui algumas labels também.
+
+482
+00:26:40.780 --> 00:26:42.960
+Então aqui, beleza, está funcionando.
+
+483
+00:26:43.800 --> 00:26:44.420
+Agora,
+
+484
+00:26:44.700 --> 00:26:48.400
+eu vou verificar aqui.ificar logo ao grafana
+
+485
+00:26:48.400 --> 00:26:57.880
+grafana eu vou ver aqui localhost 30 mil ou melhor 3 mil autêntico aqui já se você precisar
+
+486
+00:26:57.880 --> 00:27:08.040
+autenticar o usuário ele está configurado aqui ó no próprio com pose a gente olhar aqui embaixo
+
+487
+00:27:08.040 --> 00:27:16.240
+cadê cadê cadê cadê aqui em garrafona ó é ele tem aqui a senha é admin admin
+
+488
+00:27:16.240 --> 00:27:32.140
+cadê no caso não está aqui mas é a de mim a de mim fica tranquilo a senha é tranquila, então entrei aqui e aí agora eu vou vir aqui em explore e vou
+
+489
+00:27:32.140 --> 00:27:40.000
+colocar aqui a métrica que eu tinha utilizado aqui no Prometheus, vamos lá, vou botar aqui,
+
+490
+00:27:40.680 --> 00:27:46.260
+vamos lá, aqui ó, beleza, aí eu atualizo e a métrica
+
+491
+00:27:46.260 --> 00:27:48.300
+vai estar aqui, disponível
+
+492
+00:27:48.300 --> 00:27:50.140
+para mim, certo? Então aqui
+
+493
+00:27:50.140 --> 00:27:52.300
+carreguei aqui a métrica, só vir aqui
+
+494
+00:27:52.300 --> 00:27:53.980
+no Explorer, por que
+
+495
+00:27:53.980 --> 00:27:55.720
+você vai vir direto no Explorer?
+
+496
+00:27:56.200 --> 00:27:57.840
+Porque aqui
+
+497
+00:27:57.840 --> 00:28:00.040
+se a gente vir em conexões
+
+498
+00:28:00.040 --> 00:28:02.200
+DataSource, eu já tenho os
+
+499
+00:28:02.200 --> 00:28:04.280
+DataSources configurados por
+
+500
+00:28:04.280 --> 00:28:05.920
+conta do arquivo de configuração, eu já tenho os DataSources configurados por conta do arquivo
+
+501
+00:28:05.920 --> 00:28:07.800
+de configuração que eu deixei aqui.
+
+502
+00:28:08.020 --> 00:28:09.980
+Para mais detalhes, prometeu-se
+
+503
+00:28:09.980 --> 00:28:11.940
+grafana, é só dar uma
+
+504
+00:28:11.940 --> 00:28:13.220
+conferida, ok?
+
+505
+00:28:13.700 --> 00:28:14.920
+Então, agora,
+
+506
+00:28:15.900 --> 00:28:17.560
+eu tenho aqui o DataSource,
+
+507
+00:28:17.700 --> 00:28:19.300
+tenho aqui o Xplore de novo,
+
+508
+00:28:19.680 --> 00:28:21.820
+eu posso vir aqui em outro DataSource,
+
+509
+00:28:21.920 --> 00:28:23.160
+por exemplo, o IEG.
+
+510
+00:28:23.480 --> 00:28:26.600
+E aí, eu posso buscar aqui, vir aqui ó em outro data-sense por exemplo o IEG e aí eu posso buscar aqui ó vir aqui em
+
+511
+00:28:26.600 --> 00:28:34.280
+search procurar pelos serviços vamos ver aqui deixa eu atualizar aqui de novo e aí né a gente
+
+512
+00:28:34.280 --> 00:28:42.380
+vê que não tá funcionando o trance não tá carregando aqui as informações dos serviços e aí vamos ver
+
+513
+00:28:42.380 --> 00:28:46.360
+aqui o que que aconteceu vamos começar a examinar, ver o que está acontecendo
+
+514
+00:28:46.360 --> 00:28:48.640
+E por isso que é importante
+
+515
+00:28:48.640 --> 00:28:52.460
+Acabei falando antes e agora estou mostrando para você aqui na prática
+
+516
+00:28:52.460 --> 00:28:57.100
+Que é importante colocar aqui no nosso exporter
+
+517
+00:28:57.100 --> 00:29:00.060
+Colocar aqui o debug
+
+518
+00:29:00.060 --> 00:29:04.500
+Para a gente ver o que está acontecendo no nosso collector
+
+519
+00:29:04.500 --> 00:29:06.840
+E aí, será que eu fiz isso de
+
+520
+00:29:06.840 --> 00:29:14.100
+propósito Será que eu não fiz né vai saber né não realmente é não estava esperando isso mas eu vou
+
+521
+00:29:14.100 --> 00:29:18.600
+deixar aqui no vídeo para vocês verem como é que acontece como é que a gente pode resolver e tudo
+
+522
+00:29:18.600 --> 00:29:28.600
+mais então aqui o que que eu vou fazer como eu habilitei aqui o debug, eu vou conseguir visualizar no log do collector.
+
+523
+00:29:28.820 --> 00:29:31.140
+E aí, para visualizar aqui o log, eu venho aqui,
+
+524
+00:29:31.600 --> 00:29:34.360
+docker compose logs,
+
+525
+00:29:35.060 --> 00:29:38.240
+e aí eu tenho que colocar o nome no meu serviço aqui,
+
+526
+00:29:38.360 --> 00:29:41.340
+que foi o collector que eu coloquei, que eu já não lembro mais.
+
+527
+00:29:41.340 --> 00:29:46.380
+Deixa eu pegar aqui, colocar aqui o Hotel Collector.
+
+528
+00:29:46.900 --> 00:29:47.620
+Aqui, beleza.
+
+529
+00:29:48.480 --> 00:29:53.280
+E aí eu vou executar e a gente consegue ver aqui
+
+530
+00:29:53.280 --> 00:29:58.940
+os logs de envio das informações, dos dados de telemetria,
+
+531
+00:29:59.040 --> 00:30:01.100
+das métricas dos logs e por aí vai.
+
+532
+00:30:01.500 --> 00:30:06.360
+Se a gente olhar aqui, beleza, eu tenho aqui os dados de métrica, certo?
+
+533
+00:30:06.580 --> 00:30:08.160
+Aqui, ó, aqui eu tenho
+
+534
+00:30:08.160 --> 00:30:09.460
+o dado do IEG.
+
+535
+00:30:10.080 --> 00:30:11.800
+Então, vamos ver aqui, ó,
+
+536
+00:30:11.880 --> 00:30:13.760
+ele deu um erro, ah,
+
+537
+00:30:13.960 --> 00:30:16.240
+olha só, ele deu erro em relação
+
+538
+00:30:16.240 --> 00:30:18.240
+ao TLS,
+
+539
+00:30:18.420 --> 00:30:19.880
+em relação
+
+540
+00:30:19.880 --> 00:30:21.940
+ao uso
+
+541
+00:30:21.940 --> 00:30:23.980
+do HTTPS. Vamos
+
+542
+00:30:23.980 --> 00:30:25.600
+dar uma olhada no que aconteceu?
+
+543
+00:30:26.140 --> 00:30:29.680
+Provavelmente ele está tentando fazer uma conexão segura,
+
+544
+00:30:29.860 --> 00:30:31.980
+eu não estou trabalhando com certificado,
+
+545
+00:30:32.580 --> 00:30:35.280
+e aí ele não está aceitando.
+
+546
+00:30:35.280 --> 00:30:35.660
+Deixa eu ver.
+
+547
+00:30:35.740 --> 00:30:36.960
+É isso aqui mesmo.
+
+548
+00:30:37.100 --> 00:30:39.800
+Eu acabei pulando essa parte de configuração.
+
+549
+00:30:40.180 --> 00:30:42.320
+Como eu estou trabalhando aqui sem certificado,
+
+550
+00:30:42.420 --> 00:30:43.260
+sem nada disso,
+
+551
+00:30:43.800 --> 00:30:46.500
+eu vou adicionar aqui, né, TLS,
+
+552
+00:30:47.300 --> 00:30:50.500
+e aí eu vou botar o Insecure igual a True, né?
+
+553
+00:30:50.500 --> 00:30:51.780
+Vou botar aqui verdadeiro,
+
+554
+00:30:52.180 --> 00:30:55.140
+e aí ele vai conseguir enviar as informações.
+
+555
+00:30:56.100 --> 00:30:58.500
+Agora, vamos voltar aqui.
+
+556
+00:30:59.520 --> 00:31:02.120
+Deixa eu, inclusive, ver se tem alguma coisa aqui
+
+557
+00:31:02.120 --> 00:31:04.420
+em relação ao log.
+
+558
+00:31:05.280 --> 00:31:06.340
+Deixa eu ver aqui, ó. E é, bom, só coisa aqui em relação ao log. Deixa eu ver aqui.
+
+559
+00:31:06.500 --> 00:31:09.800
+Bom, só está dando erro aqui no log.
+
+560
+00:31:09.940 --> 00:31:10.940
+Então vamos lá.
+
+561
+00:31:11.460 --> 00:31:13.460
+Deixa eu subir esse cara.
+
+562
+00:31:14.560 --> 00:31:15.900
+Subir aqui de novo.
+
+563
+00:31:16.420 --> 00:31:18.000
+Docker, Compose.
+
+564
+00:31:18.380 --> 00:31:21.120
+Vou dar aqui um down para ele derrubar tudo.
+
+565
+00:31:21.200 --> 00:31:23.100
+E aí a gente executa tudo de novo.
+
+566
+00:31:23.640 --> 00:31:24.000
+Beleza.
+
+567
+00:31:24.100 --> 00:31:25.340
+Docker, Compose, down. Ele vai começar a desligar tudo e aí a gente executa tudo de novo, beleza? Docker Compose Down
+
+568
+00:31:25.340 --> 00:31:27.840
+ele vai começar ali a
+
+569
+00:31:27.840 --> 00:31:29.860
+desligar tudo e aí a gente
+
+570
+00:31:29.860 --> 00:31:31.800
+sobe tudo de novo
+
+571
+00:31:31.800 --> 00:31:33.140
+do zero, beleza?
+
+572
+00:31:33.700 --> 00:31:35.580
+Docker Compose Up
+
+573
+00:31:35.580 --> 00:31:38.160
+menos D, botar aqui
+
+574
+00:31:38.160 --> 00:31:39.940
+um build e aí ele vai
+
+575
+00:31:39.940 --> 00:31:41.720
+construir aqui tudo de novo
+
+576
+00:31:41.720 --> 00:31:44.200
+ok? Vamos lá
+
+577
+00:31:44.200 --> 00:31:52.620
+vamos verificar, aqui a aplicação funcionou, aqui as métricas também estão ok, o Prometheus voltou também.
+
+578
+00:31:53.120 --> 00:32:04.300
+Agora vamos disparar aqui. Vamos pegar aqui, ó, enviar os dados de novo. Olha lá, beleza, ó, vários erros, vários problemas. E aí, vamos agora voltar no
+
+579
+00:32:08.340 --> 00:32:17.160
+vários problemas e aí vamos agora voltar no grafano voltar com a tela inicial e aí vamos conferir aqui o data source e é rock prometeu tudo certo vamos verificar que agora é o explore
+
+580
+00:32:17.160 --> 00:32:36.920
+e vou pegar aqui o prometeu está tudo certo não vou pegar aqui uma métrica para a gente verificar, vamos lá, deixa eu colocar aqui, vamos verificar de novo, aqui, beleza, carregou, esperado mesmo, e agora vamos ver aqui o IEG, certo?
+
+581
+00:32:47.560 --> 00:32:52.060
+vamos vir aqui em search, agora sim, então agora ele conseguiu enviar as informações para o IEG, você vê que é um ajuste pequeno e que foi importante a gente ver lá o debug, ver ali o
+
+582
+00:32:52.060 --> 00:32:58.060
+terminal, ver ali os logs, é importante você aprender e também executar aqui a resolução
+
+583
+00:32:58.060 --> 00:33:05.920
+de problemas, então aqui, bota para buscar e a gente consegue visualizar aqui, bonitinho, está vendo?
+
+584
+00:33:05.920 --> 00:33:09.020
+Olha lá, eu consigo ver aqui o trace.
+
+585
+00:33:09.560 --> 00:33:15.920
+É claro que aqui não ajuda muito, porque é ponta da tela, mas a gente consegue já visualizar.
+
+586
+00:33:16.760 --> 00:33:20.580
+Agora vamos vir aqui no lock e ver se a gente consegue ver as informações.
+
+587
+00:33:20.800 --> 00:33:22.240
+Service name, vamos lá.
+
+588
+00:33:22.320 --> 00:33:26.340
+Olha lá, já tenho aqui a aplicação vamos rodar aqui
+
+589
+00:33:26.340 --> 00:33:28.120
+ele já mostra aqui
+
+590
+00:33:28.120 --> 00:33:29.600
+para mim os logs também
+
+591
+00:33:29.600 --> 00:33:31.460
+inclusive erro e tudo mais
+
+592
+00:33:31.460 --> 00:33:34.420
+então, cara, nós conseguimos
+
+593
+00:33:34.420 --> 00:33:35.720
+configurar aqui
+
+594
+00:33:35.720 --> 00:33:38.000
+o OpenTelemetry
+
+595
+00:33:38.000 --> 00:33:39.380
+Collector no Docker
+
+596
+00:33:39.380 --> 00:33:41.440
+coletando as informações
+
+597
+00:33:41.440 --> 00:33:42.920
+deixa eu voltar aqui na tela
+
+598
+00:33:42.920 --> 00:33:48.000
+coletando aqui as informações com o OpenTelemetryCollector,
+
+599
+00:33:48.100 --> 00:33:52.280
+recebendo todos os dados de telemetria das aplicações,
+
+600
+00:33:52.520 --> 00:33:55.820
+concentrando tudo aqui no OpenTelemetryCollector
+
+601
+00:33:55.820 --> 00:34:00.600
+e enviando para o Prometheus, para o Jäger e para o GrafanaLock.
+
+602
+00:34:00.860 --> 00:34:04.080
+Agora, vamos ver como fazer isso no Kubernetes.
+

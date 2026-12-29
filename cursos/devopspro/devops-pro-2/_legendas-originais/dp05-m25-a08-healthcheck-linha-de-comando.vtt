@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Bom, primeira forma aqui via linha de comando, eu vou fazer o seguinte.
+
+2
+00:00:04.360 --> 00:00:10.000
+Primeiro, deixa eu verificar aqui, docker container is-a, beleza, não tem nada rodando.
+
+3
+00:00:10.580 --> 00:00:17.040
+E para criar aqui via linha de comando, eu vou fazer aqui a criação normal de um container.
+
+4
+00:00:17.240 --> 00:00:22.020
+docker container run, menos d, menos p.
+
+5
+00:00:22.020 --> 00:00:29.960
+Vou colocar aqui a porta 8080, a porta 3.000 aqui que é a porta do container
+
+6
+00:00:29.960 --> 00:00:36.980
+e em seguida eu vou adicionar os parâmetros do health check o primeiro é o comando que eu vou
+
+7
+00:00:36.980 --> 00:00:45.920
+utilizar para verificar a saúde no caso como eu vou verificar pelo endpoint barra health eu vou verificar pelo endpoint, o barra health, eu vou fazer uma requisição HTTP.
+
+8
+00:00:46.440 --> 00:00:49.900
+Então, para isso, eu vou utilizar o comando curl.
+
+9
+00:00:49.900 --> 00:00:55.840
+Então, eu vou passar aqui o primeiro parâmetro, que é o health cmd.
+
+10
+00:00:56.100 --> 00:01:00.540
+E aí, eu coloco o parâmetro, que vai ser curl, certo?
+
+11
+00:01:01.040 --> 00:01:03.240
+Menos F, beleza?
+
+12
+00:01:13.980 --> 00:01:26.920
+certo é menos f beleza e aqui eu vou colocar é http dois pontos barra barra local host porta 3000 barra health certo e aí você deve tá pensando por favor mas eu vou colocar localhost 3000. Eu não estou utilizando a porta 8080 na minha máquina local?
+
+13
+00:01:27.400 --> 00:01:28.200
+Então, você está.
+
+14
+00:01:28.680 --> 00:01:31.800
+Mas 8080 é a porta da sua máquina local.
+
+15
+00:01:32.180 --> 00:01:35.540
+Você tem que lembrar que esse comando aqui, o cmd,
+
+16
+00:01:35.800 --> 00:01:40.120
+que vai fazer a requisição no endpoint, ele vai rodar no container.
+
+17
+00:01:40.300 --> 00:01:44.900
+Então, é localhost, vai estar dentro do container e utilizando a porta 3000.
+
+18
+00:01:45.200 --> 00:01:50.080
+Então, você tem que ficar ligado, tem que ficar ligada em relação a isso, certo?
+
+19
+00:01:50.380 --> 00:02:00.380
+E aí junto com o health cmd, você tem que passar outros parâmetros, como por exemplo, o health timeout.
+
+20
+00:02:00.960 --> 00:02:09.460
+O que é o health timeout? O health timeout, ele vai dizer qual vai ser o tempo que essa requisição aqui que eu estou fazendo,
+
+21
+00:02:09.560 --> 00:02:14.840
+esse comando aqui, ele tem para me devolver uma resposta antes de eu considerar um erro.
+
+22
+00:02:15.100 --> 00:02:16.440
+Vai ser o timeout.
+
+23
+00:02:16.440 --> 00:02:19.280
+No caso aqui, eu vou botar 5 segundos.
+
+24
+00:02:19.540 --> 00:02:26.600
+Você pode botar 10 segundos, 1 segundo, mas não faz sentido botar algo que demore tanto. 10 segundos é um segundo mas não faz sentido botar algo tão que demora tanto
+
+25
+00:02:26.600 --> 00:02:33.620
+10 segundos é um tempo é muito grande então cara usa um meio termo e bota 5 segundos tá legal vai
+
+26
+00:02:33.620 --> 00:02:47.820
+e junto com isso eu também vou colocar o health retries retries o que, ah, peraí, tem que botar um traço aqui, retries, né, o que que é o retries?
+
+27
+00:02:47.960 --> 00:02:57.380
+O retries, ele vai fazer o seguinte, é, quantas vezes esse comando aqui, ele precisa retornar uma falha consecutivamente
+
+28
+00:02:57.380 --> 00:03:06.340
+pra eu considerar um erro, porque muitas vezes pode acontecer de eu chamar ali o health e ele me dá um falso negativo.
+
+29
+00:03:06.700 --> 00:03:10.160
+Ele me dá um erro no endpoint, mas a minha aplicação ainda está saudável.
+
+30
+00:03:10.280 --> 00:03:13.060
+Posso querer colocar uma tolerância.
+
+31
+00:03:13.260 --> 00:03:18.260
+Então, eu posso colocar o Health Retries, onde eu vou fazer um teste.
+
+32
+00:03:18.480 --> 00:03:27.380
+Se ele retornar negativo, eu testo de novo e eu vou testando aqui até o número de retries, até o número de
+
+33
+00:03:27.380 --> 00:03:32.960
+retentativas que eu vou tolerar. No caso aqui eu vou botar 3, mas você pode
+
+34
+00:03:32.960 --> 00:03:40.580
+colocar 1, você pode colocar que tentou uma vez e não foi, já vai dar ruim.
+
+35
+00:03:40.580 --> 00:03:47.320
+Então você coloca aqui o health retória e eu também vou colocar aqui mais dois
+
+36
+00:03:47.320 --> 00:03:59.560
+parâmetros que é o o health o health é intervalo na que é o intervalo entre o intervalo intervalo
+
+37
+00:03:59.560 --> 00:04:07.480
+mas é aqui o período da um intervalo entre uma execução de comando ou outra. Porque eu não vou ficar em loop
+
+38
+00:04:07.480 --> 00:04:12.360
+executando o curl direto no meu container. Eu vou ter um intervalo
+
+39
+00:04:12.360 --> 00:04:16.100
+entre a execução e outra. Então aqui no caso eu especifico
+
+40
+00:04:16.100 --> 00:04:20.040
+no health interval. No caso aqui vai ser de 10 segundos.
+
+41
+00:04:20.560 --> 00:04:23.940
+E por último aqui, mas não menos
+
+42
+00:04:23.940 --> 00:04:31.240
+importante, eu vou colocar aqui o health start period.
+
+43
+00:04:32.320 --> 00:04:33.960
+O que é esse cara?
+
+44
+00:04:34.380 --> 00:04:53.500
+É o tempo que eu vou dar aqui de tolerância inicial para executar aqui o meu health check. É o tempo em que a partir do momento que eu inicio o comando, ele vai tolerar que a aplicação ou que o endpoint retorne erro.
+
+45
+00:04:53.900 --> 00:05:06.000
+Por que isso? Porque muitas vezes quando eu executo o container, beleza, o container por si só, por definição, ele deve ter um start rápido mas cara tem um tempo entre o
+
+46
+00:05:06.000 --> 00:05:10.260
+start do container para realmente a aplicação está funcionando está
+
+47
+00:05:10.260 --> 00:05:15.940
+saudável então pode ser que se você coloca aqui um tempo muito pequeno por
+
+48
+00:05:15.940 --> 00:05:19.740
+exemplo dois segundos cara nesse período de dois segundos a sua aplicação ainda
+
+49
+00:05:19.740 --> 00:05:24.120
+não começou ainda não está iniciada então é interessante você colocar aqui
+
+50
+00:05:24.120 --> 00:05:26.020
+um período que faz sentido para a sua
+
+51
+00:05:26.020 --> 00:05:28.080
+aplicação. No caso aqui, eu vou botar 30
+
+52
+00:05:28.080 --> 00:05:30.020
+segundos. Então, assim que eu inicio o
+
+53
+00:05:30.020 --> 00:05:31.820
+container, a minha aplicação tem
+
+54
+00:05:31.820 --> 00:05:33.120
+30 segundos para
+
+55
+00:05:33.120 --> 00:05:35.740
+ficar aí saudável e
+
+56
+00:05:35.740 --> 00:05:37.960
+executar corretamente antes de
+
+57
+00:05:37.960 --> 00:05:40.040
+começar a dar erro e alertar
+
+58
+00:05:40.040 --> 00:05:41.880
+isso para mim aqui no Docker.
+
+59
+00:05:42.040 --> 00:05:43.500
+Certo? Então,
+
+60
+00:05:43.840 --> 00:05:46.300
+defini isso aqui tudo vou colocar aqui
+
+61
+00:05:46.300 --> 00:06:12.220
+é a minha imagem rubi devio barra é simulador do caos na v1 executo a deixa deixa eu ver aqui, no flag health cmd, ah, putz, está escrito aqui errado, né, faz certo que dá certo,
+
+62
+00:06:12.800 --> 00:06:25.960
+está faltando um L ali, né, no meu health, opa, faz certo que dá certo, health cmd. Executo. Agora sim. Faz certo e dá certo.
+
+63
+00:06:26.280 --> 00:06:27.860
+Se eu executar aqui agora, ó.
+
+64
+00:06:27.860 --> 00:06:29.760
+Docker container ls.
+
+65
+00:06:30.400 --> 00:06:31.100
+Olha lá, ó.
+
+66
+00:06:32.060 --> 00:06:33.500
+Aqui, já muda, ó.
+
+67
+00:06:33.580 --> 00:06:34.480
+Ele me mostra, ó.
+
+68
+00:06:34.480 --> 00:06:37.300
+Up 7 segundos, né?
+
+69
+00:06:37.420 --> 00:06:38.400
+7 seconds.
+
+70
+00:06:38.780 --> 00:06:39.760
+E ele me mostra aqui, ó.
+
+71
+00:06:39.840 --> 00:06:41.460
+Health starting, tá?
+
+72
+00:06:42.220 --> 00:06:42.880
+Inicializando, ó.
+
+73
+00:06:42.940 --> 00:06:44.000
+E já me mostra, ó.
+
+74
+00:06:44.000 --> 00:06:48.380
+Tá saudável na aplicação já está saudável o
+
+75
+00:06:48.380 --> 00:06:57.040
+Fabrício mas tu não colocou aí 30 segundos de start period sim eu dei ali 30 segundos mas
+
+76
+00:06:57.040 --> 00:07:03.460
+ele já começa a fazer o teste de saúde e aí o que que acontece se nos primeiros 30 segundos
+
+77
+00:07:03.460 --> 00:07:05.680
+ele retornar erro que a aplicação não está saudável,
+
+78
+00:07:05.900 --> 00:07:07.940
+não tem problema, porque está ali no
+
+79
+00:07:07.940 --> 00:07:09.320
+período do Start Period.
+
+80
+00:07:09.780 --> 00:07:11.820
+Mas se ele já retorna aqui o OK
+
+81
+00:07:11.820 --> 00:07:14.020
+que está saudável, beleza, ele ignora
+
+82
+00:07:14.020 --> 00:07:16.040
+o Start Period, ele já entende que a aplicação
+
+83
+00:07:16.040 --> 00:07:17.820
+está saudável e manda ver.
+
+84
+00:07:17.920 --> 00:07:19.900
+Ele continua ali testando. Então,
+
+85
+00:07:19.900 --> 00:07:22.180
+se a aplicação levar 5 segundos
+
+86
+00:07:22.180 --> 00:07:23.900
+para começar aqui, já retornando
+
+87
+00:07:25.300 --> 00:07:30.740
+o OK, cai, ignora o Start Period, ele iniciou antes da hora e vamos começar aqui o jogo.
+
+88
+00:07:30.880 --> 00:07:32.260
+Segue o By, sacou?
+
+89
+00:07:32.620 --> 00:07:34.920
+Então, é assim que funciona.
+
+90
+00:07:35.360 --> 00:07:37.160
+Então, agora eu vou até fazer o seguinte.
+
+91
+00:07:37.160 --> 00:07:48.380
+Eu vou executar aqui o Watch e executar aqui docker container ls menos a. nem precisava do menos a, mas tudo bem
+
+92
+00:07:48.380 --> 00:07:51.860
+vou colocar aqui, e agora eu vou fazer o seguinte
+
+93
+00:07:51.860 --> 00:07:55.880
+novamente vou botar aqui do lado, vou colocar aqui
+
+94
+00:07:55.880 --> 00:07:59.380
+e a gente vai ver esse carinha funcionando, beleza
+
+95
+00:07:59.380 --> 00:08:04.480
+aqui está retornando ok, ele está verificando aqui a saúde
+
+96
+00:08:04.480 --> 00:08:06.100
+da minha aplicação.
+
+97
+00:08:06.280 --> 00:08:07.480
+Vou diminuir aqui um pouquinho.
+
+98
+00:08:07.920 --> 00:08:09.780
+E agora vou quebrar a aplicação.
+
+99
+00:08:11.780 --> 00:08:12.660
+Executo aqui.
+
+100
+00:08:13.200 --> 00:08:13.660
+Beleza?
+
+101
+00:08:13.820 --> 00:08:14.340
+Está fora.
+
+102
+00:08:14.780 --> 00:08:18.480
+Ele vai agora verificar a saúde da aplicação.
+
+103
+00:08:18.480 --> 00:08:19.940
+Ele verificou aqui.
+
+104
+00:08:20.140 --> 00:08:23.660
+Provavelmente ele está verificando aqui a cada 10 segundos.
+
+105
+00:08:23.840 --> 00:08:29.920
+Como eu tenho aqui 3 retries, ele vai levar aí por volta de uns 30 segundos
+
+106
+00:08:29.920 --> 00:08:34.400
+para mostrar para mim que a aplicação não está saudável.
+
+107
+00:08:34.680 --> 00:08:39.080
+Então é importante fazer esse equilíbrio entre o comando,
+
+108
+00:08:39.560 --> 00:08:44.160
+o intervalo de tentativas e a quantidade de retries.
+
+109
+00:08:44.360 --> 00:08:46.640
+Inclusive agora ele me mostrou aqui, ó.
+
+110
+00:08:46.840 --> 00:08:48.980
+A aplicação está unhealthy.
+
+111
+00:08:49.260 --> 00:08:51.820
+Ela não está saudável, certo?
+
+112
+00:08:52.220 --> 00:08:58.240
+Então aqui eu já tenho um alerta de que a minha aplicação não está funcionando da maneira adequada.
+
+113
+00:08:58.680 --> 00:09:01.060
+E aí você deve estar perguntando, pô Fabrício, beleza.
+
+114
+00:09:01.380 --> 00:09:02.820
+Não está funcionando, né?
+
+115
+00:09:02.960 --> 00:09:04.460
+Não está restartando, né?
+
+116
+00:09:04.580 --> 00:09:04.940
+E aí?
+
+117
+00:09:05.500 --> 00:09:11.220
+Então, como eu estou executando aqui com o Docker Engine, o Docker D,
+
+118
+00:09:11.220 --> 00:09:17.540
+eu não estou aqui com o Docker Swarm, eu não estou com o orquestrador habilitado,
+
+119
+00:09:17.660 --> 00:09:23.040
+ele simplesmente vai mostrar para mim, mas ele não vai restartar,
+
+120
+00:09:23.160 --> 00:09:26.760
+ele não vai tentar recuperar nada disso Ele só vai me alertar
+
+121
+00:09:26.760 --> 00:09:28.440
+Quando a gente trabalhar com o Swarm
+
+122
+00:09:28.440 --> 00:09:31.280
+Com orquestração, aí o comportamento é diferente
+
+123
+00:09:31.280 --> 00:09:33.920
+Mas para habilitar via linha de comando
+
+124
+00:09:33.920 --> 00:09:35.760
+Você vai fazer dessa forma
+

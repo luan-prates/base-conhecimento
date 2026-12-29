@@ -1,0 +1,1130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.140
+Então vamos lá, vamos criar aqui o nosso Security Group e a Network ACL.
+
+2
+00:00:06.260 --> 00:00:13.260
+Eu vou fazer o seguinte, eu vou primeiro criar o Security Group e a Network ACL da rede pública,
+
+3
+00:00:13.660 --> 00:00:19.760
+da nossa aplicação web, esse carinha aqui que vai ser a aplicação em Python.
+
+4
+00:00:19.760 --> 00:00:25.560
+Depois a gente faz aqui o da rede e da instância do banco de dados.
+
+5
+00:00:25.680 --> 00:00:27.220
+Então, vamos lá, vamos fazer aqui.
+
+6
+00:00:27.700 --> 00:00:31.040
+Eu vou vir aqui na parte de Security,
+
+7
+00:00:31.960 --> 00:00:35.560
+e vamos começar pelo nosso Security Group, certo?
+
+8
+00:00:36.120 --> 00:00:38.120
+Eu já tenho aqui alguns Security Groups,
+
+9
+00:00:38.120 --> 00:00:40.660
+eu vou criar um do absoluto zero.
+
+10
+00:00:40.660 --> 00:00:48.820
+Então, vem aqui, ó,g traço é security group web
+
+11
+00:00:48.820 --> 00:00:52.900
+o ataque poderia ser web poderia ser público botar aqui web que a aplicação
+
+12
+00:00:52.900 --> 00:00:59.500
+web e aí eu preciso vincular qual o vpc que esse cara vai estar vinculado no
+
+13
+00:00:59.500 --> 00:01:09.300
+caso a vg vpc certo e agora eu vou adicionar tanto as regras de inbound e de outbound
+
+14
+00:01:09.300 --> 00:01:14.160
+vamos começar aqui primeiro pelas de inbound e depois as de outbound
+
+15
+00:01:14.160 --> 00:01:18.540
+então vou adicionar aqui primeira coisa que eu vou ter que fazer é acessar via
+
+16
+00:01:18.540 --> 00:01:25.340
+ssh essa máquina na instância que vai estar vinculado ao security group lembrando
+
+17
+00:01:25.340 --> 00:01:30.620
+security group é sempre vinculado à instância não é vinculado à rede
+
+18
+00:01:30.620 --> 00:01:35.720
+rede é o network é a série e um outro ponto importante também security group
+
+19
+00:01:35.720 --> 00:01:48.820
+ele é stateful tudo que entra volta e tudo que sai volta também então se eu coloco uma regra de inbound o outbound já vai
+
+20
+00:01:48.820 --> 00:01:57.820
+estar intrínseco porque ele saiu aqui a requisição a resposta ela tem já a permissão de entrada ou de
+
+21
+00:01:57.820 --> 00:02:07.400
+saída enfim e vice-versa aqui no outbound beleza lá. Então, vou colocar aqui o SSH, vou colocar aqui, no meu caso aqui,
+
+22
+00:02:07.440 --> 00:02:12.040
+eu vou colocar qualquer endereço IP, mas você pode colocar aqui o seu endereço IP.
+
+23
+00:02:12.380 --> 00:02:19.980
+Vai, vou deixar aqui o endereço IP. Se por acaso trocar aqui no processo, eu vou lá e troco aqui de novo,
+
+24
+00:02:20.060 --> 00:02:26.580
+mas vou colocar aqui o meu IP. Vou adicionar também a regra de acesso HTTP.
+
+25
+00:02:27.760 --> 00:02:31.400
+Porque eu vou trabalhar com uma aplicação web, HTTP.
+
+26
+00:02:32.120 --> 00:02:41.700
+Eu não vou trabalhar aqui com HTTPS, mas, cara, se você vai trabalhar com HTTPS, vai colocar no ambiente de produção, coloca HTTPS também.
+
+27
+00:02:41.700 --> 00:02:49.960
+Aqui, no caso, vai ser a requisição de qualquer IP, porque qualquer máquina vai poder fazer a requisição.
+
+28
+00:02:50.960 --> 00:02:51.820
+Então, é isso.
+
+29
+00:02:51.840 --> 00:02:53.700
+São essas três regras aqui de entrada.
+
+30
+00:02:54.100 --> 00:02:57.540
+SSH restringindo acesso de IP,
+
+31
+00:02:58.040 --> 00:03:00.900
+HTTP e HTTPS anywhere.
+
+32
+00:03:01.440 --> 00:03:02.680
+Qualquer um pode acessar.
+
+33
+00:03:02.840 --> 00:03:08.940
+Agora, eu preciso colocar as regras de outbound não vou botar aqui
+
+34
+00:03:08.940 --> 00:03:15.780
+todo o tráfego não vou deixar essa essa bagunça aqui eu vou restringir também então primeira coisa
+
+35
+00:03:15.780 --> 00:03:27.140
+que eu vou colocar aqui http e https eu vou utilizar o apt eu vou adicionar aqui o repositório do Docker para poder fazer a instalação.
+
+36
+00:03:27.280 --> 00:03:29.740
+Então, eu vou utilizar HTTP.
+
+37
+00:03:30.820 --> 00:03:31.620
+Cadê HTTP?
+
+38
+00:03:32.320 --> 00:03:34.000
+E também HTTPS.
+
+39
+00:03:34.660 --> 00:03:37.140
+No caso aqui vai ser qualquer endereço também.
+
+40
+00:03:37.720 --> 00:03:39.900
+E HTTPS, cadê?
+
+41
+00:03:40.200 --> 00:03:40.960
+Mesma coisa.
+
+42
+00:03:41.080 --> 00:03:43.860
+Lembrando, HTTP porta 80.
+
+43
+00:03:43.960 --> 00:03:48.100
+HTTPS, 443. SSH aqui no caso, 22.
+
+44
+00:03:48.920 --> 00:03:52.000
+Certo? Eu também preciso adicionar aqui o SSH.
+
+45
+00:03:52.900 --> 00:03:55.900
+Por quê? Eu não preciso colocar aqui
+
+46
+00:03:55.900 --> 00:04:00.000
+o outbound por conta desse acesso, até porque eu nem utilizaria
+
+47
+00:04:00.540 --> 00:04:04.160
+aqui a porta 22 como retorno. Mas, eu vou
+
+48
+00:04:04.160 --> 00:04:07.620
+utilizar essa máquina como jump server
+
+49
+00:04:07.620 --> 00:04:09.920
+para minha máquina com MongoDB,
+
+50
+00:04:10.140 --> 00:04:13.000
+para poder fazer o processo de instalação lá também.
+
+51
+00:04:13.700 --> 00:04:16.500
+Poderia criar uma outra máquina temporária
+
+52
+00:04:16.500 --> 00:04:21.240
+para fazer o jump server entre o MongoDB e até essa máquina aqui?
+
+53
+00:04:21.680 --> 00:04:24.340
+Poderia, mas aqui eu estou simplificando o setup.
+
+54
+00:04:24.900 --> 00:04:28.020
+Beleza? até essa máquina aqui? Poderia, mas aqui eu estou simplificando o setup, beleza? Aí no caso eu tenho que colocar
+
+55
+00:04:28.020 --> 00:04:31.820
+o 22 aqui também, mas
+
+56
+00:04:31.820 --> 00:04:35.800
+aqui eu poderia colocar só aqui quem
+
+57
+00:04:35.800 --> 00:04:39.980
+faz parte da rede, que no caso é o .0.016
+
+58
+00:04:39.980 --> 00:04:43.660
+só quem está dentro dessa VPC que eu vou poder
+
+59
+00:04:43.660 --> 00:04:46.360
+fazer acesso via SSH.
+
+60
+00:04:46.460 --> 00:04:48.440
+Eu estou restringindo aqui o acesso.
+
+61
+00:04:48.860 --> 00:04:50.980
+No caso aqui, eu esqueci de colocar o anywhere.
+
+62
+00:04:51.940 --> 00:04:56.440
+E agora eu vou adicionar também a porta do MongoDB.
+
+63
+00:04:56.720 --> 00:05:00.360
+Então, eu vou botar aqui um custom TCP, certo?
+
+64
+00:05:00.780 --> 00:05:04.600
+E aí eu vou botar 27017, que é a porta do MongoDB.
+
+65
+00:05:04.600 --> 00:05:07.380
+E aqui, no caso, eu posso botar 27017 que é a porta do mongodb e aqui no caso eu posso
+
+66
+00:05:07.380 --> 00:05:14.700
+botar uma customização aqui diferente é eu posso colocar e não viajei mongodb
+
+67
+00:05:14.700 --> 00:05:21.480
+esse aqui é a aplicação web viajei esqueçam pessoal esqueçam é aqui no
+
+68
+00:05:21.480 --> 00:05:26.840
+caso eu vou colocar aqui Também
+
+69
+00:05:26.840 --> 00:05:27.820
+Ah não, tá certo
+
+70
+00:05:27.820 --> 00:05:29.520
+Viajei, aqui tá certo
+
+71
+00:05:29.520 --> 00:05:32.440
+MongoDB, eu vou fazer um outbound
+
+72
+00:05:32.440 --> 00:05:33.320
+Pro MongoDB
+
+73
+00:05:33.320 --> 00:05:36.680
+Viajei aqui, galera
+
+74
+00:05:36.680 --> 00:05:38.180
+Volta
+
+75
+00:05:38.180 --> 00:05:39.400
+Volta
+
+76
+00:05:39.400 --> 00:05:41.740
+A 27017
+
+77
+00:05:41.740 --> 00:05:44.180
+Eu vou adicionar aqui também
+
+78
+00:05:44.180 --> 00:05:49.400
+Certo? Vai ser o outbound Vai ser onde eu vou acessar o MongoDB, certo?
+
+79
+00:05:49.400 --> 00:05:53.460
+E aqui no caso, eu posso fazer a mesma coisa.
+
+80
+00:05:53.560 --> 00:05:57.340
+Eu posso botar aqui quem tiver na minha VPC.
+
+81
+00:05:57.520 --> 00:06:04.400
+Ou eu posso colocar o endereço aqui da subnet, o CIDER block dessa subnet.
+
+82
+00:06:13.780 --> 00:06:13.960
+aqui da subnet, o CIDR block dessa subnet, que no caso aqui vai ser o 10.0.1.0.24, certo?
+
+83
+00:06:15.180 --> 00:06:15.440
+Esse carinha aqui.
+
+84
+00:06:17.400 --> 00:06:17.560
+Então, agora sim, tá certo.
+
+85
+00:06:22.800 --> 00:06:27.040
+Eu posso colocar aqui, inclusive, MongoDB, na descrição do que é. E aí, no caso, eu vou ter que colocar essa regra de saída,
+
+86
+00:06:27.340 --> 00:06:31.080
+porque eu vou acessar o MongoDB no outro servidor.
+
+87
+00:06:31.300 --> 00:06:32.020
+Então, beleza.
+
+88
+00:06:32.660 --> 00:06:34.660
+Rolou uma confusão aqui, mas tudo bem.
+
+89
+00:06:35.200 --> 00:06:37.720
+Então, adiciono mais essa regra do MongoDB.
+
+90
+00:06:38.060 --> 00:06:41.280
+E agora, eu preciso adicionar também o DNS,
+
+91
+00:06:41.820 --> 00:06:47.140
+porque como eu vou fazer aqui instalação vou adicionar o repositório do
+
+92
+00:06:47.140 --> 00:06:54.040
+docker vou acessar ali serviços externos eu preciso resolver os domínios então vou adicionar
+
+93
+00:06:54.040 --> 00:07:09.480
+aqui o DNS UDP e eu também vou adicionar o DNS via TCP vou botar aqui os dois para não ter problema então esse carinha aqui morre eu tiro não
+
+94
+00:07:09.480 --> 00:07:17.940
+vai ter nada então essas são as regras de inbound e de outbound dessa forma eu só abro realmente o
+
+95
+00:07:17.940 --> 00:07:26.120
+que eu tô precisando certo então poderia colocar aqui as tags não vou colocar vou criar esse security
+
+96
+00:07:26.120 --> 00:07:32.540
+group a esquecer que a descrição copiar e colar que o mesmo nome tá e aqui eu
+
+97
+00:07:32.540 --> 00:07:38.900
+tenho meu security group vamos lá beleza criei aqui o meu security
+
+98
+00:07:38.900 --> 00:07:47.020
+group da minha aplicação web agora eu vou fazer o seguinte eu vou criar a network
+
+99
+00:07:47.020 --> 00:07:55.360
+acl na a o nível de segurança de bloqueio e nível de sub rede lembrando
+
+100
+00:07:55.360 --> 00:08:03.340
+network acl é vinculada a sub rede a subnet e esse cara e é state eu tenho
+
+101
+00:08:03.340 --> 00:08:06.980
+que colocar as regras de inbound e de outbound
+
+102
+00:08:06.980 --> 00:08:12.520
+E lembrando que ele trabalha com permissão e negação
+
+103
+00:08:12.520 --> 00:08:15.240
+O allow e o deny
+
+104
+00:08:15.240 --> 00:08:19.020
+Então eu vou criar agora a network ACL
+
+105
+00:08:19.020 --> 00:08:21.440
+Lembrando também
+
+106
+00:08:21.440 --> 00:08:26.000
+Network ACL tem que ser um pouco mais abrangente que ele é a
+
+107
+00:08:26.000 --> 00:08:32.180
+nível de rede a nível de instância você vai lá e refina mais essa segurança
+
+108
+00:08:32.180 --> 00:08:40.880
+então vou criar aqui network acl vamos lá a vg traço network acl vou botar aqui
+
+109
+00:08:40.880 --> 00:08:47.580
+aí é que eu vou botar pública tá Porque eu estou trabalhando com a subnet, vou colocar aqui pública.
+
+110
+00:08:48.100 --> 00:08:53.280
+Vou definir aqui a minha VPC, que no caso vai ser a VGVPC.
+
+111
+00:08:54.260 --> 00:08:59.880
+Vou criar aqui a network ACL e agora eu vou fazer as configurações.
+
+112
+00:08:59.880 --> 00:09:06.120
+Está aqui, ó, minha network ACL e eu tenho um inbound e o outbound rules, certo? Então eu vou
+
+113
+00:09:06.120 --> 00:09:07.420
+colocar aqui primeiro
+
+114
+00:09:07.420 --> 00:09:09.840
+as regras de inbound
+
+115
+00:09:09.840 --> 00:09:11.960
+e aí vamos adicionar aqui
+
+116
+00:09:11.960 --> 00:09:13.260
+as regras, vou botar aqui
+
+117
+00:09:13.260 --> 00:09:15.040
+o rule number
+
+118
+00:09:15.040 --> 00:09:17.960
+100, vou colocar
+
+119
+00:09:17.960 --> 00:09:19.920
+aqui o port range, a porta
+
+120
+00:09:19.920 --> 00:09:22.180
+80, né, porque eu vou colocar
+
+121
+00:09:22.180 --> 00:09:23.680
+aqui a regra http
+
+122
+00:09:23.680 --> 00:09:26.060
+poderia até colocar aqui né porque que eu
+
+123
+00:09:26.060 --> 00:09:32.940
+não coloco aqui mais fácil né 80 e aí qualquer um pode fazer essa requisição lembrando que a
+
+124
+00:09:32.940 --> 00:09:41.300
+minha rede pública eu tenho que liberar a porta 80 porque eu preciso ter acesso a máquina s2 com
+
+125
+00:09:41.300 --> 00:09:45.680
+o a porta 80 no caso vai ser um allow, vai ser uma permissão.
+
+126
+00:09:46.040 --> 00:09:50.620
+Vou adicionar a próxima regra aqui, 120, que é o HTTPS.
+
+127
+00:09:50.960 --> 00:09:54.300
+Aqui, novamente, eu não estou trabalhando com HTTPS,
+
+128
+00:09:54.300 --> 00:10:00.560
+mas eu vou deixar essa porta aberta porque eu teria que trabalhar com cenário produtivo
+
+129
+00:10:00.560 --> 00:10:04.460
+com uma porta HTTPS também, ter certificado e tal.
+
+130
+00:10:06.240 --> 00:10:06.460
+Então, eu vou deixar também.
+
+131
+00:10:08.520 --> 00:10:08.880
+Então, adiciono aqui essa regra.
+
+132
+00:10:15.220 --> 00:10:15.800
+Vou adicionar aqui a regra também de DNS, certo?
+
+133
+00:10:18.240 --> 00:10:19.060
+Vou botar aqui o meu DNS.
+
+134
+00:10:20.620 --> 00:10:21.100
+Beleza, cadê? Está aqui.
+
+135
+00:10:23.740 --> 00:10:24.380
+Vou deixar aqui a porta DNS entrar também.
+
+136
+00:10:27.340 --> 00:10:33.780
+E agora, eu vou fazer o seguinte Eu vou colocar aqui as minhas portas efêmeras
+
+137
+00:10:33.780 --> 00:10:39.100
+O meu retorno aqui que seria custom TCP
+
+138
+00:10:39.100 --> 00:10:49.020
+Vou botar aqui a 1024 até a 65535, beleza?
+
+139
+00:10:49.440 --> 00:10:50.860
+Dessa forma aqui.
+
+140
+00:10:51.200 --> 00:10:54.780
+Então, todas as regras de inbound estão inseridas.
+
+141
+00:10:55.340 --> 00:10:58.420
+Vou salvar aqui, beleza?
+
+142
+00:10:59.200 --> 00:11:04.060
+Lembrando, tem que ser mais genérica, por isso que eu coloquei também o DNS, né?
+
+143
+00:11:04.060 --> 00:11:06.680
+Coloquei aqui também, então
+
+144
+00:11:06.680 --> 00:11:14.700
+coloquei aqui uma regra mais genérica, permitindo aqui qualquer base de source e tal.
+
+145
+00:11:15.380 --> 00:11:19.860
+Agora eu vou colocar aqui o outbound e aí eu vou editar.
+
+146
+00:11:19.860 --> 00:11:31.540
+Primeira coisa que eu vou colocar são logo as portas efêmeras. Então, eu já vou colocar aqui 1024 até 65535.
+
+147
+00:11:32.000 --> 00:11:33.000
+Esse carinha aqui.
+
+148
+00:11:33.200 --> 00:11:35.820
+A lau, vou adicionar 110.
+
+149
+00:11:36.740 --> 00:11:43.080
+Vou adicionar aqui HTTP, porque eu vou ter que fazer a chamada HTTP também para fora,
+
+150
+00:11:43.600 --> 00:11:47.440
+para fazer ali o meu processo de instalação.
+
+151
+00:11:48.000 --> 00:11:58.320
+120, vou colocar aqui o https. Em seguida, vou adicionar aqui 130, vou colocar o dns.
+
+152
+00:11:59.440 --> 00:12:25.900
+Cadê aqui o dns? Cadê, cadê, cadê, cadê você, deve estar aqui em cima, dns, vou adicionar aqui o 140, o dns também, cadê, cadê, dns, o dp, então aqui eu tenho as regras de entrada e de saída, deixa eu ver se está faltando aqui mais algum, ah, está faltando aqui também, né? O SSH, certo?
+
+153
+00:12:26.800 --> 00:12:27.840
+O SSH.
+
+154
+00:12:28.660 --> 00:12:29.300
+Opa.
+
+155
+00:12:31.180 --> 00:12:34.080
+O SSH. Cadê?
+
+156
+00:12:34.960 --> 00:12:36.020
+Tá aqui.
+
+157
+00:12:36.580 --> 00:12:39.940
+Ah, um outro carinha que também tá faltando aqui pro Outbound.
+
+158
+00:12:40.280 --> 00:12:41.980
+Quem é? É o MongoDB.
+
+159
+00:12:42.780 --> 00:12:45.320
+Na minha aplicação web, vou botar aqui 160. Tá faltando aqui também o MongoDB na minha aplicação web vou botar aqui 160
+
+160
+00:12:45.320 --> 00:12:47.680
+está faltando aqui também
+
+161
+00:12:47.680 --> 00:12:48.660
+o MongoDB
+
+162
+00:12:48.660 --> 00:12:51.860
+que é 27017
+
+163
+00:12:51.860 --> 00:12:53.800
+beleza? e aí eu poderia
+
+164
+00:12:53.800 --> 00:12:55.740
+colocar aqui o destino também
+
+165
+00:12:55.740 --> 00:12:57.500
+mas, novamente
+
+166
+00:12:57.500 --> 00:12:59.400
+o
+
+167
+00:12:59.400 --> 00:13:02.040
+network acl, ele é mais
+
+168
+00:13:02.040 --> 00:13:03.040
+abrangente, então
+
+169
+00:13:03.040 --> 00:13:05.180
+aqui eu vou deixar...
+
+170
+00:13:05.180 --> 00:13:07.200
+Vou colocar até aqui o seguinte.
+
+171
+00:13:08.120 --> 00:13:10.120
+Vou botar para a rede toda.
+
+172
+00:13:10.340 --> 00:13:12.160
+Para a minha VPC inteira.
+
+173
+00:13:35.920 --> 00:13:53.960
+10.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0. opa cadê cadê cadê vai que você vai que eu aqui deixa eu adicionar aqui 150, botar aqui o SSH, ok, salvo, agora foi, ok.
+
+174
+00:13:53.960 --> 00:14:08.880
+Então agora eu já coloquei aqui as regras também na minha network, a série pública inbound e também a de outbound então agora vamos criar o security
+
+175
+00:14:08.880 --> 00:14:16.260
+group network acl da nossa máquina c2 do banco e também da rede aqui privada
+
+176
+00:14:16.260 --> 00:14:23.700
+então agora vamos lá vamos criar aqui o network acl e o security group da nossa
+
+177
+00:14:23.700 --> 00:14:27.220
+rede aqui privada e da nossa máquina com banco de dados.
+
+178
+00:14:27.700 --> 00:14:30.220
+Vamos começar aqui pelo Security Group.
+
+179
+00:14:30.500 --> 00:14:50.140
+Vou vir aqui em Security Group, voucifico aqui o AVG VPC.
+
+180
+00:14:50.480 --> 00:14:55.720
+E agora eu venho aqui, vou colocar o Outbound Rules e os Inbounds.
+
+181
+00:14:55.900 --> 00:15:01.960
+Aqui no caso eu vou adicionar, já vou matar esse carinha, não quero Outbound permitindo tudo.
+
+182
+00:15:01.960 --> 00:15:03.820
+E aí, o que eu vou fazer?
+
+183
+00:15:04.000 --> 00:15:05.920
+Primeira coisa, vou colocar
+
+184
+00:15:05.920 --> 00:15:07.460
+o SSH, certo?
+
+185
+00:15:07.780 --> 00:15:10.180
+Mas o SSH, eu não vou aceitar
+
+186
+00:15:10.180 --> 00:15:11.180
+de qualquer um, não.
+
+187
+00:15:11.820 --> 00:15:13.500
+Não vai ser qualquer um que vai acessar aqui
+
+188
+00:15:13.500 --> 00:15:16.080
+minha máquina via SSH.
+
+189
+00:15:16.340 --> 00:15:17.660
+Eu estou numa rede privada,
+
+190
+00:15:17.820 --> 00:15:19.180
+então eu vou colocar aqui
+
+191
+00:15:19.180 --> 00:15:21.360
+só quem faz parte da minha
+
+192
+00:15:21.360 --> 00:15:24.100
+VPC pode acessar
+
+193
+00:15:24.100 --> 00:15:25.380
+via SSH.
+
+194
+00:15:25.640 --> 00:15:28.060
+Aqui não é bagunça, compadre, aqui não é bagunça.
+
+195
+00:15:28.200 --> 00:15:34.000
+Só máquinas que atuam como jump server dentro da minha VPC vão poder acessar aqui.
+
+196
+00:15:34.720 --> 00:15:36.960
+Então, eu vou colocar essa regra.
+
+197
+00:15:36.960 --> 00:15:40.980
+Vou adicionar aqui também a regra de inbound do MongoDB,
+
+198
+00:15:41.480 --> 00:15:45.700
+já que eu vou ter aqui um servidor com MongoDB.
+
+199
+00:15:46.240 --> 00:15:49.240
+Então, 27017.
+
+200
+00:15:50.180 --> 00:15:53.540
+E agora, eu vou colocar aqui diferente.
+
+201
+00:15:53.540 --> 00:15:59.380
+Eu vou definir que quem pode acessar essa porta 27017
+
+202
+00:15:59.380 --> 00:16:07.400
+é só a máquina ou as máquinas que estão atuando como servidor da aplicação web lá do meu Python.
+
+203
+00:16:07.620 --> 00:16:10.220
+E aí, como é que eu faço para garantir isso?
+
+204
+00:16:10.660 --> 00:16:14.700
+Todas as máquinas que vão atuar como servidor da aplicação,
+
+205
+00:16:15.180 --> 00:16:20.220
+elas vão implementar o Security Group que eu acabei de criar, o Security Group Web.
+
+206
+00:16:20.220 --> 00:16:26.540
+Então, eu vou colocar aqui que quem vai poder acessar vai ser ó quem tem esse
+
+207
+00:16:26.540 --> 00:16:33.000
+security group o web e aí só vai liberar para quem tem quem está utilizando esse
+
+208
+00:16:33.000 --> 00:16:38.120
+security group certo então esse aqui é bem simples né o inbound é bem simples só vou
+
+209
+00:16:38.120 --> 00:16:45.760
+aceitar ssh e o mongodb lembrando não preciso colocar as portas efêmeras aqui porque o que entra, sai
+
+210
+00:16:45.760 --> 00:16:48.060
+no caso do Security Group
+
+211
+00:16:48.060 --> 00:16:49.860
+é por conta de ser
+
+212
+00:16:49.860 --> 00:16:51.720
+stateful, o outbound
+
+213
+00:16:51.720 --> 00:16:54.200
+eu vou começar a colocar porque esse carinha
+
+214
+00:16:54.200 --> 00:16:56.100
+vai ter mais coisa, mas também
+
+215
+00:16:56.100 --> 00:16:57.920
+não é tanta coisa assim, eu vou colocar
+
+216
+00:16:57.920 --> 00:16:59.360
+HTTP
+
+217
+00:16:59.360 --> 00:17:02.100
+aí no caso, anywhere
+
+218
+00:17:02.100 --> 00:17:04.200
+vou adicionar
+
+219
+00:17:04.200 --> 00:17:13.520
+HTTPS, cadê, cadê, cadêicionar https também vou colocar aqui ó qualquer um anywhere vou colocar
+
+220
+00:17:13.520 --> 00:17:29.720
+os dns né porque eu preciso para atualizar os meus pacotes e aí beleza dns cadê meu outro DNS? Opa, a UDP não, aqui não é bagunça não, rapaz. Aqui, beleza, show de bola.
+
+221
+00:17:29.720 --> 00:17:37.640
+Então já criei aqui minhas regras de inbound e de outbound. Vou adicionar aqui Security Group e
+
+222
+00:17:37.640 --> 00:17:49.640
+vamos lá, vamos nessa. Beleza, já criei. Agora vamos vamos lá, network acl para criar as regras aqui da minha rede privada.
+
+223
+00:17:50.100 --> 00:17:53.380
+Vamos lá, criar aqui network acl.
+
+224
+00:17:53.380 --> 00:18:04.700
+E aí, vamos lá, avg, deixa eu ver aqui, network acl-private.
+
+225
+00:18:08.280 --> 00:18:10.760
+Aqui, no caso, vai ser o privado vou colocar aqui também a descrição
+
+226
+00:18:10.760 --> 00:18:13.100
+ah não, aqui no caso é a vpc
+
+227
+00:18:13.100 --> 00:18:14.540
+cadê, cadê, cadê
+
+228
+00:18:14.540 --> 00:18:15.760
+vpc
+
+229
+00:18:15.760 --> 00:18:18.000
+ah, aqui não tem descrição, beleza
+
+230
+00:18:18.000 --> 00:18:19.580
+vou criar aqui
+
+231
+00:18:19.580 --> 00:18:22.200
+beleza, cadê
+
+232
+00:18:22.200 --> 00:18:23.980
+pá, descer aqui um pouquinho
+
+233
+00:18:23.980 --> 00:18:25.920
+privado, beleza
+
+234
+00:18:25.920 --> 00:18:27.320
+subo aqui
+
+235
+00:18:27.320 --> 00:18:29.500
+e agora eu vou botar aqui o inbound
+
+236
+00:18:29.500 --> 00:18:31.340
+vou editar, né?
+
+237
+00:18:31.620 --> 00:18:33.260
+vou colocar aqui as regras de inbound
+
+238
+00:18:33.260 --> 00:18:34.880
+e vou adicionar aqui um a um
+
+239
+00:18:34.880 --> 00:18:36.380
+no caso, 100
+
+240
+00:18:36.380 --> 00:18:37.980
+vou colocar aqui
+
+241
+00:18:37.980 --> 00:18:41.100
+27017
+
+242
+00:18:41.100 --> 00:18:43.080
+que vai ser aqui
+
+243
+00:18:43.080 --> 00:18:44.720
+o MongoDB
+
+244
+00:18:44.720 --> 00:18:45.180
+e aí aqui eu posso colocar mesma coisa, que vai ser aqui o MongoDB.
+
+245
+00:18:50.000 --> 00:18:53.720
+E aí aqui eu posso colocar a mesma coisa, posso botar aqui mais abrangente. No caso aqui eu poderia botar 24, né?
+
+246
+00:18:54.180 --> 00:18:59.360
+Mas poderia também colocar aqui a 16 abrangendo a VPC inteira,
+
+247
+00:18:59.460 --> 00:19:03.040
+ou 24 só a minha subnet pública.
+
+248
+00:19:03.140 --> 00:19:11.660
+No caso aqui eu vou botar 16, tá? Como a network, a série é mais abrangente, eu vou só colocar a rede interna.
+
+249
+00:19:11.660 --> 00:19:26.240
+E aí, beleza? Vou adicionar aqui 110, vou botar aqui o meu SSH, beleza? E aí eu poderia colocar aqui também só quem faz parte da minha rede
+
+250
+00:19:26.240 --> 00:19:59.500
+deixa eu colocar aqui barra 16 vou salvar tem aqui as três regras e agora eu
+
+251
+00:19:59.500 --> 00:20:08.460
+vou criar aqui uma outra deixa eu ver se aí criou é o melhor sem editor aqui editor beleza agora vamos
+
+252
+00:20:08.460 --> 00:20:28.380
+botar outbound Network a série privada como adicionar aqui as regras de outbound botar 1024 por 65 opa, 65535
+
+253
+00:20:28.380 --> 00:20:30.580
+certo?
+
+254
+00:20:32.240 --> 00:20:36.600
+vou adicionar aqui, eu vou botar
+
+255
+00:20:36.600 --> 00:20:40.540
+110, cadê, cadê, cadê
+
+256
+00:20:40.540 --> 00:20:43.620
+vou colocar aqui
+
+257
+00:20:43.620 --> 00:20:53.260
+qual vai ser? a porta porta 80 que vai ser http também é qualquer ip
+
+258
+00:20:53.260 --> 00:21:07.000
+120 eu vou definir aqui o https beleza vou adicionar mais uma regra, 130 vai ser aqui o meu DNS.
+
+259
+00:21:07.880 --> 00:21:15.840
+Então, vou botar aqui o DNS, o TCP, vou botar aqui 140 também o UDP e é isso aí, certo?
+
+260
+00:21:15.920 --> 00:21:24.460
+Então, coloquei aqui, revisando, coloquei as portas efêmeras, coloquei aqui o HTTP, HTTPS, DNS e tudo certo.
+
+261
+00:21:29.340 --> 00:21:36.560
+coloquei aqui o http, https, dns e tudo certo. Lembrando, aqui são sempre os meus retornos, as minhas respostas, coloco aqui o http e o https para poder atualizar pacote e o dns pelo mesmo
+
+262
+00:21:36.560 --> 00:21:46.380
+motivo. Então beleza, salvo aqui as alterações e aí ok. Deixa eu verificar aqui Ah, olha só, já ia dar ruim
+
+263
+00:21:46.380 --> 00:21:48.780
+Olha aqui um ponto que eu não fiz aqui
+
+264
+00:21:48.780 --> 00:21:51.980
+Eu não vinculei nem a subnet
+
+265
+00:21:51.980 --> 00:21:57.780
+Aqui da minha rede privada
+
+266
+00:21:57.780 --> 00:22:01.200
+Não vinculei aqui a network, a série
+
+267
+00:22:01.200 --> 00:22:02.500
+Salvar aqui
+
+268
+00:22:02.500 --> 00:22:04.540
+E também não fiz isso na pública
+
+269
+00:22:04.540 --> 00:22:07.380
+Então vamos fazer isso aqui também ó
+
+270
+00:22:07.380 --> 00:22:16.920
+nem a privada e nem a pública eu coloquei o subnet não editei as associações olha aí ó já ia dar ruim
+
+271
+00:22:16.920 --> 00:22:27.060
+salvo e agora assim ó eu tenho as regras inbound outboundsociação, aqui na minha rede pública, na minha subnet pública,
+
+272
+00:22:27.260 --> 00:22:33.240
+e aqui a mesma coisa, inbound, outbound, e aqui o vínculo na subnet, certo?
+
+273
+00:22:34.020 --> 00:22:40.700
+Galera, eu não vou cortar esses esquecimentos, nada disso, porque eu quero que você veja
+
+274
+00:22:40.700 --> 00:22:44.180
+exatamente o que você tem que sempre conferir.
+
+275
+00:22:47.980 --> 00:22:55.360
+que você veja exatamente que você tem que sempre conferir confere sempre se você definiu embalde definiu outbound e se você também fez aqui o vínculo é esses essas falhas aqui esses erros
+
+276
+00:22:55.360 --> 00:23:05.180
+é importante que você veja para você entender o processo verifica o inbound rules o inbound rules, o outbound rules e também aqui o vínculo na subnet.
+
+277
+00:23:05.320 --> 00:23:09.020
+Então, aqui foi feito, aqui também, né?
+
+278
+00:23:09.220 --> 00:23:09.960
+Double check.
+
+279
+00:23:10.440 --> 00:23:11.060
+Show de bola.
+
+280
+00:23:11.220 --> 00:23:12.620
+Então, está tudo certo agora.
+
+281
+00:23:12.940 --> 00:23:17.740
+Já configurei as networks da série, já configurei os security groups.
+
+282
+00:23:17.740 --> 00:23:28.440
+Agora, vamos finalmente fazer aqui a criação das EC2 e também o setup das aplicações.
+
