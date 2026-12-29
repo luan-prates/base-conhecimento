@@ -1,0 +1,176 @@
+---
+tipo: relacoes
+curso: "Programa Profissional de Elite"
+estado: sugestao
+---
+
+# Relações sugeridas: DevOps Pro
+
+Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de vocabulário. São sugestões automáticas, ainda não revisadas.
+
+
+## Eventos
+
+- [Docker e DevOps na prática: primeiros passos para construir aplicações modernas com IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a01-docker-e-devops-na-pratica-primeiros-passos-para.md)
+  - fullcycle: [Parenteses para artigos importantes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a06-parenteses-para-artigos-importantes.md) — Desenvolvimento em modo agente, 52%
+  - fullcycle: [Pontos importantes sobre SDD](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 36%
+- [Como usar Kubernetes e Cloud para escalar suas aplicações](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a02-como-usar-kubernetes-e-cloud-para-escalar-suas.md)
+  - fullcycle: [Parenteses para artigos importantes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a06-parenteses-para-artigos-importantes.md) — Desenvolvimento em modo agente, 50%
+  - fullcycle: [Pontos importantes sobre SDD](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 36%
+- [Como criar pipelines de CI/CD com GitHub Actions (passo a passo)](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a03-como-criar-pipelines-de-ci-cd-com-github-actions.md)
+  - fullcycle: [Parenteses para artigos importantes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a06-parenteses-para-artigos-importantes.md) — Desenvolvimento em modo agente, 52%
+  - fullcycle: [Pontos importantes sobre SDD](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 36%
+  - fullcycle3: [Primeiros passos com github actions](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a02-primeiros-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 23%
+- [Prometheus e Grafana: como monitorar aplicações para garantir performance](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a04-prometheus-e-grafana-como-monitorar-aplicacoes.md)
+  - fullcycle: [Parenteses para artigos importantes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a06-parenteses-para-artigos-importantes.md) — Desenvolvimento em modo agente, 50%
+  - fullcycle: [Pontos importantes sobre SDD](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 35%
+  - fullcycle3: [Executando prometheus pela primeira vez](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a12-executando-prometheus-pela-primeira-vez.md) — Observabilidade, 26%
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md)
+  - fullcycle: [Parenteses para artigos importantes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m05-introducao-a-harness-engineering/fc09-m05-a06-parenteses-para-artigos-importantes.md) — Desenvolvimento em modo agente, 56%
+  - fullcycle: [Pontos importantes sobre SDD](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a03-pontos-importantes-sobre-sdd.md) — Desenvolvimento em modo agente, 38%
+- [Dia 01 - Introdução](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a01-dia-01-introducao.md)
+  - devopspro: [O que é DevOps ?](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m01-introducao/dp02-m01-a01-o-que-e-devops.md) — Introdução a DevOps, 38%
+  - devopspro: [DevOps e o Mercado](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m03-devops-e-o-mercado/dp02-m03-a01-devops-e-o-mercado.md) — Introdução a DevOps, 36%
+  - devopspro: [Processos em DevOps e Ferramentas](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m02-principios-e-ferramentas-devops/dp02-m02-a03-processos-em-devops-e-ferramentas.md) — Introdução a DevOps, 36%
+- [Dia 01 - O que é Docker e Containers ?](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a02-dia-01-o-que-e-docker-e-containers.md)
+  - asimov-dados: [O que é o Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a01-o-que-e-o-docker.md) — Docker do Zero: como usar e criar containers rodando Python, 48%
+  - fullcycle3: [Instalando Docker](../cursos/fullcycle/full-cycle-3/f302-docker/m01-comecando-do-zero/f302-m01-a02-instalando-docker.md) — Docker, 47%
+  - devopspro: [Docker no Linux](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m02-instalacao-do-docker/dp05-m02-a02-docker-no-linux.md) — Docker 2.0, 45%
+- [Dia 01 - Primeiros Comandos com Docker](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a03-dia-01-primeiros-comandos-com-docker.md)
+  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 51%
+  - devopspro: [Arquitetura do Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a10-arquitetura-do-docker.md) — Docker 2.0, 50%
+  - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 50%
+- [Dia 01 - Docker e Claude Code](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a04-dia-01-docker-e-claude-code.md)
+  - asimov: [Por que Claude Code?](../cursos/asimov/engenheiro-de-agentes-de-ia/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a03-por-que-claude-code.md) — Comece por aqui - Criando seu Time de Agentes no Claude, 57%
+  - fullcycle: [Introducao](../cursos/fullcycle/engenharia-de-software-com-ia/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 57%
+  - asimov: [Primeiros passos no Claude Code](../cursos/asimov/engenheiro-de-agentes-de-ia/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a02-primeiros-passos-no-claude-code.md) — Seus 3 Primeiros Agentes em 30 Minutos, 51%
+- [Dia 01 - Imagens Docker](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a05-dia-01-imagens-docker.md)
+  - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 50%
+  - devopspro: [Formas de criar uma Imagem Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a04-formas-de-criar-uma-imagem-docker.md) — Docker 2.0, 49%
+  - devopspro: [Comparando Docker Commit com Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a17-comparando-docker-commit-com-dockerfile.md) — Docker 2.0, 48%
+- [Dia 01 - Docker Hub](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a06-dia-01-docker-hub.md)
+  - devopspro: [Docker Hub](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a02-docker-hub.md) — Docker 2.0, 59%
+  - devopspro: [Enviando a sua primeira imagem para o Docker Hub](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a05-enviando-a-sua-primeira-imagem-para-o-docker-hub.md) — Docker 2.0, 58%
+  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 56%
+- [Dia 01 - Introdução ao Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a07-dia-01-introducao-ao-kubernetes.md)
+  - devopspro: [Componentes do Kubernetes](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a02-componentes-do-kubernetes.md) — Kubernetes 2.0 - Administração, 62%
+  - devopspro: [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a06-arquitetura-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 61%
+  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 60%
+- [Dia 01 - Criação do Cluster Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a08-dia-01-criacao-do-cluster-kubernetes.md)
+  - devopspro: [Formas de criar um Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a09-formas-de-criar-um-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 57%
+  - devopspro: [Criação do Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m07-deploy-do-kube-news/dp06-m07-a03-criacao-do-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 54%
+  - devopspro: [Criação do Azure Kubernetes Service](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m06-azure-kubernetes-service/dp17-m06-a03-criacao-do-azure-kubernetes-service.md) — DevOps no Azure, 52%
+- [Dia 01 - Como fazer Deploy no Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a09-dia-01-como-fazer-deploy-no-kubernetes.md)
+  - devopspro: [ReplicaSet - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a04-replicaset-introducao.md) — Kubernetes 2.0 - Aplicações, 54%
+  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m04-primeira-aplicacao/dp06-m04-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 48%
+  - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 47%
+- [Dia 01 - Deploy na Prática](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a10-dia-01-deploy-na-pratica.md)
+  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m04-primeira-aplicacao/dp06-m04-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 40%
+  - devopspro: [POD - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a03-pod-pratica.md) — Kubernetes 2.0 - Aplicações, 40%
+  - devopspro: [Pod](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m07-os-elementos-basicos-de-um-deploy-no/dp15-m07-a02-pod.md) — Kubernetes, 35%
+- [Dia 01 - Kubernetes Service](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a11-dia-01-kubernetes-service.md)
+  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m04-primeira-aplicacao/dp06-m04-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 53%
+  - devopspro: [Services ClusterIP - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a13-services-clusterip-pratica.md) — Kubernetes 2.0 - Aplicações, 48%
+  - devopspro: [Services - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a11-services-introducao.md) — Kubernetes 2.0 - Aplicações, 48%
+- [Dia 01 - Aplicação no Ar](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a12-dia-01-aplicacao-no-ar.md)
+  - devopspro: [Implementando no Kubernetes](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m03-coleta-de-metricas-na-pratica/dp21-m03-a14-implementando-no-kubernetes.md) — Prometheus & Grafana, 29%
+  - devopspro: [Criação do Manifesto Kubernetes do Banco de Dados](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m07-deploy-do-kube-news/dp06-m07-a04-criacao-do-manifesto-kubernetes-do-banco-de-dados.md) — Kubernetes 2.0 - Aplicações, 28%
+  - devopspro: [Push Gateway no Kubernetes](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m03-coleta-de-metricas-na-pratica/dp21-m03-a18-push-gateway-no-kubernetes.md) — Prometheus & Grafana, 27%
+- [Dia 02 - Introdução](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a13-dia-02-introducao.md)
+  - devopspro: [Kubernetes na Digital Ocean](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a15-kubernetes-na-digital-ocean.md) — Kubernetes 2.0 - Aplicações, 33%
+  - devopspro: [Overview sobre container e Kubernetes](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a01-overview-sobre-container-e-kubernetes.md) — Kubernetes, 30%
+  - devopspro: [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 30%
+- [Dia 02 - O que é Pipeline ?](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a14-dia-02-o-que-e-pipeline.md)
+  - devopspro: [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 64%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a01-introducao.md) — GitHub e GitHub Actions, 58%
+  - devopspro: [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 57%
+- [Dia 02 - Pipeline de CI](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a16-dia-02-pipeline-de-ci.md)
+  - devopspro: [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 59%
+  - devopspro: [CI Básica](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m18-pipeline-ci-cd-do-zero-ao-master/dp07-m18-a02-ci-basica.md) — GitHub e GitHub Actions, 51%
+  - devopspro: [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 46%
+- [Dia 02 - Pipeline de CD - Parte 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a17-dia-02-pipeline-de-cd-parte-01.md)
+  - devopspro: [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 65%
+  - devopspro: [Criando a Pipeline](../cursos/devopspro/devops-pro-2/dp08-jenkins/m01-modulo-jenkins/dp08-m01-a07-criando-a-pipeline.md) — Jenkins, 58%
+  - devopspro: [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 53%
+- [Dia 02 - Pipeline de CD - Parte 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a18-dia-02-pipeline-de-cd-parte-02.md)
+  - devopspro: [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 54%
+  - devopspro: [Repositórios MCP](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a05-repositorios-mcp.md) — Inteligência Artificial, 50%
+  - devopspro: [Arquitetura do MCP](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a03-arquitetura-do-mcp.md) — Inteligência Artificial, 48%
+- [Dia 02 - Pipeline de CD - Múltiplos Ambientes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a19-dia-02-pipeline-de-cd-multiplos-ambientes.md)
+  - devopspro: [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 50%
+  - devopspro: [Construção da Pipeline](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m12-deploy-em-multiplos-ambientes/dp07-m12-a03-construcao-da-pipeline.md) — GitHub e GitHub Actions, 49%
+  - devopspro: [Pipeline de CD](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m05-primeiro-projeto-de-pipeline/dp07-m05-a04-pipeline-de-cd.md) — GitHub e GitHub Actions, 49%
+- [Dia 02 - Introdução a Observabilidade](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a20-dia-02-introducao-a-observabilidade.md)
+  - devopspro: [Introdução ao Prometheus](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m01-introducao/dp09-m01-a02-introducao-ao-prometheus.md) — Métricas e monitoramento com Prometheus, 53%
+  - devopspro: [Prometheus e o Ecossistema de Ferramentas](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m01-fundamentos-de-observabilidade-e/dp21-m01-a04-prometheus-e-o-ecossistema-de-ferramentas.md) — Prometheus & Grafana, 47%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m01-fundamentos-de-observabilidade-e/dp21-m01-a01-introducao.md) — Prometheus & Grafana, 45%
+- [Dia 02 - Instalação do Prometheus](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a21-dia-02-instalacao-do-prometheus.md)
+  - fullcycle3: [Prometheus](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a02-prometheus.md) — Observabilidade, 77%
+  - fullcycle3: [Executando prometheus pela primeira vez](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a12-executando-prometheus-pela-primeira-vez.md) — Observabilidade, 72%
+  - fullcycle3: [Ativando novo target no Prometheus](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a20-ativando-novo-target-no-prometheus.md) — Observabilidade, 72%
+- [Dia 02 - PromQL](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a22-dia-02-promql.md)
+  - devopspro: [Primeiros Passos](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m04-promql/dp21-m04-a04-primeiros-passos.md) — Prometheus & Grafana, 45%
+  - devopspro: [PromQL](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m03-consultando-as-metricas/dp09-m03-a01-promql.md) — Métricas e monitoramento com Prometheus, 42%
+  - devopspro: [Outras Funções](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m04-promql/dp21-m04-a09-outras-funcoes.md) — Prometheus & Grafana, 36%
+- [Dia 02 - Grafana](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a23-dia-02-grafana.md)
+  - devopspro: [Introdução ao Grafana](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a02-introducao-ao-grafana.md) — Prometheus & Grafana, 81%
+  - fullcycle3: [Apresentando o Grafana](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a15-apresentando-o-grafana.md) — Observabilidade, 80%
+  - devopspro: [Instalação do Grafana com Docker Compose](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a03-instalacao-do-grafana-com-docker-compose.md) — Prometheus & Grafana, 75%
+- [Dia 02 - Como conectar a IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a24-dia-02-como-conectar-a-ia.md)
+  - fullcycle3: [Prometheus](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a02-prometheus.md) — Observabilidade, 47%
+  - fullcycle3: [Ativando novo target no Prometheus](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a20-ativando-novo-target-no-prometheus.md) — Observabilidade, 45%
+  - fullcycle3: [Prometheus vs pull](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a05-prometheus-vs-pull.md) — Observabilidade, 43%
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md)
+  - fullcycle: [Introdução aos Subagents](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a01-introducao-aos-subagents.md) — Desenvolvimento de Agentes com IA, 65%
+  - fullcycle: [Primeiro Exemplo de Subagents](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a02-primeiro-exemplo-de-subagents.md) — Desenvolvimento de Agentes com IA, 61%
+  - fullcycle: [Orquestração de subagentes](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m06-principios-de-harness-engeering/fc09-m06-a02-orquestracao-de-subagentes.md) — Desenvolvimento em modo agente, 55%
+- [AIOps Xperience - Aula 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a02-aiops-xperience-aula-01.md)
+  - fullcycle: [Aula 01](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a01-aula-01.md) — Bônus MBA, 32%
+  - fullcycle: [Arquitetura e Desenvolvimento com IA na Prática - Seu ponto de partida (Aula 1)](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 31%
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 31%
+- [AIOps Xperience - Aula 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a03-aiops-xperience-aula-02.md)
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 42%
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 37%
+  - devopspro: [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 35%
+- [AIOps Xperience - Aula 03](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a04-aiops-xperience-aula-03.md)
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 36%
+  - fullcycle: [MCP e Desenvolvimento de agentes](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m08-fc-techweek-ia-1/fc02-m08-a03-mcp-e-desenvolvimento-de-agentes.md) — Bônus MBA, 32%
+  - fullcycle: [Aula 03](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a03-aula-03.md) — Bônus MBA, 32%
+- [AIOps com Edilson Freitas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m04-aiops-com-edilson-freitas/pe01-m04-a01-aiops-com-edilson-freitas.md)
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 31%
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 30%
+  - fullcycle: [Aula 01](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a01-aula-01.md) — Bônus MBA, 29%
+- [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md)
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 40%
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 39%
+  - fullcycle: [Arquitetura e Desenvolvimento com IA na Prática - Seu ponto de partida (Aula 1)](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m22-fc-techweek-ia-13/fc02-m22-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 37%
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md)
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 45%
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 40%
+  - fullcycle: [Aula 01](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m17-fc-techweek-ia-10/fc02-m17-a01-aula-01.md) — Bônus MBA, 36%
+- [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md)
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 50%
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 37%
+  - fullcycle: [Aula 02](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m18-fc-techweek-ia-11/fc02-m18-a02-aula-02.md) — Bônus MBA, 36%
+- [Aula 02 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a04-aula-02-tarde.md)
+  - fullcycle: [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 44%
+  - fullcycle: [Aula ao vivo - 15/01/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m19-subagentes-na-pratica-com-claude-code/fc03-m19-a01-aula-ao-vivo-15-01-2026.md) — Encontros Ao Vivo, 38%
+  - fullcycle: [Aula 02](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m14-fc-techweek-ia-7/fc02-m14-a02-aula-02.md) — Bônus MBA, 34%
+
+## Mentorias
+
+- [Natan Pasquarelli](../cursos/devopspro/programa-profissional-de-elite/pe02-mentorias/m02-mentoria-de-lideranca-com-natan/pe02-m02-a01-natan-pasquarelli.md)
+  - fullcycle: [Aula 1 - Engenharia de software na era da IA: o que o mercado espera e como se preparar](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m24-imersao-ia-for-devs-3/fc02-m24-a01-aula-1-engenharia-de-software-na-era-da-ia-o-que.md) — Bônus MBA, 37%
+  - fullcycle: [Conhecendo o instrutor (Natan)](../cursos/fullcycle/engenharia-de-software-com-ia/fc16-protocolos-de-comunicacao/m01-boas-vindas/fc16-m01-a01-conhecendo-o-instrutor-natan.md) — Protocolos de Comunicação, 32%
+  - fullcycle4: [Introdução](../cursos/fullcycle/full-cycle-4/f421-criacao-de-monolitos-modulares/m01-conceitos-essenciais/f421-m01-a01-introducao.md) — Criação de monolitos modulares, 29%
+- [Dominando a Arte de Vender Projetos de Tecnologia para Executivos](../cursos/devopspro/programa-profissional-de-elite/pe02-mentorias/m03-mentoria-venda-de-projetos-de/pe02-m03-a01-dominando-a-arte-de-vender-projetos-de-tecnologia.md)
+  - fullcycle: [Aula ao vivo 28/04/26](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m26-a-evolutiva-jornada-de-adocao-de-ia-28/fc03-m26-a01-aula-ao-vivo-28-04-26.md) — Encontros Ao Vivo, 24%
+  - fullcycle: [DevOps e SRE + IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a03-devops-e-sre-ia.md) — Bônus MBA, 24%
+  - fullcycle: [Fundamentos de IA, Prompt Enginering](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m08-fc-techweek-ia-1/fc02-m08-a01-fundamentos-de-ia-prompt-enginering.md) — Bônus MBA, 23%
+
+## Laboratório Prático
+
+- [Terraform e Inteligência Artificial](../cursos/devopspro/programa-profissional-de-elite/pe05-laboratorio-pratico/m02-terraform-e-inteligencia-artificial/pe05-m02-a01-terraform-e-inteligencia-artificial.md)
+  - devopspro: [Infraestrutura como Código e Terraform](../cursos/devopspro/devops-pro-2/dp12-terraform/m01-introducao/dp12-m01-a01-infraestrutura-como-codigo-e-terraform.md) — Terraform, 53%
+  - devopspro: [Terraform e seus concorrentes](../cursos/devopspro/devops-pro-2/dp12-terraform/m01-introducao/dp12-m01-a02-terraform-e-seus-concorrentes.md) — Terraform, 51%
+  - fullcycle3: [Sobre o Terraform](../cursos/fullcycle/full-cycle-3/f311-terraform/m01-introducao/f311-m01-a02-sobre-o-terraform.md) — Terraform, 51%

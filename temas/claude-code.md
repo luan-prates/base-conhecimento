@@ -134,3 +134,15 @@ Nenhuma aula com foco neste tema.
 
 - [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 29:20, 29 menções
 - [MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a08-mcp-na-pratica.md) — Inteligência Artificial, 16:36, 6 menções
+
+### Programa Profissional de Elite — 7 aulas
+
+**Comece por estas:**
+
+- [Dia 01 - Docker e Claude Code](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a04-dia-01-docker-e-claude-code.md) — Eventos, 23:57, 36 menções
+- [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md) — Eventos, 3:20:39, 75 menções
+- [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 72 menções
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md) — Eventos, 5:34:26, 46 menções
+- [Aula 02 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a04-aula-02-tarde.md) — Eventos, 4:20:06, 24 menções
+- [Dia 02 - Pipeline de CD - Parte 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a18-dia-02-pipeline-de-cd-parte-02.md) — Eventos, 20:14, 11 menções
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md) — Eventos, 25:03, 12 menções

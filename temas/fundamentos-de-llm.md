@@ -243,3 +243,12 @@ Nenhuma aula com foco neste tema.
 - [ChatBot vs Agente de IA](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m01-introducao/dp20-m01-a04-chatbot-vs-agente-de-ia.md) — Inteligência Artificial, 06:49, 10 menções
 - [Full Text Search](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m03-elasticsearch-features/dp23-m03-a08-full-text-search.md) — Observabilidade com Elastic Stack, 21:08, 15 menções
 - [O que é engenharia de Prompt ?](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a02-o-que-e-engenharia-de-prompt.md) — Inteligência Artificial, 16:17, 7 menções
+
+### Programa Profissional de Elite — 4 aulas
+
+**Comece por estas:**
+
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md) — Eventos, 25:03, 15 menções
+- [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md) — Eventos, 3:20:39, 34 menções
+- [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 30 menções
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md) — Eventos, 5:34:26, 29 menções

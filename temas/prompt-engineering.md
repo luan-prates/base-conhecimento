@@ -156,3 +156,11 @@ Nenhuma aula com foco neste tema.
 - [Framework B-A-B Before-After-Bridge (Antes, Depois, Ponte)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a06-framework-b-a-b-before-after-bridge-antes-depois.md) — Inteligência Artificial, 07:41, 0 menções
 - [Framework T-A-G: Task, Action, Goal (Tarefa, Ação, Objetivo)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a05-framework-t-a-g-task-action-goal-tarefa-acao.md) — Inteligência Artificial, 05:13, 0 menções
 - [R-T-F: Role, Task, Format (Papel, Tarefa, Formato)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m02-introducao-a-engenharia-de-prompt/dp20-m02-a04-r-t-f-role-task-format-papel-tarefa-formato.md) — Inteligência Artificial, 08:26, 0 menções
+
+### Programa Profissional de Elite — 3 aulas
+
+**Comece por estas:**
+
+- [AIOps Xperience - Aula 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a02-aiops-xperience-aula-01.md) — Eventos, 2:44:47, 36 menções
+- [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 41 menções
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 27 menções

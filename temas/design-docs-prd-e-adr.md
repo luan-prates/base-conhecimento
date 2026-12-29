@@ -100,3 +100,9 @@ Nenhuma aula com foco neste tema.
 ### DevOps Pro 2.0 — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+### Programa Profissional de Elite — 1 aulas
+
+**Comece por estas:**
+
+- [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md) — Eventos, 3:20:39, 34 menções

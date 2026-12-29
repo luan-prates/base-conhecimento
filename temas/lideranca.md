@@ -118,3 +118,9 @@ Nenhuma aula com foco neste tema.
 
 - [Algoritmo RAFT](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a04-algoritmo-raft.md) — Kubernetes 2.0 - Administração, 12:20, 36 menções
 - [Os 3 Principios do DevOps](../cursos/devopspro/devops-pro-2/dp02-introducao-a-devops/m02-principios-e-ferramentas-devops/dp02-m02-a01-os-3-principios-do-devops.md) — Introdução a DevOps, 19:05, 6 menções
+
+### Programa Profissional de Elite — 1 aulas
+
+**Comece por estas:**
+
+- [Natan Pasquarelli](../cursos/devopspro/programa-profissional-de-elite/pe02-mentorias/m02-mentoria-de-lideranca-com-natan/pe02-m02-a01-natan-pasquarelli.md) — Mentorias, 2:08:57, 137 menções

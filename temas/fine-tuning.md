@@ -122,3 +122,7 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Integration Data Streams](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m04-logs/dp23-m04-a05-integration-data-streams.md) — Observabilidade com Elastic Stack, 08:55, 9 menções
+
+### Programa Profissional de Elite — 0 aulas
+
+Nenhuma aula com foco neste tema.

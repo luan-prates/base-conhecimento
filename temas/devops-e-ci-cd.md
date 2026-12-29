@@ -263,3 +263,50 @@ Nenhuma aula com foco neste tema.
 - [Workspace new](../cursos/devopspro/devops-pro-2/dp12-terraform/m12-terraform-workspace/dp12-m12-a03-workspace-new.md) — Terraform, 00:57, 3 menções
 
 Mais 210 aulas: use a busca.
+
+### Programa Profissional de Elite — 39 aulas
+
+**Comece por estas:**
+
+- [Dia 02 - O que é Pipeline ?](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a14-dia-02-o-que-e-pipeline.md) — Eventos, 23:29, 88 menções
+- [Dia 01 - Introdução](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a01-dia-01-introducao.md) — Eventos, 22:53, 46 menções
+- [Dia 02 - Pipeline de CD - Parte 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a17-dia-02-pipeline-de-cd-parte-01.md) — Eventos, 23:00, 32 menções
+- [Como criar pipelines de CI/CD com GitHub Actions (passo a passo)](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a03-como-criar-pipelines-de-ci-cd-com-github-actions.md) — Eventos, 2:53:10, 201 menções
+- [Terraform e Inteligência Artificial](../cursos/devopspro/programa-profissional-de-elite/pe05-laboratorio-pratico/m02-terraform-e-inteligencia-artificial/pe05-m02-a01-terraform-e-inteligencia-artificial.md) — Laboratório Prático, 1:43:14, 132 menções
+- [Dia 02 - Pipeline de CD - Múltiplos Ambientes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a19-dia-02-pipeline-de-cd-multiplos-ambientes.md) — Eventos, 26:42, 21 menções
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 148 menções
+- [Docker e DevOps na prática: primeiros passos para construir aplicações modernas com IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a01-docker-e-devops-na-pratica-primeiros-passos-para.md) — Eventos, 3:02:50, 122 menções
+
+**Também falam do tema:**
+
+- [Dia 02 - Pipeline de CI](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a16-dia-02-pipeline-de-ci.md) — Eventos, 33:54, 22 menções
+- [Aula 02 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a04-aula-02-tarde.md) — Eventos, 4:20:06, 129 menções
+- [Prometheus e Grafana: como monitorar aplicações para garantir performance](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a04-prometheus-e-grafana-como-monitorar-aplicacoes.md) — Eventos, 2:29:02, 81 menções
+- [Dia 02 - Primeiros Passos](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a15-dia-02-primeiros-passos.md) — Eventos, 00:30, 1 menções
+- [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md) — Eventos, 3:20:39, 81 menções
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md) — Eventos, 5:34:26, 122 menções
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md) — Eventos, 25:03, 9 menções
+- [Dia 02 - Instalação do Prometheus](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a21-dia-02-instalacao-do-prometheus.md) — Eventos, 10:05, 3 menções
+- [Dia 01 - Aplicação no Ar](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a12-dia-01-aplicacao-no-ar.md) — Eventos, 16:35, 4 menções
+- [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 45 menções
+- [Como usar Kubernetes e Cloud para escalar suas aplicações](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a02-como-usar-kubernetes-e-cloud-para-escalar-suas.md) — Eventos, 3:24:27, 33 menções
+- [Dia 02 - Introdução](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a13-dia-02-introducao.md) — Eventos, 15:02, 3 menções
+- [Dia 01 - Deploy na Prática](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a10-dia-01-deploy-na-pratica.md) — Eventos, 15:56, 3 menções
+- [Dia 01 - Criação do Cluster Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a08-dia-01-criacao-do-cluster-kubernetes.md) — Eventos, 23:08, 4 menções
+- [Dia 02 - Como conectar a IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a24-dia-02-como-conectar-a-ia.md) — Eventos, 07:33, 1 menções
+- [Dia 02 - Introdução a Observabilidade](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a20-dia-02-introducao-a-observabilidade.md) — Eventos, 24:16, 3 menções
+- [Dia 01 - Imagens Docker](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a05-dia-01-imagens-docker.md) — Eventos, 32:36, 3 menções
+- [Dia 01 - Introdução ao Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a07-dia-01-introducao-ao-kubernetes.md) — Eventos, 17:19, 1 menções
+- [Dia 02 - Pipeline de CD - Parte 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a18-dia-02-pipeline-de-cd-parte-02.md) — Eventos, 20:14, 1 menções
+- [Dia 01 - O que é Docker e Containers ?](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a02-dia-01-o-que-e-docker-e-containers.md) — Eventos, 22:50, 1 menções
+- [Dia 01 - Docker e Claude Code](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a04-dia-01-docker-e-claude-code.md) — Eventos, 23:57, 1 menções
+- [Dia 02 - Grafana](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a23-dia-02-grafana.md) — Eventos, 10:30, 0 menções
+- [Dia 02 - PromQL](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a22-dia-02-promql.md) — Eventos, 15:23, 0 menções
+- [Dia 01 - Kubernetes Service](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a11-dia-01-kubernetes-service.md) — Eventos, 12:20, 0 menções
+- [Dia 01 - Como fazer Deploy no Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a09-dia-01-como-fazer-deploy-no-kubernetes.md) — Eventos, 18:31, 0 menções
+- [Dia 01 - Docker Hub](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a06-dia-01-docker-hub.md) — Eventos, 11:59, 0 menções
+- [Dia 01 - Primeiros Comandos com Docker](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a03-dia-01-primeiros-comandos-com-docker.md) — Eventos, 30:30, 0 menções
+- [AIOps Xperience - Aula 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a02-aiops-xperience-aula-01.md) — Eventos, 2:44:47, 67 menções
+- [AIOps Xperience - Aula 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a03-aiops-xperience-aula-02.md) — Eventos, 2:47:33, 38 menções
+- [AIOps Xperience - Aula 03](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a04-aiops-xperience-aula-03.md) — Eventos, 3:04:27, 41 menções
+- [AIOps com Edilson Freitas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m04-aiops-com-edilson-freitas/pe01-m04-a01-aiops-com-edilson-freitas.md) — Eventos, 2:17:52, 28 menções

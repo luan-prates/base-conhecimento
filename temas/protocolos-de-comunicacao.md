@@ -166,3 +166,7 @@ Nenhuma aula com foco neste tema.
 - [Instalação do Alertmanager com Docker Compose](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a07-instalacao-do-alertmanager-com-docker-compose.md) — Prometheus & Grafana, 15:08, 8 menções
 - [Silences e Inhibition Rules](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a10-silences-e-inhibition-rules.md) — Prometheus & Grafana, 11:33, 5 menções
 - [Alert Manager](../cursos/devopspro/devops-pro-2/dp09-metricas-e-monitoramento-com-prometheus/m04-alertmanager/dp09-m04-a03-alert-manager.md) — Métricas e monitoramento com Prometheus, 24:14, 6 menções
+
+### Programa Profissional de Elite — 0 aulas
+
+Nenhuma aula com foco neste tema.

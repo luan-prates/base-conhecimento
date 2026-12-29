@@ -129,3 +129,7 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Melhoria no Projeto](../cursos/devopspro/devops-pro-2/dp12-terraform/m05-momento-hands-on-02/dp12-m05-a02-melhoria-no-projeto.md) — Terraform, 14:09, 5 menções
+
+### Programa Profissional de Elite — 0 aulas
+
+Nenhuma aula com foco neste tema.

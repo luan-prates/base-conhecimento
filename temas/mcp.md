@@ -154,3 +154,16 @@ Nenhuma aula com foco neste tema.
 - [Recomendações de MCPs](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a06-recomendacoes-de-mcps.md) — Inteligência Artificial, 09:13, 16 menções
 - [Usando MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a07-usando-mcp-na-pratica.md) — Inteligência Artificial, 29:20, 41 menções
 - [MCP na Prática](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m04-model-context-protocol/dp20-m04-a08-mcp-na-pratica.md) — Inteligência Artificial, 16:36, 22 menções
+
+### Programa Profissional de Elite — 8 aulas
+
+**Comece por estas:**
+
+- [Dia 02 - Pipeline de CD - Parte 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a18-dia-02-pipeline-de-cd-parte-02.md) — Eventos, 20:14, 31 menções
+- [AIOps Xperience - Aula 02](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a03-aiops-xperience-aula-02.md) — Eventos, 2:47:33, 116 menções
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md) — Eventos, 5:34:26, 115 menções
+- [Terraform e Inteligência Artificial](../cursos/devopspro/programa-profissional-de-elite/pe05-laboratorio-pratico/m02-terraform-e-inteligencia-artificial/pe05-m02-a01-terraform-e-inteligencia-artificial.md) — Laboratório Prático, 1:43:14, 38 menções
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 56 menções
+- [AIOps Xperience - Aula 03](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a04-aiops-xperience-aula-03.md) — Eventos, 3:04:27, 34 menções
+- [AIOps com Edilson Freitas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m04-aiops-com-edilson-freitas/pe01-m04-a01-aiops-com-edilson-freitas.md) — Eventos, 2:17:52, 23 menções
+- [Aula 02 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a04-aula-02-tarde.md) — Eventos, 4:20:06, 26 menções

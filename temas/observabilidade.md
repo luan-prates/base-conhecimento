@@ -221,3 +221,20 @@ Nenhuma aula com foco neste tema.
 - [Introdução a Rules no Prometheus](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m06-rules-e-alertmanager/dp21-m06-a02-introducao-a-rules-no-prometheus.md) — Prometheus & Grafana, 08:23, 10 menções
 
 Mais 101 aulas: use a busca.
+
+### Programa Profissional de Elite — 9 aulas
+
+**Comece por estas:**
+
+- [Dia 02 - Grafana](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a23-dia-02-grafana.md) — Eventos, 10:30, 39 menções
+- [Dia 02 - Instalação do Prometheus](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a21-dia-02-instalacao-do-prometheus.md) — Eventos, 10:05, 26 menções
+- [Dia 02 - Introdução a Observabilidade](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a20-dia-02-introducao-a-observabilidade.md) — Eventos, 24:16, 49 menções
+- [Prometheus e Grafana: como monitorar aplicações para garantir performance](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a04-prometheus-e-grafana-como-monitorar-aplicacoes.md) — Eventos, 2:29:02, 170 menções
+- [Dia 02 - Como conectar a IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a24-dia-02-como-conectar-a-ia.md) — Eventos, 07:33, 10 menções
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md) — Eventos, 25:03, 16 menções
+- [Dia 02 - PromQL](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a22-dia-02-promql.md) — Eventos, 15:23, 7 menções
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 30 menções
+
+**Também falam do tema:**
+
+- [AIOps Xperience - Aula 03](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a04-aiops-xperience-aula-03.md) — Eventos, 3:04:27, 28 menções

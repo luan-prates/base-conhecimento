@@ -127,3 +127,10 @@ Nenhuma aula com foco neste tema.
 - [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 16:41, 14 menções
 - [ChatBot vs Agente de IA](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m01-introducao/dp20-m01-a04-chatbot-vs-agente-de-ia.md) — Inteligência Artificial, 06:49, 5 menções
 - [O que é o ECS ?](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m11-elastic-container-service/dp14-m11-a02-o-que-e-o-ecs.md) — DevOps na AWS, 08:07, 7 menções
+
+### Programa Profissional de Elite — 2 aulas
+
+**Comece por estas:**
+
+- [Dia 02 - Sub Agentes de IA](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a25-dia-02-sub-agentes-de-ia.md) — Eventos, 25:03, 3 menções
+- [Aula 01 - Tarde](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a02-aula-01-tarde.md) — Eventos, 5:34:26, 35 menções

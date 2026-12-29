@@ -1,0 +1,250 @@
+﻿WEBVTT
+
+1
+00:00:00.030 --> 00:00:24.750
+Então agora, eu consegui fazer aqui o deploy da minha aplicação. Mas, o que acontece aqui? Eu tenho, nesse momento, apenas um ambiente, certo? Eu tenho um ambiente apenas, que é o ambiente que eu botei homologação. Eu quero, na verdade, trabalhar com dois ambientes, certo? Eu quero ambiente de homologação e de produção, igual a gente fez aqui.
+
+2
+00:00:24.750 --> 00:00:32.870
+E ai Fabrício, eu vou ter que criar outro cluster Kubernetes para isso e tudo mais?
+
+3
+00:00:33.680 --> 00:00:54.930
+Pô, eu vou ter que criar outro cluster Kubernetes para isso e tudo mais? Não, a gente não vai fazer isso. Por quê? Porque no cluster Kubernetes, eu tenho um recurso que me permite criar ambientes separados de Kubernetes dentro de um cluster Kubernetes, utilizando um cara chamado namespace.
+
+4
+00:00:55.080 --> 00:01:24.040
+O namespace permite eu criar vários ambientes diferentes dentro de um cluster Kubernetes. Se a gente olhar aqui, cubectl get namespace. O namespace já tem aqui alguns namespaces que são default, certo? E aí eu consigo fazer com que
+
+5
+00:01:24.740 --> 00:01:46.580
+eu crie outros namespaces para poder isolar esses ambientes. Aí eu consigo criar ambiente de homologação e ambiente de produção, certo? E aí a gente vai fazer isso agora. Mas como é que eu faço para criar um namespace? Para criar um namespace é fácil, cubectl cliente namespace
+
+6
+00:01:47.050 --> 00:02:10.730
+E aí eu coloco aqui o nome do namespace e ele vai criar aqui pra mim. Só que eu quero colocar isso na pipeline. Eu já tenho aqui implementado pra gente poder fazer aqui de uma forma mais rápida, mas eu quero que você entenda o que eu vou fazer. Eu tenho aqui esse comando aqui, só pra vocês entenderem aqui.
+
+7
+00:02:11.420 --> 00:02:37.140
+eu tenho esse comando aqui como CTL CREATE NAMESPACE TECH HOMOLOGUE e aí se eu executar ele, ele cria um YAML para mim, ou seja, quando eu faço aqui esse comando CTL CREATE NAMESPACE TECH HOMOLOGUE DRYRUN CLIENT-O YAML esse comando ele cria para mim um NAMESPACE
+
+8
+00:02:37.730 --> 00:03:07.600
+E aí, com esse namespace, eu consigo aplicar direto na pipeline, para ele poder criar esse namespace para mim. Então, o que eu vou fazer? Eu vou pedir para ele criar esse namespace sempre quando eu estiver executando a minha pipeline, certo? Mas, para fazer isso, para fazer essa alteração, o que eu vou ter que fazer, galera?
+
+9
+00:03:08.930 --> 00:03:29.770
+Eu vou ter que trabalhar com um recurso no GitHub chamado Environments, ou seja, Ambientes. Eu vou ter que colocar aqui a criação de Ambientes com GitHub Actions, certo? Se você olhar aqui em Settings, você vai ver que eu tenho
+
+10
+00:03:29.770 --> 00:03:56.530
+Esse recurso aqui, enviroments, inclusive tem um aqui criado que não deveria estar aqui, calma, vamos lá, vamos lá deletar esse cara, beleza. Aqui, eu tenho o recurso de enviroments. Sempre que eu crio um enviroments, eu estou definindo que eu vou criar um ambiente diferente e aí eu posso fazer isso para separar os meus ambientes de deploy. Então a gente vai fazer isso aqui, certo?
+
+11
+00:03:56.890 --> 00:04:26.690
+e aí eu vou colocar aqui ó, new environment, eu vou colocar tech, vou botar aqui homolog, certo? Vou configurar o environment, certo? Deixar aqui o environment, vou colocar aqui um novo environment e eu vou colocar aqui produção, e aí vou criar aqui também, e aí eu vou fazer o deploy nesses dois ambientes, mas putz cara, legal, então eu vou pegar aqui e vou
+
+12
+00:04:27.720 --> 00:04:57.670
+copiar aqui os meus steps para fazer esse deploy. Espera aí, deixa eu pegar ele aqui. E aí eu vou alterar aqui. Na verdade, eu vou pegar essas duas actions aqui. Vamos lá. Beleza. E aí eu vou pegar aqui e vou editar a minha pipeline. Vou botar aqui o menos direto para ir. E aí eu vou fazer o seguinte.
+
+13
+00:04:58.010 --> 00:05:23.730
+eu vou utilizar aqui na minha pipeline... Ah! Arquivinhamos errado, tá vendo? E aí eu vou fazer isso aqui. Opa! Vamos lá. Aqui. Beleza. Eu vou adicionar esses dois recursos aqui. Esses dois vão fazer o quê? Eles vão criar pra mim
+
+14
+00:05:24.120 --> 00:05:43.100
+os ambientes de homologação. Ele vai criar o ambiente de homologação aqui para mim, o namespace de homologação, fazendo aquele comando lá que gera o YAML e depois aplica lá no cluster Kubernetes e aqui o mesmo comando do secret
+
+15
+00:05:43.100 --> 00:06:00.790
+ele vai fazer aqui a mesma coisa, criando o secret para mim. Mas percebem que o meu valor do secret, o database URL, eu vou colocar aqui como um secret. Então, cara, olha que maneiro.
+
+16
+00:06:01.340 --> 00:06:30.640
+Eu tinha criado o secret aqui manualmente, colocando aqui a minha connection string, certo? Pô, eu vou pegar esse mesmo comando e vou botar para ser executado na minha pipeline. E aí, dessa forma, a credencial do meu banco, eu posso salvar lá no GitHub Actions. E aí, toda vez que eu for executar a pipeline, ele vai atualizar ali para mim e vai aplicar ali no meu ambiente. É ou não é maneiro, galera?
+
+17
+00:06:31.030 --> 00:06:54.040
+Ela não é maneiro? Virado, né? Puta, cara. E aí, a única coisa que eu vou ter que fazer é pegar esse database aqui, o RL, e colocar lá na minha Secret. Mas, ao invés de eu ter que pegar essa Secret e colocar aqui na configuração
+
+18
+00:06:55.110 --> 00:07:23.220
+da minha secret do repositório aqui direto, aqui direto, um repository secret, o que eu vou fazer? Eu vou criar um environment secret. Por quê? Porque essa secret, o database URL, ela está vinculada ao meu ambiente. No caso, homologação. Então, vou vir aqui, environment, homologação, e vou colocar aqui.
+
+19
+00:07:24.180 --> 00:07:52.750
+Environment secret, valor da secret. Vou pegar aqui a minha connection string e vou colar. Vou adicionar esse cara. E aí, agora o que eu vou fazer? Eu vou adicionar uma outra secret. A mesma secret, só que em produção. Vou botar aqui em produção, mesma coisa. Opa!
+
+20
+00:07:53.310 --> 00:08:19.110
+Cadê aqui o nome da Secret? Database URL. Vou pegar e vou colocar aqui. Beleza? Aqui. Aqui. Cadê?
+
+21
+00:08:21.690 --> 00:08:51.340
+Vou colocar aqui. Beleza. Add secret. Para fazer esse cara funcionar, eu só tenho que fazer uma pequena atualização. Eu vou colocar aqui no CD, no meu job, eu vou fazer o seguinte, eu vou falar para ele aqui o environment que eu vou trabalhar. Só vou mudar aqui levemente para ele trabalhar com o environment... Cadê? Que eu defini aqui. No caso,
+
+22
+00:08:52.030 --> 00:09:21.510
+homologue, homologue, beleza? E aí eu vou botar aqui CD homologue, certo? Fabrício, e produção? Produção a gente vai pegar isso aqui, a gente vai copiar e colar aqui embaixo. Cadê? Opa! Dá mais uma. Caramba! Tá certo aqui. Tem que acertar aqui, né?
+
+23
+00:09:22.910 --> 00:09:32.550
+meu a que no caso produção não pode ser igual né e aí aqui no caso eu vou mudar a produção
+
+24
+00:09:34.220 --> 00:09:55.470
+E aí aqui o namespace eu vou mudar também, ó. Aqui tá homologo, vou botar produção, produção. Pô Fabrício, mas cara, tu vai copiar e colar? Pô, que negócio zoado. Dá pra gente alterar isso, galera. Dá pra gente colocar esse cara de uma forma parametrizável. Mas eu não vou abordar aqui isso. Eu falo sobre isso lá na formação DevOps Pro.
+
+25
+00:09:55.470 --> 00:10:24.640
+Cara, fala sério, vocês estão aprendendo muito aqui hoje? Brother, imagina lá no DevOps Pro, tem muito mais coisa. Mas aqui eu quero que vocês saiam já sendo capazes de criar a sua pipeline em múltiplos ambientes. Então aqui, eu vou ver aqui agora, vou dar um commit e vamos ver aqui a magia acontecendo. Múltiplos ambientes.
+
+26
+00:10:25.010 --> 00:10:43.910
+Certo? Beleza. E aí vamos lá. Ele vai agora executar. Vamos ver aqui agora. Olha lá.
+
+27
+00:10:45.380 --> 00:11:08.060
+E aí, esse ambiente que eu tenho aqui rodando agora, olha lá, já tem um problema, mas esse ambiente que eu tenho aqui agora, essa aplicação rodando, eu tenho que trocar, cubectl get all, esse cara aqui, eu tenho que matar, aqui o deployment eu vou ter que matar.
+
+28
+00:11:08.700 --> 00:11:34.710
+esse meu ambiente atual, que agora eu vou trabalhar com ele separado. Então, eu posso vir até aqui, CTR, Delete, "-f", 02, K8S, Manifesto. Ele vai deletar ali para mim. Show de bola. E aí, se eu vir aqui agora, já não tem mais. Olha lá. Beleza. Opa! Ah, dei mole, dei mole.
+
+29
+00:11:35.650 --> 00:12:03.880
+Dei mole. Teve um ponto que eu esqueci aqui também. O que eu esqueci aqui? No meu arquivo aqui de deploy, teve dois moles que eu esqueci aqui. Na verdade, duas coisas que eu tenho que ajustar. O quê? Primeiro que esses dois estão rodando em paralelo. Eu não quero isso. Então, eu tenho que ajustar isso para ele não rodar mais em paralelo. Então, aí eu vou ver aqui. E aí, o que eu vou fazer? No CD produção, eu vou botar...
+
+30
+00:12:04.480 --> 00:12:33.160
+aqui o Needs, né? E vou botar, olha, esse cara, ele depende do CD de homologue. Aqui, no caso, já tinha, né? Eu tenho que tirar, na realidade, esse aqui. Esse cara aqui. Beleza? E aqui, ó, nas Actions, aqui, ó, eu tô botando pra ele trabalhar no namespace default. Aí eu não quero. Eu quero que ele trabalhe, né, no tech produção.
+
+31
+00:12:33.330 --> 00:12:59.890
+Tec-produção e aqui em cima Tec-homologação. É o problema do copiar e colar, né, galera? Quando tem ali tudo modularizado, bonitinho, organizadinho, é outra parada. Mas vai dar bom. Vamos matar aqui agora esse cara. Beleza. E vamos fazer aqui o commit. E aí, né, galera, quem nosso ditado faz certo
+
+32
+00:13:01.040 --> 00:13:28.880
+que dá certo. Certo? Aqui no caso, três. Subir, commit e push. Beleza? Então, vamos lá. Aqui, a gente vai pegar e ver o resultado. Deixa eu atualizar. Actions. Faz certo que dá certo. Opa!
+
+33
+00:13:31.690 --> 00:13:59.390
+Opa, deixa eu ver aqui. Deixa eu ver aqui. Beleza. Olha lá, ele está fazendo... Olha lá, olha como é que já mudou. Ele está fazendo o deploy aqui em homologue. E aí, eu posso fazer o seguinte. Deixa ele terminar. Vamos lá. Ele vai rodar aqui o deploy. Vamos lá, deixa eu ver aqui.
+
+34
+00:14:00.340 --> 00:14:27.560
+Deixa eu ver aqui o manifesto. Está ali aguardando. Deixa eu ver aqui como é que está aqui. cubictr get all. E aí, como eu agora separei em namespaces, eu vou fazer o seguinte, ó. "-n", que é o namespace, tec, homolog. E aí vamos ver. Olha lá, ó. Opa!
+
+35
+00:14:28.720 --> 00:14:57.410
+tá dando erro. Vamos ver o que aconteceu. cubictr describe pod menos n tech homologue. Vamos ver o que aconteceu. Secret encontros tech db secret not found. Ah! Putz, cara. Eu acho que eu fiz besteira. Vamos ver aqui. Vamos ver aqui. Vamos ver aqui o código.
+
+36
+00:14:59.470 --> 00:15:25.490
+O que acontece? Provavelmente, deixa eu ver aqui o nome da Secret que eu estou utilizando. Encontro Stack Secret. Deixa eu ver aqui o manifesto. Cadê? Aqui. O nome da Secret está diferente. Encontro Stack Secret. E aí merece. Faz certo.
+
+37
+00:15:26.170 --> 00:15:55.120
+que dá certo 4. Vamos lá. E aí, vamos lá. Esse carinha aqui que está em execução eu posso cancelar. Vamos ver agora esse carinha funcionando. Vamos lá, deixa eu ver aqui. Vamos ver aqui agora. Agora tem que dar bom. Deixa ele terminar aqui. Vamos ver. Aí está aqui aguardando. Aqui um já foi.
+
+38
+00:15:56.810 --> 00:16:26.260
+Vamos ver aqui de novo. Vamos ver se agora ele foi. Vamos ver. Ainda está com erro. Vamos ver. Galera, vamos resolver. vctr describe pod menos n tech homolog. Vamos ver aqui. Não achou a minha secret. Deixa eu ver. Ah, putz, espera aí. Deixa eu ver aqui a secret.
+
+39
+00:16:26.410 --> 00:16:52.530
+Vamos ver se a gente acha aqui a secret, ctrl, get, secret, "-n", tech, homológico. Aqui está, encontro os techs. Vamos ver aqui de novo o que houve. Deixa eu ver aqui. Não achou a chave, database, url.
+
+40
+00:16:53.410 --> 00:17:19.110
+Caramba, faz certo que dá certo, né? Deixa eu ver aqui. Aqui, no caso, eu tenho... Cadê? Não, aqui está no meu... Deixa eu ver aqui. Vamos lá. Encontro o stack... Ah, a chave está errada. Cara, faz certo que dá certo, né? Vamos de novo aqui, vamos lá.
+
+41
+00:17:19.680 --> 00:17:41.000
+tá pegando o nome da chave errada, da Secret, pegar a chave certa. Beleza, é porque quem fez esse aqui foi a IA, eu acabei não conferindo, então confiram o que a IA tá fazendo. Vamos lá, faz certo, que dá certo, 5.
+
+42
+00:17:41.320 --> 00:18:10.630
+cara hoje tá está bravo mas vamos lá a gente tem que fazer rodar né galera acorda aí galera vamos fazer rodar vamos fazer rodar vamos lá e aqui eu já vou matar aqui esse cara eu boto aqui se aí e vamos nessa
+
+43
+00:18:11.080 --> 00:18:38.340
+Vamos lá. Aí ele vai subir aqui. Vamos lá. Vamos ver aqui. SetContext. Namespace. Beleza. Agora vamos lá. Tem que funcionar, né? Pô, por favor, né? Vamos ver. Olha lá. Olha aí aqui. A gente já pode testar. Se a gente pegar aqui,
+
+44
+00:18:42.520 --> 00:19:02.170
+Vamos lá! Agora sim! Opa! Pô, aí não! Aí não! Ah, HTTPS. Vou botar HTTP. Olha lá! Olha ele aí! Olha ele aí!
+
+45
+00:19:02.980 --> 00:19:31.460
+Show de bola, né? Então, galera, conseguimos aqui fazer o deploy. Vamos ver agora o hash, porque ainda não acabou. Vamos ver produção. Está aqui homologação. Vamos ver aqui também produção. Para a gente pegar aqui o ambiente de produção, eu vou vir aqui e vou botar produção. Vamos pegar aqui. Olha lá, também funcionou. Vou só pegar aqui o IP e a gente vai testar. Beleza?
+
+46
+00:19:31.930 --> 00:19:51.050
+Vamos ver aqui, mesma coisa, ok. Ah, beleza, funcionou. Então agora a gente tem aqui produção também funcionando. A gente tem aqui ó, vou até cadastrar aqui, prod, só pra gente saber que é produção, certo? Colocar aqui, certo? Só pra gente saber que é produção.
+
+47
+00:19:51.050 --> 00:20:19.300
+Aqui. Beleza? Bom, então a gente conseguiu rodar a nossa pipeline fazendo deploy, produção e homologação. Mas eu vou fazer agora o seguinte. Lembra que eu falei que o processo de deploy para a produção pode ter uma validação manual? Eu posso ter uma validação manual para ser feita? Vamos fazer isso aqui agora. Eu vou fazer o seguinte. Eu vou vir aqui em Settings. Vou vir aqui em Environments.
+
+48
+00:20:19.890 --> 00:20:39.570
+E aqui em produção, você vai ver que tem um recurso aqui de Required Reviewers, ou seja, esse ambiente precisa ter revisão para poder fazer o deploy. E aí eu vou fazer o seguinte, eu vou botar aqui que quem tem que revisar sou eu.
+
+49
+00:20:39.990 --> 00:21:09.050
+Certo? E aqui, se eu marcar aqui, né, Prevent Self-Review, ele não vai deixar eu aprovar caso isso aqui esteja marcado, caso seja eu que tenha feito o commit. Eu vou deixar isso aqui desmarcado, vou dar um Save Protection Rules e vamos fazer agora esse teste. Agora a gente vai fazer a atualização da aplicação. Tem aqui o ambiente de homologação e o ambiente de produção. Beleza?
+
+50
+00:21:09.860 --> 00:21:39.630
+tem aqui os dois ambientes, certo? Então eu vou fazer o seguinte, aqui enquanto stack, eu vou vir aqui e vou fazer uma alteração no código. Eu vou vir aqui e vou botar aqui em templates, eu vou botar aqui em base, eu vou botar aqui esse cara, deixa eu botar aqui no bloco, é esse carinha aqui, eu vou botar aqui, não, deixa eu botar aqui embaixo, eu vou botar aqui v2,
+
+51
+00:21:40.250 --> 00:22:05.880
+V2.0, certo? E aí eu vou fazer o commit. Versão 2.0. E aí eu vou fazer aqui o commit, beleza? E aí eu vou executar aqui o sync para ele subir aqui para mim. Opa, não tem problema. Ah, que eu fiz alteração aqui, né? Deixa eu dar um sync. Ah, vamos lá.
+
+52
+00:22:06.490 --> 00:22:23.750
+Git pull, é porque eu tinha feito alteração lá no repositório, mas não tem problema. Git pull, beleza. E aí agora sim eu faço o sync. Beleza. E aí eu fiz alteração aqui no meu código. Vamos ver o que vai acontecer.
+
+53
+00:22:23.940 --> 00:22:51.900
+dou um actions aqui, fiz aqui a alteração, fiz aqui o merge, e aí agora ele vai estar aqui em execução, vai estar aqui executando, fazendo novamente o deploy, mas ele vai agora fazer essa alteração da minha versão aqui, protegendo o meu ambiente de produção. Para subir para a produção, eu vou ter que validar, eu vou ter que dar um ok.
+
+54
+00:22:51.900 --> 00:23:21.430
+Ou seja, é uma aprovação manual, mas não é lá, pô, pagando dúvida, reconhecendo em cartório, fazendo todo aquele processo extremamente burocrático. Não, a gente vai fazer aqui tão simples quanto clicar de um botão. Então vamos fazer aqui agora. Beleza? Olha lá, homologue. Ok, olha lá. E vai fazer aqui o meu deploy, em homologue. CD aqui em homologue.
+
+55
+00:23:23.390 --> 00:23:49.060
+E vamos ver. Vamos lá. Ele vai fazer aqui. E aí, olha lá, olha só, olha só que maneiro. Agora, se a gente for aqui no ambiente de homologação, pá, olha lá, versão 2.0. Se a gente for agora no ambiente de produção, vamos lá. Cara, olha lá, olha lá.
+
+56
+00:23:49.770 --> 00:24:13.440
+versão 1.0. Por quê? Porque ainda não aprovei. Só vai subir para produção quando eu aprovar. E ele vai ficar aqui em waiting. Se eu vir aqui... Agora eu posso vir aqui, ó. Review deployments. Pô, produção. Tudo ok. Dou um approve.
+
+57
+00:24:15.770 --> 00:24:42.990
+ele vem aqui e vai fazer o deploy da versão 2.0. Em algum momento, aqui o 2.0 vai sair. Está aqui, fazendo produção. E aí, a gente vai ver aqui. A gente vai ver aqui.
+
+58
+00:24:43.720 --> 00:25:10.600
+Ah lá, 2.0. Foi feito aqui o deploy, certo? Beleza, pessoal? Bom, pessoal, então até agora nós concluímos aqui a entrega da nossa aplicação de forma automatizada. E não é só isso, cara. Nós fizemos aqui a entrega utilizando a IA para nos auxiliar na construção da pipeline
+
+59
+00:25:10.600 --> 00:25:35.320
+E além disso, nós trabalhamos com múltiplos ambientes. Então, pô, brother, isso aqui, o fato de você estar entregando em múltiplos ambientes, cara, faz toda a diferença quando você vai montar a sua pipeline de entrega contínua. Você vai poder fazer a sua entrega em homologue, vai poder fazer a sua entrega em teste, produção e por aí vai, certo?
+
+60
+00:25:35.320 --> 00:26:02.860
+Então, cara, implemente isso, teste, verifique, coloque as práticas que você implementa no seu trabalho que você vai ver o quanto isso agrega de valor no processo de entrega de aplicações. Cara, como eu falei, utilizar a pipeline, utilizar a automação é o pilar da cultura DevOps e das práticas de DevOps, ok? Mas,
+
+61
+00:26:02.860 --> 00:26:28.390
+Nada adianta você utilizar a ARIA Containers, utilizar a Kubernetes, você montar sua Pipeline em CICD, se depois você não sabe o que está acontecendo com a sua aplicação. Você não sabe o que está acontecendo com o seu ambiente. É importante você ter uma visibilidade total sobre o que está acontecendo. E aí entra
+
+62
+00:26:28.390 --> 00:26:41.910
+um conceito que é fundamental quando a gente fala em DevOps, quando a gente fala em SRE, quando a gente fala em desenvolvimento, quando a gente fala em cloud, que é a observabilidade.
+

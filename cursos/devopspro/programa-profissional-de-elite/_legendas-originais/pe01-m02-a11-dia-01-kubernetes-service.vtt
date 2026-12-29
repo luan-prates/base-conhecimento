@@ -1,0 +1,122 @@
+﻿WEBVTT
+
+1
+00:00:00.030 --> 00:00:26.930
+O service é o componente responsável por fazer a comunicação do meu POD com o service. Aqui. O service vai fazer essa comunicação do meu POD com outros PODs e também com o mundo externo. O service é o ponto de comunicação dos meus PODs.
+
+2
+00:00:26.930 --> 00:00:54.620
+E aí, eu tenho quatro services diferentes, mas hoje a gente só vai ver dois, tá? A gente só vai entender aqui sobre dois. Os outros a gente não precisa entender agora. O primeiro é o service do tipo Cluster IP. O service do tipo Cluster IP, ele é utilizado para gerar a comunicação entre os meus serviços, os meus pods internamente no Cluster Kubernetes. Então,
+
+3
+00:00:54.620 --> 00:01:11.530
+quando eu tenho aqui ó o microserviço de front-end rodando aqui e aí esse cara eu botei até react aqui mas react não vou botar aqui um pai um front-end em pai e aí putz cara eu quero acessar
+
+4
+00:01:11.780 --> 00:01:30.840
+o meu back-end aqui, o meu microserviço back-end dentro do Cluster Kubernetes. Cara, eu vou utilizar um serviço que vai ser esse ponto de comunicação com os meus pods. Lembra que eu falei que o pod vai escalar, que ele vai ter várias réplicas diferentes? Cara,
+
+5
+00:01:30.840 --> 00:02:00.420
+Como é que eu vou balancear a carga? Como é que eu vou balancear as requisições entre várias réplicas de POD? Quem vai fazer isso? É o meu service. Então, o service entra como um elemento de comunicação e também de balanceamento de carga. Então, ao invés de você ir diretamente no POD, você vai no service e o service vai fazer esse redirecionamento. Só que o service Cluster IP, como eu disse, ele é interno.
+
+6
+00:02:00.570 --> 00:02:13.680
+Ele só é utilizado internamente no cluster Kubernetes. Ou seja, o usuário externo quer acessar aqui o back-end, quer acessar aqui a minha API. Ele consegue acessar?
+
+7
+00:02:13.950 --> 00:02:33.140
+Não, não consegue. Cluster IP é só interno. Fabrício, como é que eu faço aqui externamente então? Você vai utilizar o service do tipo load balancer. O service do tipo load balancer, ele vai criar o ponto de comunicação com o meu POD,
+
+8
+00:02:33.140 --> 00:03:02.060
+Só que, junto com isso, ele cria um balanceador de carga aqui fora do meu cluster Kubernetes e gera um IP público. E aí, dessa forma, o usuário externo consegue acessar a aplicação. Então, toda vez que eu quiser tornar a minha aplicação exposta externamente, eu vou utilizar o serviço do tipo load balancer.
+
+9
+00:03:02.600 --> 00:03:20.780
+e aí a gente vai ter o IP e vai conseguir acessar. Então, o que a gente vai fazer aqui? No nosso caso, eu quero expor externamente, eu vou utilizar um serviço do tipo load balancer, certo? Então, eu também tenho aqui o manifesto e aí eu vou colocar aqui
+
+10
+00:03:21.570 --> 00:03:41.680
+pra vocês. Vamos lá. Tá aqui. Beleza? Como é que é a estrutura desse cara? Olha o que que ele tem aqui, ó. API version, kind, metadata e spec. Brother, isso aí é batata. Todos eles vão ter. E aí, eu vou ter aqui, ó, API version v1, o kind vai ser service, porque é um serviço,
+
+11
+00:03:41.680 --> 00:04:10.270
+metadata, eu vou botar o name conversão, e aí aqui eu começo a ter o spec. Como ele é um objeto que expõe os pods, o que eu vou ter que ter? Um selector. Pra quê? Pra que ele saiba quais são os pods que ele vai expor. Então, aqui, o selector tem que ser igualzinho aqui em cima. Se for diferente, dá ruim. Certo? Então, eu vou colocar aqui
+
+12
+00:04:10.510 --> 00:04:38.050
+E aí, aqui embaixo, eu tenho as portas. Eu tenho aqui os portos. Com as portas que eu vou utilizar. Como é uma aplicação web, cara, aplicação web, o padrão é a porta 80. Então, aqui, eu vou botar a porta 80, que eu quero acessar pela porta 80. Putz, sabe disso na cara? A aplicação usa a porta 8000. E aí? Cara, o que eu vou fazer aqui? Eu vou...
+
+13
+00:04:38.270 --> 00:05:07.330
+botar o TargetPort. O TargetPort vai pegar a requisição da porta 80 do service e vai redirecionar aqui para a porta 8000. E aí o type eu coloco aqui loadBalance. Tão simples quanto isso. Tão simples quanto isso. Beleza? Então, eu vou agora aplicar esse cara. cubectr apply-f k8s
+
+14
+00:05:07.480 --> 00:05:18.410
+Manifesto, e aí vou aplicar ele. Beleza, foi. Certo? kubectl get all. Vamos ver. Olha lá.
+
+15
+00:05:18.920 --> 00:05:45.970
+Criou tudo. Criou o meu pod, criou aqui o meu service e criou aqui o meu deployment. Ou melhor, o deployment e o replicaset já estavam. Criou aqui só o meu service. Aí aqui, você vê o type load balancer e aqui tem um external IP como pending. Está pendente. Por quê? Lembra que eu falei que ele cria um load balancer na frente e que ele cria um IP externo?
+
+16
+00:05:46.540 --> 00:06:07.990
+Então, ele criou isso lá na DigitalOcean. A DigitalOcean, ela está alocando ainda esse IP externo para o meu service. Se eu atualizar aqui, em algum momento ele vai me dar esse IP. Olha lá, já me deu. Já me deu aqui o IP. Então, se eu pegar aqui, botar agora aqui no meu navegador, vamos lá, olha lá.
+
+17
+00:06:09.220 --> 00:06:38.870
+Acessou. Beleza? Agora vamos fazer um teste. Lembra que eu falei do selector? Label selector? Vamos fazer o seguinte. Vou mudar aqui o POD. Melhor, no SERVICE vou tirar o O e vou deixar só o A. E aí eu vou aplicar aqui. Vamos lá. VCTL. Apply. Vamos ver. Configurou. Tenta acessar aí agora. Deu ruim. Olha lá. Agora.
+
+18
+00:06:39.430 --> 00:07:01.300
+Dá para corrigir? Vamos ver se a IA sabe corrigir? Vamos ver aqui, vamos fazer um teste aqui. Vamos abrir aqui. Vamos lá, de novo, Cloud. Então aqui, vamos lá. Analise o arquivo. Manifesto. E aí?
+
+19
+00:07:01.920 --> 00:07:27.910
+Quando eu quero que a IA tenha como contexto que ela analise o escopo de um arquivo ou diretório específico, eu coloco aqui arroba e aí eu coloco o arquivo ou diretório que eu quero que ela analise. No caso aqui, eu quero que ela analise o arquivo manifesto e aí eu executo. Analise o arquivo manifesto e tal e identifique o erro.
+
+20
+00:07:28.370 --> 00:07:54.670
+que está fazendo o service não expor os pods. Ou seja, eu estou falando qual é o problema, tá? Porque assim, eu poderia botar identifique o erro? Poderia, mas aí é genérico demais, né? Então ele poderia alucinar, poderia ter algum problema e tal, ou demorar muito. Então assim, eu estou sendo específico. Executo, vamos ver o que ele vai fazer.
+
+21
+00:07:58.670 --> 00:08:28.340
+Olha lá. Olha só. Identifiquei o erro no manifesto. O problema está no select do service. O service está tentando selecionar pod com label par, mas o deployment está criando pod com a conversão. Solução. O seletor do service deve ser o app conversão. Quer que eu corrija esse erro no arquivo? Quero. E aí vamos ver. Aí ele fala, você quer que edite e tal? Quero, quero que edite.
+
+22
+00:08:29.500 --> 00:08:57.720
+Putz, funcionou. Aí eu vou botar agora o seguinte, ó. Aplique o manifesto no cluster. Olha lá. Ele mesmo já executa com o ctr apply. Olha lá. Já foi. Vamos ver se funcionou? Olha lá. Conversão. Se a gente vir aqui. Vamos ver. Vamos ver se ele funcionou. Vamos lá. Está processando aqui. Vamos lá. Deixa eu ver aqui o...
+
+23
+00:08:58.140 --> 00:09:20.740
+O meu serviço, vamos ver aqui, CTL GET SERVICE. Bom, a princípio está ok. Vamos ver aqui. Deixa eu ver se o IP é esse mesmo, é esse aqui. Aqui, por algum motivo, está demorando. Deixa eu ver aqui se é cache ou alguma coisa assim. Vamos ver aqui. Opa! Ah! Faz certo, dá certo. Foi.
+
+24
+00:09:21.830 --> 00:09:51.570
+Beleza? Então agora, vamos fazer o seguinte. Vamos testar agora esse negócio. Eu falei de escalabilidade, falei de resiliência, falei de troca de versão, falei de tudo. Pô, vamos ver agora como é que esse cara vai funcionar, ver se ele funciona. Se eu vir aqui, ó, kubectl get pod. Ah lá, beleza, tem aqui um pod rodando. Vou fazer o seguinte, cara. Vou entrar no modo estagiário. Sacanagem, cara. Brincadeira, brincadeira. Mas eu vou entrar aqui no modo louco.
+
+25
+00:09:51.570 --> 00:10:19.530
+E vou executar aqui, pubctr delete pod, e vou deletar o pod. Deletei. Putz. Que besteira. Chutei a tomada. E aí, get pod. Caraca, mano. Caraca, tá funcionando. Só que você percebe que não é o mesmo pod. Não é o mesmo pod.
+
+26
+00:10:20.910 --> 00:10:46.060
+Está vendo? É um POD diferente. Porque aqui, esse foi criado a 21 minutos, esse aqui foi criado a 8 segundos. São PODs totalmente diferentes. Então, você percebe que a resiliência eu tenho. Eu tenho aqui a resiliência da minha aplicação. Vamos ver a escalabilidade. Eu tenho aqui o meu manifesto.
+
+27
+00:10:47.140 --> 00:11:16.060
+E aí, eu vou fazer o seguinte. Eu vou botar aqui, ó, réplicas 10. Eu vou aumentar o número de réplicas. E aí, eu vou executar aqui, ó. Eu vou executar um pouco diferente, tá? Eu vou executar aqui o kubectl, apply, "-f", k8s, manifesto. E aí, eu vou agora combinar aqui com o comando watch kubectl get
+
+28
+00:11:16.210 --> 00:11:42.050
+pode certo e aí vou executar olha o que vai acontecer olha só que maneiro ele já começa a escalar a minha aplicação lá começou a criar uma porrada de outros pode começou a criar aqui outros pode e aí putz maneiro vamos ver aqui a aplicação vou atualizar
+
+29
+00:11:42.880 --> 00:11:57.710
+olha aqui vamos ver aqui ó olha aqui ó aqui que tá o culo do gato se você olhar aqui ó o servidor que processou esse wk né esse carinha aqui se eu atualizar de novo olha lá mudou
+
+30
+00:11:58.280 --> 00:12:19.980
+Mudou. Caraca, brother, isso em produção vai ser maneiro. Isso aí, puta, cara. Aqueles 60 minutos de deploy, meu irmão, tá de sacanagem. Puta, nunca mais. Então aqui, ó, ele vai atualizando. Ele vai fazendo aqui o balanceamento de carga.
+

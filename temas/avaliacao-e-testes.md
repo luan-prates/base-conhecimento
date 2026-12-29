@@ -159,3 +159,7 @@ Nenhuma aula com foco neste tema.
 **Comece por estas:**
 
 - [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 08:32, 6 menções
+
+### Programa Profissional de Elite — 0 aulas
+
+Nenhuma aula com foco neste tema.

@@ -18,7 +18,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Comece por aqui – Trilha AI Designer](../cursos/asimov/ai-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md)
   - asimov: [O que é a Trilha Aplicações Inteligentes com IA?](../cursos/asimov/engenheiro-de-agentes-de-ia/as12-comece-por-aqui-trilha-aplicacoes/m01-curso-completo/as12-m01-a02-o-que-e-a-trilha-aplicacoes-inteligentes-com-ia.md) — Comece por aqui - Trilha Aplicações inteligente com IA, 64%
   - asimov: [Como esta trilha está organizada – Aplicações IA com Python](../cursos/asimov/engenheiro-de-agentes-de-ia/as18-comece-por-aqui-aplicacoes-ia-com-python/m01-curso-completo/as18-m01-a02-como-esta-trilha-esta-organizada-aplicacoes-ia.md) — Comece por aqui - Aplicações IA com Python, 58%
-  - asimov: [Como a trilha funciona](../cursos/asimov/engenheiro-de-agentes-de-ia/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a06-como-a-trilha-funciona.md) — Comece por aqui - Criando seu Time de Agentes no Claude, 57%
+  - asimov: [Como a trilha funciona](../cursos/asimov/engenheiro-de-agentes-de-ia/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a06-como-a-trilha-funciona.md) — Comece por aqui - Criando seu Time de Agentes no Claude, 58%
 
 ## O Método para Criar Designs Absurdos com IA
 
@@ -29,7 +29,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Erros comuns ao codar com AI](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a01-erros-comuns-ao-codar-com-ai.md)
   - asimov: [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/engenheiro-de-agentes-de-ia/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 22%
 - [Image + Prompt](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a02-image-prompt.md)
-  - asimov: [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/engenheiro-de-agentes-de-ia/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 22%
+  - asimov: [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/engenheiro-de-agentes-de-ia/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 21%
 - [A base para o design system](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md)
   - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 50%
   - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 42%
@@ -44,16 +44,16 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Usando o site Downloader 3.0](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a02-usando-o-site-downloader-3-0.md)
   - asimov: [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/engenheiro-de-agentes-de-ia/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 21%
 - [Antigravity (e outras ferramentas para AI)](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a04-antigravity-e-outras-ferramentas-para-ai.md)
-  - asimov: [AI Setup](../cursos/asimov/engenheiro-de-agentes-de-ia/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a02-ai-setup.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 24%
+  - asimov: [AI Setup](../cursos/asimov/engenheiro-de-agentes-de-ia/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a02-ai-setup.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 23%
   - asimov: [Setup inicial do Cursor e rodando nosso primeiro script](../cursos/asimov/engenheiro-de-agentes-de-ia/as14-coder-toolbox-conceitos-essenciais-para/m01-modulo-1-preparando-sua-maquina-para/as14-m01-a02-setup-inicial-do-cursor-e-rodando-nosso-primeiro.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 22%
   - fullcycle: [Ferramentas que vamos utilizar durante o curso](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m01-introducao/fc08-m01-a09-ferramentas-que-vamos-utilizar-durante-o-curso.md) — Desenvolvimento de Software e Aplicações com IA, 21%
 - [A skill de $1000](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a06-a-skill-de-1000.md)
-  - fullcycle: [Primeira skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a05-primeira-skill.md) — IA Labs, 54%
+  - fullcycle: [Primeira skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a05-primeira-skill.md) — IA Labs, 53%
   - fullcycle: [O que é uma skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 53%
   - fullcycle: [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 52%
 - [A skill img-to-html](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m03-ferramentas-essenciais-para-a-formacao/ad02-m03-a07-a-skill-img-to-html.md)
   - fullcycle: [Primeira skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a05-primeira-skill.md) — IA Labs, 54%
-  - fullcycle: [O que é uma skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 52%
+  - fullcycle: [O que é uma skill](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a02-o-que-e-uma-skill.md) — IA Labs, 51%
   - fullcycle: [Skill N3](../cursos/fullcycle/engenharia-de-software-com-ia/fc17-ia-labs/m01-skills/fc17-m01-a09-skill-n3.md) — IA Labs, 51%
 
 ## Construindo sites estáticos de alto nível com IA
@@ -69,7 +69,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [HTML, CSS e JS (e a lógica da Web)](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m01-principios-e-ferramentas-fundamentais/ad03-m01-a03-html-css-e-js-e-a-logica-da-web.md)
   - asimov-dados: [Revisão de CSS e como utilizar no Dash?](../cursos/asimov/analista-de-dados/da29-dashboards-com-dash/m05-layouts-profissionais-com-dbc/da29-m05-a03-revisao-de-css-e-como-utilizar-no-dash.md) — Dashboards com Dash, 42%
   - asimov-dados: [Estilizando o template com CSS](../cursos/asimov/analista-de-dados/da37-gerando-relatorios-pdf-via-excel-projeto/m02-formatando-tabelas-com-templates-de/da37-m02-a04-estilizando-o-template-com-css.md) — Gerando Relatórios PDF via Excel (projeto), 36%
-  - asimov-dados: [Adicionando elementos em 3 dimensões com CSS](../cursos/asimov/analista-de-dados/da05-craqueview-projeto/m02-construindo-a-replica/da05-m02-a03-adicionando-elementos-em-3-dimensoes-com-css.md) — CraqueView (projeto), 27%
+  - asimov-dados: [Aula Extra CSS](../cursos/asimov/analista-de-dados/da29-dashboards-com-dash/m10-asimov-associates-webapp-para-gestao-de/da29-m10-a19-aula-extra-css.md) — Dashboards com Dash, 26%
 - [Git](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m01-principios-e-ferramentas-fundamentais/ad03-m01-a05-git.md)
   - asimov-dados: [Instalação do Git](../cursos/asimov/analista-de-dados/da30-git-e-github-controle-de-versao-e-colaboracao/m02-introducao-ao-git-e-controle-de-versao/da30-m02-a02-instalacao-do-git.md) — Git e GitHub - Controle de Versão e Colaboração, 50%
   - devopspro: [Como instalar o Git na sua máquina](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m02-instalacao-do-git/dp04-m02-a01-como-instalar-o-git-na-sua-maquina.md) — Git e GitHub, 47%
@@ -88,8 +88,6 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [Criando o Frontend](../cursos/asimov/engenheiro-de-agentes-de-ia/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a11-criando-o-frontend.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 26%
   - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 25%
   - asimov: [Masterclass Criando Interfaces Absurdas com IA](../cursos/asimov/engenheiro-de-agentes-de-ia/as15-masterclass-criando-interfaces-absurdas-com/m01-curso-completo/as15-m01-a01-masterclass-criando-interfaces-absurdas-com-ia.md) — Masterclass Criando Interfaces Absurdas com IA, 24%
-- [Explorando estratégias alternativas](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m02-criando-um-site-incrivel-do-zero-com-ia/ad03-m02-a05-explorando-estrategias-alternativas.md)
-  - asimov: [Criando o Frontend](../cursos/asimov/engenheiro-de-agentes-de-ia/as28-auto-retoucher-criando-uma-ai-para/m01-projeto-completo/as28-m01-a11-criando-o-frontend.md) — Auto Retoucher - Criando uma AI para fotógrafos (projeto), 20%
 - [Preparando o projeto para o Deploy](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m03-como-compartilhar-nosso-site-com-o-mundo/ad03-m03-a01-preparando-o-projeto-para-o-deploy.md)
   - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
   - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 25%
@@ -100,7 +98,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Trabalhando com repositório remoto](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m05-repositorio-local-e-remoto/dp04-m05-a04-trabalhando-com-repositorio-remoto.md) — Git e GitHub, 25%
 - [Criando um domínio personalizado (e como atualizá-lo)](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m03-como-compartilhar-nosso-site-com-o-mundo/ad03-m03-a03-criando-um-dominio-personalizado-e-como-atualiza.md)
   - devopspro: [Definição do DNS](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m22-expondo-a-sua-aplicacao-com-ingress/dp15-m22-a09-definicao-do-dns.md) — Kubernetes, 31%
-  - devopspro: [Como trabalhar com domínios em um ambiente local](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m22-expondo-a-sua-aplicacao-com-ingress/dp15-m22-a03-como-trabalhar-com-dominios-em-um-ambiente-local.md) — Kubernetes, 24%
+  - devopspro: [Como trabalhar com domínios em um ambiente local](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m22-expondo-a-sua-aplicacao-com-ingress/dp15-m22-a03-como-trabalhar-com-dominios-em-um-ambiente-local.md) — Kubernetes, 25%
 
 ## Construindo sites profissionais com Astro
 
@@ -121,7 +119,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Criando seu repositório no GitHub](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m05-repositorio-local-e-remoto/dp04-m05-a02-criando-seu-repositorio-no-github.md) — Git e GitHub, 39%
   - asimov-dados: [Conectando um repositório no GitHub](../cursos/asimov/analista-de-dados/da30-git-e-github-controle-de-versao-e-colaboracao/m04-introducao-ao-github/da30-m04-a03-conectando-um-repositorio-no-github.md) — Git e GitHub - Controle de Versão e Colaboração, 35%
 - [Publicando seu site na internet (deploy na Vercel)](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a02-publicando-seu-site-na-internet-deploy-na-vercel.md)
-  - fullcycle3: [Env Deploy](../cursos/fullcycle/full-cycle-3/f331-portal-do-usuario-codeflix-react-js-front-end/m03-integrando-api-e-components/f331-m03-a15-env-deploy.md) — Portal do usuário - Codeflix - React.js (Front-end), 31%
+  - fullcycle3: [Env Deploy](../cursos/fullcycle/full-cycle-3/f331-portal-do-usuario-codeflix-react-js-front-end/m03-integrando-api-e-components/f331-m03-a15-env-deploy.md) — Portal do usuário - Codeflix - React.js (Front-end), 32%
 - [Seu endereço próprio: comprando e conectando um domínio](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a03-seu-endereco-proprio-comprando-e-conectando-um.md)
   - devopspro: [Definição do DNS](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m22-expondo-a-sua-aplicacao-com-ingress/dp15-m22-a09-definicao-do-dns.md) — Kubernetes, 38%
   - devopspro: [Como trabalhar com domínios em um ambiente local](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m22-expondo-a-sua-aplicacao-com-ingress/dp15-m22-a03-como-trabalhar-com-dominios-em-um-ambiente-local.md) — Kubernetes, 32%
@@ -129,7 +127,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Imagens e videos leves sem perder qualidade](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m04-velocidade-o-site-que-carrega-num-piscar/ad04-m04-a03-imagens-e-videos-leves-sem-perder-qualidade.md)
   - fullcycle3: [Entendendo imagens e DockerHub](../cursos/fullcycle/full-cycle-3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a01-entendendo-imagens-e-dockerhub.md) — Docker, 21%
 - [Preparando o link para o WhatsApp e as redes sociais](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m05-preparando-o-site-para-aparecer-no/ad04-m05-a02-preparando-o-link-para-o-whatsapp-e-as-redes.md)
-  - asimov: [O agente no WhatsApp com o WAHA](../cursos/asimov/engenheiro-de-agentes-de-ia/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a07-o-agente-no-whatsapp-com-o-waha.md) — Seu Agente no WhatsApp Hoje, 28%
+  - asimov: [O agente no WhatsApp com o WAHA](../cursos/asimov/engenheiro-de-agentes-de-ia/as09-seu-agente-no-whatsapp-hoje/m01-curso-completo/as09-m01-a07-o-agente-no-whatsapp-com-o-waha.md) — Seu Agente no WhatsApp Hoje, 27%
   - fullcycle: [Visão geral sobre o twitter](../cursos/fullcycle/engenharia-de-software-com-ia/fc12-marketing-pessoal/m06-se-permita-ser-visto-criacao-de-conteudo/fc12-m06-a15-visao-geral-sobre-o-twitter.md) — Marketing Pessoal, 21%
 - [SEO também existe dentro da página](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m05-preparando-o-site-para-aparecer-no/ad04-m05-a03-seo-tambem-existe-dentro-da-pagina.md)
   - fullcycle3: [Refatorar o repositório para retornar a página atual](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m09-camada-de-infra-de-planos/f340-m09-a22-refatorar-o-repositorio-para-retornar-a-pagina.md) — Microsserviço: Assinaturas com PHP (Back-end), 21%
@@ -139,7 +137,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 22%
   - fullcycle3: [Instalando cert manager](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m10-cert-manager/f305-m10-a01-instalando-cert-manager.md) — Kubernetes, 21%
 - [Instalando a tag do Google Analytics](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m06-medindo-cada-visitante/ad04-m06-a02-instalando-a-tag-do-google-analytics.md)
-  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 29%
+  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 28%
 - [Instalando o pixel da Meta](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m06-medindo-cada-visitante/ad04-m06-a03-instalando-o-pixel-da-meta.md)
   - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 22%
 
@@ -164,15 +162,14 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Controlando a animação com o scroll](../cursos/asimov/ai-designer/ad08-criando-sites-imersivos-em-3d/m02-dando-vida-com-movimento/ad08-m02-a02-controlando-a-animacao-com-o-scroll.md)
   - fullcycle3: [Primeiro Teste](../cursos/fullcycle/full-cycle-3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a16-primeiro-teste.md) — Portal do usuário - Codeflix - React.js (Front-end), 28%
 - [Transformando seções em uma narrativa](../cursos/asimov/ai-designer/ad08-criando-sites-imersivos-em-3d/m02-dando-vida-com-movimento/ad08-m02-a04-transformando-secoes-em-uma-narrativa.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 29%
-  - fullcycle: [Processo de iniciar um design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a08-processo-de-iniciar-um-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 27%
-  - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 28%
+  - fullcycle: [Processo de iniciar um design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a08-processo-de-iniciar-um-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
 
 ## Spotify 3D com astro e three.js (projeto)
 
 - [Montando a cena 3D](../cursos/asimov/ai-designer/ad10-spotify-3d-com-astro-e-three-js-projeto/m01-projeto-completo/ad10-m01-a02-montando-a-cena-3d.md)
   - asimov-dados: [Miniprojeto – Web App com dados do Spotify](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a05-miniprojeto-web-app-com-dados-do-spotify.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 22%
-  - asimov-dados: [Input Widgets](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a01-input-widgets.md) — Criando Aplicativos Web com Streamlit, 20%
 
 ## Fundamentos de Slides com IA
 

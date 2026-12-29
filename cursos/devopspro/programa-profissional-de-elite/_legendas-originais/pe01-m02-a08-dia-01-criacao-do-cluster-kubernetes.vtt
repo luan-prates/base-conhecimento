@@ -1,0 +1,250 @@
+﻿WEBVTT
+
+1
+00:00:00.030 --> 00:00:16.840
+Agora, outro ponto importante é a criação do cluster Kubernetes. Existem algumas formas de criação do cluster Kubernetes. Você pode criar ele de forma on-premise, você pode criar o Kubernetes como um serviço e você pode criar de forma local.
+
+2
+00:00:16.840 --> 00:00:45.760
+A criação do Kubernetes on-premise, que é o que a galera de infraestrutura adora fazer, é quando você tem um datacenter, quando você tem algum conjunto de máquinas virtuais e você cria esse cluster do zero. Ah, Fabrício, mas por que esse modo aí é o que a galera de infraestrutura mais gosta? Porque envolve criar máquina alíno, subir, conectar, definir firewall, aquela parada toda.
+
+3
+00:00:45.760 --> 00:01:12.860
+Mas essa forma on-premise é a forma que eu menos recomendo que você use. Por quê? Porque criar cluster Kubernetes é complexo, dá muito trabalho e exige uma equipe para isso. E normalmente, quando a equipe está começando com Kubernetes, ou então quando tem uma equipe mais enxuta, você criar dessa forma, você vai ter muita responsabilidade
+
+4
+00:01:12.860 --> 00:01:41.330
+Muito trabalho para pouco resultado, certo? Porque dá trabalho. E normalmente, quando você tem um cenário como esse, você precisa ter duas equipes. Uma equipe que vai cuidar do Kubernetes como plataforma, para criar ali o cluster realmente, e uma outra equipe só para cuidar de aplicação. Quem já subiu um cluster Kubernetes de forma on-premises sabe o que eu estou falando. Não é uma tarefa fácil, é uma tarefa complexa. É maneiro?
+
+5
+00:01:41.330 --> 00:02:05.600
+É maneiro, mas assim, cara, dependendo de como está a equipe, ninguém pode tirar férias, porque senão dá ruim, saca? Então é importante ter isso em mente. A vantagem, você tem controle total sobre o cluster, mas a desvantagem é que você também tem total controle sobre o cluster. Então isso passa a ser um problema também, muitas vezes. A outra forma que você tem para criar cluster Kubernetes
+
+6
+00:02:05.600 --> 00:02:32.970
+é a forma como o serviço, onde você vai pegar o cloud provider que você está trabalhando, AWS, Azure, Google, DigitalOcean, por aí vai, e vai criar o seu cluster Kubernetes. Você vai solicitar a criação de um cluster, que é o que a gente vai utilizar hoje. A vantagem é que quem vai cuidar da criação do cluster Kubernetes, control plane, worker nodes e tudo mais, é o cloud provider.
+
+7
+00:02:32.970 --> 00:02:59.450
+Você vai ter um cluster Kubernetes pronto, você vai se comunicar com ele via Kubectl e acabou. Você vai utilizar esse modelo e aí você vai fazer a criação da sua aplicação e tudo mais. A desvantagem é que você tem o custo do Cloud Provider. Se você botar na ponta do lápis, e eu já fiz isso algumas vezes com os meus alunos, principalmente quando a gente fala em ambiente de cloud,
+
+8
+00:02:59.450 --> 00:03:19.390
+Essa conta fecha, tá? Normalmente, quando a gente fala em pegar um cluster Kubernetes on-premise, o custo pra subir numa AWS da vida e utilizar um EKS da vida, cara, o EKS aí sai mais barato, tá? E, putz, dá pra fazer essa conta fácil e, cara, isso fica mais barato.
+
+9
+00:03:19.390 --> 00:03:37.970
+sem botar equipe, só botando máquina a gente vê que o custo compensa, mas enfim, é a forma que eu normalmente recomendo para vocês utilizarem principalmente em ambiente de cloud, ok? E aí a terceira forma é utilizando o Kubernetes local,
+
+10
+00:03:37.970 --> 00:03:53.080
+uma ferramenta para você montar um ambiente local na sua máquina. E aí tem, principalmente, o Kind, que eu gosto muito, o K3D, que é bem legal também, eu gosto bastante, e tem o Minikube, que eu acho uma bosta.
+
+11
+00:03:53.080 --> 00:04:21.320
+Assim, todos eles você vai utilizar para criar um cluster Kubernetes local para estudo. Você vai montar um cluster Kubernetes, você vai estudar, você vai montar os seus laboratórios, você vai brincar ali com ele e beleza. Você vai fazer alguns exercícios e beleza. Não é um ambiente de produção, porque basicamente o que esses caras fazem? Eles criam um cluster Kubernetes baseado em containers docker na sua máquina.
+
+12
+00:04:21.320 --> 00:04:36.710
+Cada elemento do Kubernetes, o Control Plane, o Worker Node, vai ser um container ali no seu ambiente. E aí, putz, executei, criei ali o meu cluster, vai ser um container e aí você vai poder trabalhar
+
+13
+00:04:36.710 --> 00:04:54.010
+normalmente, certo? Só que eles são muito instáveis. Se você reiniciar a máquina, se você ficar muito tempo aí utilizando, ele vai degradando, começa a dar erro e aí, cara, você vai ter que recriar, certo? Por quê? Porque ele é feito para isso, ele é feito para desenvolvimento, para POC e por aí vai.
+
+14
+00:04:54.010 --> 00:05:23.310
+Inclusive lá na Formação DevOps Pro, no meu canal no YouTube também, eu tenho guia lá de KIND, de outras ferramentas para vocês utilizarem, e eu sempre falo para utilizar em ambiente de estudo para você economizar graninha. É sempre bom você utilizar o KIND para estudar e produção, ou em alguns momentos de estudo que você quer estudar o comportamento na nuvem, você utilizar o Kubernetes As-a-Service. Fechado? Beleza?
+
+15
+00:05:23.310 --> 00:05:36.540
+Show de bola. Então agora, pessoal, antes da gente ir para as dúvidas aqui e para receber aqui o Eduardo, vamos criar o nosso cluster Kubernetes para a gente seguir a aula depois do intervalo.
+
+16
+00:05:37.060 --> 00:05:59.490
+Então vamos lá. A gente vai utilizar aqui o Kubernetes como um serviço. A gente vai utilizar o ExaService, certo? Aqui, nós vamos utilizar a DigitalOcean, tá? A DigitalOcean, ela é um cloud provider, deixa eu botar aqui, muito focado para desenvolvimento. Aqui.
+
+17
+00:06:00.250 --> 00:06:27.680
+Aqui ó, a gente vai utilizar a DigitalOcean, certo? Ela é um cloud provider simples de utilizar, muito focado em desenvolvimento. E eu sempre recomendo, tanto os alunos da formação, ou quem participa dos bootcamps, galera lá do meu canal do YouTube, para utilizar ele quando você estiver estudando recursos específicos do Kubernetes. Quando você estiver estudando ali o Kubernetes em si. Por quê?
+
+18
+00:06:27.680 --> 00:06:47.330
+Porque ele é um Azure Service, então você não vai ficar se preocupando com setup de cluster on-premise, nada disso. E você vai ter uma opção mais em conta, mais barata. Ele é muito mais barato que a AWS. Ele é muito mais barato que Azure ou Google.
+
+19
+00:06:47.330 --> 00:07:12.420
+Cara, quer um ambiente de estudo ali bacana pra você subir, ou até subir algumas soluções, alguma aplicação sua, cara, pode utilizar sem problema nenhum. Ah, Fabrício, mas eu ouvi dizer que a DigitalOcean, ela, cara, não é confiável, não dá pra subir muita coisa e por aí vai. Vou contar um segredo pra vocês aqui, tá? O DevOps Pro roda lá, tá?
+
+20
+00:07:12.660 --> 00:07:34.150
+Fernanda, a gente cai aí, nossas aplicações caem? Estão lá, né? Estava funcionando, né? Está de boa. Então, cara, funciona, brother, funciona. É para todos os casos? Não. Mas, putz, se você está estudando, quer fazer uma POC, quer subir um projeto seu, pode colocar lá sem problema nenhum, tá? Eu tenho um N8n pessoal.
+
+21
+00:07:34.150 --> 00:07:49.160
+que eu tenho lá rodando. O N8n do DevOps Pro roda lá também as automações que a gente faz aqui. Outras coisas também estão lá. A plataforma da gente roda lá e tá tudo certo. Funciona, tá? Então...
+
+22
+00:07:49.160 --> 00:08:16.460
+podem utilizar sem problema nenhum. Eu tenho aqui para vocês um link onde vocês recebem 200 dólares de crédito quando vocês fizerem aí o seu primeiro cadastro na DigitalOcean. Esses 200 dólares, eles são válidos por 60 dias. Galera, eu não ganho nada com isso, não estou ganhando dinheiro, a DigitalOcean não está me pagando,
+
+23
+00:08:16.460 --> 00:08:35.460
+Então, cara, vocês podem usar, podem não usar, não tem problema nenhum. O objetivo aqui é que vocês tenham aí 200 dólares de creche para utilizar aqui no Bootcamp e é mais do que suficiente para vocês conseguirem fazer aqui o laboratório sem problema nenhum, ok?
+
+24
+00:08:35.780 --> 00:08:57.840
+Então é só vocês fazerem um cadastro com esse link que eu mostrei, que está aí no chat também. E é importante que seja o primeiro cadastro. Vocês não podem ter cadastro já. Aí eu vou dar uma dica para vocês. Ah, Fabrício, mas eu já tenho aqui uma conta, não sei o que. Cria um outro e-mail, brother. Funciona. Coloca aí.
+
+25
+00:08:57.840 --> 00:09:23.070
+Mas o único ponto aqui é que você precisa ter um cartão de crédito internacional Fabrício, não tenho cartão de crédito internacional e tal, o que eu faço? Brólia, tem uma porrada de soluções de cartão de crédito pré-pago Eu realmente não conheço aqui algum de nome, eu não tenho aqui nenhum para indicar Mas existem soluções para isso, ok?
+
+26
+00:09:23.540 --> 00:09:38.780
+Então, vocês podem utilizar também cartão de crédito prepago e fazer o seu cadastro. No meu caso, eu já tenho aqui a minha conta e a conta que eu utilizo aqui para as aulas.
+
+27
+00:09:38.780 --> 00:10:08.320
+E aí eu vou fazer aqui a criação do Cluster Kubernetes. A criação do Cluster leva um tempinho. Então, galera, tem aqui... Fiz o login, fiz o meu cadastro, já estou aqui na minha conta. E aí eu tenho acesso direto a esse dashboard aqui. Esse dashboard permite eu criar todos os meus serviços aqui na DigitalOcean, certo? Com ele aqui eu consigo criar tudo na DigitalOcean.
+
+28
+00:10:08.320 --> 00:10:24.090
+Beleza? Então, para criar aqui o meu cluster Kubernetes, o que eu vou fazer? Eu vou vir aqui, Kubernetes, e aí eu vou criar o meu cluster utilizando aqui esse serviço.
+
+29
+00:10:24.880 --> 00:10:51.520
+Vou abrir aqui. E aí, ele mostra aqui, ó, Create a Kubernetes Cluster. Eu vou criar aqui o cluster Kubernetes. E aí, ele vai perguntar qual versão. Eu vou utilizar aqui essa última versão, que é a 33.1 DigitalOcean 5, que é a que ele recomenda. Você pode utilizar qualquer uma. Daqui a pouco, vai sair uma nova versão. Pô, essa versão aqui, a 33, ela vai ser substituída.
+
+30
+00:10:51.520 --> 00:11:20.430
+coloca aqui a última versão, ou pelo menos a versão recomendada. Depois disso, eu vou selecionar a região. Qual região que eu quero colocar o meu cluster Kubernetes. Nesse momento atual, o momento agora, a Digital Ocean não tem região no Brasil, não tem nem na América Latina. Tem aqui na América do Norte, tem na Ásia, tem na Europa e na Austrália.
+
+31
+00:11:20.430 --> 00:11:30.420
+é só você escolher uma dessas regiões o caso aqui eu vou botar nova york um o nyc um ok e aí
+
+32
+00:11:31.180 --> 00:12:00.240
+Aqui eu vou botar na rede padrão, ok? E descendo aqui, eu vou escolher o meu NodePool. O que é o NodePool? O NodePool é o perfil computacional dos meus WorkerNodes. Fabrício, como assim? Eu mostrei para você aqui a arquitetura do Kubernetes, certo? Aqui, arquitetura do Kubernetes. O Control Plane e os WorkerNodes vão ter que ser criados pelo Cloud Provider.
+
+33
+00:12:00.240 --> 00:12:15.260
+O que acontece? Como o Control Plane não executa nada das minhas aplicações, fica meio que transparente para o meu serviço aqui da distaocha. Ele não me mostra o Control Plane. Ele fica meio que escondido.
+
+34
+00:12:15.260 --> 00:12:44.840
+Aqui, ele só vai deixar eu definir os WorkerNodes, que são as máquinas que vão realmente executar as minhas aplicações. E aí, cada máquina tem um perfil computacional. Duas vCPUs, 4 GB de RAM e por aí vai. Isso é um NodePool. O NodePool é um conjunto de máquinas que vão formar meus WorkerNodes, que têm um perfil computacional específico. Então, por exemplo, aqui eu vou criar um NodePool. Vou botar aqui, default.
+
+35
+00:12:46.020 --> 00:13:13.610
+perfil default e aí eu vou colocar aqui ó o tipo dele eu vou botar aqui como basic o perfil e eu vou definir o perfil de máquina eu quero uma máquina com dois gigas com uma vcpu com dois gigas duas vcpus quatro gigas duas vcpus e 80 de storage tem um storage aqui do lado também então eu vou definir qual é o perfil de máquina no caso aqui eu vou botar quatro gigas de ram e duas vcpus ok
+
+36
+00:13:13.920 --> 00:13:41.020
+Vou botar aqui dessa forma. E aí, eu defini aqui o perfil computacional. Quantas máquinas eu quero? Aí eu defino aqui embaixo. Eu posso botar 4, 5, 6, não importa. Eu posso definir aqui. Qual é o meu limite? O cartão de crédito. Certo? No caso aqui, eu vou colocar 4 gigas, 2 vCPUs, que já vai atender aqui os nossos requisitos. Beleza? Então vou botar aqui.
+
+37
+00:13:41.510 --> 00:14:08.190
+duas máquinas e vai atender tranquilamente. Digamos que eu queira um outro perfil computacional. Eu posso criar aqui outro NodePUA, onde eu boto o perfil computacional que eu quero. Digamos que eu queira 8 gigas e por aí vai. Defino aqui a quantidade de máquinas e aí eu vou ter dois perfis computacionais com cada um com uma quantidade específica de máquina. E aí é claro que
+
+38
+00:14:08.420 --> 00:14:33.040
+Isso influencia no valor. Ele vai mostrar aqui pra mim quanto que eu vou gastar. E aí deixa eu tirar aqui, que eu não quero aqui dois. Aqui sai. Só isso aqui já tá bom. E aí, aqui embaixo, eu tenho como botar que eu quero ele com alta disponibilidade. No caso aqui, é um ambiente de desenvolvimento, não precisa, é teste, não tem problema. E aí eu vou colocar aqui, ó.
+
+39
+00:14:33.040 --> 00:14:48.520
+Só vou botar aqui o nome do meu cluster e aí eu vou criar. Antes de eu criar, você vê que ele já me dá aqui o preço, o custo dele. Ah, Fabrício, muito caro, 48 dólares. Cara, esse custo aqui é por mês.
+
+40
+00:14:49.360 --> 00:15:10.100
+É por mês. Por hora, ele custa 7 centavos de dólar. Então, cara, quer montar um ambiente rapidinho para você estudar, fazer um teste e tudo mais? Cara, é só você botar aqui, quando você terminar, você destrói e tá tudo certo. Eu falo para os meus alunos, se vocês utilizarem aqui com sabedoria,
+
+41
+00:15:10.100 --> 00:15:40.090
+Cara, dá para vocês estudarem, fazer o teste de vocês, validar os estudos de vocês, cara, gastando muito pouco, muito pouco mesmo. Eu, quando estava começando igual vocês, montando meus ambientes de estudos e tudo mais, cara, eu gastava ali coisa de tipo 10 dólares por mês. Quando isso, tá? No máximo 10 dólares por mês. Eu nunca tive um estouro muito grande de orçamento em relação a isso.
+
+42
+00:15:40.090 --> 00:16:06.340
+quando eu estava no momento de vocês. Hoje em dia eu já estourei aqui montando laboratório, assim, eu já fiz algumas cagadas montando aqui para dar aula, mas isso é outra história, tá? É óbvio que hoje o meu consumo é muito maior, tá? Mas usando com sabedoria dá para fazer aqui, gastando ali pouca coisa, certo? Então, vamos lá. Vou criar aqui o cluster Kubernetes. Enquanto isso,
+
+43
+00:16:06.340 --> 00:16:31.470
+É importante também vocês terem instalado o KubeCTL. O KubeCTL é a ferramenta de linha de comando para vocês interagirem com o cluster Kubernetes. Então, para quem não assistiu os vídeos, eu vou colocar aqui o link e aí vocês fazem a instalação.
+
+44
+00:16:31.470 --> 00:16:54.670
+Lembrando que o KubeCTL ele roda em Linux, Mac e Windows. É só vocês fazerem aqui a instalação dependendo do sistema operacional de vocês, beleza? Bom, então enquanto estiver rodando aqui, a gente vai receber aqui o Eduardo. Show de bola, galera? Pessoal, vamos lá! Reforçando o que eu falei no início lá pra vocês. A gente já falou hoje sobre Docker,
+
+45
+00:16:54.670 --> 00:17:16.460
+Mostramos como trabalhar integrado com inteligência artificial, utilizando o Docker. Nós vimos aqui sobre o Kubernetes, a arquitetura do Kubernetes. Montamos aqui o nosso cluster Kubernetes. Agora a gente vai entender os componentes de deploy do Kubernetes, certo?
+
+46
+00:17:16.460 --> 00:17:31.460
+Nós criamos aqui o nosso cluster kubernetes, certo? E aí também temos o kubectl instalado na nossa máquina. E aí, vamos lá. O que acontece aqui? Deixa eu dar um clear aqui.
+
+47
+00:17:31.460 --> 00:17:49.910
+Se eu executar agora o kubectl, o comando do kubectl para acessar o Cluster Kubernetes, o que vai acontecer? Eu vou executar aqui o kubectl get nodes e vou dar um enter.
+
+48
+00:17:50.680 --> 00:18:07.510
+Não funcionou. E aí você deve estar pensando, pô Fabrício, peraí, mas a gente criou o Cluster Kubernetes na DigitalOcean, nós criamos ali o Kubernetes como um serviço e putz, cara, não tô conseguindo ainda utilizar. O que que tá acontecendo? Acontece o seguinte,
+
+49
+00:18:07.510 --> 00:18:23.170
+A gente criou aqui o Cluster Kubernetes, ele tá criado, funcionando, de boa. E o que que rola? Pô, o fato de eu ter o Cluster Kubernetes rodando, em momento nenhum, em momento nenhum aqui, eu conectei
+
+50
+00:18:23.170 --> 00:18:39.430
+o meu cluster kubernetes com o meu kubectl. Em momento nenhum eu fiz essa conexão, certo? Então eu preciso fazer isso antes para poder fazer com que o kubectl se comunique com o cluster kubernetes. Como é que eu faço isso?
+
+51
+00:18:39.690 --> 00:18:57.730
+Quando eu instalo o kubectl, quando eu tenho instalado aqui o kubectl, eu tenho um diretório na minha máquina que é o seguinte, vou até abrir um outro terminal aqui, que é esse diretório aqui ó, na minha pasta home, no meu diretório home do usuário, eu tenho aqui ó,
+
+52
+00:18:57.730 --> 00:19:15.410
+a pasta .kube. A pasta .kube tem todas as configurações do kubectl. Se a gente der um ls aqui, eu tenho ali uma pasta chamada, ou melhor, uma pasta não, um arquivo chamado config. Se eu abrir aqui esse cara,
+
+53
+00:19:15.720 --> 00:19:40.740
+config eu vou abrir aqui e aí olha só esse cara ele tem ó um arquivo no formato yaml com as configurações do cluster kubernetes aqui ó ele tem a configuração do cluster com o certificado aqui do cluster com o endereço de acesso ao cluster kubernetes com o nome aqui do cluster
+
+54
+00:19:40.740 --> 00:19:56.350
+E outras informações, o contexto, o usuário e tudo mais. Então, para fazer a configuração de acesso do cluster Kubernetes lá com o kubectl, eu tenho que ter esse config configurado para o meu cluster.
+
+55
+00:19:56.350 --> 00:20:23.230
+senão ele não vai saber para onde vai se comunicar, certo? E isso aqui é um pulo do gato importante, galera. Muita gente erra na configuração do ambiente de acesso ao cluster por conta disso, porque não sabe fazer essa configuração do config. Parece simples, mas não é. Eu tenho certeza que muita gente já errou com isso, você ou alguém perto de você já errou isso. Faz parte, mas vamos entender agora.
+
+56
+00:20:23.230 --> 00:20:37.800
+Para fazer essa configuração, lá na DigitalOcean, você tem aqui no painel do seu cluster criado, tem aqui actions e aí tem aqui download config.
+
+57
+00:20:38.300 --> 00:21:06.180
+Quando eu clico aqui, ele vai fazer o download do meu arquivo YAML de configuração do Cluster Kubernetes que eu criei. Então eu vou abrir esse cara. Olha lá. Ele vai abrir um YAML com a estrutura muito parecida com a que eu tenho lá no config. Certo? É igualzinho. Se você olhar aqui, está a mesma coisa. Eu vou copiar esse conteúdo e eu vou colar
+
+58
+00:21:06.580 --> 00:21:32.270
+aqui no conteúdo. Vou trocar o conteúdo que eu tenho atualmente no config pro conteúdo que o Cluster Kubernetes lá da DigitalOcean me deu. Fabrício, dá pra combinar as configurações e dá pra colocar várias configurações de clusters diferentes? Dá. Eu não vou abordar isso aqui hoje, tá? É um tópico mais avançado, é gerenciamento de contexto e tudo mais. Cara,
+
+59
+00:21:32.270 --> 00:21:55.780
+Tudo isso tem lá na formação DevOps Pro, tem vídeo lá no meu canal também que eu explico isso. Eu não vou abordar aqui porque aí é um tópico mais avançado. Então, fazendo isso, copiando esse conteúdo aqui para o config, certo? Eu agora, se eu executar aqui, se eu executar aqui, cubectl get nodes
+
+60
+00:21:55.780 --> 00:22:12.480
+Vamos ver. Ele comunicou com o meu cluster. Esse comando kubectl get nodes é um comando utilizado no Kubernetes para listar os nodes do cluster Kubernetes. Eu executo aqui e ele vai listar os nodes para mim.
+
+61
+00:22:13.000 --> 00:22:42.060
+Então, aqui eu executei o comando, me comuniquei com o cluster Kubernetes da maneira correta, ok? Se você instalou o kubectl agora, nesse exato momento, é provável que esse arquivo config e esse diretório .kube não existam. Pode acontecer isso também. Se isso aconteceu, pode criar manualmente sem problema nenhum. É só você vir aqui, mkdir,
+
+62
+00:22:42.420 --> 00:23:07.750
+Pode botar aqui mkdir, vira aqui, botar .kube, colocar aqui, no meu caso vai dar erro. Pode fazer isso, não vai ter problema nenhum. Pode acontecer dele configurar sozinho, outras vezes não tem problema. Calo que você configure aí e tenha o acesso. Legal. Então agora a gente tem acesso aqui ao cluster Kubernetes. Estamos prontos para fazer o deploy da aplicação.
+

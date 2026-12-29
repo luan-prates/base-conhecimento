@@ -203,3 +203,7 @@ Nenhuma aula com foco neste tema.
 - [Implementando o PostgreSQL Exporter](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m03-coleta-de-metricas-na-pratica/dp21-m03-a12-implementando-o-postgresql-exporter.md) — Prometheus & Grafana, 09:06, 16 menções
 - [Self-Consistency](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a06-self-consistency.md) — Inteligência Artificial, 11:39, 18 menções
 - [Chain-of-Thought Prompting](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a04-chain-of-thought-prompting.md) — Inteligência Artificial, 25:43, 11 menções
+
+### Programa Profissional de Elite — 0 aulas
+
+Nenhuma aula com foco neste tema.
